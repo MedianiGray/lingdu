@@ -202,6 +202,38 @@
   .linkbtn:hover{border-color:var(--brand);color:var(--brand)}
   .side-tip{margin-top:14px;font-size:11.5px;color:var(--mute);line-height:1.7}
 
+  /* review sheet & report */
+  .overlay{position:fixed;inset:0;z-index:90;background:rgba(21,25,28,.32);display:flex;align-items:flex-start;justify-content:center;padding:36px 16px;overflow:auto}
+  .overlay[hidden]{display:none}
+  .ovcard{background:#fff;border-radius:12px;width:100%;max-width:840px;padding:24px 26px 20px;box-shadow:0 14px 44px rgba(15,20,18,.14);max-height:90vh;overflow:auto}
+  .ov-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .ov-h h3{margin:0;font-size:17px;letter-spacing:-.01em}
+  .ov-x{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:16px;line-height:1;color:var(--sub)}
+  .ov-x:hover{border-color:var(--brand);color:var(--brand)}
+  .rv-sec{font-size:11.5px;color:var(--mute);letter-spacing:.04em;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line-2)}
+  .quick{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--sub)}
+  .quick em{font-style:normal;color:var(--mute);margin-right:4px}
+  .quick b{color:#0B4A3A;font-weight:600}
+  .rv-grp{margin-bottom:14px}
+  .rv-gh{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);margin:0 0 6px}
+  .mini{width:100%;font-size:12.5px}
+  .mini th,.mini td{padding:7px 10px;border-bottom:1px solid var(--line-2)}
+  .mini tr:last-child td{border-bottom:0}
+  .mini td.cut{max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kv{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:16px}
+  .kv>div{background:#fff;padding:11px 12px}
+  .kv .v{font-family:var(--mono);font-size:19px;font-weight:650;line-height:1.3}
+  .kv .t{font-size:11.5px;color:var(--mute)}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 58px;gap:10px;align-items:center;font-size:12.5px;color:var(--sub);margin:7px 0}
+  .bar-track{display:block;height:6px;background:var(--line-2);border-radius:3px;overflow:hidden}
+  .bar-fill{display:block;height:6px;background:var(--brand);border-radius:3px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .rp-next{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--sub);line-height:1.9}
+  .ov-foot{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .rv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .rv-chips .chip{font-size:11.5px;padding:3px 9px}
+  .cta-sub{margin-top:10px}
+
   @media (max-width:860px){
     .wrap{padding:0 18px}
     .hero{grid-template-columns:1fr;gap:26px;padding:40px 0 36px}
@@ -220,6 +252,11 @@
     .modes{margin-left:0;width:100%;overflow:auto}
     .qmain{padding:16px 14px 30px}
     .stem{font-size:15px}
+    .kv{grid-template-columns:repeat(3,1fr)}
+    .two-col{grid-template-columns:1fr}
+    .overlay{padding:16px 10px}
+    .ovcard{padding:18px 16px}
+    .mini td.cut{max-width:150px}
   }
 </style>
 </head>
@@ -326,6 +363,11 @@
         <button class="btn-line" id="startHard">只看红叉与黄灯</button>
         <span class="hint">空格遮题 · ←→ 切题 · 记录只存在本机浏览器</span>
       </div>
+      <div class="cta-row cta-sub">
+        <button class="btn-line" id="reviewAll">生成复习单</button>
+        <button class="btn-line" id="reportAll">总体总结</button>
+        <span class="hint">范围自己选，不按固定题量切批；复习单是索引，点行末「去做」回原题作答。</span>
+      </div>
     </div>
   </section>
 
@@ -395,6 +437,44 @@
     </div>
   </section>
 
+<div class="overlay" id="reviewOv" hidden>
+  <div class="ovcard">
+    <div class="ov-h"><h3 id="rvTitle">复习单</h3><button class="ov-x" data-close="reviewOv" aria-label="关闭">×</button></div>
+    <div class="cap" id="rvMeta"></div>
+    <div class="rv-chips">
+      <button class="chip" data-scope="all">全部</button>
+      <button class="chip" data-scope="wrong">红叉</button>
+      <button class="chip" data-scope="right">绿勾</button>
+      <button class="chip" data-scope="undo">未做</button>
+      <button class="chip" data-scope="mark">标记</button>
+    </div>
+    <div class="rv-sec">答案速查表</div>
+    <div class="quick" id="rvQuick"></div>
+    <div class="rv-sec">按档位分组 · 复习优先级</div>
+    <div id="rvBody"></div>
+    <div class="ov-foot"><span class="cap">复习单只是索引：题干压成一行，真正背题仍回原题作答，点「去做」直接跳过去。范围由你选，不按固定题量切批。</span></div>
+  </div>
+</div>
+
+<div class="overlay" id="reportOv" hidden>
+  <div class="ovcard">
+    <div class="ov-h"><h3 id="rpTitle">总体总结</h3><button class="ov-x" data-close="reportOv" aria-label="关闭">×</button></div>
+    <div class="kv" id="rpKv"></div>
+    <div class="rv-sec">错得最多的知识点</div>
+    <div id="rpTopic"></div>
+    <div class="two-col">
+      <div><div class="rv-sec">分题型正确率</div><div id="rpType"></div></div>
+      <div><div class="rv-sec">错题档位分布</div><div id="rpTier"></div></div>
+    </div>
+    <div class="rv-sec">下一步</div>
+    <ul class="rp-next" id="rpNext"></ul>
+    <div class="ov-foot">
+      <button class="btn-line" id="rpCopy">复制总结文本</button>
+      <span class="cap">只看当前范围；数据留在本机，不上传</span>
+    </div>
+  </div>
+</div>
+
 <div class="stage" id="stage" hidden>
   <div class="stage-hd">
     <button class="btn-line" id="closeStage">返回</button>
@@ -442,6 +522,8 @@
       <div class="side-acts">
         <button class="linkbtn" id="qaBtn">答案速查表</button>
         <button class="linkbtn" id="reciteBtn">速记扫读模式</button>
+        <button class="linkbtn" id="reviewBtn">生成复习单</button>
+        <button class="linkbtn" id="reportBtn">总体总结</button>
         <button class="linkbtn" id="exportBtn">导出红叉 JSON</button>
         <button class="linkbtn" id="resetBtn">清空本机记录</button>
       </div>

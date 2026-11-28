@@ -610,6 +610,196 @@
     }).catch(function () { msg("OCR 失败，请改用粘贴文字"); });
   }
 
+  /* ---------- 复习单与总体总结 ---------- */
+  var RV = { scope: "all", items: [], title: "", bound: false };
+  var RP_TEXT = "";
+
+  function allItems() {
+    var a = Q.slice();
+    store.custom.forEach(function (cb) { a = a.concat(cb.questions); });
+    return a;
+  }
+  function openOverlay(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeOverlay(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = true;
+    if (document.getElementById("stage").hidden) document.body.style.overflow = "";
+  }
+  function scopeItems(items, scope) {
+    return items.filter(function (q) {
+      var rec = store.ans[q.id];
+      if (scope === "all") return true;
+      if (scope === "wrong") return !!rec && !rec.ok;
+      if (scope === "right") return !!rec && rec.ok;
+      if (scope === "undo") return !rec;
+      if (scope === "mark") return store.mark.indexOf(q.id) > -1;
+      return true;
+    });
+  }
+
+  function openReview(items, title) {
+    RV.items = items.slice();
+    RV.title = title || "当前题库";
+    var hasWrong = items.some(function (q) { var r = store.ans[q.id]; return r && !r.ok; });
+    RV.scope = hasWrong ? "wrong" : "all";
+    if (!RV.bound) {
+      RV.bound = true;
+      Array.prototype.forEach.call(document.querySelectorAll("#reviewOv .rv-chips .chip"), function (c) {
+        c.addEventListener("click", function () {
+          RV.scope = c.getAttribute("data-scope");
+          renderReview();
+        });
+      });
+    }
+    renderReview();
+    openOverlay("reviewOv");
+  }
+
+  function renderReview() {
+    var list = scopeItems(RV.items, RV.scope);
+    Array.prototype.forEach.call(document.querySelectorAll("#reviewOv .rv-chips .chip"), function (x) {
+      x.classList.toggle("on", x.getAttribute("data-scope") === RV.scope);
+    });
+    document.getElementById("rvTitle").textContent = "复习单 · " + RV.title;
+    document.getElementById("rvMeta").textContent = list.length + " 题 · " +
+      new Date().toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) +
+      " · 点行末「去做」回到原题作答";
+    document.getElementById("rvQuick").innerHTML = list.length
+      ? list.map(function (q) {
+        return '<span><em>' + (q.no || "?") + '</em><b>' + ((q.a || []).join("、") || "—") + '</b></span>';
+      }).join("")
+      : '<span class="cap">这个筛选下没有题</span>';
+
+    var groups = {};
+    list.forEach(function (q) {
+      var k = q.tier || "g";
+      (groups[k] = groups[k] || []).push(q);
+    });
+    var html = ["g", "y", "r", ""].map(function (k) {
+      var g = groups[k];
+      if (!g || !g.length) return "";
+      var tt = TIER[k] || { t: "未分档", d: "" };
+      return '<div class="rv-grp"><div class="rv-gh"><i class="dot ' + tt.d + '"></i>' + tt.t + ' · ' + g.length + ' 题</div>' +
+        '<table class="mini"><tbody>' + g.map(function (q) {
+          var rec = store.ans[q.id];
+          var st = rec ? (rec.ok ? "绿勾" : "红叉") : "未做";
+          var stc = rec ? (rec.ok ? "#0B4A3A" : "#8C3428") : "#8A928B";
+          return '<tr>' +
+            '<td class="mono" style="width:54px">' + (q.no || "—") + '</td>' +
+            '<td class="mono" style="width:62px;color:#0B4A3A">' + ((q.a || []).join("、") || "—") + '</td>' +
+            '<td class="cut">' + esc(q.q) + '</td>' +
+            '<td style="width:46px;font-size:11.5px;color:' + stc + '">' + st + '</td>' +
+            '<td style="width:46px"><button class="go rv-go" data-qid="' + q.id + '">去做</button></td></tr>';
+        }).join("") + '</tbody></table></div>';
+    }).join("");
+    document.getElementById("rvBody").innerHTML = html || '<div class="empty">没有题目</div>';
+    Array.prototype.forEach.call(document.querySelectorAll("#rvBody .rv-go"), function (b) {
+      b.addEventListener("click", function () { gotoQuestion(parseInt(b.getAttribute("data-qid"), 10)); });
+    });
+  }
+
+  function gotoQuestion(id) {
+    var idx = -1;
+    for (var i = 0; i < S.items.length; i++) { if (S.items[i].id === id) { idx = i; break; } }
+    if (idx < 0) {
+      if (document.getElementById("stage").hidden) openDrill("all", "seq");
+      for (var j = 0; j < S.items.length; j++) { if (S.items[j].id === id) { idx = j; break; } }
+    }
+    closeOverlay("reviewOv"); closeOverlay("reportOv");
+    if (idx > -1) {
+      S.i = idx; S.ghosted = false; S.recite = false; S.qa = false;
+      renderQ(); renderSheet(); renderProgress();
+    }
+  }
+
+  function statsOf(items) {
+    var done = 0, right = 0, wrong = 0, undo = 0, repair = 0;
+    var topic = {}, type = {}, tierW = { g: 0, y: 0, r: 0 };
+    items.forEach(function (q) {
+      var rec = store.ans[q.id];
+      if (!rec) { undo++; return; }
+      done++;
+      var t = q.topic || "未归类";
+      topic[t] = topic[t] || { n: 0, w: 0 };
+      topic[t].n++;
+      type[q.t] = type[q.t] || { n: 0, w: 0 };
+      type[q.t].n++;
+      if (rec.ok) { right++; if (store.wrongAt[q.id]) repair++; }
+      else {
+        wrong++; topic[t].w++; type[q.t].w++;
+        tierW[q.tier || "g"] = (tierW[q.tier || "g"] || 0) + 1;
+      }
+    });
+    return {
+      total: items.length, done: done, right: right, wrong: wrong, undo: undo, repair: repair,
+      acc: done ? Math.round(right / done * 100) : 0, topic: topic, type: type, tierW: tierW
+    };
+  }
+
+  function renderReport(items, title) {
+    var st = statsOf(items);
+    document.getElementById("rpTitle").textContent = "总体总结 · " + title;
+    var kv = [["题量", st.total], ["已答", st.done], ["未做", st.undo], ["答对", st.right], ["答错", st.wrong], ["正确率", st.acc + "%"]];
+    document.getElementById("rpKv").innerHTML = kv.map(function (x) {
+      return '<div><div class="v">' + x[1] + '</div><div class="t">' + x[0] + '</div></div>';
+    }).join("");
+
+    var tp = Object.keys(st.topic).map(function (k) {
+      var o = st.topic[k];
+      return { k: k, n: o.n, w: o.w, r: o.n ? Math.round(o.w / o.n * 100) : 0 };
+    }).filter(function (x) { return x.n > 0; })
+      .sort(function (a, b) { return b.w - a.w || b.r - a.r; })
+      .slice(0, 6);
+    var maxW = tp.length ? Math.max.apply(null, tp.map(function (x) { return x.w; })) || 1 : 1;
+    document.getElementById("rpTopic").innerHTML = tp.length ? tp.map(function (x) {
+      return '<div class="bar-row"><span class="cut">' + esc(x.k) + '</span>' +
+        '<span class="bar-track"><i class="bar-fill" style="width:' + Math.round(x.w / maxW * 100) + '%"></i></span>' +
+        '<span class="mono">' + x.w + '/' + x.n + '</span></div>';
+    }).join("") : '<div class="empty">还没有作答记录</div>';
+
+    var types = [["s", "单选"], ["m", "多选"], ["j", "判断"]];
+    document.getElementById("rpType").innerHTML = types.map(function (t) {
+      var o = st.type[t[0]];
+      if (!o || !o.n) return "";
+      var acc = Math.round((o.n - o.w) / o.n * 100);
+      return '<div class="bar-row"><span>' + t[1] + '</span>' +
+        '<span class="bar-track"><i class="bar-fill" style="width:' + acc + '%"></i></span>' +
+        '<span class="mono">' + acc + '%</span></div>';
+    }).join("") || '<div class="empty">还没有作答记录</div>';
+
+    document.getElementById("rpTier").innerHTML =
+      '<div class="rv-gh"><i class="dot g"></i>综合常规 ' + (st.tierW.g || 0) + ' 道错</div>' +
+      '<div class="rv-gh"><i class="dot y"></i>细节易错 ' + (st.tierW.y || 0) + ' 道错</div>' +
+      '<div class="rv-gh"><i class="dot r"></i>低频可跳 ' + (st.tierW.r || 0) + ' 道错</div>';
+
+    var steps = [];
+    if (st.done === 0) steps.push("这个范围还没开始答，先做 10 题再回来总结。");
+    if (st.wrong) steps.push("红叉存量 " + st.wrong + " 题：先只开红叉区，逐字看解析，别回头刷绿勾。");
+    if (st.repair) steps.push("已修复 " + st.repair + " 题：这些题曾经错过，第 3 天遮住答案口头复述，确认不是假性记忆。");
+    if (st.undo) steps.push("还剩 " + st.undo + " 题没做：先做完再谈总结，蒙对的不算绿勾。");
+    if (tp.length && tp[0].w) steps.push("错得最多的是「" + tp[0].k + "」：把这一组的题连成一条线，做一道会一类。");
+    if (!steps.length) steps.push("这一轮没有错题，按第 7 天节奏回原题库抽 10 题复测即可。");
+    document.getElementById("rpNext").innerHTML = steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+
+    var top3 = tp.slice(0, 3).map(function (x) { return x.k + "（错 " + x.w + "/" + x.n + "）"; }).join("、");
+    RP_TEXT = "【总体总结 · " + title + "】\n" +
+      "题量 " + st.total + " · 已答 " + st.done + " · 未做 " + st.undo + " · 答对 " + st.right +
+      " · 答错 " + st.wrong + " · 正确率 " + st.acc + "%\n" +
+      (top3 ? "错处集中：" + top3 + "\n" : "") +
+      "下一步：" + steps.join("；") + "\n";
+  }
+
+  function openReport(items, title) {
+    renderReport(items, title);
+    openOverlay("reportOv");
+  }
+
   /* ---------- 事件 ---------- */
   function on(id, ev, fn) {
     var el = document.getElementById(id);
@@ -624,6 +814,23 @@
 
   on("startMain", "click", function () { openDrill("hcia", "seq"); });
   on("startHard", "click", function () { openDrill("hcia", "hard"); });
+  on("reviewAll", "click", function () { openReview(allItems(), "全部题库"); });
+  on("reportAll", "click", function () { openReport(allItems(), "全部题库"); });
+  on("reviewBtn", "click", function () { openReview(S.items, document.getElementById("stageBank").textContent); });
+  on("reportBtn", "click", function () { openReport(S.items, document.getElementById("stageBank").textContent); });
+  Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function (ov) {
+    ov.addEventListener("click", function (e) { if (e.target === ov) closeOverlay(ov.id); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) {
+    b.addEventListener("click", function () { closeOverlay(b.getAttribute("data-close")); });
+  });
+  on("rpCopy", "click", function () {
+    var btn = document.getElementById("rpCopy");
+    var done = function () { btn.textContent = "已复制"; setTimeout(function () { btn.textContent = "复制总结文本"; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(RP_TEXT).then(done).catch(done);
+    } else { done(); }
+  });
   on("closeStage", "click", closeDrill);
   on("prevBtn", "click", function () { go(-1); });
   on("nextBtn", "click", function () { go(1); });
