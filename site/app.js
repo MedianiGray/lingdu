@@ -1,0 +1,731 @@
+(function () {
+  "use strict";
+
+  var DATA = { questions: [], banks: {}, count: 0 };
+  try {
+    DATA = JSON.parse(document.getElementById("bankData").textContent);
+  } catch (e) {
+    DATA = { questions: [], banks: {}, count: 0 };
+  }
+  var Q = DATA.questions || [];
+  var LS = "tikuHub.v2";
+
+  var store = load();
+  function load() {
+    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [] };
+    try {
+      var raw = JSON.parse(localStorage.getItem(LS) || "{}");
+      if (raw && typeof raw === "object") {
+        base.wrong = raw.wrong || [];
+        base.mark = raw.mark || [];
+        base.ans = raw.ans || {};
+        base.cache = raw.cache || {};
+        base.custom = raw.custom || [];
+      }
+    } catch (e) {}
+    return base;
+  }
+  function persist() {
+    try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {}
+  }
+
+  var TYPE = { s: "单选", m: "多选", j: "判断" };
+  var TIER = { g: { t: "必背", d: "g" }, y: { t: "易混", d: "y" }, r: { t: "低频", d: "r" } };
+  var LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+  var KWS = ["MindSpore", "PaddlePaddle", "TensorFlow", "ModelArts", "Transformer", "PyTorch", "DeepSeek",
+    "Kubernetes", "Embedding", "Softmax", "BatchNorm", "ReLU", "Dropout", "Prompt", "Token", "Agent", "RAG",
+    "SFT", "RLHF", "MoE", "LLM", "GPU", "NPU", "TPU", "CANN", "Atlas", "ECS", "VPC", "OBS", "SFS", "SWR",
+    "IMS", "CCE", "K8s", "Docker", "Keras", "昇腾", "鲲鹏", "向量数据库", "知识图谱", "多模态", "强化学习",
+    "监督学习", "无监督学习", "卷积", "池化", "激活函数", "损失函数", "反向传播", "梯度", "过拟合", "欠拟合",
+    "维度灾难", "正则化", "学习率", "优化器", "召回", "重排", "微调", "预训练", "注意力", "张量", "计算图",
+    "动态图", "静态图", "量化", "剪枝", "蒸馏", "模型压缩", "数据增强", "数据清洗", "推理", "部署", "容器",
+    "算力", "芯片", "神经网络", "机器学习", "深度学习", "人工智能"];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function markWords(htmlSafe) {
+    var out = htmlSafe;
+    for (var i = 0; i < KWS.length; i++) {
+      var w = KWS[i];
+      var re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      out = out.replace(re, function (m) { return "<mark>" + m + "</mark>"; });
+      if (out.indexOf("<mark>" + w + "</mark>") > -1) { /* 已处理 */ }
+    }
+    return out.replace(/<mark><\/mark>/g, "");
+  }
+  function fmtAns(q) {
+    return (q.a || []).join("、");
+  }
+  function ansText(q) {
+    var idx = (q.a || []).map(function (l) { return LETTERS.indexOf(String(l).toUpperCase()); });
+    return idx.map(function (i) { return i >= 0 && q.o[i] ? q.o[i] : ""; }).filter(Boolean).join(" / ");
+  }
+
+  /* ---------- 题库列表 ---------- */
+  function bankList() {
+    var map = {};
+    Q.forEach(function (q) {
+      var b = q.b;
+      if (!map[b]) map[b] = { key: b, name: q.bn, n: 0, s: 0, m: 0, j: 0, g: 0, y: 0, r: 0 };
+      var o = map[b];
+      o.n++; o[q.t] = (o[q.t] || 0) + 1;
+      if (q.tier) o[q.tier]++;
+    });
+    store.custom.forEach(function (cb) {
+      map[cb.key] = { key: cb.key, name: cb.name, n: cb.questions.length, s: 0, m: 0, j: 0, g: 0, y: 0, r: 0, custom: true };
+      cb.questions.forEach(function (qq) { map[cb.key][qq.t] = (map[cb.key][qq.t] || 0) + 1; });
+    });
+    return Object.keys(map).map(function (k) { return map[k]; });
+  }
+
+  function renderBanks() {
+    var rows = document.getElementById("bankRows");
+    if (!rows) return;
+    var list = bankList();
+    rows.innerHTML = list.map(function (b) {
+      var typed = [b.s ? "单选 " + b.s : "", b.m ? "多选 " + b.m : "", b.j ? "判断 " + b.j : ""].filter(Boolean).join(" · ");
+      var bars = "";
+      if (b.g + b.y + b.r > 0) {
+        var total = b.g + b.y + b.r;
+        bars = '<div class="bars">' +
+          '<i style="width:' + (b.g / total * 100) + '%;background:var(--g)"></i>' +
+          '<i style="width:' + (b.y / total * 100) + '%;background:var(--y)"></i>' +
+          '<i style="width:' + (b.r / total * 100) + '%;background:var(--r)"></i></div>';
+      }
+      var tiers = b.g + b.y + b.r > 0
+        ? '<div class="tierline"><em><i class="dot g"></i>必背 ' + b.g + '</em><em><i class="dot y"></i>易混 ' + b.y + '</em><em><i class="dot r"></i>低频 ' + b.r + '</em></div>'
+        : '<div class="tierline"><em>自建题库</em></div>';
+      return '<tr class="bank" data-bank="' + esc(b.key) + '">' +
+        '<td><div class="lib-name">' + esc(b.name) + (b.custom ? '<span class="imp-tag">本地</span>' : '') + '<span>' + (b.custom ? "本机导入 · 仅此设备可见" : "采集于公开模拟考试页 · 答案同源") + '</span></div></td>' +
+        '<td><span class="num">' + esc(typed || "—") + '</span></td>' +
+        '<td><span class="num">' + b.n + '</span></td>' +
+        '<td>' + tierTxt(b) + tiers + '</td>' +
+        '<td><button class="go" data-start="' + esc(b.key) + '">进入</button></td></tr>';
+    }).join("");
+    Array.prototype.forEach.call(rows.querySelectorAll("[data-start]"), function (btn) {
+      btn.addEventListener("click", function (ev) { ev.stopPropagation(); openDrill(btn.getAttribute("data-start"), "seq"); });
+    });
+    Array.prototype.forEach.call(rows.querySelectorAll("tr.bank"), function (tr) {
+      tr.addEventListener("click", function () { openDrill(tr.getAttribute("data-bank"), "seq"); });
+    });
+    var mc = document.getElementById("mCount");
+    if (mc) mc.textContent = String(DATA.count || Q.length);
+    var mb = document.getElementById("mBanks");
+    if (mb) mb.textContent = String(list.filter(function (x) { return !x.custom; }).length);
+  }
+  function tierTxt() { return ""; }
+
+  /* ---------- 做题台 ---------- */
+  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all" };
+
+  function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
+
+  function buildItems(bank, mode) {
+    var all = [];
+    if (bank === "all") {
+      all = Q.slice();
+      store.custom.forEach(function (cb) { all = all.concat(cb.questions); });
+    } else {
+      var custom = store.custom.filter(function (c) { return c.key === bank; })[0];
+      all = custom ? custom.questions.slice() : Q.filter(function (q) { return q.b === bank; });
+    }
+    if (mode === "wrong") {
+      var ids = store.wrong.slice();
+      all = all.filter(function (q) { return ids.indexOf(q.id) > -1; });
+    }
+    if (mode === "hard") {
+      all = all.filter(function (q) { return q.tier === "y" || q.tier === "r"; });
+    }
+    if (mode === "rand") {
+      for (var i = all.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = all[i]; all[i] = all[j]; all[j] = t;
+      }
+    }
+    return all;
+  }
+
+  function openDrill(bank, mode) {
+    var st = document.getElementById("stage");
+    if (!st) return;
+    S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false;
+    S.items = buildItems(bank, mode);
+    st.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("stageBank").textContent =
+      bank === "all" ? "全部四库" : (bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库";
+    renderAll();
+  }
+  function closeDrill() {
+    document.getElementById("stage").hidden = true;
+    document.body.style.overflow = "";
+    persist();
+  }
+
+  function renderAll() { renderQ(); renderSheet(); renderProgress(); }
+
+  function renderQ() {
+    var q = S.items[S.i];
+    var stem = document.getElementById("stem"), opts = document.getElementById("opts"),
+      meta = document.getElementById("qmeta"), fb = document.getElementById("fb");
+    if (!q) {
+      meta.innerHTML = "";
+      stem.textContent = "这个筛选下没有题目。";
+      opts.innerHTML = "";
+      fb.hidden = true;
+      return;
+    }
+    var tier = TIER[q.tier] || { t: "未分档", d: "" };
+    meta.innerHTML = '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
+      '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
+      '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
+      '<span>' + esc(q.topic || "未归类") + '</span>' +
+      '<span class="mono" style="margin-left:auto">#' + q.id + '</span>';
+    stem.className = "stem" + (S.ghosted ? " ghost" : "");
+    stem.innerHTML = markWords(esc(q.q));
+    var rec = store.ans[q.id];
+    opts.innerHTML = q.o.map(function (txt, i) {
+      var sel = rec && rec.p.indexOf(LETTERS[i]) > -1;
+      var cls = "opt" + (sel ? " sel" : "");
+      if (rec) {
+        var isRight = (q.a || []).indexOf(LETTERS[i]) > -1;
+        if (isRight) cls += " right";
+        else if (sel) cls += " wrong";
+      }
+      return '<button class="' + cls + '" data-opt="' + i + '"><span class="l">' + LETTERS[i] + '</span><span>' + esc(txt) + '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function (b) {
+      b.addEventListener("click", function () { pick(parseInt(b.getAttribute("data-opt"), 10)); });
+    });
+    var markBtn = document.getElementById("markBtn");
+    markBtn.textContent = store.mark.indexOf(q.id) > -1 ? "已标记 ×" : "标记本题";
+    document.getElementById("submitBtn").textContent = rec ? "已提交" : "提交答案";
+    document.getElementById("submitBtn").disabled = !!rec;
+    document.getElementById("ghostBtn").textContent = S.ghosted ? "还原题干" : "遮题回忆";
+    if (rec) renderFb(q, rec); else fb.hidden = true;
+  }
+
+  function renderFb(q, rec) {
+    var fb = document.getElementById("fb");
+    fb.hidden = false;
+    var ok = rec.ok;
+    var right = (q.a || []).slice().sort().join("、");
+    var cached = store.cache[q.id];
+    var trap = cached && cached.trap ? cached.trap : defaultTrap(q, rec);
+    var why = cached && cached.why ? cached.why : "";
+    var anchor = cached && cached.anchor ? cached.anchor : defaultAnchor(q);
+    var aiReady = !!lmApi();
+    fb.innerHTML =
+      '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") +
+      '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">正确答案 ' + right + '</span></div>' +
+      '<div class="ansbox">正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
+      '<div class="expl"><span class="lab">考点</span>' + esc(q.topic || "未归类") + ' · ' + (TIER[q.tier] || { t: "未分档" }).t +
+      (why ? '<dl><dt>因</dt><dd>' + esc(why) + '</dd></dl>' : '') +
+      '<dl><dt>错因</dt><dd>' + esc(trap) + '</dd></dl>' +
+      '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
+      (aiReady ? '<button class="btn-line ai-btn" id="aiGen">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
+      '</div>';
+    var g = document.getElementById("aiGen");
+    if (g) g.addEventListener("click", function () { aiExplain(q, g); });
+  }
+
+  function defaultTrap(q, rec) {
+    var miss = (q.a || []).filter(function (l) { return rec.p.indexOf(l) === -1; });
+    if (q.t === "m") {
+      return "多选失分几乎都在漏选：本题正确答案共 " + (q.a || []).length + " 项" +
+        (miss.length ? "，你漏了 " + miss.join("、") : "，你多选了不该选的项") + "。";
+    }
+    if (q.t === "j") {
+      return "判断题先看绝对化表述：出现「一定 / 必须 / 全部 / 无法 / 只能」时先按错处理，再找例外。";
+    }
+    return "单选错在近邻概念：本考点里几个术语容易被互换，题干问的是「不属于 / 最 / 直接」哪一个，先圈住这三个词。";
+  }
+  function defaultAnchor(q) {
+    var kw = pickKeyword(q.q);
+    var a = ansText(q) || ("选项 " + fmtAns(q));
+    if (!kw) return "把答案「" + a + "」和题干里的限定词绑成一幅画面，下次见到同一个限定词就想起它。";
+    return "把「" + kw + "」和「" + a + "」绑成一幅画面：看到 " + kw + "，画面直接落到这个答案上。";
+  }
+  function pickKeyword(text) {
+    for (var i = 0; i < KWS.length; i++) {
+      if (text.indexOf(KWS[i]) > -1) return KWS[i];
+    }
+    return "";
+  }
+
+  function pick(i) {
+    var q = S.items[S.i];
+    if (!q || store.ans[q.id]) return;
+    var L = LETTERS[i];
+    var rec = store.ans[q.id] || { p: [], ok: false };
+    if (q.t === "m") {
+      var at = rec.p.indexOf(L);
+      if (at > -1) rec.p.splice(at, 1); else rec.p.push(L);
+    } else {
+      rec.p = [L];
+    }
+    store.ans[q.id] = rec;
+    renderQ();
+  }
+
+  function submit() {
+    var q = S.items[S.i];
+    if (!q || store.ans[q.id]) return;
+    var rec = store.ans[q.id] || { p: [] };
+    if (!rec.p.length) { flashNav("先选一个选项"); return; }
+    var right = (q.a || []).slice().sort().join(",");
+    var mine = rec.p.slice().sort().join(",");
+    rec.ok = right === mine;
+    store.ans[q.id] = rec;
+    if (!rec.ok && store.wrong.indexOf(q.id) === -1) store.wrong.push(q.id);
+    if (rec.ok) {
+      var wi = store.wrong.indexOf(q.id);
+      if (wi > -1) store.wrong.splice(wi, 1);
+    }
+    persist();
+    renderQ(); renderSheet();
+  }
+
+  function renderSheet() {
+    var sheet = document.getElementById("sheet");
+    var cells = S.items.map(function (q, i) {
+      var rec = store.ans[q.id];
+      var cls = "cell";
+      if (rec) cls += rec.ok ? " ok" : " no";
+      if (i === S.i) cls += " cur";
+      if (store.mark.indexOf(q.id) > -1) cls += " mk";
+      return '<button class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+    }).join("");
+    sheet.innerHTML = cells;
+    Array.prototype.forEach.call(sheet.querySelectorAll("[data-jump]"), function (b) {
+      b.addEventListener("click", function () { S.i = parseInt(b.getAttribute("data-jump"), 10); S.ghosted = false; renderQ(); renderSheet(); renderProgress(); });
+    });
+  }
+
+  function renderProgress() {
+    var done = S.items.filter(function (q) { return store.ans[q.id]; }).length;
+    var okN = S.items.filter(function (q) { var r = store.ans[q.id]; return r && r.ok; }).length;
+    document.getElementById("stageProg").textContent = (S.i + 1) + " / " + S.items.length + " · 已答 " + done + " · 对 " + okN;
+    document.getElementById("sheetStat").textContent = done + "/" + S.items.length;
+  }
+
+  function flashNav(msg) {
+    var tip = document.getElementById("navTip");
+    if (!tip) return;
+    tip.textContent = msg;
+    setTimeout(function () { tip.textContent = ""; }, 2200);
+  }
+
+  function go(d) {
+    if (!S.items.length) return;
+    S.i = (S.i + d + S.items.length) % S.items.length;
+    S.ghosted = false;
+    renderQ(); renderSheet(); renderProgress();
+  }
+  /* ---------- 本机模型 ---------- */
+  function lmApi() {
+    return window.LanguageModel || (window.ai && window.ai.languageModel) || null;
+  }
+  function lmState() {
+    var api = lmApi();
+    if (!api) return Promise.resolve("absent");
+    if (typeof api.availability === "function") {
+      try { return Promise.resolve(api.availability()).catch(function () { return "unknown"; }); }
+      catch (e) { return Promise.resolve("unknown"); }
+    }
+    return Promise.resolve("unknown");
+  }
+  function setAiBadge(state) {
+    var dot = document.getElementById("aiDot"), tx = document.getElementById("aiText");
+    if (!dot || !tx) return;
+    var map = {
+      available: ["on", "本机模型可用"],
+      readily: ["on", "本机模型可用"],
+      downloadable: ["warn", "本机模型待下载"],
+      downloading: ["warn", "本机模型下载中"],
+      after_download: ["warn", "本机模型待下载"],
+      unavailable: ["off", "本机模型不可用"],
+      absent: ["off", "无本机模型"],
+      unknown: ["warn", "本机模型未就绪"]
+    };
+    var item = map[state] || map.unknown;
+    dot.className = "ai-dot " + item[0];
+    tx.textContent = item[1];
+    var st = document.getElementById("stLM");
+    if (st) st.textContent = item[1];
+  }
+
+  function parseLoose(out) {
+    var s = String(out || "");
+    var a = s.indexOf("{"), b = s.lastIndexOf("}");
+    if (a > -1 && b > a) {
+      try { return JSON.parse(s.slice(a, b + 1)); } catch (e) {}
+    }
+    return { why: s.slice(0, 120), trap: "", anchor: "" };
+  }
+
+  function aiExplain(q, btn) {
+    var api = lmApi();
+    if (!api) return;
+    btn.disabled = true;
+    var back = btn.textContent;
+    btn.textContent = "生成中…";
+    var opts = q.o.map(function (t, i) { return LETTERS[i] + ". " + t; }).join("\n");
+    var prompt = "你是华为 ICT 认证备考助教。只输出严格 JSON，不要解释与代码块：\n" +
+      "{\"why\":\"答案为什么是它，40 字内\",\"trap\":\"最可能的错因，30 字内\",\"anchor\":\"一句视觉联想，把考点词与答案绑成画面，30 字内\"}\n\n" +
+      "题型：" + (TYPE[q.t] || "单选") + "\n题干：" + q.q + "\n选项：\n" + opts + "\n正确答案：" + fmtAns(q);
+    var create = function () {
+      return api.create ? api.create({ temperature: 0.2 }) : api.createSession();
+    };
+    Promise.resolve(create()).then(function (sess) {
+      return sess.prompt(prompt).then(function (out) {
+        if (sess.destroy) { try { sess.destroy(); } catch (e) {} }
+        return out;
+      });
+    }).then(function (out) {
+      var o = parseLoose(out);
+      store.cache[q.id] = {
+        why: String(o.why || "").slice(0, 160),
+        trap: String(o.trap || "").slice(0, 160),
+        anchor: String(o.anchor || "").slice(0, 160)
+      };
+      persist();
+      renderQ();
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = "生成失败，点此重试";
+      setTimeout(function () { btn.textContent = back; }, 2400);
+    });
+  }
+
+  /* ---------- 导入解析 ---------- */
+  var parsed = [];
+  var parsedName = "";
+
+  function msg(t) {
+    var el = document.getElementById("parseMsg");
+    if (el) el.textContent = t;
+  }
+
+  function splitCsvLine(line) {
+    var out = [], cur = "", q = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (c === '"') { q = !q; continue; }
+      if (c === "," && !q) { out.push(cur); cur = ""; continue; }
+      cur += c;
+    }
+    out.push(cur);
+    return out.map(function (s) { return s.trim(); });
+  }
+
+  function normalizeType(q) {
+    if (q.t) return q.t;
+    if (q.o && q.o.length === 2 && /正确|对/.test(q.o[0]) && /错误|错/.test(q.o[1])) return "j";
+    if ((q.a || []).length > 1) return "m";
+    return "s";
+  }
+
+  function parseCsv(text) {
+    var lines = text.split(/\r?\n/).filter(function (l) { return l.trim(); });
+    if (lines.length < 2) return [];
+    var head = splitCsvLine(lines[0]);
+    var iQ = head.findIndex(function (h) { return /题干|题目|question/i.test(h); });
+    var iO = head.findIndex(function (h) { return /选项|options/i.test(h); });
+    var iA = head.findIndex(function (h) { return /答案|answer/i.test(h); });
+    var iE = head.findIndex(function (h) { return /解析|explain|analysis/i.test(h); });
+    if (iQ < 0 || iA < 0) return [];
+    return lines.slice(1).map(function (line, k) {
+      var c = splitCsvLine(line);
+      var raw = (iO > -1 ? c[iO] : "") || "";
+      var opts = raw.split(/[|｜]/).map(function (s) { return s.replace(/^\s*[A-F][\.、)．]\s*/, "").trim(); }).filter(Boolean);
+      var ans = ((c[iA] || "").match(/[A-F]/g) || []);
+      return {
+        id: 900000 + k,
+        b: "local",
+        bn: parsedName || "本地导入",
+        no: k + 1,
+        t: opts.length === 2 && /正确|对/.test(opts[0]) ? "j" : (ans.length > 1 ? "m" : "s"),
+        q: c[iQ] || "",
+        o: opts,
+        a: ans,
+        topic: "本地导入",
+        tier: "g",
+        explain: iE > -1 ? c[iE] : ""
+      };
+    }).filter(function (x) { return x.q && x.o.length; });
+  }
+
+  function parsePlain(text) {
+    var blocks = text.split(/\n(?=\s*(?:(?:第\s*)?\d{1,3}\s*[\.、)）]|第\s*\d{1,3}\s*题))/);
+    var out = [];
+    blocks.forEach(function (blk, k) {
+      var lines = blk.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      if (!lines.length) return;
+      var stem = lines[0].replace(/^\s*(?:第\s*)?\d{1,3}\s*[\.、)）]\s*/, "").replace(/^第\s*\d{1,3}\s*题\s*/, "");
+      var opts = [], ans = [], expl = "";
+      lines.slice(1).forEach(function (l) {
+        var m = l.match(/^([A-F])\s*[\.、)．:：]\s*(.+)$/);
+        if (m) { opts.push(m[2].trim()); return; }
+        var am = l.match(/^(?:正确答案|答案|answer)\s*[:：]?\s*([A-F][A-F、,，\s]*)$/i);
+        if (am) { ans = (am[1].match(/[A-F]/g) || []); return; }
+        var em = l.match(/^(?:解析|错因|explain)\s*[:：]\s*(.+)$/i);
+        if (em) expl = em[1].trim();
+      });
+      if (!stem || !opts.length) return;
+      out.push({
+        id: 900000 + k,
+        b: "local",
+        bn: parsedName || "本地导入",
+        no: k + 1,
+        t: opts.length === 2 && /正确|对/.test(opts[0]) ? "j" : (ans.length > 1 ? "m" : "s"),
+        q: stem,
+        o: opts,
+        a: ans,
+        topic: "本地导入",
+        tier: "g",
+        explain: expl
+      });
+    });
+    return out.filter(function (x) { return x.q; });
+  }
+
+  function parseAny(text) {
+    var t = text.trim();
+    if (!t) return [];
+    if (t[0] === "[" || t[0] === "{") {
+      try {
+        var j = JSON.parse(t);
+        var arr = Array.isArray(j) ? j : (j.questions || []);
+        return arr.map(function (x, k) {
+          var opts = x.o || x.options || [];
+          return {
+            id: 900000 + k, b: "local", bn: parsedName || "本地导入", no: k + 1,
+            t: normalizeType({ t: x.t, o: opts, a: x.a || x.answer || [] }),
+            q: x.q || x.question || x.stem || "",
+            o: opts.map(function (s) { return String(s).replace(/^\s*[A-F][\.、)．]\s*/, ""); }),
+            a: String(x.a || x.answer || "").match(/[A-F]/g) || [],
+            topic: "本地导入", tier: "g", explain: x.explain || ""
+          };
+        }).filter(function (x) { return x.q && x.o.length; });
+      } catch (e) { return []; }
+    }
+    var csv = parseCsv(t);
+    if (csv.length) return csv;
+    return parsePlain(t);
+  }
+
+  function renderPreview() {
+    var wrap = document.getElementById("pvWrap");
+    if (!wrap) return;
+    if (!parsed.length) { wrap.innerHTML = '<div class="empty">没有解析出题目，换个格式再试</div>'; return; }
+    wrap.innerHTML = '<table><thead><tr><th>#</th><th>题干</th><th>答案</th><th>题型</th></tr></thead><tbody>' +
+      parsed.slice(0, 8).map(function (q, i) {
+        return '<tr><td class="mono">' + (i + 1) + '</td><td class="cut">' + esc(q.q) + '</td><td class="mono">' +
+          (q.a.join("、") || "—") + '</td><td>' + (TYPE[q.t] || "单选") + '</td></tr>';
+      }).join("") + '</tbody></table>' +
+      (parsed.length > 8 ? '<div class="empty">共 ' + parsed.length + ' 题，前 8 题预览</div>' : "");
+    document.getElementById("saveBankBtn").disabled = false;
+  }
+
+  function readFile(file) {
+    parsedName = file.name.replace(/\.[^.]+$/, "");
+    if (/^image\//.test(file.type)) { ocrImage(file); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      document.getElementById("rawText").value = String(fr.result || "").slice(0, 200000);
+      msg("已读取 " + file.name + "，点解析");
+    };
+    fr.readAsText(file, "utf-8");
+  }
+
+  function ocrImage(file) {
+    if (!("TextDetector" in window)) {
+      msg("本机浏览器没有本地 OCR，请把图片里的文字复制出来粘贴到左侧");
+      return;
+    }
+    msg("本机 OCR 识别中…");
+    createImageBitmap(file).then(function (bmp) {
+      var d = new window.TextDetector();
+      return d.detect(bmp).then(function (blocks) {
+        var text = blocks.map(function (b) { return b.rawValue; }).join("\n");
+        document.getElementById("rawText").value = text;
+        msg("OCR 完成，识别 " + blocks.length + " 段文字，点解析");
+      });
+    }).catch(function () { msg("OCR 失败，请改用粘贴文字"); });
+  }
+
+  /* ---------- 事件 ---------- */
+  function on(id, ev, fn) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener(ev, fn);
+  }
+
+  function markModes() {
+    Array.prototype.forEach.call(document.querySelectorAll(".modes .chip"), function (c) {
+      c.classList.toggle("on", c.getAttribute("data-mode") === S.mode);
+    });
+  }
+
+  on("startMain", "click", function () { openDrill("hcia", "seq"); });
+  on("startHard", "click", function () { openDrill("hcia", "hard"); });
+  on("closeStage", "click", closeDrill);
+  on("prevBtn", "click", function () { go(-1); });
+  on("nextBtn", "click", function () { go(1); });
+  on("submitBtn", "click", submit);
+  on("ghostBtn", "click", function () {
+    S.ghosted = !S.ghosted;
+    document.getElementById("ghostBtn").textContent = S.ghosted ? "还原题干" : "遮题回忆";
+    document.getElementById("stem").className = "stem" + (S.ghosted ? " ghost" : "");
+    if (S.ghosted) setTimeout(function () {
+      if (S.ghosted) {
+        var s = document.getElementById("stem");
+        if (s) s.classList.add("ghost");
+      }
+    }, 260);
+  });
+  on("markBtn", "click", function () {
+    var q = S.items[S.i];
+    if (!q) return;
+    var i = store.mark.indexOf(q.id);
+    if (i > -1) store.mark.splice(i, 1); else store.mark.push(q.id);
+    persist(); renderQ(); renderSheet();
+  });
+  on("resetBtn", "click", function () {
+    if (!window.confirm("清空本机的做题记录、错题和标记？导入的自建题库保留。")) return;
+    store.wrong = []; store.mark = []; store.ans = {}; store.cache = {};
+    persist(); renderAll();
+  });
+  on("exportBtn", "click", function () {
+    var list = Q.filter(function (q) { return store.wrong.indexOf(q.id) > -1; });
+    if (!list.length) { flashNav("还没有错题"); return; }
+    var blob = new Blob([JSON.stringify(list, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "wrong-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".modes .chip"), function (c) {
+    c.addEventListener("click", function () {
+      openDrill(S.bank, c.getAttribute("data-mode"));
+      markModes();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".side-filters .chip"), function (c) {
+    c.addEventListener("click", function () {
+      var f = c.getAttribute("data-filter");
+      Array.prototype.forEach.call(document.querySelectorAll(".side-filters .chip"), function (x) { x.classList.remove("on"); });
+      c.classList.add("on");
+      for (var i = 0; i < S.items.length; i++) {
+        var q = S.items[i], rec = store.ans[q.id];
+        var hit = f === "all" ||
+          (f === "undo" && !rec) ||
+          (f === "wrong" && rec && !rec.ok) ||
+          (f === "mark" && store.mark.indexOf(q.id) > -1);
+        if (hit) { S.i = i; S.ghosted = false; renderQ(); renderSheet(); renderProgress(); return; }
+      }
+      flashNav("没有符合筛选的题");
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "TEXTAREA" || tag === "INPUT") return;
+    if (document.getElementById("stage").hidden) return;
+    if (e.key === " ") { e.preventDefault(); document.getElementById("ghostBtn").click(); }
+    if (e.key === "ArrowRight") go(1);
+    if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "Escape") closeDrill();
+    if (e.key === "Enter") submit();
+  });
+
+  /* 导入 */
+  var dropZone = document.getElementById("dropZone"), fileInput = document.getElementById("fileInput");
+  if (dropZone && fileInput) {
+    dropZone.addEventListener("click", function () { fileInput.click(); });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      dropZone.addEventListener(ev, function (e) { e.preventDefault(); dropZone.classList.add("hot"); });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      dropZone.addEventListener(ev, function (e) { e.preventDefault(); dropZone.classList.remove("hot"); });
+    });
+    dropZone.addEventListener("drop", function (e) {
+      var f = e.dataTransfer.files[0];
+      if (f) readFile(f);
+    });
+    fileInput.addEventListener("change", function () {
+      if (fileInput.files[0]) readFile(fileInput.files[0]);
+    });
+  }
+
+  on("parseBtn", "click", function () {
+    var text = document.getElementById("rawText").value;
+    parsed = parseAny(text);
+    if (!parsed.length) { msg("没解析出题目：检查是否带「1. 题干 / A. 选项 / 答案：X」结构"); renderPreview(); return; }
+    var noAns = parsed.filter(function (q) { return !q.a.length; }).length;
+    msg("解析出 " + parsed.length + " 题" + (noAns ? "，其中 " + noAns + " 题缺答案" : "，答案齐全"));
+    renderPreview();
+  });
+
+  on("aiParseBtn", "click", function () {
+    var api = lmApi();
+    if (!api) { msg("本机没有可用语言模型，先用规则解析"); return; }
+    var text = document.getElementById("rawText").value.trim();
+    if (!text) { msg("先粘贴或拖入资料"); return; }
+    msg("本机模型整理中…");
+    var prompt = "把下面这份题库资料整理成 JSON 数组，每项形如 " +
+      "{\"q\":\"题干\",\"o\":[\"选项A\",\"选项B\"],\"a\":\"A\",\"t\":\"s\"}。" +
+      "题型 t 取值 s=单选、m=多选、j=判断；只输出 JSON 数组，不要解释。原始资料：\n" + text.slice(0, 3000);
+    Promise.resolve(api.create ? api.create({ temperature: 0.1 }) : api.createSession()).then(function (sess) {
+      return sess.prompt(prompt).then(function (out) {
+        if (sess.destroy) { try { sess.destroy(); } catch (e) {} }
+        return out;
+      });
+    }).then(function (out) {
+      parsed = parseAny(String(out));
+      if (!parsed.length) { msg("模型输出没能转成题目，换段资料再试"); return; }
+      msg("本机模型整理出 " + parsed.length + " 题");
+      renderPreview();
+    }).catch(function () { msg("本机模型调用失败"); });
+  });
+
+  on("saveBankBtn", "click", function () {
+    if (!parsed.length) return;
+    var ts = Date.now();
+    var key = "local-" + ts;
+    var name = (parsedName || "本地导入") + " · " + new Date().toLocaleDateString("zh-CN");
+    var qs = parsed.map(function (q, k) {
+      var copy = {};
+      Object.keys(q).forEach(function (k2) { copy[k2] = q[k2]; });
+      copy.id = 800000 + (ts % 100000) * 100 + k;
+      copy.b = key;
+      copy.bn = name;
+      return copy;
+    });
+    store.custom.push({ key: key, name: name, questions: qs });
+    persist();
+    renderBanks();
+    msg("已存入本机：" + name + "（" + qs.length + " 题）");
+    parsed = [];
+    parsedName = "";
+  });
+
+  /* 初始化 */
+  renderBanks();
+  lmState().then(setAiBadge);
+  var ocrSt = document.getElementById("stOCR");
+  if (ocrSt) ocrSt.textContent = ("TextDetector" in window) ? "可用" : "不可用";
+  var lsSt = document.getElementById("stLS");
+  if (lsSt) {
+    try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); lsSt.textContent = "可用"; }
+    catch (e) { lsSt.textContent = "被禁用"; }
+  }
+  document.querySelectorAll(".modes .chip.on").forEach(function (c) { S.mode = c.getAttribute("data-mode"); });
+
+})();
