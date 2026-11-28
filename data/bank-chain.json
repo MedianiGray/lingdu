@@ -1,0 +1,18 @@
+{
+  "id": "chain",
+  "name": "华为人工智能技术链与实践",
+  "subtitle": "3+1 微认证配套题库（微认证一）",
+  "source": "exam.gxfanlian.com",
+  "source_updated": "2026-11-18",
+  "indexed_on": "2026-11-27",
+  "count": 82,
+  "types": { "single": 31, "multi": 16, "judge": 35, "sort": 0, "blank": 0 },
+  "levels": null,
+  "topics": [],
+  "findings": [
+    "判断题占比近半，考点集中在技术链路各环节的职能归属。",
+    "与主体题库存在少量题干重复，属同一命题口径下的复用。"
+  ],
+  "publish": "metadata-only",
+  "license_note": "仅收录元数据，不含题目原文。"
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "四套 AI 方向题库合计 544 题",
+  "count": 544,
+  "method": "按题干关键词聚类，同一题只归一组；规则迭代三轮，把 RAG / Agent 规则前置，避免“维度”“智能”等宽泛词误命中。",
+  "levels": {
+    "must": { "label": "必背", "count": 234, "note": "事实、命名、参数类，记错即错，覆盖顺序最高" },
+    "mixed": { "label": "易混", "count": 216, "note": "辨析型，靠成对对照记忆" },
+    "common": { "label": "靠常识", "count": 94, "note": "场景判断型，通读即可，不必反复" }
+  },
+  "topics": [
+    { "name": "深度学习基础", "count": 62, "level": "mixed" },
+    { "name": "Agent 与智能体", "count": 60, "level": "mixed" },
+    { "name": "其他杂题", "count": 57, "level": "mixed" },
+    { "name": "大模型技术", "count": 53, "level": "must" },
+    { "name": "芯片与算力", "count": 51, "level": "must" },
+    { "name": "框架与工具", "count": 49, "level": "must" },
+    { "name": "机器学习基础", "count": 45, "level": "mixed" },
+    { "name": "RAG 与检索", "count": 38, "level": "mixed" },
+    { "name": "张量与计算图", "count": 25, "level": "must" },
+    { "name": "智算与算力形态", "count": 20, "level": "must" },
+    { "name": "基础概念与生态", "count": 14, "level": "must" },
+    { "name": "华为云与生态", "count": 13, "level": "must" },
+    { "name": "语音与文本", "count": 11, "level": "mixed" },
+    { "name": "开发流程与部署", "count": 11, "level": "must" },
+    { "name": "模型压缩与优化", "count": 10, "level": "must" },
+    { "name": "视觉与图像", "count": 6, "level": "mixed" },
+    { "name": "行业场景", "count": 6, "level": "mixed" },
+    { "name": "数据与处理", "count": 6, "level": "mixed" },
+    { "name": "知识图谱与多模态", "count": 5, "level": "mixed" },
+    { "name": "评估与指标", "count": 2, "level": "must" }
+  ],
+  "keyword_rank": [
+    { "word": "Agent", "count": 45 },
+    { "word": "RAG", "count": 38 },
+    { "word": "MindSpore", "count": 29 },
+    { "word": "DeepSeek", "count": 29 },
+    { "word": "大模型", "count": 21 },
+    { "word": "推理", "count": 19 },
+    { "word": "特征", "count": 18 },
+    { "word": "梯度", "count": 13 },
+    { "word": "卷积", "count": 11 },
+    { "word": "损失函数", "count": 6 },
+    { "word": "过拟合", "count": 6 },
+    { "word": "PyTorch", "count": 5 },
+    { "word": "反向传播", "count": 5 },
+    { "word": "知识图谱", "count": 4 },
+    { "word": "TensorFlow", "count": 3 }
+  ],
+  "note": "分档只统计题量，不含题目原文；同一题重复出现按一条计。"
+}

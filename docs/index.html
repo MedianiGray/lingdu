@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>题库工坊 · 开源题库集与统一做题模型</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E5A46'/%3E%3Cpath d='M9 9h14M9 15h14M9 21h9' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#101820; --ink-2:#38434F; --ink-3:#6C7784;
+  --line:#E2E6E9; --line-2:#EFF2F4;
+  --bg:#F6F7F5; --card:#FFFFFF;
+  --brand:#0E5A46; --brand-2:#0B4636; --brand-soft:#E7F1EC;
+  --ok:#1B8A5A; --ok-soft:#E6F4EC;
+  --warn:#A9761A; --warn-soft:#FBF1DC;
+  --bad:#B03F2C; --bad-soft:#FBE9E5;
+  --radius:10px;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;
+  --mono:"Cascadia Mono","Consolas","SF Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;font-variant-numeric:tabular-nums}
+img,svg{display:block}
+a{color:var(--brand);text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.muted{color:var(--ink-3)}
+.mono{font-family:var(--mono)}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:18px;height:60px;max-width:1180px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:26px;height:26px;border-radius:6px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand-name{font-size:15px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.brand-en{font-size:11px;color:var(--ink-3);letter-spacing:.14em;white-space:nowrap}
+.nav{display:none;gap:4px;margin-left:14px}
+.nav a{padding:7px 11px;border-radius:7px;font-size:14px;color:var(--ink-2)}
+.nav a:hover{background:var(--line-2);color:var(--ink)}
+.topbar-act{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 15px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{border-color:#C9D1D6;background:#FAFBFB}
+.btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:var(--line-2);color:var(--ink)}
+.btn-sm{min-height:34px;padding:0 11px;font-size:13px}
+
+/* Hero */
+.hero{padding:52px 0 44px}
+.hero-grid{display:grid;gap:34px}
+.hero h1{font-size:clamp(30px,5.2vw,50px);letter-spacing:-.025em}
+.hero h1 .accent{color:var(--brand)}
+.hero-lead{margin-top:16px;max-width:34em;color:var(--ink-2);font-size:15.5px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.ledger{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 14px}
+.ledger-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ledger-head h3{font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:.04em}
+.ledger-tag{font-size:11px;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.ledger-row{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.ledger-row:last-child{border-bottom:0}
+.ledger-k{color:var(--ink-2);white-space:nowrap}
+.ledger-dots{flex:1;border-bottom:1px dotted #CFD7DC;transform:translateY(-4px)}
+.ledger-v{font-weight:700;letter-spacing:-.01em}
+.ledger-v small{font-weight:400;color:var(--ink-3);font-size:12px;margin-left:3px}
+
+/* 通用区块 */
+.section{padding:44px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:8px}
+h2{font-size:clamp(22px,3.2vw,28px)}
+.section-note{margin-top:10px;color:var(--ink-2);font-size:15px;max-width:46em}
+.count{font-size:13px;color:var(--ink-3);white-space:nowrap}
+
+/* 题库卡 */
+.banks{display:grid;gap:14px;margin-top:26px;grid-template-columns:1fr}
+.bank{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px}
+.bank:hover{border-color:#C4CFD5}
+.bank.first{border-top:3px solid var(--brand);padding-top:16px}
+.bank-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.bank-name{font-size:15px;font-weight:700;line-height:1.4}
+.bank-sub{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.badge{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;background:#fff}
+.badge.ok{color:var(--brand);border-color:#BFD9CE;background:var(--brand-soft)}
+.badge.wait{color:var(--ink-3);border-style:dashed}
+.type-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:10px 0}
+.type-cell{display:flex;flex-direction:column;gap:2px}
+.type-cell b{font-size:17px;line-height:1.2}
+.type-cell span{font-size:11.5px;color:var(--ink-3)}
+.bar{display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--line-2)}
+.bar i{display:block;height:100%}
+.bar-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--ink-3);margin-top:7px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.d-must{background:#0E5A46}.d-mix{background:#8C9AA5}.d-common{background:#CBD3D8}
+.bank-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.bank-meta{font-size:12px;color:var(--ink-3)}
+.bank-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* 规范 */
+.rules-grid{display:grid;gap:20px;margin-top:26px}
+.rule-list{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.rule{display:flex;gap:10px;align-items:flex-start}
+.rule svg{flex:none;margin-top:3px}
+.rule h4{margin:0 0 2px;font-size:14px}
+.rule p{font-size:13.5px;color:var(--ink-2)}
+.code{background:#0F1A17;border-radius:var(--radius);padding:16px;overflow:auto}
+.code pre{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.65;color:#D6E4DE}
+.code .k{color:#8FD3B6}.code .s{color:#E7C68A}.code .c{color:#7E9189}
+
+/* 路线图 */
+.road{margin-top:26px;display:grid;gap:0}
+.road-item{display:grid;grid-template-columns:64px 22px minmax(0,1fr);gap:0 12px;padding-bottom:22px}
+.road-time{font-size:12.5px;color:var(--ink-3);padding-top:1px;text-align:right}
+.road-axis{position:relative;display:flex;justify-content:center}
+.road-axis::before{content:"";position:absolute;top:12px;bottom:-14px;width:1px;background:var(--line);left:50%}
+.road-item:last-child .road-axis::before{display:none}
+.road-dot{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--brand);margin-top:4px;position:relative;z-index:1}
+.road-item.done .road-dot{background:var(--brand)}
+.road-body h4{margin:0;font-size:14.5px}
+.road-body p{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+
+/* 做题区 */
+.drill{background:var(--card);border-top:1px solid var(--line);padding:0}
+.drill-bar{position:sticky;top:60px;z-index:15;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.drill-bar-in{display:flex;align-items:center;gap:8px;max-width:1180px;margin:0 auto;padding:10px 20px;flex-wrap:wrap}
+.modes{display:flex;gap:2px;background:var(--line-2);border-radius:8px;padding:2px}
+.mode{border:0;background:transparent;font-family:inherit;font-size:13px;color:var(--ink-2);padding:6px 11px;border-radius:6px;cursor:pointer;min-height:32px}
+.mode[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,32,.08);font-weight:600}
+.progress{margin-left:auto;font-size:13px;color:var(--ink-3)}
+.drill-grid{display:grid;gap:22px;padding:26px 0 40px;grid-template-columns:minmax(0,1fr)}
+.qcard{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff}
+.qhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+.qno{font-weight:700;color:var(--ink);font-size:13px}
+.qtype{border:1px solid var(--line);border-radius:5px;padding:1px 7px;color:var(--ink-2);background:#fff}
+.lv{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 9px;font-size:11.5px}
+.lv.green{color:var(--ok);background:var(--ok-soft)}
+.lv.yellow{color:var(--warn);background:var(--warn-soft)}
+.lv.red{color:var(--bad);background:var(--bad-soft)}
+.qstem{font-size:17.5px;line-height:1.6;margin-top:14px;font-weight:600;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;font-family:inherit;font-size:15px;line-height:1.55;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 13px;cursor:pointer;min-height:44px}
+.opt:hover{border-color:#C2CDD3;background:#FBFCFC}
+.opt .key{flex:none;width:22px;height:22px;border-radius:5px;border:1px solid #CFD7DC;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#fff;margin-top:1px}
+.opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.opt[aria-pressed="true"] .key{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .key{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.qact{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:12.5px;color:var(--ink-3)}
+.feedback{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.verdict{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px}
+.verdict.y{color:var(--ok)}.verdict.n{color:var(--bad)}
+.ansline{font-size:14.5px;margin-top:9px}
+.ansline b{color:var(--brand)}
+.why{margin-top:12px;font-size:14.5px;color:var(--ink-2)}
+.why strong{color:var(--ink)}
+.trap{margin-top:10px;font-size:13.5px;color:var(--bad);background:var(--bad-soft);border-radius:7px;padding:10px 12px}
+.sheet{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#fff;align-self:start}
+.sheet h4{margin:0 0 10px;font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between}
+.sheet-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cell{aspect-ratio:1/1;border:1px solid var(--line);border-radius:6px;background:#fff;font-family:inherit;font-size:12.5px;color:var(--ink-2);cursor:pointer;min-height:34px}
+.cell:hover{border-color:#BFCAD0}
+.cell.ok{background:var(--ok-soft);border-color:#B9DDC9;color:var(--ok);font-weight:700}
+.cell.no{background:var(--bad-soft);border-color:#EBC5BC;color:var(--bad);font-weight:700}
+.cell.cur{outline:2px solid var(--brand);outline-offset:1px}
+.sheet-foot{margin-top:14px;font-size:12.5px;color:var(--ink-3);display:flex;flex-direction:column;gap:4px}
+.sheet-foot b{color:var(--ink)}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:36px 22px;text-align:center;color:var(--ink-2);font-size:14.5px}
+.empty .btn{margin-top:16px}
+
+/* Footer */
+.foot{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13px;color:var(--ink-3)}
+.foot-in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:#101820;color:#fff;font-size:13.5px;padding:11px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:40;max-width:min(86vw,520px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:700px){
+  .banks{grid-template-columns:repeat(2,1fr)}
+  .rules-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .nav{display:flex}
+}
+@media (min-width:960px){
+  .hero-grid{grid-template-columns:1.25fr .85fr;align-items:center;gap:48px}
+  .banks{grid-template-columns:repeat(3,1fr)}
+  .drill-grid{grid-template-columns:minmax(0,1fr) 250px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="题库工坊首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">题库工坊</span>
+        <span class="brand-en">TIKU HUB</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#banks">题库索引</a>
+      <a href="#rules">收录规范</a>
+      <a href="#road">路线图</a>
+      <a href="#how">做题模型</a>
+    </nav>
+    <div class="topbar-act">
+      <button class="btn btn-sm" id="nav-drill">做题演示</button>
+      <a class="btn btn-sm btn-ghost" id="repo-link" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>把散落的题库，<br>收进一个<span class="accent">能做题的仓库</span></h1>
+        <p class="hero-lead">面向网络工程与云计算方向的开源题库集。每套题库只做三件事：结构索引、知识点分档、可检索的做题入口。统一 JSON 结构收录，统一做题模型呈现——完整题干、选项、正确答案、三色难度、错因解析。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#drill" id="hero-drill">进入做题演示</a>
+          <a class="btn" href="#rules">看收录规范</a>
+        </div>
+      </div>
+      <aside class="ledger" aria-label="仓库状态">
+        <div class="ledger-head">
+          <h3>仓库台账</h3>
+          <span class="ledger-tag">更新于 2026-11-28</span>
+        </div>
+        <div class="ledger-row"><span class="ledger-k">已收录题库</span><span class="ledger-dots"></span><span class="ledger-v">4 <small>套</small></span></div>
+        <div class="ledger-row"><span class="ledger-k">已建索引题目</span><span class="ledger-dots"></span><span class="ledger-v">544 <small>道</small></span></div>
+        <div class="ledger-row"><span class="ledger-k">知识点分组</span><span class="ledger-dots"></span><span class="ledger-v">20 <small>组</small></span></div>
+        <div class="ledger-row"><span class="ledger-k">原题公开量</span><span class="ledger-dots"></span><span class="ledger-v">0 <small>道 · 仅索引</small></span></div>
+        <div class="ledger-row"><span class="ledger-k">解析覆盖率</span><span class="ledger-dots"></span><span class="ledger-v">0 <small>平台未提供</small></span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 题库索引 ===== -->
+<section class="section" id="banks">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>题库索引</h2>
+      <span class="count">4 套已建索引 · 2 个待收录位</span>
+    </div>
+    <p class="section-note">第一例是 HCIA-AI 方向的四套题库：一套职业认证主体题库，三套 3+1 微认证配套题库。开源仓库只收元数据与结构索引，题目原文不入库——根因是来源平台明示版权归其所有、请勿外发共享。</p>
+
+    <div class="banks">
+      <article class="bank first">
+        <div class="bank-top">
+          <div>
+            <div class="bank-name">2026 AI 方向 · HCIA-AI</div>
+            <div class="bank-sub">华为认证 · 职业认证主体题库</div>
+          </div>
+          <span class="badge ok">首例</span>
+        </div>
+        <div class="type-row">
+          <div class="type-cell"><b>334</b><span>题量</span></div>
+          <div class="type-cell"><b>133</b><span>单选</span></div>
+          <div class="type-cell"><b>171</b><span>多选 / 判断</span></div>
+        </div>
+        <div>
+          <div class="bar" role="img" aria-label="三档分布：必背 234、易混 216、靠常识 94">
+            <i class="d-must" style="width:43%"></i><i style="width:39.7%;background:#8C9AA5"></i><i class="d-common" style="width:17.3%"></i>
+          </div>
+          <div class="bar-legend">
+            <span><i class="dot d-must"></i>必背 234</span>
+            <span><i class="dot d-mix"></i>易混 216</span>
+            <span><i class="dot d-common"></i>靠常识 94</span>
+          </div>
+        </div>
+        <div class="bank-foot">
+          <span class="bank-meta">20 组知识点 · 更新 2026-11-18</span>
+          <div class="bank-actions">
+            <button class="btn btn-sm" data-bank="hcia-ai">看结构</button>
+            <a class="btn btn-sm btn-primary" href="#drill">试做样本</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="bank">
+        <div class="bank-top">
+          <div>
+            <div class="bank-name">华为人工智能技术链与实践</div>
+            <div class="bank-sub">3+1 微认证配套题库</div>
+          </div>
+          <span class="badge ok">已建索引</span>
+        </div>
+        <div class="type-row">
+          <div class="type-cell"><b>82</b><span>题量</span></div>
+          <div class="type-cell"><b>31</b><span>单选</span></div>
+          <div class="type-cell"><b>51</b><span>多选 / 判断</span></div>
+        </div>
+        <div class="bank-foot">
+          <span class="bank-meta">微认证一 · 更新 2026-11-18</span>
+          <div class="bank-actions"><button class="btn btn-sm" data-bank="chain">看结构</button></div>
+        </div>
+      </article>
+
+      <article class="bank">
+        <div class="bank-top">
+          <div>
+            <div class="bank-name">基于 DeepSeek 和 RAG 构建智能</div>
+            <div class="bank-sub">3+1 微认证配套题库</div>
+          </div>
+          <span class="badge ok">已建索引</span>
+        </div>
+        <div class="type-row">
+          <div class="type-cell"><b>66</b><span>题量</span></div>
+          <div class="type-cell"><b>22</b><span>单选</span></div>
+          <div class="type-cell"><b>44</b><span>多选 / 判断</span></div>
+        </div>
+        <div class="bank-foot">
+          <span class="bank-meta">微认证二 · 更新 2026-11-18</span>
+          <div class="bank-actions"><button class="btn btn-sm" data-bank="rag">看结构</button></div>
+        </div>
+      </article>
+
+      <article class="bank">
+        <div class="bank-top">
+          <div>
+            <div class="bank-name">AIAgent 技术与应用实践</div>
+            <div class="bank-sub">3+1 微认证配套题库</div>
+          </div>
+          <span class="badge ok">已建索引</span>
+        </div>
+        <div class="type-row">
+          <div class="type-cell"><b>62</b><span>题量</span></div>
+          <div class="type-cell"><b>25</b><span>单选</span></div>
+          <div class="type-cell"><b>37</b><span>多选 / 判断</span></div>
+        </div>
+        <div class="bank-foot">
+          <span class="bank-meta">微认证三 · 更新 2026-11-18</span>
+          <div class="bank-actions"><button class="btn btn-sm" data-bank="agent">看结构</button></div>
+        </div>
+      </article>
+
+      <article class="bank">
+        <div class="bank-top">
+          <div>
+            <div class="bank-name">网络工程 / 云计算方向</div>
+            <div class="bank-sub">路由交换、云平台、容器与安全</div>
+          </div>
+          <span class="badge wait">待收录</span>
+        </div>
+        <p class="bank-sub" style="margin:0">这一格留给下一步要收的题库。有自有材料或可再分发授权的题源，按收录规范提 JSON 即可入库。</p>
+        <div class="bank-foot">
+          <span class="bank-meta">空位 01</span>
+          <div class="bank-actions"><button class="btn btn-sm" data-bank="wait">收录条件</button></div>
+        </div>
+      </article>
+
+      <article class="bank">
+        <div class="bank-top">
+          <div>
+            <div class="bank-name">你自己的题库</div>
+            <div class="bank-sub">课程卷、自测题、错题集</div>
+          </div>
+          <span class="badge wait">待收录</span>
+        </div>
+        <p class="bank-sub" style="margin:0">自建题、老师给的练习卷、公开许可的题库都能进。结构统一到一份 JSON 后，做题端自动接上。</p>
+        <div class="bank-foot">
+          <span class="bank-meta">空位 02</span>
+          <div class="bank-actions"><button class="btn btn-sm" data-bank="wait">收录条件</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 做题模型 ===== -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>统一的做题模型</h2>
+      <span class="count">格式固定，不随题库漂移</span>
+    </div>
+    <p class="section-note">每道题固定五段结构：题干、选项、正确答案、三色难度、错因解析。难度只看两件事——考的是不是主干知识，选项里有没有设一个听着对的坑。答错时，解析前面先给一句“你大概错在哪”，比只讲正确路径更有用。</p>
+    <div class="rules-grid" style="margin-top:26px">
+      <div class="rule-list">
+        <div class="rule">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B8A5A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+          <div><h4>绿 · 综合常规题</h4><p>考主干概念与常识判断，读懂题干就能答。整库过一遍即可，不值得反复。</p></div>
+        </div>
+        <div class="rule">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A9761A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.4v.2"/></svg>
+          <div><h4>黄 · 细节易错题</h4><p>有具体参数、命名、默认值，或埋了“一定更大”“必须自建”这类绝对化陷阱。这是失分主战场。</p></div>
+        </div>
+        <div class="rule">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B03F2C" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 6.5l4.5 8h-9z" fill="#B03F2C" fill-opacity=".14"/></svg>
+          <div><h4>红 · 偏题怪题</h4><p>超出考纲、口径存疑或答案本身有争议。标红不是让你背，是提醒你查清来源再决定要不要记。</p></div>
+        </div>
+        <div class="rule">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E5A46" stroke-width="2"><path d="M5 5h11l3 3v11H5z"/><path d="M8 11h8M8 15h5"/></svg>
+          <div><h4>错因紧跟解析</h4><p>答错立刻给一句错因，指向那个“看着像对的选项”；答对则只讲为什么对，不灌水。</p></div>
+        </div>
+      </div>
+      <div class="code" aria-label="题库 JSON 结构示例">
+<pre><span class="c">// data/bank-hcia-ai.json（节选）</span>
+{
+  <span class="k">"id"</span>: <span class="s">"hcia-ai"</span>,
+  <span class="k">"name"</span>: <span class="s">"2026 AI 方向 · HCIA-AI"</span>,
+  <span class="k">"source"</span>: <span class="s">"exam.gxfanlian.com"</span>,
+  <span class="k">"count"</span>: 334,
+  <span class="k">"types"</span>: { <span class="k">"single"</span>: 133, <span class="k">"multi"</span>: 111, <span class="k">"judge"</span>: 90 },
+  <span class="k">"levels"</span>: { <span class="k">"must"</span>: 234, <span class="k">"mixed"</span>: 216, <span class="k">"common"</span>: 94 },
+  <span class="k">"topics"</span>: [
+    { <span class="k">"name"</span>: <span class="s">"Agent 与智能体"</span>, <span class="k">"count"</span>: 60 },
+    { <span class="k">"name"</span>: <span class="s">"芯片与算力"</span>, <span class="k">"count"</span>: 51 }
+    <span class="c">// ……共 20 组</span>
+  ],
+  <span class="k">"publish"</span>: <span class="s">"metadata-only"</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 收录规范 ===== -->
+<section class="section" id="rules">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>收录规范</h2>
+      <span class="count">三条红线，一份结构</span>
+    </div>
+    <p class="section-note">仓库是题库的索引与做题入口，不是题库原文的搬运站。这条边界先定死，再谈收什么。</p>
+    <div class="rules-grid">
+      <div class="rule-list">
+        <div class="rule">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B03F2C" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.2v.2"/></svg>
+          <div><h4>不搬他人题库原文</h4><p>来源平台写“版权归本机构所有、请勿外发共享”的，一律只收元数据与结构索引。要练题就本地练，别把整库推上公开仓库。</p></div>
+        </div>
+        <div class="rule">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B03F2C" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.2v.2"/></svg>
+          <div><h4>只收可授权的题</h4><p>自有原创、老师书面许可、CC 协议或题库方明确允许再分发的，才能收原文。每条都要在 <span class="mono">license</span> 字段写清依据。</p></div>
+        </div>
+        <div class="rule">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B03F2C" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.2v.2"/></svg>
+          <div><h4>不收录个人信息</h4><p>题目里的姓名、学号、手机号、单位内部编号提交前删干净；答题记录属于本机，不上传。</p></div>
+        </div>
+        <div class="rule">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E5A46" stroke-width="2"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 18h14"/></svg>
+          <div><h4>怎么提一套新题库</h4><p>复制 <span class="mono">data/_template.json</span>，按结构填完，放到 <span class="mono">data/bank-&lt;id&gt;.json</span>，再在 <span class="mono">docs/index.html</span> 的题库数组里加一张卡。一个 PR 只加一套，方便逐条核版权。</p></div>
+        </div>
+      </div>
+      <div class="code" aria-label="题目字段结构示例">
+<pre><span class="c">// 一道题的字段（做题端按此渲染）</span>
+{
+  <span class="k">"id"</span>: <span class="s">"ai-002"</span>,
+  <span class="k">"type"</span>: <span class="s">"单选"</span>,          <span class="c">// 单选 / 多选 / 判断</span>
+  <span class="k">"level"</span>: <span class="s">"yellow"</span>,      <span class="c">// green / yellow / red</span>
+  <span class="k">"topic"</span>: <span class="s">"特征工程"</span>,
+  <span class="k">"stem"</span>: <span class="s">"……题干原文"</span>,
+  <span class="k">"options"</span>: [<span class="s">"A 选项"</span>, <span class="s">"B 选项"</span>, <span class="s">"C 选项"</span>, <span class="s">"D 选项"</span>],
+  <span class="k">"answer"</span>: [<span class="s">"C"</span>],          <span class="c">// 多选填 ["A","C"]</span>
+  <span class="k">"explain"</span>: <span class="s">"为什么对、其他选项错在哪"</span>,
+  <span class="k">"trap"</span>: <span class="s">"最容易错选哪个，为什么"</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 路线图 ===== -->
+<section class="section" id="road">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>路线图</h2>
+      <span class="count">先索引，再做题，最后才谈共享</span>
+    </div>
+    <p class="section-note">顺序按依赖排：没有统一结构就没有做题端，没有做题端就谈不上错题沉淀。</p>
+    <div class="road">
+      <div class="road-item done">
+        <div class="road-time">2026-11</div>
+        <div class="road-axis"><span class="road-dot"></span></div>
+        <div class="road-body"><h4>首例索引化</h4><p>HCIA-AI 四套题库采集入册，20 组知识点分三档，结构统计与题目索引落库。</p></div>
+      </div>
+      <div class="road-item done">
+        <div class="road-time">2026-11</div>
+        <div class="road-axis"><span class="road-dot"></span></div>
+        <div class="road-body"><h4>做题端上线</h4><p>顺序、随机、错题回顾三种模式，作答即判、三色难度、错因解析，答题记录留在本机。</p></div>
+      </div>
+      <div class="road-item">
+        <div class="road-time">2026-12</div>
+        <div class="road-axis"><span class="road-dot"></span></div>
+        <div class="road-body"><h4>错题沉淀与导出</h4><p>错题按知识点聚合，支持导出 Markdown 复习卡，接上打印与随身背。</p></div>
+      </div>
+      <div class="road-item">
+        <div class="road-time">2027-01</div>
+        <div class="road-axis"><span class="road-dot"></span></div>
+        <div class="road-body"><h4>多题库并档</h4><p>第二套题库入库后做跨库知识点对比，同一概念在不同考纲里的口径差摆到一起。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 做题演示 ===== -->
+<section class="drill" id="drill" hidden>
+  <div class="drill-bar">
+    <div class="drill-bar-in">
+      <div class="modes" role="group" aria-label="练习模式">
+        <button class="mode" data-mode="seq" aria-pressed="true">顺序练习</button>
+        <button class="mode" data-mode="rand" aria-pressed="false">随机练习</button>
+        <button class="mode" data-mode="wrong" aria-pressed="false">错题回顾</button>
+      </div>
+      <span class="progress" id="progress">第 1 / 12 题</span>
+      <button class="btn btn-sm btn-ghost" id="reset">重置记录</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="hint" style="padding-top:18px">下面是 12 道示例题，全部本站自建，用来示范做题模型，不代表任何题库原题。答题记录只留在本机浏览器。</p>
+    <div class="drill-grid">
+      <div id="qbox"></div>
+      <aside class="sheet">
+        <h4><span>答题卡</span><span id="sheet-count">0 / 12</span></h4>
+        <div class="sheet-grid" id="sheet"></div>
+        <div class="sheet-foot">
+          <span>答对 <b id="stat-right">0</b> · 答错 <b id="stat-wrong">0</b></span>
+          <span>点格子可直接跳到对应题。</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>题库工坊 · 个人开源题库索引项目 · MIT License</span>
+    <span>索引更新 2026-11-28 · 联系 3534226279@qq.com</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 数据：12 道自建示例题 ===== */
+const DEMO = [
+  {id:"ai-001",type:"单选",level:"green",topic:"AI 学派",
+   stem:"下列哪一项最符合符号主义在人工智能中的主张？",
+   options:["智能来自神经元的连接权重","智能可以用符号、规则与逻辑推理复现","智能由环境的奖惩反馈塑造","智能来自对海量数据的统计拟合"],
+   answer:["B"],
+   explain:"符号主义把思维看作符号运算，专家系统的 if-then 规则库就是典型实现。连接权重对应连接主义，奖惩反馈对应行为主义。",
+   trap:"容易错选第一项——那是连接主义（神经网络）的主张，不是符号主义。"},
+  {id:"ai-002",type:"单选",level:"yellow",topic:"特征工程",
+   stem:"特征维度不断升高后，样本在空间中变稀疏、距离度量失效，模型表现反而变差。这一现象的标准名称是？",
+   options:["欠拟合","过拟合","维度灾难","梯度消失"],
+   answer:["C"],
+   explain:"维度灾难描述的是高维空间体积指数增长、样本稀疏、距离区分度下降；过拟合讲的是模型对训练集拟合过强，成因不同。",
+   trap:"错选过拟合——题干给的是“维度升高导致稀疏”，不是“参数过多导致拟合过强”。"},
+  {id:"ai-003",type:"单选",level:"yellow",topic:"ModelArts",
+   stem:"在 ModelArts 创建训练作业前，通常要先授权访问哪项服务，才能读到训练集？",
+   options:["对象存储服务 OBS","弹性文件服务 SFS","内容分发网络 CDN","虚拟私有云 VPC"],
+   answer:["A"],
+   explain:"训练数据一般放在 OBS 桶里，作业运行时要被授权读取。SFS 解决的是多机共享文件场景，不是训练集的标准入口。",
+   trap:"错选 SFS——它更像文件系统，但训练集的标准存放位置是 OBS。"},
+  {id:"ai-004",type:"判断",level:"green",topic:"容器与虚拟化",
+   stem:"容器运行不需要 Hypervisor 虚拟化层，容器与宿主机共享内核。",
+   options:["正确","错误"],
+   answer:["A"],
+   explain:"容器靠命名空间做隔离、靠 cgroups 做资源限制，共享宿主内核；Hypervisor 是虚拟机方案的分层结构。",
+   trap:"把“隔离”直接等同于“虚拟化分层”，于是判成错误。"},
+  {id:"ai-005",type:"单选",level:"yellow",topic:"网络互联",
+   stem:"要让两个不同数据中心内、相同网段的虚拟机二层互通，应使用哪种技术？",
+   options:["VLAN","VXLAN","NAS","NAT"],
+   answer:["B"],
+   explain:"VXLAN 把二层帧封装进 UDP/IP 报文跨三层网络传输，形成大二层。VLAN 的 12 位标识只在本地二层域内有效。",
+   trap:"错选 VLAN——同网段互通听着像 VLAN 的活，但它跨不了数据中心。"},
+  {id:"ai-006",type:"单选",level:"green",topic:"张量",
+   stem:"深度学习框架里，一批彩色图像常表示为 (N, C, H, W)。它属于几阶张量？",
+   options:["二阶","三阶","四阶","五阶"],
+   answer:["C"],
+   explain:"四个索引维度就是四阶张量。单张灰度图 (H, W) 是二阶，单张彩色图 (C, H, W) 是三阶。",
+   trap:"漏算批次维 N，就会答成三阶。"},
+  {id:"ai-007",type:"单选",level:"yellow",topic:"计算图",
+   stem:"同一个模型既要快速调试，又要高效部署，比较合理的做法是？",
+   options:["调试用动态图，部署转静态图","调试和部署都用动态图","调试用静态图，部署用动态图","两种图语法完全兼容，可以随意互换"],
+   answer:["A"],
+   explain:"动态图边执行边建图，便于断点与打印；静态图先建图再执行，利于图优化与跨端部署。两者语法不通用，需要转换。",
+   trap:"以为“全都用动态图”最省事——部署端的图优化就拿不到了。"},
+  {id:"ai-008",type:"多选",level:"yellow",topic:"RAG",
+   stem:"一条可用的 RAG 问答链路，通常包含下列哪些环节？",
+   options:["把文档切分并建立索引","按问题检索相关片段","把检索结果交给大模型生成答案","用梯度裁剪抑制梯度爆炸"],
+   answer:["A","B","C"],
+   explain:"RAG 的骨架是切分入库、检索召回、条件生成三段。梯度裁剪属于训练侧技巧，不在推理链路里。",
+   trap:"把训练技巧也勾上——D 与检索增强无关。"},
+  {id:"ai-009",type:"多选",level:"green",topic:"Agent",
+   stem:"智能体（Agent）通常具备哪些能力模块？",
+   options:["任务规划与拆解","上下文记忆","调用外部工具","对训练集做数据增强"],
+   answer:["A","B","C"],
+   explain:"规划、记忆、工具调用是智能体的三件套，由大模型负责决策串联。数据增强属于训练阶段的数据处理手段。",
+   trap:"看到“能力”就全选，忽略了数据增强不是运行时的模块。"},
+  {id:"ai-010",type:"单选",level:"green",topic:"MindSpore",
+   stem:"在 MindSpore 的 nn 模块中，构建 Dropout 层用的是哪一个？",
+   options:["nn.Dropout","nn.DropoutLayer","nn.DropoutLayered","nn.DropoutFunction"],
+   answer:["A"],
+   explain:"MindSpore 的层命名与 PyTorch 接近：Dense、Conv2d、Dropout 都是 nn 下的类，不带额外后缀。",
+   trap:"被 Layer 后缀迷惑——MindSpore 的类名不加后缀。"},
+  {id:"ai-011",type:"判断",level:"green",topic:"输出层",
+   stem:"Softmax 把一组实数映射成总和为 1 的概率分布，常用于多分类输出层。",
+   options:["正确","错误"],
+   answer:["A"],
+   explain:"指数归一化后各项非负且求和为 1，配合交叉熵损失使用，是多分类输出层的标准做法。",
+   trap:"把它当成从 ReLU 改出来的激活函数，于是判成错误。"},
+  {id:"ai-012",type:"单选",level:"yellow",topic:"训练阶段",
+   stem:"监督微调（SFT）与预训练相比，最主要的差别是什么？",
+   options:["用人工标注的指令数据继续训练","完全不需要损失函数","只能在小规模模型上做","会丢弃全部预训练权重"],
+   answer:["A"],
+   explain:"SFT 在预训练权重上用“指令—回答”对做有监督训练，让模型学会按指令作答。它仍需要损失函数，也不是从零重训。",
+   trap:"把微调当成从零重训，于是错选“丢弃预训练权重”。"}
+];
+
+/* ===== 状态 ===== */
+const LS_KEY = "tikuhub_wrong_v1";
+const state = {mode:"seq", list:[], idx:0, picked:[], result:{}};
+let wrongIds = new Set();
+try{
+  const raw = localStorage.getItem(LS_KEY);
+  if(raw) wrongIds = new Set(JSON.parse(raw));
+}catch(e){}
+
+function saveWrong(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify([...wrongIds])); }catch(e){}
+}
+
+/* ===== 渲染 ===== */
+const qbox = document.getElementById("qbox");
+const sheetEl = document.getElementById("sheet");
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 2600);
+}
+
+const LV_TEXT = {green:"综合常规题", yellow:"细节易错题", red:"偏题怪题"};
+const LV_DOT = {green:"d-common", yellow:"d-must", red:"d-mix"};
+
+function buildList(){
+  const base = DEMO;
+  if(state.mode === "rand"){
+    state.list = base.slice().sort(()=>Math.random() - 0.5);
+  }else if(state.mode === "wrong"){
+    state.list = base.filter(q=>wrongIds.has(q.id));
+  }else{
+    state.list = base.slice();
+  }
+  state.idx = 0;
+  state.picked = [];
+  if(state.mode === "wrong" && state.list.length === 0){
+    qbox.innerHTML = '<div class="empty">错题本是空的。<br>先顺序或随机练一轮，答错的题会自动进来。<div><button class="btn" id="back-seq">回到顺序练习</button></div></div>';
+    const b = document.getElementById("back-seq");
+    if(b) b.addEventListener("click", ()=>setMode("seq"));
+    renderSheet();
+    updateBar();
+    return;
+  }
+  render();
+}
+
+function current(){ return state.list[state.idx]; }
+
+function render(){
+  const q = current();
+  if(!q){
+    qbox.innerHTML = '<div class="empty">这一轮走完了。<div><button class="btn" id="again">从头再来</button></div></div>';
+    const g = document.getElementById("again");
+    if(g) g.addEventListener("click", ()=>{ state.idx = 0; state.picked = []; render(); });
+    renderSheet(); updateBar(); return;
+  }
+
+  const done = state.result[q.id];
+  const optsHtml = q.options.map(function(text, i){
+    const k = String.fromCharCode(65 + i);
+    let cls = "opt";
+    if(done){
+      if(q.answer.indexOf(k) > -1) cls += " right";
+      else if(state.picked.indexOf(k) > -1) cls += " wrong";
+    }
+    return '<button class="'+cls+'" data-key="'+k+'" aria-pressed="'+(state.picked.indexOf(k)>-1?"true":"false")+'" '+(done?"disabled":"")+'>'
+      + '<span class="key">'+k+'</span><span>'+text+'</span></button>';
+  }).join("");
+
+  let fb = "";
+  if(done){
+    const ansText = q.answer.map(function(k){ return k + " " + q.options[k.charCodeAt(0)-65]; }).join("；");
+    fb = '<div class="feedback">'
+      + '<div class="verdict '+(done.right?"y":"n")+'">'+(done.right
+          ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B8A5A" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg> 答对了'
+          : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#B03F2C" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg> 答错了')
+      + '</div>'
+      + '<div class="ansline">正确答案：<b>'+ansText+'</b></div>'
+      + '<div class="why"><strong>解析：</strong>'+q.explain+'</div>'
+      + (done.right ? '' : '<div class="trap"><strong>错因：</strong>'+q.trap+'</div>')
+      + '</div>';
+  }
+
+  qbox.innerHTML = '<div class="qcard">'
+    + '<div class="qhead"><span class="qno">第 '+(state.idx+1)+' 题</span>'
+    + '<span class="qtype">'+q.type+(q.type==="多选"?" · 选多个":"")+'</span>'
+    + '<span class="lv '+q.level+'"><span class="dot '+LV_DOT[q.level]+'"></span>'+LV_TEXT[q.level]+'</span>'
+    + '<span class="muted">'+q.topic+'</span></div>'
+    + '<p class="qstem">'+q.stem+'</p>'
+    + '<div class="opts">'+optsHtml+'</div>'
+    + '<div class="qact">'
+    + (done ? '<button class="btn btn-primary" id="next">'+(state.idx+1<state.list.length?"下一题":"看结果")+'</button>'
+            : '<button class="btn btn-primary" id="submit" disabled>提交答案</button><span class="hint">'+(q.type==="多选"?"可多选，选完点提交":"选一项即可提交")+'</span>')
+    + '</div>'+ fb + '</div>';
+
+  qbox.querySelectorAll(".opt").forEach(function(el){
+    el.addEventListener("click", function(){ pick(el.dataset.key); });
+  });
+  const sub = document.getElementById("submit");
+  if(sub) sub.addEventListener("click", submit);
+  const nxt = document.getElementById("next");
+  if(nxt) nxt.addEventListener("click", next);
+
+  renderSheet();
+  updateBar();
+}
+
+function pick(k){
+  const q = current();
+  if(!q || state.result[q.id]) return;
+  if(q.type === "多选"){
+    state.picked = state.picked.indexOf(k) > -1
+      ? state.picked.filter(function(x){ return x !== k; })
+      : state.picked.concat([k]).sort();
+  }else{
+    state.picked = [k];
+  }
+  qbox.querySelectorAll(".opt").forEach(function(el){
+    el.setAttribute("aria-pressed", state.picked.indexOf(el.dataset.key) > -1 ? "true" : "false");
+  });
+  const sub = document.getElementById("submit");
+  if(sub) sub.disabled = state.picked.length === 0;
+}
+
+function submit(){
+  const q = current();
+  if(!q || state.picked.length === 0) return;
+  const right = q.answer.length === state.picked.length
+      && q.answer.every(function(k){ return state.picked.indexOf(k) > -1; });
+  state.result[q.id] = {right:right};
+  if(!right){ wrongIds.add(q.id); saveWrong(); }
+  render();
+}
+
+function next(){
+  if(state.idx + 1 < state.list.length){ state.idx += 1; state.picked = []; render(); }
+  else { render(); toast("一轮走完，共 " + state.list.length + " 题。"); }
+}
+
+function renderSheet(){
+  sheetEl.innerHTML = state.list.map(function(q, i){
+    const r = state.result[q.id];
+    let cls = "cell";
+    if(r) cls += r.right ? " ok" : " no";
+    if(i === state.idx) cls += " cur";
+    return '<button class="'+cls+'" data-i="'+i+'">'+(i+1)+'</button>';
+  }).join("");
+  sheetEl.querySelectorAll(".cell").forEach(function(el){
+    el.addEventListener("click", function(){
+      state.idx = Number(el.dataset.i); state.picked = []; render();
+    });
+  });
+}
+
+function updateBar(){
+  const total = state.list.length || DEMO.length;
+  document.getElementById("progress").textContent = state.mode === "wrong"
+    ? "错题回顾 · " + state.list.length + " 题"
+    : "第 " + Math.min(state.idx + 1, total) + " / " + total + " 题";
+  const ids = Object.keys(state.result);
+  const rightN = ids.filter(function(id){ return state.result[id].right; }).length;
+  document.getElementById("stat-right").textContent = rightN;
+  document.getElementById("stat-wrong").textContent = ids.length - rightN;
+  document.getElementById("sheet-count").textContent = ids.length + " / " + DEMO.length;
+}
+
+function setMode(m){
+  state.mode = m;
+  document.querySelectorAll(".mode").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false");
+  });
+  buildList();
+}
+
+/* ===== 视图切换 ===== */
+const home = document.getElementById("top");
+const banksSec = document.getElementById("banks");
+const howSec = document.getElementById("how");
+const rulesSec = document.getElementById("rules");
+const roadSec = document.getElementById("road");
+const drill = document.getElementById("drill");
+
+function showHome(){
+  drill.hidden = true;
+  [home, banksSec, howSec, rulesSec, roadSec].forEach(function(s){ if(s) s.removeAttribute("hidden"); });
+}
+function showDrill(){
+  [home, banksSec, howSec, rulesSec, roadSec].forEach(function(s){ if(s) s.setAttribute("hidden", ""); });
+  drill.hidden = false;
+  window.scrollTo(0, 0);
+  if(state.list.length === 0) buildList();
+}
+function route(){
+  if(location.hash === "#drill") showDrill(); else showHome();
+}
+
+/* ===== 交互绑定 ===== */
+document.getElementById("nav-drill").addEventListener("click", function(){ location.hash = "#drill"; });
+const heroDrill = document.getElementById("hero-drill");
+if(heroDrill) heroDrill.addEventListener("click", function(e){ e.preventDefault(); location.hash = "#drill"; });
+document.getElementById("reset").addEventListener("click", function(){
+  wrongIds = new Set(); state.result = {}; saveWrong();
+  toast("记录已清空。");
+  buildList();
+});
+document.querySelectorAll(".mode").forEach(function(b){
+  b.addEventListener("click", function(){ setMode(b.dataset.mode); });
+});
+document.querySelectorAll("[data-bank]").forEach(function(b){
+  b.addEventListener("click", function(){
+    const k = b.dataset.bank;
+    if(k === "wait"){
+      toast("待收录：按《收录规范》准备 data/bank-<id>.json，一个 PR 只加一套。");
+    }else if(k === "hcia-ai"){
+      toast("HCIA-AI：334 题，单选 133 / 多选 111 / 判断 90，20 组知识点，三档 234 / 216 / 94。原题不入公开仓库。");
+    }else{
+      toast("已建索引：题量、题型、知识点分布见 data/ 下对应 JSON。");
+    }
+  });
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

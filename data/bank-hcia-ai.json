@@ -1,0 +1,23 @@
+{
+  "id": "hcia-ai",
+  "name": "2026 AI 方向 · HCIA-AI",
+  "subtitle": "华为认证职业方向主体题库",
+  "source": "exam.gxfanlian.com",
+  "source_updated": "2026-11-18",
+  "indexed_on": "2026-11-27",
+  "count": 334,
+  "types": { "single": 133, "multi": 111, "judge": 90, "sort": 0, "blank": 0 },
+  "levels": null,
+  "levels_ref": "topics-ai-suite.json",
+  "topics": [],
+  "topics_ref": "topics-ai-suite.json",
+  "findings": [
+    "平台接口的解析字段全部为空，页面显示的“答案解析为主观分析，只做参考”是前端兜底文案，因此本库无解析可用。",
+    "AI 方向四套题库合计 544 题，其中 27 条题干重复，重复出现的题通常更值得优先处理。",
+    "多选共 166 题，三选项正确答案 75 题、两选项 49 题、四选项全对 42 题，靠排除法蒙对的概率很低。",
+    "题型结构偏概念归属与名词对比，几乎不含算法推导与代码填空，适合按知识点成组记忆。"
+  ],
+  "publish": "metadata-only",
+  "license_note": "来源平台声明题库版权归其所有并请勿外发共享。本仓库仅收录题库元数据与结构索引，不含任何题目原文；原文请以官方渠道获取。",
+  "related": ["bank-chain.json", "bank-rag.json", "bank-agent.json"]
+}
