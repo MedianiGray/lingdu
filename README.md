@@ -4,7 +4,7 @@
 
 这是一个面向网络工程与云计算方向的开源题库索引项目。每套题库只做三件事：**结构索引、知识点分档、可做题的入口**。所有题库统一到一份 JSON 结构，做题端统一按一套“做题模型”渲染——完整题干、选项、正确答案、三色难度、错因解析。
 
-在线页面：[docs/index.html](docs/index.html)（GitHub Pages 启用后可直接访问）。
+在线页面：**https://medianigray.github.io/tiku-hub/**（仓库：[MedianiGray/tiku-hub](https://github.com/MedianiGray/tiku-hub)）
 
 ## 为什么只收索引，不收题目原文
 
