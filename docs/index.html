@@ -98,6 +98,10 @@
   .btn-line{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 18px;font-size:13.5px}
   .btn-line:hover{border-color:var(--brand);color:var(--brand)}
   .cta-row .hint{font-size:12.5px;color:var(--mute)}
+  .guard{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border:1px solid var(--line);border-radius:9px;background:#fff;padding:13px 16px;font-size:12.5px;color:var(--sub)}
+  .guard-t{font-weight:650;color:var(--ink);padding-right:12px;border-right:1px solid var(--line)}
+  .guard span:not(.guard-t){display:inline-flex;align-items:center;gap:6px}
+  .guard span:not(.guard-t)::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--line);display:inline-block}
 
   /* import */
   .imp{display:grid;grid-template-columns:1fr 1fr;gap:26px}
@@ -171,6 +175,13 @@
   .expl dl{margin:8px 0 0;display:grid;grid-template-columns:52px 1fr;gap:6px 10px;font-size:13px}
   .expl dt{color:var(--mute)} .expl dd{margin:0}
   .anchor{margin-top:10px;border-left:2px solid var(--brand-soft);padding-left:10px;color:var(--sub);font-size:13px}
+  .choice{margin-top:9px;font-size:13px;font-weight:600;color:#8C3428}
+  .choice.ok{color:#0B4A3A}
+  .expl-sub{margin-top:6px;font-size:11.5px;color:var(--mute);line-height:1.6}
+  .qa-list{display:grid;gap:1px;font-size:12px}
+  .qa-row{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-radius:4px;cursor:pointer}
+  .qa-row:hover{background:#fff}
+  .qa-row b{font-family:var(--mono)}
   .ai-btn{margin-top:10px}
   .qnav{display:flex;align-items:center;gap:10px;margin-top:16px}
   .qnav .sp{margin-left:auto;font-size:12px;color:var(--mute)}
@@ -273,35 +284,46 @@
   <section class="sec" id="method">
     <div class="wrap">
       <div class="sec-h">
-        <div><div class="no">02 / METHOD</div><h2>背题不是刷数量，是把题变成画面</h2></div>
-        <div class="note">这套流程照的是那份 38 话题的做题记录：完整题干、选项、答案、档位、错因紧跟着解析。这里把它换成眼睛能记住的形式。</div>
+        <div><div class="no">02 / METHOD</div><h2>四步背题法：视线先落地，错题才扎根</h2></div>
+        <div class="note">来自那份对话里第 24 条的方法总结：视觉排版、红绿分区、错因归类、二次重测。这里把它做成能点的界面。</div>
       </div>
       <div class="method">
         <div class="m-cell">
           <div class="k">STEP 01</div>
-          <h3>视觉编码</h3>
-          <p>题干里的考点词自动上色，选项固定用 A 绿、B 褐、C 蓝灰、D 砖红四个色块。你记的是「哪个颜色的哪一块」，不是一长串句子。</p>
+          <h3>视觉排版法</h3>
+          <p>完整题干和选项在前，✅ 正确答案置顶，解析一句，最后一句紧跟 ❌ 你的选择。视线走一个 Z 字：答案 → 为什么 → 我错在哪，认知冲突当场发生。</p>
         </div>
         <div class="m-cell">
           <div class="k">STEP 02</div>
-          <h3>残影回忆</h3>
-          <p>点「遮题」，题干模糊成一片影子，只留下高亮考点词当骨架。凭刚才那一眼的残影作答，答完再还原对照。</p>
+          <h3>红绿分区</h3>
+          <p>答错进红叉区，答对进绿勾区。考前只打开红叉，反复盘烂；绿勾只扫一眼答案，确认不是蒙对的就放过。</p>
         </div>
         <div class="m-cell">
           <div class="k">STEP 03</div>
-          <h3>错因紧跟解析</h3>
-          <p>判对判错之后立刻给正确答案、错因和一句视觉联想；错题按档位颜色进答题卡，红色优先复习，绿色只需过一遍。</p>
+          <h3>错因归类</h3>
+          <p>三种错法：文字陷阱（参数与超参数）、概念边界（监督与无监督）、算法对照（Bagging 独立、Boosting 串行）。抓住类型，做一道会一类。</p>
+        </div>
+        <div class="m-cell">
+          <div class="k">STEP 04</div>
+          <h3>二次重测</h3>
+          <p>第 1 天看红叉解析，第 3 天遮住答案口头复述，第 7 天回原题库重做。没经过遮题复述的「懂了」，多半是假性记忆。</p>
         </div>
       </div>
       <div class="visual-strip">
-        <div class="vs"><div class="lab">考点上色</div><div class="demo">题干里的<span class="kw-demo">维度灾难</span>这类术语会被固定标出来，视觉先抓骨架。</div></div>
-        <div class="vs"><div class="lab">字母色块</div><div class="demo"><span class="lid-demo a">A</span><span class="lid-demo b">B</span><span class="lid-demo c">C</span><span class="lid-demo d">D</span>四色固定位置，回忆时先想起色块。</div></div>
-        <div class="vs"><div class="lab">残影</div><div class="demo"><span class="ghost-demo">题干模糊成影子，只留高亮词</span></div></div>
-        <div class="vs"><div class="lab">答案框</div><div class="demo">正确项用<span class="ans-demo">绿框</span>圈住，错误项灰下去，一眼分清。</div></div>
+        <div class="vs"><div class="lab">答案置顶</div><div class="demo"><span class="ans-demo">✅ 正确答案：B</span> 加粗、带选项文字，一眼见结果。</div></div>
+        <div class="vs"><div class="lab">你的选择紧跟</div><div class="demo">解析最后一句：<b style="color:#A33B2E">❌ 你的选择：C</b>，视线不用上下跳。</div></div>
+        <div class="vs"><div class="lab">红绿灯</div><div class="demo"><span class="dot g"></span> 综合常规死磕 · <span class="dot y"></span> 细节易错对比记 · <span class="dot r"></span> 低频最后扫</div></div>
+        <div class="vs"><div class="lab">速查表</div><div class="demo">先给一张「题号 → 答案」的表，核对完再看错题解析。</div></div>
+      </div>
+      <div class="guard">
+        <span class="guard-t">考场避坑三条</span>
+        <span>看到「只能 / 必须 / 一定」绝对化表述，先按错处理</span>
+        <span>公有云题目里出现「物理隔离」，基本是错的</span>
+        <span>「必须手动」多半错，云服务默认自动化</span>
       </div>
       <div class="cta-row">
         <button class="btn-main" id="startMain">进入背题台</button>
-        <button class="btn-line" id="startHard">只看易混与低频</button>
+        <button class="btn-line" id="startHard">只看红叉与黄灯</button>
         <span class="hint">空格遮题 · ←→ 切题 · 记录只存在本机浏览器</span>
       </div>
     </div>
@@ -413,14 +435,17 @@
       <div class="side-filters">
         <button class="chip on" data-filter="all">全部</button>
         <button class="chip" data-filter="undo">未做</button>
-        <button class="chip" data-filter="wrong">错题</button>
+        <button class="chip" data-filter="wrong">红叉</button>
+        <button class="chip" data-filter="right">绿勾</button>
         <button class="chip" data-filter="mark">标记</button>
       </div>
       <div class="side-acts">
+        <button class="linkbtn" id="qaBtn">答案速查表</button>
+        <button class="linkbtn" id="reciteBtn">速记扫读模式</button>
+        <button class="linkbtn" id="exportBtn">导出红叉 JSON</button>
         <button class="linkbtn" id="resetBtn">清空本机记录</button>
-        <button class="linkbtn" id="exportBtn">导出错题 JSON</button>
       </div>
-      <div class="side-tip">空格：遮题 / 还原<br>← →：切题<br>记录只存在于这台设备</div>
+      <div class="side-tip">空格：遮题 / 还原<br>← →：切题<br>第 3 天遮答案复述，第 7 天回原题库重做<br>记录只存在于这台设备</div>
     </aside>
   </div>
 </div>
@@ -440,7 +465,7 @@
 
   var store = load();
   function load() {
-    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [] };
+    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {} };
     try {
       var raw = JSON.parse(localStorage.getItem(LS) || "{}");
       if (raw && typeof raw === "object") {
@@ -449,6 +474,7 @@
         base.ans = raw.ans || {};
         base.cache = raw.cache || {};
         base.custom = raw.custom || [];
+        base.wrongAt = raw.wrongAt || {};
       }
     } catch (e) {}
     return base;
@@ -458,7 +484,11 @@
   }
 
   var TYPE = { s: "单选", m: "多选", j: "判断" };
-  var TIER = { g: { t: "必背", d: "g" }, y: { t: "易混", d: "y" }, r: { t: "低频", d: "r" } };
+  var TIER = {
+    g: { t: "综合常规", d: "g", n: "死磕" },
+    y: { t: "细节易错", d: "y", n: "对比记" },
+    r: { t: "低频可跳", d: "r", n: "最后扫" }
+  };
   var LETTERS = ["A", "B", "C", "D", "E", "F"];
 
   var KWS = ["MindSpore", "PaddlePaddle", "TensorFlow", "ModelArts", "Transformer", "PyTorch", "DeepSeek",
@@ -524,7 +554,7 @@
           '<i style="width:' + (b.r / total * 100) + '%;background:var(--r)"></i></div>';
       }
       var tiers = b.g + b.y + b.r > 0
-        ? '<div class="tierline"><em><i class="dot g"></i>必背 ' + b.g + '</em><em><i class="dot y"></i>易混 ' + b.y + '</em><em><i class="dot r"></i>低频 ' + b.r + '</em></div>'
+        ? '<div class="tierline"><em><i class="dot g"></i>综合常规 ' + b.g + '</em><em><i class="dot y"></i>细节易错 ' + b.y + '</em><em><i class="dot r"></i>低频 ' + b.r + '</em></div>'
         : '<div class="tierline"><em>自建题库</em></div>';
       return '<tr class="bank" data-bank="' + esc(b.key) + '">' +
         '<td><div class="lib-name">' + esc(b.name) + (b.custom ? '<span class="imp-tag">本地</span>' : '') + '<span>' + (b.custom ? "本机导入 · 仅此设备可见" : "采集于公开模拟考试页 · 答案同源") + '</span></div></td>' +
@@ -547,7 +577,7 @@
   function tierTxt() { return ""; }
 
   /* ---------- 做题台 ---------- */
-  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all" };
+  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", recite: false, qa: false };
 
   function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
 
@@ -579,7 +609,7 @@
   function openDrill(bank, mode) {
     var st = document.getElementById("stage");
     if (!st) return;
-    S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false;
+    S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false;
     S.items = buildItems(bank, mode);
     st.hidden = false;
     document.body.style.overflow = "hidden";
@@ -630,10 +660,12 @@
     });
     var markBtn = document.getElementById("markBtn");
     markBtn.textContent = store.mark.indexOf(q.id) > -1 ? "已标记 ×" : "标记本题";
-    document.getElementById("submitBtn").textContent = rec ? "已提交" : "提交答案";
-    document.getElementById("submitBtn").disabled = !!rec;
+    document.getElementById("submitBtn").textContent = S.recite ? "速记模式 · 直接看答案" : (rec ? "已提交" : "提交答案");
+    document.getElementById("submitBtn").disabled = S.recite || !!rec;
     document.getElementById("ghostBtn").textContent = S.ghosted ? "还原题干" : "遮题回忆";
-    if (rec) renderFb(q, rec); else fb.hidden = true;
+    if (S.recite) renderRecite(q);
+    else if (rec) renderFb(q, rec);
+    else fb.hidden = true;
   }
 
   function renderFb(q, rec) {
@@ -643,21 +675,35 @@
     var right = (q.a || []).slice().sort().join("、");
     var cached = store.cache[q.id];
     var trap = cached && cached.trap ? cached.trap : defaultTrap(q, rec);
-    var why = cached && cached.why ? cached.why : "";
     var anchor = cached && cached.anchor ? cached.anchor : defaultAnchor(q);
+    var tier = TIER[q.tier] || { t: "未分档", n: "" };
+    var kw = pickKeyword(q.q) || (q.topic || "考点");
+    var why = cached && cached.why ? cached.why
+      : "考点在「" + (q.topic || "未归类") + "」。本题为" + (TYPE[q.t] || "单选") + "，正确项 " + right +
+        "；把题干里的「" + kw + "」当触发器，看到它就落到这个答案。";
+    var picks = (rec.p || []).join("、") || "未选";
+    var pickTxt = ansPickText(q, rec.p);
+    var age = store.wrongAt[q.id] ? Math.floor((Date.now() - store.wrongAt[q.id]) / 86400000) : null;
     var aiReady = !!lmApi();
     fb.innerHTML =
       '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") +
-      '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">正确答案 ' + right + '</span></div>' +
-      '<div class="ansbox">正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
-      '<div class="expl"><span class="lab">考点</span>' + esc(q.topic || "未归类") + ' · ' + (TIER[q.tier] || { t: "未分档" }).t +
-      (why ? '<dl><dt>因</dt><dd>' + esc(why) + '</dd></dl>' : '') +
+      '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
+      '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
+      '<div class="expl">' +
+      '<div><span class="lab">解析</span>' + esc(why) + '</div>' +
       '<dl><dt>错因</dt><dd>' + esc(trap) + '</dd></dl>' +
+      '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
+      (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
       '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
       (aiReady ? '<button class="btn-line ai-btn" id="aiGen">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
       '</div>';
     var g = document.getElementById("aiGen");
     if (g) g.addEventListener("click", function () { aiExplain(q, g); });
+  }
+
+  function ansPickText(q, picks) {
+    var idx = (picks || []).map(function (l) { return LETTERS.indexOf(String(l).toUpperCase()); });
+    return idx.map(function (i) { return i >= 0 && q.o[i] ? q.o[i] : ""; }).filter(Boolean).join(" / ");
   }
 
   function defaultTrap(q, rec) {
@@ -684,7 +730,26 @@
     return "";
   }
 
+  function renderRecite(q) {
+    var fb = document.getElementById("fb");
+    var tier = TIER[q.tier] || { t: "未分档", n: "" };
+    var right = (q.a || []).slice().sort().join("、");
+    var kw = pickKeyword(q.q) || (q.topic || "考点");
+    var cached = store.cache[q.id];
+    var wrongs = LETTERS.slice(0, q.o.length).filter(function (l) { return (q.a || []).indexOf(l) === -1; });
+    fb.hidden = false;
+    fb.innerHTML =
+      '<div class="verdict ok">速记扫读<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
+      '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
+      '<div class="expl">' +
+      '<div><span class="lab">一句话</span>' + esc(cached && cached.why ? cached.why : ('看到「' + kw + '」就落 ' + right + '，这是本题唯一的触发器。')) + '</div>' +
+      (wrongs.length ? '<div class="choice">❌ 干扰项：' + wrongs.join("、") + '，扫读时直接划掉</div>' : '') +
+      '<div class="anchor">视觉锚点：' + esc(cached && cached.anchor ? cached.anchor : defaultAnchor(q)) + '</div>' +
+      '</div>';
+  }
+
   function pick(i) {
+    if (S.recite) return;
     var q = S.items[S.i];
     if (!q || store.ans[q.id]) return;
     var L = LETTERS[i];
@@ -708,7 +773,11 @@
     var mine = rec.p.slice().sort().join(",");
     rec.ok = right === mine;
     store.ans[q.id] = rec;
-    if (!rec.ok && store.wrong.indexOf(q.id) === -1) store.wrong.push(q.id);
+    if (!rec.ok && store.wrong.indexOf(q.id) === -1) {
+      store.wrong.push(q.id);
+      if (!store.wrongAt) store.wrongAt = {};
+      if (!store.wrongAt[q.id]) store.wrongAt[q.id] = Date.now();
+    }
     if (rec.ok) {
       var wi = store.wrong.indexOf(q.id);
       if (wi > -1) store.wrong.splice(wi, 1);
@@ -719,15 +788,23 @@
 
   function renderSheet() {
     var sheet = document.getElementById("sheet");
-    var cells = S.items.map(function (q, i) {
-      var rec = store.ans[q.id];
-      var cls = "cell";
-      if (rec) cls += rec.ok ? " ok" : " no";
-      if (i === S.i) cls += " cur";
-      if (store.mark.indexOf(q.id) > -1) cls += " mk";
-      return '<button class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
-    }).join("");
-    sheet.innerHTML = cells;
+    if (S.qa) {
+      sheet.className = "qa-list";
+      sheet.innerHTML = S.items.map(function (q, i) {
+        return '<div class="qa-row" data-jump="' + i + '"><span>' + (i + 1) + '. 第 ' + (q.no || i + 1) + ' 题</span><b>' +
+          ((q.a || []).join("、") || "—") + '</b></div>';
+      }).join("");
+    } else {
+      sheet.className = "sheet";
+      sheet.innerHTML = S.items.map(function (q, i) {
+        var rec = store.ans[q.id];
+        var cls = "cell";
+        if (rec) cls += rec.ok ? " ok" : " no";
+        if (i === S.i) cls += " cur";
+        if (store.mark.indexOf(q.id) > -1) cls += " mk";
+        return '<button class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+      }).join("");
+    }
     Array.prototype.forEach.call(sheet.querySelectorAll("[data-jump]"), function (b) {
       b.addEventListener("click", function () { S.i = parseInt(b.getAttribute("data-jump"), 10); S.ghosted = false; renderQ(); renderSheet(); renderProgress(); });
     });
@@ -1022,9 +1099,19 @@
     if (i > -1) store.mark.splice(i, 1); else store.mark.push(q.id);
     persist(); renderQ(); renderSheet();
   });
+  on("qaBtn", "click", function () {
+    S.qa = !S.qa;
+    document.getElementById("qaBtn").textContent = S.qa ? "回到答题卡" : "答案速查表";
+    renderSheet();
+  });
+  on("reciteBtn", "click", function () {
+    S.recite = !S.recite;
+    document.getElementById("reciteBtn").textContent = S.recite ? "退出速记模式" : "速记扫读模式";
+    renderQ();
+  });
   on("resetBtn", "click", function () {
     if (!window.confirm("清空本机的做题记录、错题和标记？导入的自建题库保留。")) return;
-    store.wrong = []; store.mark = []; store.ans = {}; store.cache = {};
+    store.wrong = []; store.mark = []; store.ans = {}; store.cache = {}; store.wrongAt = {};
     persist(); renderAll();
   });
   on("exportBtn", "click", function () {
@@ -1055,6 +1142,7 @@
         var hit = f === "all" ||
           (f === "undo" && !rec) ||
           (f === "wrong" && rec && !rec.ok) ||
+          (f === "right" && rec && rec.ok) ||
           (f === "mark" && store.mark.indexOf(q.id) > -1);
         if (hit) { S.i = i; S.ghosted = false; renderQ(); renderSheet(); renderProgress(); return; }
       }

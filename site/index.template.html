@@ -98,6 +98,10 @@
   .btn-line{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 18px;font-size:13.5px}
   .btn-line:hover{border-color:var(--brand);color:var(--brand)}
   .cta-row .hint{font-size:12.5px;color:var(--mute)}
+  .guard{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border:1px solid var(--line);border-radius:9px;background:#fff;padding:13px 16px;font-size:12.5px;color:var(--sub)}
+  .guard-t{font-weight:650;color:var(--ink);padding-right:12px;border-right:1px solid var(--line)}
+  .guard span:not(.guard-t){display:inline-flex;align-items:center;gap:6px}
+  .guard span:not(.guard-t)::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--line);display:inline-block}
 
   /* import */
   .imp{display:grid;grid-template-columns:1fr 1fr;gap:26px}
@@ -171,6 +175,13 @@
   .expl dl{margin:8px 0 0;display:grid;grid-template-columns:52px 1fr;gap:6px 10px;font-size:13px}
   .expl dt{color:var(--mute)} .expl dd{margin:0}
   .anchor{margin-top:10px;border-left:2px solid var(--brand-soft);padding-left:10px;color:var(--sub);font-size:13px}
+  .choice{margin-top:9px;font-size:13px;font-weight:600;color:#8C3428}
+  .choice.ok{color:#0B4A3A}
+  .expl-sub{margin-top:6px;font-size:11.5px;color:var(--mute);line-height:1.6}
+  .qa-list{display:grid;gap:1px;font-size:12px}
+  .qa-row{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-radius:4px;cursor:pointer}
+  .qa-row:hover{background:#fff}
+  .qa-row b{font-family:var(--mono)}
   .ai-btn{margin-top:10px}
   .qnav{display:flex;align-items:center;gap:10px;margin-top:16px}
   .qnav .sp{margin-left:auto;font-size:12px;color:var(--mute)}
@@ -273,35 +284,46 @@
   <section class="sec" id="method">
     <div class="wrap">
       <div class="sec-h">
-        <div><div class="no">02 / METHOD</div><h2>背题不是刷数量，是把题变成画面</h2></div>
-        <div class="note">这套流程照的是那份 38 话题的做题记录：完整题干、选项、答案、档位、错因紧跟着解析。这里把它换成眼睛能记住的形式。</div>
+        <div><div class="no">02 / METHOD</div><h2>四步背题法：视线先落地，错题才扎根</h2></div>
+        <div class="note">来自那份对话里第 24 条的方法总结：视觉排版、红绿分区、错因归类、二次重测。这里把它做成能点的界面。</div>
       </div>
       <div class="method">
         <div class="m-cell">
           <div class="k">STEP 01</div>
-          <h3>视觉编码</h3>
-          <p>题干里的考点词自动上色，选项固定用 A 绿、B 褐、C 蓝灰、D 砖红四个色块。你记的是「哪个颜色的哪一块」，不是一长串句子。</p>
+          <h3>视觉排版法</h3>
+          <p>完整题干和选项在前，✅ 正确答案置顶，解析一句，最后一句紧跟 ❌ 你的选择。视线走一个 Z 字：答案 → 为什么 → 我错在哪，认知冲突当场发生。</p>
         </div>
         <div class="m-cell">
           <div class="k">STEP 02</div>
-          <h3>残影回忆</h3>
-          <p>点「遮题」，题干模糊成一片影子，只留下高亮考点词当骨架。凭刚才那一眼的残影作答，答完再还原对照。</p>
+          <h3>红绿分区</h3>
+          <p>答错进红叉区，答对进绿勾区。考前只打开红叉，反复盘烂；绿勾只扫一眼答案，确认不是蒙对的就放过。</p>
         </div>
         <div class="m-cell">
           <div class="k">STEP 03</div>
-          <h3>错因紧跟解析</h3>
-          <p>判对判错之后立刻给正确答案、错因和一句视觉联想；错题按档位颜色进答题卡，红色优先复习，绿色只需过一遍。</p>
+          <h3>错因归类</h3>
+          <p>三种错法：文字陷阱（参数与超参数）、概念边界（监督与无监督）、算法对照（Bagging 独立、Boosting 串行）。抓住类型，做一道会一类。</p>
+        </div>
+        <div class="m-cell">
+          <div class="k">STEP 04</div>
+          <h3>二次重测</h3>
+          <p>第 1 天看红叉解析，第 3 天遮住答案口头复述，第 7 天回原题库重做。没经过遮题复述的「懂了」，多半是假性记忆。</p>
         </div>
       </div>
       <div class="visual-strip">
-        <div class="vs"><div class="lab">考点上色</div><div class="demo">题干里的<span class="kw-demo">维度灾难</span>这类术语会被固定标出来，视觉先抓骨架。</div></div>
-        <div class="vs"><div class="lab">字母色块</div><div class="demo"><span class="lid-demo a">A</span><span class="lid-demo b">B</span><span class="lid-demo c">C</span><span class="lid-demo d">D</span>四色固定位置，回忆时先想起色块。</div></div>
-        <div class="vs"><div class="lab">残影</div><div class="demo"><span class="ghost-demo">题干模糊成影子，只留高亮词</span></div></div>
-        <div class="vs"><div class="lab">答案框</div><div class="demo">正确项用<span class="ans-demo">绿框</span>圈住，错误项灰下去，一眼分清。</div></div>
+        <div class="vs"><div class="lab">答案置顶</div><div class="demo"><span class="ans-demo">✅ 正确答案：B</span> 加粗、带选项文字，一眼见结果。</div></div>
+        <div class="vs"><div class="lab">你的选择紧跟</div><div class="demo">解析最后一句：<b style="color:#A33B2E">❌ 你的选择：C</b>，视线不用上下跳。</div></div>
+        <div class="vs"><div class="lab">红绿灯</div><div class="demo"><span class="dot g"></span> 综合常规死磕 · <span class="dot y"></span> 细节易错对比记 · <span class="dot r"></span> 低频最后扫</div></div>
+        <div class="vs"><div class="lab">速查表</div><div class="demo">先给一张「题号 → 答案」的表，核对完再看错题解析。</div></div>
+      </div>
+      <div class="guard">
+        <span class="guard-t">考场避坑三条</span>
+        <span>看到「只能 / 必须 / 一定」绝对化表述，先按错处理</span>
+        <span>公有云题目里出现「物理隔离」，基本是错的</span>
+        <span>「必须手动」多半错，云服务默认自动化</span>
       </div>
       <div class="cta-row">
         <button class="btn-main" id="startMain">进入背题台</button>
-        <button class="btn-line" id="startHard">只看易混与低频</button>
+        <button class="btn-line" id="startHard">只看红叉与黄灯</button>
         <span class="hint">空格遮题 · ←→ 切题 · 记录只存在本机浏览器</span>
       </div>
     </div>
@@ -413,14 +435,17 @@
       <div class="side-filters">
         <button class="chip on" data-filter="all">全部</button>
         <button class="chip" data-filter="undo">未做</button>
-        <button class="chip" data-filter="wrong">错题</button>
+        <button class="chip" data-filter="wrong">红叉</button>
+        <button class="chip" data-filter="right">绿勾</button>
         <button class="chip" data-filter="mark">标记</button>
       </div>
       <div class="side-acts">
+        <button class="linkbtn" id="qaBtn">答案速查表</button>
+        <button class="linkbtn" id="reciteBtn">速记扫读模式</button>
+        <button class="linkbtn" id="exportBtn">导出红叉 JSON</button>
         <button class="linkbtn" id="resetBtn">清空本机记录</button>
-        <button class="linkbtn" id="exportBtn">导出错题 JSON</button>
       </div>
-      <div class="side-tip">空格：遮题 / 还原<br>← →：切题<br>记录只存在于这台设备</div>
+      <div class="side-tip">空格：遮题 / 还原<br>← →：切题<br>第 3 天遮答案复述，第 7 天回原题库重做<br>记录只存在于这台设备</div>
     </aside>
   </div>
 </div>

@@ -12,7 +12,7 @@
 
   var store = load();
   function load() {
-    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [] };
+    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {} };
     try {
       var raw = JSON.parse(localStorage.getItem(LS) || "{}");
       if (raw && typeof raw === "object") {
@@ -21,6 +21,7 @@
         base.ans = raw.ans || {};
         base.cache = raw.cache || {};
         base.custom = raw.custom || [];
+        base.wrongAt = raw.wrongAt || {};
       }
     } catch (e) {}
     return base;
@@ -30,7 +31,11 @@
   }
 
   var TYPE = { s: "单选", m: "多选", j: "判断" };
-  var TIER = { g: { t: "必背", d: "g" }, y: { t: "易混", d: "y" }, r: { t: "低频", d: "r" } };
+  var TIER = {
+    g: { t: "综合常规", d: "g", n: "死磕" },
+    y: { t: "细节易错", d: "y", n: "对比记" },
+    r: { t: "低频可跳", d: "r", n: "最后扫" }
+  };
   var LETTERS = ["A", "B", "C", "D", "E", "F"];
 
   var KWS = ["MindSpore", "PaddlePaddle", "TensorFlow", "ModelArts", "Transformer", "PyTorch", "DeepSeek",
@@ -96,7 +101,7 @@
           '<i style="width:' + (b.r / total * 100) + '%;background:var(--r)"></i></div>';
       }
       var tiers = b.g + b.y + b.r > 0
-        ? '<div class="tierline"><em><i class="dot g"></i>必背 ' + b.g + '</em><em><i class="dot y"></i>易混 ' + b.y + '</em><em><i class="dot r"></i>低频 ' + b.r + '</em></div>'
+        ? '<div class="tierline"><em><i class="dot g"></i>综合常规 ' + b.g + '</em><em><i class="dot y"></i>细节易错 ' + b.y + '</em><em><i class="dot r"></i>低频 ' + b.r + '</em></div>'
         : '<div class="tierline"><em>自建题库</em></div>';
       return '<tr class="bank" data-bank="' + esc(b.key) + '">' +
         '<td><div class="lib-name">' + esc(b.name) + (b.custom ? '<span class="imp-tag">本地</span>' : '') + '<span>' + (b.custom ? "本机导入 · 仅此设备可见" : "采集于公开模拟考试页 · 答案同源") + '</span></div></td>' +
@@ -119,7 +124,7 @@
   function tierTxt() { return ""; }
 
   /* ---------- 做题台 ---------- */
-  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all" };
+  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", recite: false, qa: false };
 
   function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
 
@@ -151,7 +156,7 @@
   function openDrill(bank, mode) {
     var st = document.getElementById("stage");
     if (!st) return;
-    S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false;
+    S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false;
     S.items = buildItems(bank, mode);
     st.hidden = false;
     document.body.style.overflow = "hidden";
@@ -202,10 +207,12 @@
     });
     var markBtn = document.getElementById("markBtn");
     markBtn.textContent = store.mark.indexOf(q.id) > -1 ? "已标记 ×" : "标记本题";
-    document.getElementById("submitBtn").textContent = rec ? "已提交" : "提交答案";
-    document.getElementById("submitBtn").disabled = !!rec;
+    document.getElementById("submitBtn").textContent = S.recite ? "速记模式 · 直接看答案" : (rec ? "已提交" : "提交答案");
+    document.getElementById("submitBtn").disabled = S.recite || !!rec;
     document.getElementById("ghostBtn").textContent = S.ghosted ? "还原题干" : "遮题回忆";
-    if (rec) renderFb(q, rec); else fb.hidden = true;
+    if (S.recite) renderRecite(q);
+    else if (rec) renderFb(q, rec);
+    else fb.hidden = true;
   }
 
   function renderFb(q, rec) {
@@ -215,21 +222,35 @@
     var right = (q.a || []).slice().sort().join("、");
     var cached = store.cache[q.id];
     var trap = cached && cached.trap ? cached.trap : defaultTrap(q, rec);
-    var why = cached && cached.why ? cached.why : "";
     var anchor = cached && cached.anchor ? cached.anchor : defaultAnchor(q);
+    var tier = TIER[q.tier] || { t: "未分档", n: "" };
+    var kw = pickKeyword(q.q) || (q.topic || "考点");
+    var why = cached && cached.why ? cached.why
+      : "考点在「" + (q.topic || "未归类") + "」。本题为" + (TYPE[q.t] || "单选") + "，正确项 " + right +
+        "；把题干里的「" + kw + "」当触发器，看到它就落到这个答案。";
+    var picks = (rec.p || []).join("、") || "未选";
+    var pickTxt = ansPickText(q, rec.p);
+    var age = store.wrongAt[q.id] ? Math.floor((Date.now() - store.wrongAt[q.id]) / 86400000) : null;
     var aiReady = !!lmApi();
     fb.innerHTML =
       '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") +
-      '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">正确答案 ' + right + '</span></div>' +
-      '<div class="ansbox">正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
-      '<div class="expl"><span class="lab">考点</span>' + esc(q.topic || "未归类") + ' · ' + (TIER[q.tier] || { t: "未分档" }).t +
-      (why ? '<dl><dt>因</dt><dd>' + esc(why) + '</dd></dl>' : '') +
+      '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
+      '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
+      '<div class="expl">' +
+      '<div><span class="lab">解析</span>' + esc(why) + '</div>' +
       '<dl><dt>错因</dt><dd>' + esc(trap) + '</dd></dl>' +
+      '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
+      (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
       '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
       (aiReady ? '<button class="btn-line ai-btn" id="aiGen">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
       '</div>';
     var g = document.getElementById("aiGen");
     if (g) g.addEventListener("click", function () { aiExplain(q, g); });
+  }
+
+  function ansPickText(q, picks) {
+    var idx = (picks || []).map(function (l) { return LETTERS.indexOf(String(l).toUpperCase()); });
+    return idx.map(function (i) { return i >= 0 && q.o[i] ? q.o[i] : ""; }).filter(Boolean).join(" / ");
   }
 
   function defaultTrap(q, rec) {
@@ -256,7 +277,26 @@
     return "";
   }
 
+  function renderRecite(q) {
+    var fb = document.getElementById("fb");
+    var tier = TIER[q.tier] || { t: "未分档", n: "" };
+    var right = (q.a || []).slice().sort().join("、");
+    var kw = pickKeyword(q.q) || (q.topic || "考点");
+    var cached = store.cache[q.id];
+    var wrongs = LETTERS.slice(0, q.o.length).filter(function (l) { return (q.a || []).indexOf(l) === -1; });
+    fb.hidden = false;
+    fb.innerHTML =
+      '<div class="verdict ok">速记扫读<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
+      '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
+      '<div class="expl">' +
+      '<div><span class="lab">一句话</span>' + esc(cached && cached.why ? cached.why : ('看到「' + kw + '」就落 ' + right + '，这是本题唯一的触发器。')) + '</div>' +
+      (wrongs.length ? '<div class="choice">❌ 干扰项：' + wrongs.join("、") + '，扫读时直接划掉</div>' : '') +
+      '<div class="anchor">视觉锚点：' + esc(cached && cached.anchor ? cached.anchor : defaultAnchor(q)) + '</div>' +
+      '</div>';
+  }
+
   function pick(i) {
+    if (S.recite) return;
     var q = S.items[S.i];
     if (!q || store.ans[q.id]) return;
     var L = LETTERS[i];
@@ -280,7 +320,11 @@
     var mine = rec.p.slice().sort().join(",");
     rec.ok = right === mine;
     store.ans[q.id] = rec;
-    if (!rec.ok && store.wrong.indexOf(q.id) === -1) store.wrong.push(q.id);
+    if (!rec.ok && store.wrong.indexOf(q.id) === -1) {
+      store.wrong.push(q.id);
+      if (!store.wrongAt) store.wrongAt = {};
+      if (!store.wrongAt[q.id]) store.wrongAt[q.id] = Date.now();
+    }
     if (rec.ok) {
       var wi = store.wrong.indexOf(q.id);
       if (wi > -1) store.wrong.splice(wi, 1);
@@ -291,15 +335,23 @@
 
   function renderSheet() {
     var sheet = document.getElementById("sheet");
-    var cells = S.items.map(function (q, i) {
-      var rec = store.ans[q.id];
-      var cls = "cell";
-      if (rec) cls += rec.ok ? " ok" : " no";
-      if (i === S.i) cls += " cur";
-      if (store.mark.indexOf(q.id) > -1) cls += " mk";
-      return '<button class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
-    }).join("");
-    sheet.innerHTML = cells;
+    if (S.qa) {
+      sheet.className = "qa-list";
+      sheet.innerHTML = S.items.map(function (q, i) {
+        return '<div class="qa-row" data-jump="' + i + '"><span>' + (i + 1) + '. 第 ' + (q.no || i + 1) + ' 题</span><b>' +
+          ((q.a || []).join("、") || "—") + '</b></div>';
+      }).join("");
+    } else {
+      sheet.className = "sheet";
+      sheet.innerHTML = S.items.map(function (q, i) {
+        var rec = store.ans[q.id];
+        var cls = "cell";
+        if (rec) cls += rec.ok ? " ok" : " no";
+        if (i === S.i) cls += " cur";
+        if (store.mark.indexOf(q.id) > -1) cls += " mk";
+        return '<button class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+      }).join("");
+    }
     Array.prototype.forEach.call(sheet.querySelectorAll("[data-jump]"), function (b) {
       b.addEventListener("click", function () { S.i = parseInt(b.getAttribute("data-jump"), 10); S.ghosted = false; renderQ(); renderSheet(); renderProgress(); });
     });
@@ -594,9 +646,19 @@
     if (i > -1) store.mark.splice(i, 1); else store.mark.push(q.id);
     persist(); renderQ(); renderSheet();
   });
+  on("qaBtn", "click", function () {
+    S.qa = !S.qa;
+    document.getElementById("qaBtn").textContent = S.qa ? "回到答题卡" : "答案速查表";
+    renderSheet();
+  });
+  on("reciteBtn", "click", function () {
+    S.recite = !S.recite;
+    document.getElementById("reciteBtn").textContent = S.recite ? "退出速记模式" : "速记扫读模式";
+    renderQ();
+  });
   on("resetBtn", "click", function () {
     if (!window.confirm("清空本机的做题记录、错题和标记？导入的自建题库保留。")) return;
-    store.wrong = []; store.mark = []; store.ans = {}; store.cache = {};
+    store.wrong = []; store.mark = []; store.ans = {}; store.cache = {}; store.wrongAt = {};
     persist(); renderAll();
   });
   on("exportBtn", "click", function () {
@@ -627,6 +689,7 @@
         var hit = f === "all" ||
           (f === "undo" && !rec) ||
           (f === "wrong" && rec && !rec.ok) ||
+          (f === "right" && rec && rec.ok) ||
           (f === "mark" && store.mark.indexOf(q.id) > -1);
         if (hit) { S.i = i; S.ghosted = false; renderQ(); renderSheet(); renderProgress(); return; }
       }
