@@ -786,12 +786,14 @@
     stem.innerHTML = markWords(esc(q.q));
     var sc = store.sched[q.id];
     var redo = !!(sc && sc.s > 0 && sc.s < 4);
-    var rec = redo ? null : store.ans[q.id];
-    var picks = rec ? rec.p : (S.draft[q.id] || []);
+    var draft = S.draft[q.id];
+    var rec = store.ans[q.id];
+    var showRec = !!rec && !draft;
+    var picks = draft || (rec ? rec.p : []);
     opts.innerHTML = q.o.map(function (txt, i) {
       var sel = picks.indexOf(LETTERS[i]) > -1;
       var cls = "opt" + (sel ? " sel" : "");
-      if (rec) {
+      if (showRec) {
         var isRight = (q.a || []).indexOf(LETTERS[i]) > -1;
         if (isRight) cls += " right";
         else if (sel) cls += " wrong";
@@ -803,11 +805,12 @@
     });
     var markBtn = document.getElementById("markBtn");
     markBtn.textContent = store.mark.indexOf(q.id) > -1 ? "已标记 ×" : "标记本题";
-    document.getElementById("submitBtn").textContent = S.recite ? "速记模式 · 直接看答案" : (rec ? "已提交" : "提交答案");
-    document.getElementById("submitBtn").disabled = S.recite || !!rec;
+    document.getElementById("submitBtn").textContent = S.recite ? "速记模式 · 直接看答案"
+      : (showRec ? "已提交" : (redo ? "提交复述" : "提交答案"));
+    document.getElementById("submitBtn").disabled = S.recite || showRec;
     document.getElementById("ghostBtn").textContent = S.ghosted ? "还原题干" : "遮题回忆";
     if (S.recite) renderRecite(q);
-    else if (rec) renderFb(q, rec);
+    else if (showRec) renderFb(q, rec);
     else fb.hidden = true;
   }
 
