@@ -247,9 +247,14 @@
     var anchor = cached && cached.anchor ? cached.anchor : defaultAnchor(q);
     var tier = TIER[q.tier] || { t: "未分档", n: "" };
     var kw = pickKeyword(q.q) || (q.topic || "考点");
+    var rightTxt = (q.a || []).map(function (l) { return q.o[LETTERS.indexOf(l)] || ""; }).filter(Boolean).join(" / ");
+    if (rightTxt.length > 56) rightTxt = rightTxt.slice(0, 54) + "…";
+    var gist = (DATA && DATA.gists && DATA.gists[q.topic]) || q.tg || "";
     var why = cached && cached.why ? cached.why
-      : "考点在「" + (q.topic || "未归类") + "」。本题为" + (TYPE[q.t] || "单选") + "，正确项 " + right +
-        "；把题干里的「" + kw + "」当触发器，看到它就落到这个答案。";
+      : (gist ? gist + " " : "") +
+        "本题为" + (TYPE[q.t] || "单选") + "，正确项 " + right + (rightTxt ? "（" + rightTxt + "）" : "") +
+        (kw === (q.topic || "") ? "；先在「" + (q.topic || "未归类") + "」这组里比对选项差异，再核对答案。"
+          : "；看到题干里的「" + kw + "」，先落到「" + (q.topic || "未归类") + "」再核对答案。");
     var picks = (rec.p || []).join("、") || "未选";
     var pickTxt = ansPickText(q, rec.p);
     var age = store.wrongAt[q.id] ? Math.floor((Date.now() - store.wrongAt[q.id]) / 86400000) : null;
