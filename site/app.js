@@ -692,7 +692,7 @@
   function openReview(items, title) {
     RV.items = items.slice();
     RV.title = title || "当前题库";
-    var hasWrong = items.some(function (q) { var r = store.ans[q.id]; return r && !r.ok; });
+    var hasWrong = items.some(function (q) { return !!store.ans[q.id] && isWrongNow(q); });
     RV.scope = hasWrong ? "wrong" : "all";
     if (!RV.bound) {
       RV.bound = true;
@@ -751,12 +751,9 @@
   }
 
   function gotoQuestion(id) {
+    if (document.getElementById("stage").hidden) openDrill("all", "seq");
     var idx = -1;
     for (var i = 0; i < S.items.length; i++) { if (S.items[i].id === id) { idx = i; break; } }
-    if (idx < 0) {
-      if (document.getElementById("stage").hidden) openDrill("all", "seq");
-      for (var j = 0; j < S.items.length; j++) { if (S.items[j].id === id) { idx = j; break; } }
-    }
     closeOverlay("reviewOv"); closeOverlay("reportOv"); closeOverlay("searchOv");
     if (idx > -1) {
       S.i = idx; S.ghosted = false; S.recite = false; S.qa = false;
@@ -1094,7 +1091,14 @@
 
   Array.prototype.forEach.call(document.querySelectorAll(".modes .chip"), function (c) {
     c.addEventListener("click", function () {
-      openDrill(S.bank, c.getAttribute("data-mode"));
+      var m = c.getAttribute("data-mode");
+      if (m === "all") {
+        openDrill("all", "seq");
+        S.mode = "all";
+        markModes();
+        return;
+      }
+      openDrill(S.bank, m);
       markModes();
     });
   });
@@ -1202,6 +1206,10 @@
   /* 初始化 */
   renderBanks();
   renderPlan();
+  (function () {
+    var v = document.getElementById("verLine");
+    if (v) v.textContent = "HCIA-AI · 全库 " + (DATA.count || Q.length) + " 题 · 第一例";
+  })();
   lmState().then(setAiBadge);
   var ocrSt = document.getElementById("stOCR");
   if (ocrSt) ocrSt.textContent = ("TextDetector" in window) ? "可用" : "不可用";
