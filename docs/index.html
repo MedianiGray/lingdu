@@ -220,7 +220,7 @@
   .mini th,.mini td{padding:7px 10px;border-bottom:1px solid var(--line-2)}
   .mini tr:last-child td{border-bottom:0}
   .mini td.cut{max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .kv{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:16px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:16px}
   .kv>div{background:#fff;padding:11px 12px}
   .kv .v{font-family:var(--mono);font-size:19px;font-weight:650;line-height:1.3}
   .kv .t{font-size:11.5px;color:var(--mute)}
@@ -233,6 +233,12 @@
   .rv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .rv-chips .chip{font-size:11.5px;padding:3px 9px}
   .cta-sub{margin-top:10px}
+  .plan{display:flex;align-items:stretch;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+  .pcell{background:#fff;padding:14px 18px;min-width:120px}
+  .pcell .t{font-size:11.5px;color:var(--mute);letter-spacing:.03em}
+  .pcell .v{font-family:var(--mono);font-size:21px;font-weight:650;line-height:1.4}
+  .pcell .v small{font-size:12px;font-weight:400;color:var(--mute);margin-left:4px}
+  .pbtn{background:#fff;padding:14px 18px;margin-left:auto;display:flex;align-items:center;gap:12px}
   .sinput{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13.5px;font-family:inherit;color:var(--ink);background:#fff}
   .sinput:focus{outline:2px solid #DCE8E1;outline-offset:1px}
   .srow{display:grid;grid-template-columns:52px 62px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line-2);font-size:12.5px}
@@ -263,6 +269,8 @@
     .overlay{padding:16px 10px}
     .ovcard{padding:18px 16px}
     .mini td.cut{max-width:150px}
+    .plan{flex-wrap:wrap}
+    .pbtn{margin-left:0;width:100%;justify-content:space-between}
   }
 </style>
 </head>
@@ -308,6 +316,16 @@
       <div class="sec-h">
         <div><div class="no">01 / LIBRARY</div><h2>题库只有一套主线，其余是子库</h2></div>
         <div class="note">不做卡片墙。一行一套题库，点进去就是做题台；新增一套只需要一个 CSV。</div>
+      </div>
+      <div class="plan" id="planStrip">
+        <div class="pcell"><div class="t">今日到期</div><div class="v" id="pDue">0</div></div>
+        <div class="pcell"><div class="t">还没做</div><div class="v" id="pNew">0</div></div>
+        <div class="pcell"><div class="t">已掌握</div><div class="v" id="pMast">0<small>%</small></div></div>
+        <div class="pcell"><div class="t">待复测</div><div class="v" id="pReview">0</div></div>
+        <div class="pbtn">
+          <button class="btn-main" id="startToday">开始今日任务</button>
+          <span class="cap" id="pNote">到期优先 → 新题 → 薄弱知识点</span>
+        </div>
       </div>
       <div class="lib">
         <table>
@@ -506,6 +524,7 @@
       <button class="chip on" data-mode="seq">顺序</button>
       <button class="chip" data-mode="rand">随机</button>
       <button class="chip" data-mode="wrong">错题</button>
+      <button class="chip" data-mode="due">到期复测</button>
       <button class="chip" data-mode="hard">细节易错 + 低频</button>
       <button class="chip" data-mode="all">全部四库</button>
     </div>
@@ -568,9 +587,10 @@
   var Q = DATA.questions || [];
   var LS = "tikuHub.v2";
 
+  var DAY = 86400000;
   var store = load();
   function load() {
-    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {} };
+    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {} };
     try {
       var raw = JSON.parse(localStorage.getItem(LS) || "{}");
       if (raw && typeof raw === "object") {
@@ -580,6 +600,13 @@
         base.cache = raw.cache || {};
         base.custom = raw.custom || [];
         base.wrongAt = raw.wrongAt || {};
+        base.sched = raw.sched || {};
+        Object.keys(base.ans).forEach(function (id) {
+          if (base.sched[id]) return;
+          var rec = base.ans[id];
+          var at = base.wrongAt[id] || Date.now();
+          base.sched[id] = rec && rec.ok ? { s: 0, next: 0 } : { s: 1, at: at, next: at + 3 * DAY };
+        });
       }
     } catch (e) {}
     return base;
@@ -682,7 +709,7 @@
   function tierTxt() { return ""; }
 
   /* ---------- 做题台 ---------- */
-  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", recite: false, qa: false };
+  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", recite: false, qa: false, draft: {} };
 
   function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
 
@@ -702,6 +729,13 @@
     if (mode === "hard") {
       all = all.filter(function (q) { return q.tier === "y" || q.tier === "r"; });
     }
+    if (mode === "due") {
+      var now = Date.now();
+      all = all.filter(function (q) {
+        var sc = store.sched[q.id];
+        return sc && sc.s > 0 && sc.s < 4 && sc.next <= now;
+      });
+    }
     if (mode === "rand") {
       for (var i = all.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
@@ -711,21 +745,22 @@
     return all;
   }
 
-  function openDrill(bank, mode) {
+  function openDrill(bank, mode, items, title) {
     var st = document.getElementById("stage");
     if (!st) return;
     S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false;
-    S.items = buildItems(bank, mode);
+    S.items = items || buildItems(bank, mode);
     st.hidden = false;
     document.body.style.overflow = "hidden";
-    document.getElementById("stageBank").textContent =
-      bank === "all" ? "全部四库" : (bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库";
+    document.getElementById("stageBank").textContent = title ||
+      (bank === "all" ? "全部四库" : (bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库");
     renderAll();
   }
   function closeDrill() {
     document.getElementById("stage").hidden = true;
     document.body.style.overflow = "";
     persist();
+    renderPlan();
   }
 
   function renderAll() { renderQ(); renderSheet(); renderProgress(); }
@@ -749,9 +784,12 @@
       '<span class="mono" style="margin-left:auto">#' + q.id + '</span>';
     stem.className = "stem" + (S.ghosted ? " ghost" : "");
     stem.innerHTML = markWords(esc(q.q));
-    var rec = store.ans[q.id];
+    var sc = store.sched[q.id];
+    var redo = !!(sc && sc.s > 0 && sc.s < 4);
+    var rec = redo ? null : store.ans[q.id];
+    var picks = rec ? rec.p : (S.draft[q.id] || []);
     opts.innerHTML = q.o.map(function (txt, i) {
-      var sel = rec && rec.p.indexOf(LETTERS[i]) > -1;
+      var sel = picks.indexOf(LETTERS[i]) > -1;
       var cls = "opt" + (sel ? " sel" : "");
       if (rec) {
         var isRight = (q.a || []).indexOf(LETTERS[i]) > -1;
@@ -796,9 +834,10 @@
       '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
       '<div class="expl">' +
       '<div><span class="lab">解析</span>' + esc(why) + '</div>' +
-      '<dl><dt>错因</dt><dd>' + esc(trap) + '</dd></dl>' +
+      '<dl><dt>' + (ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd></dl>' +
       '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
       (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
+      '<div class="expl-sub">' + esc(schedLine(q)) + '</div>' +
       '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
       (aiReady ? '<button class="btn-line ai-btn" id="aiGen">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
       '</div>';
@@ -814,6 +853,9 @@
   function defaultTrap(q, rec) {
     var miss = (q.a || []).filter(function (l) { return rec.p.indexOf(l) === -1; });
     if (q.t === "m") {
+      if (rec.ok) {
+        return "多选最容易漏选：本题正确答案共 " + (q.a || []).length + " 项，少选一项就算错，下次仍要按项核对。";
+      }
       return "多选失分几乎都在漏选：本题正确答案共 " + (q.a || []).length + " 项" +
         (miss.length ? "，你漏了 " + miss.join("、") : "，你多选了不该选的项") + "。";
     }
@@ -856,39 +898,59 @@
   function pick(i) {
     if (S.recite) return;
     var q = S.items[S.i];
-    if (!q || store.ans[q.id]) return;
+    if (!q) return;
+    var sc = store.sched[q.id];
+    if (store.ans[q.id] && !(sc && sc.s > 0 && sc.s < 4)) return;
     var L = LETTERS[i];
-    var rec = store.ans[q.id] || { p: [], ok: false };
+    var picks = (S.draft[q.id] || []).slice();
     if (q.t === "m") {
-      var at = rec.p.indexOf(L);
-      if (at > -1) rec.p.splice(at, 1); else rec.p.push(L);
+      var at = picks.indexOf(L);
+      if (at > -1) picks.splice(at, 1); else picks.push(L);
     } else {
-      rec.p = [L];
+      picks = [L];
     }
-    store.ans[q.id] = rec;
+    S.draft[q.id] = picks;
     renderQ();
   }
 
   function submit() {
     var q = S.items[S.i];
-    if (!q || store.ans[q.id]) return;
-    var rec = store.ans[q.id] || { p: [] };
-    if (!rec.p.length) { flashNav("先选一个选项"); return; }
+    if (!q) return;
+    var sc0 = store.sched[q.id];
+    if (store.ans[q.id] && !(sc0 && sc0.s > 0 && sc0.s < 4)) return;
+    var picks = S.draft[q.id] || [];
+    if (!picks.length) { flashNav("先选一个选项"); return; }
+    var rec = { p: picks.slice(), ok: false };
     var right = (q.a || []).slice().sort().join(",");
     var mine = rec.p.slice().sort().join(",");
     rec.ok = right === mine;
+    delete S.draft[q.id];
     store.ans[q.id] = rec;
-    if (!rec.ok && store.wrong.indexOf(q.id) === -1) {
-      store.wrong.push(q.id);
+    var sc = store.sched[q.id] || { s: 0, next: 0 };
+    if (!rec.ok) {
+      sc.s = 1; sc.at = Date.now(); sc.next = Date.now() + 3 * DAY;
+      store.sched[q.id] = sc;
+      if (store.wrong.indexOf(q.id) === -1) store.wrong.push(q.id);
       if (!store.wrongAt) store.wrongAt = {};
       if (!store.wrongAt[q.id]) store.wrongAt[q.id] = Date.now();
-    }
-    if (rec.ok) {
-      var wi = store.wrong.indexOf(q.id);
-      if (wi > -1) store.wrong.splice(wi, 1);
+    } else {
+      if (sc.s === 1) {
+        sc.s = 2;
+        var base7 = (store.wrongAt[q.id] || Date.now()) + 7 * DAY;
+        sc.next = base7 <= Date.now() ? Date.now() + DAY : base7;
+      } else if (sc.s >= 2) {
+        sc.s = 4; sc.next = 0;
+      } else {
+        sc.s = 0; sc.next = 0;
+      }
+      store.sched[q.id] = sc;
+      if (sc.s === 0 || sc.s === 4) {
+        var wi = store.wrong.indexOf(q.id);
+        if (wi > -1) store.wrong.splice(wi, 1);
+      }
     }
     persist();
-    renderQ(); renderSheet();
+    renderQ(); renderSheet(); renderPlan();
   }
 
   function renderSheet() {
@@ -902,9 +964,9 @@
     } else {
       sheet.className = "sheet";
       sheet.innerHTML = S.items.map(function (q, i) {
-        var rec = store.ans[q.id];
         var cls = "cell";
-        if (rec) cls += rec.ok ? " ok" : " no";
+        if (isWrongNow(q)) cls += " no";
+        else if (isMastered(q)) cls += " ok";
         if (i === S.i) cls += " cur";
         if (store.mark.indexOf(q.id) > -1) cls += " mk";
         return '<button class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
@@ -1193,8 +1255,8 @@
     return items.filter(function (q) {
       var rec = store.ans[q.id];
       if (scope === "all") return true;
-      if (scope === "wrong") return !!rec && !rec.ok;
-      if (scope === "right") return !!rec && rec.ok;
+      if (scope === "wrong") return !!store.ans[q.id] && isWrongNow(q);
+      if (scope === "right") return isMastered(q);
       if (scope === "undo") return !rec;
       if (scope === "mark") return store.mark.indexOf(q.id) > -1;
       return true;
@@ -1246,8 +1308,8 @@
       return '<div class="rv-grp"><div class="rv-gh"><i class="dot ' + tt.d + '"></i>' + tt.t + ' · ' + g.length + ' 题</div>' +
         '<table class="mini"><tbody>' + g.map(function (q) {
           var rec = store.ans[q.id];
-          var st = rec ? (rec.ok ? "绿勾" : "红叉") : "未做";
-          var stc = rec ? (rec.ok ? "#0B4A3A" : "#8C3428") : "#8A928B";
+          var st = !rec ? "未做" : (inReview(q) ? "复测中" : (rec.ok ? "绿勾" : "红叉"));
+          var stc = st === "绿勾" ? "#0B4A3A" : (st === "未做" ? "#8A928B" : "#8C3428");
           return '<tr>' +
             '<td class="mono" style="width:54px">' + (q.no || "—") + '</td>' +
             '<td class="mono" style="width:62px;color:#0B4A3A">' + ((q.a || []).join("、") || "—") + '</td>' +
@@ -1302,8 +1364,10 @@
 
   function renderReport(items, title) {
     var st = statsOf(items);
+    var pl = planOf(items);
     document.getElementById("rpTitle").textContent = "总体总结 · " + title;
-    var kv = [["题量", st.total], ["已答", st.done], ["未做", st.undo], ["答对", st.right], ["答错", st.wrong], ["正确率", st.acc + "%"]];
+    var kv = [["题量", st.total], ["已答", st.done], ["未做", st.undo], ["答对", st.right], ["答错", st.wrong],
+      ["正确率", st.acc + "%"], ["待复测", pl.review.length], ["到期", pl.due.length]];
     document.getElementById("rpKv").innerHTML = kv.map(function (x) {
       return '<div><div class="v">' + x[1] + '</div><div class="t">' + x[0] + '</div></div>';
     }).join("");
@@ -1337,6 +1401,7 @@
       '<div class="rv-gh"><i class="dot r"></i>低频可跳 ' + (st.tierW.r || 0) + ' 道错</div>';
 
     var steps = [];
+    if (pl.due.length) steps.push("有 " + pl.due.length + " 道到期复测，先清到期，再补新题。");
     if (st.done === 0) steps.push("这个范围还没开始答，先做 10 题再回来总结。");
     if (st.wrong) steps.push("红叉存量 " + st.wrong + " 题：先只开红叉区，逐字看解析，别回头刷绿勾。");
     if (st.repair) steps.push("已修复 " + st.repair + " 题：这些题曾经错过，第 3 天遮住答案口头复述，确认不是假性记忆。");
@@ -1356,6 +1421,91 @@
   function openReport(items, title) {
     renderReport(items, title);
     openOverlay("reportOv");
+  }
+
+  function schedLine(q) {
+    var sc = store.sched[q.id];
+    var rec = store.ans[q.id];
+    if (!sc) return "";
+    var days = function (t) { return Math.max(1, Math.ceil((t - Date.now()) / DAY)); };
+    if (sc.s === 1 && rec && !rec.ok) return "已进红叉：第 1 天看解析，第 3 天遮答案口头复述（约 " + days(sc.next) + " 天后）";
+    if (sc.s === 1) return "复测没通过，回到第 1 天：先看解析，再等第 3 天复述";
+    if (sc.s === 2) return "第 3 天复述通过 · 第 7 天回原题库重做（约 " + days(sc.next) + " 天后）";
+    if (sc.s === 4) return "第 7 天重做通过：出库，进绿勾，不再排期";
+    return "首次答对，不进红叉；绿勾只扫答案，确认不是蒙对的";
+  }
+
+  /* ---------- 今日任务 ---------- */
+  function inReview(q) {
+    var sc = store.sched[q.id];
+    return !!(sc && sc.s > 0 && sc.s < 4);
+  }
+  function isWrongNow(q) {
+    if (inReview(q)) return true;
+    var rec = store.ans[q.id];
+    return !!rec && !rec.ok;
+  }
+  function isMastered(q) {
+    var rec = store.ans[q.id];
+    return !!rec && rec.ok && !inReview(q);
+  }
+
+  function planOf(items) {
+    var now = Date.now();
+    var due = [], review = [], fresh = [], mastered = [];
+    items.forEach(function (q) {
+      var sc = store.sched[q.id];
+      var rec = store.ans[q.id];
+      if (sc && sc.s > 0 && sc.s < 4) {
+        review.push(q);
+        if (sc.next <= now) due.push(q);
+        return;
+      }
+      if (!rec) { fresh.push(q); return; }
+      if (isMastered(q)) mastered.push(q);
+    });
+    return { due: due, review: review, fresh: fresh, mastered: mastered };
+  }
+
+  function tierRank(q) {
+    return q.tier === "g" ? 0 : q.tier === "y" ? 1 : 2;
+  }
+
+  function todayItems() {
+    var all = allItems();
+    var p = planOf(all);
+    var items = p.due.slice();
+    var fresh = p.fresh.slice().sort(function (a, b) { return tierRank(a) - tierRank(b); });
+    items = items.concat(fresh.slice(0, 20));
+    if (!items.length) items = all.slice(0, 30);
+    return { items: items, due: p.due.length, fresh: p.fresh.length };
+  }
+
+  function renderPlan() {
+    var all = allItems();
+    var p = planOf(all);
+    var pct = all.length ? p.mastered.length / all.length * 100 : 0;
+    var mast = pct >= 10 ? String(Math.round(pct)) : (pct > 0 ? pct.toFixed(1) : "0");
+    var d = document.getElementById("pDue");
+    if (d) d.textContent = p.due.length;
+    var nEl = document.getElementById("pNew");
+    if (nEl) nEl.textContent = p.fresh.length;
+    var rEl = document.getElementById("pReview");
+    if (rEl) rEl.textContent = p.review.length;
+    var mEl = document.getElementById("pMast");
+    if (mEl) mEl.innerHTML = mast + "<small>%</small>";
+    var note = document.getElementById("pNote");
+    if (note) {
+      note.textContent = p.due.length
+        ? "先清 " + p.due.length + " 道到期题，再补新题，错题按 3 / 7 天回流"
+        : "没有到期题；从新题和薄弱知识点接着做";
+    }
+  }
+
+  function openToday() {
+    var t = todayItems();
+    openDrill("all", "due", t.items, "今日任务 · 到期 " + t.due + " / 新题 " + Math.min(20, t.fresh));
+    markModes();
   }
 
   /* ---------- 全库检索 ---------- */
@@ -1404,6 +1554,7 @@
 
   on("startMain", "click", function () { openDrill("hcia", "seq"); });
   on("startHard", "click", function () { openDrill("hcia", "hard"); });
+  on("startToday", "click", openToday);
   on("openSearch", "click", function (e) { if (e) e.preventDefault(); openSearch(); });
   on("sGo", "click", runSearch);
   (function () {
@@ -1441,6 +1592,7 @@
       store.cache = d.cache || {};
       store.custom = d.custom || [];
       store.wrongAt = d.wrongAt || {};
+      store.sched = d.sched || {};
       persist();
       renderBanks();
       msg("已导入进度：已答 " + Object.keys(store.ans).length + " 题，自建题库 " + store.custom.length + " 套");
@@ -1499,8 +1651,9 @@
   });
   on("resetBtn", "click", function () {
     if (!window.confirm("清空本机的做题记录、错题和标记？导入的自建题库保留。")) return;
-    store.wrong = []; store.mark = []; store.ans = {}; store.cache = {}; store.wrongAt = {};
-    persist(); renderAll();
+    store.wrong = []; store.mark = []; store.ans = {}; store.cache = {}; store.wrongAt = {}; store.sched = {};
+    S.draft = {};
+    persist(); renderAll(); renderPlan();
   });
   on("exportBtn", "click", function () {
     var list = Q.filter(function (q) { return store.wrong.indexOf(q.id) > -1; });
@@ -1529,8 +1682,8 @@
         var q = S.items[i], rec = store.ans[q.id];
         var hit = f === "all" ||
           (f === "undo" && !rec) ||
-          (f === "wrong" && rec && !rec.ok) ||
-          (f === "right" && rec && rec.ok) ||
+          (f === "wrong" && isWrongNow(q)) ||
+          (f === "right" && isMastered(q)) ||
           (f === "mark" && store.mark.indexOf(q.id) > -1);
         if (hit) { S.i = i; S.ghosted = false; renderQ(); renderSheet(); renderProgress(); return; }
       }
@@ -1622,6 +1775,7 @@
 
   /* 初始化 */
   renderBanks();
+  renderPlan();
   lmState().then(setAiBadge);
   var ocrSt = document.getElementById("stOCR");
   if (ocrSt) ocrSt.textContent = ("TextDetector" in window) ? "可用" : "不可用";
