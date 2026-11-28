@@ -233,6 +233,12 @@
   .rv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .rv-chips .chip{font-size:11.5px;padding:3px 9px}
   .cta-sub{margin-top:10px}
+  .sinput{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13.5px;font-family:inherit;color:var(--ink);background:#fff}
+  .sinput:focus{outline:2px solid #DCE8E1;outline-offset:1px}
+  .srow{display:grid;grid-template-columns:52px 62px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line-2);font-size:12.5px}
+  .srow:hover{background:#FAFAF7}
+  .srow .cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .srow .bk{font-size:11px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   @media (max-width:860px){
     .wrap{padding:0 18px}
@@ -290,7 +296,7 @@
         <li><span>已收录题量</span><b id="mCount">544</b></li>
         <li><span>题库套数</span><b id="mBanks">4</b></li>
         <li><span>知识点</span><b>20 组</b></li>
-        <li><span>记忆档位</span><b>必背 / 易混 / 低频</b></li>
+        <li><span>记忆档位</span><b>综合常规 / 细节易错 / 低频可跳</b></li>
         <li><span>外部依赖</span><b>0</b></li>
         <li><span>解析来源</span><b>本机生成</b></li>
       </ul>
@@ -312,7 +318,7 @@
         </table>
         <div class="lib-foot">
           <span>主线为 2026AI 方向 HCIA-AI；三套微认证子库来自同一采集批次，答案同源。</span>
-          <a href="#import">再收一套 →</a>
+          <span><a href="#import">再收一套</a> · <a href="#" id="openSearch">全库检索 →</a></span>
         </div>
       </div>
     </div>
@@ -400,6 +406,11 @@
             <div class="stat-line"><span>本机 OCR</span><b id="stOCR">检测中</b></div>
             <div class="stat-line"><span>本机存储</span><b id="stLS">—</b></div>
           </div>
+          <div class="row">
+            <button class="btn-line" id="expProg">导出做题进度</button>
+            <button class="btn-line" id="impProg">导入进度</button>
+            <input type="file" id="progFile" accept=".json" hidden>
+          </div>
           <div class="pv" id="pvWrap"><div class="empty">解析后在这里预览前 8 题</div></div>
         </div>
       </div>
@@ -436,6 +447,18 @@
       </div>
     </div>
   </section>
+
+<div class="overlay" id="searchOv" hidden>
+  <div class="ovcard">
+    <div class="ov-h"><h3>全库检索</h3><button class="ov-x" data-close="searchOv" aria-label="关闭">×</button></div>
+    <div class="row" style="margin-top:12px">
+      <input id="sInput" class="sinput" placeholder="题干关键词 / 知识点 / 题号 / 题 ID" autocomplete="off">
+      <button class="btn-main" id="sGo">检索</button>
+    </div>
+    <div class="cap" id="sMeta" style="margin-top:8px">回车检索，最多列出 40 条；点「去做」回原题。</div>
+    <div id="sList" style="margin-top:12px"></div>
+  </div>
+</div>
 
 <div class="overlay" id="reviewOv" hidden>
   <div class="ovcard">
@@ -483,7 +506,7 @@
       <button class="chip on" data-mode="seq">顺序</button>
       <button class="chip" data-mode="rand">随机</button>
       <button class="chip" data-mode="wrong">错题</button>
-      <button class="chip" data-mode="hard">易混 + 低频</button>
+      <button class="chip" data-mode="hard">细节易错 + 低频</button>
       <button class="chip" data-mode="all">全部四库</button>
     </div>
   </div>

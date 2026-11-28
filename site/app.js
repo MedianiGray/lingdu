@@ -711,7 +711,7 @@
       if (document.getElementById("stage").hidden) openDrill("all", "seq");
       for (var j = 0; j < S.items.length; j++) { if (S.items[j].id === id) { idx = j; break; } }
     }
-    closeOverlay("reviewOv"); closeOverlay("reportOv");
+    closeOverlay("reviewOv"); closeOverlay("reportOv"); closeOverlay("searchOv");
     if (idx > -1) {
       S.i = idx; S.ghosted = false; S.recite = false; S.qa = false;
       renderQ(); renderSheet(); renderProgress();
@@ -800,6 +800,38 @@
     openOverlay("reportOv");
   }
 
+  /* ---------- 全库检索 ---------- */
+  function openSearch() {
+    openOverlay("searchOv");
+    var inp = document.getElementById("sInput");
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+    if (inp.value.trim()) runSearch();
+  }
+  function runSearch() {
+    var kw = document.getElementById("sInput").value.trim().toLowerCase();
+    var list = document.getElementById("sList");
+    var meta = document.getElementById("sMeta");
+    if (!kw) {
+      list.innerHTML = "";
+      meta.textContent = "回车检索，最多列出 40 条；点「去做」回原题。";
+      return;
+    }
+    var hits = allItems().filter(function (q) {
+      var hay = String(q.q) + " " + (q.a || []).join(" ") + " " + (q.o || []).join(" ") + " " + (q.topic || "") + " " + (q.no || "") + " " + q.id;
+      return hay.toLowerCase().indexOf(kw) > -1;
+    });
+    meta.textContent = "命中 " + hits.length + " 题" + (hits.length > 40 ? "，显示前 40 条" : "") + " · 关键词「" + kw + "」";
+    list.innerHTML = hits.slice(0, 40).map(function (q) {
+      return '<div class="srow"><span class="mono">' + (q.no || "—") + '</span>' +
+        '<span class="mono" style="color:#0B4A3A">' + ((q.a || []).join("、") || "—") + '</span>' +
+        '<span class="cut" title="' + esc(q.bn || "") + ' · ' + esc(q.topic || "") + '">' + esc(q.q) + '</span>' +
+        '<button class="go s-go" data-qid="' + q.id + '">去做</button></div>';
+    }).join("") || '<div class="empty">没有命中，换个关键词，比如「过采样」「RAG」「13080」</div>';
+    Array.prototype.forEach.call(list.querySelectorAll(".s-go"), function (b) {
+      b.addEventListener("click", function () { gotoQuestion(parseInt(b.getAttribute("data-qid"), 10)); });
+    });
+  }
+
   /* ---------- 事件 ---------- */
   function on(id, ev, fn) {
     var el = document.getElementById(id);
@@ -814,6 +846,50 @@
 
   on("startMain", "click", function () { openDrill("hcia", "seq"); });
   on("startHard", "click", function () { openDrill("hcia", "hard"); });
+  on("openSearch", "click", function (e) { if (e) e.preventDefault(); openSearch(); });
+  on("sGo", "click", runSearch);
+  (function () {
+    var inp = document.getElementById("sInput");
+    if (!inp) return;
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); runSearch(); }
+    });
+  })();
+
+  on("expProg", "click", function () {
+    var blob = new Blob([JSON.stringify({ v: 2, at: new Date().toISOString(), data: store }, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "tiku-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  on("impProg", "click", function () { document.getElementById("progFile").click(); });
+  on("progFile", "change", function () {
+    var f = document.getElementById("progFile").files[0];
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var d = null;
+      try {
+        var j = JSON.parse(String(fr.result || "{}"));
+        d = j.data || j;
+      } catch (e) { d = null; }
+      if (!d || typeof d !== "object" || !d.ans) { msg("这份文件不是进度备份"); return; }
+      if (!window.confirm("用这份进度覆盖本机记录？自建题库也会一并替换。")) { return; }
+      store.ans = d.ans || {};
+      store.wrong = d.wrong || [];
+      store.mark = d.mark || [];
+      store.cache = d.cache || {};
+      store.custom = d.custom || [];
+      store.wrongAt = d.wrongAt || {};
+      persist();
+      renderBanks();
+      msg("已导入进度：已答 " + Object.keys(store.ans).length + " 题，自建题库 " + store.custom.length + " 套");
+    };
+    fr.readAsText(f, "utf-8");
+  });
+
   on("reviewAll", "click", function () { openReview(allItems(), "全部题库"); });
   on("reportAll", "click", function () { openReport(allItems(), "全部题库"); });
   on("reviewBtn", "click", function () { openReview(S.items, document.getElementById("stageBank").textContent); });
