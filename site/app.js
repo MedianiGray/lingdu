@@ -9,6 +9,35 @@
   }
   var Q = DATA.questions || [];
   var LS = "tikuHub.v2";
+  var SET_KEY = "tikuHub.set.v1";
+  var SET = loadSet();
+  function loadSet() {
+    var base = { read: "lean", size: "m", density: "md", accent: "green", tags: true };
+    try {
+      var raw = JSON.parse(localStorage.getItem(SET_KEY) || "{}");
+      if (raw && typeof raw === "object") {
+        if (raw.read === "lean" || raw.read === "full") base.read = raw.read;
+        if (raw.size === "s" || raw.size === "m" || raw.size === "l") base.size = raw.size;
+        if (raw.density === "compact" || raw.density === "md" || raw.density === "roomy") base.density = raw.density;
+        if (raw.accent === "green" || raw.accent === "blue" || raw.accent === "clay") base.accent = raw.accent;
+        if (typeof raw.tags === "boolean") base.tags = raw.tags;
+      }
+    } catch (e) {}
+    return base;
+  }
+  function applySet() {
+    var el = document.documentElement;
+    el.setAttribute("data-read", SET.read);
+    el.setAttribute("data-size", SET.size);
+    el.setAttribute("data-density", SET.density);
+    el.setAttribute("data-accent", SET.accent);
+    el.setAttribute("data-tags", SET.tags ? "on" : "off");
+  }
+  function saveSet() {
+    try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) {}
+    applySet();
+  }
+  applySet();
 
   var DAY = 86400000;
   var store = load();
@@ -265,19 +294,23 @@
     var pickTxt = ansPickText(q, rec.p);
     var age = store.wrongAt[q.id] ? Math.floor((Date.now() - store.wrongAt[q.id]) / 86400000) : null;
     var aiReady = !!lmApi();
+    var full = SET.read === "full";
+    var detail =
+      '<dl><dt>' + (ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd></dl>' +
+      (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
+      '<div class="expl-sub">' + esc(schedLine(q)) + '</div>' +
+      '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
+      (aiReady ? '<button class="btn-line ai-btn" id="aiGen" style="margin-top:8px">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '');
+    var moreBlock = full
+      ? '<div class="fb-more open"><div class="fb-more-h">完整解析 · ' + (ok ? "易错点" : "错因") + ' / 锚点 / 排期</div><div class="expl">' + detail + '</div></div>'
+      : '<details class="fb-more"><summary>' + (ok ? "易错点" : "错因") + '、视觉锚点与复测排期</summary><div class="expl">' + detail + '</div></details>';
     fb.innerHTML =
       '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") +
       '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
       '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
       '<div class="fb-brief"><span class="lab">解析</span>' + esc(why) + '</div>' +
       '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
-      '<details class="fb-more"><summary>' + (ok ? "易错点" : "错因") + '、视觉锚点与复测排期</summary>' +
-      '<div class="expl"><dl><dt>' + (ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd></dl>' +
-      (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
-      '<div class="expl-sub">' + esc(schedLine(q)) + '</div>' +
-      '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
-      (aiReady ? '<button class="btn-line ai-btn" id="aiGen" style="margin-top:8px">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
-      '</div></details>' +
+      moreBlock +
       '<div class="fb-actions">' +
       '<button class="btn-line mem-open" id="memOpen">进入背题模式</button>' +
       '<button class="btn-line" id="fbPaper">看整卷结果</button>' +
@@ -1121,6 +1154,18 @@
       var tag = isRight ? (isSel ? "正确 · 你选" : "正确") : (isSel ? "你选" : "");
       return '<div class="' + c + '"><b>' + L + '</b><span>' + esc(t) + '</span><i>' + tag + '</i></div>';
     }).join("");
+    var fullHtml = "";
+    if (SET.read === "full") {
+      var cached = store.cache[q.id];
+      var t = rec || { p: [], ok: false };
+      var trap = cached && cached.trap ? cached.trap : defaultTrap(q, t);
+      var anchor = cached && cached.anchor ? cached.anchor : defaultAnchor(q);
+      fullHtml = '<div class="rfull"><div class="rfull-h">解析</div>' +
+        '<div class="rfull-body">' + esc(whyText(q)) + '</div>' +
+        '<dl><dt>' + (rec && rec.ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd></dl>' +
+        '<div class="expl-sub">' + esc(schedLine(q)) + '</div>' +
+        '<div class="anchor">视觉锚点：' + esc(anchor) + '</div></div>';
+    }
     return '<div class="ritem"><div class="rhead">' +
       '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
       '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
@@ -1128,7 +1173,7 @@
       '<span class="rmix">你 ' + (picks.length ? picks.join("、") : "—") + ' · 正确 ' + (right.join("、") || "—") + '</span>' +
       '<button class="linkbtn" data-go="' + q.id + '">回原题</button>' +
       '<button class="linkbtn" data-mem="' + q.id + '">背这题</button></div>' +
-      '<div class="rstem">' + markWords(esc(q.q)) + '</div>' + opts + '</div>';
+      '<div class="rstem">' + markWords(esc(q.q)) + '</div>' + opts + fullHtml + '</div>';
   }
 
   function paperResultHTML(st) {
@@ -1321,6 +1366,54 @@
   on("reviewAll", "click", function () { openReview(allItems(), "全部题库"); });
   on("reportAll", "click", function () { openReport(allItems(), "全部题库"); });
   on("paperAll", "click", function () { openPaper(allItems(), "全部题库", "card"); });
+  on("setAll", "click", openSettings);
+  on("setBtn", "click", openSettings);
+
+  function openSettings() {
+    renderSettings();
+    openOverlay("setOv");
+  }
+  function renderSettings() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-read]"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-set-read") === SET.read);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-size]"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-set-size") === SET.size);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-density]"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-set-density") === SET.density);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-accent]"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-set-accent") === SET.accent);
+    });
+    var tags = document.getElementById("setTags");
+    if (tags) tags.checked = SET.tags;
+  }
+  function refreshReading() {
+    if (!document.getElementById("stage").hidden && S.items.length) renderQ();
+    if (!document.getElementById("paperOv").hidden) renderPaper();
+  }
+  document.getElementById("setOv").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-set-read],[data-set-size],[data-set-density],[data-set-accent]") : null;
+    if (!b) return;
+    if (b.hasAttribute("data-set-read")) SET.read = b.getAttribute("data-set-read");
+    if (b.hasAttribute("data-set-size")) SET.size = b.getAttribute("data-set-size");
+    if (b.hasAttribute("data-set-density")) SET.density = b.getAttribute("data-set-density");
+    if (b.hasAttribute("data-set-accent")) SET.accent = b.getAttribute("data-set-accent");
+    saveSet();
+    renderSettings();
+    refreshReading();
+  });
+  on("setTags", "change", function () {
+    SET.tags = document.getElementById("setTags").checked;
+    saveSet();
+  });
+  on("setReset", "click", function () {
+    SET.read = "lean"; SET.size = "m"; SET.density = "md"; SET.accent = "green"; SET.tags = true;
+    saveSet();
+    renderSettings();
+    refreshReading();
+  });
   on("paperBtn", "click", function () { openPaper(paperScope(), paperTitle(), "card"); });
   on("paperBtnNav", "click", function () { openPaper(paperScope(), paperTitle(), "card"); });
   on("memBtn", "click", function () {
@@ -1345,6 +1438,7 @@
     closeOverlay("toolsOv");
     var title = document.getElementById("stageBank").textContent || "当前题库";
     if (tool === "paper") openPaper(paperScope(), paperTitle(), "card");
+    else if (tool === "settings") openSettings();
     else if (tool === "mem") { if (!S.items.length) { flashNav("先进入一套题库"); return; } openMem(S.items, S.i, title); }
     else if (tool === "recite") {
       if (!S.items.length) { flashNav("先进入一套题库"); return; }
