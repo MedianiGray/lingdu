@@ -12,15 +12,20 @@
   var SET_KEY = "tikuHub.set.v1";
   var SET = loadSet();
   function loadSet() {
-    var base = { read: "lean", size: "m", density: "md", accent: "green", tags: true };
+    var base = { read: "lean", size: "m", density: "md", accent: "green", tags: true, q: "plain", right: "full", ans: "solid", exp: "normal", custom: "#0E5A46" };
     try {
       var raw = JSON.parse(localStorage.getItem(SET_KEY) || "{}");
       if (raw && typeof raw === "object") {
         if (raw.read === "lean" || raw.read === "full") base.read = raw.read;
         if (raw.size === "s" || raw.size === "m" || raw.size === "l") base.size = raw.size;
         if (raw.density === "compact" || raw.density === "md" || raw.density === "roomy") base.density = raw.density;
-        if (raw.accent === "green" || raw.accent === "blue" || raw.accent === "clay") base.accent = raw.accent;
+        if (raw.accent === "green" || raw.accent === "blue" || raw.accent === "clay" || raw.accent === "custom") base.accent = raw.accent;
         if (typeof raw.tags === "boolean") base.tags = raw.tags;
+        if (raw.q === "plain" || raw.q === "band" || raw.q === "strong") base.q = raw.q;
+        if (raw.right === "full" || raw.right === "bar" || raw.right === "wash") base.right = raw.right;
+        if (raw.ans === "solid" || raw.ans === "outline") base.ans = raw.ans;
+        if (raw.exp === "normal" || raw.exp === "large") base.exp = raw.exp;
+        if (typeof raw.custom === "string" && /^#[0-9a-f]{6}$/i.test(raw.custom)) base.custom = raw.custom;
       }
     } catch (e) {}
     return base;
@@ -32,6 +37,12 @@
     el.setAttribute("data-density", SET.density);
     el.setAttribute("data-accent", SET.accent);
     el.setAttribute("data-tags", SET.tags ? "on" : "off");
+    el.setAttribute("data-el-q", SET.q);
+    el.setAttribute("data-el-right", SET.right);
+    el.setAttribute("data-el-ans", SET.ans);
+    el.setAttribute("data-el-exp", SET.exp);
+    if (SET.accent === "custom") el.style.setProperty("--custom-accent", SET.custom);
+    else el.style.removeProperty("--custom-accent");
   }
   function saveSet() {
     try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) {}
@@ -1386,6 +1397,13 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-set-accent]"), function (b) {
       b.classList.toggle("on", b.getAttribute("data-set-accent") === SET.accent);
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-el]"), function (b) {
+      b.classList.toggle("on", SET[b.getAttribute("data-set-el")] === b.getAttribute("data-val"));
+    });
+    var color = document.getElementById("setColor");
+    if (color) color.value = SET.custom;
+    var dot = document.getElementById("setColorDot");
+    if (dot) dot.style.background = SET.custom;
     var tags = document.getElementById("setTags");
     if (tags) tags.checked = SET.tags;
   }
@@ -1394,12 +1412,20 @@
     if (!document.getElementById("paperOv").hidden) renderPaper();
   }
   document.getElementById("setOv").addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-set-read],[data-set-size],[data-set-density],[data-set-accent]") : null;
+    var b = e.target.closest ? e.target.closest("[data-set-read],[data-set-size],[data-set-density],[data-set-accent],[data-set-el]") : null;
     if (!b) return;
     if (b.hasAttribute("data-set-read")) SET.read = b.getAttribute("data-set-read");
     if (b.hasAttribute("data-set-size")) SET.size = b.getAttribute("data-set-size");
     if (b.hasAttribute("data-set-density")) SET.density = b.getAttribute("data-set-density");
     if (b.hasAttribute("data-set-accent")) SET.accent = b.getAttribute("data-set-accent");
+    if (b.hasAttribute("data-set-el")) SET[b.getAttribute("data-set-el")] = b.getAttribute("data-val");
+    saveSet();
+    renderSettings();
+    refreshReading();
+  });
+  on("setColor", "input", function () {
+    SET.accent = "custom";
+    SET.custom = document.getElementById("setColor").value;
     saveSet();
     renderSettings();
     refreshReading();
@@ -1410,6 +1436,7 @@
   });
   on("setReset", "click", function () {
     SET.read = "lean"; SET.size = "m"; SET.density = "md"; SET.accent = "green"; SET.tags = true;
+    SET.q = "plain"; SET.right = "full"; SET.ans = "solid"; SET.exp = "normal"; SET.custom = "#0E5A46";
     saveSet();
     renderSettings();
     refreshReading();

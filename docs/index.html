@@ -24,6 +24,15 @@
     --solid:#7A4A2B;--ok-soft:#F8EDE4;--ok-ink:#5E3520;--ok-tag:#EAD2BF;--ok-border:#C39676;
     --mark-bg:#F7EDE4;--mark-line:#D6AF93;--mark-ink:#5E3520;
   }
+  html[data-accent="custom"]{
+    --brand:var(--custom-accent,#0E5A46);
+    --brand-soft:color-mix(in srgb,var(--custom-accent,#0E5A46) 10%,#fff);
+    --g:var(--custom-accent,#0E5A46);
+    --solid:color-mix(in srgb,var(--custom-accent,#0E5A46) 78%,#000);
+    --mark-bg:color-mix(in srgb,var(--custom-accent,#0E5A46) 12%,#fff);
+    --mark-line:color-mix(in srgb,var(--custom-accent,#0E5A46) 45%,#fff);
+    --mark-ink:color-mix(in srgb,var(--custom-accent,#0E5A46) 80%,#000);
+  }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -365,6 +374,12 @@
   .swatch{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:4px 9px;font-size:12px;color:var(--sub)}
   .swatch i{width:12px;height:12px;border-radius:3px;display:block}
   .swatch.on{border-color:var(--brand);color:var(--brand)}
+  .color-in{width:30px;height:26px;padding:1px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+  .set-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-top:2px}
+  .set-grid .set-row{border-bottom:0;padding:7px 0}
+  .set-grid .set-row .lab{flex-basis:54px}
+  .set-grid .seg button{padding:4px 8px}
+  .set-custom-tip{font-size:11.5px;color:var(--mute);line-height:1.55;margin:4px 0 0}
   .switch{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub)}
   .switch input{width:16px;height:16px;accent-color:var(--brand)}
   .set-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
@@ -399,6 +414,25 @@
   html[data-density="roomy"] .opt{padding:12px 14px}
   html[data-density="roomy"] .fb{margin-top:18px;padding-top:16px}
   html[data-density="roomy"] .ritem{padding:15px 16px}
+  /* 自定义条目：题干 / 正确项 / 答案块 / 解析 */
+  html[data-el-q="band"] .qcard .stem{
+    border-left:4px solid var(--brand);background:var(--brand-soft);
+    padding:9px 12px 9px 13px;border-radius:0 7px 7px 0;
+  }
+  html[data-el-q="strong"] .stem{font-size:19px;font-weight:750;line-height:1.58}
+  html[data-el-q="strong"][data-size="s"] .stem{font-size:17.5px}
+  html[data-el-q="strong"][data-size="l"] .stem{font-size:21px}
+  html[data-el-right="bar"] .opt.right{background:#fff;box-shadow:inset 5px 0 0 var(--g)}
+  html[data-el-right="wash"] .opt.right{box-shadow:none;background:var(--ok-soft)}
+  html[data-el-ans="outline"] .ansbox{
+    background:var(--brand-soft);color:var(--ink);border-color:var(--brand);
+    border-left-width:4px;box-shadow:none;
+  }
+  html[data-el-ans="outline"] .ansbox b{color:var(--brand)}
+  html[data-el-exp="large"] .fb-brief,
+  html[data-el-exp="large"] .expl,
+  html[data-el-exp="large"] .rfull{font-size:15px;line-height:1.9}
+  html[data-el-exp="large"] .expl dl{font-size:14px}
   @media (min-width:641px){
     .pp-grid{grid-template-columns:repeat(14,1fr)}
     .tool-grid{grid-template-columns:1fr 1fr}
@@ -411,6 +445,11 @@
     .pp-kv span{font-size:10.5px}
     .pp-tab{padding:8px 9px;font-size:12.5px}
     .ritem .rmix{font-size:11px}
+  }
+  @media (max-width:640px){
+    .set-grid{grid-template-columns:1fr;gap:0}
+    .set-grid .set-row{border-bottom:1px solid var(--line-2);padding:9px 0}
+    .set-grid .set-row .lab{flex-basis:64px}
   }
   .pitem{border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin-bottom:8px;background:#fff}
   .pitem .phead{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mute)}
@@ -805,8 +844,40 @@
         <button class="swatch" data-set-accent="green"><i style="background:#0E5A46"></i>森绿</button>
         <button class="swatch" data-set-accent="blue"><i style="background:#1E4E79"></i>墨蓝</button>
         <button class="swatch" data-set-accent="clay"><i style="background:#7A4A2B"></i>赭陶</button>
+        <button class="swatch" data-set-accent="custom"><i id="setColorDot" style="background:#0E5A46"></i>自定</button>
+        <input type="color" class="color-in" id="setColor" value="#0E5A46" aria-label="自定义主色">
       </div>
     </div>
+    <div class="rv-sec">自定义条目</div>
+    <div class="set-grid">
+      <div class="set-row"><span class="lab">题干</span>
+        <div class="seg">
+          <button data-set-el="q" data-val="plain">标准</button>
+          <button data-set-el="q" data-val="band">色条</button>
+          <button data-set-el="q" data-val="strong">加重</button>
+        </div>
+      </div>
+      <div class="set-row"><span class="lab">正确项</span>
+        <div class="seg">
+          <button data-set-el="right" data-val="full">底+条</button>
+          <button data-set-el="right" data-val="bar">仅侧条</button>
+          <button data-set-el="right" data-val="wash">仅底色</button>
+        </div>
+      </div>
+      <div class="set-row"><span class="lab">答案块</span>
+        <div class="seg">
+          <button data-set-el="ans" data-val="solid">深色</button>
+          <button data-set-el="ans" data-val="outline">浅色</button>
+        </div>
+      </div>
+      <div class="set-row"><span class="lab">解析</span>
+        <div class="seg">
+          <button data-set-el="exp" data-val="normal">标准</button>
+          <button data-set-el="exp" data-val="large">放大</button>
+        </div>
+      </div>
+    </div>
+    <div class="set-custom-tip">每项独立生效，和上面的字号、疏密叠乘；窄屏自动改为单列。</div>
     <div class="set-row"><span class="lab">角标</span>
       <label class="switch"><input type="checkbox" id="setTags"> 显示“正确答案 / 你选的”小标签</label>
     </div>
@@ -11300,15 +11371,20 @@
   var SET_KEY = "tikuHub.set.v1";
   var SET = loadSet();
   function loadSet() {
-    var base = { read: "lean", size: "m", density: "md", accent: "green", tags: true };
+    var base = { read: "lean", size: "m", density: "md", accent: "green", tags: true, q: "plain", right: "full", ans: "solid", exp: "normal", custom: "#0E5A46" };
     try {
       var raw = JSON.parse(localStorage.getItem(SET_KEY) || "{}");
       if (raw && typeof raw === "object") {
         if (raw.read === "lean" || raw.read === "full") base.read = raw.read;
         if (raw.size === "s" || raw.size === "m" || raw.size === "l") base.size = raw.size;
         if (raw.density === "compact" || raw.density === "md" || raw.density === "roomy") base.density = raw.density;
-        if (raw.accent === "green" || raw.accent === "blue" || raw.accent === "clay") base.accent = raw.accent;
+        if (raw.accent === "green" || raw.accent === "blue" || raw.accent === "clay" || raw.accent === "custom") base.accent = raw.accent;
         if (typeof raw.tags === "boolean") base.tags = raw.tags;
+        if (raw.q === "plain" || raw.q === "band" || raw.q === "strong") base.q = raw.q;
+        if (raw.right === "full" || raw.right === "bar" || raw.right === "wash") base.right = raw.right;
+        if (raw.ans === "solid" || raw.ans === "outline") base.ans = raw.ans;
+        if (raw.exp === "normal" || raw.exp === "large") base.exp = raw.exp;
+        if (typeof raw.custom === "string" && /^#[0-9a-f]{6}$/i.test(raw.custom)) base.custom = raw.custom;
       }
     } catch (e) {}
     return base;
@@ -11320,6 +11396,12 @@
     el.setAttribute("data-density", SET.density);
     el.setAttribute("data-accent", SET.accent);
     el.setAttribute("data-tags", SET.tags ? "on" : "off");
+    el.setAttribute("data-el-q", SET.q);
+    el.setAttribute("data-el-right", SET.right);
+    el.setAttribute("data-el-ans", SET.ans);
+    el.setAttribute("data-el-exp", SET.exp);
+    if (SET.accent === "custom") el.style.setProperty("--custom-accent", SET.custom);
+    else el.style.removeProperty("--custom-accent");
   }
   function saveSet() {
     try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) {}
@@ -12674,6 +12756,13 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-set-accent]"), function (b) {
       b.classList.toggle("on", b.getAttribute("data-set-accent") === SET.accent);
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-el]"), function (b) {
+      b.classList.toggle("on", SET[b.getAttribute("data-set-el")] === b.getAttribute("data-val"));
+    });
+    var color = document.getElementById("setColor");
+    if (color) color.value = SET.custom;
+    var dot = document.getElementById("setColorDot");
+    if (dot) dot.style.background = SET.custom;
     var tags = document.getElementById("setTags");
     if (tags) tags.checked = SET.tags;
   }
@@ -12682,12 +12771,20 @@
     if (!document.getElementById("paperOv").hidden) renderPaper();
   }
   document.getElementById("setOv").addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-set-read],[data-set-size],[data-set-density],[data-set-accent]") : null;
+    var b = e.target.closest ? e.target.closest("[data-set-read],[data-set-size],[data-set-density],[data-set-accent],[data-set-el]") : null;
     if (!b) return;
     if (b.hasAttribute("data-set-read")) SET.read = b.getAttribute("data-set-read");
     if (b.hasAttribute("data-set-size")) SET.size = b.getAttribute("data-set-size");
     if (b.hasAttribute("data-set-density")) SET.density = b.getAttribute("data-set-density");
     if (b.hasAttribute("data-set-accent")) SET.accent = b.getAttribute("data-set-accent");
+    if (b.hasAttribute("data-set-el")) SET[b.getAttribute("data-set-el")] = b.getAttribute("data-val");
+    saveSet();
+    renderSettings();
+    refreshReading();
+  });
+  on("setColor", "input", function () {
+    SET.accent = "custom";
+    SET.custom = document.getElementById("setColor").value;
     saveSet();
     renderSettings();
     refreshReading();
@@ -12698,6 +12795,7 @@
   });
   on("setReset", "click", function () {
     SET.read = "lean"; SET.size = "m"; SET.density = "md"; SET.accent = "green"; SET.tags = true;
+    SET.q = "plain"; SET.right = "full"; SET.ans = "solid"; SET.exp = "normal"; SET.custom = "#0E5A46";
     saveSet();
     renderSettings();
     refreshReading();
