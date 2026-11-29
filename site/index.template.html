@@ -92,7 +92,7 @@
   .lid-demo.a{background:#3C6E5B}.lid-demo.b{background:#7A6A3E}.lid-demo.c{background:#4E5C74}.lid-demo.d{background:#7C4C46}
   .ghost-demo{filter:blur(2.5px);opacity:.72}
   .ans-demo{border:1px solid #BED4C8;background:#F2F7F4;border-radius:4px;padding:0 4px;color:#0B4A3A}
-  .cta-row{margin-top:22px;display:flex;align-items:center;gap:16px}
+  .cta-row{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .btn-main{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-size:14px;font-weight:600}
   .btn-main:hover{background:#0B4A3A}
   .btn-line{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 18px;font-size:13.5px}
@@ -183,7 +183,7 @@
   .qa-row:hover{background:#fff}
   .qa-row b{font-family:var(--mono)}
   .ai-btn{margin-top:10px}
-  .qnav{display:flex;align-items:center;gap:10px;margin-top:16px}
+  .qnav{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
   .qnav .sp{margin-left:auto;font-size:12px;color:var(--mute)}
 
   .qside{border-left:1px solid var(--line);background:#FCFCFA;padding:22px 20px;overflow:auto}
@@ -246,9 +246,75 @@
   .srow .cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .srow .bk{font-size:11px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-  /* 整卷预览 */
-  .ovcard.paper{max-width:920px}
-  .pp-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+  /* 整卷：答题卡 / 卷面 / 阅卷 */
+  .ovcard.paper{max-width:1040px}
+  .pp-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:16px 0 0}
+  .pp-tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:9px 13px;font-size:13.5px;color:var(--sub)}
+  .pp-tab:hover{color:var(--brand)}
+  .pp-tab.on{color:var(--brand);border-color:var(--brand);font-weight:600}
+  .pp-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 14px}
+  .pp-tools .cap{margin-left:auto}
+  .pp-kv{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:14px 0 12px}
+  .pp-kv>div{padding:10px 12px;border-right:1px solid var(--line-2)}
+  .pp-kv>div:last-child{border-right:0}
+  .pp-kv b{display:block;font-family:var(--mono);font-size:19px;font-weight:650;line-height:1.35}
+  .pp-kv span{font-size:11.5px;color:var(--mute)}
+  .pp-legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;color:var(--sub);margin:0 0 10px}
+  .pp-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+  .pp-legend .ok i{background:#EAF4ED;border-color:#C6DFCF}
+  .pp-legend .no i{background:#F9EAE7;border-color:#E3C2BB}
+  .pp-legend .todo i{background:#fff}
+  .pp-legend .mk i{background:#fff;box-shadow:inset 0 0 0 2px #D8B25E;border-color:#D8B25E}
+  .pp-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:2px}
+  .pcellx{height:31px;border:1px solid var(--line);border-radius:5px;background:#fff;font-family:var(--mono);font-size:11.5px;color:var(--mute);padding:0}
+  .pcellx:hover{border-color:var(--brand);color:var(--brand)}
+  .pcellx.ok{background:#EAF4ED;border-color:#C6DFCF;color:#0B4A3A}
+  .pcellx.no{background:#F9EAE7;border-color:#E3C2BB;color:#8C3428}
+  .pcellx.mk{box-shadow:inset 0 0 0 2px #D8B25E}
+  .pp-filter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 12px}
+  .pp-filter .chip{font-size:12px;padding:4px 10px}
+  .rnote{font-size:12px;color:var(--mute);line-height:1.7;margin:-4px 0 12px}
+  .ritem{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-bottom:8px;background:#fff}
+  .ritem .rhead{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:11.5px;color:var(--mute)}
+  .ritem .rhead .mono{color:var(--ink)}
+  .ritem .rstate{font-weight:600}
+  .rstate.ok{color:#0B4A3A}.rstate.no{color:#B23B2E}.rstate.todo{color:var(--mute)}
+  .ritem .rmix{margin-left:auto;font-size:11.5px;color:var(--mute)}
+  .ritem .rstem{font-size:13.5px;line-height:1.7;color:var(--ink);margin:7px 0 6px}
+  .ropt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:5px 9px;margin:4px 0;font-size:12.5px;line-height:1.65;color:var(--sub)}
+  .ropt b{font-family:var(--mono);font-weight:500;color:var(--mute);min-width:12px}
+  .ropt i{font-style:normal;margin-left:auto;font-size:10.5px;letter-spacing:.04em;white-space:nowrap;padding-left:8px}
+  .ropt.right{background:#F2F8F4;border-color:#BFDCCB;color:#0B4A3A}
+  .ropt.right b,.ropt.right i{color:#0B4A3A}
+  .ropt.wrong{background:#FDF4F2;border-color:#E6C3BC;color:#8C3428}
+  .ropt.wrong b,.ropt.wrong i{color:#8C3428}
+  .pp-empty{border:1px dashed var(--line);border-radius:9px;padding:28px 16px;text-align:center;font-size:13px;color:var(--mute)}
+
+  /* 做题工具抽屉 */
+  .ovcard.tools{max-width:640px}
+  .tool-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+  .tool{text-align:left;border:1px solid var(--line);border-radius:9px;background:#fff;padding:11px 13px}
+  .tool:hover{border-color:var(--brand);background:var(--brand-soft)}
+  .tool b{display:block;font-size:13.5px;font-weight:650;color:var(--ink)}
+  .tool span{display:block;font-size:12px;color:var(--mute);line-height:1.55;margin-top:2px}
+  .side-lab{font-size:11px;color:var(--mute);letter-spacing:.04em;margin:14px 0 5px}
+  .side-more{margin-top:12px;border-top:1px solid var(--line-2);padding-top:8px}
+  .side-more summary{cursor:pointer;font-size:11.5px;color:var(--mute);list-style:none}
+  .side-more summary::-webkit-details-marker{display:none}
+  .side-more summary:hover{color:var(--brand)}
+  .side-more .linkbtn{width:100%;margin-top:6px}
+  @media (min-width:641px){
+    .pp-grid{grid-template-columns:repeat(14,1fr)}
+    .tool-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:960px){.pp-grid{grid-template-columns:repeat(18,1fr)}}
+  @media (max-width:560px){
+    .pp-kv>div{padding:8px}
+    .pp-kv b{font-size:17px}
+    .pp-kv span{font-size:10.5px}
+    .pp-tab{padding:8px 9px;font-size:12.5px}
+    .ritem .rmix{font-size:11px}
+  }
   .pitem{border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin-bottom:8px;background:#fff}
   .pitem .phead{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mute)}
   .pitem .pstem{font-size:13.5px;color:var(--ink);line-height:1.7;margin:6px 0 4px}
@@ -424,7 +490,7 @@
       <div class="cta-row cta-sub">
         <button class="btn-line" id="reviewAll">生成复习单</button>
         <button class="btn-line" id="reportAll">总体总结</button>
-        <button class="btn-line" id="paperAll">整卷预览</button>
+        <button class="btn-line" id="paperAll">整卷总览</button>
         <span class="hint">范围自己选，不按固定题量切批；复习单是索引，点行末「去做」回原题作答。</span>
       </div>
     </div>
@@ -553,14 +619,44 @@
 
 <div class="overlay" id="paperOv" hidden>
   <div class="ovcard paper">
-    <div class="ov-h"><h3 id="ppTitle">整卷预览</h3><button class="ov-x" data-close="paperOv" aria-label="关闭">×</button></div>
+    <div class="ov-h"><h3 id="ppTitle">整卷 · 当前题库</h3><button class="ov-x" data-close="paperOv" aria-label="关闭">×</button></div>
+    <div class="pp-tabs" role="tablist">
+      <button class="pp-tab on" data-pptab="card" role="tab">答题卡</button>
+      <button class="pp-tab" data-pptab="list" role="tab">卷面</button>
+      <button class="pp-tab" data-pptab="result" role="tab">阅卷结果</button>
+    </div>
     <div class="cap" id="ppMeta"></div>
     <div class="pp-tools">
       <button class="btn-line" id="ppStart">从第一题顺序做</button>
       <button class="btn-line" id="ppUndo">只看未做</button>
-      <span class="cap">按卷面顺序排，答案默认不露出；点题块或「去做」直接回原题。</span>
+      <button class="btn-line" id="ppWrong">只做错题</button>
+      <span class="cap" id="ppHint">点题号直接回原题。</span>
     </div>
     <div id="ppBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="toolsOv" hidden>
+  <div class="ovcard tools">
+    <div class="ov-h"><h3>做题工具</h3><button class="ov-x" data-close="toolsOv" aria-label="关闭">×</button></div>
+    <div class="cap">桌面端侧栏有同样的入口；这里保证缩窄窗口、放大字号或手机上也能找到。</div>
+    <div class="rv-sec">全卷与背题</div>
+    <div class="tool-grid">
+      <button class="tool" data-tool="paper"><b>整卷总览 / 阅卷结果</b><span>答题卡、卷面顺序、每题对错与答案，一览到底</span></button>
+      <button class="tool" data-tool="mem"><b>背题模式</b><span>答案置顶、遮住答案自测，按视觉记忆法背</span></button>
+      <button class="tool" data-tool="recite"><b>速记扫读</b><span>正确答案、干扰项、视觉锚点同屏扫读</span></button>
+      <button class="tool" data-tool="search"><b>全库检索</b><span>题干、选项、答案、题号都能搜，命中直接回原题</span></button>
+    </div>
+    <div class="rv-sec">范围与总结</div>
+    <div class="tool-grid">
+      <button class="tool" data-tool="review"><b>生成复习单</b><span>自己选范围，不按固定题量切批，点行末回原题</span></button>
+      <button class="tool" data-tool="report"><b>总体总结</b><span>正确率、分题型表现、错题档位与下一步</span></button>
+    </div>
+    <div class="rv-sec">本机记录</div>
+    <div class="tool-grid">
+      <button class="tool" data-tool="export"><b>导出红叉 JSON</b><span>带走错题记录，或换设备导入</span></button>
+      <button class="tool" data-tool="reset"><b>清空本机记录</b><span>只清做题记录，导入的自建题库保留</span></button>
+    </div>
   </div>
 </div>
 
@@ -582,6 +678,7 @@
   <div class="stage-hd">
     <button class="btn-line" id="closeStage">返回</button>
     <div class="stage-title"><b id="stageBank">题库</b><span class="mono" id="stageProg">0 / 0</span></div>
+    <button class="btn-line" id="toolsBtn">工具</button>
     <div class="modes">
       <button class="chip on" data-mode="seq">顺序</button>
       <button class="chip" data-mode="rand">随机</button>
@@ -609,6 +706,7 @@
         <div class="qnav">
           <button class="btn-line" id="prevBtn">上一题</button>
           <button class="btn-line" id="nextBtn">下一题</button>
+          <button class="linkbtn" id="paperBtnNav">整卷总览</button>
           <span class="sp" id="navTip"></span>
         </div>
       </div>
@@ -623,16 +721,23 @@
         <button class="chip" data-filter="right">绿勾</button>
         <button class="chip" data-filter="mark">标记</button>
       </div>
+      <div class="side-lab">做题</div>
       <div class="side-acts">
         <button class="linkbtn" id="qaBtn">答案速查表</button>
         <button class="linkbtn" id="reciteBtn">速记扫读模式</button>
         <button class="linkbtn" id="memBtn">背题模式</button>
-        <button class="linkbtn" id="paperBtn">整卷预览</button>
+      </div>
+      <div class="side-lab">全卷</div>
+      <div class="side-acts">
+        <button class="linkbtn" id="paperBtn">整卷总览 / 阅卷</button>
         <button class="linkbtn" id="reviewBtn">生成复习单</button>
         <button class="linkbtn" id="reportBtn">总体总结</button>
+      </div>
+      <details class="side-more">
+        <summary>本机记录与导出</summary>
         <button class="linkbtn" id="exportBtn">导出红叉 JSON</button>
         <button class="linkbtn" id="resetBtn">清空本机记录</button>
-      </div>
+      </details>
       <div class="side-tip">空格：遮题 / 还原<br>← →：切题<br>第 3 天遮答案复述，第 7 天回原题库重做<br>记录只存在于这台设备</div>
     </aside>
   </div>
