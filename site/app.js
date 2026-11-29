@@ -269,21 +269,26 @@
       '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") +
       '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
       '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
-      '<div class="expl">' +
-      '<div><span class="lab">解析</span>' + esc(why) + '</div>' +
-      '<dl><dt>' + (ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd></dl>' +
+      '<div class="fb-brief"><span class="lab">解析</span>' + esc(why) + '</div>' +
       '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
+      '<details class="fb-more"><summary>' + (ok ? "易错点" : "错因") + '、视觉锚点与复测排期</summary>' +
+      '<div class="expl"><dl><dt>' + (ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd></dl>' +
       (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
       '<div class="expl-sub">' + esc(schedLine(q)) + '</div>' +
       '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
+      (aiReady ? '<button class="btn-line ai-btn" id="aiGen" style="margin-top:8px">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
+      '</div></details>' +
+      '<div class="fb-actions">' +
       '<button class="btn-line mem-open" id="memOpen">进入背题模式</button>' +
       '<button class="btn-line" id="fbPaper">看整卷结果</button>' +
-      (aiReady ? '<button class="btn-line ai-btn" id="aiGen">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
+      '<button class="btn-main next" id="fbNext">下一题</button>' +
       '</div>';
     var mo = document.getElementById("memOpen");
     if (mo) mo.addEventListener("click", function () { openMem(S.items, S.i, document.getElementById("stageBank").textContent); });
     var fp = document.getElementById("fbPaper");
     if (fp) fp.addEventListener("click", function () { openPaper(paperScope(), paperTitle(), "result"); });
+    var fn = document.getElementById("fbNext");
+    if (fn) fn.addEventListener("click", function () { go(1); });
     var g = document.getElementById("aiGen");
     if (g) g.addEventListener("click", function () { aiExplain(q, g); });
   }
@@ -335,7 +340,10 @@
       '<div><span class="lab">一句话</span>' + esc(cached && cached.why ? cached.why : ('看到「' + kw + '」就落 ' + right + '，这是本题唯一的触发器。')) + '</div>' +
       (wrongs.length ? '<div class="choice">❌ 干扰项：' + wrongs.join("、") + '，扫读时直接划掉</div>' : '') +
       '<div class="anchor">视觉锚点：' + esc(cached && cached.anchor ? cached.anchor : defaultAnchor(q)) + '</div>' +
-      '</div>';
+      '</div>' +
+      '<div class="fb-actions"><button class="btn-main next" id="fbNextRecite">下一题</button></div>';
+    var nr = document.getElementById("fbNextRecite");
+    if (nr) nr.addEventListener("click", function () { go(1); });
   }
 
   function pick(i) {
@@ -949,7 +957,7 @@
   }
 
   /* ---------- 整卷：答题卡 / 卷面 / 阅卷 ---------- */
-  var PP = { items: [], title: "", undoOnly: false, mode: "card", filter: "all", bound: false };
+  var PP = { items: [], title: "", undoOnly: false, mode: "card", filter: "all", resultView: "single", ri: 0, bound: false };
 
   function paperScope() {
     var bank = S.bank;
@@ -971,11 +979,17 @@
     PP.undoOnly = false;
     PP.mode = mode || "card";
     PP.filter = "all";
+    PP.resultView = "single";
+    PP.ri = 0;
     if (!PP.bound) {
       PP.bound = true;
       document.getElementById("ppBody").addEventListener("click", function (e) {
         var f = e.target.closest ? e.target.closest("[data-ppfilter]") : null;
-        if (f) { PP.filter = f.getAttribute("data-ppfilter"); renderPaper(); return; }
+        if (f) { PP.filter = f.getAttribute("data-ppfilter"); PP.ri = 0; renderPaper(); return; }
+        var rv = e.target.closest ? e.target.closest("[data-rview]") : null;
+        if (rv) { PP.resultView = rv.getAttribute("data-rview"); PP.ri = 0; renderPaper(); return; }
+        var rg = e.target.closest ? e.target.closest("[data-rgo]") : null;
+        if (rg) { resultGo(parseInt(rg.getAttribute("data-rgo"), 10)); return; }
         var mem = e.target.closest ? e.target.closest("[data-mem]") : null;
         if (mem) {
           var mid = parseInt(mem.getAttribute("data-mem"), 10), mi = -1;
@@ -1075,46 +1089,75 @@
     }).join("") || '<div class="pp-empty">这一卷没有题</div>';
   }
 
-  function paperResultHTML(st) {
+  function paperResultList() {
     var filter = PP.filter;
-    var list = PP.items.filter(function (q) {
+    return PP.items.filter(function (q) {
       var rec = store.ans[q.id];
       if (filter === "undo") return !rec;
       if (filter === "right") return !!rec && rec.ok;
       if (filter === "wrong") return !!rec && !rec.ok;
       return true;
     });
+  }
+
+  function resultGo(d) {
+    var n = paperResultList().length;
+    if (!n) return;
+    PP.ri = (PP.ri + d + n) % n;
+    renderPaper();
+  }
+
+  function paperResultRow(q) {
+    var rec = store.ans[q.id];
+    var picks = rec ? rec.p.slice().sort() : [];
+    var right = (q.a || []).slice().sort();
+    var state = !rec ? "未作答" : (rec.ok ? "答对" : "答错");
+    var cls = !rec ? "todo" : (rec.ok ? "ok" : "no");
+    var opts = (q.o || []).map(function (t, k) {
+      var L = LETTERS[k];
+      var isRight = right.indexOf(L) > -1;
+      var isSel = picks.indexOf(L) > -1;
+      var c = "ropt" + (isRight ? " right" : "") + (isSel && !isRight ? " wrong" : "");
+      var tag = isRight ? (isSel ? "正确 · 你选" : "正确") : (isSel ? "你选" : "");
+      return '<div class="' + c + '"><b>' + L + '</b><span>' + esc(t) + '</span><i>' + tag + '</i></div>';
+    }).join("");
+    return '<div class="ritem"><div class="rhead">' +
+      '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
+      '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
+      '<span class="rstate ' + cls + '">' + state + '</span>' +
+      '<span class="rmix">你 ' + (picks.length ? picks.join("、") : "—") + ' · 正确 ' + (right.join("、") || "—") + '</span>' +
+      '<button class="linkbtn" data-go="' + q.id + '">回原题</button>' +
+      '<button class="linkbtn" data-mem="' + q.id + '">背这题</button></div>' +
+      '<div class="rstem">' + markWords(esc(q.q)) + '</div>' + opts + '</div>';
+  }
+
+  function paperResultHTML(st) {
+    var filter = PP.filter;
+    var list = paperResultList();
     var filters = [["all", "全部 " + st.total], ["wrong", "错题 " + st.wrong], ["undo", "未做 " + st.undo], ["right", "已对 " + st.right]];
     var chips = filters.map(function (f) {
       return '<button class="chip' + (filter === f[0] ? " on" : "") + '" data-ppfilter="' + f[0] + '">' + f[1] + '</button>';
     }).join("");
-    var rows = list.map(function (q, i) {
-      var rec = store.ans[q.id];
-      var picks = rec ? rec.p.slice().sort() : [];
-      var right = (q.a || []).slice().sort();
-      var state = !rec ? "未作答" : (rec.ok ? "答对" : "答错");
-      var cls = !rec ? "todo" : (rec.ok ? "ok" : "no");
-      var opts = (q.o || []).map(function (t, k) {
-        var L = LETTERS[k];
-        var isRight = right.indexOf(L) > -1;
-        var isSel = picks.indexOf(L) > -1;
-        var c = "ropt" + (isRight ? " right" : "") + (isSel && !isRight ? " wrong" : "");
-        var tag = isRight ? (isSel ? "正确 · 你选" : "正确") : (isSel ? "你选" : "");
-        return '<div class="' + c + '"><b>' + L + '</b><span>' + esc(t) + '</span><i>' + tag + '</i></div>';
-      }).join("");
-      return '<div class="ritem"><div class="rhead">' +
-        '<span class="mono">第 ' + (q.no || i + 1) + ' 题</span>' +
-        '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
-        '<span class="rstate ' + cls + '">' + state + '</span>' +
-        '<span class="rmix">你 ' + (picks.length ? picks.join("、") : "—") + ' · 正确 ' + (right.join("、") || "—") + '</span>' +
-        '<button class="linkbtn" data-go="' + q.id + '">回原题</button>' +
-        '<button class="linkbtn" data-mem="' + q.id + '">背这题</button></div>' +
-        '<div class="rstem">' + markWords(esc(q.q)) + '</div>' + opts + '</div>';
-    }).join("");
-    return ppKvHtml(st) +
-      '<div class="pp-filter">' + chips + '</div>' +
-      '<div class="rnote">阅卷按已答记录计算；未答题也列出正确答案，用于整卷观摩。正确答案来自题库数据，不是本次作答结果。</div>' +
-      (rows || '<div class="pp-empty">这个筛选下没有题</div>');
+    var views = '<div class="rview">' +
+      '<button data-rview="single" class="' + (PP.resultView === "single" ? "on" : "") + '">逐题看</button>' +
+      '<button data-rview="list" class="' + (PP.resultView === "list" ? "on" : "") + '">整卷列表</button></div>';
+    var head = ppKvHtml(st) + '<div class="pp-filter">' + chips + views + '</div>';
+    if (PP.resultView === "list") {
+      var rows = list.map(paperResultRow).join("");
+      return head +
+        '<div class="rnote">阅卷按已答记录计算；未答题也列出正确答案，用于整卷观摩。正确答案来自题库数据，不是本次作答结果。</div>' +
+        (rows || '<div class="pp-empty">这个筛选下没有题</div>');
+    }
+    if (!list.length) return head + '<div class="pp-empty">这个筛选下没有题</div>';
+    var i = Math.min(PP.ri, list.length - 1);
+    if (i < 0) i = 0;
+    var nav = '<div class="rnav"><button class="btn-line" data-rgo="-1">上一题</button>' +
+      '<span class="mono">第 ' + (i + 1) + ' / ' + list.length + ' 题</span>' +
+      '<button class="btn-line" data-rgo="1">下一题</button>' +
+      '<span class="cap">未答题也列出正确答案；点「背这题」直接背。</span></div>';
+    return head + nav + paperResultRow(list[i]) +
+      '<div class="fb-actions"><span class="cap">答案来自题库数据，不是本次作答结果。</span>' +
+      '<button class="btn-main next" data-rgo="1">' + (i + 1 === list.length ? "回到第一题" : "继续下一题") + '</button></div>';
   }
 
   function paperDrillWrong() {
@@ -1285,7 +1328,7 @@
     openMem(S.items, S.i, document.getElementById("stageBank").textContent);
   });
   Array.prototype.forEach.call(document.querySelectorAll("#paperOv [data-pptab]"), function (b) {
-    b.addEventListener("click", function () { PP.mode = b.getAttribute("data-pptab"); PP.undoOnly = false; renderPaper(); });
+    b.addEventListener("click", function () { PP.mode = b.getAttribute("data-pptab"); PP.undoOnly = false; PP.ri = 0; renderPaper(); });
   });
   on("ppStart", "click", function () {
     if (!PP.items.length) return;
@@ -1422,7 +1465,11 @@
     if (e.key === "ArrowRight") go(1);
     if (e.key === "ArrowLeft") go(-1);
     if (e.key === "Escape") closeDrill();
-    if (e.key === "Enter") submit();
+    if (e.key === "Enter") {
+      var cq = S.items[S.i];
+      var shown = cq && !document.getElementById("fb").hidden && (store.ans[cq.id] || S.recite);
+      if (shown) go(1); else submit();
+    }
   });
 
   /* 导入 */

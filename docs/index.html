@@ -146,30 +146,46 @@
   .stage-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:0;overflow:hidden}
   .qmain{overflow:auto;padding:30px 26px 40px}
   .qmain-in{max-width:660px;margin:0 auto}
-  .qcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 24px 20px}
-  .qmeta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);margin-bottom:14px;flex-wrap:wrap}
+  .qcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px}
+  .qmeta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);margin-bottom:11px;flex-wrap:wrap}
   .pill{border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--sub);background:#FAFAF8}
   .tier{display:inline-flex;align-items:center;gap:5px}
-  .stem{font-size:16px;line-height:1.85;margin:0 0 18px;transition:filter .3s}
-  .stem mark{background:#EAF1EC;border-bottom:1px solid #BCD4C8;color:#0B4A3A;padding:0 2px;border-radius:2px}
+  .stem{font-size:17.5px;font-weight:600;line-height:1.62;margin:0 0 14px;color:#101613;transition:filter .3s}
+  .stem mark{background:#E3F2E9;border-bottom:1px solid #9FC7B2;color:#084C3A;padding:0 2px;border-radius:2px}
   .stem.ghost{filter:blur(3.2px);opacity:.66}
-  .opts{display:grid;gap:8px}
-  .opt{display:flex;gap:11px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 13px;font-size:14px;line-height:1.65;color:var(--ink)}
+  .opts{display:grid;gap:6px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px;line-height:1.55;color:var(--ink)}
   .opt:hover{border-color:#C4CFC6;background:#FCFCFA}
   .opt .l{flex:0 0 22px;height:22px;border-radius:4px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:#fff;background:#9AA69D;margin-top:1px}
   .opt[data-opt="0"] .l{background:#3C6E5B}.opt[data-opt="1"] .l{background:#7A6A3E}
   .opt[data-opt="2"] .l{background:#4E5C74}.opt[data-opt="3"] .l{background:#7C4C46}
   .opt.sel{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
-  .opt.right{border-color:#8FBBA6;background:#F2F7F4}
-  .opt.wrong{border-color:#D8B7B0;background:#FAF0EE}
-  .acts{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .opt.right{border-color:#6FAF8E;background:#E4F6EC;box-shadow:inset 4px 0 0 var(--g)}
+  .opt>span:not(.l){min-width:0;overflow-wrap:anywhere}
+  .opt.right>span:not(.l){color:#06452F;font-weight:600}
+  .opt.right::after{content:"正确答案";margin-left:auto;align-self:center;flex:0 0 auto;font-size:10.5px;letter-spacing:.04em;color:#06452F;background:#C9EBD8;border-radius:3px;padding:1px 6px}
+  .opt.wrong{border-color:#D8A79E;background:#FDECEA}
+  .opt.wrong>span:not(.l){color:#8C3428}
+  .opt.wrong::after{content:"你选的";margin-left:auto;align-self:center;flex:0 0 auto;font-size:10.5px;letter-spacing:.04em;color:#8C3428;background:#F6D5CF;border-radius:3px;padding:1px 6px}
+  .acts{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
   .acts .sp{margin-left:auto}
-  .fb{margin-top:18px;border-top:1px solid var(--line-2);padding-top:16px}
+  .acts .btn-main{padding:9px 18px}
+  .fb{margin-top:12px;border-top:1px solid var(--line-2);padding-top:12px}
   .fb[hidden]{display:none}
-  .verdict{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:10px}
+  .verdict{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-bottom:8px}
   .verdict.ok{color:var(--g)} .verdict.no{color:var(--r)}
-  .ansbox{border:1px solid #BED4C8;background:#F3F8F5;border-radius:8px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
-  .ansbox b{color:#0B4A3A}
+  .ansbox{border:1px solid #0B4A3A;background:#0E5A46;color:#fff;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.6;margin-bottom:10px}
+  .ansbox b{color:#fff;font-size:18px;letter-spacing:.02em}
+  .fb-brief{margin:0 0 8px;font-size:13.5px;color:var(--sub);line-height:1.7}
+  .fb-brief .lab{color:var(--mute);font-size:12px;margin-right:6px}
+  .fb-more{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .fb-more summary{cursor:pointer;font-size:12px;color:var(--mute);list-style:none;padding:3px 0}
+  .fb-more summary::-webkit-details-marker{display:none}
+  .fb-more summary::before{content:"＋ ";color:var(--brand)}
+  .fb-more[open] summary::before{content:"－ "}
+  .fb-more summary:hover{color:var(--brand)}
+  .fb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .fb-actions .next{margin-left:auto;padding:9px 22px}
   .expl{font-size:13.5px;color:var(--sub);line-height:1.8}
   .expl .lab{color:var(--mute);font-size:12px;margin-right:6px}
   .expl dl{margin:8px 0 0;display:grid;grid-template-columns:52px 1fr;gap:6px 10px;font-size:13px}
@@ -273,6 +289,12 @@
   .pcellx.mk{box-shadow:inset 0 0 0 2px #D8B25E}
   .pp-filter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 12px}
   .pp-filter .chip{font-size:12px;padding:4px 10px}
+  .rnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+  .rnav .mono{font-size:12px;color:var(--sub)}
+  .rnav .sp{margin-left:auto}
+  .rview{display:flex;gap:2px;border:1px solid var(--line);border-radius:7px;padding:2px;margin-left:auto}
+  .rview button{border:0;background:none;border-radius:5px;padding:4px 9px;font-size:11.5px;color:var(--mute)}
+  .rview button.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
   .rnote{font-size:12px;color:var(--mute);line-height:1.7;margin:-4px 0 12px}
   .ritem{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-bottom:8px;background:#fff}
   .ritem .rhead{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:11.5px;color:var(--mute)}
@@ -280,12 +302,14 @@
   .ritem .rstate{font-weight:600}
   .rstate.ok{color:#0B4A3A}.rstate.no{color:#B23B2E}.rstate.todo{color:var(--mute)}
   .ritem .rmix{margin-left:auto;font-size:11.5px;color:var(--mute)}
-  .ritem .rstem{font-size:13.5px;line-height:1.7;color:var(--ink);margin:7px 0 6px}
+  .ritem .rstem{font-size:15px;font-weight:600;line-height:1.62;color:#101613;margin:8px 0 7px}
   .ropt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:5px 9px;margin:4px 0;font-size:12.5px;line-height:1.65;color:var(--sub)}
   .ropt b{font-family:var(--mono);font-weight:500;color:var(--mute);min-width:12px}
+  .ropt span{min-width:0;overflow-wrap:anywhere}
   .ropt i{font-style:normal;margin-left:auto;font-size:10.5px;letter-spacing:.04em;white-space:nowrap;padding-left:8px}
-  .ropt.right{background:#F2F8F4;border-color:#BFDCCB;color:#0B4A3A}
-  .ropt.right b,.ropt.right i{color:#0B4A3A}
+  .ropt.right{background:#E3F6EB;border-color:#6FAF8E;color:#06452F;box-shadow:inset 3px 0 0 var(--g)}
+  .ropt.right b,.ropt.right i{color:#06452F}
+  .ropt.right span{font-weight:600}
   .ropt.wrong{background:#FDF4F2;border-color:#E6C3BC;color:#8C3428}
   .ropt.wrong b,.ropt.wrong i{color:#8C3428}
   .pp-empty{border:1px dashed var(--line);border-radius:9px;padding:28px 16px;text-align:center;font-size:13px;color:var(--mute)}
@@ -329,13 +353,13 @@
   /* 背题模式 */
   .ovcard.mem{max-width:760px}
   .mem-meta{font-size:11.5px;color:var(--mute);letter-spacing:.02em;margin-top:4px}
-  .mem-stem{font-size:17px;line-height:1.7;color:var(--ink);margin:12px 0 14px}
+  .mem-stem{font-size:18px;font-weight:600;line-height:1.6;color:#101613;margin:12px 0 14px}
   .mem-opts{display:grid;gap:6px}
   .mem-opt{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.6;color:var(--sub);display:flex;gap:9px}
   .mem-opt b{font-family:var(--mono);color:var(--mute);font-weight:500}
-  .mem-opt.right{border-color:#BFDCCB;background:#F3FAF5;color:var(--ink)}
-  .mem-opt.wrong{border-color:#E6C3BC;background:#FDF4F2;color:var(--ink)}
-  .mem-ans{font-size:14px;font-weight:600;color:#0B4A3A;margin:16px 0 8px;line-height:1.7}
+  .mem-opt.right{border-color:#6FAF8E;background:#E4F6EC;color:#06452F;box-shadow:inset 4px 0 0 var(--g);font-weight:600}
+  .mem-opt.wrong{border-color:#D8A79E;background:#FDECEA;color:#8C3428}
+  .mem-ans{border:1px solid #0B4A3A;background:#0E5A46;color:#fff;border-radius:8px;padding:10px 14px;font-size:15px;font-weight:650;margin:14px 0 8px;line-height:1.65}
   .mem-expl{font-size:13px;color:var(--sub);line-height:1.85}
   .mem-expl .lab{color:var(--mute);margin-right:6px;font-size:11.5px;letter-spacing:.04em}
   .mem-expl dl{margin:10px 0 0}
@@ -363,7 +387,7 @@
     .stage-hd{height:auto;padding:10px 14px;flex-wrap:wrap;gap:8px}
     .modes{margin-left:0;width:100%;overflow:auto}
     .qmain{padding:16px 14px 30px}
-    .stem{font-size:15px}
+    .stem{font-size:16.5px}
     .kv{grid-template-columns:repeat(3,1fr)}
     .two-col{grid-template-columns:1fr}
     .overlay{padding:16px 10px}
@@ -738,7 +762,7 @@
         <button class="linkbtn" id="exportBtn">导出红叉 JSON</button>
         <button class="linkbtn" id="resetBtn">清空本机记录</button>
       </details>
-      <div class="side-tip">空格：遮题 / 还原<br>← →：切题<br>第 3 天遮答案复述，第 7 天回原题库重做<br>记录只存在于这台设备</div>
+      <div class="side-tip">空格：遮题 / 还原<br>Enter：提交；出答案后按 Enter 下一题<br>← →：切题<br>第 3 天遮答案复述，第 7 天回原题库重做<br>记录只存在于这台设备</div>
     </aside>
   </div>
 </div>
@@ -11410,21 +11434,26 @@
       '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") +
       '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
       '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
-      '<div class="expl">' +
-      '<div><span class="lab">解析</span>' + esc(why) + '</div>' +
-      '<dl><dt>' + (ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd></dl>' +
+      '<div class="fb-brief"><span class="lab">解析</span>' + esc(why) + '</div>' +
       '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
+      '<details class="fb-more"><summary>' + (ok ? "易错点" : "错因") + '、视觉锚点与复测排期</summary>' +
+      '<div class="expl"><dl><dt>' + (ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd></dl>' +
       (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
       '<div class="expl-sub">' + esc(schedLine(q)) + '</div>' +
       '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
+      (aiReady ? '<button class="btn-line ai-btn" id="aiGen" style="margin-top:8px">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
+      '</div></details>' +
+      '<div class="fb-actions">' +
       '<button class="btn-line mem-open" id="memOpen">进入背题模式</button>' +
       '<button class="btn-line" id="fbPaper">看整卷结果</button>' +
-      (aiReady ? '<button class="btn-line ai-btn" id="aiGen">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
+      '<button class="btn-main next" id="fbNext">下一题</button>' +
       '</div>';
     var mo = document.getElementById("memOpen");
     if (mo) mo.addEventListener("click", function () { openMem(S.items, S.i, document.getElementById("stageBank").textContent); });
     var fp = document.getElementById("fbPaper");
     if (fp) fp.addEventListener("click", function () { openPaper(paperScope(), paperTitle(), "result"); });
+    var fn = document.getElementById("fbNext");
+    if (fn) fn.addEventListener("click", function () { go(1); });
     var g = document.getElementById("aiGen");
     if (g) g.addEventListener("click", function () { aiExplain(q, g); });
   }
@@ -11476,7 +11505,10 @@
       '<div><span class="lab">一句话</span>' + esc(cached && cached.why ? cached.why : ('看到「' + kw + '」就落 ' + right + '，这是本题唯一的触发器。')) + '</div>' +
       (wrongs.length ? '<div class="choice">❌ 干扰项：' + wrongs.join("、") + '，扫读时直接划掉</div>' : '') +
       '<div class="anchor">视觉锚点：' + esc(cached && cached.anchor ? cached.anchor : defaultAnchor(q)) + '</div>' +
-      '</div>';
+      '</div>' +
+      '<div class="fb-actions"><button class="btn-main next" id="fbNextRecite">下一题</button></div>';
+    var nr = document.getElementById("fbNextRecite");
+    if (nr) nr.addEventListener("click", function () { go(1); });
   }
 
   function pick(i) {
@@ -12090,7 +12122,7 @@
   }
 
   /* ---------- 整卷：答题卡 / 卷面 / 阅卷 ---------- */
-  var PP = { items: [], title: "", undoOnly: false, mode: "card", filter: "all", bound: false };
+  var PP = { items: [], title: "", undoOnly: false, mode: "card", filter: "all", resultView: "single", ri: 0, bound: false };
 
   function paperScope() {
     var bank = S.bank;
@@ -12112,11 +12144,17 @@
     PP.undoOnly = false;
     PP.mode = mode || "card";
     PP.filter = "all";
+    PP.resultView = "single";
+    PP.ri = 0;
     if (!PP.bound) {
       PP.bound = true;
       document.getElementById("ppBody").addEventListener("click", function (e) {
         var f = e.target.closest ? e.target.closest("[data-ppfilter]") : null;
-        if (f) { PP.filter = f.getAttribute("data-ppfilter"); renderPaper(); return; }
+        if (f) { PP.filter = f.getAttribute("data-ppfilter"); PP.ri = 0; renderPaper(); return; }
+        var rv = e.target.closest ? e.target.closest("[data-rview]") : null;
+        if (rv) { PP.resultView = rv.getAttribute("data-rview"); PP.ri = 0; renderPaper(); return; }
+        var rg = e.target.closest ? e.target.closest("[data-rgo]") : null;
+        if (rg) { resultGo(parseInt(rg.getAttribute("data-rgo"), 10)); return; }
         var mem = e.target.closest ? e.target.closest("[data-mem]") : null;
         if (mem) {
           var mid = parseInt(mem.getAttribute("data-mem"), 10), mi = -1;
@@ -12216,46 +12254,75 @@
     }).join("") || '<div class="pp-empty">这一卷没有题</div>';
   }
 
-  function paperResultHTML(st) {
+  function paperResultList() {
     var filter = PP.filter;
-    var list = PP.items.filter(function (q) {
+    return PP.items.filter(function (q) {
       var rec = store.ans[q.id];
       if (filter === "undo") return !rec;
       if (filter === "right") return !!rec && rec.ok;
       if (filter === "wrong") return !!rec && !rec.ok;
       return true;
     });
+  }
+
+  function resultGo(d) {
+    var n = paperResultList().length;
+    if (!n) return;
+    PP.ri = (PP.ri + d + n) % n;
+    renderPaper();
+  }
+
+  function paperResultRow(q) {
+    var rec = store.ans[q.id];
+    var picks = rec ? rec.p.slice().sort() : [];
+    var right = (q.a || []).slice().sort();
+    var state = !rec ? "未作答" : (rec.ok ? "答对" : "答错");
+    var cls = !rec ? "todo" : (rec.ok ? "ok" : "no");
+    var opts = (q.o || []).map(function (t, k) {
+      var L = LETTERS[k];
+      var isRight = right.indexOf(L) > -1;
+      var isSel = picks.indexOf(L) > -1;
+      var c = "ropt" + (isRight ? " right" : "") + (isSel && !isRight ? " wrong" : "");
+      var tag = isRight ? (isSel ? "正确 · 你选" : "正确") : (isSel ? "你选" : "");
+      return '<div class="' + c + '"><b>' + L + '</b><span>' + esc(t) + '</span><i>' + tag + '</i></div>';
+    }).join("");
+    return '<div class="ritem"><div class="rhead">' +
+      '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
+      '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
+      '<span class="rstate ' + cls + '">' + state + '</span>' +
+      '<span class="rmix">你 ' + (picks.length ? picks.join("、") : "—") + ' · 正确 ' + (right.join("、") || "—") + '</span>' +
+      '<button class="linkbtn" data-go="' + q.id + '">回原题</button>' +
+      '<button class="linkbtn" data-mem="' + q.id + '">背这题</button></div>' +
+      '<div class="rstem">' + markWords(esc(q.q)) + '</div>' + opts + '</div>';
+  }
+
+  function paperResultHTML(st) {
+    var filter = PP.filter;
+    var list = paperResultList();
     var filters = [["all", "全部 " + st.total], ["wrong", "错题 " + st.wrong], ["undo", "未做 " + st.undo], ["right", "已对 " + st.right]];
     var chips = filters.map(function (f) {
       return '<button class="chip' + (filter === f[0] ? " on" : "") + '" data-ppfilter="' + f[0] + '">' + f[1] + '</button>';
     }).join("");
-    var rows = list.map(function (q, i) {
-      var rec = store.ans[q.id];
-      var picks = rec ? rec.p.slice().sort() : [];
-      var right = (q.a || []).slice().sort();
-      var state = !rec ? "未作答" : (rec.ok ? "答对" : "答错");
-      var cls = !rec ? "todo" : (rec.ok ? "ok" : "no");
-      var opts = (q.o || []).map(function (t, k) {
-        var L = LETTERS[k];
-        var isRight = right.indexOf(L) > -1;
-        var isSel = picks.indexOf(L) > -1;
-        var c = "ropt" + (isRight ? " right" : "") + (isSel && !isRight ? " wrong" : "");
-        var tag = isRight ? (isSel ? "正确 · 你选" : "正确") : (isSel ? "你选" : "");
-        return '<div class="' + c + '"><b>' + L + '</b><span>' + esc(t) + '</span><i>' + tag + '</i></div>';
-      }).join("");
-      return '<div class="ritem"><div class="rhead">' +
-        '<span class="mono">第 ' + (q.no || i + 1) + ' 题</span>' +
-        '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
-        '<span class="rstate ' + cls + '">' + state + '</span>' +
-        '<span class="rmix">你 ' + (picks.length ? picks.join("、") : "—") + ' · 正确 ' + (right.join("、") || "—") + '</span>' +
-        '<button class="linkbtn" data-go="' + q.id + '">回原题</button>' +
-        '<button class="linkbtn" data-mem="' + q.id + '">背这题</button></div>' +
-        '<div class="rstem">' + markWords(esc(q.q)) + '</div>' + opts + '</div>';
-    }).join("");
-    return ppKvHtml(st) +
-      '<div class="pp-filter">' + chips + '</div>' +
-      '<div class="rnote">阅卷按已答记录计算；未答题也列出正确答案，用于整卷观摩。正确答案来自题库数据，不是本次作答结果。</div>' +
-      (rows || '<div class="pp-empty">这个筛选下没有题</div>');
+    var views = '<div class="rview">' +
+      '<button data-rview="single" class="' + (PP.resultView === "single" ? "on" : "") + '">逐题看</button>' +
+      '<button data-rview="list" class="' + (PP.resultView === "list" ? "on" : "") + '">整卷列表</button></div>';
+    var head = ppKvHtml(st) + '<div class="pp-filter">' + chips + views + '</div>';
+    if (PP.resultView === "list") {
+      var rows = list.map(paperResultRow).join("");
+      return head +
+        '<div class="rnote">阅卷按已答记录计算；未答题也列出正确答案，用于整卷观摩。正确答案来自题库数据，不是本次作答结果。</div>' +
+        (rows || '<div class="pp-empty">这个筛选下没有题</div>');
+    }
+    if (!list.length) return head + '<div class="pp-empty">这个筛选下没有题</div>';
+    var i = Math.min(PP.ri, list.length - 1);
+    if (i < 0) i = 0;
+    var nav = '<div class="rnav"><button class="btn-line" data-rgo="-1">上一题</button>' +
+      '<span class="mono">第 ' + (i + 1) + ' / ' + list.length + ' 题</span>' +
+      '<button class="btn-line" data-rgo="1">下一题</button>' +
+      '<span class="cap">未答题也列出正确答案；点「背这题」直接背。</span></div>';
+    return head + nav + paperResultRow(list[i]) +
+      '<div class="fb-actions"><span class="cap">答案来自题库数据，不是本次作答结果。</span>' +
+      '<button class="btn-main next" data-rgo="1">' + (i + 1 === list.length ? "回到第一题" : "继续下一题") + '</button></div>';
   }
 
   function paperDrillWrong() {
@@ -12426,7 +12493,7 @@
     openMem(S.items, S.i, document.getElementById("stageBank").textContent);
   });
   Array.prototype.forEach.call(document.querySelectorAll("#paperOv [data-pptab]"), function (b) {
-    b.addEventListener("click", function () { PP.mode = b.getAttribute("data-pptab"); PP.undoOnly = false; renderPaper(); });
+    b.addEventListener("click", function () { PP.mode = b.getAttribute("data-pptab"); PP.undoOnly = false; PP.ri = 0; renderPaper(); });
   });
   on("ppStart", "click", function () {
     if (!PP.items.length) return;
@@ -12563,7 +12630,11 @@
     if (e.key === "ArrowRight") go(1);
     if (e.key === "ArrowLeft") go(-1);
     if (e.key === "Escape") closeDrill();
-    if (e.key === "Enter") submit();
+    if (e.key === "Enter") {
+      var cq = S.items[S.i];
+      var shown = cq && !document.getElementById("fb").hidden && (store.ans[cq.id] || S.recite);
+      if (shown) go(1); else submit();
+    }
   });
 
   /* 导入 */
