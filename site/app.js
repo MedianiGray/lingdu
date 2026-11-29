@@ -237,6 +237,20 @@
     else fb.hidden = true;
   }
 
+  function whyText(q) {
+    var cached = store.cache[q.id];
+    if (cached && cached.why) return cached.why;
+    var right = (q.a || []).slice().sort().join("、");
+    var kw = pickKeyword(q.q) || (q.topic || "考点");
+    var rightTxt = (q.a || []).map(function (l) { return q.o[LETTERS.indexOf(l)] || ""; }).filter(Boolean).join(" / ");
+    if (rightTxt.length > 56) rightTxt = rightTxt.slice(0, 54) + "…";
+    var gist = (DATA && DATA.gists && DATA.gists[q.topic]) || q.tg || "";
+    return (gist ? gist + " " : "") +
+      "本题为" + (TYPE[q.t] || "单选") + "，正确项 " + right + (rightTxt ? "（" + rightTxt + "）" : "") +
+      (kw === (q.topic || "") ? "；先在「" + (q.topic || "未归类") + "」这组里比对选项差异，再核对答案。"
+        : "；看到题干里的「" + kw + "」，先落到「" + (q.topic || "未归类") + "」再核对答案。");
+  }
+
   function renderFb(q, rec) {
     var fb = document.getElementById("fb");
     fb.hidden = false;
@@ -246,15 +260,7 @@
     var trap = cached && cached.trap ? cached.trap : defaultTrap(q, rec);
     var anchor = cached && cached.anchor ? cached.anchor : defaultAnchor(q);
     var tier = TIER[q.tier] || { t: "未分档", n: "" };
-    var kw = pickKeyword(q.q) || (q.topic || "考点");
-    var rightTxt = (q.a || []).map(function (l) { return q.o[LETTERS.indexOf(l)] || ""; }).filter(Boolean).join(" / ");
-    if (rightTxt.length > 56) rightTxt = rightTxt.slice(0, 54) + "…";
-    var gist = (DATA && DATA.gists && DATA.gists[q.topic]) || q.tg || "";
-    var why = cached && cached.why ? cached.why
-      : (gist ? gist + " " : "") +
-        "本题为" + (TYPE[q.t] || "单选") + "，正确项 " + right + (rightTxt ? "（" + rightTxt + "）" : "") +
-        (kw === (q.topic || "") ? "；先在「" + (q.topic || "未归类") + "」这组里比对选项差异，再核对答案。"
-          : "；看到题干里的「" + kw + "」，先落到「" + (q.topic || "未归类") + "」再核对答案。");
+    var why = whyText(q);
     var picks = (rec.p || []).join("、") || "未选";
     var pickTxt = ansPickText(q, rec.p);
     var age = store.wrongAt[q.id] ? Math.floor((Date.now() - store.wrongAt[q.id]) / 86400000) : null;
@@ -270,8 +276,11 @@
       (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
       '<div class="expl-sub">' + esc(schedLine(q)) + '</div>' +
       '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
+      '<button class="btn-line mem-open" id="memOpen">进入背题模式</button>' +
       (aiReady ? '<button class="btn-line ai-btn" id="aiGen">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
       '</div>';
+    var mo = document.getElementById("memOpen");
+    if (mo) mo.addEventListener("click", function () { openMem(S.items, S.i, document.getElementById("stageBank").textContent); });
     var g = document.getElementById("aiGen");
     if (g) g.addEventListener("click", function () { aiExplain(q, g); });
   }
@@ -936,6 +945,113 @@
     markModes();
   }
 
+  /* ---------- 整卷预览 ---------- */
+  var PP = { items: [], title: "", undoOnly: false, bound: false };
+
+  function openPaper(items, title) {
+    PP.items = items.slice();
+    PP.title = title || "当前题库";
+    PP.undoOnly = false;
+    if (!PP.bound) {
+      PP.bound = true;
+      document.getElementById("ppBody").addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("[data-go]") : null;
+        if (!b) b = e.target.closest ? e.target.closest(".pitem") : null;
+        var qid = b && b.getAttribute ? (b.getAttribute("data-go") || b.getAttribute("data-qid")) : null;
+        if (!qid) return;
+        var idx = -1;
+        for (var i = 0; i < PP.items.length; i++) { if (PP.items[i].id === parseInt(qid, 10)) { idx = i; break; } }
+        closeOverlay("paperOv");
+        openDrill("all", "seq", PP.items, PP.title);
+        if (idx > -1) { S.i = idx; renderQ(); renderSheet(); renderProgress(); }
+      });
+    }
+    renderPaper();
+    openOverlay("paperOv");
+  }
+
+  function renderPaper() {
+    var list = PP.undoOnly ? PP.items.filter(function (q) { return !store.ans[q.id]; }) : PP.items;
+    var done = PP.items.filter(function (q) { return store.ans[q.id]; }).length;
+    var types = { s: 0, m: 0, j: 0 };
+    PP.items.forEach(function (q) { types[q.t] = (types[q.t] || 0) + 1; });
+    document.getElementById("ppTitle").textContent = "整卷预览 · " + PP.title;
+    document.getElementById("ppMeta").textContent = "共 " + PP.items.length + " 题 · 单选 " + types.s +
+      " / 多选 " + types.m + " / 判断 " + types.j + " · 已答 " + done + " · 当前显示 " + list.length + " 题";
+    document.getElementById("ppBody").innerHTML = list.map(function (q, i) {
+      var cls = isWrongNow(q) ? "no" : isMastered(q) ? "ok" : "";
+      var st = isWrongNow(q) ? "红叉" : isMastered(q) ? "绿勾" : (store.ans[q.id] ? "已答" : "未做");
+      var opts = (q.o || []).map(function (t, k) {
+        return "<li><b>" + LETTERS[k] + "</b>" + esc(t) + "</li>";
+      }).join("");
+      return '<div class="pitem" data-qid="' + q.id + '"><div class="phead">' +
+        '<span class="mono">第 ' + (q.no || i + 1) + ' 题</span>' +
+        '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
+        '<span class="pstate ' + cls + '">' + st + '</span>' +
+        '<button class="linkbtn" data-go="' + q.id + '" style="margin-left:auto">去做</button></div>' +
+        '<div class="pstem">' + markWords(esc(q.q)) + '</div><ul class="popt">' + opts + '</ul></div>';
+    }).join("") || '<div class="empty">这一卷没有题</div>';
+  }
+
+  /* ---------- 背题模式 ---------- */
+  var MEM = { items: [], i: 0, title: "", veil: false };
+
+  function openMem(items, idx, title) {
+    MEM.items = items.slice();
+    MEM.i = idx || 0;
+    MEM.title = title || "当前题库";
+    MEM.veil = false;
+    renderMem();
+    openOverlay("memOv");
+  }
+
+  function renderMem() {
+    var q = MEM.items[MEM.i];
+    var card = document.getElementById("memCard");
+    card.classList.toggle("veil", MEM.veil);
+    document.getElementById("memVeil").textContent = MEM.veil ? "放开答案" : "遮住答案";
+    if (!q) {
+      document.getElementById("memMeta").textContent = "";
+      document.getElementById("memBody").innerHTML = '<div class="empty">没有题</div>';
+      return;
+    }
+    var rec = store.ans[q.id];
+    var picks = rec ? (rec.p || []) : [];
+    var tier = TIER[q.tier] || { t: "未分档", d: "" };
+    var state = !rec ? "还没作答" : (rec.ok ? "答对过" : "答错过");
+    document.getElementById("memMeta").textContent = "第 " + (MEM.i + 1) + " / " + MEM.items.length +
+      " 题 · " + (TYPE[q.t] || "单选") + " · " + tier.t + " · " + (q.topic || "未归类") + " · " + state;
+    var opts = (q.o || []).map(function (t, i) {
+      var right = (q.a || []).indexOf(LETTERS[i]) > -1;
+      var sel = picks.indexOf(LETTERS[i]) > -1;
+      var cls = "mem-opt";
+      if (!MEM.veil && right) cls += " right";
+      else if (!MEM.veil && sel) cls += " wrong";
+      return '<div class="' + cls + '"><b>' + LETTERS[i] + '</b><span>' + esc(t) + '</span></div>';
+    }).join("");
+    var right = (q.a || []).slice().sort().join("、");
+    var trap = (store.cache[q.id] && store.cache[q.id].trap) || (rec ? defaultTrap(q, rec) : "先自己口头答一遍，再放开答案核对。");
+    var anchor = (store.cache[q.id] && store.cache[q.id].anchor) || defaultAnchor(q);
+    document.getElementById("memBody").innerHTML =
+      '<div class="mem-stem">' + markWords(esc(q.q)) + '</div>' +
+      '<div class="mem-opts">' + opts + '</div>' +
+      (MEM.veil ? '<div class="mem-veil-tip">答案已遮住：先口头说一遍题干在问什么、正确项是哪几个，再点「放开答案」核对。</div>' : '') +
+      '<div class="mem-ans">✅ 正确答案：' + right + '　' + esc(ansText(q)) + '</div>' +
+      '<div class="mem-expl"><span class="lab">解析</span>' + esc(whyText(q)) +
+      '<dl><dt>' + (rec && rec.ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd>' +
+      '<dt>视觉锚点</dt><dd>' + esc(anchor) + '</dd></dl>' +
+      (rec ? '<div class="choice ' + (rec.ok ? "ok" : "") + '">' + (rec.ok ? "🟢" : "❌") + ' 你的选择：' + esc((rec.p || []).join("、") || "未选") +
+        (ansPickText(q, rec.p) ? '（' + esc(ansPickText(q, rec.p)) + '）' : '') + '</div>' : '<div class="expl-sub">还没作答：先遮住答案自己说一遍，再放开。</div>') +
+      '<div class="expl-sub">' + esc(schedLine(q)) + '</div></div>';
+  }
+
+  function memGo(d) {
+    if (!MEM.items.length) return;
+    MEM.i = (MEM.i + d + MEM.items.length) % MEM.items.length;
+    MEM.veil = false;
+    renderMem();
+  }
+
   /* ---------- 全库检索 ---------- */
   function openSearch() {
     openOverlay("searchOv");
@@ -1030,6 +1146,21 @@
 
   on("reviewAll", "click", function () { openReview(allItems(), "全部题库"); });
   on("reportAll", "click", function () { openReport(allItems(), "全部题库"); });
+  on("paperAll", "click", function () { openPaper(allItems(), "全部题库"); });
+  on("paperBtn", "click", function () { openPaper(S.items, document.getElementById("stageBank").textContent); });
+  on("memBtn", "click", function () {
+    if (!S.items.length) { flashNav("先进入一套题库"); return; }
+    openMem(S.items, S.i, document.getElementById("stageBank").textContent);
+  });
+  on("ppStart", "click", function () {
+    if (!PP.items.length) return;
+    closeOverlay("paperOv");
+    openDrill("all", "seq", PP.items, PP.title);
+  });
+  on("ppUndo", "click", function () { PP.undoOnly = !PP.undoOnly; renderPaper(); });
+  on("memPrev", "click", function () { memGo(-1); });
+  on("memNext", "click", function () { memGo(1); });
+  on("memVeil", "click", function () { MEM.veil = !MEM.veil; renderMem(); });
   on("reviewBtn", "click", function () { openReview(S.items, document.getElementById("stageBank").textContent); });
   on("reportBtn", "click", function () { openReport(S.items, document.getElementById("stageBank").textContent); });
   Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function (ov) {

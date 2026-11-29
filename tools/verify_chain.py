@@ -60,7 +60,9 @@ site_by_id = {x["id"]: x for x in site}
 rd = json.load(open(os.path.join(ROOT, "data", "removed.json"), encoding="utf-8"))
 removed = {x["id"]: x for x in (rd["removed"] if isinstance(rd, dict) else rd)}
 rp = json.load(open(os.path.join(ROOT, "data", "repairs.json"), encoding="utf-8"))
-repaired = {x["id"]: x for x in rp.get("repairs", [])}
+repaired = set(rp.get("split", []) + rp.get("merged", []) + rp.get("repaired", []))
+consolidated = {rp.get("consolidated_dup")} if rp.get("consolidated_dup") else set()
+synth = {9999050}
 
 print("原始平台题目数:", len(raw), " CSV 行数:", len(csvd), " 站点题数:", len(site))
 
@@ -96,11 +98,12 @@ for qid, r in raw.items():
 print("CSV vs 平台原始 JSON 不一致 → 题干:%d 选项:%d 答案:%d 题型:%d 缺行:%d" % (c_q, c_o, c_a, c_t, sum(1 for x in cbad if x[0] == "缺行")))
 print("CSV 不一致明细(前10):", cbad[:10])
 
-# 站点缺哪些
+# 站点缺哪些（允许合并掉的完全重复）
 missing = [qid for qid in raw if qid not in site_by_id]
-print("原始有、站点无:", len(missing))
-for qid in missing:
-    print("  ", qid, "原因:", removed.get(qid, {}).get("why", "?"), "|", raw[qid]["q"][:40])
-# 站点多出
+unexpected = [qid for qid in missing if qid not in consolidated]
+print("原始有、站点无:", len(missing), "其中预期合并:", [q for q in missing if q in consolidated], "意外缺失:", unexpected)
+# 站点多出（允许 13127 拆出的第 50 题补录）
 extra = [qid for qid in site_by_id if qid not in raw]
-print("站点有、原始无:", extra)
+unexpected_extra = [qid for qid in extra if qid not in synth]
+print("站点有、原始无:", extra, "其中预期补录:", [q for q in extra if q in synth], "意外多出:", unexpected_extra)
+print("结论:", "一致" if not unexpected and not unexpected_extra and diff_q + diff_o + diff_a + diff_t == 0 else "需复核")

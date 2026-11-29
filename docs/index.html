@@ -246,6 +246,40 @@
   .srow .cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .srow .bk{font-size:11px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+  /* 整卷预览 */
+  .ovcard.paper{max-width:920px}
+  .pp-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+  .pitem{border:1px solid var(--line);border-radius:9px;padding:11px 14px;margin-bottom:8px;background:#fff}
+  .pitem .phead{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mute)}
+  .pitem .pstem{font-size:13.5px;color:var(--ink);line-height:1.7;margin:6px 0 4px}
+  .popt{margin:0;padding:0;list-style:none;font-size:12.5px;color:var(--sub);line-height:1.85}
+  .popt li{padding-left:14px;position:relative}
+  .popt b{font-family:var(--mono);margin-right:5px;color:var(--mute);font-weight:500}
+  .pitem .pstate{margin-left:auto}
+  .pstate.no{color:#B23B2E}
+  .pstate.ok{color:#0B4A3A}
+  .pitem .pgo{float:right;margin-top:-26px}
+
+  /* 背题模式 */
+  .ovcard.mem{max-width:760px}
+  .mem-meta{font-size:11.5px;color:var(--mute);letter-spacing:.02em;margin-top:4px}
+  .mem-stem{font-size:17px;line-height:1.7;color:var(--ink);margin:12px 0 14px}
+  .mem-opts{display:grid;gap:6px}
+  .mem-opt{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13.5px;line-height:1.6;color:var(--sub);display:flex;gap:9px}
+  .mem-opt b{font-family:var(--mono);color:var(--mute);font-weight:500}
+  .mem-opt.right{border-color:#BFDCCB;background:#F3FAF5;color:var(--ink)}
+  .mem-opt.wrong{border-color:#E6C3BC;background:#FDF4F2;color:var(--ink)}
+  .mem-ans{font-size:14px;font-weight:600;color:#0B4A3A;margin:16px 0 8px;line-height:1.7}
+  .mem-expl{font-size:13px;color:var(--sub);line-height:1.85}
+  .mem-expl .lab{color:var(--mute);margin-right:6px;font-size:11.5px;letter-spacing:.04em}
+  .mem-expl dl{margin:10px 0 0}
+  .mem-expl dt{color:var(--mute);font-size:11.5px;margin-top:8px}
+  .mem-expl dd{margin:2px 0 0}
+  .mem-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .mem-foot .cap{margin-left:auto}
+  #memCard.veil .mem-ans,#memCard.veil .mem-expl{display:none}
+  .mem-veil-tip{font-size:13px;color:var(--sub);line-height:1.8;border:1px dashed var(--line);border-radius:8px;padding:12px 14px;margin:16px 0}
+
   @media (max-width:860px){
     .wrap{padding:0 18px}
     .hero{grid-template-columns:1fr;gap:26px;padding:40px 0 36px}
@@ -301,7 +335,7 @@
         <p>题库只是这个仓库的第一个模块。真正被交付的是一套看得见、能自己长大的背题方式：题目结构统一，记忆靠颜色和位置，解析交给本机模型，导入交给任意一份你手上的资料。</p>
       </div>
       <ul class="meta">
-        <li><span>已收录题量</span><b id="mCount">533</b></li>
+        <li><span>已收录题量</span><b id="mCount">544</b></li>
         <li><span>题库套数</span><b id="mBanks">4</b></li>
         <li><span>知识点</span><b>20 组</b></li>
         <li><span>记忆档位</span><b>综合常规 / 细节易错 / 低频可跳</b></li>
@@ -390,6 +424,7 @@
       <div class="cta-row cta-sub">
         <button class="btn-line" id="reviewAll">生成复习单</button>
         <button class="btn-line" id="reportAll">总体总结</button>
+        <button class="btn-line" id="paperAll">整卷预览</button>
         <span class="hint">范围自己选，不按固定题量切批；复习单是索引，点行末「去做」回原题作答。</span>
       </div>
     </div>
@@ -516,6 +551,33 @@
   </div>
 </div>
 
+<div class="overlay" id="paperOv" hidden>
+  <div class="ovcard paper">
+    <div class="ov-h"><h3 id="ppTitle">整卷预览</h3><button class="ov-x" data-close="paperOv" aria-label="关闭">×</button></div>
+    <div class="cap" id="ppMeta"></div>
+    <div class="pp-tools">
+      <button class="btn-line" id="ppStart">从第一题顺序做</button>
+      <button class="btn-line" id="ppUndo">只看未做</button>
+      <span class="cap">按卷面顺序排，答案默认不露出；点题块或「去做」直接回原题。</span>
+    </div>
+    <div id="ppBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="memOv" hidden>
+  <div class="ovcard mem" id="memCard">
+    <div class="ov-h"><h3>背题模式</h3><button class="ov-x" data-close="memOv" aria-label="关闭">×</button></div>
+    <div class="mem-meta" id="memMeta"></div>
+    <div id="memBody"></div>
+    <div class="mem-foot">
+      <button class="btn-line" id="memPrev">上一题</button>
+      <button class="btn-line" id="memVeil">遮住答案</button>
+      <button class="btn-line" id="memNext">下一题</button>
+      <span class="cap">先按 Z 字看：答案 → 为什么 → 我选了什么；遮住后口头复述一遍再放开。</span>
+    </div>
+  </div>
+</div>
+
 <div class="stage" id="stage" hidden>
   <div class="stage-hd">
     <button class="btn-line" id="closeStage">返回</button>
@@ -564,6 +626,8 @@
       <div class="side-acts">
         <button class="linkbtn" id="qaBtn">答案速查表</button>
         <button class="linkbtn" id="reciteBtn">速记扫读模式</button>
+        <button class="linkbtn" id="memBtn">背题模式</button>
+        <button class="linkbtn" id="paperBtn">整卷预览</button>
         <button class="linkbtn" id="reviewBtn">生成复习单</button>
         <button class="linkbtn" id="reportBtn">总体总结</button>
         <button class="linkbtn" id="exportBtn">导出红叉 JSON</button>
@@ -576,17 +640,16 @@
 
 <script id="bankData" type="application/json">{
  "generated": "2026-11-28",
- "count": 533,
+ "count": 544,
  "banks": {
   "hcia": {
    "n": 334,
    "s": 133,
-   "m": 111,
-   "j": 90,
-   "g": 127,
-   "y": 89,
-   "r": 118,
-   "none": 0
+   "m": 112,
+   "j": 89,
+   "g": 128,
+   "y": 88,
+   "r": 118
   },
   "rag": {
    "n": 66,
@@ -595,8 +658,7 @@
    "j": 23,
    "g": 24,
    "y": 34,
-   "r": 8,
-   "none": 0
+   "r": 8
   },
   "chain": {
    "n": 82,
@@ -605,8 +667,7 @@
    "j": 35,
    "g": 38,
    "y": 4,
-   "r": 40,
-   "none": 0
+   "r": 40
   },
   "agent": {
    "n": 62,
@@ -615,8 +676,7 @@
    "j": 19,
    "g": 7,
    "y": 50,
-   "r": 5,
-   "none": 0
+   "r": 5
   }
  },
  "questions": [
@@ -1516,6 +1576,26 @@
    ],
    "topic": "大模型技术",
    "tier": "g"
+  },
+  {
+   "id": 13127,
+   "b": "hcia",
+   "bn": "HCIA-AI 2026AI 方向",
+   "no": 49,
+   "t": "m",
+   "q": "只有更完善的基础数据服务产业，才是AI技术能更好发展的基石。关于数据，以下哪些选项是正确的？（多选）",
+   "o": [
+    "数据质量和数量对AI发展来说很重要",
+    "消除数据孤岛现象对AI技术拓展很重要",
+    "消除数据壁垒对AI技术发展很重要",
+    "更安全的数据共享是AI技术更好发展的基石之一"
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "topic": "基础概念与生态",
+   "tier": "r"
   },
   {
    "id": 13128,
@@ -3166,6 +3246,28 @@
    ],
    "topic": "芯片与算力",
    "tier": "g"
+  },
+  {
+   "id": 13214,
+   "b": "hcia",
+   "bn": "HCIA-AI 2026AI 方向",
+   "no": 136,
+   "t": "s",
+   "q": "以下哪一个选项正确描述了AI、机器学习、深度学习之间从大到小的包含关系？",
+   "o": [
+    "AI、机器学习、深度学习",
+    "机器学习、深度学习",
+    "深度学习、AI",
+    "机器学习",
+    "深度学习、机器学习、AI",
+    "AI",
+    "深度学习、机器学习"
+   ],
+   "a": [
+    "A"
+   ],
+   "topic": "基础概念与生态",
+   "tier": "r"
   },
   {
    "id": 13215,
@@ -5392,6 +5494,28 @@
    "tier": "y"
   },
   {
+   "id": 13330,
+   "b": "hcia",
+   "bn": "HCIA-AI 2026AI 方向",
+   "no": 252,
+   "t": "m",
+   "q": "以下哪些选项属于图像识别技术应用场景？（多选）",
+   "o": [
+    "无人驾驶",
+    "安防监控",
+    "智能机器人",
+    "机器狗"
+   ],
+   "a": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "topic": "视觉与图像",
+   "tier": "r"
+  },
+  {
    "id": 13331,
    "b": "hcia",
    "bn": "HCIA-AI 2026AI 方向",
@@ -6241,6 +6365,23 @@
    "tier": "r"
   },
   {
+   "id": 13377,
+   "b": "hcia",
+   "bn": "HCIA-AI 2026AI 方向",
+   "no": 299,
+   "t": "j",
+   "q": "在当今快速发展的科技时代，人工智能已经成为我们生活中不可或缺的一部分。例如语音助手就是使用了计算机视觉技术和自然语言处理技术来识别是谁发出了什么样的指令。",
+   "o": [
+    "正确",
+    "错误"
+   ],
+   "a": [
+    "B"
+   ],
+   "topic": "视觉与图像",
+   "tier": "r"
+  },
+  {
    "id": 13378,
    "b": "hcia",
    "bn": "HCIA-AI 2026AI 方向",
@@ -6256,6 +6397,23 @@
    ],
    "topic": "框架与工具",
    "tier": "g"
+  },
+  {
+   "id": 13379,
+   "b": "hcia",
+   "bn": "HCIA-AI 2026AI 方向",
+   "no": 301,
+   "t": "j",
+   "q": "多层感知机具备非线性分类的能力，这种能力来自类似f(x)=ax这样的激活函数和多层网络结构。",
+   "o": [
+    "正确",
+    "错误"
+   ],
+   "a": [
+    "B"
+   ],
+   "topic": "深度学习基础",
+   "tier": "y"
   },
   {
    "id": 13380,
@@ -8326,6 +8484,25 @@
    "tier": "r"
   },
   {
+   "id": 12941,
+   "b": "chain",
+   "bn": "3+1 技术链与实践",
+   "no": 411,
+   "t": "s",
+   "q": "AskO3-X语音助手基于以下哪种技术实现全双工的通信？",
+   "o": [
+    "5G通信技术",
+    "Al语音架构",
+    "云计算技术",
+    "物联网技术"
+   ],
+   "a": [
+    "B"
+   ],
+   "topic": "语音与文本",
+   "tier": "r"
+  },
+  {
    "id": 12942,
    "b": "chain",
    "bn": "3+1 技术链与实践",
@@ -8418,6 +8595,25 @@
     "B"
    ],
    "topic": "开发流程与部署",
+   "tier": "g"
+  },
+  {
+   "id": 12947,
+   "b": "chain",
+   "bn": "3+1 技术链与实践",
+   "no": 417,
+   "t": "s",
+   "q": "以下哪个选项不是智算设备大内存(显存)的作用？",
+   "o": [
+    "减少模型训练时间",
+    "降低模型对算力卡数量的要求",
+    "提高模型的准确率",
+    "增加模型吞吐量"
+   ],
+   "a": [
+    "C"
+   ],
+   "topic": "智算与算力形态",
    "tier": "g"
   },
   {
@@ -8516,6 +8712,25 @@
    "tier": "r"
   },
   {
+   "id": 12953,
+   "b": "chain",
+   "bn": "3+1 技术链与实践",
+   "no": 423,
+   "t": "s",
+   "q": "AI助力金融实现智慧运营，以下哪一项不属于智慧运营的能力？",
+   "o": [
+    "OCR智能识别",
+    "智能客服助手",
+    "基于财务信息和历史行为信息的信用评分",
+    "文档助手"
+   ],
+   "a": [
+    "C"
+   ],
+   "topic": "行业场景",
+   "tier": "r"
+  },
+  {
    "id": 12954,
    "b": "chain",
    "bn": "3+1 技术链与实践",
@@ -8587,6 +8802,25 @@
    ],
    "a": [
     "C"
+   ],
+   "topic": "智算与算力形态",
+   "tier": "g"
+  },
+  {
+   "id": 12958,
+   "b": "chain",
+   "bn": "3+1 技术链与实践",
+   "no": 428,
+   "t": "s",
+   "q": "关于智算中心和云数据中心，以下哪个选项说法是错误的？",
+   "o": [
+    "智算中心芯片以CPU为主",
+    "智算中心面向AI典型应用场景，如智能制造、智慧农业等",
+    "云数据中心提供混合精度的通用算力",
+    "云数据中心架构统一标准，互联互通互操作方便"
+   ],
+   "a": [
+    "A"
    ],
    "topic": "智算与算力形态",
    "tier": "g"
@@ -9222,6 +9456,23 @@
    ],
    "topic": "Agent与智能体",
    "tier": "y"
+  },
+  {
+   "id": 12993,
+   "b": "chain",
+   "bn": "3+1 技术链与实践",
+   "no": 463,
+   "t": "j",
+   "q": "同一个AI开发框架无法在不同的平台上使用。",
+   "o": [
+    "正确",
+    "错误"
+   ],
+   "a": [
+    "B"
+   ],
+   "topic": "框架与工具",
+   "tier": "g"
   },
   {
    "id": 12994,
@@ -10737,6 +10988,27 @@
    ],
    "topic": "基础概念与生态",
    "tier": "r"
+  },
+  {
+   "id": 9999050,
+   "b": "hcia",
+   "bn": "HCIA-AI 2026AI 方向",
+   "no": 50,
+   "t": "m",
+   "q": "评判分类模型的F1值是以下哪些指标的调和均值？",
+   "o": [
+    "精确度(precision)",
+    "准确率(accuracy)",
+    "有效率(validity)",
+    "召回率(recall)"
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "topic": "评估与指标",
+   "tier": "g",
+   "synth": "split-13127"
   }
  ],
  "gists": {
@@ -11001,6 +11273,20 @@
     else fb.hidden = true;
   }
 
+  function whyText(q) {
+    var cached = store.cache[q.id];
+    if (cached && cached.why) return cached.why;
+    var right = (q.a || []).slice().sort().join("、");
+    var kw = pickKeyword(q.q) || (q.topic || "考点");
+    var rightTxt = (q.a || []).map(function (l) { return q.o[LETTERS.indexOf(l)] || ""; }).filter(Boolean).join(" / ");
+    if (rightTxt.length > 56) rightTxt = rightTxt.slice(0, 54) + "…";
+    var gist = (DATA && DATA.gists && DATA.gists[q.topic]) || q.tg || "";
+    return (gist ? gist + " " : "") +
+      "本题为" + (TYPE[q.t] || "单选") + "，正确项 " + right + (rightTxt ? "（" + rightTxt + "）" : "") +
+      (kw === (q.topic || "") ? "；先在「" + (q.topic || "未归类") + "」这组里比对选项差异，再核对答案。"
+        : "；看到题干里的「" + kw + "」，先落到「" + (q.topic || "未归类") + "」再核对答案。");
+  }
+
   function renderFb(q, rec) {
     var fb = document.getElementById("fb");
     fb.hidden = false;
@@ -11010,15 +11296,7 @@
     var trap = cached && cached.trap ? cached.trap : defaultTrap(q, rec);
     var anchor = cached && cached.anchor ? cached.anchor : defaultAnchor(q);
     var tier = TIER[q.tier] || { t: "未分档", n: "" };
-    var kw = pickKeyword(q.q) || (q.topic || "考点");
-    var rightTxt = (q.a || []).map(function (l) { return q.o[LETTERS.indexOf(l)] || ""; }).filter(Boolean).join(" / ");
-    if (rightTxt.length > 56) rightTxt = rightTxt.slice(0, 54) + "…";
-    var gist = (DATA && DATA.gists && DATA.gists[q.topic]) || q.tg || "";
-    var why = cached && cached.why ? cached.why
-      : (gist ? gist + " " : "") +
-        "本题为" + (TYPE[q.t] || "单选") + "，正确项 " + right + (rightTxt ? "（" + rightTxt + "）" : "") +
-        (kw === (q.topic || "") ? "；先在「" + (q.topic || "未归类") + "」这组里比对选项差异，再核对答案。"
-          : "；看到题干里的「" + kw + "」，先落到「" + (q.topic || "未归类") + "」再核对答案。");
+    var why = whyText(q);
     var picks = (rec.p || []).join("、") || "未选";
     var pickTxt = ansPickText(q, rec.p);
     var age = store.wrongAt[q.id] ? Math.floor((Date.now() - store.wrongAt[q.id]) / 86400000) : null;
@@ -11034,8 +11312,11 @@
       (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
       '<div class="expl-sub">' + esc(schedLine(q)) + '</div>' +
       '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
+      '<button class="btn-line mem-open" id="memOpen">进入背题模式</button>' +
       (aiReady ? '<button class="btn-line ai-btn" id="aiGen">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '') +
       '</div>';
+    var mo = document.getElementById("memOpen");
+    if (mo) mo.addEventListener("click", function () { openMem(S.items, S.i, document.getElementById("stageBank").textContent); });
     var g = document.getElementById("aiGen");
     if (g) g.addEventListener("click", function () { aiExplain(q, g); });
   }
@@ -11700,6 +11981,113 @@
     markModes();
   }
 
+  /* ---------- 整卷预览 ---------- */
+  var PP = { items: [], title: "", undoOnly: false, bound: false };
+
+  function openPaper(items, title) {
+    PP.items = items.slice();
+    PP.title = title || "当前题库";
+    PP.undoOnly = false;
+    if (!PP.bound) {
+      PP.bound = true;
+      document.getElementById("ppBody").addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("[data-go]") : null;
+        if (!b) b = e.target.closest ? e.target.closest(".pitem") : null;
+        var qid = b && b.getAttribute ? (b.getAttribute("data-go") || b.getAttribute("data-qid")) : null;
+        if (!qid) return;
+        var idx = -1;
+        for (var i = 0; i < PP.items.length; i++) { if (PP.items[i].id === parseInt(qid, 10)) { idx = i; break; } }
+        closeOverlay("paperOv");
+        openDrill("all", "seq", PP.items, PP.title);
+        if (idx > -1) { S.i = idx; renderQ(); renderSheet(); renderProgress(); }
+      });
+    }
+    renderPaper();
+    openOverlay("paperOv");
+  }
+
+  function renderPaper() {
+    var list = PP.undoOnly ? PP.items.filter(function (q) { return !store.ans[q.id]; }) : PP.items;
+    var done = PP.items.filter(function (q) { return store.ans[q.id]; }).length;
+    var types = { s: 0, m: 0, j: 0 };
+    PP.items.forEach(function (q) { types[q.t] = (types[q.t] || 0) + 1; });
+    document.getElementById("ppTitle").textContent = "整卷预览 · " + PP.title;
+    document.getElementById("ppMeta").textContent = "共 " + PP.items.length + " 题 · 单选 " + types.s +
+      " / 多选 " + types.m + " / 判断 " + types.j + " · 已答 " + done + " · 当前显示 " + list.length + " 题";
+    document.getElementById("ppBody").innerHTML = list.map(function (q, i) {
+      var cls = isWrongNow(q) ? "no" : isMastered(q) ? "ok" : "";
+      var st = isWrongNow(q) ? "红叉" : isMastered(q) ? "绿勾" : (store.ans[q.id] ? "已答" : "未做");
+      var opts = (q.o || []).map(function (t, k) {
+        return "<li><b>" + LETTERS[k] + "</b>" + esc(t) + "</li>";
+      }).join("");
+      return '<div class="pitem" data-qid="' + q.id + '"><div class="phead">' +
+        '<span class="mono">第 ' + (q.no || i + 1) + ' 题</span>' +
+        '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
+        '<span class="pstate ' + cls + '">' + st + '</span>' +
+        '<button class="linkbtn" data-go="' + q.id + '" style="margin-left:auto">去做</button></div>' +
+        '<div class="pstem">' + markWords(esc(q.q)) + '</div><ul class="popt">' + opts + '</ul></div>';
+    }).join("") || '<div class="empty">这一卷没有题</div>';
+  }
+
+  /* ---------- 背题模式 ---------- */
+  var MEM = { items: [], i: 0, title: "", veil: false };
+
+  function openMem(items, idx, title) {
+    MEM.items = items.slice();
+    MEM.i = idx || 0;
+    MEM.title = title || "当前题库";
+    MEM.veil = false;
+    renderMem();
+    openOverlay("memOv");
+  }
+
+  function renderMem() {
+    var q = MEM.items[MEM.i];
+    var card = document.getElementById("memCard");
+    card.classList.toggle("veil", MEM.veil);
+    document.getElementById("memVeil").textContent = MEM.veil ? "放开答案" : "遮住答案";
+    if (!q) {
+      document.getElementById("memMeta").textContent = "";
+      document.getElementById("memBody").innerHTML = '<div class="empty">没有题</div>';
+      return;
+    }
+    var rec = store.ans[q.id];
+    var picks = rec ? (rec.p || []) : [];
+    var tier = TIER[q.tier] || { t: "未分档", d: "" };
+    var state = !rec ? "还没作答" : (rec.ok ? "答对过" : "答错过");
+    document.getElementById("memMeta").textContent = "第 " + (MEM.i + 1) + " / " + MEM.items.length +
+      " 题 · " + (TYPE[q.t] || "单选") + " · " + tier.t + " · " + (q.topic || "未归类") + " · " + state;
+    var opts = (q.o || []).map(function (t, i) {
+      var right = (q.a || []).indexOf(LETTERS[i]) > -1;
+      var sel = picks.indexOf(LETTERS[i]) > -1;
+      var cls = "mem-opt";
+      if (!MEM.veil && right) cls += " right";
+      else if (!MEM.veil && sel) cls += " wrong";
+      return '<div class="' + cls + '"><b>' + LETTERS[i] + '</b><span>' + esc(t) + '</span></div>';
+    }).join("");
+    var right = (q.a || []).slice().sort().join("、");
+    var trap = (store.cache[q.id] && store.cache[q.id].trap) || (rec ? defaultTrap(q, rec) : "先自己口头答一遍，再放开答案核对。");
+    var anchor = (store.cache[q.id] && store.cache[q.id].anchor) || defaultAnchor(q);
+    document.getElementById("memBody").innerHTML =
+      '<div class="mem-stem">' + markWords(esc(q.q)) + '</div>' +
+      '<div class="mem-opts">' + opts + '</div>' +
+      (MEM.veil ? '<div class="mem-veil-tip">答案已遮住：先口头说一遍题干在问什么、正确项是哪几个，再点「放开答案」核对。</div>' : '') +
+      '<div class="mem-ans">✅ 正确答案：' + right + '　' + esc(ansText(q)) + '</div>' +
+      '<div class="mem-expl"><span class="lab">解析</span>' + esc(whyText(q)) +
+      '<dl><dt>' + (rec && rec.ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd>' +
+      '<dt>视觉锚点</dt><dd>' + esc(anchor) + '</dd></dl>' +
+      (rec ? '<div class="choice ' + (rec.ok ? "ok" : "") + '">' + (rec.ok ? "🟢" : "❌") + ' 你的选择：' + esc((rec.p || []).join("、") || "未选") +
+        (ansPickText(q, rec.p) ? '（' + esc(ansPickText(q, rec.p)) + '）' : '') + '</div>' : '<div class="expl-sub">还没作答：先遮住答案自己说一遍，再放开。</div>') +
+      '<div class="expl-sub">' + esc(schedLine(q)) + '</div></div>';
+  }
+
+  function memGo(d) {
+    if (!MEM.items.length) return;
+    MEM.i = (MEM.i + d + MEM.items.length) % MEM.items.length;
+    MEM.veil = false;
+    renderMem();
+  }
+
   /* ---------- 全库检索 ---------- */
   function openSearch() {
     openOverlay("searchOv");
@@ -11794,6 +12182,21 @@
 
   on("reviewAll", "click", function () { openReview(allItems(), "全部题库"); });
   on("reportAll", "click", function () { openReport(allItems(), "全部题库"); });
+  on("paperAll", "click", function () { openPaper(allItems(), "全部题库"); });
+  on("paperBtn", "click", function () { openPaper(S.items, document.getElementById("stageBank").textContent); });
+  on("memBtn", "click", function () {
+    if (!S.items.length) { flashNav("先进入一套题库"); return; }
+    openMem(S.items, S.i, document.getElementById("stageBank").textContent);
+  });
+  on("ppStart", "click", function () {
+    if (!PP.items.length) return;
+    closeOverlay("paperOv");
+    openDrill("all", "seq", PP.items, PP.title);
+  });
+  on("ppUndo", "click", function () { PP.undoOnly = !PP.undoOnly; renderPaper(); });
+  on("memPrev", "click", function () { memGo(-1); });
+  on("memNext", "click", function () { memGo(1); });
+  on("memVeil", "click", function () { MEM.veil = !MEM.veil; renderMem(); });
   on("reviewBtn", "click", function () { openReview(S.items, document.getElementById("stageBank").textContent); });
   on("reportBtn", "click", function () { openReport(S.items, document.getElementById("stageBank").textContent); });
   Array.prototype.forEach.call(document.querySelectorAll(".overlay"), function (ov) {
