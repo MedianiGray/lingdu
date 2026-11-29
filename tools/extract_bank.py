@@ -88,7 +88,7 @@ def split_options(raw):
     parts = [p.strip() for p in raw.split("|") if p.strip()]
     opts, letters = [], []
     for p in parts:
-        m = re.match(r"^([A-D])[\.．、]\s*(.+)$", p)
+        m = re.match(r"^([A-H])[\.．、]\s*(.+)$", p)
         if m:
             letters.append(m.group(1))
             opts.append(m.group(2).strip())
