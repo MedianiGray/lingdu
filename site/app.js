@@ -141,20 +141,62 @@
     return Object.keys(map).map(function (k) { return map[k]; });
   }
 
-  function seedTip() {
-    var sec = document.getElementById("import");
-    if (!sec) return;
-    var note = document.getElementById("seedNote");
-    if (!note) {
-      note = document.createElement("div");
-      note.id = "seedNote";
-      note.className = "seednote";
-      var wrap = sec.querySelector(".wrap") || sec;
-      wrap.insertBefore(note, wrap.firstChild);
+  function qkMsg(t) {
+    var el = document.getElementById("qkMsg");
+    if (el) el.textContent = t;
+  }
+
+  function cloudBank() {
+    var cb = store.custom.filter(function (c) { return c.key === "cloud"; })[0];
+    if (!cb) {
+      cb = { key: "cloud", name: "华为云赛道 2026", questions: [] };
+      store.custom.push(cb);
+      persist();
     }
-    note.textContent = "云赛道题目按「题干 / 选项 / 答案留空」录入：答案列留空即走自判，判对判错由你自己定，判错照常进错题与复测。";
-    location.hash = "#import";
-    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    return cb;
+  }
+
+  function quickOpen() {
+    var st = document.getElementById("quickStage");
+    if (!st) return;
+    st.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("qkCount").textContent = "已录 " + cloudBank().questions.length + " 题";
+    var el = document.getElementById("qkStem");
+    if (el) el.focus();
+  }
+
+  function quickCloseFn() {
+    var st = document.getElementById("quickStage");
+    if (st) st.hidden = true;
+    document.body.style.overflow = "";
+    renderBanks();
+  }
+
+  function quickSave() {
+    var stem = (document.getElementById("qkStem").value || "").trim();
+    var type = document.getElementById("qkType").value;
+    var vals = ["qkA", "qkB", "qkC", "qkD"].map(function (id) {
+      return (document.getElementById(id).value || "").trim();
+    }).filter(Boolean);
+    if (!stem) { qkMsg("题干还没填"); return; }
+    if (type === "j" && !vals.length) vals = ["正确", "错误"];
+    if (vals.length < 2) { qkMsg("至少填两个选项，判断题可以整排留空"); return; }
+    var cb = cloudBank();
+    cb.questions.push({
+      id: 950000 + cb.questions.length, b: "cloud", bn: cb.name, no: cb.questions.length + 1,
+      t: type, q: stem, o: vals, a: [], topic: "云赛道", tier: "g"
+    });
+    persist();
+    document.getElementById("qkStem").value = "";
+    ["qkA", "qkB", "qkC", "qkD"].forEach(function (id) { document.getElementById(id).value = ""; });
+    document.getElementById("qkCount").textContent = "已录 " + cb.questions.length + " 题";
+    qkMsg("已存第 " + cb.questions.length + " 题 · 继续抄下一道");
+    document.getElementById("qkStem").focus();
+  }
+
+  function seedTip() {
+    quickOpen();
   }
 
   function renderBanks() {
@@ -174,6 +216,9 @@
           '<td><button class="go" data-seed="cloud">录入</button></td></tr>';
       }
       var typed = [b.s ? "单选 " + b.s : "", b.m ? "多选 " + b.m : "", b.j ? "判断 " + b.j : ""].filter(Boolean).join(" · ");
+      var isCloudSeeded = b.custom && b.key === "cloud";
+      var tag = b.custom ? '<span class="imp-tag">' + (isCloudSeeded ? "考场" : "本地") + '</span>' : '';
+      var sub = b.custom ? (isCloudSeeded ? "考场抄录 · 答案自判" : "本机导入 · 仅此设备可见") : "采集于公开模拟考试页 · 答案同源";
       var bars = "";
       if (b.g + b.y + b.r > 0) {
         var total = b.g + b.y + b.r;
@@ -186,7 +231,7 @@
         ? '<div class="tierline"><em><i class="dot g"></i>综合常规 ' + b.g + '</em><em><i class="dot y"></i>细节易错 ' + b.y + '</em><em><i class="dot r"></i>低频 ' + b.r + '</em></div>'
         : '<div class="tierline"><em>自建题库</em></div>';
       return '<tr class="bank" data-bank="' + esc(b.key) + '">' +
-        '<td><div class="lib-name">' + esc(b.name) + (b.custom ? '<span class="imp-tag">本地</span>' : '') + '<span>' + (b.custom ? "本机导入 · 仅此设备可见" : "采集于公开模拟考试页 · 答案同源") + '</span></div></td>' +
+        '<td><div class="lib-name">' + esc(b.name) + tag + '<span>' + sub + '</span></div></td>' +
         '<td><span class="num">' + esc(typed || "—") + '</span></td>' +
         '<td><span class="num">' + b.n + '</span></td>' +
         '<td>' + tierTxt(b) + tiers + '</td>' +
@@ -1774,6 +1819,10 @@
     }).catch(function () { msg("本机模型调用失败"); });
   });
 
+  on("cloudQuickBtn", "click", quickOpen);
+  on("quickClose", "click", quickCloseFn);
+  on("qkSave", "click", quickSave);
+
   on("saveBankBtn", "click", function () {
     if (!parsed.length) return;
     var ts = Date.now();
@@ -1798,6 +1847,10 @@
   /* 初始化 */
   renderBanks();
   renderPlan();
+  if (DATA.cloud) {
+    var qr = document.getElementById("cloudQuickRow");
+    if (qr) qr.hidden = false;
+  }
   (function () {
     var v = document.getElementById("verLine");
     if (v) v.textContent = "HCIA-AI · 全库 " + (DATA.count || Q.length) + " 题 · 第一例";

@@ -170,6 +170,14 @@
   /* stage */
   .stage{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}
   .stage[hidden]{display:none}
+  .qk-body{flex:1;overflow:auto;padding:22px}
+  .qk-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .qk-card textarea{min-height:104px}
+  .qk-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .qk-opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:#fff}
+  .qk-opts em{font-style:normal;font-weight:600;color:var(--brand);width:12px;flex:none}
+  .qk-opts input{border:0;outline:0;flex:1;min-width:0;font-family:inherit;font-size:14px;background:transparent}
+  @media (max-width:640px){.qk-opts{grid-template-columns:1fr}}
   .stage-hd{height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 22px;background:#fff}
   .stage-title{display:flex;align-items:baseline;gap:10px;font-size:14px}
   .stage-title b{font-weight:650}
@@ -672,6 +680,10 @@
             <button class="btn-line" id="saveBankBtn" disabled>存为本地题库</button>
           </div>
           <div class="row"><span class="cap" id="parseMsg">未解析</span></div>
+          <div class="row" id="cloudQuickRow" hidden>
+            <button class="btn-line" id="cloudQuickBtn">云赛道快速录题</button>
+            <span class="cap">考场里逐题抄：题干 + 选项，答案留空，判卷走自判</span>
+          </div>
         </div>
         <div class="panel">
           <div class="h3">本机能力与预览</div>
@@ -902,6 +914,31 @@
     <div class="set-foot">
       <button class="btn-line" id="setReset">恢复默认</button>
       <span class="cap">改动立即生效，只存本机；换设备回到默认。</span>
+    </div>
+  </div>
+</div>
+
+<div class="stage" id="quickStage" hidden>
+  <div class="stage-hd">
+    <button class="btn-line" id="quickClose">返回</button>
+    <div class="stage-title"><b>云赛道快速录题</b><span class="mono" id="qkCount">已录 0 题</span></div>
+  </div>
+  <div class="qk-body">
+    <div class="qk-card">
+      <div class="h3">题干</div>
+      <textarea id="qkStem" placeholder="把考场里的题干原样抄进来；判断题只抄题干即可"></textarea>
+      <div class="h3" style="margin-top:16px">选项（判断题留空，自动补「正确 / 错误」）</div>
+      <div class="qk-opts">
+        <label><em>A</em><input id="qkA"></label>
+        <label><em>B</em><input id="qkB"></label>
+        <label><em>C</em><input id="qkC"></label>
+        <label><em>D</em><input id="qkD"></label>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <select id="qkType"><option value="s">单选</option><option value="m">多选</option><option value="j">判断</option></select>
+        <button class="btn-main" id="qkSave">存这一题</button>
+        <span class="cap" id="qkMsg">答案不用填，判卷走自判；存完自动清空，光标回题干</span>
+      </div>
     </div>
   </div>
 </div>
