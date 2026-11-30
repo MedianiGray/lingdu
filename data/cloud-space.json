@@ -1,0 +1,38 @@
+{
+  "generated": "2026-11-30",
+  "space": "华为ICT大赛 - 云赛道学习空间（中国区）",
+  "source": "https://talent.shixizhi.huawei.com/center/privateCenter.htm?schoolId=1365189427395223554&type=studyCenter_LearningTask&sxz-lang=zh_CN&mapDetail=3&mapDetailId=1621422414293909506",
+  "mode": "自判",
+  "total_items": 60,
+  "distinct_items": 42,
+  "distinct_courses": 29,
+  "distinct_links": 13,
+  "chapters": [
+    { "no": 1, "name": "第十一届大赛学习空间", "count": 1 },
+    { "no": 2, "name": "历届真题及考纲解读", "count": 8 },
+    { "no": 3, "name": "省资格赛学习资源", "count": 15 },
+    { "no": 4, "name": "省赛学习资源", "count": 20 },
+    { "no": 5, "name": "全国/全球总决赛学习资源", "count": 12 },
+    { "no": 6, "name": "认证专区", "count": 2 },
+    { "no": 7, "name": "产品文档", "count": 2 }
+  ],
+  "exam": {
+    "title": "第十届华为ICT大赛实践赛-省初赛-云赛道样题",
+    "examId": "2080474438973210626",
+    "code": "20260724001",
+    "score": 1000,
+    "minutes": 60,
+    "questions": 60,
+    "typeMix": { "判断": 15, "单选": 25, "多选": 20 },
+    "bankMix": { "Cloud": 36, "AI": 24 },
+    "attempts": "不限",
+    "lastResult": { "date": "2026-11-15", "score": 932, "correct": 56, "total": 60, "cloud": "34/36", "ai": "22/24" }
+  },
+  "blockers": [
+    "平台不提供逐题解析：结果页只有概况与知识点得分表，点知识点不展开",
+    "考试域接口需要页面内 token，浏览器外请求一律 403",
+    "除已报名的 2025-2026 一门，其余七届真题课显示「我要报名」，考纲与真题不可读",
+    "交卷后仅返回总分，答案需自行判定"
+  ],
+  "howto": "进考场抄题干与选项 → 在导入页按「题干 / 选项 / 答案留空」录入 → 站内按自判模式作答并记录"
+}

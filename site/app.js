@@ -112,6 +112,10 @@
   function fmtAns(q) {
     return (q.a || []).join("、");
   }
+  /* 平台未给答案的题：题干与选项有，正确答案空。这类题走自判，不走自动判卷。 */
+  function noKey(q) {
+    return !(q && q.a && q.a.length);
+  }
   function ansText(q) {
     var idx = (q.a || []).map(function (l) { return LETTERS.indexOf(String(l).toUpperCase()); });
     return idx.map(function (i) { return i >= 0 && q.o[i] ? q.o[i] : ""; }).filter(Boolean).join(" / ");
@@ -131,7 +135,26 @@
       map[cb.key] = { key: cb.key, name: cb.name, n: cb.questions.length, s: 0, m: 0, j: 0, g: 0, y: 0, r: 0, custom: true };
       cb.questions.forEach(function (qq) { map[cb.key][qq.t] = (map[cb.key][qq.t] || 0) + 1; });
     });
+    if (!map.cloud && DATA.cloud) {
+      map.cloud = { key: "cloud", name: "华为云赛道 2026", n: 0, s: 0, m: 0, j: 0, g: 0, y: 0, r: 0, seed: true };
+    }
     return Object.keys(map).map(function (k) { return map[k]; });
+  }
+
+  function seedTip() {
+    var sec = document.getElementById("import");
+    if (!sec) return;
+    var note = document.getElementById("seedNote");
+    if (!note) {
+      note = document.createElement("div");
+      note.id = "seedNote";
+      note.className = "seednote";
+      var wrap = sec.querySelector(".wrap") || sec;
+      wrap.insertBefore(note, wrap.firstChild);
+    }
+    note.textContent = "云赛道题目按「题干 / 选项 / 答案留空」录入：答案列留空即走自判，判对判错由你自己定，判错照常进错题与复测。";
+    location.hash = "#import";
+    sec.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function renderBanks() {
@@ -139,6 +162,17 @@
     if (!rows) return;
     var list = bankList();
     rows.innerHTML = list.map(function (b) {
+      if (b.seed) {
+        var sc = (DATA.cloud && DATA.cloud.chapters) || [];
+        var sum = sc.map(function (c) { return c.name + " " + c.count; }).join(" · ");
+        return '<tr class="bank seed" data-bank="cloud" data-seed="cloud">' +
+          '<td><div class="lib-name">' + esc(b.name) + '<span class="imp-tag">待录入</span><span>平台不给逐题答案 · 走自判记录</span></div>' +
+          (sum ? '<div class="seedline">' + esc(sum) + '</div>' : '') + '</td>' +
+          '<td><span class="num">—</span></td>' +
+          '<td><span class="num">0</span></td>' +
+          '<td><div class="tierline"><em>自判模式 · 题干与选项自录，判对判错自己定</em></div></td>' +
+          '<td><button class="go" data-seed="cloud">录入</button></td></tr>';
+      }
       var typed = [b.s ? "单选 " + b.s : "", b.m ? "多选 " + b.m : "", b.j ? "判断 " + b.j : ""].filter(Boolean).join(" · ");
       var bars = "";
       if (b.g + b.y + b.r > 0) {
@@ -161,18 +195,24 @@
     Array.prototype.forEach.call(rows.querySelectorAll("[data-start]"), function (btn) {
       btn.addEventListener("click", function (ev) { ev.stopPropagation(); openDrill(btn.getAttribute("data-start"), "seq"); });
     });
+    Array.prototype.forEach.call(rows.querySelectorAll("[data-seed]"), function (btn) {
+      btn.addEventListener("click", function (ev) { ev.stopPropagation(); seedTip(); });
+    });
     Array.prototype.forEach.call(rows.querySelectorAll("tr.bank"), function (tr) {
-      tr.addEventListener("click", function () { openDrill(tr.getAttribute("data-bank"), "seq"); });
+      tr.addEventListener("click", function () {
+        if (tr.getAttribute("data-seed")) { seedTip(); return; }
+        openDrill(tr.getAttribute("data-bank"), "seq");
+      });
     });
     var mc = document.getElementById("mCount");
     if (mc) mc.textContent = String(DATA.count || Q.length);
     var mb = document.getElementById("mBanks");
-    if (mb) mb.textContent = String(list.filter(function (x) { return !x.custom; }).length);
+    if (mb) mb.textContent = String(list.filter(function (x) { return !x.custom && !x.seed; }).length);
   }
   function tierTxt() { return ""; }
 
   /* ---------- 做题台 ---------- */
-  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", recite: false, qa: false, draft: {} };
+  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", recite: false, qa: false, draft: {}, selfJudge: null };
 
   function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
 
@@ -211,7 +251,7 @@
   function openDrill(bank, mode, items, title) {
     var st = document.getElementById("stage");
     if (!st) return;
-    S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false;
+    S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false; S.selfJudge = null;
     S.items = items || buildItems(bank, mode);
     st.hidden = false;
     document.body.style.overflow = "hidden";
@@ -241,6 +281,7 @@
     }
     var tier = TIER[q.tier] || { t: "未分档", d: "" };
     meta.innerHTML = '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
+      (noKey(q) ? '<span class="pill selfpill">未给答案 · 自判</span>' : '') +
       '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
@@ -256,7 +297,7 @@
     opts.innerHTML = q.o.map(function (txt, i) {
       var sel = picks.indexOf(LETTERS[i]) > -1;
       var cls = "opt" + (sel ? " sel" : "");
-      if (showRec) {
+      if (showRec && !noKey(q)) {
         var isRight = (q.a || []).indexOf(LETTERS[i]) > -1;
         if (isRight) cls += " right";
         else if (sel) cls += " wrong";
@@ -269,15 +310,33 @@
     var markBtn = document.getElementById("markBtn");
     markBtn.textContent = store.mark.indexOf(q.id) > -1 ? "已标记 ×" : "标记本题";
     document.getElementById("submitBtn").textContent = S.recite ? "速记模式 · 直接看答案"
-      : (showRec ? "已提交" : (redo ? "提交复述" : "提交答案"));
+      : (showRec ? "已提交" : (noKey(q) ? "提交并自判" : (redo ? "提交复述" : "提交答案")));
     document.getElementById("submitBtn").disabled = S.recite || showRec;
     document.getElementById("ghostBtn").textContent = S.ghosted ? "还原题干" : "遮题回忆";
     if (S.recite) renderRecite(q);
+    else if (S.selfJudge && S.selfJudge.id === q.id) renderSelfJudge(q);
     else if (showRec) renderFb(q, rec);
     else fb.hidden = true;
   }
 
+  function renderSelfJudge(q) {
+    var fb = document.getElementById("fb");
+    var sj = S.selfJudge;
+    if (!fb || !sj) return;
+    fb.hidden = false;
+    fb.innerHTML = '<div class="verdict self">平台未提供本题答案' +
+      '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">自判记录</span></div>' +
+      '<div class="fb-brief"><span class="lab">自判</span>你选了 <b>' + esc(sj.p.join("、")) + '</b>。按你自己的判断记这一次——判对就进绿档，判错就进错题和复测排期。</div>' +
+      '<div class="fb-actions">' +
+      '<button class="btn-main" id="selfOk">我判对了</button>' +
+      '<button class="btn-line" id="selfNo">我判错了</button>' +
+      '</div>';
+    document.getElementById("selfOk").addEventListener("click", function () { judgeSelf(true); });
+    document.getElementById("selfNo").addEventListener("click", function () { judgeSelf(false); });
+  }
+
   function whyText(q) {
+    if (noKey(q)) return "本题平台未给答案：先把选项差异落到「" + (q.topic || "未归类") + "」这组，再自己判对错，靠后面的复测收敛。";
     var cached = store.cache[q.id];
     if (cached && cached.why) return cached.why;
     var right = (q.a || []).slice().sort().join("、");
@@ -316,9 +375,11 @@
       ? '<div class="fb-more open"><div class="fb-more-h">完整解析 · ' + (ok ? "易错点" : "错因") + ' / 锚点 / 排期</div><div class="expl">' + detail + '</div></div>'
       : '<details class="fb-more"><summary>' + (ok ? "易错点" : "错因") + '、视觉锚点与复测排期</summary><div class="expl">' + detail + '</div></details>';
     fb.innerHTML =
-      '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") +
+      '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") + (rec.self ? "（自判）" : "") +
       '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
-      '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
+      (noKey(q)
+        ? '<div class="ansbox">平台未给答案 · 本题按自判记录</div>'
+        : '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>') +
       '<div class="fb-brief"><span class="lab">解析</span>' + esc(why) + '</div>' +
       '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
       moreBlock +
@@ -379,7 +440,9 @@
     fb.hidden = false;
     fb.innerHTML =
       '<div class="verdict ok">速记扫读<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
-      '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>' +
+      (noKey(q)
+        ? '<div class="ansbox">平台未给答案 · 速记只能扫题干与选项，判断靠自己</div>'
+        : '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>') +
       '<div class="expl">' +
       '<div><span class="lab">一句话</span>' + esc(cached && cached.why ? cached.why : ('看到「' + kw + '」就落 ' + right + '，这是本题唯一的触发器。')) + '</div>' +
       (wrongs.length ? '<div class="choice">❌ 干扰项：' + wrongs.join("、") + '，扫读时直接划掉</div>' : '') +
@@ -408,19 +471,7 @@
     renderQ();
   }
 
-  function submit() {
-    var q = S.items[S.i];
-    if (!q) return;
-    var sc0 = store.sched[q.id];
-    if (store.ans[q.id] && !(sc0 && sc0.s > 0 && sc0.s < 4)) return;
-    var picks = S.draft[q.id] || [];
-    if (!picks.length) { flashNav("先选一个选项"); return; }
-    var rec = { p: picks.slice(), ok: false };
-    var right = (q.a || []).slice().sort().join(",");
-    var mine = rec.p.slice().sort().join(",");
-    rec.ok = right === mine;
-    delete S.draft[q.id];
-    store.ans[q.id] = rec;
+  function applySched(q, rec) {
     var sc = store.sched[q.id] || { s: 0, next: 0 };
     if (!rec.ok) {
       sc.s = 1; sc.at = Date.now(); sc.next = Date.now() + 3 * DAY;
@@ -444,8 +495,43 @@
         if (wi > -1) store.wrong.splice(wi, 1);
       }
     }
+  }
+
+  function finalize(q, rec) {
+    delete S.draft[q.id];
+    store.ans[q.id] = rec;
+    applySched(q, rec);
     persist();
     renderQ(); renderSheet(); renderProgress(); renderPlan();
+  }
+
+  function judgeSelf(ok) {
+    var q = S.items[S.i], sj = S.selfJudge;
+    if (!q || !sj || sj.id !== q.id) return;
+    var rec = { p: sj.p.slice(), ok: !!ok, self: true };
+    S.selfJudge = null;
+    finalize(q, rec);
+    flashNav(ok ? "已记为答对（自判，进入绿档）" : "已记为答错（自判，进错题与复测）");
+  }
+
+  function submit() {
+    var q = S.items[S.i];
+    if (!q) return;
+    var sc0 = store.sched[q.id];
+    if (store.ans[q.id] && !(sc0 && sc0.s > 0 && sc0.s < 4)) return;
+    var picks = S.draft[q.id] || [];
+    if (!picks.length) { flashNav("先选一个选项"); return; }
+    if (noKey(q)) {
+      S.selfJudge = { id: q.id, p: picks.slice() };
+      delete S.draft[q.id];
+      renderQ();
+      return;
+    }
+    var rec = { p: picks.slice(), ok: false };
+    var right = (q.a || []).slice().sort().join(",");
+    var mine = rec.p.slice().sort().join(",");
+    rec.ok = right === mine;
+    finalize(q, rec);
   }
 
   var SHEET_KEY = null, SHEET_CELLS = [], SHEET_GEN = 0;
@@ -485,7 +571,7 @@
       sheet.addEventListener("click", function (ev) {
         var t = ev.target && ev.target.closest ? ev.target.closest("[data-jump]") : null;
         if (!t || !sheet.contains(t)) return;
-        S.i = parseInt(t.getAttribute("data-jump"), 10); S.ghosted = false;
+        S.i = parseInt(t.getAttribute("data-jump"), 10); S.ghosted = false; S.selfJudge = null;
         renderQ(); renderSheet(); renderProgress();
       });
     }
@@ -534,7 +620,7 @@
   function go(d) {
     if (!S.items.length) return;
     S.i = (S.i + d + S.items.length) % S.items.length;
-    S.ghosted = false;
+    S.ghosted = false; S.selfJudge = null;
     renderQ(); renderSheet(); renderProgress();
   }
   /* ---------- 本机模型 ---------- */

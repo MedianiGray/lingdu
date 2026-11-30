@@ -10,7 +10,12 @@ data = open(os.path.join(ROOT, "data", "questions.json"), encoding="utf-8").read
 
 if "</script" in app:
     raise SystemExit("app.js 含有 </script，不能内联")
-json.loads(data)  # 校验
+payload = json.loads(data)  # 校验
+
+cloud_path = os.path.join(ROOT, "data", "cloud-space.json")
+if os.path.exists(cloud_path):
+    payload["cloud"] = json.load(open(cloud_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 html = tpl.replace("__BANK_DATA__", data).replace("__APP_JS__", app).replace("__BUILD_DATE__", datetime.date.today().isoformat())
 out = os.path.join(ROOT, "docs", "index.html")
