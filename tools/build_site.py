@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """把模板、引擎、题库数据合成单文件站点 docs/index.html。"""
-import json, os
+import json, os, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tpl = open(os.path.join(ROOT, "site", "index.template.html"), encoding="utf-8").read().lstrip("\ufeff")
@@ -12,7 +12,7 @@ if "</script" in app:
     raise SystemExit("app.js 含有 </script，不能内联")
 json.loads(data)  # 校验
 
-html = tpl.replace("__BANK_DATA__", data).replace("__APP_JS__", app)
+html = tpl.replace("__BANK_DATA__", data).replace("__APP_JS__", app).replace("__BUILD_DATE__", datetime.date.today().isoformat())
 out = os.path.join(ROOT, "docs", "index.html")
 open(out, "w", encoding="utf-8", newline="\n").write(html)
 print("bytes:", os.path.getsize(out), "questions:", len(json.loads(data)["questions"]))
