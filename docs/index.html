@@ -11807,28 +11807,73 @@
     renderQ(); renderSheet(); renderProgress(); renderPlan();
   }
 
+  var SHEET_KEY = null, SHEET_CELLS = [], SHEET_GEN = 0;
+
+  function sheetCellClass(q, i) {
+    var cls = "cell";
+    if (isWrongNow(q)) cls += " no";
+    else if (isMastered(q)) cls += " ok";
+    if (i === S.i) cls += " cur";
+    if (store.mark.indexOf(q.id) > -1) cls += " mk";
+    return cls;
+  }
+
+  function sheetJumpCell(i) {
+    return '<button class="' + sheetCellClass(S.items[i], i) + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+  }
+
+  function sheetFillRest(sheet, key) {
+    SHEET_GEN++;
+    var gen = SHEET_GEN;
+    var step = function () {
+      if (gen !== SHEET_GEN || SHEET_KEY !== key) return;
+      var from = sheet.children.length;
+      var end = Math.min(from + 60, S.items.length), html = "";
+      for (var i = from; i < end; i++) html += sheetJumpCell(i);
+      if (html) sheet.insertAdjacentHTML("beforeend", html);
+      SHEET_CELLS = Array.prototype.slice.call(sheet.children);
+      if (end < S.items.length) setTimeout(step, 0);
+    };
+    setTimeout(step, 0);
+  }
+
   function renderSheet() {
     var sheet = document.getElementById("sheet");
+    if (!sheet.__jumpBound) {
+      sheet.__jumpBound = true;
+      sheet.addEventListener("click", function (ev) {
+        var t = ev.target && ev.target.closest ? ev.target.closest("[data-jump]") : null;
+        if (!t || !sheet.contains(t)) return;
+        S.i = parseInt(t.getAttribute("data-jump"), 10); S.ghosted = false;
+        renderQ(); renderSheet(); renderProgress();
+      });
+    }
     if (S.qa) {
+      SHEET_GEN++; SHEET_KEY = null; SHEET_CELLS = [];
       sheet.className = "qa-list";
       sheet.innerHTML = S.items.map(function (q, i) {
         return '<div class="qa-row" data-jump="' + i + '"><span>' + (i + 1) + '. 第 ' + (q.no || i + 1) + ' 题</span><b>' +
           ((q.a || []).join("、") || "—") + '</b></div>';
       }).join("");
-    } else {
-      sheet.className = "sheet";
-      sheet.innerHTML = S.items.map(function (q, i) {
-        var cls = "cell";
-        if (isWrongNow(q)) cls += " no";
-        else if (isMastered(q)) cls += " ok";
-        if (i === S.i) cls += " cur";
-        if (store.mark.indexOf(q.id) > -1) cls += " mk";
-        return '<button class="' + cls + '" data-jump="' + i + '">' + (i + 1) + '</button>';
-      }).join("");
+      return;
     }
-    Array.prototype.forEach.call(sheet.querySelectorAll("[data-jump]"), function (b) {
-      b.addEventListener("click", function () { S.i = parseInt(b.getAttribute("data-jump"), 10); S.ghosted = false; renderQ(); renderSheet(); renderProgress(); });
-    });
+    sheet.className = "sheet";
+    var key = S.items.length + "|" + (S.items.length ? S.items[0].id + "-" + S.items[S.items.length - 1].id : "");
+    if (key !== SHEET_KEY) {
+      SHEET_KEY = key; SHEET_GEN++;
+      var head = Math.min(60, S.items.length), headHTML = "";
+      for (var h = 0; h < head; h++) headHTML += sheetJumpCell(h);
+      sheet.innerHTML = headHTML;
+      SHEET_CELLS = Array.prototype.slice.call(sheet.children);
+      if (head < S.items.length) sheetFillRest(sheet, key, head);
+      return;
+    }
+    var n = Math.min(SHEET_CELLS.length, S.items.length);
+    for (var i = 0; i < n; i++) {
+      var cls = sheetCellClass(S.items[i], i);
+      if (SHEET_CELLS[i].className !== cls) SHEET_CELLS[i].className = cls;
+    }
+    if (SHEET_CELLS.length < S.items.length) sheetFillRest(sheet, key);
   }
 
   function renderProgress() {
