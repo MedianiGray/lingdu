@@ -1480,7 +1480,7 @@
         var left = Math.ceil((new Date(sd.date + "T00:00:00+08:00") - new Date()) / 86400000);
         sp.hidden = false;
         sp.innerHTML = left > 0
-          ? '<b>距' + esc(sd.label || "比赛") + '还有 ' + left + ' 天</b><span>7 关按这个顺序吃：真题考纲 → 省赛 → 资格赛 → 总决赛，每天按章头建议走，勾完再回题库刷公开卷。</span>'
+          ? '<b>距' + esc(sd.label || "比赛") + '还有 ' + left + ' 天</b><span>7 关按这个顺序吃：真题考纲 → 省赛 → 资格赛 → 总决赛，每天按章头建议走，勾完再回题库刷公开卷。</span><a class="btn-line" href="sprint.html" target="_blank" rel="noopener" style="margin-left:auto;flex:none">冲刺表</a>'
           : '<b>' + esc(sd.label || "比赛") + '已开始</b><span>按章头建议补最紧的部分，别贪多。</span>';
       } else { sp.hidden = true; }
     }
