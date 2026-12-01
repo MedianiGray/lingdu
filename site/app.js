@@ -141,6 +141,11 @@
       if (q.platform.verdict === "right") {
         return { status: "platform", reason: "官方考试页判分通过 · " + (q.platform.takenAt || "") };
       }
+      if ((q.platform.official || []).length) {
+        return { status: "corrected", reason: "官方考试页判错（本站提交 " + ((q.platform.picked || []).join("、") || "—") +
+          "），答案依" + (q.platform.basisType === "doc" ? "官方文档" : "推论") + "核定为 " +
+          q.platform.official.join("、") + (q.platform.note ? "：" + q.platform.note : "") };
+      }
       return { status: "doubt", reason: "官方考试页判错 · 本站提交 " + ((q.platform.picked || []).join("、") || "—") +
         " · 官方未回显正确答案，答案待核" };
     }
@@ -152,7 +157,8 @@
     if (c[q.id]) return c[q.id];
     return { status: "src", reason: "答案来自带答案原卷，未独立核验" };
   }
-  var VLABEL = { src: "原卷来源", consistent: "多源一致", reviewed: "复核一致", doubt: "存疑 · 待平台验证", platform: "平台已验证" };
+  var VLABEL = { src: "原卷来源", consistent: "多源一致", reviewed: "复核一致", doubt: "存疑 · 待平台验证",
+    platform: "平台已验证", corrected: "平台判错 · 已核定" };
 
   /* ---------- 题库列表 ---------- */
   function bankList() {
@@ -647,7 +653,10 @@
     var c2 = 0, rv = 0, db = 0, src = 0, ans = 0, pf = 0, pw = 0;
     items.forEach(function (q) {
       if (q.platform && q.platform.verdict === "right") { pf++; ans++; return; }
-      if (q.platform && q.platform.verdict === "wrong") { pw++; db++; return; }
+      if (q.platform && q.platform.verdict === "wrong") {
+        if ((q.platform.official || []).length) { rv++; ans++; } else { pw++; db++; }
+        return;
+      }
       if (v.consistent && v.consistent[q.id]) c2++;
       else if (v.reviewed && v.reviewed[q.id]) rv++;
       else if (v.doubt && v.doubt[q.id]) db++;
@@ -704,7 +713,8 @@
       '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
-      (vs0.status === "doubt" ? '<span class="pill vpill-doubt">存疑 · 待平台验证</span>' :
+      (vs0.status === "corrected" ? '<span class="pill vpill-reviewed">平台判错 · 已核定</span>' :
+        vs0.status === "doubt" ? '<span class="pill vpill-doubt">存疑 · 待平台验证</span>' :
         vs0.status === "platform" ? '<span class="pill vpill-platform">平台已验证</span>' :
         vs0.status === "reviewed" ? '<span class="pill vpill-reviewed">复核一致</span>' :
         vs0.status === "consistent" ? '<span class="pill vpill-consistent">多源一致</span>' : '') +

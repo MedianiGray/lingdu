@@ -166,8 +166,12 @@
     "A"
    ],
    "verdict": "wrong",
-   "official": [],
-   "localAnswer": []
+   "official": [
+    "D"
+   ],
+   "localAnswer": [
+    "D"
+   ]
   },
   {
    "id": 1010010,
@@ -334,8 +338,12 @@
     "D"
    ],
    "verdict": "wrong",
-   "official": [],
-   "localAnswer": []
+   "official": [
+    "C"
+   ],
+   "localAnswer": [
+    "C"
+   ]
   },
   {
    "id": 1010019,
@@ -956,8 +964,12 @@
     "A"
    ],
    "verdict": "wrong",
-   "official": [],
-   "localAnswer": []
+   "official": [
+    "B"
+   ],
+   "localAnswer": [
+    "B"
+   ]
   },
   {
    "id": 1010049,
@@ -991,8 +1003,12 @@
     "A"
    ],
    "verdict": "wrong",
-   "official": [],
-   "localAnswer": []
+   "official": [
+    "B"
+   ],
+   "localAnswer": [
+    "B"
+   ]
   },
   {
    "id": 1010051,
