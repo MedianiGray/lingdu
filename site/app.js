@@ -123,6 +123,26 @@
     return idx.map(function (i) { return i >= 0 && q.o[i] ? q.o[i] : ""; }).filter(Boolean).join(" / ");
   }
 
+  /* ---------- 答案验证分层（src / doubt / platform） ---------- */
+  var PLATFORM_KEY = "tikuHub.platform.v1";
+  function platformMap() {
+    try { return JSON.parse(localStorage.getItem(PLATFORM_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function setPlatform(id, ok) {
+    var m = platformMap();
+    if (ok) m[id] = { status: "platform", ts: Date.now() };
+    else delete m[id];
+    localStorage.setItem(PLATFORM_KEY, JSON.stringify(m));
+  }
+  function verifyStatus(q) {
+    if (platformMap()[q.id]) return { status: "platform", reason: "已在官方平台作答并通过判分" };
+    var d = (DATA.verify || {}).doubt || {};
+    if (d[q.id]) return d[q.id];
+    return { status: "src", reason: "答案来自带答案原卷，未独立核验" };
+  }
+  var VLABEL = { src: "原卷来源", doubt: "存疑 · 待平台验证", platform: "平台已验证" };
+
   /* ---------- 题库列表 ---------- */
   function bankList() {
     var map = {};
@@ -493,7 +513,7 @@
   function tierTxt() { return ""; }
 
   /* ---------- 做题台 ---------- */
-  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", type: "all", recite: false, qa: false, draft: {}, selfJudge: null };
+  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", type: "all", recite: false, qa: false, draft: {}, selfJudge: null, verifyMode: false };
 
   function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
 
@@ -565,11 +585,14 @@
       return;
     }
     var tier = TIER[q.tier] || { t: "未分档", d: "" };
+    var vs0 = verifyStatus(q);
     meta.innerHTML = '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
       (noKey(q) ? '<span class="pill selfpill">未给答案 · 自判</span>' : '') +
       '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
+      (vs0.status === "doubt" ? '<span class="pill vpill-doubt">存疑 · 待平台验证</span>' :
+        vs0.status === "platform" ? '<span class="pill vpill-platform">平台已验证</span>' : '') +
       '<span class="mono" style="margin-left:auto">#' + q.id + '</span>';
     stem.className = "stem" + (S.ghosted ? " ghost" : "");
     stem.innerHTML = markWords(esc(q.q)) +
@@ -616,8 +639,45 @@
     else if (S.selfJudge && S.selfJudge.id === q.id) renderSelfJudge(q);
     else if (showRec) renderFb(q, rec);
     else fb.hidden = true;
+
+    var vp = document.getElementById("verifyPanel");
+    if (vp) vp.hidden = !S.verifyMode;
   }
 
+  (function bindVerifyPanel() {
+    var btn = document.getElementById("verifyBtn"), panel = document.getElementById("verifyPanel");
+    if (!btn || !panel) return;
+    var spaceUrl = "https://talent.shixizhi.huawei.com/h5/weportal/#/mapFreedom/1621422414293909506";
+    var link = document.getElementById("vpOpenSpace");
+    if (link) link.href = spaceUrl;
+
+    function jumpNextDoubt() {
+      for (var k = S.i + 1; k < S.items.length; k++) {
+        if (verifyStatus(S.items[k]).status === "doubt") { S.i = k; renderQ(); return; }
+      }
+      renderQ();
+    }
+    btn.addEventListener("click", function () {
+      S.verifyMode = true; renderQ();
+    });
+    document.getElementById("vpExit").addEventListener("click", function () {
+      S.verifyMode = false; renderQ();
+    });
+    document.getElementById("vpOk").addEventListener("click", function () {
+      var q = S.items[S.i];
+      setPlatform(q.id, true);
+      jumpNextDoubt();
+    });
+    document.getElementById("vpBad").addEventListener("click", function () {
+      var q = S.items[S.i];
+      setPlatform(q.id, false);
+      if (window.confirm) {
+        window.alert("已记录平台判错：该题原卷答案与平台不符，请勿按原答案记忆，可在标记后人工复核。");
+      }
+      jumpNextDoubt();
+    });
+    document.getElementById("vpDoubtOnly").addEventListener("click", jumpNextDoubt);
+  })();
   (function bindAnsPeek() {
     var btn = document.getElementById("ansPeek"), box = document.getElementById("ansPeekBox");
     if (!btn || !box) return;
@@ -638,6 +698,9 @@
         box.innerHTML = '<span class="ap-lab">参考答案</span><b>' + esc(fmtAns(q)) +
           "</b><span class=\"ap-txt\">" + esc(ansText(q)) + "</span>";
       }
+      var vs = verifyStatus(q);
+      box.innerHTML += '<span class="ap-ver v-' + vs.status + '">' + esc(VLABEL[vs.status] || vs.status) +
+        '<em>' + esc(vs.reason || "") + "</em></span>";
       box.hidden = false;
       btn.textContent = "收起参考答案";
     });

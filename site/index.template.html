@@ -289,6 +289,8 @@
   .qmeta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);margin-bottom:11px;flex-wrap:wrap}
   .pill{border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--sub);background:#FAFAF8}
   .pill.selfpill{border-color:var(--y);color:var(--y);background:#FBF4E9}
+  .pill.vpill-doubt{border-color:var(--r);color:var(--r);background:#FAEEEC}
+  .pill.vpill-platform{border-color:var(--ok-border);color:var(--ok-ink);background:var(--ok-soft)}
   .seedline{margin-top:6px;font-size:11.5px;color:var(--mute);line-height:1.5}
   .seednote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--y);border-left-width:3px;border-radius:6px;background:#FBF4E9;color:#6B4A16;font-size:13px}
   .tier{display:inline-flex;align-items:center;gap:5px}
@@ -326,6 +328,22 @@
   .anspeek b{font-size:16px;letter-spacing:.02em}
   .anspeek .ap-txt{display:block;margin-top:4px;color:var(--sub);font-size:13.5px}
   .anspeek.nokey{background:var(--line-2);border-color:var(--line);color:var(--sub)}
+  .anspeek .ap-ver{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px;
+    padding-top:10px;border-top:1px dashed var(--line);font-size:12px;font-family:var(--mono)}
+  .ap-ver em{font-family:var(--sans);font-style:normal;color:var(--mute)}
+  .ap-ver.v-src{color:var(--sub)}
+  .ap-ver.v-doubt{color:var(--r)}
+  .ap-ver.v-doubt:before{content:"⚠"}
+  .ap-ver.v-platform{color:var(--ok-ink)}
+  .ap-ver.v-platform:before{content:"✓"}
+  .verpanel{border:1px solid var(--brand);background:var(--brand-soft);border-radius:12px;
+    padding:16px 18px;margin:12px 0 2px}
+  .verpanel .vp-h{font-weight:650;color:var(--brand);font-size:15px;margin-bottom:6px}
+  .verpanel .vp-d{margin:0 0 12px;font-size:13px;color:var(--sub);line-height:1.7}
+  .verpanel .vp-link{display:inline-flex;font-size:13.5px;color:var(--brand);font-weight:550;
+    text-decoration:none;margin-bottom:13px}
+  .verpanel .vp-link:hover{text-decoration:underline}
+  .verpanel .vp-acts{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
   .fb-brief{margin:0 0 8px;font-size:13.5px;color:var(--sub);line-height:1.7}
   .fb-brief .lab{color:var(--mute);font-size:12px;margin-right:6px}
   .fb-more{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
@@ -1572,6 +1590,17 @@
             <button class="linkbtn" id="markBtn">标记本题</button>
           </div>
           <div class="anspeek" id="ansPeekBox" hidden></div>
+          <div class="verpanel" id="verifyPanel" hidden>
+            <div class="vp-h">平台验证模式</div>
+            <p class="vp-d">在官方平台找到同题作答，以平台判分为准，回来标记结果。平台判对即记为「平台已验证」，并自动跳到下一道存疑题。</p>
+            <a class="vp-link" id="vpOpenSpace" target="_blank" rel="noopener noreferrer">打开官方学习空间 ↗</a>
+            <div class="vp-acts">
+              <button class="btn-main" id="vpOk">平台判对</button>
+              <button class="btn-line" id="vpBad">平台判错</button>
+              <button class="linkbtn" id="vpDoubtOnly">只看存疑题</button>
+              <button class="linkbtn" id="vpExit">退出验证</button>
+            </div>
+          </div>
           <div class="fb" id="fb" hidden></div>
         </div>
         <div class="qnav">
@@ -1606,6 +1635,7 @@
         <button class="linkbtn" id="qaBtn">答案速查表</button>
         <button class="linkbtn" id="reciteBtn">速记扫读模式</button>
         <button class="linkbtn" id="memBtn">背题模式</button>
+        <button class="linkbtn" id="verifyBtn">平台验证模式</button>
       </div>
       <div class="side-lab">全卷</div>
       <div class="side-acts">

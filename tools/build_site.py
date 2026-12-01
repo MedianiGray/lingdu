@@ -82,6 +82,13 @@ if os.path.exists(res_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("resources:", payload["resources"]["stats"])
 
+# 答案验证分层：doubt 存疑清单，platform 状态由前端回填
+verify_path = os.path.join(ROOT, "data", "answer-verify.json")
+if os.path.exists(verify_path):
+    payload["verify"] = json.load(open(verify_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("verify: 存疑", payload["verify"]["stats"]["doubt"])
+
 # 知识卷按需加载：只有卷 JSON 发布到站点，不内联进首页（长文卷十几万字）
 kn_src = os.path.join(ROOT, "data", "knowledge")
 kn_dst = os.path.join(ROOT, "docs", "data", "knowledge")
