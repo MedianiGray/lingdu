@@ -55,8 +55,9 @@ DOCS = [
 ]
 
 IMG_BANKS = [
-    ("ICT大赛-云赛道（最新省赛题库）.docx", "60 张网页截图，题干在图里、答案单独成行", "60 题"),
-    ("华为ict云赛道.docx", "126 张网页截图，含「收起答案」按钮", "126 题"),
+    ("ICT大赛-云赛道（最新省赛题库）.docx", "60 张网页截图，题干在图里、答案单独成行", "60 题", "cloud"),
+    ("华为ict云赛道.docx", "126 张网页截图，含「收起答案」按钮", "126 题", "cloud"),
+    ("网络赛道943题-wlan部分.doc", "235 页 / 235 张题目截图（.doc 老格式，约 943 题），文字仅 315 词", "235 图", "net"),
 ]
 
 MOD = re.compile(r"^模块\s*(\d)[：:]\s*(.+)$")
@@ -132,8 +133,8 @@ def build():
             "；".join(m["points"][:4]), points=m["points"])
     for fn, desc, size in DOCS:
         add("doc", "general", fn, desc, size=size)
-    for fn, desc, n in IMG_BANKS:
-        add("img", "cloud", fn, desc, count=n)
+    for fn, desc, n, trk in IMG_BANKS:
+        add("img", trk, fn, desc, count=n)
 
     stats = {}
     for it in items:
