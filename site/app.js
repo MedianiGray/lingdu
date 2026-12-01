@@ -3709,8 +3709,7 @@
         if (caseOf(b) === "C" && b.n) { cK0++; cN0 += b.n; }
         if (caseOf(b) === "D" && b.n) { dK0++; dN0 += b.n; }
       });
-      v.textContent = "四例：第一例 HCIA-AI " + aK + " 库 " + aN + " 题 · 第二例 云赛道 " + bK + " 库 " + bN +
-        " 题 · 第三例 基础软件 " + cK0 + " 库 " + cN0 + " 题 · 第四例 网络 " + dK0 + " 库 " + dN0 + " 题";
+      v.textContent = "四例 · " + (aN + bN + cN0 + dN0) + " 题";
     }
   })();
   lmState().then(setAiBadge);
