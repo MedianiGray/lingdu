@@ -947,6 +947,11 @@
   .fillin:disabled{background:#f7f6f2;color:var(--sub)}
   .fillans{margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef6f1;font-size:14px}
   .fillans .lab{color:var(--brand);font-weight:600;margin-right:8px}
+  .tfilters{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .tfilters .chip{font-size:11.5px;padding:4px 10px}
+  @media(max-width:860px){
+    .qside .tfilters .chip{height:32px;padding:0 12px;font-size:12px}
+  }
 </style>
 </head>
 <body>
@@ -1507,7 +1512,15 @@
       </div>
     </main>
     <aside class="qside">
-      <div class="side-h"><span>答题卡</span><span class="mono" id="sheetStat"></span></div>
+      <div class="side-h"><span>题型</span><span class="mono" style="font-weight:400">选完题型，答题卡跟着换</span></div>
+      <div class="tfilters" style="margin-top:0">
+        <button class="chip on" data-qt="all">全部</button>
+        <button class="chip" data-qt="s">单选</button>
+        <button class="chip" data-qt="m">多选</button>
+        <button class="chip" data-qt="j">判断</button>
+        <button class="chip" data-qt="f">填空</button>
+      </div>
+      <div class="side-h" style="margin-top:14px"><span>答题卡</span><span class="mono" id="sheetStat"></span></div>
       <div class="sheet" id="sheet"></div>
       <div class="side-filters">
         <button class="chip on" data-filter="all">全部</button>
@@ -2026,7 +2039,7 @@
   function tierTxt() { return ""; }
 
   /* ---------- 做题台 ---------- */
-  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", recite: false, qa: false, draft: {}, selfJudge: null };
+  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", type: "all", recite: false, qa: false, draft: {}, selfJudge: null };
 
   function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
 
@@ -2053,6 +2066,9 @@
         return sc && sc.s > 0 && sc.s < 4 && sc.next <= now;
       });
     }
+    if (S.type && S.type !== "all") {
+      all = all.filter(function (q) { return q.t === S.type; });
+    }
     if (mode === "rand") {
       for (var i = all.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
@@ -2066,6 +2082,7 @@
     var st = document.getElementById("stage");
     if (!st) return;
     S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false; S.selfJudge = null;
+    S.type = "all"; markTypes();
     S.items = items || buildItems(bank, mode);
     st.hidden = false;
     document.body.style.overflow = "hidden";
@@ -4406,6 +4423,29 @@
       }
       openDrill(S.bank, m);
       markModes();
+    });
+  });
+
+  function markTypes() {
+    var cur = S.type || "all";
+    Array.prototype.forEach.call(document.querySelectorAll(".tfilters .chip"), function (x) {
+      x.classList.toggle("on", x.getAttribute("data-qt") === cur);
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tfilters .chip"), function (c) {
+    c.addEventListener("click", function () {
+      S.type = c.getAttribute("data-qt");
+      markTypes();
+      S.items = buildItems(S.bank, S.mode);
+      S.i = 0; S.ghosted = false; S.selfJudge = null;
+      if (S.items.length) {
+        renderAll();
+        flashNav("题型 " + (TYPE[S.type] || "全部") + " · " + S.items.length + " 题");
+      } else {
+        renderAll();
+        flashNav("这个库里没有" + (TYPE[S.type] || "") + "题");
+      }
     });
   });
 

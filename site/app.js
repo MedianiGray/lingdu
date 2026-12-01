@@ -464,7 +464,7 @@
   function tierTxt() { return ""; }
 
   /* ---------- 做题台 ---------- */
-  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", recite: false, qa: false, draft: {}, selfJudge: null };
+  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", type: "all", recite: false, qa: false, draft: {}, selfJudge: null };
 
   function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
 
@@ -491,6 +491,9 @@
         return sc && sc.s > 0 && sc.s < 4 && sc.next <= now;
       });
     }
+    if (S.type && S.type !== "all") {
+      all = all.filter(function (q) { return q.t === S.type; });
+    }
     if (mode === "rand") {
       for (var i = all.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
@@ -504,6 +507,7 @@
     var st = document.getElementById("stage");
     if (!st) return;
     S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false; S.selfJudge = null;
+    S.type = "all"; markTypes();
     S.items = items || buildItems(bank, mode);
     st.hidden = false;
     document.body.style.overflow = "hidden";
@@ -2844,6 +2848,29 @@
       }
       openDrill(S.bank, m);
       markModes();
+    });
+  });
+
+  function markTypes() {
+    var cur = S.type || "all";
+    Array.prototype.forEach.call(document.querySelectorAll(".tfilters .chip"), function (x) {
+      x.classList.toggle("on", x.getAttribute("data-qt") === cur);
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tfilters .chip"), function (c) {
+    c.addEventListener("click", function () {
+      S.type = c.getAttribute("data-qt");
+      markTypes();
+      S.items = buildItems(S.bank, S.mode);
+      S.i = 0; S.ghosted = false; S.selfJudge = null;
+      if (S.items.length) {
+        renderAll();
+        flashNav("题型 " + (TYPE[S.type] || "全部") + " · " + S.items.length + " 题");
+      } else {
+        renderAll();
+        flashNav("这个库里没有" + (TYPE[S.type] || "") + "题");
+      }
     });
   });
 
