@@ -9,10 +9,10 @@
   }
   var Q = DATA.questions || [];
   var LS = "tikuHub.v2";
-  var SET_KEY = "tikuHub.set.v1";
+  var SET_KEY = "tikuHub.set.v2";
   var SET = loadSet();
   function loadSet() {
-    var base = { read: "lean", size: "m", density: "md", accent: "green", tags: true, q: "plain", right: "full", ans: "solid", exp: "normal", custom: "#0E5A46" };
+    var base = { read: "lean", size: "m", density: "compact", accent: "green", tags: true, q: "plain", right: "full", ans: "solid", exp: "normal", custom: "#0E5A46" };
     try {
       var raw = JSON.parse(localStorage.getItem(SET_KEY) || "{}");
       if (raw && typeof raw === "object") {
