@@ -17,6 +17,28 @@ if os.path.exists(cloud_path):
     payload["cloud"] = json.load(open(cloud_path, encoding="utf-8"))
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
+# 云赛道公开练习卷：单独一份卷，并进第 5 库，不与本机考场抄录库抢 key
+cb_path = os.path.join(ROOT, "data", "cloud-bank.json")
+if os.path.exists(cb_path):
+    cb = json.load(open(cb_path, encoding="utf-8"))
+    name = cb["meta"]["name"]
+    extra = []
+    for q in cb["questions"]:
+        item = {
+            "id": 960000 + int(q["no"]), "b": "cloudpub", "bn": name, "no": q["no"],
+            "t": q["t"], "q": q["q"], "o": q["o"], "a": q.get("a") or [],
+            "topic": q["topic"], "tier": "g",
+        }
+        if q.get("flag"):
+            item["tip"] = q["flag"]
+        extra.append(item)
+    payload["questions"] = payload["questions"] + extra
+    payload["banks"]["cloudpub"] = {"n": len(extra), "s": cb["stats"]["s"], "m": cb["stats"]["m"],
+                                    "j": cb["stats"]["j"], "g": len(extra), "y": 0, "r": 0}
+    payload["count"] = len(payload["questions"])
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("cloudpub:", len(extra), "题（含答案", cb["stats"]["withAnswer"], "）")
+
 # 知识卷按需加载：只有卷 JSON 发布到站点，不内联进首页（长文卷十几万字）
 kn_src = os.path.join(ROOT, "data", "knowledge")
 kn_dst = os.path.join(ROOT, "docs", "data", "knowledge")

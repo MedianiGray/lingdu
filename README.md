@@ -90,6 +90,16 @@
 
 样题口径也写进同一份数据：60 题 / 1000 分 / 60 分钟 / 25 单选 + 20 多选 + 15 判断 / Cloud 36 + AI 24，平台只回总分与对错，不给逐题答案。
 
+### 第 5 库：公开练习卷，不编答案
+
+云赛道原来只有一块空位（考场抄录，0 题），因为平台不给逐题答案、考场也不许抄录。空了就先用手边能公开核到的东西铺一层：
+
+- 源是问卷网一份公开问卷《华为ICT大赛云试题（云赛道）》，50 题，任何人可打开，原件留在 `data/cloud/_src/`。
+- `tools/ingest_cloud_bank.py` 把网页解析成结构化题：题干、选项、题型、考点。**答案一栏只填网页上真写出来的那一道**（第 44 题原文「答案：A」），其余 49 题一律留空，进站走自判。不替平台编答案。
+- 网页漏标题型的 7 道（4/14/29/40/44/45/46），按选项形态与题干语义判定，每题在题目下方注明「题型为推断」，不假装是官方题型。
+- 题库两个云赛道条目分工清楚：`云赛道 · 公开练习卷`（50 题，内置、随仓库走）与 `云赛道 · 考场抄录`（本机自录、只在这台设备，除非走云同步）。
+- 考点分布：虚拟化与 Fusion 14、存储与 RAID 13、云服务与运维 9、网络与协议 7、云基础概念 3、服务器/操作系统/其他 4。这份卷偏私有云（FusionCompute、RAID、服务器），补的是公有云服务题之外的另一半。
+
 ## 目录结构
 
 ```
@@ -104,6 +114,8 @@ tiku-hub/
 │  ├─ questions.json      544 题结构化数据（由 CSV 提取，已剔重复与坏行）
 │  ├─ topics-ai-suite.json 知识点分档统计
 │  ├─ cloud-space.json    云赛道学习地图（7 关 60 条 + 样题口径）
+│  ├─ cloud-bank.json     云赛道公开练习卷（50 题，1 题带答案）
+│  ├─ cloud/_src/         公开问卷原件（重跑解析用）
 │  ├─ cloud-space-src.json 学习空间原始清单（重跑摄取用）
 │  └─ knowledge/
 │     ├─ index.json       卷册索引（列表页直接读这份）
@@ -114,7 +126,8 @@ tiku-hub/
 │  ├─ extract_bank.py     本地 CSV + 分档表 → data/questions.json
 │  ├─ build_site.py       模板 + 引擎 + 数据 → docs/index.html
 │  ├─ ingest_knowledge.py docx / zip → 知识卷 JSON（按结构分型编录）
-│  └─ ingest_cloud_space.py 资源清单 → 云赛道学习地图 JSON
+│  ├─ ingest_cloud_space.py 资源清单 → 云赛道学习地图 JSON
+│  └─ ingest_cloud_bank.py  公开问卷网页 → 云赛道练习卷 JSON
 ├─ cloud/
 │  ├─ server.py           同步服务：SQLite + HTTP，单文件零依赖
 │  ├─ Dockerfile / docker-compose.yml / nginx.conf

@@ -132,11 +132,12 @@
       if (q.tier) o[q.tier]++;
     });
     store.custom.forEach(function (cb) {
+      if (cb.key === "cloud") cb.name = "云赛道 · 考场抄录";
       map[cb.key] = { key: cb.key, name: cb.name, n: cb.questions.length, s: 0, m: 0, j: 0, g: 0, y: 0, r: 0, custom: true };
       cb.questions.forEach(function (qq) { map[cb.key][qq.t] = (map[cb.key][qq.t] || 0) + 1; });
     });
     if (!map.cloud && DATA.cloud) {
-      map.cloud = { key: "cloud", name: "华为云赛道 2026", n: 0, s: 0, m: 0, j: 0, g: 0, y: 0, r: 0, seed: true };
+      map.cloud = { key: "cloud", name: "云赛道 · 考场抄录", n: 0, s: 0, m: 0, j: 0, g: 0, y: 0, r: 0, seed: true };
     }
     return Object.keys(map).map(function (k) { return map[k]; });
   }
@@ -149,7 +150,7 @@
   function cloudBank() {
     var cb = store.custom.filter(function (c) { return c.key === "cloud"; })[0];
     if (!cb) {
-      cb = { key: "cloud", name: "华为云赛道 2026", questions: [] };
+      cb = { key: "cloud", name: "云赛道 · 考场抄录", questions: [] };
       store.custom.push(cb);
       persist();
     }
@@ -342,7 +343,8 @@
       var typed = [b.s ? "单选 " + b.s : "", b.m ? "多选 " + b.m : "", b.j ? "判断 " + b.j : ""].filter(Boolean).join(" · ");
       var isCloudSeeded = b.custom && b.key === "cloud";
       var tag = b.custom ? '<span class="imp-tag">' + (isCloudSeeded ? "考场" : "本地") + '</span>' : '';
-      var sub = b.custom ? (isCloudSeeded ? "考场抄录 · 答案自判" : "本机导入 · 仅此设备可见") : "采集于公开模拟考试页 · 答案同源";
+      var sub = b.custom ? (isCloudSeeded ? "考场抄录 · 答案自判" : "本机导入 · 仅此设备可见")
+        : (b.key === "cloudpub" ? "公开问卷原文 · 平台没给答案 · 走自判" : "采集于公开模拟考试页 · 答案同源");
       var bars = "";
       if (b.g + b.y + b.r > 0) {
         var total = b.g + b.y + b.r;
@@ -461,7 +463,8 @@
       '<span>' + esc(q.topic || "未归类") + '</span>' +
       '<span class="mono" style="margin-left:auto">#' + q.id + '</span>';
     stem.className = "stem" + (S.ghosted ? " ghost" : "");
-    stem.innerHTML = markWords(esc(q.q));
+    stem.innerHTML = markWords(esc(q.q)) +
+      (q.tip ? '<div class="qtip">' + esc(q.tip) + "</div>" : "");
     var sc = store.sched[q.id];
     var redo = !!(sc && sc.s > 0 && sc.s < 4);
     var draft = S.draft[q.id];
