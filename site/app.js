@@ -556,12 +556,109 @@
     return all;
   }
 
+  /* ---------- 例（case）：首页入口 → 例详情 ---------- */
+  var CASES = {
+    A: {name: "第一例 · HCIA-AI", sub: "HCIA-AI 四库：基础、RAG、技术链、Agent",
+        banks: ["hcia", "rag", "chain", "agent"], tracks: ["general"]},
+    B: {name: "第二例 · 云赛道", sub: "云赛道省赛题库 + 公开练习 + 考场实测",
+        banks: ["cloudprov", "cloudpub", "cloud"], tracks: ["cloud", "general"]},
+    C: {name: "第三例 · 基础软件", sub: "openEuler / PostgreSQL 基础软件赛道",
+        banks: ["basesw"], tracks: ["general"]},
+    D: {name: "第四例 · 网络赛道", sub: "数通 DCN 安全方向，1500 题省赛库",
+        banks: ["netbank"], tracks: ["net", "general"]},
+  };
+
+  function buildCaseItems(ck) {
+    var all = [];
+    CASES[ck].banks.forEach(function (bk) {
+      var custom = store.custom.filter(function (c) { return c.key === bk; })[0];
+      if (custom) all = all.concat(custom.questions);
+      else all = all.concat(Q.filter(function (q) { return q.b === bk; }));
+    });
+    return all;
+  }
+
+  function openCase(ck) {
+    var st = document.getElementById("stage");
+    if (!st || !CASES[ck]) return;
+    S.bank = "case:" + ck; S.mode = "seq"; S.i = 0; S.ghosted = false;
+    S.recite = false; S.qa = false; S.selfJudge = null; S.type = "all"; markTypes();
+    S.items = buildCaseItems(ck);
+    st.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("stageBank").textContent = CASES[ck].name;
+    switchCaseTab("drill");
+    renderAll();
+    renderCaseResources(ck);
+    renderCaseStats(ck);
+  }
+
+  function switchCaseTab(tab) {
+    var st = document.getElementById("stage");
+    st.setAttribute("data-ctab", tab);
+    document.querySelectorAll("#caseTabs .ctab").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-ctab") === tab);
+    });
+  }
+
+  var CASE_ORDER = {A: 1, B: 2, C: 3, D: 4};
+  function renderCaseEntries() {
+    var el = document.getElementById("caseEntries");
+    if (!el) return;
+    el.innerHTML = Object.keys(CASES).map(function (ck) {
+      var meta = CASES[ck], items = buildCaseItems(ck);
+      return '<div class="case-card">' +
+        '<div class="cc-no">0' + CASE_ORDER[ck] + ' / CASE</div>' +
+        '<div class="cc-name">' + esc(meta.name) + '</div>' +
+        '<div class="cc-sub">' + esc(meta.sub) + '</div>' +
+        '<div class="cc-meta"><b>' + items.length + '</b><span>题 · ' +
+        meta.banks.length + ' 库</span></div>' +
+        '<button class="cc-go" data-case="' + ck + '">进入</button></div>';
+    }).join("");
+  }
+
+  var RES_KIND = {link: "链接", lab: "实验手册", doc: "文档", img: "图片题库"};
+  function renderCaseResources(ck) {
+    var panel = document.getElementById("caseResPanel");
+    var items = ((DATA.resources || {}).items || []).filter(function (r) {
+      return CASES[ck].tracks.indexOf(r.track) > -1;
+    });
+    panel.innerHTML = '<h3>' + esc(CASES[ck].name) + ' · 资源（' + items.length + '）</h3>' +
+      '<div class="cc-resgrid">' + items.map(function (r) {
+        var link = r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(r.url) + '</a>' : '';
+        return '<div class="cc-resitem"><div class="k">' + (RES_KIND[r.kind] || r.kind) +
+          ' · ' + esc(r.track) + '</div><div class="t">' + esc(r.title) + '</div>' +
+          (r.desc ? '<div class="d">' + esc(r.desc) + '</div>' : '') + link + '</div>';
+      }).join("") + '</div>';
+  }
+
+  function renderCaseStats(ck) {
+    var panel = document.getElementById("caseStatPanel"), items = buildCaseItems(ck), v = DATA.verify || {};
+    var c2 = 0, rv = 0, db = 0, src = 0, ans = 0;
+    items.forEach(function (q) {
+      if (v.consistent && v.consistent[q.id]) c2++;
+      else if (v.reviewed && v.reviewed[q.id]) rv++;
+      else if (v.doubt && v.doubt[q.id]) db++;
+      else src++;
+      if (!noKey(q)) ans++;
+    });
+    var cell = function (t, val) {
+      return '<div class="cc-statcell"><div class="t">' + t + '</div><div class="v">' + val + '</div></div>';
+    };
+    panel.innerHTML = '<h3>' + esc(CASES[ck].name) + ' · 数据与可信度</h3><div class="cc-statgrid">' +
+      cell("总题数", items.length) + cell("带参考答案", ans) +
+      cell("多源一致", c2) + cell("复核一致", rv) +
+      cell("原卷来源", src) + cell("存疑待平台", db) + '</div>';
+  }
+
   function openDrill(bank, mode, items, title) {
     var st = document.getElementById("stage");
     if (!st) return;
     S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false; S.selfJudge = null;
     S.type = "all"; markTypes();
     S.items = items || buildItems(bank, mode);
+    switchCaseTab("drill");
     st.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("stageBank").textContent = title ||
@@ -3495,6 +3592,19 @@
   bindMock();
   initVolumes();
   renderBanks();
+  renderCaseEntries();
+  // 首页四例入口（事件委托）
+  document.addEventListener("click", function (ev) {
+    var go = ev.target.closest ? ev.target.closest(".cc-go") : null;
+    if (go && document.contains(go)) {
+      ev.preventDefault();
+      openCase(go.getAttribute("data-case"));
+    }
+  });
+  // 例详情 tab 切换
+  document.querySelectorAll("#caseTabs .ctab").forEach(function (b) {
+    b.addEventListener("click", function () { switchCaseTab(b.getAttribute("data-ctab")); });
+  });
   renderPlan();
   if (DATA.cloud) {
     var qr = document.getElementById("cloudQuickRow");

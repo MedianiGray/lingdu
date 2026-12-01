@@ -99,6 +99,52 @@
   .cs-cell .t{font-size:12px;color:var(--mute);margin-bottom:6px}
   .cs-cell .v{font-size:22px;font-weight:650;letter-spacing:-.02em}
   .cs-cell .d{font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+
+  /* 首页：四例入口（每例一个 UI 口），详细模块下沉 */
+  .home-extra{display:none}
+  .case-entries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+  .case-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 17px 16px;display:flex;flex-direction:column;gap:9px;transition:border-color .15s,box-shadow .15s}
+  .case-card:hover{border-color:var(--brand);box-shadow:0 6px 20px rgba(20,40,32,.07)}
+  .case-card .cc-no{font-size:11px;letter-spacing:.12em;color:var(--mute)}
+  .case-card .cc-name{font-size:16.5px;font-weight:650;letter-spacing:-.01em}
+  .case-card .cc-sub{font-size:12px;color:var(--sub);line-height:1.55;flex:1}
+  .case-card .cc-meta{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding-top:11px}
+  .case-card .cc-meta b{font-size:20px;font-weight:650;letter-spacing:-.02em}
+  .case-card .cc-meta span{font-size:11.5px;color:var(--mute)}
+  .case-card .cc-go{margin-top:2px;border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:8px;padding:8px 0;font-size:13px;font-weight:550;cursor:pointer}
+  .case-card .cc-go:hover{filter:brightness(1.05)}
+
+  /* 例详情：tab 条与面板 */
+  .case-tabs{display:flex;gap:6px;margin-left:auto}
+  .ctab{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer}
+  .ctab.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);font-weight:600}
+  .casepanel{display:none;grid-column:1/-1;overflow:auto;padding:24px 26px;background:var(--bg)}
+  .casepanel h3{font-size:15px;font-weight:650;margin:18px 0 10px}
+  .casepanel h3:first-child{margin-top:0}
+  #stage[data-ctab="res"] .qmain,#stage[data-ctab="res"] .qside,
+  #stage[data-ctab="stat"] .qmain,#stage[data-ctab="stat"] .qside{display:none}
+  #stage[data-ctab="res"] #caseResPanel,
+  #stage[data-ctab="stat"] #caseStatPanel{display:block}
+  #stage[data-ctab="res"] .modes,#stage[data-ctab="stat"] .modes{display:none}
+  .cc-resgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cc-resitem{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 15px}
+  .cc-resitem .k{font-size:11px;color:var(--mute);margin-bottom:5px;letter-spacing:.06em}
+  .cc-resitem .t{font-size:14px;font-weight:600;margin-bottom:5px}
+  .cc-resitem .d{font-size:12.5px;color:var(--sub);line-height:1.6}
+  .cc-resitem a{color:var(--brand);font-size:12.5px;word-break:break-all}
+  .cc-statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .cc-statcell{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px}
+  .cc-statcell .t{font-size:12px;color:var(--mute);margin-bottom:7px}
+  .cc-statcell .v{font-size:22px;font-weight:650}
+  @media(max-width:860px){
+    .case-entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .cc-resgrid{grid-template-columns:1fr}
+    .cc-statgrid{grid-template-columns:repeat(2,1fr)}
+    .case-tabs{margin-left:0;width:100%}
+  }
+  @media(max-width:560px){
+    .case-entries{grid-template-columns:1fr}
+  }
   @media (max-width:680px){
     .collect-stat{grid-template-columns:repeat(2,1fr);gap:10px}
     .cs-cell{padding:12px 13px;border-radius:10px}
@@ -1071,33 +1117,36 @@
     <div class="wrap">
       <div class="sec-h">
         <div><div class="no">01 / LIBRARY</div><h2>四个例子：HCIA-AI、云赛道、基础软件、网络赛道</h2></div>
-        <div class="note">不做卡片墙。按例分组，一行一套题库，点进去就是做题台；新增一套只需要一个 CSV。</div>
+        <div class="note">首页每例只留一个入口，点进去是该例的完整界面：做题、资源、统计。</div>
       </div>
-      <div class="plan" id="planStrip">
-        <div class="pcell"><div class="t">今日到期</div><div class="v" id="pDue">0</div></div>
-        <div class="pcell"><div class="t">还没做</div><div class="v" id="pNew">0</div></div>
-        <div class="pcell"><div class="t">已掌握</div><div class="v" id="pMast">0<small>%</small></div></div>
-        <div class="pcell"><div class="t">待复测</div><div class="v" id="pReview">0</div></div>
-        <div class="pbtn">
-          <button class="btn-main" id="startToday">开始今日任务</button>
-          <span class="cap" id="pNote">到期优先 → 新题 → 薄弱知识点</span>
-        </div>
-      </div>
+      <div class="case-entries" id="caseEntries"></div>
       <div class="collect-stat" id="collectStat"></div>
-      <div class="lib">
-        <table>
-          <thead>
-            <tr><th style="width:38%">题库</th><th style="width:16%">题型</th><th style="width:10%">题量</th><th style="width:24%">档位</th><th style="width:12%"></th></tr>
-          </thead>
-          <tbody id="bankRows"></tbody>
-        </table>
-        <div class="mapentry" id="examCard" hidden></div>
-        <div class="mapentry" id="mockEntry" hidden></div>
-        <div class="mapentry" id="cloudMapEntry" hidden></div>
+      <div class="home-extra">
+        <div class="plan" id="planStrip">
+          <div class="pcell"><div class="t">今日到期</div><div class="v" id="pDue">0</div></div>
+          <div class="pcell"><div class="t">还没做</div><div class="v" id="pNew">0</div></div>
+          <div class="pcell"><div class="t">已掌握</div><div class="v" id="pMast">0<small>%</small></div></div>
+          <div class="pcell"><div class="t">待复测</div><div class="v" id="pReview">0</div></div>
+          <div class="pbtn">
+            <button class="btn-main" id="startToday">开始今日任务</button>
+            <span class="cap" id="pNote">到期优先 → 新题 → 薄弱知识点</span>
+          </div>
+        </div>
+        <div class="lib">
+          <table>
+            <thead>
+              <tr><th style="width:38%">题库</th><th style="width:16%">题型</th><th style="width:10%">题量</th><th style="width:24%">档位</th><th style="width:12%"></th></tr>
+            </thead>
+            <tbody id="bankRows"></tbody>
+          </table>
+          <div class="mapentry" id="examCard" hidden></div>
+          <div class="mapentry" id="mockEntry" hidden></div>
+          <div class="mapentry" id="cloudMapEntry" hidden></div>
 
-        <div class="lib-foot">
-          <span>主线为 2026AI 方向 HCIA-AI；三套微认证子库来自同一采集批次，答案同源。</span>
-          <span><a href="#import">再收一套</a> · <a href="#" id="openSearch">全库检索 →</a></span>
+          <div class="lib-foot">
+            <span>主线为 2026AI 方向 HCIA-AI；三套微认证子库来自同一采集批次，答案同源。</span>
+            <span><a href="#import">再收一套</a> · <a href="#" id="openSearch">全库检索 →</a></span>
+          </div>
         </div>
       </div>
     </div>
@@ -1580,8 +1629,15 @@
       <button class="chip" data-mode="hard">细节易错 + 低频</button>
       <button class="chip" data-mode="all">全部四库</button>
     </div>
+    <div class="case-tabs" id="caseTabs">
+      <button class="ctab on" data-ctab="drill">做题</button>
+      <button class="ctab" data-ctab="res">资源</button>
+      <button class="ctab" data-ctab="stat">统计</button>
+    </div>
   </div>
-  <div class="stage-body">
+  <div class="stage-body" id="stageBody">
+    <section class="casepanel" id="caseResPanel" hidden></section>
+    <section class="casepanel" id="caseStatPanel" hidden></section>
     <main class="qmain">
       <div class="qmain-in">
         <div class="qcard">
