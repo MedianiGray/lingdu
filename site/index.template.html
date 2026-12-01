@@ -600,7 +600,7 @@
     .legal{grid-template-columns:1fr}
     .sec-h{flex-direction:column;align-items:flex-start}
     .sec-h .note{text-align:left}
-    th:nth-child(2),td:nth-child(2){display:none}
+    .mini th:nth-child(2),.mini td:nth-child(2){display:none}
     .stage-body{grid-template-columns:1fr;grid-template-rows:1fr auto}
     .qside{display:none}
     .stage-hd{height:auto;padding:10px 14px;flex-wrap:wrap;gap:8px}
@@ -615,6 +615,8 @@
     .plan{flex-wrap:wrap}
     .pbtn{margin-left:0;width:100%;justify-content:space-between}
   }
+
+
 
   /* ---------- 知识卷：不同结构分型收纳，逐条/分段记忆 ---------- */
   .vol-list{display:grid;gap:10px}
@@ -684,6 +686,177 @@
     font-size:13.5px;color:var(--ok-ink)}
   .volmix b{font:600 15px/1 var(--mono);margin-right:2px}
   .volmix button:disabled{opacity:.45;cursor:default}
+/* ---------- 手机端（≤680）：库表改卡、头部收紧、触控放大、知识卷单列 ---------- */
+@media (max-width:680px){
+  .wrap{padding:0 14px}
+  .hd-in{height:52px;gap:10px}
+  .brand{font-size:14px;gap:8px}
+  .mark{width:22px;height:22px;font-size:12px}
+  .brand small{display:none}
+  .hd-act{margin-left:auto;gap:8px}
+  .ai-dot{font-size:11px;padding:2px 8px;gap:5px}
+  .ai-dot span{display:inline-block;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gh{font-size:12px;padding:6px 10px}
+
+  .hero{padding:28px 0 26px;gap:20px}
+  .hero h1{font-size:25px;line-height:1.3}
+  .hero .ver{font-size:11px;padding:2px 7px;margin-bottom:12px}
+  .hero p{font-size:14px;line-height:1.8}
+  .hero .byline{font-size:12px;line-height:1.8}
+  .meta li{font-size:12.5px;padding:10px 0;gap:10px}
+  .meta b{font-size:12.5px}
+  .meta li b{text-align:right;word-break:keep-all}
+
+  .sec-h h2{font-size:20px;line-height:1.35}
+  .sec-h .no{font-size:11px}
+  .sec-h .note{font-size:12px;line-height:1.7}
+
+  .plan{display:grid;grid-template-columns:1fr 1fr;gap:1px;border-radius:9px}
+  .pcell{min-width:0;padding:12px 14px}
+  .pcell .t{font-size:11px}
+  .pcell .v{font-size:19px}
+  .pbtn{grid-column:1/-1;margin:0;flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px}
+  .pbtn .btn-main{width:100%;white-space:nowrap;padding:12px}
+  .pbtn .cap{font-size:11.5px;line-height:1.6;text-align:left}
+
+  /* 库表：一行一套题库 → 一张卡 */
+  .lib{border:0;background:transparent;border-radius:0;overflow:visible}
+  .lib table,.lib table tbody{display:block}
+  .lib table thead{display:none}
+  .lib tr.casehdr{display:block;margin:16px 0 8px}
+  .lib tr.casehdr td{display:block;border:0;padding:0;font-size:12.5px;line-height:1.7}
+  .lib tr.bank{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;
+    border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 13px;margin-bottom:9px;
+    align-content:start;align-items:start}
+  .lib tr.bank:hover{background:var(--card)}
+  .lib tr.bank td{display:block;border:0;padding:0}
+  .lib tr.bank td:nth-child(1){grid-column:1;grid-row:1;min-width:0}
+  .lib tr.bank td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
+  .lib tr.bank td:nth-child(2){grid-column:1/-1;grid-row:2;margin-top:5px}
+  .lib tr.bank td:nth-child(4){grid-column:1/-1;grid-row:3;margin-top:8px}
+  .lib tr.bank td:nth-child(5){grid-column:1/-1;grid-row:4;margin-top:8px;display:flex;justify-content:flex-end}
+  .lib tr.bank td:nth-child(5) .row{display:flex;justify-content:flex-end}
+  .lib tr.bank td:nth-child(5) .go{width:auto;min-width:104px;padding:9px 22px;font-size:13.5px;border-radius:8px}
+  .lib tr.bank td:nth-child(5) .go.ghost{width:100%}
+  .lib-name{font-size:14.5px;line-height:1.45}
+  .lib-name span{font-size:12px;margin-top:3px;line-height:1.55}
+  .lib tr.bank td:nth-child(2) .num{font-size:12.5px;color:var(--sub)}
+  .lib tr.bank td:nth-child(3) .num{font-size:17px;font-weight:600}
+  .tierline{flex-wrap:wrap;gap:8px 12px;font-size:11.5px}
+  .bars{width:100%;max-width:190px;margin-top:7px}
+  .lib-foot{flex-direction:column;align-items:flex-start;gap:8px;font-size:12px;line-height:1.8}
+  .lib-foot a{display:inline-block;padding:9px 4px;margin-right:6px;border-radius:6px}
+
+  .mapentry{padding:13px 14px;margin:12px 0 6px;gap:10px}
+  .mapentry b{font-size:13.5px;line-height:1.5}
+  .mapentry span{font-size:12px}
+  .mapentry .btn-line{width:100%;padding:11px;margin:4px 0 0}
+
+  /* 模拟考场 */
+  .mk-card{padding:16px 14px;border-radius:9px}
+  .mk-meta{font-size:11.5px;line-height:1.6;margin-bottom:10px}
+  .mk-stem{font-size:15px;line-height:1.75;margin-bottom:14px}
+  .mk-opt{padding:11px 12px;font-size:13.5px;gap:9px;border-radius:8px}
+  .mk-nav{gap:8px;margin:14px 0 8px}
+  .mk-nav .btn-line,.mk-nav .btn-main{flex:1;padding:11px 0;font-size:13.5px;text-align:center}
+  .mk-sheet{gap:5px}
+  .mk-cell{flex:1 0 calc((100% - 40px) / 9);min-width:0;min-height:36px;
+    display:flex;align-items:center;justify-content:center;font-size:12px;padding:0}
+  .mk-res{padding:16px 14px;border-radius:9px}
+  .mk-score-big b{font-size:27px}
+  .mk-tables{flex-direction:column;gap:10px}
+  .mk-tables table{min-width:0;width:100%}
+  .mk-tables th,.mk-tables td{padding:7px 8px;font-size:12px}
+  .mk-jrow{flex-wrap:wrap;gap:6px}
+  .mk-jq{flex:1 0 100%;white-space:normal;order:2;line-height:1.5}
+  .mk-jrow .btn-line{order:3;flex:1;padding:9px 10px}
+  .mk-rrow{flex-wrap:wrap;gap:6px 10px;padding:6px 0}
+  .mk-foot{flex-direction:column;align-items:stretch;gap:8px}
+  .mk-foot .btn-line{width:100%;padding:11px}
+  .mk-detail summary{padding:8px 0}
+  .mk-hist .mk-chip{font-size:11px}
+  .mk-judge{padding:12px}
+
+  /* 知识卷：列表纵排；阅读全屏单列，侧栏压成上横条 */
+  .vol-row{grid-template-columns:1fr;gap:10px;padding:13px 14px}
+  .vol-row .vt h3{font-size:14.5px;line-height:1.5}
+  .vol-row .vsub{font-size:12px;margin-top:5px;line-height:1.65}
+  .vol-row .vact{justify-content:flex-end}
+  .vol-row .vact .btn-line{min-width:86px;padding:9px 16px;font-size:13px}
+  .volstage .stage-body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .volside{border-right:0;border-bottom:1px solid var(--line);max-height:33vh;padding:8px}
+  .volside button{font-size:12.5px;padding:7px 8px}
+  .volside .lvlab{padding:0 4px 4px}
+  .volmain{padding:14px 14px 60px}
+  .volmain-in{max-width:100%}
+  .vsec h3{font-size:14px}
+  .vitem{grid-template-columns:25px 1fr;gap:8px;padding:8px 0}
+  .vitem .vn{font-size:11px;line-height:1.9}
+
+  /* 云赛道学习地图：冲刺条与章头改纵排 */
+  .cl-body{padding:14px}
+  .cl-sprint{flex-wrap:wrap;align-items:flex-start;gap:8px;padding:11px 13px;font-size:12.5px}
+  .cl-sprint b{flex:1 0 100%;font-size:14px;line-height:1.6}
+  .cl-sprint span{flex:1 0 100%;font-size:12px;line-height:1.7}
+  .cl-sprint .btn-line{margin:4px 0 0 !important;flex:1 0 100%;text-align:center;padding:10px}
+  .cl-lead{font-size:13px;line-height:1.75}
+  .cl-stats{gap:8px}
+  .cl-stat{min-width:0;flex:1 1 calc(33% - 8px);padding:8px 10px}
+  .cl-stat b{font-size:17px}
+  .cl-hd{flex-wrap:wrap;padding:11px 12px;gap:6px 8px}
+  .cl-hd .cl-no{width:19px;height:19px;font-size:11.5px}
+  .cl-hd b{flex:1 1 auto;font-size:13.5px;line-height:1.5;min-width:0}
+  .cl-hd em{font-size:11.5px;margin-left:auto}
+  .cl-plan{flex:1 0 100%;margin:2px 0 0;font-size:11px;line-height:1.6}
+  .cl-items{padding:0 12px 8px}
+  .cl-item{font-size:13.5px;line-height:1.6;padding:9px 0}
+  .cl-kind{font-size:10.5px}
+  .cl-note{font-size:11.5px}
+  .cl-foot{margin-top:12px}
+  .cl-foot .btn-line{flex:1;padding:10px;text-align:center}
+
+  /* 全屏 stage 顶栏：两行结构，筛选条横滚不折字 */
+  .stage-hd{height:auto;padding:8px 12px;gap:8px;align-items:center}
+  .stage-hd .btn-line{padding:8px 13px;font-size:13px}
+  .stage-hd .stage-title{flex:1 0 100%;order:2;font-size:13px;line-height:1.5;gap:4px 9px;flex-wrap:wrap}
+  .stage-hd .stage-title b{font-size:13.5px}
+  .stage-hd .stage-title .mono{font-size:11.5px}
+  #closeStage,#clBack,#mkBack,#quickClose,#volBack{order:0}
+  #toolsBtn{order:1;margin-left:auto}
+  .modes{order:3;flex:1 0 100%;margin:0;overflow-x:auto;gap:6px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .modes .chip{flex:none;white-space:nowrap;padding:0 13px;height:33px;font-size:12.5px}
+  #volModes{margin:0}
+
+  /* 做题台卡内按钮与题块 */
+  .stage-body .card,.qcard{padding:14px}
+  .qopt{padding:11px 12px;font-size:14px}
+  .qbar{gap:8px}
+  .qbar .btn-main,.qbar .btn-line{flex:1;padding:11px 8px;font-size:13px;text-align:center}
+}
+
+/* ---------- 平板/窄桌面（≤860）：库表同样卡片化 ---------- */
+@media (max-width:860px){
+  .lib{border:0;background:transparent;border-radius:0;overflow:visible}
+  .lib table,.lib table tbody{display:block}
+  .lib table thead{display:none}
+  .lib tr.casehdr{display:block;margin:16px 0 8px}
+  .lib tr.casehdr td{display:block;border:0;padding:0;font-size:12.5px;line-height:1.7}
+  .lib tr.bank{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;
+    border:1px solid var(--line);border-radius:10px;background:var(--card);padding:13px 16px;margin-bottom:10px;
+    align-content:start;align-items:start}
+  .lib tr.bank:hover{background:var(--card)}
+  .lib tr.bank td{display:block;border:0;padding:0}
+  .lib tr.bank td:nth-child(1){grid-column:1;grid-row:1;min-width:0}
+  .lib tr.bank td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
+  .lib tr.bank td:nth-child(2){grid-column:1/-1;grid-row:2;margin-top:6px}
+  .lib tr.bank td:nth-child(4){grid-column:1/-1;grid-row:3;margin-top:9px}
+  .lib tr.bank td:nth-child(5){grid-column:1/-1;grid-row:4;margin-top:9px;display:flex;justify-content:flex-end}
+  .lib tr.bank td:nth-child(5) .row{display:flex;justify-content:flex-end}
+  .lib tr.bank td:nth-child(5) .go{width:auto;min-width:112px;padding:9px 24px;font-size:13.5px;border-radius:8px}
+  .tierline{flex-wrap:wrap;gap:8px 14px}
+  .bars{width:100%;max-width:240px;margin-top:7px}
+}
+
 </style>
 </head>
 <body>
