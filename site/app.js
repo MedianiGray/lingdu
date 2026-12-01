@@ -78,7 +78,7 @@
     try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {}
   }
 
-  var TYPE = { s: "单选", m: "多选", j: "判断" };
+  var TYPE = { s: "单选", m: "多选", j: "判断", f: "填空" };
   var TIER = {
     g: { t: "综合常规", d: "g", n: "死磕" },
     y: { t: "细节易错", d: "y", n: "对比记" },
@@ -114,8 +114,10 @@
   }
   /* 平台未给答案的题：题干与选项有，正确答案空。这类题走自判，不走自动判卷。 */
   function noKey(q) {
+    if (q && q.t === "f") return false;   // 填空题自带参考答案，不走无答案自判
     return !(q && q.a && q.a.length);
   }
+  function isFill(q) { return q && q.t === "f"; }
   function ansText(q) {
     var idx = (q.a || []).map(function (l) { return LETTERS.indexOf(String(l).toUpperCase()); });
     return idx.map(function (i) { return i >= 0 && q.o[i] ? q.o[i] : ""; }).filter(Boolean).join(" / ");
@@ -352,7 +354,8 @@
   }
 
   function caseOf(b) {
-    if (b.seed || b.key === "cloudpub" || b.key === "cloud") return "B";
+    if (b.key === "basesw") return "C";
+    if (b.seed || b.key === "cloudpub" || b.key === "cloud" || b.key === "cloudprov") return "B";
     return "A";
   }
 
@@ -365,11 +368,15 @@
           '<td><div class="tierline"><em>平台不给逐题答案 · 判对判错自己定</em></div></td>' +
           '<td><button class="go ghost" data-seed="cloud">录题</button></td></tr>';
       }
-      var typed = [b.s ? "单选 " + b.s : "", b.m ? "多选 " + b.m : "", b.j ? "判断 " + b.j : ""].filter(Boolean).join(" · ");
+      var typed = [b.s ? "单选 " + b.s : "", b.m ? "多选 " + b.m : "", b.j ? "判断 " + b.j : "",
+        b.f ? "填空 " + b.f : ""].filter(Boolean).join(" · ");
       var isCloudSeeded = b.custom && b.key === "cloud";
       var tag = b.custom ? '<span class="imp-tag">' + (isCloudSeeded ? "考场" : "本地") + '</span>' : '';
       var sub = b.custom ? (isCloudSeeded ? "考场抄录 · 答案自判" : "本机导入 · 仅此设备可见")
-        : (b.key === "cloudpub" ? "公开问卷原文 · 平台没给答案 · 走自判" : "采集于公开模拟考试页 · 答案同源");
+        : (b.key === "cloudpub" ? "公开问卷原文 · 平台没给答案 · 走自判"
+          : b.key === "cloudprov" ? "省赛题库 docx · 答案随题给出 · 原卷没写的走自判"
+            : b.key === "basesw" ? "基础软件赛道 · 与云赛道分列"
+              : "采集于公开模拟考试页 · 答案同源");
       var bars = "";
       if (b.g + b.y + b.r > 0) {
         var total = b.g + b.y + b.r;
@@ -394,8 +401,11 @@
     var rows = document.getElementById("bankRows");
     if (!rows) return;
     var list = bankList();
-    var gA = [], gB = [];
-    list.forEach(function (b) { (caseOf(b) === "B" ? gB : gA).push(b); });
+    var gA = [], gB = [], gC = [];
+    list.forEach(function (b) {
+      var c = caseOf(b);
+      (c === "B" ? gB : c === "C" ? gC : gA).push(b);
+    });
     var nA = 0, kB = 0;
     gA.forEach(function (b) { nA += b.n; });
     gB.forEach(function (b) { if (b.n > 0) kB++; });
@@ -405,7 +415,10 @@
       '<span>公开练习卷 ' + (function () {
         var n = 0; gB.forEach(function (b) { if (b.key === "cloudpub") n += b.n; }); return n;
       })() + ' 题（平台没给答案，自判）· 考场抄录占位 · 学习地图单列在下面</span></td></tr>') : "";
-    rows.innerHTML = headA + gA.map(bankRow).join("") + headB + gB.map(bankRow).join("");
+    var headC = gC.length ? ('<tr class="casehdr"><td colspan="5"><b>第三例 · 基础软件赛道</b>' +
+      '<span>openEuler / PostgreSQL 方向 ' + gC.reduce(function (a, b) { return a + b.n; }, 0) +
+      ' 题 · 与云赛道不是同一条赛道，答案随题给出</span></td></tr>') : "";
+    rows.innerHTML = headA + gA.map(bankRow).join("") + headB + gB.map(bankRow).join("") + headC + gC.map(bankRow).join("");
     Array.prototype.forEach.call(rows.querySelectorAll("[data-start]"), function (btn) {
       btn.addEventListener("click", function (ev) { ev.stopPropagation(); openDrill(btn.getAttribute("data-start"), "seq"); });
     });
@@ -437,6 +450,12 @@
         bN += b.n; bK++;
       });
       cbEl.textContent = bK + " 库 · " + bN + " 题" + (bSeed ? " · 考场占位 " + bSeed : "");
+    }
+    var ccEl = document.getElementById("mCaseC");
+    if (ccEl) {
+      var cN = 0, cK = 0;
+      list.forEach(function (b) { if (caseOf(b) === "C" && b.n) { cN += b.n; cK++; } });
+      ccEl.textContent = cK ? (cK + " 库 · " + cN + " 题") : "0 库";
     }
     renderExamCard();
     renderMockEntry();
@@ -528,23 +547,33 @@
     var rec = store.ans[q.id];
     var showRec = !!rec && !draft;
     var picks = draft || (rec ? rec.p : []);
-    opts.innerHTML = q.o.map(function (txt, i) {
-      var sel = picks.indexOf(LETTERS[i]) > -1;
-      var cls = "opt" + (sel ? " sel" : "");
-      if (showRec && !noKey(q)) {
-        var isRight = (q.a || []).indexOf(LETTERS[i]) > -1;
-        if (isRight) cls += " right";
-        else if (sel) cls += " wrong";
-      }
-      return '<button class="' + cls + '" data-opt="' + i + '"><span class="l">' + LETTERS[i] + '</span><span>' + esc(txt) + '</span></button>';
-    }).join("");
-    Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function (b) {
-      b.addEventListener("click", function () { pick(parseInt(b.getAttribute("data-opt"), 10)); });
-    });
+    if (isFill(q)) {
+      opts.innerHTML = '<div class="fillbox">' +
+        '<div class="fill-hint">填空题：先自己写，提交后对照参考答案判对错</div>' +
+        '<input class="fillin" id="fillIn" type="text" autocomplete="off" ' +
+        'placeholder="在这里写你的答案" value="' + esc(showRec && rec ? rec.txt || "" : "") + '"' +
+        (showRec ? ' disabled' : '') + '>' +
+        (showRec ? '<div class="fillans"><span class="lab">参考答案</span><b>' + esc(q.af || "原卷没写") + '</b></div>' : '') +
+        '</div>';
+    } else {
+      opts.innerHTML = q.o.map(function (txt, i) {
+        var sel = picks.indexOf(LETTERS[i]) > -1;
+        var cls = "opt" + (sel ? " sel" : "");
+        if (showRec && !noKey(q)) {
+          var isRight = (q.a || []).indexOf(LETTERS[i]) > -1;
+          if (isRight) cls += " right";
+          else if (sel) cls += " wrong";
+        }
+        return '<button class="' + cls + '" data-opt="' + i + '"><span class="l">' + LETTERS[i] + '</span><span>' + esc(txt) + '</span></button>';
+      }).join("");
+      Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function (b) {
+        b.addEventListener("click", function () { pick(parseInt(b.getAttribute("data-opt"), 10)); });
+      });
+    }
     var markBtn = document.getElementById("markBtn");
     markBtn.textContent = store.mark.indexOf(q.id) > -1 ? "已标记 ×" : "标记本题";
     document.getElementById("submitBtn").textContent = S.recite ? "速记模式 · 直接看答案"
-      : (showRec ? "已提交" : (noKey(q) ? "提交并自判" : (redo ? "提交复述" : "提交答案")));
+      : (showRec ? "已提交" : (isFill(q) ? "提交并对照答案" : (noKey(q) ? "提交并自判" : (redo ? "提交复述" : "提交答案"))));
     document.getElementById("submitBtn").disabled = S.recite || showRec;
     document.getElementById("ghostBtn").textContent = S.ghosted ? "还原题干" : "遮题回忆";
     if (S.recite) renderRecite(q);
@@ -558,6 +587,19 @@
     var sj = S.selfJudge;
     if (!fb || !sj) return;
     fb.hidden = false;
+    if (isFill(q)) {
+      fb.innerHTML = '<div class="verdict self">对照参考答案，自己判这一次' +
+        '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">填空自判</span></div>' +
+        '<div class="ansbox">✅ 参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
+        '<div class="fb-brief"><span class="lab">你写的</span>' + esc(sj.txt || "（空着）") + '</div>' +
+        '<div class="fb-actions">' +
+        '<button class="btn-main" id="selfOk">记对了（进绿档）</button>' +
+        '<button class="btn-line" id="selfNo">没记住（进错题）</button>' +
+        '</div>';
+      document.getElementById("selfOk").addEventListener("click", function () { judgeSelf(true); });
+      document.getElementById("selfNo").addEventListener("click", function () { judgeSelf(false); });
+      return;
+    }
     fb.innerHTML = '<div class="verdict self">平台未提供本题答案' +
       '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">自判记录</span></div>' +
       '<div class="fb-brief"><span class="lab">自判</span>你选了 <b>' + esc(sj.p.join("、")) + '</b>。按你自己的判断记这一次——判对就进绿档，判错就进错题和复测排期。</div>' +
@@ -588,6 +630,28 @@
     var fb = document.getElementById("fb");
     fb.hidden = false;
     var ok = rec.ok;
+    if (isFill(q)) {
+      var tierf = TIER[q.tier] || { t: "未分档", n: "" };
+      fb.innerHTML =
+        '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "记对了" : "没记住") +
+        '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">填空 · 自判</span></div>' +
+        '<div class="ansbox">✅ 参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
+        '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你写的：' + esc(rec.txt || "（空着）") + '</div>' +
+        '<div class="fb-brief"><span class="lab">记法</span>填空只考一个词，把题干限定词和这个词绑成一对：' +
+        esc(pickKeyword(q.q) || (q.topic || "考点")) + ' → ' + esc(q.af || "答案") + '</div>' +
+        '<div class="fb-actions">' +
+        '<button class="btn-line mem-open" id="memOpen">进入背题模式</button>' +
+        '<button class="btn-line" id="fbPaper">看整卷结果</button>' +
+        '<button class="btn-main next" id="fbNext">下一题</button>' +
+        '</div>';
+      var mo2 = document.getElementById("memOpen");
+      if (mo2) mo2.addEventListener("click", function () { openMem(S.items, S.i, document.getElementById("stageBank").textContent); });
+      var fp2 = document.getElementById("fbPaper");
+      if (fp2) fp2.addEventListener("click", function () { openPaper(paperScope(), paperTitle(), "result"); });
+      var fn2 = document.getElementById("fbNext");
+      if (fn2) fn2.addEventListener("click", function () { go(1); });
+      return;
+    }
     var right = (q.a || []).slice().sort().join("、");
     var cached = store.cache[q.id];
     var trap = cached && cached.trap ? cached.trap : defaultTrap(q, rec);
@@ -674,9 +738,11 @@
     fb.hidden = false;
     fb.innerHTML =
       '<div class="verdict ok">速记扫读<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
-      (noKey(q)
-        ? '<div class="ansbox">平台未给答案 · 速记只能扫题干与选项，判断靠自己</div>'
-        : '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>') +
+      (isFill(q)
+        ? '<div class="ansbox">✅ 参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>'
+        : (noKey(q)
+          ? '<div class="ansbox">平台未给答案 · 速记只能扫题干与选项，判断靠自己</div>'
+          : '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>')) +
       '<div class="expl">' +
       '<div><span class="lab">一句话</span>' + esc(cached && cached.why ? cached.why : ('看到「' + kw + '」就落 ' + right + '，这是本题唯一的触发器。')) + '</div>' +
       (wrongs.length ? '<div class="choice">❌ 干扰项：' + wrongs.join("、") + '，扫读时直接划掉</div>' : '') +
@@ -743,6 +809,7 @@
     var q = S.items[S.i], sj = S.selfJudge;
     if (!q || !sj || sj.id !== q.id) return;
     var rec = { p: sj.p.slice(), ok: !!ok, self: true };
+    if (sj.txt !== undefined) rec.txt = sj.txt;
     S.selfJudge = null;
     finalize(q, rec);
     flashNav(ok ? "已记为答对（自判，进入绿档）" : "已记为答错（自判，进错题与复测）");
@@ -751,6 +818,15 @@
   function submit() {
     var q = S.items[S.i];
     if (!q) return;
+    if (isFill(q)) {
+      var vin = document.getElementById("fillIn");
+      var txt = vin ? String(vin.value || "").trim() : "";
+      if (!txt) { flashNav("空着也算没记住，先写一个再看答案"); }
+      S.selfJudge = { id: q.id, p: [], txt: txt };
+      delete S.draft[q.id];
+      renderQ();
+      return;
+    }
     var sc0 = store.sched[q.id];
     if (store.ans[q.id] && !(sc0 && sc0.s > 0 && sc0.s < 4)) return;
     var picks = S.draft[q.id] || [];
@@ -814,7 +890,7 @@
       sheet.className = "qa-list";
       sheet.innerHTML = S.items.map(function (q, i) {
         return '<div class="qa-row" data-jump="' + i + '"><span>' + (i + 1) + '. 第 ' + (q.no || i + 1) + ' 题</span><b>' +
-          ((q.a || []).join("、") || "—") + '</b></div>';
+          ((q.a || []).join("、") || (q.af ? "填空·" + q.af : "—")) + '</b></div>';
       }).join("");
       return;
     }
@@ -908,7 +984,8 @@
     var opts = q.o.map(function (t, i) { return LETTERS[i] + ". " + t; }).join("\n");
     var prompt = "你是华为 ICT 认证备考助教。只输出严格 JSON，不要解释与代码块：\n" +
       "{\"why\":\"答案为什么是它，40 字内\",\"trap\":\"最可能的错因，30 字内\",\"anchor\":\"一句视觉联想，把考点词与答案绑成画面，30 字内\"}\n\n" +
-      "题型：" + (TYPE[q.t] || "单选") + "\n题干：" + q.q + "\n选项：\n" + opts + "\n正确答案：" + fmtAns(q);
+      "题型：" + (TYPE[q.t] || "单选") + "\n题干：" + q.q + "\n选项：\n" + opts +
+      "\n正确答案：" + (isFill(q) ? (q.af || "原卷没写") : fmtAns(q));
     var create = function () {
       return api.create ? api.create({ temperature: 0.2 }) : api.createSession();
     };
@@ -1444,11 +1521,12 @@
 
   function renderPaper() {
     var st = ppStats();
-    var types = { s: 0, m: 0, j: 0 };
+    var types = { s: 0, m: 0, j: 0, f: 0 };
     PP.items.forEach(function (q) { types[q.t] = (types[q.t] || 0) + 1; });
     document.getElementById("ppTitle").textContent = "整卷 · " + PP.title;
     document.getElementById("ppMeta").textContent = "共 " + st.total + " 题 · 单选 " + types.s +
-      " / 多选 " + types.m + " / 判断 " + types.j + " · 已答 " + st.done + " · 答对 " + st.right;
+      " / 多选 " + types.m + " / 判断 " + types.j + (types.f ? " / 填空 " + types.f : "") +
+      " · 已答 " + st.done + " · 答对 " + st.right;
     document.getElementById("ppHint").textContent = PP.mode === "result"
       ? "你的选择与正确答案并排；点「背这题」直接背。"
       : PP.mode === "list" ? "按卷面顺序读题，答案默认不露出；点题块或「去做」回原题。"
@@ -1486,7 +1564,10 @@
     return list.map(function (q, i) {
       var cls = isWrongNow(q) ? "no" : isMastered(q) ? "ok" : "";
       var st = isWrongNow(q) ? "红叉" : isMastered(q) ? "绿勾" : (store.ans[q.id] ? "已答" : "未做");
-      var opts = (q.o || []).map(function (t, k) {
+      var opts = isFill(q)
+      ? ('<div class="ropt right"><b>答</b><span>' + esc(q.af || "原卷没写") + '</span><i>' +
+         (rec ? "你写的：" + esc(rec.txt || "（空着）") : "未作答") + '</i></div>')
+      : (q.o || []).map(function (t, k) {
         return "<li><b>" + LETTERS[k] + "</b>" + esc(t) + "</li>";
       }).join("");
       return '<div class="pitem" data-qid="' + q.id + '"><div class="phead">' +
@@ -1522,7 +1603,10 @@
     var right = (q.a || []).slice().sort();
     var state = !rec ? "未作答" : (rec.ok ? "答对" : "答错");
     var cls = !rec ? "todo" : (rec.ok ? "ok" : "no");
-    var opts = (q.o || []).map(function (t, k) {
+    var opts = isFill(q)
+      ? ('<div class="ropt right"><b>答</b><span>' + esc(q.af || "原卷没写") + '</span><i>' +
+         (rec ? "你写的：" + esc(rec.txt || "（空着）") : "未作答") + '</i></div>')
+      : (q.o || []).map(function (t, k) {
       var L = LETTERS[k];
       var isRight = right.indexOf(L) > -1;
       var isSel = picks.indexOf(L) > -1;
@@ -3269,10 +3353,14 @@
       var aN = 0, aK = 0, bN = 0, bK = 0;
       (DATA.banks ? Object.keys(DATA.banks) : []).forEach(function (k) {
         var b = DATA.banks[k] || {};
-        if (k === "cloudpub" || k === "seed" || k === "cloud") { bN += b.n || 0; bK++; }
+        if (k === "basesw") return;
+        if (k === "cloudpub" || k === "cloudprov" || k === "seed" || k === "cloud") { bN += b.n || 0; bK++; }
         else { aN += b.n || 0; aK++; }
       });
-      v.textContent = "两例：第一例 HCIA-AI " + aK + " 库 " + aN + " 题 · 第二例 云赛道 " + bK + " 库 " + bN + " 题";
+      var cK0 = 0, cN0 = 0;
+      bankList().forEach(function (b) { if (caseOf(b) === "C" && b.n) { cK0++; cN0 += b.n; } });
+      v.textContent = "三例：第一例 HCIA-AI " + aK + " 库 " + aN + " 题 · 第二例 云赛道 " + bK + " 库 " + bN +
+        " 题 · 第三例 基础软件 " + cK0 + " 库 " + cN0 + " 题";
     }
   })();
   lmState().then(setAiBadge);

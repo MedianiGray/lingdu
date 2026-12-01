@@ -39,6 +39,33 @@ if os.path.exists(cb_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("cloudpub:", len(extra), "题（含答案", cb["stats"]["withAnswer"], "）")
 
+# 省赛题库两卷（云赛道 459 题 / 基础软件 145 题）：各成一库，不与前面几库混 key
+for fn, key, base in (("cloud-prov.json", "cloudprov", 970000), ("base-sw.json", "basesw", 980000)):
+    bp = os.path.join(ROOT, "data", fn)
+    if not os.path.exists(bp):
+        continue
+    b = json.load(open(bp, encoding="utf-8"))
+    name = b["meta"]["name"]
+    extra2 = []
+    for q in b["questions"]:
+        item = {
+            "id": base + int(q["seq"]), "b": key, "bn": name, "no": int(q["seq"]),
+            "t": q["t"], "q": q["q"], "o": q["o"], "a": q.get("a") or [],
+            "topic": q["topic"], "tier": "g",
+        }
+        if q.get("af"):
+            item["af"] = q["af"]
+        if q.get("tip"):
+            item["tip"] = q["tip"]
+        extra2.append(item)
+    payload["questions"] = payload["questions"] + extra2
+    st = b["stats"]
+    payload["banks"][key] = {"n": len(extra2), "s": st["s"], "m": st["m"], "j": st["j"],
+                             "f": st.get("f", 0), "g": len(extra2), "y": 0, "r": 0}
+    payload["count"] = len(payload["questions"])
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print(key + ":", len(extra2), "题（含答案", st["withAnswer"], "，剔除", st.get("dropped", 0), "）")
+
 # 云赛道考场实测：只存平台报告页给得出口径与战绩，不含题原文
 ce_path = os.path.join(ROOT, "data", "cloud-exam.json")
 if os.path.exists(ce_path):
