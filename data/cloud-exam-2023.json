@@ -7,24 +7,48 @@
   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
   "course": "华为ICT大赛2023-2024实践赛云赛道真题实战课程",
   "takenAt": "2026-12-01",
-  "score": 882,
+  "score": 946,
   "full": 1000,
   "pass": 600,
-  "correct": 53,
+  "correct": 57,
   "total": 60,
-  "duration": "7分7秒",
-  "attempt": "1/3"
+  "duration": "2分钟14秒",
+  "attempt": "3/3",
+  "attempts": [
+   {
+    "attempt": 1,
+    "score": 882,
+    "correct": 53,
+    "duration": "7分7秒",
+    "verdict": "通过"
+   },
+   {
+    "attempt": 2,
+    "score": 296,
+    "correct": 18,
+    "duration": "1分57秒",
+    "verdict": "未通过",
+    "note": "按第1场题序回填，重考重新排题序导致全盘错位（60题题干完全相同，仅顺序重排），属操作失误"
+   },
+   {
+    "attempt": 3,
+    "score": 946,
+    "correct": 57,
+    "duration": "2分钟14秒",
+    "verdict": "通过",
+    "note": "改为按题干匹配作答；4道文档核定答案全部判对，3道候选答案全部判错"
+   }
+  ]
  },
  "stats": {
   "s": 25,
   "m": 20,
   "j": 15,
-  "withAnswer": 53,
+  "withAnswer": 57,
   "total": 60,
-  "platformRight": 53,
-  "platformWrong": 7,
-  "resolved": 5,
-  "pending": 2
+  "platformRight": 57,
+  "platformWrong": 3,
+  "pending": 3
  },
  "questions": [
   {
@@ -49,7 +73,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -74,7 +120,29 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -99,7 +167,29 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -124,7 +214,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -149,7 +261,29 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -174,7 +308,29 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -199,7 +355,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -224,7 +402,29 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -244,9 +444,9 @@
    "tier": "y",
    "src": "平台判分真题 · 第八届ICT大赛云赛道省赛初赛",
    "platform": {
-    "verdict": "wrong",
+    "verdict": "right",
     "picked": [
-     "A"
+     "D"
     ],
     "official": [
      "D"
@@ -254,7 +454,32 @@
     "takenAt": "2026-12-01",
     "basis": "https://support.huaweicloud.com/productdesc-sfs/sfs_01_0011.html",
     "basisType": "doc",
-    "note": "官方《约束与限制》通用文件系统：仅支持 NFSv3、不支持 NFSv4；D 称支持 v4.x 属错误表述"
+    "note": "官方《约束与限制》通用文件系统：仅支持 NFSv3、不支持 NFSv4；D 称支持 v4.x 属错误表述",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "wrong",
+      "official": [
+       "D"
+      ]
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true,
+    "approved": "doc→platform"
    },
    "af": "平台判错（本站提交 A）；依官方文档核定答案 D"
   },
@@ -280,7 +505,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -305,7 +552,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -330,7 +599,29 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -355,7 +646,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -380,7 +693,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -405,7 +740,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -430,7 +787,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -455,7 +834,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -475,9 +876,9 @@
    "tier": "y",
    "src": "平台判分真题 · 第八届ICT大赛云赛道省赛初赛",
    "platform": {
-    "verdict": "wrong",
+    "verdict": "right",
     "picked": [
-     "D"
+     "C"
     ],
     "official": [
      "C"
@@ -485,7 +886,32 @@
     "takenAt": "2026-12-01",
     "basis": "https://www.huaweicloud.com/product/what-is-ecs.html",
     "basisType": "doc",
-    "note": "官方 ECS 产品页：支持包年/包月、按需、竞价计费，可按业务需求与伸缩策略自动调整计算资源，故 A、B、D 均成立，C 的“核心数据库等业务”表述不属 ECS 通用定位"
+    "note": "官方 ECS 产品页：支持包年/包月、按需、竞价计费，可按业务需求与伸缩策略自动调整计算资源，故 A、B、D 均成立，C 的“核心数据库等业务”表述不属 ECS 通用定位",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "wrong",
+      "official": [
+       "C"
+      ]
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true,
+    "approved": "doc→platform"
    },
    "af": "平台判错（本站提交 D）；依官方文档核定答案 C"
   },
@@ -511,7 +937,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -536,7 +984,29 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -561,7 +1031,29 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -586,7 +1078,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -611,7 +1125,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -636,7 +1172,29 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -661,7 +1219,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -690,7 +1270,33 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -719,7 +1325,33 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -746,7 +1378,31 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -777,7 +1433,35 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -797,15 +1481,49 @@
    "platform": {
     "verdict": "wrong",
     "picked": [
-     "A",
-     "C",
-     "D"
+     "B",
+     "C"
     ],
     "official": [],
     "takenAt": "2026-12-01",
     "basis": "https://support.huaweicloud.com/drawer-obs/obs_99_0005.html",
     "basisType": "pending",
-    "note": "候选 C：官方桶策略说明仅列 私有 / 公共读 / 公共读写，公共写、目录只读、桶只读均非策略名；但本题多选、单选答案不符合题型，留待官方解析"
+    "note": "平台三场实测：ACD（第1场）、BC（第3场）均判错。OBS 桶策略官方仅列私有/公共读/公共读写，B「目录只读」与对象存储无目录的概念不符，D「公共写」无此预设；AC 最可能，属我的推论，未获平台证实。",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "C",
+       "D"
+      ],
+      "verdict": "wrong",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B",
+       "C"
+      ],
+      "verdict": "wrong",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "tried": [
+     [
+      "A",
+      "C",
+      "D"
+     ],
+     [
+      "B",
+      "C"
+     ]
+    ]
    },
    "af": "平台判错（本站提交 ACD）；待核：官方桶策略只有 私有/公共读/公共读写 三类，C 是唯一对得上名称的选项，但本题为多选、单选项异常，等官方解析再定"
   },
@@ -828,14 +1546,52 @@
     "picked": [
      "A",
      "B",
-     "C",
-     "D"
+     "C"
     ],
     "official": [],
     "takenAt": "2026-12-01",
     "basis": "",
     "basisType": "pending",
-    "note": "待核：四个选项在通用 CNN/RNN 教材口径下均说得通，官方未回显正确答案，不凭猜测定答案"
+    "note": "平台三场实测：ABCD（第1场）、ABC（第3场）均判错，说明 A/B/C 中至少一项被题库视为错；剩余 AB/AC/AD/BC/BD/CD/ABD/ACD/BCD 无从区分，保持留白。",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "verdict": "wrong",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C"
+      ],
+      "verdict": "wrong",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "tried": [
+     [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     [
+      "A",
+      "B",
+      "C"
+     ]
+    ]
    },
    "af": "平台判错 · 本站提交 ABCD · 官方未回显正确答案，答案为待核"
   },
@@ -865,7 +1621,33 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -894,7 +1676,33 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -921,7 +1729,31 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -950,7 +1782,33 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -970,14 +1828,44 @@
    "platform": {
     "verdict": "wrong",
     "picked": [
-     "A",
      "B"
     ],
     "official": [],
     "takenAt": "2026-12-01",
     "basis": "",
     "basisType": "pending",
-    "note": "待核：官方 Spark 文档确认「Spark SQL 尚不支持 buckets」，但也存在“执行速度 10-100 倍”只能算宣传口径的争议，需官方解析才能定 A 还是 B"
+    "note": "平台三场实测：AB（第1场）、B（第3场）均判错，B 被否（官方 Spark 文档明载“Spark SQL 尚不支持 buckets”恰与 B 相反）；A「执行速度是 Hive 的 10-100 倍」为经典口径但未获平台证实，A 属我的推论。",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B"
+      ],
+      "verdict": "wrong",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "wrong",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "tried": [
+     [
+      "A",
+      "B"
+     ],
+     [
+      "B"
+     ]
+    ]
    },
    "af": "平台判错 · 本站提交 AB · 官方未回显正确答案，答案为待核"
   },
@@ -1005,7 +1893,31 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1036,7 +1948,35 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1065,7 +2005,33 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1092,7 +2058,31 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1119,7 +2109,31 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1146,7 +2160,31 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1173,7 +2211,31 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1202,7 +2264,33 @@
      "C"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A",
+       "B",
+       "C"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1231,7 +2319,33 @@
      "D"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B",
+       "C",
+       "D"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1254,7 +2368,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1277,7 +2413,20 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1295,9 +2444,9 @@
    "tier": "y",
    "src": "平台判分真题 · 第八届ICT大赛云赛道省赛初赛",
    "platform": {
-    "verdict": "wrong",
+    "verdict": "right",
     "picked": [
-     "A"
+     "B"
     ],
     "official": [
      "B"
@@ -1305,7 +2454,31 @@
     "takenAt": "2026-12-01",
     "basis": "",
     "basisType": "inference",
-    "note": "我的推论：卷积核长度取奇数、步长≥1 是工程惯例，但并无“必须为正方形”的约束，1×3、3×1 等非方形核合法，故整句为错"
+    "note": "我的推论：卷积核长度取奇数、步长≥1 是工程惯例，但并无“必须为正方形”的约束，1×3、3×1 等非方形核合法，故整句为错",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "wrong",
+      "official": [
+       "B"
+      ]
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    },
    "af": "平台判错（本站提交 A）；按推论核定答案 B"
   },
@@ -1329,7 +2502,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1347,9 +2542,9 @@
    "tier": "y",
    "src": "平台判分真题 · 第八届ICT大赛云赛道省赛初赛",
    "platform": {
-    "verdict": "wrong",
+    "verdict": "right",
     "picked": [
-     "A"
+     "B"
     ],
     "official": [
      "B"
@@ -1357,7 +2552,32 @@
     "takenAt": "2026-12-01",
     "basis": "https://support.huaweicloud.com/usermanual-lts/lts_04_1111.html",
     "basisType": "doc",
-    "note": "官方日志接入概述：采集主机日志须在主机上安装 ICAgent 插件，只有云服务日志可由平台侧接入，“无需安装插件即可接入”不成立"
+    "note": "官方日志接入概述：采集主机日志须在主机上安装 ICAgent 插件，只有云服务日志可由平台侧接入，“无需安装插件即可接入”不成立",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "wrong",
+      "official": [
+       "B"
+      ]
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true,
+    "approved": "doc→platform"
    },
    "af": "平台判错（本站提交 A）；依官方文档核定答案 B"
   },
@@ -1381,7 +2601,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1404,7 +2646,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1427,7 +2691,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1450,7 +2736,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1473,7 +2781,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1496,7 +2826,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1519,7 +2871,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1542,7 +2916,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1565,7 +2961,29 @@
      "B"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "B"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   },
   {
@@ -1588,7 +3006,29 @@
      "A"
     ],
     "official": [],
-    "takenAt": "2026-12-01"
+    "takenAt": "2026-12-01",
+    "attempts": [
+     {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
+      "attempt": 3,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     }
+    ],
+    "verdictAt": 3,
+    "platformConfirmed": true
    }
   }
  ]

@@ -18,7 +18,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010002,
@@ -37,7 +57,27 @@
    "localAnswer": [
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010003,
@@ -56,7 +96,27 @@
    "localAnswer": [
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010004,
@@ -75,7 +135,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010005,
@@ -94,7 +174,27 @@
    "localAnswer": [
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010006,
@@ -113,7 +213,27 @@
    "localAnswer": [
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010007,
@@ -132,7 +252,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010008,
@@ -151,7 +291,27 @@
    "localAnswer": [
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010009,
@@ -163,14 +323,34 @@
    "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
    "takenAt": "2026-12-01",
    "chosen": [
-    "A"
-   ],
-   "verdict": "wrong",
-   "official": [
     "D"
    ],
+   "verdict": "right",
+   "official": [],
    "localAnswer": [
     "D"
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "wrong",
+     "official": [
+      "D"
+     ]
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
    ]
   },
   {
@@ -190,7 +370,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010011,
@@ -209,7 +409,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010012,
@@ -228,7 +448,27 @@
    "localAnswer": [
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010013,
@@ -247,7 +487,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010014,
@@ -266,7 +526,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010015,
@@ -285,7 +565,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010016,
@@ -304,7 +604,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010017,
@@ -323,7 +643,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010018,
@@ -335,14 +675,34 @@
    "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
    "takenAt": "2026-12-01",
    "chosen": [
-    "D"
-   ],
-   "verdict": "wrong",
-   "official": [
     "C"
    ],
+   "verdict": "right",
+   "official": [],
    "localAnswer": [
     "C"
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "wrong",
+     "official": [
+      "C"
+     ]
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
    ]
   },
   {
@@ -362,7 +722,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010020,
@@ -381,7 +761,27 @@
    "localAnswer": [
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010021,
@@ -400,7 +800,27 @@
    "localAnswer": [
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010022,
@@ -419,7 +839,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010023,
@@ -438,7 +878,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010024,
@@ -457,7 +917,27 @@
    "localAnswer": [
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010025,
@@ -476,7 +956,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010026,
@@ -499,7 +999,31 @@
     "B",
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010027,
@@ -522,7 +1046,31 @@
     "C",
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010028,
@@ -543,7 +1091,29 @@
     "B",
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010029,
@@ -568,7 +1138,33 @@
     "C",
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010030,
@@ -580,13 +1176,35 @@
    "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
    "takenAt": "2026-12-01",
    "chosen": [
-    "A",
-    "C",
-    "D"
+    "B",
+    "C"
    ],
    "verdict": "wrong",
    "official": [],
-   "localAnswer": []
+   "localAnswer": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "C",
+      "D"
+     ],
+     "verdict": "wrong",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B",
+      "C"
+     ],
+     "verdict": "wrong",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010031,
@@ -600,12 +1218,36 @@
    "chosen": [
     "A",
     "B",
-    "C",
-    "D"
+    "C"
    ],
    "verdict": "wrong",
    "official": [],
-   "localAnswer": []
+   "localAnswer": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "verdict": "wrong",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C"
+     ],
+     "verdict": "wrong",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010032,
@@ -628,7 +1270,31 @@
     "B",
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010033,
@@ -651,7 +1317,31 @@
     "C",
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010034,
@@ -672,7 +1362,29 @@
     "A",
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010035,
@@ -695,7 +1407,31 @@
     "B",
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010036,
@@ -707,12 +1443,32 @@
    "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
    "takenAt": "2026-12-01",
    "chosen": [
-    "A",
     "B"
    ],
    "verdict": "wrong",
    "official": [],
-   "localAnswer": []
+   "localAnswer": [],
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B"
+     ],
+     "verdict": "wrong",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "wrong",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010037,
@@ -733,7 +1489,29 @@
     "B",
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010038,
@@ -758,7 +1536,33 @@
     "C",
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010039,
@@ -781,7 +1585,31 @@
     "C",
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010040,
@@ -802,7 +1630,29 @@
     "A",
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010041,
@@ -823,7 +1673,29 @@
     "B",
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010042,
@@ -844,7 +1716,29 @@
     "A",
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010043,
@@ -865,7 +1759,29 @@
     "A",
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010044,
@@ -888,7 +1804,31 @@
     "B",
     "C"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A",
+      "B",
+      "C"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010045,
@@ -911,7 +1851,31 @@
     "C",
     "D"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B",
+      "C",
+      "D"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010046,
@@ -930,26 +1894,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
-  },
-  {
-   "id": 13367,
-   "bank": "hcia",
-   "no": 289,
-   "sim": 1.0,
-   "stem": "深度学习框架的出现降低了AI入门的门槛，我们可以调用框架中已有的模型或算法进行模型训练，避免从头开始编写代码、重复造轮子。",
-   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
-   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
-   "takenAt": "2026-12-01",
-   "chosen": [
-    "A"
-   ],
-   "verdict": "right",
-   "official": [],
-   "localAnswer": [
-    "A"
-   ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010048,
@@ -961,14 +1926,34 @@
    "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
    "takenAt": "2026-12-01",
    "chosen": [
-    "A"
-   ],
-   "verdict": "wrong",
-   "official": [
     "B"
    ],
+   "verdict": "right",
+   "official": [],
    "localAnswer": [
     "B"
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "wrong",
+     "official": [
+      "B"
+     ]
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
    ]
   },
   {
@@ -988,7 +1973,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010050,
@@ -1000,14 +2005,34 @@
    "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
    "takenAt": "2026-12-01",
    "chosen": [
-    "A"
-   ],
-   "verdict": "wrong",
-   "official": [
     "B"
    ],
+   "verdict": "right",
+   "official": [],
    "localAnswer": [
     "B"
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "wrong",
+     "official": [
+      "B"
+     ]
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
    ]
   },
   {
@@ -1027,7 +2052,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010052,
@@ -1046,7 +2091,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010053,
@@ -1065,7 +2130,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010054,
@@ -1084,7 +2169,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010055,
@@ -1103,7 +2208,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010056,
@@ -1122,7 +2247,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010057,
@@ -1141,7 +2286,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010058,
@@ -1160,7 +2325,27 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010059,
@@ -1179,7 +2364,27 @@
    "localAnswer": [
     "B"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "B"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
   },
   {
    "id": 1010060,
@@ -1198,7 +2403,58 @@
    "localAnswer": [
     "A"
    ],
-   "conflict": true
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    },
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ]
+  },
+  {
+   "id": 1010047,
+   "bank": "cloudexam",
+   "no": 47,
+   "sim": 1.0,
+   "stem": "深度学习框架的出现降低了AI入门的门槛，我们可以调用框架中已有的模型或算法进行模型训练，避免从头开始编写代码、重复造轮子。",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&examResultId=21277424598283591",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true,
+   "attempts": [
+    {
+     "attempt": 3,
+     "takenAt": "2026-12-01",
+     "chosen": [
+      "A"
+     ],
+     "verdict": "right",
+     "official": []
+    }
+   ],
+   "note": "同题亦见于 hcia 题库 #289，判分归属本卷"
   }
  ]
 }

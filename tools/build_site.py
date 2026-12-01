@@ -86,7 +86,7 @@ if os.path.exists(cx_path):
     payload["questions"] = payload["questions"] + extra3
     st = cx["stats"]
     payload["banks"]["cloudexam"] = {"n": len(extra3), "s": st["s"], "m": st["m"], "j": st["j"], "f": 0,
-                                    "g": 53, "y": 7, "r": 0}
+                                    "g": st.get("platformRight", 0), "y": st.get("platformWrong", 0), "r": 0}
     payload["count"] = len(payload["questions"])
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("cloudexam:", len(extra3), "题（平台判对", st["platformRight"], "/ 判错", st["platformWrong"], "）")
@@ -98,6 +98,14 @@ if os.path.exists(ce_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     best = max((r.get("score") or 0) for r in payload["exam"]["records"])
     print("cloudexam: 记录", len(payload["exam"]["records"]), "最高", best)
+
+# 云赛道真题考场：三场真实考试的战绩与次数口径（题原文另存 cloud-exam-2023.json）
+cr_path = os.path.join(ROOT, "data", "cloud-exam-2023-runs.json")
+if os.path.exists(cr_path):
+    payload["examruns"] = json.load(open(cr_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("examruns: 场次", len(payload["examruns"]["records"]),
+          "最高", max((r.get("score") or 0) for r in payload["examruns"]["records"]))
 
 # 资源平台：链接 / 实验手册 / 文档 / 图片题库统一资源层
 res_path = os.path.join(ROOT, "data", "resources.json")

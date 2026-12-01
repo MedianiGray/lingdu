@@ -146,8 +146,12 @@
           "），答案依" + (q.platform.basisType === "doc" ? "官方文档" : "推论") + "核定为 " +
           q.platform.official.join("、") + (q.platform.note ? "：" + q.platform.note : "") };
       }
-      return { status: "doubt", reason: "官方考试页判错 · 本站提交 " + ((q.platform.picked || []).join("、") || "—") +
-        " · 官方未回显正确答案，答案待核" };
+      var atts = q.platform.attempts || [];
+      var triedTxt = atts.length > 1
+        ? "平台已试 " + atts.length + " 次（" + atts.map(function (a) { return (a.chosen || []).join("、") || "—"; }).join(" / ") + "）均判错"
+        : "官方考试页判错 · 本站提交 " + ((q.platform.picked || []).join("、") || "—");
+      return { status: "doubt", reason: triedTxt +
+        " · 官方未回显正确答案，答案待核" + (q.platform.note ? "：" + q.platform.note : "") };
     }
     var d = (DATA.verify || {}).doubt || {};
     if (d[q.id]) return d[q.id];
@@ -157,7 +161,7 @@
     if (c[q.id]) return c[q.id];
     return { status: "src", reason: "答案来自带答案原卷，未独立核验" };
   }
-  var VLABEL = { src: "原卷来源", consistent: "多源一致", reviewed: "复核一致", doubt: "存疑 · 待平台验证",
+  var VLABEL = { src: "原卷来源", consistent: "多源一致", reviewed: "复核一致", doubt: "待核 · 平台不回显答案",
     platform: "平台已验证", corrected: "平台判错 · 已核定" };
 
   /* ---------- 题库列表 ---------- */
@@ -412,7 +416,7 @@
       var isCloudSeeded = b.custom && b.key === "cloud";
       var tag = b.custom ? '<span class="imp-tag">' + (isCloudSeeded ? "考场" : "本地") + '</span>' : '';
       var sub = b.custom ? (isCloudSeeded ? "考场抄录 · 答案自判" : "本机导入 · 仅此设备可见")
-        : (b.key === "cloudexam" ? "官方平台逐题判分 · 60 题全作答 · 53 对 7 错"
+        : (b.key === "cloudexam" ? "官方平台逐题判分 · 3 场实考取最佳 · 57 对 3 待核"
           : b.key === "cloudpub" ? "公开问卷原文 · 平台没给答案 · 走自判"
           : b.key === "cloudprov" ? "省赛题库 docx · 答案随题给出 · 原卷没写的走自判"
             : b.key === "basesw" ? "基础软件赛道 · 与云赛道分列"
@@ -714,7 +718,7 @@
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
       (vs0.status === "corrected" ? '<span class="pill vpill-reviewed">平台判错 · 已核定</span>' :
-        vs0.status === "doubt" ? '<span class="pill vpill-doubt">存疑 · 待平台验证</span>' :
+        vs0.status === "doubt" ? '<span class="pill vpill-doubt">待核 · 平台不回显答案</span>' :
         vs0.status === "platform" ? '<span class="pill vpill-platform">平台已验证</span>' :
         vs0.status === "reviewed" ? '<span class="pill vpill-reviewed">复核一致</span>' :
         vs0.status === "consistent" ? '<span class="pill vpill-consistent">多源一致</span>' : '') +
@@ -3282,6 +3286,32 @@
       (chip.length ? "<br>" + chip.join("") : "") + "</span></div>" +
       '<button class="btn-line" data-mock="start">模拟考场</button>';
     bindMockEntry();
+    renderExamRuns(el);
+  }
+
+  // 真题考场三场实测：平台判分口径 + 次数已用尽的事实
+  function renderExamRuns(host) {
+    var d = DATA.examruns;
+    if (!d || !d.records || !d.records.length || !host) return;
+    var old = host.querySelector(".exam-runs");
+    if (old) old.remove();
+    var lab = { 1: "第 1 场", 2: "第 2 场", 3: "第 3 场" };
+    var rows = d.records.map(function (r) {
+      var ok = r.verdict === "通过";
+      return '<em class="mk-chip">' + esc(lab[r.attempt] || ("第 " + r.attempt + " 场")) + " " +
+        esc(String(r.score)) + " 分 · " + esc(String(r.correct)) + "/" + esc(String(r.of)) +
+        " · " + esc(String(r.duration)) + ' · <b style="color:' + (ok ? "#1f9d55" : "#c0392b") + '">' +
+        esc(String(r.verdict)) + "</b></em>";
+    }).join("");
+    var box = document.createElement("div");
+    box.className = "exam-runs";
+    box.innerHTML = "<div><b>同考场 3 场实测（" + esc(d.meta.name) + "）</b>" +
+      '<span>考试次数上限 ' + esc(d.meta.limit) + "，满分 " + esc(String(d.structure.total)) +
+      " / 及格 " + esc(String(d.structure.pass)) + " / " + esc(String(d.structure.minutes)) + " 分钟。" +
+      '<br>' + rows +
+      "<br>" + d.conclusions.map(function (c) { return "· " + esc(c); }).join("<br>") +
+      "</span></div>";
+    host.appendChild(box);
   }
 
   function renderMockEntry() {

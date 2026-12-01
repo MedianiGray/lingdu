@@ -206,6 +206,12 @@ def apply(path):
         if not cands:
             misses.append(it.get("q", "")[:60])
             continue
+        # 题干可能同时存在于多个库（如真题卷与认证题库同题）：优先归属指定库
+        want = it.get("bank")
+        if want:
+            same = [c for c in cands if c[1]["bank"] == want]
+            if same:
+                cands = same
         s, r = cands[0]
         matched += 1
         rec = {
@@ -220,14 +226,34 @@ def apply(path):
         if it.get("verdict") == "right":
             if norm(str(r["a"])) != norm(",".join(it.get("chosen") or [])) and s >= 0.95:
                 rec["conflict"] = True
+        rec["attempts"] = [{
+            "attempt": it.get("attempt") or 1, "takenAt": it.get("takenAt"),
+            "chosen": it.get("chosen"), "verdict": it.get("verdict"),
+            "official": it.get("official") or []}]
         store["cases"].append(rec)
         added += 1
 
-    uniq = {}
+    # 同一题同一来源可能被多次重考测过：按 attempt 号合并，顶层取最近一次
+    merged = {}
     for c in store["cases"]:
-        key = (c["id"], c.get("source"))
-        uniq[key] = c
-    store["cases"] = list(uniq.values())
+        cur = merged.get((c["id"], c.get("source")))
+        if cur is None:
+            c.setdefault("attempts", [])
+            if not c["attempts"]:
+                c["attempts"] = [{"attempt": 1, "takenAt": c.get("takenAt"),
+                                  "chosen": c.get("chosen"), "verdict": c.get("verdict"),
+                                  "official": c.get("official") or []}]
+            merged[(c["id"], c.get("source"))] = c
+            continue
+        byno = {a.get("attempt"): a for a in cur["attempts"]}
+        for a in c.get("attempts") or []:
+            byno[a.get("attempt")] = a
+        cur["attempts"] = [byno[k] for k in sorted(byno, key=lambda x: (x is None, x or 0))]
+        last = cur["attempts"][-1]
+        cur["chosen"] = last.get("chosen")
+        cur["verdict"] = last.get("verdict")
+        cur["official"] = last.get("official") or []
+    store["cases"] = list(merged.values())
 
     ok_ids = {c["id"] for c in store["cases"] if c.get("verdict") == "right"}
     bad_ids = {c["id"] for c in store["cases"] if c.get("verdict") == "wrong"}
