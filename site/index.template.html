@@ -107,6 +107,12 @@
   .dot.g{background:var(--g)} .dot.y{background:var(--y)} .dot.r{background:var(--r)}
   .go{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;font-size:13px;color:var(--ink)}
   .go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+  .mapentry{display:flex;align-items:center;gap:18px;margin:14px 0 4px;padding:14px 18px;
+    border:1px solid var(--line);background:#fff;border-radius:8px}
+  .mapentry b{font-size:14px;display:block;margin-bottom:4px}
+  .mapentry span{font-size:12px;color:#8a8a8a;line-height:1.6}
+  .mapentry .btn-line{margin-left:auto;flex:none}
+  @media (max-width:640px){.mapentry{flex-direction:column;align-items:stretch}.mapentry .btn-line{margin:10px 0 0}}
   .go.ghost{color:#8a8a8a;border-style:dashed}
   .qtip{margin-top:12px;padding-left:10px;border-left:2px solid var(--line);font-size:12px;color:#8a8a8a;line-height:1.6}
   .go.ghost:hover{background:#fff;border-color:var(--line);color:var(--ink)}
@@ -691,6 +697,8 @@
           </thead>
           <tbody id="bankRows"></tbody>
         </table>
+        <div class="mapentry" id="cloudMapEntry" hidden></div>
+
         <div class="lib-foot">
           <span>主线为 2026AI 方向 HCIA-AI；三套微认证子库来自同一采集批次，答案同源。</span>
           <span><a href="#import">再收一套</a> · <a href="#" id="openSearch">全库检索 →</a></span>

@@ -319,6 +319,22 @@
     document.getElementById("qkStem").focus();
   }
 
+  function renderMapEntry() {
+    var el = document.getElementById("cloudMapEntry");
+    if (!el) return;
+    var d = DATA.cloud || {};
+    if (!d.chapters) { el.hidden = true; return; }
+    el.hidden = false;
+    var sum = d.chapters.map(function (c) { return c.name + " " + c.count; }).join(" · ");
+    el.innerHTML = '<div><b>云赛道学习地图 · 另一件事</b><span>' +
+      esc(String(d.total_items || 60)) + " 条资源 / 去重 " + esc(String(d.distinct_items || "")) +
+      (d.distinct_courses ? "（课程 " + esc(String(d.distinct_courses)) + " + 链接 " + esc(String(d.distinct_links)) + "）" : "") +
+      " · 7 关：" + esc(sum) + "。这是平台的资源清单，不是题；勾选记在本机，可随云同步走。</span></div>" +
+      '<button class="btn-line" data-map="cloud">打开地图</button>';
+    var btn = el.querySelector("[data-map]");
+    if (btn) btn.addEventListener("click", function () { openCloud(); });
+  }
+
   function seedTip() {
     quickOpen();
   }
@@ -329,16 +345,12 @@
     var list = bankList();
     rows.innerHTML = list.map(function (b) {
       if (b.seed) {
-        var sc = (DATA.cloud && DATA.cloud.chapters) || [];
-        var sum = sc.map(function (c) { return c.name + " " + c.count; }).join(" · ");
-        return '<tr class="bank seed" data-bank="cloud" data-seed="cloud" data-map="cloud">' +
-          '<td><div class="lib-name">' + esc(b.name) + '<span class="imp-tag">待录入</span><span>平台不给逐题答案 · 走自判记录</span></div>' +
-          (sum ? '<div class="seedline">' + esc(sum) + '</div>' : '') + '</td>' +
+        return '<tr class="bank seed" data-bank="cloud" data-seed="cloud">' +
+          '<td><div class="lib-name">' + esc(b.name) + '<span class="imp-tag">待录入</span><span>考场抄录 · 题干与选项自录 · 判卷走自判</span></div></td>' +
           '<td><span class="num">—</span></td>' +
           '<td><span class="num">0</span></td>' +
-          '<td><div class="tierline"><em>自判模式 · 题干与选项自录，判对判错自己定</em></div></td>' +
-          '<td><div class="row" style="gap:6px"><button class="go" data-map="cloud">地图</button>' +
-          '<button class="go ghost" data-seed="cloud">录题</button></div></td></tr>';
+          '<td><div class="tierline"><em>平台不给逐题答案 · 判对判错自己定</em></div></td>' +
+          '<td><button class="go ghost" data-seed="cloud">录题</button></td></tr>';
       }
       var typed = [b.s ? "单选 " + b.s : "", b.m ? "多选 " + b.m : "", b.j ? "判断 " + b.j : ""].filter(Boolean).join(" · ");
       var isCloudSeeded = b.custom && b.key === "cloud";
@@ -362,7 +374,6 @@
         '<td><span class="num">' + b.n + '</span></td>' +
         '<td>' + tierTxt(b) + tiers + '</td>' +
         '<td><div class="row" style="gap:6px">' +
-        ((b.custom && b.key === "cloud") ? '<button class="go" data-map="cloud">地图</button>' : '') +
         '<button class="go" data-start="' + esc(b.key) + '">进入</button></div></td></tr>';
     }).join("");
     Array.prototype.forEach.call(rows.querySelectorAll("[data-start]"), function (btn) {
@@ -382,6 +393,7 @@
     });
     var mc = document.getElementById("mCount");
     if (mc) mc.textContent = String(DATA.count || Q.length);
+    renderMapEntry();
     var mb = document.getElementById("mBanks");
     if (mb) mb.textContent = String(list.filter(function (x) { return !x.custom && !x.seed; }).length);
   }
