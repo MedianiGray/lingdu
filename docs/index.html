@@ -132,14 +132,25 @@
   .cc-resitem .t{font-size:14px;font-weight:600;margin-bottom:5px}
   .cc-resitem .d{font-size:12.5px;color:var(--sub);line-height:1.6}
   .cc-resitem a{color:var(--brand);font-size:12.5px;word-break:break-all}
-  .cc-statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .cc-statcell{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px}
-  .cc-statcell .t{font-size:12px;color:var(--mute);margin-bottom:7px}
-  .cc-statcell .v{font-size:22px;font-weight:650}
+  .cc-statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 0}
+  .cc-statcell{padding:2px 14px 2px 16px;border-left:1px solid var(--line)}
+  .cc-statcell:nth-child(4n+1){border-left:0;padding-left:0}
+  .cc-statcell .t{font-size:11px;color:var(--mute);margin-bottom:2px;letter-spacing:.04em}
+  .cc-statcell .v{font-size:19px;font-weight:650;line-height:1.3}
+  .exam-runs{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:16px;
+    padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px}
+  .exam-runs .er-k{color:var(--mute);letter-spacing:.06em}
+  .exam-runs .er-run{background:var(--soft,#f2f4f2);border-radius:7px;padding:3px 9px;font-weight:600}
+  .exam-runs .er-run i{font-style:normal;font-weight:400;color:var(--mute)}
+  .exam-runs .er-bad{background:#fdeceb;color:#b3261e}
+  .exam-runs .er-note{margin-left:auto;color:var(--mute)}
   @media(max-width:860px){
     .case-entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
     .cc-resgrid{grid-template-columns:1fr}
     .cc-statgrid{grid-template-columns:repeat(2,1fr)}
+    .cc-statcell:nth-child(4n+1){border-left:1px solid var(--line);padding-left:16px}
+    .cc-statcell:nth-child(2n+1){border-left:0;padding-left:0}
+    .exam-runs .er-note{margin-left:0;width:100%}
     .case-tabs{margin-left:0;width:100%}
   }
   @media(max-width:560px){
@@ -5029,25 +5040,18 @@
     bindMockEntry();
   }
 
-  // 真题考场三场实测：平台判分口径 + 次数已用尽的事实
+  // 真题考场三场实测：压成一条，不再堆结论段落
   function examRunsHtml() {
     var d = DATA.examruns;
     if (!d || !d.records || !d.records.length) return "";
-    var lab = { 1: "第 1 场", 2: "第 2 场", 3: "第 3 场" };
-    var rows = d.records.map(function (r) {
+    var runs = d.records.map(function (r) {
       var ok = r.verdict === "通过";
-      return '<em class="mk-chip">' + esc(lab[r.attempt] || ("第 " + r.attempt + " 场")) + " " +
-        esc(String(r.score)) + " 分 · " + esc(String(r.correct)) + "/" + esc(String(r.of)) +
-        " · " + esc(String(r.duration)) + ' · <b style="color:' + (ok ? "#1f9d55" : "#c0392b") + '">' +
-        esc(String(r.verdict)) + "</b></em>";
+      return '<em class="er-run' + (ok ? "" : " er-bad") + '">第' + esc(String(r.attempt)) + "场 " +
+        esc(String(r.score)) + ' <i>· ' + esc(String(r.correct)) + "/" + esc(String(r.of)) + "</i></em>";
     }).join("");
-    return '<div class="exam-runs" style="margin-top:14px;padding:15px 17px;border:1px solid #e6e6e6;' +
-      'border-radius:10px;background:#fbfbfb;font-size:13px;line-height:1.75">' +
-      "<b>同考场 3 场实测（" + esc(d.meta.name) + "）</b><br>" +
-      "考试次数上限 " + esc(d.meta.limit) + "，满分 " + esc(String(d.structure.total)) +
-      " / 及格 " + esc(String(d.structure.pass)) + " / " + esc(String(d.structure.minutes)) + " 分钟。" +
-      '<div style="margin:8px 0 10px">' + rows + "</div>" +
-      d.conclusions.map(function (c) { return "· " + esc(c); }).join("<br>") + "</div>";
+    return '<div class="exam-runs"><span class="er-k">真题考场</span>' + runs +
+      '<span class="er-note">次数 ' + esc(d.meta.limit.replace(/.*?(\d+\/\d+).*/, "$1")) +
+      " 已用尽 · 判对 57 / 待核 3</span></div>";
   }
 
   function renderExamRuns(host) {

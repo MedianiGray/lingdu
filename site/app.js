@@ -3290,25 +3290,18 @@
     bindMockEntry();
   }
 
-  // 真题考场三场实测：平台判分口径 + 次数已用尽的事实
+  // 真题考场三场实测：压成一条，不再堆结论段落
   function examRunsHtml() {
     var d = DATA.examruns;
     if (!d || !d.records || !d.records.length) return "";
-    var lab = { 1: "第 1 场", 2: "第 2 场", 3: "第 3 场" };
-    var rows = d.records.map(function (r) {
+    var runs = d.records.map(function (r) {
       var ok = r.verdict === "通过";
-      return '<em class="mk-chip">' + esc(lab[r.attempt] || ("第 " + r.attempt + " 场")) + " " +
-        esc(String(r.score)) + " 分 · " + esc(String(r.correct)) + "/" + esc(String(r.of)) +
-        " · " + esc(String(r.duration)) + ' · <b style="color:' + (ok ? "#1f9d55" : "#c0392b") + '">' +
-        esc(String(r.verdict)) + "</b></em>";
+      return '<em class="er-run' + (ok ? "" : " er-bad") + '">第' + esc(String(r.attempt)) + "场 " +
+        esc(String(r.score)) + ' <i>· ' + esc(String(r.correct)) + "/" + esc(String(r.of)) + "</i></em>";
     }).join("");
-    return '<div class="exam-runs" style="margin-top:14px;padding:15px 17px;border:1px solid #e6e6e6;' +
-      'border-radius:10px;background:#fbfbfb;font-size:13px;line-height:1.75">' +
-      "<b>同考场 3 场实测（" + esc(d.meta.name) + "）</b><br>" +
-      "考试次数上限 " + esc(d.meta.limit) + "，满分 " + esc(String(d.structure.total)) +
-      " / 及格 " + esc(String(d.structure.pass)) + " / " + esc(String(d.structure.minutes)) + " 分钟。" +
-      '<div style="margin:8px 0 10px">' + rows + "</div>" +
-      d.conclusions.map(function (c) { return "· " + esc(c); }).join("<br>") + "</div>";
+    return '<div class="exam-runs"><span class="er-k">真题考场</span>' + runs +
+      '<span class="er-note">次数 ' + esc(d.meta.limit.replace(/.*?(\d+\/\d+).*/, "$1")) +
+      " 已用尽 · 判对 57 / 待核 3</span></div>";
   }
 
   function renderExamRuns(host) {
