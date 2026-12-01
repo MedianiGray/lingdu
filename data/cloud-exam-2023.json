@@ -2416,6 +2416,15 @@
     "takenAt": "2026-12-01",
     "attempts": [
      {
+      "attempt": 1,
+      "takenAt": "2026-12-01",
+      "chosen": [
+       "A"
+      ],
+      "verdict": "right",
+      "official": []
+     },
+     {
       "attempt": 3,
       "takenAt": "2026-12-01",
       "chosen": [
