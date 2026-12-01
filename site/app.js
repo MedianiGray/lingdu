@@ -433,10 +433,13 @@
       list.forEach(function (b) {
         if (caseOf(b) !== "B") return;
         if (b.seed) { bSeed++; return; }
+        if (!b.n) return;  // 空的自建库不算一库
         bN += b.n; bK++;
       });
       cbEl.textContent = bK + " 库 · " + bN + " 题" + (bSeed ? " · 考场占位 " + bSeed : "");
     }
+    renderExamCard();
+    renderMockEntry();
     renderMapEntry();
   }
   function tierTxt() { return ""; }
@@ -2868,11 +2871,349 @@
     parsedName = "";
   });
 
+  /* ---------- 第二例：考场实测 + 模拟考场 ---------- */
+  var MOCK_KEY = "tikuHub.mock.v1";
+  var MK = { items: [], i: 0, picks: {}, left: 0, timer: null, phase: "quiz", used: 0 };
+
+  function examData() { return DATA.exam || null; }
+  function mockPts(t) { return t === "m" ? 18 : 16; }
+  function fmtClock(sec) {
+    if (sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function shuffleArr(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function mockHistory() {
+    try { return JSON.parse(localStorage.getItem(MOCK_KEY) || "[]"); } catch (e) { return []; }
+  }
+  function mockHistorySave(rec) {
+    var h = mockHistory();
+    h.unshift(rec);
+    try { localStorage.setItem(MOCK_KEY, JSON.stringify(h.slice(0, 5))); } catch (e) {}
+  }
+
+  function renderExamCard() {
+    var el = document.getElementById("examCard");
+    if (!el) return;
+    var d = examData();
+    if (!d || !d.records || !d.records.length) { el.hidden = true; return; }
+    el.hidden = false;
+    var best = d.records.slice().sort(function (a, b) { return (b.score || 0) - (a.score || 0); })[0];
+    var chip = [], lab = { s: "单选", m: "多选", j: "判断" };
+    if (best.byType) {
+      ["s", "m", "j"].forEach(function (t) {
+        var v = best.byType[t];
+        if (v) chip.push('<em class="mk-chip">' + lab[t] + " " + v.right + "/" + v.n + " · " + v.score + "/" + v.full + " 分</em>");
+      });
+    }
+    if (best.byDomain) {
+      ["Cloud", "AI"].forEach(function (k) {
+        var v = best.byDomain[k];
+        if (v) chip.push('<em class="mk-chip">' + k + " " + v.right + "/" + v.n + " · " + v.score + "/" + v.full + " 分</em>");
+      });
+    }
+    el.innerHTML = '<div><b>云赛道 · 考场实测（平台口径，不是题）</b>' +
+      '<span>最高 <b class="mk-score">' + esc(String(best.score)) + "/" + esc(String(best.max)) + " 分</b> · " +
+      (best.pass ? "已通过" : "未通过") + " · 客观题 " + esc(String(best.correct)) + "/" + esc(String(best.of)) +
+      " 正确 · 用时 " + esc(String(best.used)) + "。" +
+      "平台结果页只给题型汇总和技能图谱，不给逐题题干、选项与正确答案，须知也禁止抄录，所以这里只记口径，不录题原文。" +
+      (chip.length ? "<br>" + chip.join("") : "") + "</span></div>" +
+      '<button class="btn-line" data-mock="start">模拟考场</button>';
+    bindMockEntry();
+  }
+
+  function renderMockEntry() {
+    var el = document.getElementById("mockEntry");
+    if (!el) return;
+    var d = examData();
+    if (!d || !d.structure) { el.hidden = true; return; }
+    el.hidden = false;
+    var s = d.structure, hist = mockHistory(), last = hist[0];
+    el.innerHTML = '<div><b>模拟考场 · ' + esc(String(s.types.s + s.types.m + s.types.j)) + " 题 / " +
+      esc(String(s.total)) + " 分 / " + esc(String(s.minutes)) + " 分钟</b>" +
+      '<span>按平台报告页的结构复刻：单选 ' + s.types.s + "（" + s.points.s + " 分）、多选 " + s.types.m + "（" + s.points.m +
+      " 分）、判断 " + s.types.j + "（" + s.points.j + " 分），Cloud " + s.domain.Cloud + " + AI " + s.domain.AI +
+      "。题源是本机题库（Cloud 取公开练习卷、AI 取 HCIA-AI 库），不是平台真题；Cloud 部分平台没给答案，交卷后你自己判对错。" +
+      (last ? "<br>上次本站模拟：" + esc(String(last.score)) + "/" + esc(String(last.full)) + " · " + esc(String(last.at)) : "") +
+      "</span></div>" +
+      '<button class="btn-line" data-mock="start">开考</button>';
+    bindMockEntry();
+  }
+
+  function bindMockEntry() {
+    ["examCard", "mockEntry"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el.getAttribute("data-bound")) return;
+      el.setAttribute("data-bound", "1");
+      el.addEventListener("click", function (ev) {
+        var b = ev.target.closest ? ev.target.closest("[data-mock]") : null;
+        if (b && b.getAttribute("data-mock") === "start") { ev.stopPropagation(); mockOpen(); }
+      });
+    });
+  }
+
+  function mkBuild() {
+    var pool = { cloud: { s: [], m: [], j: [] }, ai: { s: [], m: [], j: [] } };
+    Q.forEach(function (q) {
+      if (q.b === "cloudpub") { if (pool.cloud[q.t]) pool.cloud[q.t].push(q); }
+      else if (q.b === "hcia") { if (pool.ai[q.t]) pool.ai[q.t].push(q); }
+    });
+    var want = { cloud: { s: 15, m: 16, j: 5 }, ai: { s: 10, m: 4, j: 10 } };
+    var all = [];
+    ["cloud", "ai"].forEach(function (side) {
+      ["s", "m", "j"].forEach(function (t) {
+        shuffleArr(pool[side][t].slice()).slice(0, want[side][t]).forEach(function (q) {
+          all.push({ q: q, side: side, pts: mockPts(t), verdict: "unjudged" });
+        });
+      });
+    });
+    ["s", "m", "j"].forEach(function (t) {
+      var target = { s: 25, m: 20, j: 15 }[t];
+      var have = all.filter(function (it) { return it.q.t === t; }).length;
+      if (have >= target) return;
+      var spare = [];
+      ["cloud", "ai"].forEach(function (side) {
+        pool[side][t].forEach(function (q) {
+          var used = all.some(function (it) { return it.q.id === q.id; });
+          if (!used) spare.push({ q: q, side: side, pts: mockPts(t), verdict: "unjudged" });
+        });
+      });
+      shuffleArr(spare).slice(0, target - have).forEach(function (it) { all.push(it); });
+    });
+    return shuffleArr(all);
+  }
+
+  function mockOpen() {
+    var st = document.getElementById("mockStage");
+    if (!st) return;
+    var d = examData() || {};
+    var mins = (d.structure && d.structure.minutes) || 60;
+    MK.items = mkBuild();
+    MK.picks = {};
+    MK.i = 0;
+    MK.phase = "quiz";
+    MK.left = mins * 60;
+    MK.used = 0;
+    st.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (MK.timer) { clearInterval(MK.timer); MK.timer = null; }
+    MK.timer = setInterval(function () {
+      MK.left--;
+      var cl = document.getElementById("mkClock");
+      if (cl) cl.textContent = fmtClock(MK.left);
+      if (MK.left <= 0 && MK.phase === "quiz") {
+        clearInterval(MK.timer); MK.timer = null; mockSubmit(true);
+      }
+    }, 1000);
+    renderMock();
+  }
+
+  function mockClose() {
+    var st = document.getElementById("mockStage");
+    if (st) st.hidden = true;
+    if (MK.timer) { clearInterval(MK.timer); MK.timer = null; }
+    document.body.style.overflow = "";
+    renderMockEntry();
+  }
+
+  function renderMock() {
+    var body = document.getElementById("mkBody");
+    if (!body) return;
+    var ttl = document.getElementById("mkTitle");
+    var pr = document.getElementById("mkProg");
+    var cl = document.getElementById("mkClock");
+    if (cl) cl.textContent = fmtClock(MK.left);
+    if (pr) pr.textContent = MK.items.filter(function (it) { return (MK.picks[it.q.id] || []).length > 0; }).length + "/" + MK.items.length;
+    if (ttl) ttl.textContent = MK.phase === "result" ? "模拟考场 · 结果" : "模拟考场";
+    if (MK.phase === "result") { body.innerHTML = mkResultHTML(); mkBindResult(); return; }
+    var it = MK.items[MK.i];
+    if (!it) { body.innerHTML = ""; return; }
+    var q = it.q, pick = MK.picks[q.id] || [];
+    var opts = q.o.map(function (o, k) {
+      var L = LETTERS[k];
+      return '<button class="mk-opt' + (pick.indexOf(L) >= 0 ? " on" : "") + '" data-mk="pick" data-l="' + L + '">' +
+        "<i>" + L + "</i><span>" + esc(o) + "</span></button>";
+    }).join("");
+    body.innerHTML =
+      '<div class="mk-card">' +
+      '<div class="mk-meta">第 ' + (MK.i + 1) + " / " + MK.items.length + " 题 · " + TYPE[q.t] + " · " + it.pts + " 分 · " +
+      esc(it.side === "cloud" ? "Cloud · 公开练习卷" : "AI · HCIA-AI 库") + "</div>" +
+      '<div class="mk-stem">' + esc(q.q) + "</div>" +
+      '<div class="mk-opts' + (q.t === "m" ? " multi" : "") + '">' + opts + "</div>" +
+      (it.side === "cloud" && !(q.a && q.a.length) ? '<div class="cap">这题平台没公开答案，交卷后你自己判对错。</div>' : "") +
+      "</div>" +
+      '<div class="mk-nav"><button class="btn-line" data-mk="prev">上一题</button>' +
+      '<button class="btn-line" data-mk="next">下一题</button>' +
+      '<button class="btn-main" data-mk="submit">交卷</button></div>' + mkSheetHTML();
+  }
+
+  function mkSheetHTML() {
+    var cells = MK.items.map(function (it, k) {
+      var has = (MK.picks[it.q.id] || []).length > 0;
+      return '<b class="mk-cell' + (has ? " on" : "") + (k === MK.i ? " cur" : "") + '" data-mk="jump" data-i="' + k + '">' +
+        (k + 1) + "</b>";
+    }).join("");
+    return '<div class="mk-sheet">' + cells + "</div>";
+  }
+
+  function mkSame(pick, ans) {
+    if (!pick.length || !ans || !ans.length) return false;
+    var a = pick.slice().sort().join(""), b = ans.slice().sort().join("");
+    return a === b;
+  }
+
+  function mkAutoVerdict(it) {
+    var q = it.q, pick = MK.picks[q.id] || [];
+    // 有答案的题：未答即错，不给自判机会，避免把空题判成对
+    if (q.a && q.a.length) {
+      if (!pick.length) return "wrong";
+      return mkSame(pick, q.a) ? "right" : "wrong";
+    }
+    // 平台没给答案的题：答过才进自判区，没答直接算没分
+    return pick.length ? "unjudged" : "wrong";
+  }
+
+  function mockSubmit(auto) {
+    if (MK.phase !== "quiz") return;
+    if (MK.timer) { clearInterval(MK.timer); MK.timer = null; }
+    MK.used = ((DATA.exam && DATA.exam.structure ? DATA.exam.structure.minutes : 60) * 60) - Math.max(MK.left, 0);
+    MK.items.forEach(function (it) { it.verdict = mkAutoVerdict(it); });
+    MK.phase = "result";
+    MK.autoSubmit = !!auto;
+    renderMock();
+    var st = mkStats();
+    mockHistorySave({ at: new Date().toISOString().slice(0, 16).replace("T", " "), score: st.score, full: st.full, used: MK.used });
+  }
+
+  function mkStats() {
+    var st = { score: 0, full: 0, right: 0, n: 0, unjudged: 0, blank: 0, byType: {}, byDomain: {} };
+    MK.items.forEach(function (it) {
+      var t = it.q.t, dom = it.side === "cloud" ? "Cloud" : "AI";
+      st.full += it.pts; st.n++;
+      var ty = st.byType[t] || (st.byType[t] = { score: 0, full: 0, right: 0, n: 0, rest: 0 });
+      ty.full += it.pts; ty.n++;
+      var dm = st.byDomain[dom] || (st.byDomain[dom] = { score: 0, full: 0, right: 0, n: 0 });
+      dm.full += it.pts; dm.n++;
+      if (it.verdict === "right" || it.verdict === "self-right") {
+        st.score += it.pts; st.right++; ty.score += it.pts; ty.right++; dm.score += it.pts; dm.right++;
+      } else if (it.verdict === "unjudged") { st.unjudged++; ty.rest++; }
+      else if (!(MK.picks[it.q.id] || []).length) { st.blank++; }
+    });
+    return st;
+  }
+
+  function mkResultHTML() {
+    var st = mkStats();
+    var tyl = [], dml = [];
+    ["s", "m", "j"].forEach(function (t) {
+      var v = st.byType[t];
+      if (v) tyl.push("<tr><td>" + TYPE[t] + '</td><td class="mono">' + v.right + "/" + v.n + '</td><td class="mono">' + v.score + "/" + v.full + "</td></tr>");
+    });
+    ["Cloud", "AI"].forEach(function (k) {
+      var v = st.byDomain[k];
+      if (v) dml.push("<tr><td>" + k + '</td><td class="mono">' + v.right + "/" + v.n + '</td><td class="mono">' + v.score + "/" + v.full + "</td></tr>");
+    });
+    var un = MK.items.filter(function (it) { return it.verdict === "unjudged"; });
+    var judgeBlock = "";
+    if (un.length) {
+      judgeBlock = '<div class="mk-judge"><b>还差 ' + un.length + " 题要你判</b>" +
+        '<div class="cap">平台公开练习卷没给答案，本站不替它编。点你这题答得对还是错，分数实时重算；不点就算没分。</div>' +
+        un.map(function (it) {
+          var k = MK.items.indexOf(it), pick = MK.picks[it.q.id] || [];
+          return '<div class="mk-jrow"><span class="mono">' + (k + 1) + "</span>" +
+            '<span class="mk-jq">' + esc(it.q.q.slice(0, 46)) + "…</span>" +
+            '<span class="mono cap">你选 ' + esc(pick.join("")) + "</span>" +
+            '<button class="btn-line" data-mk="judge" data-i="' + k + '" data-v="right">判对</button>' +
+            '<button class="btn-line" data-mk="judge" data-i="' + k + '" data-v="wrong">判错</button></div>';
+        }).join("") + "</div>";
+    }
+    var rows = MK.items.map(function (it, k) {
+      var v = it.verdict, pk = MK.picks[it.q.id] || [];
+      var tx = v === "right" ? "对" : v === "wrong" ? (pk.length ? "错" : "未答")
+        : v === "self-right" ? "自判对" : v === "self-wrong" ? "自判错" : "待判";
+      return '<div class="mk-rrow"><span class="mono">' + (k + 1) + "</span><span>" + TYPE[it.q.t] + " · " + it.pts +
+        ' 分</span><span class="mono cap">' + esc((MK.picks[it.q.id] || []).join("") || "—") +
+        '</span><span class="mk-v ' + v + '">' + tx + "</span></div>";
+    }).join("");
+    var h = mockHistory(), hl = h.length ? h.slice(0, 3).map(function (r) {
+      return '<em class="mk-chip">' + esc(String(r.at)) + " · " + r.score + "/" + r.full + "</em>";
+    }).join("") : '<em class="cap">第一次模拟</em>';
+    return '<div class="mk-res">' +
+      '<div class="mk-score-big"><b id="mkScore">' + st.score + "</b><span> / " + st.full + " 分" +
+      (MK.autoSubmit ? " · 到时自动交卷" : "") + "</span></div>" +
+      '<div class="mk-note">用时 ' + fmtClock(MK.used) + " · 已判 " + (st.n - st.unjudged) +
+      " · 待你自判 " + st.unjudged + " · 未答 " + st.blank + " · 这是站内模拟分，不是平台成绩</div>" +
+      '<div class="mk-tables"><table><thead><tr><th>题型</th><th>正确</th><th>得分</th></tr></thead><tbody>' + tyl.join("") +
+      "</tbody></table><table><thead><tr><th>技能域</th><th>正确</th><th>得分</th></tr></thead><tbody>" + dml.join("") +
+      "</tbody></table></div>" +
+      judgeBlock +
+      '<details class="mk-detail"><summary>逐题清单</summary>' + rows + "</details>" +
+      '<div class="mk-hist">' + hl + "</div>" +
+      '<div class="mk-nav"><button class="btn-line" data-mk="close">关了</button>' +
+      '<button class="btn-main" data-mk="restart">再考一次</button></div></div>';
+  }
+
+  function mkBindResult() {
+    var body = document.getElementById("mkBody");
+    if (!body) return;
+    body.querySelectorAll("[data-mk='judge']").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = parseInt(b.getAttribute("data-i"), 10);
+        MK.items[k].verdict = b.getAttribute("data-v") === "right" ? "self-right" : "self-wrong";
+        body.innerHTML = mkResultHTML();
+        mkBindResult();
+      });
+    });
+  }
+
+  function bindMock() {
+    var st = document.getElementById("mockStage");
+    if (!st) return;
+    on("mkBack", "click", mockClose);
+    st.addEventListener("click", function (ev) {
+      var el = ev.target.closest ? ev.target.closest("[data-mk]") : null;
+      if (!el) return;
+      var act = el.getAttribute("data-mk");
+      if (act === "pick") {
+        var it = MK.items[MK.i], q = it.q, L = el.getAttribute("data-l");
+        var cur = MK.picks[q.id] || [];
+        if (q.t === "m") {
+          if (cur.indexOf(L) >= 0) cur = cur.filter(function (x) { return x !== L; });
+          else cur = cur.concat([L]);
+          MK.picks[q.id] = cur;
+        } else {
+          MK.picks[q.id] = [L];
+          if (MK.i < MK.items.length - 1) setTimeout(function () { MK.i++; renderMock(); }, 260);
+        }
+        renderMock();
+        return;
+      }
+      if (act === "prev") { if (MK.i > 0) { MK.i--; renderMock(); } return; }
+      if (act === "next") { if (MK.i < MK.items.length - 1) { MK.i++; renderMock(); } return; }
+      if (act === "jump") { MK.i = parseInt(el.getAttribute("data-i"), 10); renderMock(); return; }
+      if (act === "submit") {
+        var done = MK.items.filter(function (x) { return (MK.picks[x.q.id] || []).length > 0; }).length;
+        if (done < MK.items.length && !confirm("还有 " + (MK.items.length - done) + " 题没答，确定交卷？")) return;
+        mockSubmit(false);
+        return;
+      }
+      if (act === "close") { mockClose(); return; }
+      if (act === "restart") { mockOpen(); return; }
+    });
+  }
+
   /* 初始化 */
   bindVolumes();
   bindVolNew();
   bindSync();
   bindCloud();
+  bindMock();
   initVolumes();
   renderBanks();
   renderPlan();
@@ -2882,7 +3223,15 @@
   }
   (function () {
     var v = document.getElementById("verLine");
-    if (v) v.textContent = "HCIA-AI · 全库 " + (DATA.count || Q.length) + " 题 · 第一例";
+    if (v) {
+      var aN = 0, aK = 0, bN = 0, bK = 0;
+      (DATA.banks ? Object.keys(DATA.banks) : []).forEach(function (k) {
+        var b = DATA.banks[k] || {};
+        if (k === "cloudpub" || k === "seed" || k === "cloud") { bN += b.n || 0; bK++; }
+        else { aN += b.n || 0; aK++; }
+      });
+      v.textContent = "两例：第一例 HCIA-AI " + aK + " 库 " + aN + " 题 · 第二例 云赛道 " + bK + " 库 " + bN + " 题";
+    }
   })();
   lmState().then(setAiBadge);
   var ocrSt = document.getElementById("stOCR");

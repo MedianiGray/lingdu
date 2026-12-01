@@ -1,0 +1,58 @@
+{
+  "schema": "tkc.exam/1",
+  "meta": {
+    "key": "cloudexam",
+    "name": "云赛道 · 考场实测",
+    "title": "第十届华为ICT大赛实践赛-省初赛-云赛道样题",
+    "examId": "2080474438973210626",
+    "code": "2080474438973210626",
+    "duration_min": 60,
+    "total_score": 1000,
+    "source": "Huawei Talent → 我的考试 → 考试记录 → 考试结果 → 考试报告",
+    "examUrl": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examInfo?examId=2080474438973210626&sxz-lang=zh_CN"
+  },
+  "structure": {
+    "total": 1000,
+    "minutes": 60,
+    "types": { "s": 25, "m": 20, "j": 15 },
+    "points": { "s": 16, "m": 18, "j": 16 },
+    "types_full": { "s": 400, "m": 360, "j": 240 },
+    "domain": { "Cloud": 36, "AI": 24 },
+    "domain_full": { "Cloud": 568, "AI": 364 },
+    "note": "题型与分值取自平台报告页：判断 15 题 240 分（16/题）、单选 25 题 400 分（16/题）、多选 20 题 360 分（18/题）；技能图谱按 Cloud 36 / AI 24 分域。"
+  },
+  "records": [
+    {
+      "no": 2,
+      "score": 0,
+      "max": 1000,
+      "pass": false,
+      "start": "2026-12-01 08:25:47",
+      "end": "2026-12-01 09:25:47",
+      "used": "01:00:00",
+      "note": "到时自动交卷：空白卷，未作答计 0 分（次数无限制，可再考）"
+    },
+    {
+      "no": 1,
+      "score": 932,
+      "max": 1000,
+      "pass": true,
+      "start": "2026-11-15 14:12:40",
+      "end": "2026-11-15 14:25:21",
+      "used": "00:12:41",
+      "correct": 56,
+      "of": 60,
+      "byType": {
+        "j": { "score": 224, "full": 240, "right": 14, "n": 15 },
+        "s": { "score": 384, "full": 400, "right": 24, "n": 25 },
+        "m": { "score": 324, "full": 360, "right": 18, "n": 20 }
+      },
+      "byDomain": {
+        "Cloud": { "score": 568, "full": 568, "right": 34, "n": 36, "rate": 0.94 },
+        "AI": { "score": 364, "full": 364, "right": 22, "n": 24, "rate": 0.91 }
+      },
+      "note": "平台报告页给出的最高成绩与明细：56/60 客观题正确，Cloud 34/36、AI 22/24。"
+    }
+  ],
+  "why_no_questions": "平台考试结果页与考试报告页只给题型汇总和技能图谱，不提供逐题题干、选项与正确答案；考试须知亦禁止抄录与传播试题。因此本库只存可核口径（结构、分值、真实战绩），不录题原文、不编造题目。"
+}

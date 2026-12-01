@@ -39,6 +39,14 @@ if os.path.exists(cb_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("cloudpub:", len(extra), "题（含答案", cb["stats"]["withAnswer"], "）")
 
+# 云赛道考场实测：只存平台报告页给得出口径与战绩，不含题原文
+ce_path = os.path.join(ROOT, "data", "cloud-exam.json")
+if os.path.exists(ce_path):
+    payload["exam"] = json.load(open(ce_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    best = max((r.get("score") or 0) for r in payload["exam"]["records"])
+    print("cloudexam: 记录", len(payload["exam"]["records"]), "最高", best)
+
 # 知识卷按需加载：只有卷 JSON 发布到站点，不内联进首页（长文卷十几万字）
 kn_src = os.path.join(ROOT, "data", "knowledge")
 kn_dst = os.path.join(ROOT, "docs", "data", "knowledge")

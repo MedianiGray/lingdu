@@ -113,6 +113,46 @@
   .mapentry span{font-size:12px;color:#8a8a8a;line-height:1.6}
   .mapentry .btn-line{margin-left:auto;flex:none}
   @media (max-width:640px){.mapentry{flex-direction:column;align-items:stretch}.mapentry .btn-line{margin:10px 0 0}}
+  .mk-chip{display:inline-block;font-style:normal;font-size:11.5px;color:#7a5a12;background:#fdf7e8;
+    border:1px solid #e6c98a;border-radius:5px;padding:2px 7px;margin:6px 6px 0 0}
+  .mk-score{color:var(--ink);font-size:15px}
+  .mk-card{border:1px solid var(--line);background:#fff;border-radius:10px;padding:22px 24px;margin-bottom:14px}
+  .mk-meta{font-size:12px;color:var(--mute);margin-bottom:12px}
+  .mk-stem{font-size:15.5px;line-height:1.75;color:var(--ink);margin-bottom:16px}
+  .mk-opts{display:flex;flex-direction:column;gap:8px}
+  .mk-opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);
+    background:#fff;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.6;color:var(--ink)}
+  .mk-opt i{font-style:normal;font-weight:700;color:var(--brand);flex:none;width:16px}
+  .mk-opt.on{border-color:var(--brand);background:#EAF4F0}
+  .mk-opt:hover{border-color:var(--brand)}
+  .mk-nav{display:flex;gap:10px;margin:16px 0 10px}
+  .mk-sheet{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .mk-cell{font-weight:400;min-width:26px;text-align:center;padding:4px 5px;border:1px solid var(--line);
+    border-radius:5px;background:#fff;font-size:12px;color:var(--mute);cursor:pointer}
+  .mk-cell.on{background:#EAF4F0;border-color:var(--brand);color:var(--brand)}
+  .mk-cell.cur{outline:2px solid var(--brand);outline-offset:1px}
+  .mk-res{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+  .mk-score-big b{font-size:34px;color:var(--brand);letter-spacing:-.5px}
+  .mk-score-big span{font-size:13px;color:var(--mute)}
+  .mk-note{font-size:12.5px;color:var(--mute);margin:6px 0 14px}
+  .mk-tables{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .mk-tables table{border-collapse:collapse;font-size:12.5px;min-width:230px}
+  .mk-tables th,.mk-tables td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left}
+  .mk-tables th{color:var(--mute);font-weight:500}
+  .mk-judge{border:1px solid #e6c98a;background:#fdf7e8;border-radius:8px;padding:12px 14px;margin:12px 0}
+  .mk-jrow{display:flex;gap:8px;align-items:center;border-top:1px solid #eadfbe;padding:7px 0;font-size:12.5px}
+  .mk-jrow:first-of-type{border-top:0}
+  .mk-jq{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7a5a12}
+  .mk-jrow .btn-line{padding:5px 10px;font-size:12px;flex:none}
+  .mk-detail{margin:12px 0;font-size:12.5px}
+  .mk-detail summary{cursor:pointer;color:var(--brand)}
+  .mk-rrow{display:flex;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:12.5px;align-items:center}
+  .mk-v{width:52px;text-align:right;flex:none}
+  .mk-v.right,.mk-v.self-right{color:var(--g)}
+  .mk-v.wrong,.mk-v.self-wrong{color:var(--r)}
+  .mk-v.unjudged{color:var(--mute)}
+  .mk-hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
   .casehdr td{padding:9px 14px;background:#f4f2ea;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .casehdr b{font-size:13px;color:var(--brand);letter-spacing:.2px}
   .casehdr span{margin-left:10px;font-size:12px;color:#8a8a8a}
@@ -706,6 +746,8 @@
           </thead>
           <tbody id="bankRows"></tbody>
         </table>
+        <div class="mapentry" id="examCard" hidden></div>
+        <div class="mapentry" id="mockEntry" hidden></div>
         <div class="mapentry" id="cloudMapEntry" hidden></div>
 
         <div class="lib-foot">
@@ -1121,6 +1163,16 @@
       </div>
       <div class="cap" style="margin-top:12px">勾选只记在这台设备（可随云同步搬走）；平台没给逐条入口，按标题在学习空间里搜最快。</div>
     </div>
+  </div>
+</div>
+
+<div class="stage" id="mockStage" hidden>
+  <div class="stage-hd">
+    <button class="btn-line" id="mkBack">返回</button>
+    <div class="stage-title"><b id="mkTitle">模拟考场</b><span class="mono" id="mkClock">60:00</span><span class="mono" id="mkProg">0/60</span></div>
+  </div>
+  <div class="cl-body">
+    <div class="cl-wrap" id="mkBody"></div>
   </div>
 </div>
 
