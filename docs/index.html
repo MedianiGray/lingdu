@@ -2414,6 +2414,8 @@
       cell("平台判对", pf) + cell("平台判错待核", pw) +
       cell("多源一致", c2) + cell("复核一致", rv) +
       cell("原卷来源", src) + cell("存疑待平台", db) + '</div>';
+    // 第二例补一张真题三场战绩卡：平台判分口径与次数上限都摆明
+    if (ck === "B") panel.insertAdjacentHTML("beforeend", examRunsHtml());
   }
 
   function openDrill(bank, mode, items, title) {
@@ -5025,15 +5027,12 @@
       (chip.length ? "<br>" + chip.join("") : "") + "</span></div>" +
       '<button class="btn-line" data-mock="start">模拟考场</button>';
     bindMockEntry();
-    renderExamRuns(el);
   }
 
   // 真题考场三场实测：平台判分口径 + 次数已用尽的事实
-  function renderExamRuns(host) {
+  function examRunsHtml() {
     var d = DATA.examruns;
-    if (!d || !d.records || !d.records.length || !host) return;
-    var old = host.querySelector(".exam-runs");
-    if (old) old.remove();
+    if (!d || !d.records || !d.records.length) return "";
     var lab = { 1: "第 1 场", 2: "第 2 场", 3: "第 3 场" };
     var rows = d.records.map(function (r) {
       var ok = r.verdict === "通过";
@@ -5042,15 +5041,22 @@
         " · " + esc(String(r.duration)) + ' · <b style="color:' + (ok ? "#1f9d55" : "#c0392b") + '">' +
         esc(String(r.verdict)) + "</b></em>";
     }).join("");
-    var box = document.createElement("div");
-    box.className = "exam-runs";
-    box.innerHTML = "<div><b>同考场 3 场实测（" + esc(d.meta.name) + "）</b>" +
-      '<span>考试次数上限 ' + esc(d.meta.limit) + "，满分 " + esc(String(d.structure.total)) +
+    return '<div class="exam-runs" style="margin-top:14px;padding:15px 17px;border:1px solid #e6e6e6;' +
+      'border-radius:10px;background:#fbfbfb;font-size:13px;line-height:1.75">' +
+      "<b>同考场 3 场实测（" + esc(d.meta.name) + "）</b><br>" +
+      "考试次数上限 " + esc(d.meta.limit) + "，满分 " + esc(String(d.structure.total)) +
       " / 及格 " + esc(String(d.structure.pass)) + " / " + esc(String(d.structure.minutes)) + " 分钟。" +
-      '<br>' + rows +
-      "<br>" + d.conclusions.map(function (c) { return "· " + esc(c); }).join("<br>") +
-      "</span></div>";
-    host.appendChild(box);
+      '<div style="margin:8px 0 10px">' + rows + "</div>" +
+      d.conclusions.map(function (c) { return "· " + esc(c); }).join("<br>") + "</div>";
+  }
+
+  function renderExamRuns(host) {
+    if (!host) return;
+    var h = examRunsHtml();
+    if (!h) return;
+    var old = host.querySelector(".exam-runs");
+    if (old) old.remove();
+    host.insertAdjacentHTML("beforeend", h);
   }
 
   function renderMockEntry() {
