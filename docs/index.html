@@ -3162,6 +3162,10 @@
       ? "Gist 方式不要服务器：一个私有 Gist 存一份记录，token 只存在这台设备。"
       : "上传的是这台设备的全部记录：做题进度、错题、自建卷、显示设置。口令只存在本机。");
   }
+  function gistBase() {
+    var c = syncCfg();
+    return (c.gistBase || "https://api.github.com").replace(/\/+$/, "");
+  }
   function gistHead(tok, json) {
     var h = { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json" };
     if (json) h["Content-Type"] = "application/json";
@@ -3171,7 +3175,7 @@
     var tok = syncToken();
     if (!tok) return syncMsg("先填 GitHub Token：Settings → Developer settings → Tokens，勾 gist 就够", true);
     var cfg = syncCfg();
-    fetch("https://api.github.com/user", { headers: gistHead(tok, false), cache: "no-store" })
+    fetch(gistBase() + "/user", { headers: gistHead(tok, false), cache: "no-store" })
       .then(function (r) {
         if (r.status === 401) throw new Error("Token 无效或已过期");
         if (!r.ok) throw new Error("GitHub 返回 " + r.status);
@@ -3196,7 +3200,7 @@
       public: false,
       files: { "tiku-hub.json": { content: js } }
     };
-    fetch(id ? "https://api.github.com/gists/" + id : "https://api.github.com/gists", {
+    fetch(id ? gistBase() + "/gists/" + id : gistBase() + "/gists", {
       method: id ? "PATCH" : "POST", headers: gistHead(tok, true), body: JSON.stringify(body)
     }).then(function (r) {
       if (r.status === 401) throw new Error("Token 无效或已过期");
@@ -3217,7 +3221,7 @@
     var id = (document.getElementById("syncGist") || {}).value || cfg.gist || "";
     if (!tok) return syncMsg("先填 GitHub Token", true);
     if (!id) return syncMsg("先在这台设备上传一次；或在别的设备点上传后把 Gist ID 抄过来填上", true);
-    fetch("https://api.github.com/gists/" + id.trim(), { headers: gistHead(tok, false), cache: "no-store" })
+    fetch(gistBase() + "/gists/" + id.trim(), { headers: gistHead(tok, false), cache: "no-store" })
       .then(function (r) {
         if (r.status === 401) throw new Error("Token 无效");
         if (r.status === 404) throw new Error("没有这个 Gist（ID 不对，或它不是你的）");

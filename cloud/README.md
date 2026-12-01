@@ -78,3 +78,17 @@ crontab -e
 - **CORS 全开**：任何网页都能读到 health，写入仍需口令。若只服务自己站点，改 `server.py` 的 `Access-Control-Allow-Origin` 为站点域名。
 - **不是实时同步**：上传/恢复都是手动按钮，没有冲突自动合并。两次都改过且都没传，后传的会被 409 请你确认。
 - **容量**：默认单次 body 上限 16MB，题目+卷记录实测不到 1MB，够用很久。
+
+## 不联外网先跑通：本地 mock
+
+没有 GitHub token 也能把站点的 Gist 后端跑一遍逻辑：
+
+```bash
+python3 cloud/mock_gist.py            # 监听 127.0.0.1:8899，任意 Bearer token 都认
+```
+
+站点里打开「云同步」→ 存哪选 GitHub Gist → token 随便填 → 先执行一次
+`localStorage.setItem('tikuHub.sync.v1', JSON.stringify({token:'mock', kind:'gist', gistBase:'http://127.0.0.1:8899'}))` 再刷新，
+点测试连接 / 上传 / 从云恢复。走通的链路与真实 GitHub 一致（GET /user、POST /gists、PATCH /gists/{id}、GET /gists/{id}）。
+
+`gistBase` 也可指 GitHub 企业版实例；默认不填就是 `https://api.github.com`。
