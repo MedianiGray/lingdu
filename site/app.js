@@ -178,6 +178,17 @@
         total++; if (done[c.no + "-" + it.no]) dn++;
       });
     });
+    var sp = document.getElementById("clSprint");
+    if (sp) {
+      var sd = d.sprint || {};
+      if (sd.date) {
+        var left = Math.ceil((new Date(sd.date + "T00:00:00+08:00") - new Date()) / 86400000);
+        sp.hidden = false;
+        sp.innerHTML = left > 0
+          ? '<b>距' + esc(sd.label || "比赛") + '还有 ' + left + ' 天</b><span>7 关按这个顺序吃：真题考纲 → 省赛 → 资格赛 → 总决赛，每天按章头建议走，勾完再回题库刷公开卷。</span>'
+          : '<b>' + esc(sd.label || "比赛") + '已开始</b><span>按章头建议补最紧的部分，别贪多。</span>';
+      } else { sp.hidden = true; }
+    }
     var lead = document.getElementById("clLead");
     if (lead) {
       lead.innerHTML = "<b>" + esc(d.space || "华为ICT大赛 · 云赛道学习空间") + "</b>：平台按 7 关铺了 " +
@@ -206,6 +217,7 @@
       var open = CLOUD_OPEN[c.no] || (c.no === 1);
       return '<div class="cl-ch' + (open ? " open" : "") + '" data-ch="' + c.no + '">' +
         '<div class="cl-hd"><span class="cl-no">' + c.no + "</span><b>" + esc(c.name) + "</b>" +
+        (c.plan ? '<i class="cl-plan">' + esc(c.plan) + "</i>" : "") +
         "<em>" + cnt + " / " + items.length + "</em></div>" +
         '<div class="cl-items">' + items.map(function (it) {
           var k = c.no + "-" + it.no;

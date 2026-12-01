@@ -13,6 +13,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "cloud-space-src.json")
 DST = os.path.join(ROOT, "data", "cloud-space.json")
 
+# 赛前冲刺：把关卡按「离区赛还剩几天」的顺序排，不改平台原顺序，只给建议
+PLAN = {
+    2: "第 1 天 · 先读考纲解读与往届真题结构",
+    4: "第 2 天 · 省赛主战场，20 条最多",
+    3: "第 3 天 · 资格赛打底，别漏",
+    5: "第 4 天 · 有余力再看总决赛资源",
+    1: "常备 · 大赛空间总入口",
+    6: "常备 · 认证专区，与 HCIA 题库互相印证",
+    7: "常备 · 产品文档，查服务边界用",
+}
+SPRINT = {"date": "2026-12-05", "label": "广西区赛（省赛初赛）", "days": 4}
+
 EXAM = {
     "title": "第十届华为ICT大赛实践赛-省初赛-云赛道样题",
     "examId": "2080474438973210626",
@@ -44,6 +56,7 @@ def main():
             "no": c["no"],
             "name": c["name"],
             "count": c.get("count", len(items)),
+            "plan": PLAN.get(c["no"], ""),
             "items": items,
         })
 
@@ -57,6 +70,7 @@ def main():
         "distinct_courses": src.get("distinct_courses", 0),
         "distinct_links": src.get("distinct_links", 0),
         "chapters": chapters,
+        "sprint": SPRINT,
         "exam": EXAM,
     }
     io.open(DST, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
