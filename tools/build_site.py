@@ -74,6 +74,13 @@ if os.path.exists(ce_path):
     best = max((r.get("score") or 0) for r in payload["exam"]["records"])
     print("cloudexam: 记录", len(payload["exam"]["records"]), "最高", best)
 
+# 资源平台：链接 / 实验手册 / 文档 / 图片题库统一资源层
+res_path = os.path.join(ROOT, "data", "resources.json")
+if os.path.exists(res_path):
+    payload["resources"] = json.load(open(res_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("resources:", payload["resources"]["stats"])
+
 # 知识卷按需加载：只有卷 JSON 发布到站点，不内联进首页（长文卷十几万字）
 kn_src = os.path.join(ROOT, "data", "knowledge")
 kn_dst = os.path.join(ROOT, "docs", "data", "knowledge")

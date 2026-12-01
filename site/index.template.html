@@ -952,6 +952,36 @@
   @media(max-width:860px){
     .qside .tfilters .chip{height:32px;padding:0 12px;font-size:12px}
   }
+  /* ===== 资源库（资源平台统一资源层） ===== */
+  .rchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .rchips button{border:1px solid var(--line);background:var(--card);color:var(--sub);
+    border-radius:999px;padding:7px 15px;font-size:13px;cursor:pointer;transition:all .15s;font-family:var(--sans)}
+  .rchips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
+    display:flex;flex-direction:column;gap:9px;min-width:0}
+  .rcard .rtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rbadge{font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:3px 9px;border-radius:6px;
+    background:var(--brand-soft);color:var(--brand);border:1px solid var(--line)}
+  .rbadge.k-lab{background:var(--mark-bg);color:var(--mark-ink);border-color:var(--mark-line)}
+  .rbadge.k-doc{background:#F4F1E8;color:var(--y);border-color:#E4DCC4}
+  .rbadge.k-img{background:#F3EEF0;color:#7A4A5E;border-color:#E0D2D8}
+  .rtrack{font-size:11px;color:var(--mute);font-family:var(--mono)}
+  .rcard h3{margin:0;font-size:15.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;word-break:break-word}
+  .rcard p{margin:0;font-size:13px;color:var(--sub);line-height:1.7}
+  .rgo{margin-top:3px;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--brand);
+    text-decoration:none;font-weight:550;cursor:pointer}
+  .rgo:hover{text-decoration:underline}
+  .rlocal{font-size:12px;color:var(--mute);font-family:var(--mono)}
+  .rpoints{margin:2px 0 0;padding-left:18px;font-size:13px;color:var(--sub);line-height:1.85;display:none}
+  .rcard.open .rpoints{display:block}
+  .rnone{font-size:13px;color:var(--mute);padding:24px 0}
+  @media (max-width:680px){
+    .rgrid{grid-template-columns:1fr;gap:11px}
+    .rchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+    .rchips button{flex:0 0 auto;padding:7px 14px}
+    .rcard{padding:16px 15px;border-radius:12px}
+  }
 </style>
 </head>
 <body>
@@ -961,6 +991,7 @@
     <a class="brand" href="#top"><span class="mark">题</span><span>题库工坊</span><small>TIKU HUB</small></a>
     <nav class="nav">
       <a href="#bank">题库</a>
+      <a href="#resources">资源库</a>
       <a href="#method">背题法</a>
       <a href="#volumes">知识卷</a>
       <a href="#import">导入</a>
@@ -1026,6 +1057,26 @@
           <span><a href="#import">再收一套</a> · <a href="#" id="openSearch">全库检索 →</a></span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="resources">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <span class="no">RESOURCES / 统一资源层</span>
+          <h2>不只是题库，是一个备赛资源平台</h2>
+        </div>
+        <div class="note">官方链接、实验平台、产品文档、实验手册、宣讲材料与图片题库统一收在这里。外链在新窗口打开，本地大文件只登记不下载。</div>
+      </div>
+      <div class="rchips" id="rChips">
+        <button class="on" data-k="all">全部</button>
+        <button data-k="link">链接</button>
+        <button data-k="lab">实验手册</button>
+        <button data-k="doc">文档</button>
+        <button data-k="img">图片题库</button>
+      </div>
+      <div class="rgrid" id="rGrid"><div class="rnone">正在读取资源索引…</div></div>
     </div>
   </section>
 

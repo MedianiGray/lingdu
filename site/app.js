@@ -3400,4 +3400,61 @@
   }
   document.querySelectorAll(".modes .chip.on").forEach(function (c) { S.mode = c.getAttribute("data-mode"); });
 
+  /* ===== 资源库（资源平台统一资源层） ===== */
+  var RKIND = { link: "链接", lab: "实验手册", doc: "文档", img: "图片题库" };
+  var RTRACK = { cloud: "云赛道", general: "通用", sw: "基础软件", net: "网络赛道" };
+
+  function escR(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function renderResources(filter) {
+    var grid = document.getElementById("rGrid");
+    if (!grid) return;
+    var res = DATA.resources || { items: [] };
+    var items = res.items.filter(function (it) { return filter === "all" || it.kind === filter; });
+    if (!items.length) { grid.innerHTML = '<div class="rnone">这一类暂时没有条目。</div>'; return; }
+    grid.innerHTML = items.map(function (it) {
+      var foot = "";
+      if (it.kind === "link" && it.url) {
+        foot = '<a class="rgo" href="' + escR(it.url) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a>';
+      } else if (it.kind === "lab") {
+        var pts = (it.points || []).map(function (p) { return "<li>" + escR(p) + "</li>"; }).join("");
+        foot = '<a class="rgo rtoggle" href="#">展开要点</a><ul class="rpoints">' + pts + "</ul>";
+      } else if (it.kind === "doc") {
+        foot = '<span class="rlocal">本地备赛资料 · ' + escR(it.size || "") + "</span>";
+      } else if (it.kind === "img") {
+        foot = '<span class="rlocal">截图资源 · ' + escR(it.count || "") + "（不进做题台）</span>";
+      }
+      return '<div class="rcard" data-k="' + escR(it.kind) + '">' +
+        '<div class="rtop"><span class="rbadge k-' + escR(it.kind) + '">' + escR(RKIND[it.kind] || it.kind) +
+        "</span><span class=\"rtrack\">" + escR(RTRACK[it.track] || it.track) + "</span></div>" +
+        "<h3>" + escR(it.title) + "</h3>" +
+        (it.desc ? "<p>" + escR(it.desc) + "</p>" : "") + foot + "</div>";
+    }).join("");
+    grid.querySelectorAll(".rtoggle").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var card = a.closest(".rcard");
+        var open = card.classList.toggle("open");
+        a.textContent = open ? "收起要点" : "展开要点";
+      });
+    });
+  }
+
+  (function initResources() {
+    var chips = document.getElementById("rChips");
+    if (!chips) return;
+    renderResources("all");
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      chips.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      renderResources(b.getAttribute("data-k"));
+    });
+  })();
+
 })();
