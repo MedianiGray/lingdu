@@ -928,6 +928,15 @@
   .qside .side-more summary{padding:8px 0;font-size:13px}
   .swipe-tip{display:block;flex:1 0 100%;text-align:center;font-size:11.5px;color:var(--mute);
     margin-top:2px;letter-spacing:.02em}
+  /* 整卷总览统计条：5 格挤不下就折成 3+2 */
+  .pp-kv{grid-template-columns:repeat(3,1fr)}
+  .pp-kv>div{padding:9px 8px;border-bottom:1px solid var(--line-2)}
+  .pp-kv>div:nth-child(3),.pp-kv>div:nth-child(5){border-right:0}
+  .pp-kv>div:nth-child(4),.pp-kv>div:nth-child(5){border-bottom:0}
+  .pp-kv>div:nth-child(5){grid-column:2/4}
+  .pp-kv b{font-size:17px}
+  .pp-kv span{font-size:11px}
+  .pp-cell{min-height:36px;font-size:12px}
 }
 </style>
 </head>
