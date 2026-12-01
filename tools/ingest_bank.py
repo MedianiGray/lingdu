@@ -18,6 +18,7 @@ import docx
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 QNO = re.compile(r"^(\d{1,4})\s*[\.、．]\s*(.+)$")
+SEC = re.compile(r"^[一二三四五六七八九十]+[、．\.]\s*([^0-9]{1,10})$")
 OPT = re.compile(r"^([A-H])\s*[\.、．:：]\s*(.*)$")
 ANS = re.compile(r"^答案\s*[:：]\s*(.*)$")
 JUDGE_WORDS = ("正确", "错误", "对", "错", "TRUE", "FALSE")
@@ -53,13 +54,16 @@ def lines_of(path):
 
 def cut_blocks(lines):
     """题号切块；无题号但块已收尾时补块。"""
-    blocks, cur = [], None
+    blocks, cur, sec = [], None, ""
     for ln in lines:
+        if SEC.match(ln) and len(ln) <= 18:
+            sec = ln
+            continue
         mq = QNO.match(ln)
         if mq:
             if cur:
                 blocks.append(cur)
-            cur = {"no": int(mq.group(1)), "lines": [mq.group(2)], "ans": None}
+            cur = {"no": int(mq.group(1)), "lines": [mq.group(2)], "ans": None, "sec": sec}
             continue
         if cur is None:
             continue
@@ -72,7 +76,7 @@ def cut_blocks(lines):
         # 上一块已拿到答案、本行不是选项 → 视为无编号的新题
         if cur["ans"] is not None and len(ln) > 12 and not OPT.match(ln):
             blocks.append(cur)
-            cur = {"no": cur["no"] + 1, "lines": [ln], "ans": None}
+            cur = {"no": cur["no"] + 1, "lines": [ln], "ans": None, "sec": sec}
             continue
         cur["lines"].append(ln)
     if cur:
@@ -187,6 +191,16 @@ def normalize(block, topics):
         t = "m" if len(a) >= 2 else "s"
         if not a and ansnorm:
             tip.append("原卷答案非选项字母：" + ansraw)
+    secname = block.get("sec") or ""
+    if "单选" in secname and t == "j":
+        tip.append("原卷标题为单选，按形态判为判断")
+    if "单选" in secname and t == "m":
+        tip.append("原卷标题为单选，答案多项，按多选处理")
+    if "多选" in secname and t == "s":
+        tip.append("原卷标为多选，答案单项，按单选处理")
+    if "判断" in secname and t in ("s", "m"):
+        tip.append("原卷标为判断，给的是选项字母，按选择题处理")
+
     af = ""
     stem = re.sub(r"^\d{1,4}\s*[\.、．]\s*", "", stem).strip()
     qtxt = stem
