@@ -738,7 +738,7 @@
       <div class="vol-list" id="volList"><div class="vnote">正在读取卷册索引…</div></div>
       <div class="lib-foot">
         <span>结构不同就分型收纳：新增一种结构只需加一个 kind，已有的卷不受影响。</span>
-        <span><a href="#" id="volNewBtn">新建一卷</a> · <span class="mono" id="volFoot">data/knowledge</span></span>
+        <span><a href="#" id="volNewBtn">新建一卷</a> · <a href="#" id="syncOpen">云同步</a> · <span class="mono" id="volFoot">data/knowledge</span></span>
       </div>
     </div>
   </section>
@@ -767,6 +767,30 @@
           <span class="cap">只存在这台设备，不进仓库</span>
         </div>
         <div class="vmsg" id="volNewMsg">先粘贴，再点「预览分型」。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="syncBox" hidden>
+    <div class="ovcard" style="max-width:680px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <b style="font-size:16px">云同步</b>
+        <button class="btn-line" id="syncX">关闭</button>
+      </div>
+      <div class="vform">
+        <div><div class="fl">服务地址</div>
+          <input id="syncUrl" placeholder="http://服务器IP:8787 或 https://你的域名" autocomplete="off"></div>
+        <div><div class="fl">同步口令</div>
+          <input id="syncToken" type="password" placeholder="服务端启动时的 SYNC_TOKEN" autocomplete="off"></div>
+        <div><div class="fl">数据键</div>
+          <input id="syncKey" value="tiku-hub-main" autocomplete="off"></div>
+        <div class="row">
+          <button class="btn-line" id="syncTest">测试连接</button>
+          <button class="btn-main" id="syncPush">上传到云</button>
+          <button class="btn-line" id="syncPull">从云恢复</button>
+          <button class="btn-line" id="syncForce" hidden>强制覆盖云端</button>
+        </div>
+        <div class="vmsg" id="syncMsg">上传的是这台设备的全部记录：做题进度、错题、自建卷、显示设置。口令只存在本机。</div>
       </div>
     </div>
   </div>

@@ -1733,6 +1733,162 @@
     });
   }
 
+  /* ---------- 云同步：给静态站补一条跨设备的路 ---------- */
+  var SYNC_KEY = "tikuHub.sync.v1";
+
+  function syncCfg() {
+    try { return JSON.parse(localStorage.getItem(SYNC_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function syncCfgSave(o) {
+    try { localStorage.setItem(SYNC_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function syncBase() {
+    var inp = document.getElementById("syncUrl");
+    var v = (inp && inp.value ? inp.value : (syncCfg().url || ""));
+    return v.trim().replace(/\/+$/, "");
+  }
+  function syncToken() {
+    var inp = document.getElementById("syncToken");
+    return (inp && inp.value ? inp.value : (syncCfg().token || ""));
+  }
+  function syncMsg(t, warn) {
+    var el = document.getElementById("syncMsg");
+    if (!el) return;
+    el.textContent = t;
+    el.className = "vmsg" + (warn ? " warn" : "");
+  }
+  function syncKeyName() {
+    var k = (document.getElementById("syncKey") || {}).value || "tiku-hub-main";
+    return k.replace(/[^\w\-.]/g, "") || "tiku-hub-main";
+  }
+  function syncHead(json) {
+    var h = { "X-Sync-Token": syncToken() };
+    if (json) h["Content-Type"] = "application/json";
+    return h;
+  }
+  function syncLocalSize() {
+    var n = 0;
+    ["tikuHub.v2", "tikuHub.vol.v1", "tikuHub.volLocal.v1", "tikuHub.set.v1"].forEach(function (k) {
+      n += (localStorage.getItem(k) || "").length;
+    });
+    return Math.round(n / 1024);
+  }
+
+  function syncPack() {
+    return {
+      v: 2,
+      at: new Date().toISOString(),
+      store: store,
+      vol: volStore(),
+      volLocal: localVols(),
+      set: SET
+    };
+  }
+
+  function syncDoTest() {
+    var base = syncBase();
+    if (!base) return syncMsg("先填服务地址，例如 http://127.0.0.1:8787", true);
+    fetch(base + "/api/health", { cache: "no-store" }).then(function (r) {
+      return r.json();
+    }).then(function (j) {
+      var c = syncCfg();
+      syncMsg("连上了：" + j.service + " · 云端现有 " + j.items + " 个键 · 本机待传 " + syncLocalSize() + "KB" +
+        (c.ver ? " · 上次同步版本 v" + c.ver : " · 还没传过"));
+    }).catch(function (e) {
+      syncMsg("连不上：" + e.message + "（检查地址、端口、防火墙和 HTTPS）", true);
+    });
+  }
+
+  function syncDoPush(force) {
+    var base = syncBase(), cfg = syncCfg();
+    if (!base) return syncMsg("先填服务地址", true);
+    if (!syncToken()) return syncMsg("先填口令再上传", true);
+    var body = JSON.stringify({ payload: syncPack(), base_ver: force ? null : (cfg.ver || 0) });
+    fetch(base + "/api/state/" + syncKeyName(), {
+      method: "PUT", headers: syncHead(true), body: body
+    }).then(function (r) {
+      if (r.status === 409) {
+        return r.json().then(function (j) {
+          var f = document.getElementById("syncForce");
+          if (f) f.hidden = false;
+          throw new Error("云端已是 v" + j.ver + "，比本地新。确认要以本机为准就点「强制覆盖云端」。");
+        });
+      }
+      if (r.status === 401) throw new Error("口令不对，服务端不认。");
+      if (!r.ok) throw new Error("服务端返回 " + r.status);
+      return r.json();
+    }).then(function (j) {
+      cfg.ver = j.ver; cfg.at = j.updated; syncCfgSave(cfg);
+      var f = document.getElementById("syncForce");
+      if (f) f.hidden = true;
+      syncMsg("已上传：v" + j.ver + " · " + syncLocalSize() + "KB · " + j.updated);
+    }).catch(function (e) {
+      syncMsg(e.message, true);
+    });
+  }
+
+  function syncDoPull() {
+    var base = syncBase(), cfg = syncCfg();
+    if (!base) return syncMsg("先填服务地址", true);
+    if (!syncToken()) return syncMsg("先填口令再取", true);
+    fetch(base + "/api/state/" + syncKeyName(), { headers: syncHead(false), cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 404) throw new Error("云端还没有这份记录，先上传一次。");
+        if (r.status === 401) throw new Error("口令不对。");
+        if (!r.ok) throw new Error("服务端返回 " + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        var p = j.payload || {};
+        if (!confirm("云端 v" + j.ver + "（" + j.updated + "）会覆盖本机记录，继续？")) return;
+        localStorage.setItem("tikuHub.v2", JSON.stringify(p.store || {}));
+        localStorage.setItem("tikuHub.vol.v1", JSON.stringify(p.vol || {}));
+        localStorage.setItem("tikuHub.volLocal.v1", JSON.stringify(p.volLocal || []));
+        localStorage.setItem("tikuHub.set.v1", JSON.stringify(p.set || {}));
+        cfg.ver = j.ver; cfg.at = j.updated; syncCfgSave(cfg);
+        syncMsg("已恢复 v" + j.ver + "，正在重载页面…");
+        setTimeout(function () { location.reload(); }, 600);
+      })
+      .catch(function (e) { syncMsg(e.message, true); });
+  }
+
+  function bindSync() {
+    var open = document.getElementById("syncOpen");
+    var box = document.getElementById("syncBox");
+    if (!open || !box) return;
+    var cfg = syncCfg();
+    open.addEventListener("click", function (e) {
+      e.preventDefault();
+      box.hidden = false;
+      var u = document.getElementById("syncUrl"), t = document.getElementById("syncToken"), k = document.getElementById("syncKey");
+      if (cfg.url) u.value = cfg.url;
+      if (cfg.token) t.value = cfg.token;
+      if (cfg.key) k.value = cfg.key;
+      if (!u.value && location.protocol !== "file:") u.placeholder = location.origin.replace(/\d+$/, "8787");
+    });
+    on("syncX", "click", function () {
+      var c = syncCfg();
+      c.url = (document.getElementById("syncUrl").value || "").trim();
+      c.token = document.getElementById("syncToken").value || "";
+      c.key = syncKeyName();
+      syncCfgSave(c);
+      box.hidden = true;
+    });
+    on("syncTest", "click", syncDoTest);
+    on("syncPush", "click", function () {
+      syncCfgSave((function () {
+        var c = syncCfg();
+        c.url = (document.getElementById("syncUrl").value || "").trim();
+        c.token = document.getElementById("syncToken").value || "";
+        c.key = syncKeyName();
+        return c;
+      })());
+      syncDoPush(false);
+    });
+    on("syncForce", "click", function () { syncDoPush(true); });
+    on("syncPull", "click", syncDoPull);
+  }
+
   function initVolumes() {
     var box = document.getElementById("volList");
     if (!box) return;
@@ -2414,6 +2570,7 @@
   /* 初始化 */
   bindVolumes();
   bindVolNew();
+  bindSync();
   initVolumes();
   renderBanks();
   renderPlan();

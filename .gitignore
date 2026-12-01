@@ -3,3 +3,8 @@ _backup/
 .DS_Store
 Thumbs.db
 node_modules/
+
+# 云同步：本机数据与口令不进仓库
+cloud/data/
+cloud/sync.db
+cloud/.env

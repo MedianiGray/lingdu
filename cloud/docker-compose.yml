@@ -1,0 +1,16 @@
+services:
+  sync:
+    build: .
+    image: tiku-hub-sync:1.0
+    container_name: tiku-sync
+    restart: unless-stopped
+    environment:
+      # 必设：换成自己的随机串；前端「同步口令」填同一个值
+      SYNC_TOKEN: ${SYNC_TOKEN:?请在 .env 里设置 SYNC_TOKEN}
+      PORT: "8787"
+      MAX_BODY: "16777216"
+    volumes:
+      - ./data:/data
+    ports:
+      # 只给本机 Nginx 反代用时改成 "127.0.0.1:8787:8787"
+      - "8787:8787"
