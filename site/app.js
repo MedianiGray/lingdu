@@ -3157,8 +3157,32 @@
       judgeBlock +
       '<details class="mk-detail"><summary>逐题清单</summary>' + rows + "</details>" +
       '<div class="mk-hist">' + hl + "</div>" +
+      (mkWrongList().length ? '<div class="mk-foot"><button class="btn-line" data-mk="towrong">把答错的 ' +
+        mkWrongList().length + " 题收进错题本</button>" +
+        '<span class="cap">只收答过的错题；未答的不算，也不会把空题记成掌握。</span></div>' : "") +
       '<div class="mk-nav"><button class="btn-line" data-mk="close">关了</button>' +
       '<button class="btn-main" data-mk="restart">再考一次</button></div></div>';
+  }
+
+  function mkWrongList() {
+    return MK.items.filter(function (it) {
+      var pick = MK.picks[it.q.id] || [];
+      if (!pick.length) return false;
+      return it.verdict === "wrong" || it.verdict === "self-wrong";
+    });
+  }
+
+  function mkPushWrong() {
+    var list = mkWrongList(), n = 0;
+    list.forEach(function (it) {
+      var pick = (MK.picks[it.q.id] || []).slice();
+      store.ans[it.q.id] = { p: pick, ok: false, self: !(it.q.a && it.q.a.length) };
+      applySched(it.q, { ok: false });
+      n++;
+    });
+    persist();
+    renderPlan();
+    return n;
   }
 
   function mkBindResult() {
@@ -3203,6 +3227,13 @@
         var done = MK.items.filter(function (x) { return (MK.picks[x.q.id] || []).length > 0; }).length;
         if (done < MK.items.length && !confirm("还有 " + (MK.items.length - done) + " 题没答，确定交卷？")) return;
         mockSubmit(false);
+        return;
+      }
+      if (act === "towrong") {
+        var n = mkPushWrong();
+        el.textContent = "已收进错题本 " + n + " 题";
+        el.disabled = true;
+        el.classList.add("ghost");
         return;
       }
       if (act === "close") { mockClose(); return; }
