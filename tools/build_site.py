@@ -39,8 +39,9 @@ if os.path.exists(cb_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("cloudpub:", len(extra), "题（含答案", cb["stats"]["withAnswer"], "）")
 
-# 省赛题库两卷（云赛道 459 题 / 基础软件 145 题）：各成一库，不与前面几库混 key
-for fn, key, base in (("cloud-prov.json", "cloudprov", 970000), ("base-sw.json", "basesw", 980000)):
+# 省赛题库三卷（云赛道 459 / 基础软件 145 / 网络赛道 1508）：各成一库，不与前面几库混 key
+for fn, key, base in (("cloud-prov.json", "cloudprov", 970000), ("base-sw.json", "basesw", 980000),
+                      ("net-bank.json", "netbank", 990000)):
     bp = os.path.join(ROOT, "data", fn)
     if not os.path.exists(bp):
         continue

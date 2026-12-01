@@ -354,6 +354,7 @@
   }
 
   function caseOf(b) {
+    if (b.key === "netbank") return "D";
     if (b.key === "basesw") return "C";
     if (b.seed || b.key === "cloudpub" || b.key === "cloud" || b.key === "cloudprov") return "B";
     return "A";
@@ -376,7 +377,8 @@
         : (b.key === "cloudpub" ? "公开问卷原文 · 平台没给答案 · 走自判"
           : b.key === "cloudprov" ? "省赛题库 docx · 答案随题给出 · 原卷没写的走自判"
             : b.key === "basesw" ? "基础软件赛道 · 与云赛道分列"
-              : "采集于公开模拟考试页 · 答案同源");
+              : b.key === "netbank" ? "网络赛道 · 数通 DCN 安全方向 · 答案随题给出"
+                : "采集于公开模拟考试页 · 答案同源");
       var bars = "";
       if (b.g + b.y + b.r > 0) {
         var total = b.g + b.y + b.r;
@@ -401,10 +403,10 @@
     var rows = document.getElementById("bankRows");
     if (!rows) return;
     var list = bankList();
-    var gA = [], gB = [], gC = [];
+    var gA = [], gB = [], gC = [], gD = [];
     list.forEach(function (b) {
       var c = caseOf(b);
-      (c === "B" ? gB : c === "C" ? gC : gA).push(b);
+      (c === "B" ? gB : c === "C" ? gC : c === "D" ? gD : gA).push(b);
     });
     var nA = 0, kB = 0;
     gA.forEach(function (b) { nA += b.n; });
@@ -418,7 +420,11 @@
     var headC = gC.length ? ('<tr class="casehdr"><td colspan="5"><b>第三例 · 基础软件赛道</b>' +
       '<span>openEuler / PostgreSQL 方向 ' + gC.reduce(function (a, b) { return a + b.n; }, 0) +
       ' 题 · 与云赛道不是同一条赛道，答案随题给出</span></td></tr>') : "";
-    rows.innerHTML = headA + gA.map(bankRow).join("") + headB + gB.map(bankRow).join("") + headC + gC.map(bankRow).join("");
+    var headD = gD.length ? ('<tr class="casehdr"><td colspan="5"><b>第四例 · 网络赛道</b>' +
+      '<span>数通 DCN 安全方向 ' + gD.reduce(function (a, b) { return a + b.n; }, 0) +
+      ' 题 · 安全 / 无线 / 路由交换，答案随题给出</span></td></tr>') : "";
+    rows.innerHTML = headA + gA.map(bankRow).join("") + headB + gB.map(bankRow).join("") +
+      headC + gC.map(bankRow).join("") + headD + gD.map(bankRow).join("");
     Array.prototype.forEach.call(rows.querySelectorAll("[data-start]"), function (btn) {
       btn.addEventListener("click", function (ev) { ev.stopPropagation(); openDrill(btn.getAttribute("data-start"), "seq"); });
     });
@@ -456,6 +462,12 @@
       var cN = 0, cK = 0;
       list.forEach(function (b) { if (caseOf(b) === "C" && b.n) { cN += b.n; cK++; } });
       ccEl.textContent = cK ? (cK + " 库 · " + cN + " 题") : "0 库";
+    }
+    var cdEl = document.getElementById("mCaseD");
+    if (cdEl) {
+      var dN = 0, dK = 0;
+      list.forEach(function (b) { if (caseOf(b) === "D" && b.n) { dN += b.n; dK++; } });
+      cdEl.textContent = dK ? (dK + " 库 · " + dN + " 题") : "0 库";
     }
     renderExamCard();
     renderMockEntry();
@@ -3380,14 +3392,17 @@
       var aN = 0, aK = 0, bN = 0, bK = 0;
       (DATA.banks ? Object.keys(DATA.banks) : []).forEach(function (k) {
         var b = DATA.banks[k] || {};
-        if (k === "basesw") return;
+        if (k === "basesw" || k === "netbank") return;
         if (k === "cloudpub" || k === "cloudprov" || k === "seed" || k === "cloud") { bN += b.n || 0; bK++; }
         else { aN += b.n || 0; aK++; }
       });
-      var cK0 = 0, cN0 = 0;
-      bankList().forEach(function (b) { if (caseOf(b) === "C" && b.n) { cK0++; cN0 += b.n; } });
-      v.textContent = "三例：第一例 HCIA-AI " + aK + " 库 " + aN + " 题 · 第二例 云赛道 " + bK + " 库 " + bN +
-        " 题 · 第三例 基础软件 " + cK0 + " 库 " + cN0 + " 题";
+      var cK0 = 0, cN0 = 0, dK0 = 0, dN0 = 0;
+      bankList().forEach(function (b) {
+        if (caseOf(b) === "C" && b.n) { cK0++; cN0 += b.n; }
+        if (caseOf(b) === "D" && b.n) { dK0++; dN0 += b.n; }
+      });
+      v.textContent = "四例：第一例 HCIA-AI " + aK + " 库 " + aN + " 题 · 第二例 云赛道 " + bK + " 库 " + bN +
+        " 题 · 第三例 基础软件 " + cK0 + " 库 " + cN0 + " 题 · 第四例 网络 " + dK0 + " 库 " + dN0 + " 题";
     }
   })();
   lmState().then(setAiBadge);
