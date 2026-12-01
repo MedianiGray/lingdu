@@ -588,6 +588,20 @@
   .rc .rj .ok{border-color:var(--ok-border);color:var(--ok-ink);background:var(--ok-soft)}
   .rc .rj .no{border-color:#D8B4A6;color:#7A2C1B;background:#FBF0EC}
   .vcounter{font:500 12px/1.5 var(--mono);color:var(--mute);margin-bottom:12px}
+  .vform{display:grid;gap:10px}
+  .vform .fl{font:500 12px/1.6 var(--mono);color:var(--mute);letter-spacing:.04em}
+  .vform input,.vform select,.vform textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);
+    border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  .vform textarea{min-height:220px;resize:vertical;line-height:1.7;font-size:13.5px}
+  .vform .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .vmsg{margin-top:4px;font-size:13px;line-height:1.7;color:var(--sub)}
+  .vmsg.warn{color:#7A2C1B}
+  .vol-row .vact .del{border-color:#D8B4A6;color:#7A2C1B}
+  .volmix{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:var(--brand-soft);border:1px solid var(--ok-border);border-radius:10px;padding:11px 16px;
+    font-size:13.5px;color:var(--ok-ink)}
+  .volmix b{font:600 15px/1 var(--mono);margin-right:2px}
+  .volmix button:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -724,10 +738,38 @@
       <div class="vol-list" id="volList"><div class="vnote">正在读取卷册索引…</div></div>
       <div class="lib-foot">
         <span>结构不同就分型收纳：新增一种结构只需加一个 kind，已有的卷不受影响。</span>
-        <span><span class="mono" id="volFoot">data/knowledge</span></span>
+        <span><a href="#" id="volNewBtn">新建一卷</a> · <span class="mono" id="volFoot">data/knowledge</span></span>
       </div>
     </div>
   </section>
+
+  <div class="overlay" id="volNew" hidden>
+    <div class="ovcard" style="max-width:720px">
+      <div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <b style="font-size:16px">新建知识卷</b>
+        <button class="btn-line" id="volNewX">关闭</button>
+      </div>
+      <div class="vform">
+        <div><div class="fl">卷名</div><input id="volNewTitle" placeholder="例如：中华人民共和国史 大事记"></div>
+        <div><div class="fl">分型</div>
+          <select id="volNewKind">
+            <option value="auto">自动判断（看有没有编号条目）</option>
+            <option value="points">条目型：1. 2. 3. 编号条目，按章节归组</option>
+            <option value="corpus">长文型：纯段落，按段切分</option>
+          </select>
+        </div>
+        <div><div class="fl">原文</div>
+          <textarea id="volNewBody" placeholder="把材料原样粘进来。带「1.」「2.」编号的行按条目归组，编号从 1 重新起算的短行判为章标题；没有编号的按段切分。"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn-line" id="volNewPreview">预览分型</button>
+          <button class="btn-main" id="volNewSave" disabled>存成本机卷</button>
+          <span class="cap">只存在这台设备，不进仓库</span>
+        </div>
+        <div class="vmsg" id="volNewMsg">先粘贴，再点「预览分型」。</div>
+      </div>
+    </div>
+  </div>
 
   <section class="sec" id="import">
     <div class="wrap">
@@ -2599,6 +2641,7 @@
   /* ---------- 知识卷：分型收纳 + 逐条记忆 ---------- */
   var VOL_KEY = "tikuHub.vol.v1";
   var VOL = { idx: null, vol: null, mode: "read", units: [], i: 0, sel: -1, level: 2 };
+  var MIX = { units: [], vols: [] };
   var BOX_GAP = [0, 1, 3, 7, 21];
 
   function esc(s) {
@@ -2617,9 +2660,10 @@
   }
   function volTotal(v) {
     var st = v.stats || {};
+    if (typeof st.recall === "number") return st.recall;
     return (st.items || 0) + (st.paras || 0);
   }
-  function volStat(vid) {
+  function volStat(vid, total) {
     var st = volStore(), done = 0, mast = 0, due = 0, now = Date.now();
     Object.keys(st).forEach(function (k) {
       if (k.indexOf(vid + ":") !== 0) return;
@@ -2628,29 +2672,243 @@
       if ((r.b || 0) >= 3) mast++;
       if ((r.next || 0) <= now) due++;
     });
+    if (total) due += Math.max(0, total - done);
     return { done: done, mast: mast, due: due };
+  }
+
+  /* ---------- 自建卷：粘贴即分型，存本机 ---------- */
+  var LOCAL_VOL_KEY = "tikuHub.volLocal.v1";
+  var LOCAL_DRAFT = { vol: null };
+
+  function localVols() {
+    try {
+      var a = JSON.parse(localStorage.getItem(LOCAL_VOL_KEY) || "[]");
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function localVolSave(a) {
+    try { localStorage.setItem(LOCAL_VOL_KEY, JSON.stringify(a)); return true; }
+    catch (e) { return false; }
+  }
+  function allVols() {
+    var built = (VOL.idx && VOL.idx.volumes) || [];
+    return built.concat(localVols());
+  }
+
+  function parseVolText(raw, title, pref) {
+    var lines = String(raw || "").split(/\r?\n/).map(function (t) {
+      return t.replace(/\u3000/g, " ").trim();
+    }).filter(function (t) { return t; });
+    if (!lines.length) return null;
+
+    var numbered = lines.filter(function (l) { return /^\d{1,3}\s*[.．、]/.test(l); }).length;
+    var ratio = numbered / lines.length;
+    var kind = (pref && pref !== "auto") ? pref
+      : ((numbered >= 3 && ratio >= 0.3) ? "points" : "corpus");
+
+    var vol = {
+      schema: "tkh.volume/1",
+      id: "local-" + Date.now().toString(36),
+      kind: kind,
+      kindLabel: kind === "points" ? "条目型 · 逐条记忆" : "长文型 · 分段诵读",
+      title: title || "未命名知识卷",
+      local: true,
+      ingestedAt: new Date().toISOString().slice(0, 10),
+      origin: { file: "本地粘贴", sha: "" }
+    };
+
+    if (kind === "corpus") {
+      vol.articles = [{
+        id: "a1", title: vol.title, when: "", src: "paste",
+        paras: lines, chars: lines.join("").length
+      }];
+      vol.stats = {
+        articles: 1, paras: lines.length,
+        recall: lines.filter(function (p) { return p.length >= 18; }).length,
+        chars: vol.articles[0].chars
+      };
+      return vol;
+    }
+
+    // points：编号从 1 重新起算的短行判为章标题；接续编号的短行只作小标题
+    var sections = [], cur = null, item = null, sub = null, pending = null;
+    function openSec(t) {
+      cur = { id: "s" + (sections.length + 1), title: t, items: [] };
+      sections.push(cur);
+      sub = null;
+    }
+    lines.forEach(function (line) {
+      var m = line.match(/^\d{1,3}\s*[.．、]\s*(.*)$/);
+      if (m) {
+        var n = parseInt(m[1].length ? (/^\d{1,3}/.exec(line) || [""])[0] : "0", 10);
+        n = parseInt((/^\d{1,3}/.exec(line) || ["0"])[0], 10);
+        if (pending) {
+          if (n === 1) openSec(pending);
+          else {
+            if (!cur) openSec("正文");
+            sub = { sub: pending, paras: [] };
+            cur.items.push(sub);
+          }
+          pending = null;
+        }
+        if (!cur) openSec("正文");
+        item = { id: cur.id + "-" + (/^\d{1,3}/.exec(line) || [""])[0], n: (/^\d{1,3}/.exec(line) || [""])[0], text: m[1].trim() };
+        cur.items.push(item);
+        return;
+      }
+      var isTitle = line.length <= 34 && !/^[（(]\s*\d{1,2}\s*[)）]/.test(line) &&
+        !/[。；：）)”?;]$/.test(line);
+      if (isTitle) {
+        if (pending) {
+          if (!cur) openSec("正文");
+          sub = { sub: pending, paras: [] };
+          cur.items.push(sub);
+        }
+        pending = line;
+        item = null; sub = null;
+        return;
+      }
+      var anchor = item || sub;
+      if (anchor) {
+        var key = ("n" in anchor) ? "detail" : "paras";
+        anchor[key] = anchor[key] || [];
+        anchor[key].push(line);
+      } else if (cur && cur.items.length) {
+        var last = cur.items[cur.items.length - 1];
+        var k2 = ("n" in last) ? "detail" : "paras";
+        last[k2] = last[k2] || [];
+        last[k2].push(line);
+      }
+    });
+    if (pending) {
+      if (!cur) openSec("正文");
+      cur.items.push({ sub: pending, paras: [] });
+    }
+
+    var items = 0, chars = 0, subs = 0;
+    sections.forEach(function (sec) {
+      sec.items.forEach(function (i) {
+        if ("sub" in i) { subs++; chars += i.sub.length + (i.paras || []).join("").length; }
+        else { items++; chars += i.text.length + (i.detail || []).join("").length; }
+      });
+    });
+    vol.sections = sections;
+    vol.stats = { sections: sections.length, items: items, recall: items, subs: subs, chars: chars };
+    return vol;
+  }
+
+  function volMeta(v) {
+    return {
+      id: v.id, title: v.title, kind: v.kind, kindLabel: v.kindLabel,
+      stats: v.stats, ingestedAt: v.ingestedAt, origin: v.origin,
+      file: v.local ? "" : (v.id + ".json"), local: !!v.local
+    };
+  }
+
+  function renderVolNewMsg(text, warn) {
+    var el = document.getElementById("volNewMsg");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "vmsg" + (warn ? " warn" : "");
+  }
+
+  function bindVolNew() {
+    var btn = document.getElementById("volNewBtn");
+    var box = document.getElementById("volNew");
+    if (!btn || !box) return;
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      box.hidden = false;
+      document.getElementById("volNewTitle").focus();
+    });
+    on("volNewX", "click", function () { box.hidden = true; });
+    on("volNewPreview", "click", function () {
+      var raw = document.getElementById("volNewBody").value;
+      var title = (document.getElementById("volNewTitle").value || "").trim();
+      var pref = document.getElementById("volNewKind").value;
+      var vol = parseVolText(raw, title || "未命名知识卷", pref);
+      if (!vol) { renderVolNewMsg("原文是空的，粘点东西进来。", true); return; }
+      LOCAL_DRAFT.vol = vol;
+      document.getElementById("volNewSave").disabled = false;
+      var dims = vol.kind === "points"
+        ? vol.stats.sections + " 章 / " + vol.stats.items + " 条" + (vol.stats.subs ? " / " + vol.stats.subs + " 个小标题" : "")
+        : vol.stats.articles + " 篇 / " + vol.stats.paras + " 段";
+      renderVolNewMsg("判为「" + vol.kindLabel + "」：" + dims + " · " + vol.stats.chars + " 字。看着对就存。");
+    });
+    on("volNewSave", "click", function () {
+      var vol = LOCAL_DRAFT.vol;
+      if (!vol) return;
+      var list = localVols();
+      list.push(vol);
+      if (!localVolSave(list)) {
+        renderVolNewMsg("这台设备的 localStorage 装不下了（上限约 5MB）。这卷 " +
+          Math.round(JSON.stringify(vol).length / 1024) + "KB，删旧卷或拆小再存。", true);
+        return;
+      }
+      document.getElementById("volNewBody").value = "";
+      document.getElementById("volNewTitle").value = "";
+      document.getElementById("volNewSave").disabled = true;
+      LOCAL_DRAFT.vol = null;
+      box.hidden = true;
+      renderVolList();
+    });
+  }
+
+  function startMixReview() {
+    var built = (VOL.idx && VOL.idx.volumes) || [];
+    var jobs = built.map(function (m) {
+      return volFetch("data/knowledge/" + m.file).catch(function () { return null; });
+    });
+    Promise.all(jobs).then(function (vs) {
+      var vols = vs.filter(Boolean).concat(localVols());
+      var units = [];
+      vols.forEach(function (v) {
+        buildUnits(v).forEach(function (u) {
+          if (u.sep || u.nav) return;
+          u.vid = v.id;
+          u.vname = v.title;
+          units.push(u);
+        });
+      });
+      MIX.units = units;
+      MIX.vols = vols;
+      VOL.vol = { id: "mix", title: "跨卷复习", kind: "mix", stats: {} };
+      VOL.units = [];
+      VOL.mode = "mix";
+      VOL.i = 0;
+      showVolStage();
+    });
   }
 
   function initVolumes() {
     var box = document.getElementById("volList");
     if (!box) return;
     volFetch("data/knowledge/index.json").then(function (idx) {
-      VOL.idx = idx; renderVolList();
+      VOL.idx = idx;
+      renderVolList();
     }).catch(function () {
-      box.innerHTML = '<div class="vnote">卷册索引读不到。' +
-        (location.protocol === "file:"
-          ? "直接双击打开 HTML 时，浏览器禁止读取本地 JSON；请用 HTTP 方式打开，或部署到 Pages。"
-          : "检查 data/knowledge/index.json 是否随站点一起发布。") + '</div>';
+      VOL.idx = { volumes: [], updated: "" };
+      renderVolList();
+      var tip = document.createElement("div");
+      tip.className = "vnote";
+      tip.textContent = "内置卷索引读不到。" + (location.protocol === "file:"
+        ? "直接双击打开 HTML 时，浏览器禁止读取本地 JSON；请用 HTTP 方式打开。"
+        : "检查 data/knowledge/index.json 是否随站点发布。") + "本机自建的卷照常可用。";
+      box.appendChild(tip);
     });
   }
 
   function renderVolList() {
     var box = document.getElementById("volList");
-    if (!box || !VOL.idx) return;
-    var vols = VOL.idx.volumes || [];
+    if (!box) return;
+    var vols = allVols();
     if (!vols.length) { box.innerHTML = '<div class="vnote">还没有卷。</div>'; return; }
-    box.innerHTML = vols.map(function (v) {
-      var total = volTotal(v), s = volStat(v.id);
+    var dueAll = 0;
+    vols.forEach(function (v) { dueAll += volStat(v.id, volTotal(v)).due; });
+    var mixBar = '<div class="volmix"><div><b>' + dueAll + '</b> 条今天到期（' + vols.length + ' 卷合计）</div>' +
+      '<button class="btn-line" data-mix="1"' + (dueAll ? '' : ' disabled') + '>跨卷复习</button></div>';
+    box.innerHTML = mixBar + vols.map(function (v) {
+      var total = volTotal(v), s = volStat(v.id, total);
       var pct = total ? Math.round(s.done / total * 100) : 0;
       var dims = v.kind === "points"
         ? v.stats.sections + " 章 / " + v.stats.items + " 条"
@@ -2661,11 +2919,14 @@
         '<div class="vsub">' + esc(v.kindLabel) + ' · ' + dims + ' · ' + (v.stats.chars || 0) + ' 字 · 录入 ' + esc(v.ingestedAt || "—") + '</div>' +
         '<div class="vbar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="vsub">已过 ' + s.done + ' / ' + total + ' · 掌握 ' + s.mast + ' · 今日到期 ' + s.due + '</div></div>' +
-        '<div class="vact"><button class="btn-line" data-vol="' + esc(v.id) + '">打开</button></div>' +
+        '<div class="vact">' + (v.local ? '<button class="btn-line del" data-delvol="' + esc(v.id) + '">删</button>' : '') +
+        '<button class="btn-line" data-vol="' + esc(v.id) + '">打开</button></div>' +
         '</div>';
     }).join("");
     var foot = document.getElementById("volFoot");
     if (foot) foot.textContent = "data/knowledge · " + vols.length + " 卷 · " + (VOL.idx.updated || "");
+    var lb = document.getElementById("volNewBtn");
+    if (lb && !VOL.idx) lb.textContent = "新建一卷";
   }
 
   function buildUnits(vol) {
@@ -2694,10 +2955,14 @@
   }
 
   function openVol(id) {
-    var meta = ((VOL.idx && VOL.idx.volumes) || []).filter(function (v) { return v.id === id; })[0];
+    var meta = allVols().filter(function (v) { return v.id === id; })[0];
     if (!meta) return;
     if (VOL.vol && VOL.vol.id === id) { showVolStage(); return; }
-    volFetch("data/knowledge/" + meta.file).then(function (vol) {
+    var load = meta.local
+      ? Promise.resolve(localVols().filter(function (v) { return v.id === id; })[0])
+      : volFetch("data/knowledge/" + meta.file);
+    load.then(function (vol) {
+      if (!vol) throw new Error("本机卷已不存在");
       VOL.vol = vol;
       VOL.units = buildUnits(vol);
       VOL.i = 0; VOL.sel = 0; VOL.mode = "read";
@@ -2720,9 +2985,19 @@
 
   function renderVolAll() {
     if (!VOL.vol) return;
+    if (VOL.mode === "mix") {
+      document.getElementById("volName").textContent = "跨卷复习";
+      document.getElementById("volProg").textContent = "到期 " + unitsForRecall().length + " 条 / 共 " + MIX.units.length + " 条";
+      Array.prototype.forEach.call(document.querySelectorAll("#volModes .chip"), function (c) {
+        c.classList.remove("on");
+      });
+      document.getElementById("volSide").innerHTML = '<div class="lvlab">涉及 ' + MIX.vols.length + ' 卷</div>';
+      renderVolRecall();
+      return;
+    }
     document.getElementById("volName").textContent = VOL.vol.title;
-    var s = volStat(VOL.vol.id);
     var total = VOL.units.filter(function (u) { return !u.sep && !u.nav; }).length;
+    var s = volStat(VOL.vol.id, total);
     document.getElementById("volProg").textContent = "过 " + s.done + " / " + total + " · 掌握 " + s.mast;
     Array.prototype.forEach.call(document.querySelectorAll("#volModes .chip"), function (c) {
       c.classList.toggle("on", c.getAttribute("data-vm") === VOL.mode);
@@ -2781,6 +3056,13 @@
   }
 
   function unitsForRecall() {
+    if (VOL.mode === "mix") {
+      var now0 = Date.now(), st0 = volStore();
+      return MIX.units.filter(function (u) {
+        var r = st0[u.vid + ":" + u.uid];
+        return !r || (r.next || 0) <= now0;
+      });
+    }
     var list = VOL.units.filter(function (u) { return !u.sep && !u.nav; });
     if (VOL.mode === "due") {
       var st = volStore(), now = Date.now(), vid = VOL.vol.id;
@@ -2824,8 +3106,10 @@
     if (VOL.i < 0 || VOL.i >= list.length) VOL.i = 0;
     var u = list[VOL.i], c = clozeParts(u.text, VOL.level);
     var rec = volStore()[VOL.vol.id + ":" + u.uid] || {};
-    var bar = (VOL.mode === "due" ? "今日到期 " : "") + (VOL.i + 1) + " / " + list.length +
-      " · " + esc(u.sec) + (u.n ? " · 第 " + esc(u.n) + " 条" : "") +
+    var bar = (VOL.mode === "mix" ? "跨卷到期 " : (VOL.mode === "due" ? "今日到期 " : "")) +
+      (VOL.i + 1) + " / " + list.length +
+      " · " + (u.vname ? esc(u.vname) + " · " : "") + esc(u.sec) +
+      (u.n ? " · 第 " + esc(u.n) + " 条" : "") +
       (rec.b ? " · 已过 " + rec.b + " 档" : "");
     var out = '<div class="volmain-in"><div class="vcounter">' + bar + '</div>' +
       '<div class="rc"><div class="rl">先看线索，点开色块对答案</div>' +
@@ -2845,7 +3129,7 @@
     var list = unitsForRecall();
     var u = list[VOL.i];
     if (!u) return;
-    var key = VOL.vol.id + ":" + u.uid, all = volStore(), r = all[key] || { b: 0, h: 0, m: 0 };
+    var key = (u.vid || VOL.vol.id) + ":" + u.uid, all = volStore(), r = all[key] || { b: 0, h: 0, m: 0 };
     if (grade === "ok") { r.b = Math.min(4, (r.b || 0) + 1); r.h = (r.h || 0) + 1; }
     else if (grade === "no") { r.b = 0; r.m = (r.m || 0) + 1; }
     else { r.m = (r.m || 0) + 1; }
@@ -2859,6 +3143,16 @@
   function bindVolumes() {
     var list = document.getElementById("volList");
     if (list) list.addEventListener("click", function (e) {
+      if (e.target.closest("[data-mix]")) { startMixReview(); return; }
+      var d = e.target.closest("[data-delvol]");
+      if (d) {
+        var did = d.getAttribute("data-delvol");
+        if (!confirm("删掉这卷？只删本机这一份，站内内置卷不受影响。")) return;
+        localVolSave(localVols().filter(function (v) { return v.id !== did; }));
+        if (VOL.vol && VOL.vol.id === did) { VOL.vol = null; }
+        renderVolList();
+        return;
+      }
       var b = e.target.closest("[data-vol]");
       if (b) openVol(b.getAttribute("data-vol"));
     });
@@ -3266,6 +3560,7 @@
 
   /* 初始化 */
   bindVolumes();
+  bindVolNew();
   initVolumes();
   renderBanks();
   renderPlan();

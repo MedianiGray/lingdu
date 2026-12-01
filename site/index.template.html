@@ -588,6 +588,20 @@
   .rc .rj .ok{border-color:var(--ok-border);color:var(--ok-ink);background:var(--ok-soft)}
   .rc .rj .no{border-color:#D8B4A6;color:#7A2C1B;background:#FBF0EC}
   .vcounter{font:500 12px/1.5 var(--mono);color:var(--mute);margin-bottom:12px}
+  .vform{display:grid;gap:10px}
+  .vform .fl{font:500 12px/1.6 var(--mono);color:var(--mute);letter-spacing:.04em}
+  .vform input,.vform select,.vform textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);
+    border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  .vform textarea{min-height:220px;resize:vertical;line-height:1.7;font-size:13.5px}
+  .vform .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .vmsg{margin-top:4px;font-size:13px;line-height:1.7;color:var(--sub)}
+  .vmsg.warn{color:#7A2C1B}
+  .vol-row .vact .del{border-color:#D8B4A6;color:#7A2C1B}
+  .volmix{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:var(--brand-soft);border:1px solid var(--ok-border);border-radius:10px;padding:11px 16px;
+    font-size:13.5px;color:var(--ok-ink)}
+  .volmix b{font:600 15px/1 var(--mono);margin-right:2px}
+  .volmix button:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -724,10 +738,38 @@
       <div class="vol-list" id="volList"><div class="vnote">正在读取卷册索引…</div></div>
       <div class="lib-foot">
         <span>结构不同就分型收纳：新增一种结构只需加一个 kind，已有的卷不受影响。</span>
-        <span><span class="mono" id="volFoot">data/knowledge</span></span>
+        <span><a href="#" id="volNewBtn">新建一卷</a> · <span class="mono" id="volFoot">data/knowledge</span></span>
       </div>
     </div>
   </section>
+
+  <div class="overlay" id="volNew" hidden>
+    <div class="ovcard" style="max-width:720px">
+      <div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <b style="font-size:16px">新建知识卷</b>
+        <button class="btn-line" id="volNewX">关闭</button>
+      </div>
+      <div class="vform">
+        <div><div class="fl">卷名</div><input id="volNewTitle" placeholder="例如：中华人民共和国史 大事记"></div>
+        <div><div class="fl">分型</div>
+          <select id="volNewKind">
+            <option value="auto">自动判断（看有没有编号条目）</option>
+            <option value="points">条目型：1. 2. 3. 编号条目，按章节归组</option>
+            <option value="corpus">长文型：纯段落，按段切分</option>
+          </select>
+        </div>
+        <div><div class="fl">原文</div>
+          <textarea id="volNewBody" placeholder="把材料原样粘进来。带「1.」「2.」编号的行按条目归组，编号从 1 重新起算的短行判为章标题；没有编号的按段切分。"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn-line" id="volNewPreview">预览分型</button>
+          <button class="btn-main" id="volNewSave" disabled>存成本机卷</button>
+          <span class="cap">只存在这台设备，不进仓库</span>
+        </div>
+        <div class="vmsg" id="volNewMsg">先粘贴，再点「预览分型」。</div>
+      </div>
+    </div>
+  </div>
 
   <section class="sec" id="import">
     <div class="wrap">

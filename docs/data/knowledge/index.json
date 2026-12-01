@@ -9,6 +9,7 @@
    "stats": {
     "sections": 11,
     "items": 123,
+    "recall": 123,
     "subs": 18,
     "chars": 12493
    },
@@ -18,7 +19,7 @@
     "sha": "273af77e54"
    },
    "file": "hist-gangyao.json",
-   "bytes": 48553
+   "bytes": 48570
   },
   {
    "id": "mao-articles",
@@ -28,6 +29,7 @@
    "stats": {
     "articles": 6,
     "paras": 233,
+    "recall": 181,
     "chars": 35883
    },
    "ingestedAt": "2026-12-01",
@@ -36,7 +38,7 @@
     "sha": "3606e49bea"
    },
    "file": "mao-articles.json",
-   "bytes": 110468
+   "bytes": 110485
   }
  ],
  "updated": "2026-12-01"

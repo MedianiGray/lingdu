@@ -149,6 +149,7 @@ def build_points(lines, meta):
         "stats": {
             "sections": len([s for s in sections if s["items"] or s.get("preface") or s.get("notes")]),
             "items": items,
+            "recall": items,
             "subs": sum(1 for s in sections for i in s["items"] if "sub" in i),
             "chars": sum(len(i.get("text", "")) + sum(len(x) for x in i.get("detail", []))
                          + sum(len(x) for x in i.get("paras", []))
@@ -185,6 +186,7 @@ def build_corpus(articles, meta):
         "stats": {
             "articles": len(arts),
             "paras": sum(len(a["paras"]) for a in arts),
+            "recall": sum(1 for a in arts for p in a["paras"] if len(p) >= 18),
             "chars": sum(a["chars"] for a in arts),
         },
     }
