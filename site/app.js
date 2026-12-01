@@ -469,6 +469,23 @@
       list.forEach(function (b) { if (caseOf(b) === "D" && b.n) { dN += b.n; dK++; } });
       cdEl.textContent = dK ? (dK + " 库 · " + dN + " 题") : "0 库";
     }
+    var csEl = document.getElementById("collectStat");
+    if (csEl) {
+      var total = Q.length;
+      var fills = Q.filter(isFill).length;
+      var selfN = Q.filter(noKey).length;
+      var autoN = total - selfN;
+      var pct = total ? Math.round(autoN / total * 100) : 0;
+      var cell = function (t, v, d) {
+        return '<div class="cs-cell"><div class="t">' + t + '</div><div class="v">' + v +
+          '</div>' + (d ? '<div class="d">' + d + "</div>" : "") + "</div>";
+      };
+      csEl.innerHTML =
+        cell("收集总题数", total, "四例合计，全部可进入做题台") +
+        cell("带参考答案 · 自动判", autoN, "含填空 " + fills + " 题，作答即红绿评分") +
+        cell("平台未给答案 · 自判", selfN, "公开问卷原文，不编答案") +
+        cell("参考答案覆盖率", pct + "%", "提交后自动判分，与平台评分同口径");
+    }
     renderExamCard();
     renderMockEntry();
     renderMapEntry();
@@ -588,6 +605,9 @@
     }
     var markBtn = document.getElementById("markBtn");
     markBtn.textContent = store.mark.indexOf(q.id) > -1 ? "已标记 ×" : "标记本题";
+    var peekBox = document.getElementById("ansPeekBox"), peekBtn = document.getElementById("ansPeek");
+    if (peekBox) { peekBox.hidden = true; peekBox.innerHTML = ""; }
+    if (peekBtn) peekBtn.textContent = "查看参考答案";
     document.getElementById("submitBtn").textContent = S.recite ? "速记模式 · 直接看答案"
       : (showRec ? "已提交" : (isFill(q) ? "提交并对照答案" : (noKey(q) ? "提交并自判" : (redo ? "提交复述" : "提交答案"))));
     document.getElementById("submitBtn").disabled = S.recite || showRec;
@@ -597,6 +617,31 @@
     else if (showRec) renderFb(q, rec);
     else fb.hidden = true;
   }
+
+  (function bindAnsPeek() {
+    var btn = document.getElementById("ansPeek"), box = document.getElementById("ansPeekBox");
+    if (!btn || !box) return;
+    btn.addEventListener("click", function () {
+      var q = S.items[S.i];
+      if (!q) return;
+      if (!box.hidden) {
+        box.hidden = true; btn.textContent = "查看参考答案"; return;
+      }
+      if (isFill(q)) {
+        box.className = "anspeek";
+        box.innerHTML = '<span class="ap-lab">参考答案</span><b>' + esc(q.af || "原卷没写") + "</b>";
+      } else if (noKey(q)) {
+        box.className = "anspeek nokey";
+        box.innerHTML = '<span class="ap-lab">本题平台未给答案</span>提交后走自判：你自己判对 / 判错，结果进绿档或错题，不替它编答案。';
+      } else {
+        box.className = "anspeek";
+        box.innerHTML = '<span class="ap-lab">参考答案</span><b>' + esc(fmtAns(q)) +
+          "</b><span class=\"ap-txt\">" + esc(ansText(q)) + "</span>";
+      }
+      box.hidden = false;
+      btn.textContent = "收起参考答案";
+    });
+  })();
 
   function renderSelfJudge(q) {
     var fb = document.getElementById("fb");

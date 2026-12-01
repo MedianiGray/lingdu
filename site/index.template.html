@@ -94,6 +94,16 @@
 
   /* library table */
   .lib{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .collect-stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  .cs-cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .cs-cell .t{font-size:12px;color:var(--mute);margin-bottom:6px}
+  .cs-cell .v{font-size:22px;font-weight:650;letter-spacing:-.02em}
+  .cs-cell .d{font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+  @media (max-width:680px){
+    .collect-stat{grid-template-columns:repeat(2,1fr);gap:10px}
+    .cs-cell{padding:12px 13px;border-radius:10px}
+    .cs-cell .v{font-size:19px}
+  }
   table{width:100%;border-collapse:collapse}
   th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line-2);vertical-align:middle}
   th{font-weight:500;font-size:12px;color:var(--mute);background:#FCFCFA;letter-spacing:.02em}
@@ -309,6 +319,13 @@
   .verdict.ok{color:var(--g)} .verdict.no{color:var(--r)}
   .ansbox{border:1px solid var(--solid);background:var(--solid);color:#fff;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.6;margin-bottom:10px}
   .ansbox b{color:#fff;font-size:18px;letter-spacing:.02em}
+  .anspeek{border:1px solid var(--ok-border);background:var(--ok-soft);color:var(--ok-ink);
+    border-radius:10px;padding:12px 15px;font-size:14px;line-height:1.7;margin:12px 0 2px}
+  .anspeek .ap-lab{font-family:var(--mono);font-size:11px;letter-spacing:.04em;display:block;
+    margin-bottom:5px;color:var(--mute)}
+  .anspeek b{font-size:16px;letter-spacing:.02em}
+  .anspeek .ap-txt{display:block;margin-top:4px;color:var(--sub);font-size:13.5px}
+  .anspeek.nokey{background:var(--line-2);border-color:var(--line);color:var(--sub)}
   .fb-brief{margin:0 0 8px;font-size:13.5px;color:var(--sub);line-height:1.7}
   .fb-brief .lab{color:var(--mute);font-size:12px;margin-right:6px}
   .fb-more{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
@@ -1042,6 +1059,7 @@
           <span class="cap" id="pNote">到期优先 → 新题 → 薄弱知识点</span>
         </div>
       </div>
+      <div class="collect-stat" id="collectStat"></div>
       <div class="lib">
         <table>
           <thead>
@@ -1550,8 +1568,10 @@
             <button class="btn-main" id="submitBtn">提交答案</button>
             <button class="btn-line" id="ghostBtn">遮题回忆</button>
             <span class="sp"></span>
+            <button class="linkbtn" id="ansPeek">查看参考答案</button>
             <button class="linkbtn" id="markBtn">标记本题</button>
           </div>
+          <div class="anspeek" id="ansPeekBox" hidden></div>
           <div class="fb" id="fb" hidden></div>
         </div>
         <div class="qnav">

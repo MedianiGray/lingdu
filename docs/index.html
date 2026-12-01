@@ -94,6 +94,16 @@
 
   /* library table */
   .lib{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .collect-stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  .cs-cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .cs-cell .t{font-size:12px;color:var(--mute);margin-bottom:6px}
+  .cs-cell .v{font-size:22px;font-weight:650;letter-spacing:-.02em}
+  .cs-cell .d{font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+  @media (max-width:680px){
+    .collect-stat{grid-template-columns:repeat(2,1fr);gap:10px}
+    .cs-cell{padding:12px 13px;border-radius:10px}
+    .cs-cell .v{font-size:19px}
+  }
   table{width:100%;border-collapse:collapse}
   th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line-2);vertical-align:middle}
   th{font-weight:500;font-size:12px;color:var(--mute);background:#FCFCFA;letter-spacing:.02em}
@@ -309,6 +319,13 @@
   .verdict.ok{color:var(--g)} .verdict.no{color:var(--r)}
   .ansbox{border:1px solid var(--solid);background:var(--solid);color:#fff;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.6;margin-bottom:10px}
   .ansbox b{color:#fff;font-size:18px;letter-spacing:.02em}
+  .anspeek{border:1px solid var(--ok-border);background:var(--ok-soft);color:var(--ok-ink);
+    border-radius:10px;padding:12px 15px;font-size:14px;line-height:1.7;margin:12px 0 2px}
+  .anspeek .ap-lab{font-family:var(--mono);font-size:11px;letter-spacing:.04em;display:block;
+    margin-bottom:5px;color:var(--mute)}
+  .anspeek b{font-size:16px;letter-spacing:.02em}
+  .anspeek .ap-txt{display:block;margin-top:4px;color:var(--sub);font-size:13.5px}
+  .anspeek.nokey{background:var(--line-2);border-color:var(--line);color:var(--sub)}
   .fb-brief{margin:0 0 8px;font-size:13.5px;color:var(--sub);line-height:1.7}
   .fb-brief .lab{color:var(--mute);font-size:12px;margin-right:6px}
   .fb-more{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
@@ -1042,6 +1059,7 @@
           <span class="cap" id="pNote">到期优先 → 新题 → 薄弱知识点</span>
         </div>
       </div>
+      <div class="collect-stat" id="collectStat"></div>
       <div class="lib">
         <table>
           <thead>
@@ -1550,8 +1568,10 @@
             <button class="btn-main" id="submitBtn">提交答案</button>
             <button class="btn-line" id="ghostBtn">遮题回忆</button>
             <span class="sp"></span>
+            <button class="linkbtn" id="ansPeek">查看参考答案</button>
             <button class="linkbtn" id="markBtn">标记本题</button>
           </div>
+          <div class="anspeek" id="ansPeekBox" hidden></div>
           <div class="fb" id="fb" hidden></div>
         </div>
         <div class="qnav">
@@ -2096,6 +2116,23 @@
       list.forEach(function (b) { if (caseOf(b) === "D" && b.n) { dN += b.n; dK++; } });
       cdEl.textContent = dK ? (dK + " 库 · " + dN + " 题") : "0 库";
     }
+    var csEl = document.getElementById("collectStat");
+    if (csEl) {
+      var total = Q.length;
+      var fills = Q.filter(isFill).length;
+      var selfN = Q.filter(noKey).length;
+      var autoN = total - selfN;
+      var pct = total ? Math.round(autoN / total * 100) : 0;
+      var cell = function (t, v, d) {
+        return '<div class="cs-cell"><div class="t">' + t + '</div><div class="v">' + v +
+          '</div>' + (d ? '<div class="d">' + d + "</div>" : "") + "</div>";
+      };
+      csEl.innerHTML =
+        cell("收集总题数", total, "四例合计，全部可进入做题台") +
+        cell("带参考答案 · 自动判", autoN, "含填空 " + fills + " 题，作答即红绿评分") +
+        cell("平台未给答案 · 自判", selfN, "公开问卷原文，不编答案") +
+        cell("参考答案覆盖率", pct + "%", "提交后自动判分，与平台评分同口径");
+    }
     renderExamCard();
     renderMockEntry();
     renderMapEntry();
@@ -2215,6 +2252,9 @@
     }
     var markBtn = document.getElementById("markBtn");
     markBtn.textContent = store.mark.indexOf(q.id) > -1 ? "已标记 ×" : "标记本题";
+    var peekBox = document.getElementById("ansPeekBox"), peekBtn = document.getElementById("ansPeek");
+    if (peekBox) { peekBox.hidden = true; peekBox.innerHTML = ""; }
+    if (peekBtn) peekBtn.textContent = "查看参考答案";
     document.getElementById("submitBtn").textContent = S.recite ? "速记模式 · 直接看答案"
       : (showRec ? "已提交" : (isFill(q) ? "提交并对照答案" : (noKey(q) ? "提交并自判" : (redo ? "提交复述" : "提交答案"))));
     document.getElementById("submitBtn").disabled = S.recite || showRec;
@@ -2224,6 +2264,31 @@
     else if (showRec) renderFb(q, rec);
     else fb.hidden = true;
   }
+
+  (function bindAnsPeek() {
+    var btn = document.getElementById("ansPeek"), box = document.getElementById("ansPeekBox");
+    if (!btn || !box) return;
+    btn.addEventListener("click", function () {
+      var q = S.items[S.i];
+      if (!q) return;
+      if (!box.hidden) {
+        box.hidden = true; btn.textContent = "查看参考答案"; return;
+      }
+      if (isFill(q)) {
+        box.className = "anspeek";
+        box.innerHTML = '<span class="ap-lab">参考答案</span><b>' + esc(q.af || "原卷没写") + "</b>";
+      } else if (noKey(q)) {
+        box.className = "anspeek nokey";
+        box.innerHTML = '<span class="ap-lab">本题平台未给答案</span>提交后走自判：你自己判对 / 判错，结果进绿档或错题，不替它编答案。';
+      } else {
+        box.className = "anspeek";
+        box.innerHTML = '<span class="ap-lab">参考答案</span><b>' + esc(fmtAns(q)) +
+          "</b><span class=\"ap-txt\">" + esc(ansText(q)) + "</span>";
+      }
+      box.hidden = false;
+      btn.textContent = "收起参考答案";
+    });
+  })();
 
   function renderSelfJudge(q) {
     var fb = document.getElementById("fb");
