@@ -3017,7 +3017,6 @@
     refreshReading();
   });
   on("paperBtn", "click", function () { openPaper(paperScope(), paperTitle(), "card"); });
-  on("paperBtnNav", "click", function () { openPaper(paperScope(), paperTitle(), "card"); });
   on("memBtn", "click", function () {
     if (!S.items.length) { flashNav("先进入一套题库"); return; }
     openMem(S.items, S.i, document.getElementById("stageBank").textContent);
