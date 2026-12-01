@@ -137,6 +137,13 @@
   }
   function verifyStatus(q) {
     if (platformMap()[q.id]) return { status: "platform", reason: "已在官方平台作答并通过判分" };
+    if (q && q.platform) {
+      if (q.platform.verdict === "right") {
+        return { status: "platform", reason: "官方考试页判分通过 · " + (q.platform.takenAt || "") };
+      }
+      return { status: "doubt", reason: "官方考试页判错 · 本站提交 " + ((q.platform.picked || []).join("、") || "—") +
+        " · 官方未回显正确答案，答案待核" };
+    }
     var d = (DATA.verify || {}).doubt || {};
     if (d[q.id]) return d[q.id];
     var r = (DATA.verify || {}).reviewed || {};
@@ -380,7 +387,8 @@
   function caseOf(b) {
     if (b.key === "netbank") return "D";
     if (b.key === "basesw") return "C";
-    if (b.seed || b.key === "cloudpub" || b.key === "cloud" || b.key === "cloudprov") return "B";
+    if (b.seed || b.key === "cloudpub" || b.key === "cloud" || b.key === "cloudprov" ||
+      b.key === "cloudexam") return "B";
     return "A";
   }
 
@@ -398,7 +406,8 @@
       var isCloudSeeded = b.custom && b.key === "cloud";
       var tag = b.custom ? '<span class="imp-tag">' + (isCloudSeeded ? "考场" : "本地") + '</span>' : '';
       var sub = b.custom ? (isCloudSeeded ? "考场抄录 · 答案自判" : "本机导入 · 仅此设备可见")
-        : (b.key === "cloudpub" ? "公开问卷原文 · 平台没给答案 · 走自判"
+        : (b.key === "cloudexam" ? "官方平台逐题判分 · 60 题全作答 · 53 对 7 错"
+          : b.key === "cloudpub" ? "公开问卷原文 · 平台没给答案 · 走自判"
           : b.key === "cloudprov" ? "省赛题库 docx · 答案随题给出 · 原卷没写的走自判"
             : b.key === "basesw" ? "基础软件赛道 · 与云赛道分列"
               : b.key === "netbank" ? "网络赛道 · 数通 DCN 安全方向 · 答案随题给出"
@@ -438,7 +447,7 @@
     var headA = '<tr class="casehdr"><td colspan="5"><b>第一例 · HCIA-AI 方向</b>' +
       '<span>' + gA.length + ' 套子库 · ' + nA + ' 题 · 同一采集批次，答案同源</span></td></tr>';
     var headB = gB.length ? ('<tr class="casehdr"><td colspan="5"><b>第二例 · 云赛道</b>' +
-      '<span>公开练习卷 ' + (function () {
+      '<span>官方平台判分真题 60 题（53 对 7 错）· 省赛题库 459 · 公开练习卷 ' + (function () {
         var n = 0; gB.forEach(function (b) { if (b.key === "cloudpub") n += b.n; }); return n;
       })() + ' 题（平台没给答案，自判）· 考场抄录占位 · 学习地图单列在下面</span></td></tr>') : "";
     var headC = gC.length ? ('<tr class="casehdr"><td colspan="5"><b>第三例 · 基础软件赛道</b>' +
@@ -560,8 +569,8 @@
   var CASES = {
     A: {name: "第一例 · HCIA-AI", sub: "HCIA-AI 四库：基础、RAG、技术链、Agent",
         banks: ["hcia", "rag", "chain", "agent"], tracks: ["general"]},
-    B: {name: "第二例 · 云赛道", sub: "云赛道省赛题库 + 公开练习 + 考场实测",
-        banks: ["cloudprov", "cloudpub", "cloud"], tracks: ["cloud", "general"]},
+    B: {name: "第二例 · 云赛道", sub: "云赛道省赛题库 + 官方平台判分真题 + 公开练习 + 考场实测",
+        banks: ["cloudexam", "cloudprov", "cloudpub", "cloud"], tracks: ["cloud", "general"]},
     C: {name: "第三例 · 基础软件", sub: "openEuler / PostgreSQL 基础软件赛道",
         banks: ["basesw"], tracks: ["general"]},
     D: {name: "第四例 · 网络赛道", sub: "数通 DCN 安全方向，1500 题省赛库",
@@ -635,8 +644,10 @@
 
   function renderCaseStats(ck) {
     var panel = document.getElementById("caseStatPanel"), items = buildCaseItems(ck), v = DATA.verify || {};
-    var c2 = 0, rv = 0, db = 0, src = 0, ans = 0;
+    var c2 = 0, rv = 0, db = 0, src = 0, ans = 0, pf = 0, pw = 0;
     items.forEach(function (q) {
+      if (q.platform && q.platform.verdict === "right") { pf++; ans++; return; }
+      if (q.platform && q.platform.verdict === "wrong") { pw++; db++; return; }
       if (v.consistent && v.consistent[q.id]) c2++;
       else if (v.reviewed && v.reviewed[q.id]) rv++;
       else if (v.doubt && v.doubt[q.id]) db++;
@@ -648,6 +659,7 @@
     };
     panel.innerHTML = '<h3>' + esc(CASES[ck].name) + ' · 数据与可信度</h3><div class="cc-statgrid">' +
       cell("总题数", items.length) + cell("带参考答案", ans) +
+      cell("平台判对", pf) + cell("平台判错待核", pw) +
       cell("多源一致", c2) + cell("复核一致", rv) +
       cell("原卷来源", src) + cell("存疑待平台", db) + '</div>';
   }
@@ -3617,7 +3629,7 @@
       (DATA.banks ? Object.keys(DATA.banks) : []).forEach(function (k) {
         var b = DATA.banks[k] || {};
         if (k === "basesw" || k === "netbank") return;
-        if (k === "cloudpub" || k === "cloudprov" || k === "seed" || k === "cloud") { bN += b.n || 0; bK++; }
+        if (k === "cloudpub" || k === "cloudprov" || k === "cloudexam" || k === "seed" || k === "cloud") { bN += b.n || 0; bK++; }
         else { aN += b.n || 0; aK++; }
       });
       var cK0 = 0, cN0 = 0, dK0 = 0, dN0 = 0;

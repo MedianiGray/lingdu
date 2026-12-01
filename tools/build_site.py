@@ -67,6 +67,30 @@ for fn, key, base in (("cloud-prov.json", "cloudprov", 970000), ("base-sw.json",
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print(key + ":", len(extra2), "题（含答案", st["withAnswer"], "，剔除", st.get("dropped", 0), "）")
 
+# 云赛道省赛初赛真卷 60 题（官方平台逐题判分采集，2026-12-01 实测）
+cx_path = os.path.join(ROOT, "data", "cloud-exam-2023.json")
+if os.path.exists(cx_path):
+    cx = json.load(open(cx_path, encoding="utf-8"))
+    name = cx["meta"]["name"]
+    extra3 = []
+    for q in cx["questions"]:
+        item = {
+            "id": 1010000 + int(q["no"]), "b": "cloudexam", "bn": name, "no": int(q["no"]),
+            "t": q["t"], "q": q["q"], "o": q["o"], "a": q.get("a") or [],
+            "topic": q["topic"], "tier": q.get("tier", "g"), "src": q.get("src"),
+            "platform": q.get("platform"),
+        }
+        if q.get("af"):
+            item["af"] = q["af"]
+        extra3.append(item)
+    payload["questions"] = payload["questions"] + extra3
+    st = cx["stats"]
+    payload["banks"]["cloudexam"] = {"n": len(extra3), "s": st["s"], "m": st["m"], "j": st["j"], "f": 0,
+                                    "g": 53, "y": 7, "r": 0}
+    payload["count"] = len(payload["questions"])
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("cloudexam:", len(extra3), "题（平台判对", st["platformRight"], "/ 判错", st["platformWrong"], "）")
+
 # 云赛道考场实测：只存平台报告页给得出口径与战绩，不含题原文
 ce_path = os.path.join(ROOT, "data", "cloud-exam.json")
 if os.path.exists(ce_path):

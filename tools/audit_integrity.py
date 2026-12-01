@@ -15,6 +15,7 @@ FILES = [
     ("base-sw.json", "questions"),
     ("net-bank.json", "questions"),
     ("cloud-bank.json", "questions"),
+    ("cloud-exam-2023.json", "questions"),
 ]
 VALID_TYPES = {"s", "m", "j", "f"}
 

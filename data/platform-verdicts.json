@@ -1,0 +1,1188 @@
+{
+ "schema": "tkc.platform/1",
+ "cases": [
+  {
+   "id": 1010001,
+   "bank": "cloudexam",
+   "no": 1,
+   "sim": 1.0,
+   "stem": "当深度学习神经网络层数过深时，网络的性能反而会下降，这是由于什么问题造成的？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010002,
+   "bank": "cloudexam",
+   "no": 2,
+   "sim": 1.0,
+   "stem": "云硬盘服务EVS不支持以下哪一项管理操作？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010003,
+   "bank": "cloudexam",
+   "no": 3,
+   "sim": 1.0,
+   "stem": "关于Flink中TimeWindow分类的描述，以下哪一个选项是不正确的？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010004,
+   "bank": "cloudexam",
+   "no": 4,
+   "sim": 1.0,
+   "stem": "以下哪一项是反向传播算法的理论基础？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010005,
+   "bank": "cloudexam",
+   "no": 5,
+   "sim": 1.0,
+   "stem": "对HSV空间的S分量进行处理可以实现图像饱和度的增强，饱和度的调整通常是在S原始值上乘以一个修正系数。以下说法正确的是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010006,
+   "bank": "cloudexam",
+   "no": 6,
+   "sim": 1.0,
+   "stem": "以下不属于计算机视觉使用场景的是哪个选项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010007,
+   "bank": "cloudexam",
+   "no": 7,
+   "sim": 1.0,
+   "stem": "关于均值滤波的说法，以下错误的是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010008,
+   "bank": "cloudexam",
+   "no": 8,
+   "sim": 1.0,
+   "stem": "以下哪个损失函数用于分类问题？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010009,
+   "bank": "cloudexam",
+   "no": 9,
+   "sim": 1.0,
+   "stem": "以下关于弹性文件服务SFS的描述中，错误的是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "wrong",
+   "official": [],
+   "localAnswer": []
+  },
+  {
+   "id": 1010010,
+   "bank": "cloudexam",
+   "no": 10,
+   "sim": 1.0,
+   "stem": "云数据库GaussDB是华为自主创新研发的分布式关系型数据库，以下关于GaussDB描述错误的是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010011,
+   "bank": "cloudexam",
+   "no": 11,
+   "sim": 1.0,
+   "stem": "某用户希望通过远程方式访问Linux和Windows操作系统的弹性云服务器ECS，安全组入方向需要放通以下哪两个端口？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010012,
+   "bank": "cloudexam",
+   "no": 12,
+   "sim": 1.0,
+   "stem": "以下关于对等连接的描述，错误的是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010013,
+   "bank": "cloudexam",
+   "no": 13,
+   "sim": 1.0,
+   "stem": "在Yarn中，以下哪一个组件负责向调度器申请、释放资源，请求NodeManager运行任务、跟踪应用程序的状态并监控它们的进程？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010014,
+   "bank": "cloudexam",
+   "no": 14,
+   "sim": 1.0,
+   "stem": "以下关于对象存储OBS多版本控制的描述，错误是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010015,
+   "bank": "cloudexam",
+   "no": 15,
+   "sim": 1.0,
+   "stem": "以下关于弹性负载均衡服务ELB的描述，错误的是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010016,
+   "bank": "cloudexam",
+   "no": 16,
+   "sim": 1.0,
+   "stem": "医疗影像分析运用了如下哪种人工智能技术？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010017,
+   "bank": "cloudexam",
+   "no": 17,
+   "sim": 1.0,
+   "stem": "关于Spark中的Structured Streaming两种处理模型，以下哪一项是不正确的？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010018,
+   "bank": "cloudexam",
+   "no": 18,
+   "sim": 1.0,
+   "stem": "以下关于弹性云服务器ECS的描述中，错误的是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "D"
+   ],
+   "verdict": "wrong",
+   "official": [],
+   "localAnswer": []
+  },
+  {
+   "id": 1010019,
+   "bank": "cloudexam",
+   "no": 19,
+   "sim": 1.0,
+   "stem": "云数据仓库GaussDB(DWS)是一款具备分析及混合负载能力的分布式数据库，以下关于GaussDB(DWS)的描述中，错误的是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010020,
+   "bank": "cloudexam",
+   "no": 20,
+   "sim": 1.0,
+   "stem": "以下那种算法相比于其他三种差异最大？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010021,
+   "bank": "cloudexam",
+   "no": 21,
+   "sim": 1.0,
+   "stem": "MindSpore提供高阶封装Model，可自动构建训练网络，以下哪一个Model的接口用于对输入数据进行推理？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010022,
+   "bank": "cloudexam",
+   "no": 22,
+   "sim": 1.0,
+   "stem": "以下哪一个场景不属于ElasticSearch的应用场景？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010023,
+   "bank": "cloudexam",
+   "no": 23,
+   "sim": 1.0,
+   "stem": "关于Spark Structured Streaming时间窗口的描述，以下哪一个选项是不正确的？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010024,
+   "bank": "cloudexam",
+   "no": 24,
+   "sim": 1.0,
+   "stem": "通过配置安全组，可以提高业务的安全性，以下关于安全组的描述，错误的是哪一项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010025,
+   "bank": "cloudexam",
+   "no": 25,
+   "sim": 1.0,
+   "stem": "某同学在模型训练中，为了保存训练过程中的网络模型和参数，进行了以下操作：1. 通过CheckpointConfig设置每500步保存网络模型及参数，最多保存10",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010026,
+   "bank": "cloudexam",
+   "no": 26,
+   "sim": 1.0,
+   "stem": "云硬盘EVS根据性能可以分成多种类型，以下关于云硬盘的类型中，正确的是哪些项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "B",
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010027,
+   "bank": "cloudexam",
+   "no": 27,
+   "sim": 1.0,
+   "stem": "华为云中的云日志服务LTS支持实时日志采集功能，支持多种采集方式，以下关于云日志服务的相关描述中，正确的是哪些项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "C",
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "C",
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010028,
+   "bank": "cloudexam",
+   "no": 28,
+   "sim": 1.0,
+   "stem": "以下关于模型训练和测试过程中所产生的误差描述正确的有哪些选项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B",
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B",
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010029,
+   "bank": "cloudexam",
+   "no": 29,
+   "sim": 1.0,
+   "stem": "CANN（Compute Architecture for Neural Networks）是华为面向深度神经网络和昇腾处理器打造的芯片使能层，它主要包括哪些功",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010030,
+   "bank": "cloudexam",
+   "no": 30,
+   "sim": 1.0,
+   "stem": "华为云对象存储服务OBS拥有以下哪些桶策略？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "C",
+    "D"
+   ],
+   "verdict": "wrong",
+   "official": [],
+   "localAnswer": []
+  },
+  {
+   "id": 1010031,
+   "bank": "cloudexam",
+   "no": 31,
+   "sim": 1.0,
+   "stem": "John刚刚学习了CNN、RNN算法，他想要基于此构建一个简单的神经网络实现古诗词生成，以下关于John做法正确的有哪些选项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "verdict": "wrong",
+   "official": [],
+   "localAnswer": []
+  },
+  {
+   "id": 1010032,
+   "bank": "cloudexam",
+   "no": 32,
+   "sim": 1.0,
+   "stem": "华为云AI开发生产线ModelArts的部署方式主要有哪些？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "B",
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010033,
+   "bank": "cloudexam",
+   "no": 33,
+   "sim": 1.0,
+   "stem": "关系型数据库采用了关系模型来组织数据的数据库，遵循ACID等特性，其以行和列的形式存储数据，华为云为用户提供以下哪些关系型数据库？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "C",
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "C",
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010034,
+   "bank": "cloudexam",
+   "no": 34,
+   "sim": 1.0,
+   "stem": "卷积神经网络的核心思想是什么？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010035,
+   "bank": "cloudexam",
+   "no": 35,
+   "sim": 1.0,
+   "stem": "关于Spark Streaming与Storm的异同点，以下哪些说法是正确的？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "B",
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010036,
+   "bank": "cloudexam",
+   "no": 36,
+   "sim": 1.0,
+   "stem": "关于Spark SQL与Hive的区别，以下哪些选项是正确的？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B"
+   ],
+   "verdict": "wrong",
+   "official": [],
+   "localAnswer": []
+  },
+  {
+   "id": 1010037,
+   "bank": "cloudexam",
+   "no": 37,
+   "sim": 1.0,
+   "stem": "工程师A在华为云中，通过弹性文件服务SFS新创建了10 TB的文件系统，并将其挂载给CentOS 8操作系统，以下哪些原因可能引起文件系统挂载失败？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B",
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B",
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010038,
+   "bank": "cloudexam",
+   "no": 38,
+   "sim": 1.0,
+   "stem": "ModelArts是面向开发者的一站式AI开发平台，以下关于ModelArts的描述中，正确的是哪些项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010039,
+   "bank": "cloudexam",
+   "no": 39,
+   "sim": 1.0,
+   "stem": "以下关于MindSpore特性的描述，正确的是哪些项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "C",
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "C",
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010040,
+   "bank": "cloudexam",
+   "no": 40,
+   "sim": 1.0,
+   "stem": "在Spark中，以下哪些算子属于窄依赖？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010041,
+   "bank": "cloudexam",
+   "no": 41,
+   "sim": 1.0,
+   "stem": "以下哪些选项为MindSpore中用于加载模型权重checkpoint文件的接口？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B",
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B",
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010042,
+   "bank": "cloudexam",
+   "no": 42,
+   "sim": 1.0,
+   "stem": "以下关于云监控服务特点的描述，错误的是哪些项？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010043,
+   "bank": "cloudexam",
+   "no": 43,
+   "sim": 1.0,
+   "stem": "华为云数据库RDS是一种基于云计算平台的稳定可靠、弹性伸缩、便捷管理的在线云数据库服务，以下哪些是RDS支持的数据库引擎？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010044,
+   "bank": "cloudexam",
+   "no": 44,
+   "sim": 1.0,
+   "stem": "消息通知服务SMN是可靠的、可扩展的、海量的消息处理服务，SMN服务可以通过以下哪些方式进行通知？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A",
+    "B",
+    "C"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010045,
+   "bank": "cloudexam",
+   "no": 45,
+   "sim": 1.0,
+   "stem": "在Flink中，TimeWindow可以根据窗口实现原理的不同分成以下哪些类别？",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B",
+    "C",
+    "D"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B",
+    "C",
+    "D"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010046,
+   "bank": "cloudexam",
+   "no": 46,
+   "sim": 1.0,
+   "stem": "Web应用防火墙服务WAF，通过对网站业务流量进行全方位检测和防护，智能识别恶意请求特征和防御未知威胁，避免源站被黑客恶意攻击和入侵，防止核心资产遭窃取，为网站",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 13367,
+   "bank": "hcia",
+   "no": 289,
+   "sim": 1.0,
+   "stem": "深度学习框架的出现降低了AI入门的门槛，我们可以调用框架中已有的模型或算法进行模型训练，避免从头开始编写代码、重复造轮子。",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010048,
+   "bank": "cloudexam",
+   "no": 48,
+   "sim": 1.0,
+   "stem": "在卷积神经网络中，卷积核要具备以下特点：形状为正方形、长度为奇数且步长大于等于1。",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "wrong",
+   "official": [],
+   "localAnswer": []
+  },
+  {
+   "id": 1010049,
+   "bank": "cloudexam",
+   "no": 49,
+   "sim": 1.0,
+   "stem": "混合云通常部署在企业或单位内部，运行在混合云上的数据全部保存在企业自有的数据中心内，如果需要访问这些数据，需要经过部署在数据中心入口的防火墙，这样可以在最大程度",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010050,
+   "bank": "cloudexam",
+   "no": 50,
+   "sim": 1.0,
+   "stem": "云日志服务提供实时日志采集功能，支持云服务、API/SDK接入等多种日志采集方式。无需安装插件，即可接入平台，通过平台主动采集日志后，日志数据可以在云日志控制台",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "wrong",
+   "official": [],
+   "localAnswer": []
+  },
+  {
+   "id": 1010051,
+   "bank": "cloudexam",
+   "no": 51,
+   "sim": 1.0,
+   "stem": "当用于训练模型的标准不符合用于判断模型效率的标准时，可能会导致模型过拟合。",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010052,
+   "bank": "cloudexam",
+   "no": 52,
+   "sim": 1.0,
+   "stem": "在HBase表结构中，每个单元格都保存着同一份数据的多个版本，这些版本采用时间戳进行索引。",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010053,
+   "bank": "cloudexam",
+   "no": 53,
+   "sim": 1.0,
+   "stem": "MindSpore中提供了数据处理的子模块dataset，用于加载数据集或进行数据增强操作。",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010054,
+   "bank": "cloudexam",
+   "no": 54,
+   "sim": 1.0,
+   "stem": "裸金属服务器是一款兼具虚拟机弹性和物理机性能的计算类服务，为用户提供专属的云上物理服务器，为核心数据库、关键应用系统、高性能计算、大数据等业务提供更高的计算性能",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010055,
+   "bank": "cloudexam",
+   "no": 55,
+   "sim": 1.0,
+   "stem": "华为云数据库PostgreSQL是一款分布式架构的关系型数据库，支持集群化部署，在保证数据可靠性和完整性方面表现出色，支持互联网电商、地理位置应用系统、金融保险",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010056,
+   "bank": "cloudexam",
+   "no": 56,
+   "sim": 1.0,
+   "stem": "云监控服务CES为用户提供一个针对弹性云服务器、带宽等资源的立体化监控平台。使用户全面了解云上的资源使用情况、业务的运行状况，并及时收到异常告警做出反应，保证业",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010057,
+   "bank": "cloudexam",
+   "no": 57,
+   "sim": 1.0,
+   "stem": "在Flink流处理时间分类中，ingestion time指的是事件到达流处理系统的时间。",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010058,
+   "bank": "cloudexam",
+   "no": 58,
+   "sim": 1.0,
+   "stem": "当前大模型（Foundation Model）的训练平台主要为GPU、NPU，且主要用于NLP、多模态等任务，华为盘古、ChatGPT、PaLM 2等都属于此类",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010059,
+   "bank": "cloudexam",
+   "no": 59,
+   "sim": 1.0,
+   "stem": "相比于卷积神经网络，循环神经网络更适合处理时序数据、对于硬件（GPU、NPU）的资源利用率更高，但参数量较多、容易过拟合和出现梯度消失问题，但两者都具备权重共享",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "B"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "B"
+   ],
+   "conflict": true
+  },
+  {
+   "id": 1010060,
+   "bank": "cloudexam",
+   "no": 60,
+   "sim": 1.0,
+   "stem": "在Flink延迟数据处理机制中，Allowed Lateness机制允许用户设置一个允许的最大延迟时长。Flink会在窗口关闭后一直保存窗口的状态直至超过允许延",
+   "source": "第八届华为ICT大赛实践赛云赛道-省赛初赛理论考试",
+   "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examContent?examId=1805175597049073665&isCommitmentLetter=0&hiddenCrumbs=true&sxz-lang=zh_CN",
+   "takenAt": "2026-12-01",
+   "chosen": [
+    "A"
+   ],
+   "verdict": "right",
+   "official": [],
+   "localAnswer": [
+    "A"
+   ],
+   "conflict": true
+  }
+ ]
+}

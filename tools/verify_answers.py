@@ -114,14 +114,29 @@ def main():
             del doubt[rid]
             reviewed[rid] = {"status": "reviewed", "reason": why}
 
+    # 平台层只由 verify_platform.py 的 apply 写入，这里必须原样继承，不能被离线核验清零
+    prev_path = os.path.join(ROOT, "data", "answer-verify.json")
+    prev = json.load(open(prev_path, encoding="utf-8")) if os.path.exists(prev_path) else {}
+    pmap = prev.get("platform") or {}
+    vd_path = os.path.join(ROOT, "data", "platform-verdicts.json")
+    vd = json.load(open(vd_path, encoding="utf-8")) if os.path.exists(vd_path) else {"cases": []}
+    ok_ids = {c["id"] for c in vd.get("cases", []) if c.get("verdict") == "right"}
+    tried_ids = {c["id"] for c in vd.get("cases", [])}
+    for i in ok_ids:
+        pmap[str(i)] = "ok"
+    for i in tried_ids - ok_ids:
+        pmap[str(i)] = "bad"
+
     out = {
         "schema": "tkc.verify/1",
         "stats": {"total": len(Q), "consistent": len(consistent), "reviewed": len(reviewed),
                   "doubt": len(doubt),
-                  "src": len(Q) - len(consistent) - len(reviewed) - len(doubt), "platform": 0},
+                  "src": len(Q) - len(consistent) - len(reviewed) - len(doubt),
+                  "platform": len(ok_ids), "platformTried": len(tried_ids)},
         "consistent": consistent,
         "reviewed": reviewed,
         "doubt": doubt,
+        "platform": pmap,
     }
     dst = os.path.join(ROOT, "data", "answer-verify.json")
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
