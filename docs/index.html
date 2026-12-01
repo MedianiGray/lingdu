@@ -439,7 +439,12 @@
   #volSideBtn,#qaSheetBtn{display:none}
   .swipe-tip{display:none}
   .side-h{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--sub);margin-bottom:12px}
-  .sheet{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .sheet{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-height:300px;overflow-y:auto;overflow-x:hidden;padding-right:2px}
+  .side-tools{display:flex;align-items:center;gap:6px;font-weight:400}
+  .side-tools input{width:52px;height:23px;font-size:11.5px;border:1px solid var(--line);border-radius:6px;
+    padding:0 6px;background:#fff;font-family:var(--mono)}
+  .side-tools button{font-size:11.5px;color:var(--brand);background:none;border:0;padding:0 2px;cursor:pointer}
+  .qside.mini .sheet{display:none}
   .cell{aspect-ratio:1;border:1px solid var(--line);border-radius:4px;background:#fff;font-family:var(--mono);font-size:10.5px;color:var(--sub);display:grid;place-items:center}
   .cell:hover{border-color:var(--brand);color:var(--brand)}
   .cell.ok{background:#EAF1EC;border-color:#BCD4C8;color:#0B4A3A}
@@ -1694,7 +1699,9 @@
         <button class="chip" data-qt="j">判断</button>
         <button class="chip" data-qt="f">填空</button>
       </div>
-      <div class="side-h" style="margin-top:14px"><span>答题卡</span><span class="mono" id="sheetStat"></span></div>
+      <div class="side-h" style="margin-top:14px"><span>答题卡 <b class="mono" id="sheetStat"></b></span>
+        <span class="side-tools"><input id="jumpNo" inputmode="numeric" maxlength="4" placeholder="跳题"><button id="sheetToggle" type="button">收起</button></span>
+      </div>
       <div class="sheet" id="sheet"></div>
       <div class="side-filters">
         <button class="chip on" data-filter="all">全部</button>
@@ -2916,6 +2923,39 @@
       if (SHEET_CELLS[i].className !== cls) SHEET_CELLS[i].className = cls;
     }
     if (SHEET_CELLS.length < S.items.length) sheetFillRest(sheet, key);
+    keepSheetCur(sheet);
+  }
+
+  // 当前题在答题卡里自动滚进视野，别让人去几百格里翻
+  function keepSheetCur(sheet) {
+    var cur = sheet.querySelector(".cell.cur");
+    if (!cur) return;
+    var top = cur.offsetTop, h = cur.offsetHeight, st = sheet.scrollTop, vh = sheet.clientHeight;
+    if (top < st) sheet.scrollTop = Math.max(0, top - 4);
+    else if (top + h > st + vh) sheet.scrollTop = top - vh + h + 4;
+  }
+
+  function bindSheetTools() {
+    var inp = document.getElementById("jumpNo"), btn = document.getElementById("sheetToggle");
+    var qs = document.querySelector(".qside");
+    if (inp) {
+      inp.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter") return;
+        var n = parseInt(inp.value, 10);
+        if (!n || !S.items.length) return;
+        n = Math.min(Math.max(n, 1), S.items.length) - 1;
+        S.i = n; S.ghosted = false; S.selfJudge = null;
+        inp.value = ""; inp.blur();
+        renderQ(); renderSheet(); renderProgress();
+      });
+    }
+    if (btn && qs) {
+      btn.addEventListener("click", function () {
+        var mini = qs.classList.toggle("mini");
+        btn.textContent = mini ? "展开" : "收起";
+        if (!mini) keepSheetCur(document.getElementById("sheet"));
+      });
+    }
   }
 
   function renderProgress() {
@@ -5391,6 +5431,7 @@
   bindSync();
   bindCloud();
   bindMock();
+  bindSheetTools();
   initVolumes();
   renderBanks();
   renderCaseEntries();

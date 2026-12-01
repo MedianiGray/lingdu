@@ -1166,6 +1166,39 @@
       if (SHEET_CELLS[i].className !== cls) SHEET_CELLS[i].className = cls;
     }
     if (SHEET_CELLS.length < S.items.length) sheetFillRest(sheet, key);
+    keepSheetCur(sheet);
+  }
+
+  // 当前题在答题卡里自动滚进视野，别让人去几百格里翻
+  function keepSheetCur(sheet) {
+    var cur = sheet.querySelector(".cell.cur");
+    if (!cur) return;
+    var top = cur.offsetTop, h = cur.offsetHeight, st = sheet.scrollTop, vh = sheet.clientHeight;
+    if (top < st) sheet.scrollTop = Math.max(0, top - 4);
+    else if (top + h > st + vh) sheet.scrollTop = top - vh + h + 4;
+  }
+
+  function bindSheetTools() {
+    var inp = document.getElementById("jumpNo"), btn = document.getElementById("sheetToggle");
+    var qs = document.querySelector(".qside");
+    if (inp) {
+      inp.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter") return;
+        var n = parseInt(inp.value, 10);
+        if (!n || !S.items.length) return;
+        n = Math.min(Math.max(n, 1), S.items.length) - 1;
+        S.i = n; S.ghosted = false; S.selfJudge = null;
+        inp.value = ""; inp.blur();
+        renderQ(); renderSheet(); renderProgress();
+      });
+    }
+    if (btn && qs) {
+      btn.addEventListener("click", function () {
+        var mini = qs.classList.toggle("mini");
+        btn.textContent = mini ? "展开" : "收起";
+        if (!mini) keepSheetCur(document.getElementById("sheet"));
+      });
+    }
   }
 
   function renderProgress() {
@@ -3641,6 +3674,7 @@
   bindSync();
   bindCloud();
   bindMock();
+  bindSheetTools();
   initVolumes();
   renderBanks();
   renderCaseEntries();
