@@ -577,13 +577,13 @@
 
   /* ---------- 例（case）：首页入口 → 例详情 ---------- */
   var CASES = {
-    A: {name: "第一例 · HCIA-AI", sub: "HCIA-AI 四库：基础、RAG、技术链、Agent",
+    A: {name: "第一例 · HCIA-AI", sub: "基础 · RAG · 技术链 · Agent",
         banks: ["hcia", "rag", "chain", "agent"], tracks: ["general"]},
-    B: {name: "第二例 · 云赛道", sub: "云赛道省赛题库 + 官方平台判分真题 + 公开练习 + 考场实测",
+    B: {name: "第二例 · 云赛道", sub: "省赛题库 · 平台判分 · 考场实测",
         banks: ["cloudexam", "cloudprov", "cloudpub", "cloud"], tracks: ["cloud", "general"]},
-    C: {name: "第三例 · 基础软件", sub: "openEuler / PostgreSQL 基础软件赛道",
+    C: {name: "第三例 · 基础软件", sub: "openEuler · PostgreSQL",
         banks: ["basesw"], tracks: ["general"]},
-    D: {name: "第四例 · 网络赛道", sub: "数通 DCN 安全方向，1500 题省赛库",
+    D: {name: "第四例 · 网络赛道", sub: "数通 DCN · 安全方向",
         banks: ["netbank"], tracks: ["net", "general"]},
   };
 
