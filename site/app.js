@@ -1918,6 +1918,107 @@
     };
   }
 
+  /* ---------- 第二后端：GitHub Gist（不用自建服务器） ---------- */
+  function syncKind() {
+    var el = document.getElementById("syncKind");
+    return (el && el.value) || "http";
+  }
+  function syncApplyKind() {
+    var k = syncKind();
+    var hr = document.getElementById("syncHttpRow"), kr = document.getElementById("syncKeyRow"),
+        gr = document.getElementById("syncGistRow"), lab = document.getElementById("syncTokenLab");
+    if (hr) hr.hidden = k !== "http";
+    if (kr) kr.hidden = k !== "http";
+    if (gr) gr.hidden = k !== "gist";
+    if (lab) lab.textContent = k === "gist" ? "GitHub Token" : "同步口令";
+    var tok = document.getElementById("syncToken");
+    if (tok) tok.placeholder = k === "gist"
+      ? "paste 贴一个只有 gist 权限的 token"
+      : "服务端启动时的 SYNC_TOKEN";
+    syncMsg(k === "gist"
+      ? "Gist 方式不要服务器：一个私有 Gist 存一份记录，token 只存在这台设备。"
+      : "上传的是这台设备的全部记录：做题进度、错题、自建卷、显示设置。口令只存在本机。");
+  }
+  function gistHead(tok, json) {
+    var h = { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json" };
+    if (json) h["Content-Type"] = "application/json";
+    return h;
+  }
+  function gistDoTest() {
+    var tok = syncToken();
+    if (!tok) return syncMsg("先填 GitHub Token：Settings → Developer settings → Tokens，勾 gist 就够", true);
+    var cfg = syncCfg();
+    fetch("https://api.github.com/user", { headers: gistHead(tok, false), cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 401) throw new Error("Token 无效或已过期");
+        if (!r.ok) throw new Error("GitHub 返回 " + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        syncMsg("Token 有效（" + j.login + "）" +
+          (cfg.gist ? " · 已绑定 Gist " + cfg.gist.slice(0, 8) + "…" : " · 还没有 Gist，第一次上传会自动建一个私有 Gist"));
+      })
+      .catch(function (e) { syncMsg(e.message, true); });
+  }
+  function gistDoPush() {
+    var tok = syncToken();
+    if (!tok) return syncMsg("先填 GitHub Token", true);
+    var js = JSON.stringify(syncPack());
+    if (js.length > 900000) {
+      return syncMsg("记录已 " + Math.round(js.length / 1024) + "KB，接近 Gist 单文件 1MB 上限，改用自建服务更稳", true);
+    }
+    var cfg = syncCfg(), id = cfg.gist || "";
+    var body = {
+      description: "tiku-hub 跨设备记录（做题进度 / 卷记忆 / 自建卷 / 显示设置）",
+      public: false,
+      files: { "tiku-hub.json": { content: js } }
+    };
+    fetch(id ? "https://api.github.com/gists/" + id : "https://api.github.com/gists", {
+      method: id ? "PATCH" : "POST", headers: gistHead(tok, true), body: JSON.stringify(body)
+    }).then(function (r) {
+      if (r.status === 401) throw new Error("Token 无效或已过期");
+      if (r.status === 403) throw new Error("Token 没有 gist 权限（去 Settings 重新勾）");
+      if (r.status === 404) { var c0 = syncCfg(); delete c0.gist; syncCfgSave(c0); throw new Error("那个 Gist 没了（可能被删），已解绑，再点一次会新建"); }
+      if (!r.ok) throw new Error("GitHub 返回 " + r.status);
+      return r.json();
+    }).then(function (j) {
+      cfg.gist = j.id; cfg.gistAt = j.updated_at; cfg.kind = "gist"; syncCfgSave(cfg);
+      var gi = document.getElementById("syncGist");
+      if (gi) gi.value = j.id;
+      syncMsg("已传到 Gist " + j.id.slice(0, 8) + "… · " + Math.round(js.length / 1024) +
+        "KB · " + j.updated_at + " · 别的设备填这个 Gist ID 就能取");
+    }).catch(function (e) { syncMsg(e.message, true); });
+  }
+  function gistDoPull() {
+    var tok = syncToken(), cfg = syncCfg();
+    var id = (document.getElementById("syncGist") || {}).value || cfg.gist || "";
+    if (!tok) return syncMsg("先填 GitHub Token", true);
+    if (!id) return syncMsg("先在这台设备上传一次；或在别的设备点上传后把 Gist ID 抄过来填上", true);
+    fetch("https://api.github.com/gists/" + id.trim(), { headers: gistHead(tok, false), cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 401) throw new Error("Token 无效");
+        if (r.status === 404) throw new Error("没有这个 Gist（ID 不对，或它不是你的）");
+        if (!r.ok) throw new Error("GitHub 返回 " + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        var f = j.files && j.files["tiku-hub.json"];
+        if (!f) throw new Error("这个 Gist 里没有 tiku-hub.json");
+        if (f.truncated) throw new Error("文件太大，GitHub 只回了截断内容，改用自建服务");
+        var p = JSON.parse(f.content);
+        if (!confirm("会用 Gist 里这份（" + (p.at || j.updated_at) + "）覆盖本机记录，继续？")) return;
+        localStorage.setItem("tikuHub.v2", JSON.stringify(p.store || {}));
+        localStorage.setItem("tikuHub.vol.v1", JSON.stringify(p.vol || {}));
+        if (p.cloud) localStorage.setItem("tikuHub.cloud.v1", JSON.stringify(p.cloud));
+        localStorage.setItem("tikuHub.volLocal.v1", JSON.stringify(p.volLocal || []));
+        localStorage.setItem("tikuHub.set.v1", JSON.stringify(p.set || {}));
+        cfg.gist = j.id; cfg.gistAt = j.updated_at; cfg.kind = "gist"; syncCfgSave(cfg);
+        syncMsg("已恢复，正在重载页面…");
+        setTimeout(function () { location.reload(); }, 600);
+      })
+      .catch(function (e) { syncMsg(e.message, true); });
+  }
+
   function syncDoTest() {
     var base = syncBase();
     if (!base) return syncMsg("先填服务地址，例如 http://127.0.0.1:8787", true);
@@ -1999,6 +2100,11 @@
       if (cfg.token) t.value = cfg.token;
       if (cfg.key) k.value = cfg.key;
       if (!u.value && location.protocol !== "file:") u.placeholder = location.origin.replace(/\d+$/, "8787");
+      var kind = document.getElementById("syncKind");
+      if (kind && cfg.kind) kind.value = cfg.kind;
+      var gi = document.getElementById("syncGist");
+      if (gi && cfg.gist) gi.value = cfg.gist;
+      syncApplyKind();
     });
     on("syncX", "click", function () {
       var c = syncCfg();
@@ -2008,8 +2114,11 @@
       syncCfgSave(c);
       box.hidden = true;
     });
-    on("syncTest", "click", syncDoTest);
+    var kd = document.getElementById("syncKind");
+    if (kd) kd.addEventListener("change", syncApplyKind);
+    on("syncTest", "click", function () { return syncKind() === "gist" ? gistDoTest() : syncDoTest(); });
     on("syncPush", "click", function () {
+      if (syncKind() === "gist") { gistDoPush(); return; }
       syncCfgSave((function () {
         var c = syncCfg();
         c.url = (document.getElementById("syncUrl").value || "").trim();
@@ -2020,7 +2129,7 @@
       syncDoPush(false);
     });
     on("syncForce", "click", function () { syncDoPush(true); });
-    on("syncPull", "click", syncDoPull);
+    on("syncPull", "click", function () { return syncKind() === "gist" ? gistDoPull() : syncDoPull(); });
   }
 
   function initVolumes() {

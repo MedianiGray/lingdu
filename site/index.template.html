@@ -803,12 +803,19 @@
         <button class="btn-line" id="syncX">关闭</button>
       </div>
       <div class="vform">
-        <div><div class="fl">服务地址</div>
+        <div><div class="fl">存哪</div>
+          <select id="syncKind">
+            <option value="http">自建服务（自己跑 cloud/server.py）</option>
+            <option value="gist">GitHub Gist（不用服务器，私有 Gist 存一份）</option>
+          </select></div>
+        <div id="syncHttpRow"><div class="fl">服务地址</div>
           <input id="syncUrl" placeholder="http://服务器IP:8787 或 https://你的域名" autocomplete="off"></div>
-        <div><div class="fl">同步口令</div>
+        <div><div class="fl" id="syncTokenLab">同步口令</div>
           <input id="syncToken" type="password" placeholder="服务端启动时的 SYNC_TOKEN" autocomplete="off"></div>
-        <div><div class="fl">数据键</div>
+        <div id="syncKeyRow"><div class="fl">数据键</div>
           <input id="syncKey" value="tiku-hub-main" autocomplete="off"></div>
+        <div id="syncGistRow" hidden><div class="fl">Gist ID（换设备时填同一个）</div>
+          <input id="syncGist" placeholder="留空＝本机第一次上传时自动建一个私有 Gist" autocomplete="off"></div>
         <div class="row">
           <button class="btn-line" id="syncTest">测试连接</button>
           <button class="btn-main" id="syncPush">上传到云</button>
