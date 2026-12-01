@@ -4430,8 +4430,10 @@
       var v = it.verdict, pk = MK.picks[it.q.id] || [];
       var tx = v === "right" ? "对" : v === "wrong" ? (pk.length ? "错" : "未答")
         : v === "self-right" ? "自判对" : v === "self-wrong" ? "自判错" : "待判";
+      var yp = (MK.picks[it.q.id] || []).join("") || "—";
+      var ap = it.q.a && it.q.a.length ? it.q.a.join("") : "未给";
       return '<div class="mk-rrow"><span class="mono">' + (k + 1) + "</span><span>" + TYPE[it.q.t] + " · " + it.pts +
-        ' 分</span><span class="mono cap">' + esc((MK.picks[it.q.id] || []).join("") || "—") +
+        ' 分</span><span class="mono cap">你选 ' + esc(yp) + " · 答 " + esc(ap) +
         '</span><span class="mk-v ' + v + '">' + tx + "</span></div>";
     }).join("");
     var h = mockHistory(), hl = h.length ? h.slice(0, 3).map(function (r) {
