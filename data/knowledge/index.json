@@ -1,0 +1,43 @@
+{
+ "schema": "tkh.index/1",
+ "volumes": [
+  {
+   "id": "hist-gangyao",
+   "title": "《中国近现代史纲要》应知应会知识点（2026 版）",
+   "kind": "points",
+   "kindLabel": "条目型 · 逐条记忆",
+   "stats": {
+    "sections": 11,
+    "items": 123,
+    "subs": 18,
+    "chars": 12493
+   },
+   "ingestedAt": "2026-12-01",
+   "origin": {
+    "file": "11.20（2026年版）《中国近现代史纲要》应知应会知识点.docx",
+    "sha": "273af77e54"
+   },
+   "file": "hist-gangyao.json",
+   "bytes": 48553
+  },
+  {
+   "id": "mao-articles",
+   "title": "毛泽东著作选读（六篇）",
+   "kind": "corpus",
+   "kindLabel": "长文型 · 分段诵读",
+   "stats": {
+    "articles": 6,
+    "paras": 233,
+    "chars": 35883
+   },
+   "ingestedAt": "2026-12-01",
+   "origin": {
+    "file": "毛泽东文章.zip",
+    "sha": "3606e49bea"
+   },
+   "file": "mao-articles.json",
+   "bytes": 110468
+  }
+ ],
+ "updated": "2026-12-01"
+}

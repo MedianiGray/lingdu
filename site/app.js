@@ -1490,6 +1490,319 @@
     });
   }
 
+
+  /* ---------- 知识卷：分型收纳 + 逐条记忆 ---------- */
+  var VOL_KEY = "tikuHub.vol.v1";
+  var VOL = { idx: null, vol: null, mode: "read", units: [], i: 0, sel: -1, level: 2 };
+  var BOX_GAP = [0, 1, 3, 7, 21];
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function volStore() {
+    try { return JSON.parse(localStorage.getItem(VOL_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function volSave(o) { try { localStorage.setItem(VOL_KEY, JSON.stringify(o)); } catch (e) {} }
+  function volFetch(path) {
+    return fetch(path, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function volTotal(v) {
+    var st = v.stats || {};
+    return (st.items || 0) + (st.paras || 0);
+  }
+  function volStat(vid) {
+    var st = volStore(), done = 0, mast = 0, due = 0, now = Date.now();
+    Object.keys(st).forEach(function (k) {
+      if (k.indexOf(vid + ":") !== 0) return;
+      var r = st[k] || {};
+      done++;
+      if ((r.b || 0) >= 3) mast++;
+      if ((r.next || 0) <= now) due++;
+    });
+    return { done: done, mast: mast, due: due };
+  }
+
+  function initVolumes() {
+    var box = document.getElementById("volList");
+    if (!box) return;
+    volFetch("data/knowledge/index.json").then(function (idx) {
+      VOL.idx = idx; renderVolList();
+    }).catch(function () {
+      box.innerHTML = '<div class="vnote">卷册索引读不到。' +
+        (location.protocol === "file:"
+          ? "直接双击打开 HTML 时，浏览器禁止读取本地 JSON；请用 HTTP 方式打开，或部署到 Pages。"
+          : "检查 data/knowledge/index.json 是否随站点一起发布。") + '</div>';
+    });
+  }
+
+  function renderVolList() {
+    var box = document.getElementById("volList");
+    if (!box || !VOL.idx) return;
+    var vols = VOL.idx.volumes || [];
+    if (!vols.length) { box.innerHTML = '<div class="vnote">还没有卷。</div>'; return; }
+    box.innerHTML = vols.map(function (v) {
+      var total = volTotal(v), s = volStat(v.id);
+      var pct = total ? Math.round(s.done / total * 100) : 0;
+      var dims = v.kind === "points"
+        ? v.stats.sections + " 章 / " + v.stats.items + " 条"
+        : v.stats.articles + " 篇 / " + v.stats.paras + " 段";
+      return '<div class="vol-row">' +
+        '<div><div class="vt"><span class="vkind ' + esc(v.kind) + '">' + esc(v.kind) + '</span><h3>' +
+        esc(v.title) + '</h3></div>' +
+        '<div class="vsub">' + esc(v.kindLabel) + ' · ' + dims + ' · ' + (v.stats.chars || 0) + ' 字 · 录入 ' + esc(v.ingestedAt || "—") + '</div>' +
+        '<div class="vbar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="vsub">已过 ' + s.done + ' / ' + total + ' · 掌握 ' + s.mast + ' · 今日到期 ' + s.due + '</div></div>' +
+        '<div class="vact"><button class="btn-line" data-vol="' + esc(v.id) + '">打开</button></div>' +
+        '</div>';
+    }).join("");
+    var foot = document.getElementById("volFoot");
+    if (foot) foot.textContent = "data/knowledge · " + vols.length + " 卷 · " + (VOL.idx.updated || "");
+  }
+
+  function buildUnits(vol) {
+    var us = [];
+    if (vol.kind === "points") {
+      (vol.sections || []).forEach(function (sec, si) {
+        us.push({ sep: true, kind: "sec", si: si, title: sec.title, paras: sec.preface || [] });
+        (sec.items || []).forEach(function (it) {
+          if (it.sub) { us.push({ sep: true, kind: "sub", si: si, title: it.sub, paras: it.paras || [] }); return; }
+          us.push({ uid: it.id, si: si, sec: sec.title, n: it.n, text: it.text, detail: it.detail || [] });
+        });
+        (sec.notes || []).forEach(function (t, ni) {
+          us.push({ uid: sec.id + "-n" + ni, si: si, sec: sec.title, text: t, detail: [] });
+        });
+      });
+    } else {
+      (vol.articles || []).forEach(function (a, ai) {
+        us.push({ sep: true, kind: "sec", si: ai, title: a.title, paras: a.when ? ["（" + a.when + "）"] : [] });
+        (a.paras || []).forEach(function (p, pi) {
+          us.push({ uid: a.id + "-p" + (pi + 1), si: ai, sec: a.title, text: p, detail: [],
+            nav: p.length < 18 });
+        });
+      });
+    }
+    return us;
+  }
+
+  function openVol(id) {
+    var meta = ((VOL.idx && VOL.idx.volumes) || []).filter(function (v) { return v.id === id; })[0];
+    if (!meta) return;
+    if (VOL.vol && VOL.vol.id === id) { showVolStage(); return; }
+    volFetch("data/knowledge/" + meta.file).then(function (vol) {
+      VOL.vol = vol;
+      VOL.units = buildUnits(vol);
+      VOL.i = 0; VOL.sel = 0; VOL.mode = "read";
+      showVolStage();
+    }).catch(function (e) {
+      alert("这卷读不到：" + e.message);
+    });
+  }
+
+  function showVolStage() {
+    document.getElementById("volStage").hidden = false;
+    document.body.style.overflow = "hidden";
+    renderVolAll();
+  }
+  function hideVolStage() {
+    document.getElementById("volStage").hidden = true;
+    document.body.style.overflow = "";
+    renderVolList();
+  }
+
+  function renderVolAll() {
+    if (!VOL.vol) return;
+    document.getElementById("volName").textContent = VOL.vol.title;
+    var s = volStat(VOL.vol.id);
+    var total = VOL.units.filter(function (u) { return !u.sep && !u.nav; }).length;
+    document.getElementById("volProg").textContent = "过 " + s.done + " / " + total + " · 掌握 " + s.mast;
+    Array.prototype.forEach.call(document.querySelectorAll("#volModes .chip"), function (c) {
+      c.classList.toggle("on", c.getAttribute("data-vm") === VOL.mode);
+    });
+    renderVolSide();
+    if (VOL.mode === "read") renderVolRead(); else renderVolRecall();
+  }
+
+  function renderVolSide() {
+    var el = document.getElementById("volSide");
+    if (!el) return;
+    var heads = [];
+    VOL.units.forEach(function (u, i) { if (u.sep && u.kind === "sec") heads.push({ u: u, i: i }); });
+    var lvNames = ["轻", "中", "重"];
+    var lvRow = '<div class="lvlab">遮住多少</div><div class="lvrow">' +
+      [1, 2, 3].map(function (l) {
+        return '<button data-lv="' + l + '" class="' + (VOL.level === l ? "on" : "") + '">' + lvNames[l - 1] + '</button>';
+      }).join("") + '</div><div class="lvlab">章节</div>';
+    el.innerHTML = lvRow + heads.map(function (h, n) {
+      return '<button data-sec="' + h.i + '" class="' + (VOL.sel === h.i ? "on" : "") + '">' +
+        '<span class="mono">' + ("0" + (n + 1)).slice(-2) + '</span> ' + esc(h.u.title) + '</button>';
+    }).join("");
+  }
+
+  function renderVolRead() {
+    var out = ['<div class="volmain-in">'], open = false;
+    VOL.units.forEach(function (u) {
+      if (u.sep && u.kind === "sec") {
+        if (open) out.push('</section>');
+        out.push('<section class="vsec" data-secblock="' + (u.si) + '"><h3>' + esc(u.title) + '</h3>');
+        open = true;
+        (u.paras || []).forEach(function (p) {
+          out.push('<div class="vitem"><div class="vn"></div><div class="vx">' + esc(p) + '</div></div>');
+        });
+      } else if (u.sep) {
+        out.push('<div class="vitem"><div class="vn"></div><div class="vsub-h">' + esc(u.title) + '</div></div>');
+        (u.paras || []).forEach(function (p) {
+          out.push('<div class="vitem"><div class="vn"></div><div class="vsub-d">' + esc(p) + '</div></div>');
+        });
+      } else if (u.nav) {
+        out.push('<div class="vitem"><div class="vn"></div><div class="vsub-h">' + esc(u.text) + '</div></div>');
+      } else {
+        out.push('<div class="vitem"><div class="vn">' + esc(u.n || "·") + '</div><div><div class="vx">' +
+          esc(u.text) + '</div>');
+        (u.detail || []).forEach(function (d) { out.push('<div class="vd">' + esc(d) + '</div>'); });
+        out.push('</div></div>');
+      }
+    });
+    if (open) out.push('</section>');
+    out.push('</div>');
+    var el = document.getElementById("volMain");
+    el.innerHTML = out.join("");
+    el.scrollTop = 0;
+  }
+
+  function unitsForRecall() {
+    var list = VOL.units.filter(function (u) { return !u.sep && !u.nav; });
+    if (VOL.mode === "due") {
+      var st = volStore(), now = Date.now(), vid = VOL.vol.id;
+      list = list.filter(function (u) {
+        var r = st[vid + ":" + u.uid];
+        return !r || (r.next || 0) <= now;
+      });
+    }
+    return list;
+  }
+
+  function clozeParts(text, level) {
+    var s = String(text || ""), at = -1, base = 26, m;
+    m = s.match(/“([^”]{2,60})”/);
+    if (m) { at = m.index + 1; base = m[0].length - 2; }
+    if (at < 0) { m = s.match(/《([^》]{2,40})》/); if (m) { at = m.index + 1; base = m[0].length - 2; } }
+    if (at < 0) { m = s.match(/\d{4}年/); if (m) { at = m.index; base = m[0].length; } }
+    if (at < 0) { var i1 = s.indexOf("是"); if (i1 > 6 && s.length - i1 > 8) { at = i1 + 1; base = 26; } }
+    if (at < 0) { var i2 = s.indexOf("，"); if (i2 > 6) { at = i2 + 1; base = 28; } }
+    if (at < 0) { at = Math.floor(s.length * 0.55); base = s.length - at; }
+
+    var rest = s.slice(at), stop = rest.indexOf("。");
+    var len = base;
+    if (level === 1) len = Math.min(base, 12);
+    if (level === 3) len = stop > 0 ? stop : Math.min(base, 60);
+    if (stop > 0 && len > stop) len = stop;
+    if (len < 3) len = Math.min(3, rest.length);
+    return cut(s, at, len);
+  }
+  function cut(s, at, len) {
+    return { head: s.slice(0, at), ans: s.slice(at, at + len), tail: s.slice(at + len) };
+  }
+
+  function renderVolRecall() {
+    var el = document.getElementById("volMain");
+    var list = unitsForRecall();
+    if (!list.length) {
+      el.innerHTML = '<div class="volmain-in"><div class="vcounter">这一档没有待记的条目，换「挖空回忆」继续。</div></div>';
+      return;
+    }
+    if (VOL.i < 0 || VOL.i >= list.length) VOL.i = 0;
+    var u = list[VOL.i], c = clozeParts(u.text, VOL.level);
+    var rec = volStore()[VOL.vol.id + ":" + u.uid] || {};
+    var bar = (VOL.mode === "due" ? "今日到期 " : "") + (VOL.i + 1) + " / " + list.length +
+      " · " + esc(u.sec) + (u.n ? " · 第 " + esc(u.n) + " 条" : "") +
+      (rec.b ? " · 已过 " + rec.b + " 档" : "");
+    var out = '<div class="volmain-in"><div class="vcounter">' + bar + '</div>' +
+      '<div class="rc"><div class="rl">先看线索，点开色块对答案</div>' +
+      '<div class="rt">' + esc(c.head) + '<span class="cz" data-ans="1">' + esc(c.ans) + '</span>' + esc(c.tail) + '</div>';
+    if ((u.detail || []).length) {
+      out += '<div class="rk">' + (u.detail || []).map(function (d) { return esc(d); }).join('<br>') + '</div>';
+    }
+    out += '<div class="rj" id="volJudgeRow" hidden>' +
+      '<button class="ok" data-j="ok">记住了</button>' +
+      '<button data-j="meh">有点糊</button>' +
+      '<button class="no" data-j="no">忘了</button>' +
+      '<span class="cap">升档就隔更久再来：1 → 3 → 7 → 21 天</span></div></div></div>';
+    el.innerHTML = out;
+  }
+
+  function judgeUnit(grade) {
+    var list = unitsForRecall();
+    var u = list[VOL.i];
+    if (!u) return;
+    var key = VOL.vol.id + ":" + u.uid, all = volStore(), r = all[key] || { b: 0, h: 0, m: 0 };
+    if (grade === "ok") { r.b = Math.min(4, (r.b || 0) + 1); r.h = (r.h || 0) + 1; }
+    else if (grade === "no") { r.b = 0; r.m = (r.m || 0) + 1; }
+    else { r.m = (r.m || 0) + 1; }
+    r.next = Date.now() + (BOX_GAP[Math.min(4, r.b || 0)] || 0) * 86400000;
+    all[key] = r;
+    volSave(all);
+    VOL.i = list.length > 1 ? (VOL.i + 1) % list.length : 0;
+    renderVolAll();
+  }
+
+  function bindVolumes() {
+    var list = document.getElementById("volList");
+    if (list) list.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-vol]");
+      if (b) openVol(b.getAttribute("data-vol"));
+    });
+    on("volBack", "click", hideVolStage);
+    var modes = document.getElementById("volModes");
+    if (modes) modes.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-vm]");
+      if (!c) return;
+      VOL.mode = c.getAttribute("data-vm");
+      VOL.i = 0;
+      renderVolAll();
+    });
+    var side = document.getElementById("volSide");
+    if (side) side.addEventListener("click", function (e) {
+      var lvb = e.target.closest("[data-lv]");
+      if (lvb) {
+        VOL.level = parseInt(lvb.getAttribute("data-lv"), 10) || 2;
+        renderVolSide();
+        if (VOL.mode !== "read") renderVolRecall();
+        return;
+      }
+      var b = e.target.closest("[data-sec]");
+      if (!b) return;
+      var pos = parseInt(b.getAttribute("data-sec"), 10);
+      VOL.sel = pos;
+      renderVolSide();
+      if (VOL.mode === "read") {
+        var blk = document.querySelector('[data-secblock="' + (VOL.units[pos].si) + '"]');
+        if (blk) blk.scrollIntoView({ block: "start" });
+      } else {
+        var si = VOL.units[pos].si, list2 = unitsForRecall();
+        for (var i = 0; i < list2.length; i++) {
+          if (list2[i].si === si) { VOL.i = i; break; }
+        }
+        renderVolRecall();
+      }
+    });
+    var main = document.getElementById("volMain");
+    if (main) main.addEventListener("click", function (e) {
+      var cz = e.target.closest(".cz");
+      if (cz) {
+        cz.classList.add("on");
+        var row = document.getElementById("volJudgeRow");
+        if (row) row.hidden = false;
+        return;
+      }
+      var j = e.target.closest("[data-j]");
+      if (j) judgeUnit(j.getAttribute("data-j"));
+    });
+  }
+
   /* ---------- 事件 ---------- */
   function on(id, ev, fn) {
     var el = document.getElementById(id);
@@ -1845,6 +2158,8 @@
   });
 
   /* 初始化 */
+  bindVolumes();
+  initVolumes();
   renderBanks();
   renderPlan();
   if (DATA.cloud) {

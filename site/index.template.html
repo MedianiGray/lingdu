@@ -533,6 +533,58 @@
     .plan{flex-wrap:wrap}
     .pbtn{margin-left:0;width:100%;justify-content:space-between}
   }
+
+  /* ---------- 知识卷：不同结构分型收纳，逐条/分段记忆 ---------- */
+  .vol-list{display:grid;gap:10px}
+  .vol-row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px}
+  .vol-row .vt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .vol-row .vt h3{margin:0;font-size:15.5px;font-weight:600}
+  .vol-row .vsub{margin-top:6px;font-size:12.5px;color:var(--sub);line-height:1.7}
+  .vol-row .vbar{margin-top:10px;height:4px;border-radius:2px;background:var(--line-2);overflow:hidden}
+  .vol-row .vbar i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+  .vol-row .vact{display:flex;gap:8px;flex-shrink:0}
+  .vkind{border:1px solid var(--line);border-radius:4px;padding:1px 7px;font-size:11.5px;color:var(--sub);background:#FAFAF8}
+  .vkind.points{border-color:var(--ok-border);color:var(--ok-ink);background:var(--ok-soft)}
+  .vkind.corpus{border-color:#C9B98E;color:#7A5C14;background:#FBF6E7}
+  .vnote{font-size:13.5px;color:var(--sub);line-height:1.85}
+
+  .volstage .stage-body{grid-template-columns:238px 1fr}
+  .volside{overflow:auto;border-right:1px solid var(--line);padding:12px 10px;background:#FBFAF6}
+  .volside button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 9px;
+    border-radius:6px;font:inherit;font-size:13px;color:var(--sub);cursor:pointer;line-height:1.45}
+  .volside button.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  .volside .lvrow{display:flex;gap:6px;padding:0 4px 10px}
+  .volside .lvrow button{width:auto;flex:1;text-align:center;border:1px solid var(--line);background:#fff;
+    border-radius:6px;padding:5px 0;font-size:12.5px}
+  .volside .lvrow button.on{background:var(--brand-soft);border-color:var(--ok-border);color:var(--brand);font-weight:600}
+  .volside .lvlab{font:500 11px/1.5 var(--mono);color:var(--mute);padding:0 4px 6px;letter-spacing:.04em}
+  .volmain{padding:22px 26px 70px;overflow:auto}
+  .volmain-in{max-width:820px;margin:0 auto}
+  .vsec{margin:0 0 26px}
+  .vsec h3{font-size:15px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .vitem{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:9px 0}
+  .vitem .vn{font:600 12px/1.9 var(--mono);color:var(--mute);text-align:right}
+  .vitem .vx{font-size:15px;line-height:1.8}
+  .vitem .vd{margin:6px 0 0;font-size:13.5px;line-height:1.85;color:var(--sub)}
+  .vsub-h{grid-column:2;margin:16px 0 2px;font:600 13.5px/1.5 var(--sans);color:var(--brand)}
+  .vsub-d{grid-column:2;margin:4px 0 0;font-size:13.5px;line-height:1.85;color:var(--sub)}
+
+  .cz{display:inline-block;padding:0 5px;border-radius:4px;background:var(--mark-bg);
+    border-bottom:2px solid var(--mark-line);color:transparent;cursor:pointer;white-space:pre}
+  .cz.on{background:transparent;color:var(--mark-ink);border-bottom-color:transparent;font-weight:600}
+
+  .rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px}
+  .rc .rl{font:500 11.5px/1.6 var(--mono);color:var(--mute);letter-spacing:.04em;margin-bottom:9px}
+  .rc .rt{font-size:16px;line-height:1.85}
+  .rc .rk{margin-top:10px;font-size:13px;color:var(--sub);line-height:1.8}
+  .rc .rj{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+  .rc .rj[hidden]{display:none}
+  .rc .rj button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;
+    font:inherit;font-size:13px;cursor:pointer}
+  .rc .rj .ok{border-color:var(--ok-border);color:var(--ok-ink);background:var(--ok-soft)}
+  .rc .rj .no{border-color:#D8B4A6;color:#7A2C1B;background:#FBF0EC}
+  .vcounter{font:500 12px/1.5 var(--mono);color:var(--mute);margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -543,6 +595,7 @@
     <nav class="nav">
       <a href="#bank">题库</a>
       <a href="#method">背题法</a>
+      <a href="#volumes">知识卷</a>
       <a href="#import">导入</a>
       <a href="#legal">声明</a>
     </nav>
@@ -565,7 +618,7 @@
       <ul class="meta">
         <li><span>已收录题量</span><b id="mCount">544</b></li>
         <li><span>题库套数</span><b id="mBanks">4</b></li>
-        <li><span>知识点</span><b>20 组</b></li>
+        <li><span>知识卷</span><b>2 卷 · 304 条</b></li>
         <li><span>记忆档位</span><b>综合常规 / 细节易错 / 低频可跳</b></li>
         <li><span>外部依赖</span><b>0</b></li>
         <li><span>解析来源</span><b>本机生成</b></li>
@@ -659,10 +712,24 @@
     </div>
   </section>
 
+  <section class="sec" id="volumes">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><div class="no">03 / VOLUMES</div><h2>题目之外：知识卷按结构分型收纳</h2></div>
+        <div class="note">条目型逐条挖空回忆，长文型分段诵读。卷正文按需加载，不压首页体积；原文留在仓库里，改规则可重跑。</div>
+      </div>
+      <div class="vol-list" id="volList"><div class="vnote">正在读取卷册索引…</div></div>
+      <div class="lib-foot">
+        <span>结构不同就分型收纳：新增一种结构只需加一个 kind，已有的卷不受影响。</span>
+        <span><span class="mono" id="volFoot">data/knowledge</span></span>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="import">
     <div class="wrap">
       <div class="sec-h">
-        <div><div class="no">03 / IMPORT</div><h2>把别人的题库，变成你的背题界面</h2></div>
+        <div><div class="no">04 / IMPORT</div><h2>把别人的题库，变成你的背题界面</h2></div>
         <div class="note">文字、CSV、JSON、手机截图都能进。识别在本机浏览器完成，题目不上传任何服务器。</div>
       </div>
       <div class="imp">
@@ -706,7 +773,7 @@
   <section class="sec" id="legal">
     <div class="wrap">
       <div class="sec-h">
-        <div><div class="no">04 / SCOPE</div><h2>收录边界与免责</h2></div>
+        <div><div class="no">05 / SCOPE</div><h2>收录边界与免责</h2></div>
         <div class="note">参照考试机构条款与开源素材仓库的通行写法：学习索引、非官方、不售卖、有异议即下线。</div>
       </div>
       <div class="legal">
@@ -1013,6 +1080,22 @@
       </details>
       <div class="side-tip">空格：遮题 / 还原<br>Enter：提交；出答案后按 Enter 下一题<br>← →：切题<br>第 3 天遮答案复述，第 7 天回原题库重做<br>记录只存在于这台设备</div>
     </aside>
+  </div>
+</div>
+
+<div class="stage volstage" id="volStage" hidden>
+  <div class="stage-hd">
+    <button class="btn-line" id="volBack">返回</button>
+    <div class="stage-title"><b id="volName">知识卷</b><span class="mono" id="volProg">0 / 0</span></div>
+    <div class="modes" id="volModes">
+      <button class="chip on" data-vm="read">阅读</button>
+      <button class="chip" data-vm="recall">挖空回忆</button>
+      <button class="chip" data-vm="due">今日复习</button>
+    </div>
+  </div>
+  <div class="stage-body">
+    <aside class="volside" id="volSide"></aside>
+    <main class="volmain" id="volMain"></main>
   </div>
 </div>
 
