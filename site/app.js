@@ -1643,7 +1643,7 @@
   }
 
   function renderVolRead() {
-    var out = ['<div class="volmain-in">'], open = false;
+    var out = ['<div class="volmain-in">'], open = false, st = volStore(), vid = VOL.vol.id;
     VOL.units.forEach(function (u) {
       if (u.sep && u.kind === "sec") {
         if (open) out.push('</section>');
@@ -1660,7 +1660,9 @@
       } else if (u.nav) {
         out.push('<div class="vitem"><div class="vn"></div><div class="vsub-h">' + esc(u.text) + '</div></div>');
       } else {
-        out.push('<div class="vitem"><div class="vn">' + esc(u.n || "·") + '</div><div><div class="vx">' +
+        var rec = st[vid + ":" + u.uid];
+        var dot = rec ? (rec.b >= 3 ? '<span class="vdot g"></span>' : '<span class="vdot y"></span>') : '';
+        out.push('<div class="vitem"><div class="vn">' + esc(u.n || "·") + dot + '</div><div><div class="vx">' +
           esc(u.text) + '</div>');
         (u.detail || []).forEach(function (d) { out.push('<div class="vd">' + esc(d) + '</div>'); });
         out.push('</div></div>');

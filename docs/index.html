@@ -565,6 +565,9 @@
   .vsec h3{font-size:15px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
   .vitem{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:9px 0}
   .vitem .vn{font:600 12px/1.9 var(--mono);color:var(--mute);text-align:right}
+  .vdot{display:block;width:6px;height:6px;border-radius:50%;margin:4px auto 0}
+  .vdot.g{background:var(--brand)}
+  .vdot.y{background:var(--y)}
   .vitem .vx{font-size:15px;line-height:1.8}
   .vitem .vd{margin:6px 0 0;font-size:13.5px;line-height:1.85;color:var(--sub)}
   .vsub-h{grid-column:2;margin:16px 0 2px;font:600 13.5px/1.5 var(--sans);color:var(--brand)}
@@ -2745,7 +2748,7 @@
   }
 
   function renderVolRead() {
-    var out = ['<div class="volmain-in">'], open = false;
+    var out = ['<div class="volmain-in">'], open = false, st = volStore(), vid = VOL.vol.id;
     VOL.units.forEach(function (u) {
       if (u.sep && u.kind === "sec") {
         if (open) out.push('</section>');
@@ -2762,7 +2765,9 @@
       } else if (u.nav) {
         out.push('<div class="vitem"><div class="vn"></div><div class="vsub-h">' + esc(u.text) + '</div></div>');
       } else {
-        out.push('<div class="vitem"><div class="vn">' + esc(u.n || "·") + '</div><div><div class="vx">' +
+        var rec = st[vid + ":" + u.uid];
+        var dot = rec ? (rec.b >= 3 ? '<span class="vdot g"></span>' : '<span class="vdot y"></span>') : '';
+        out.push('<div class="vitem"><div class="vn">' + esc(u.n || "·") + dot + '</div><div><div class="vx">' +
           esc(u.text) + '</div>');
         (u.detail || []).forEach(function (d) { out.push('<div class="vd">' + esc(d) + '</div>'); });
         out.push('</div></div>');
