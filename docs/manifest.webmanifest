@@ -1,0 +1,15 @@
+{
+  "name": "题库工坊 · HCIA-AI / 云赛道",
+  "short_name": "题库工坊",
+  "description": "华为 ICT 大赛两例题库：HCIA-AI 544 题、云赛道 50 题，手机上按红绿灯背题。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F7F4",
+  "theme_color": "#0E5A46",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -3198,6 +3198,14 @@
     });
   }
 
+  function mkKeepView() {
+    if (window.innerWidth > 860) return;
+    var c = document.querySelector("#mockStage .mk-card");
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    if (r.top < 8 || r.bottom < 150) c.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
   function bindMock() {
     var st = document.getElementById("mockStage");
     if (!st) return;
@@ -3215,14 +3223,15 @@
           MK.picks[q.id] = cur;
         } else {
           MK.picks[q.id] = [L];
-          if (MK.i < MK.items.length - 1) setTimeout(function () { MK.i++; renderMock(); }, 260);
+          if (MK.i < MK.items.length - 1) setTimeout(function () { MK.i++; renderMock(); mkKeepView(); }, 260);
         }
         renderMock();
+        mkKeepView();
         return;
       }
-      if (act === "prev") { if (MK.i > 0) { MK.i--; renderMock(); } return; }
-      if (act === "next") { if (MK.i < MK.items.length - 1) { MK.i++; renderMock(); } return; }
-      if (act === "jump") { MK.i = parseInt(el.getAttribute("data-i"), 10); renderMock(); return; }
+      if (act === "prev") { if (MK.i > 0) { MK.i--; renderMock(); mkKeepView(); } return; }
+      if (act === "next") { if (MK.i < MK.items.length - 1) { MK.i++; renderMock(); mkKeepView(); } return; }
+      if (act === "jump") { MK.i = parseInt(el.getAttribute("data-i"), 10); renderMock(); mkKeepView(); return; }
       if (act === "submit") {
         var done = MK.items.filter(function (x) { return (MK.picks[x.q.id] || []).length > 0; }).length;
         if (done < MK.items.length && !confirm("还有 " + (MK.items.length - done) + " 题没答，确定交卷？")) return;

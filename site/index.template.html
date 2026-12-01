@@ -2,11 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>题库工坊 · Tiku Hub</title>
 <meta name="description" content="华为 ICT 大赛题库站，两例分开摆：第一例 HCIA-AI 与三套微认证子库共 544 题，第二例云赛道公开练习卷 50 题，另附考场抄录与学习地图。题目与答案同源于公开页面，解析本机生成，单文件静态页、无追踪、无第三方脚本。">
 <meta name="theme-color" content="#0E5A46">
 <link rel="canonical" href="https://medianigray.github.io/tiku-hub/">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="题库工坊">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="题库工坊 · Tiku Hub">
 <meta property="og:description" content="华为 ICT 大赛两例题库：第一例 HCIA-AI 544 题、第二例云赛道 50 题，按红绿分区背题，答案同源、解析本机生成。">
@@ -333,6 +338,7 @@
   .qnav .sp{margin-left:auto;font-size:12px;color:var(--mute)}
 
   .qside{border-left:1px solid var(--line);background:#FCFCFA;padding:22px 20px;overflow:auto}
+  #volSideBtn,#qaSheetBtn{display:none}
   .side-h{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--sub);margin-bottom:12px}
   .sheet{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
   .cell{aspect-ratio:1;border:1px solid var(--line);border-radius:4px;background:#fff;font-family:var(--mono);font-size:10.5px;color:var(--sub);display:grid;place-items:center}
@@ -869,8 +875,57 @@
   .modes{overflow-x:auto;gap:7px}
   .modes .chip{flex:none;white-space:nowrap;height:36px;padding:0 14px}
   .mk-cell{min-height:34px}
+
+  /* 侧栏在窄屏原本整块隐藏 → 改成底部抽屉，用顶栏「答题卡」唤出 */
+  #qaSheetBtn{display:inline-block;order:1;margin-left:auto;flex:none;padding:8px 13px;font-size:13px}
+  #toolsBtn{order:1;margin-left:0}
+  .stage-hd{flex-wrap:wrap}
+  .stage-hd .stage-title{flex:1 1 100%;order:2;font-size:13.5px;gap:4px 10px;flex-wrap:wrap}
+  .modes{flex:1 1 100%;order:3;margin-left:0}
+  .stage-body{position:relative}
+  .qside{display:none;position:absolute;left:0;right:0;bottom:0;top:auto;z-index:30;
+    max-height:72vh;overflow:auto;padding:16px;border-left:0;border-top:1px solid var(--line);
+    box-shadow:0 -14px 30px rgba(15,20,18,.16);background:#FCFCFA}
+  .stage.open-sheet .qside{display:block}
+  .qside .sheet{gap:5px;grid-template-columns:repeat(auto-fill,minmax(36px,1fr))}
+  .qside .cell{aspect-ratio:auto;min-height:34px;font-size:12px;border-radius:6px}
+  .qside .side-filters .chip{height:32px;padding:0 12px;font-size:12px}
+  .qside .side-acts .linkbtn{padding:8px 0;font-size:13px}
+  .qside .side-tip{font-size:11.5px;line-height:1.7}
 }
 
+
+/* ---------- 手机端增强：章节抽屉 + 回到顶部 ---------- */
+.totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  box-shadow:0 8px 20px rgba(15,20,18,.16);color:var(--sub);font:16px/1 var(--sans);
+  display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.totop.on{display:flex}
+.totop:active{transform:translateY(1px)}
+@media (max-width:680px){
+  #volSideBtn{display:inline-block;order:1;margin-left:auto;flex:none;padding:7px 12px;font-size:12.5px}
+  .volstage .stage-body{display:block;position:relative;overflow:auto;grid-template:none}
+  .volside{position:absolute;left:0;right:0;top:0;z-index:25;max-height:62vh;overflow:auto;
+    display:none;border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgba(15,20,18,.15)}
+  .volstage.side-open .volside{display:block}
+  .volmain{overflow:visible;padding:14px 14px 72px}
+  .totop{right:14px}
+  /* 做题台侧栏（答题卡 + 工具）限高滚动，别把整页拉成 334 格长条 */
+  .qside{max-height:46vh;overflow:auto;border-top:1px solid var(--line)}
+  .qside .sheet{max-height:none}
+  .side-acts{flex-wrap:wrap;gap:6px}
+  .side-acts .linkbtn{padding:8px 0;font-size:13px}
+  .side-tip{font-size:11.5px;line-height:1.7}
+
+  /* 答题卡抽屉的细节（定位与开合在 ≤860 段） */
+  #qaSheetBtn{font-size:12.5px;padding:7px 12px}
+  .qside{padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:74vh}
+  .qside .side-h{font-size:12.5px}
+  .qside .sheet{gap:5px;grid-template-columns:repeat(auto-fill,minmax(36px,1fr))}
+  .qside .cell{aspect-ratio:auto;min-height:36px;font-size:12px;border-radius:6px}
+  .qside .side-filters .chip{height:32px;padding:0 12px;font-size:12px}
+  .qside .side-more summary{padding:8px 0;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -1394,6 +1449,7 @@
   <div class="stage-hd">
     <button class="btn-line" id="closeStage">返回</button>
     <div class="stage-title"><b id="stageBank">题库</b><span class="mono" id="stageProg">0 / 0</span></div>
+    <button class="btn-line" id="qaSheetBtn" aria-expanded="false">答题卡</button>
     <button class="btn-line" id="toolsBtn">工具</button>
     <div class="modes">
       <button class="chip on" data-mode="seq">顺序</button>
@@ -1472,6 +1528,7 @@
       <button class="chip" data-vm="recall">挖空回忆</button>
       <button class="chip" data-vm="due">今日复习</button>
     </div>
+    <button class="btn-line" id="volSideBtn" aria-expanded="false">章节目录</button>
   </div>
   <div class="stage-body">
     <aside class="volside" id="volSide"></aside>
@@ -1489,5 +1546,55 @@
     <span>静态页面 · 无追踪 · 无第三方脚本</span>
   </div>
 </footer>
+<button id="toTop" class="totop" type="button" aria-label="回到顶部">↑</button>
+<script>
+(function(){
+  var btn=document.getElementById("toTop");
+  var sb=document.getElementById("volSideBtn"), vst=document.getElementById("volStage");
+  if(sb&&vst){
+    sb.addEventListener("click",function(){
+      var o=vst.classList.toggle("side-open");
+      sb.setAttribute("aria-expanded",o?"true":"false");
+      sb.textContent=o?"收起目录":"章节目录";
+    });
+    vst.addEventListener("click",function(e){
+      if(!vst.classList.contains("side-open"))return;
+      var t=e.target;
+      if(t.closest(".volside .lvrow"))return;
+      if(t.closest(".volside button")){ vst.classList.remove("side-open"); sb.setAttribute("aria-expanded","false"); sb.textContent="章节目录"; return; }
+      if(t.closest(".volmain")){ vst.classList.remove("side-open"); sb.setAttribute("aria-expanded","false"); sb.textContent="章节目录"; }
+    },true);
+  }
+  var qbtn=document.getElementById("qaSheetBtn"), stg=document.getElementById("stage");
+  if(qbtn&&stg){
+    qbtn.addEventListener("click",function(){
+      var o=stg.classList.toggle("open-sheet");
+      qbtn.setAttribute("aria-expanded",o?"true":"false");
+      qbtn.textContent=o?"收起答题卡":"答题卡";
+    });
+    var sheet=document.getElementById("sheet");
+    if(sheet) sheet.addEventListener("click",function(e){
+      if(!stg.classList.contains("open-sheet"))return;
+      var t=e.target.closest?e.target.closest("[data-jump]"):null;
+      if(!t)return;
+      stg.classList.remove("open-sheet"); qbtn.setAttribute("aria-expanded","false"); qbtn.textContent="答题卡";
+      var card=document.querySelector("#stage .qcard");
+      if(card) card.scrollIntoView({block:"start",behavior:"smooth"});
+    },true);
+  }
+
+  if(!btn)return;
+  var on=false;
+  function upd(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var show=y>560;
+    if(show!==on){on=show;btn.classList.toggle("on",show);}
+  }
+  window.addEventListener("scroll",function(){requestAnimationFrame(upd);},{passive:true});
+  window.addEventListener("resize",upd);
+  btn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+  upd();
+})();
+</script>
 </body>
 </html>
