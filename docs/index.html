@@ -113,6 +113,10 @@
   .mapentry span{font-size:12px;color:#8a8a8a;line-height:1.6}
   .mapentry .btn-line{margin-left:auto;flex:none}
   @media (max-width:640px){.mapentry{flex-direction:column;align-items:stretch}.mapentry .btn-line{margin:10px 0 0}}
+  .casehdr td{padding:9px 14px;background:#f4f2ea;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .casehdr b{font-size:13px;color:var(--brand);letter-spacing:.2px}
+  .casehdr span{margin-left:10px;font-size:12px;color:#8a8a8a}
+  .casehdr:first-child td{border-top:0}
   .go.ghost{color:#8a8a8a;border-style:dashed}
   .qtip{margin-top:12px;padding-left:10px;border-left:2px solid var(--line);font-size:12px;color:#8a8a8a;line-height:1.6}
   .go.ghost:hover{background:#fff;border-color:var(--line);color:var(--ink)}
@@ -663,14 +667,14 @@
   <div class="wrap">
     <section class="hero">
       <div>
-        <span class="ver" id="verLine">HCIA-AI · 第一例</span>
+        <span class="ver" id="verLine">两例：第一例 HCIA-AI · 第二例 云赛道</span>
         <h1>把题收进来，<br>用眼睛记住它。</h1>
-        <p>题库只是这个仓库的第一个模块。真正被交付的是一套看得见、能自己长大的背题方式：题目结构统一，记忆靠颜色和位置，解析交给本机模型，导入交给任意一份你手上的资料。</p>
+        <p>题库只是这个仓库的第一个模块，而且分了例：第一例 HCIA-AI 四套子库，第二例云赛道（公开练习卷 + 考场抄录占位）。真正被交付的是一套看得见、能自己长大的背题方式：题目结构统一，记忆靠颜色和位置，解析交给本机模型，导入交给任意一份你手上的资料。</p>
         <p class="byline">覃祖悦（MedianiGray）维护 · 最近更新 <span class="mono">2026-12-01</span> · <a href="https://github.com/MedianiGray/tiku-hub" target="_blank" rel="noopener">采集与修复记录在仓库</a></p>
       </div>
       <ul class="meta">
-        <li><span>已收录题量</span><b id="mCount">544</b></li>
-        <li><span>题库套数</span><b id="mBanks">4</b></li>
+        <li><span>第一例 · HCIA-AI</span><b id="mCaseA">4 库 · 544 题</b></li>
+        <li><span>第二例 · 云赛道</span><b id="mCaseB">1 库 · 50 题 · 考场占位 1</b></li>
         <li><span>知识卷</span><b>2 卷 · 304 条</b></li>
         <li><span>记忆档位</span><b>综合常规 / 细节易错 / 低频可跳</b></li>
         <li><span>外部依赖</span><b>0</b></li>
@@ -682,8 +686,8 @@
   <section class="sec" id="bank">
     <div class="wrap">
       <div class="sec-h">
-        <div><div class="no">01 / LIBRARY</div><h2>题库只有一套主线，其余是子库</h2></div>
-        <div class="note">不做卡片墙。一行一套题库，点进去就是做题台；新增一套只需要一个 CSV。</div>
+        <div><div class="no">01 / LIBRARY</div><h2>两个例子：第一例 HCIA-AI，第二例云赛道</h2></div>
+        <div class="note">不做卡片墙。按例分组，一行一套题库，点进去就是做题台；新增一套只需要一个 CSV。</div>
       </div>
       <div class="plan" id="planStrip">
         <div class="pcell"><div class="t">今日到期</div><div class="v" id="pDue">0</div></div>
@@ -1588,11 +1592,12 @@
     quickOpen();
   }
 
-  function renderBanks() {
-    var rows = document.getElementById("bankRows");
-    if (!rows) return;
-    var list = bankList();
-    rows.innerHTML = list.map(function (b) {
+  function caseOf(b) {
+    if (b.seed || b.key === "cloudpub" || b.key === "cloud") return "B";
+    return "A";
+  }
+
+  function bankRow(b) {
       if (b.seed) {
         return '<tr class="bank seed" data-bank="cloud" data-seed="cloud">' +
           '<td><div class="lib-name">' + esc(b.name) + '<span class="imp-tag">待录入</span><span>考场抄录 · 题干与选项自录 · 判卷走自判</span></div></td>' +
@@ -1624,7 +1629,24 @@
         '<td>' + tierTxt(b) + tiers + '</td>' +
         '<td><div class="row" style="gap:6px">' +
         '<button class="go" data-start="' + esc(b.key) + '">进入</button></div></td></tr>';
-    }).join("");
+  }
+
+  function renderBanks() {
+    var rows = document.getElementById("bankRows");
+    if (!rows) return;
+    var list = bankList();
+    var gA = [], gB = [];
+    list.forEach(function (b) { (caseOf(b) === "B" ? gB : gA).push(b); });
+    var nA = 0, kB = 0;
+    gA.forEach(function (b) { nA += b.n; });
+    gB.forEach(function (b) { if (b.n > 0) kB++; });
+    var headA = '<tr class="casehdr"><td colspan="5"><b>第一例 · HCIA-AI 方向</b>' +
+      '<span>' + gA.length + ' 套子库 · ' + nA + ' 题 · 同一采集批次，答案同源</span></td></tr>';
+    var headB = gB.length ? ('<tr class="casehdr"><td colspan="5"><b>第二例 · 云赛道</b>' +
+      '<span>公开练习卷 ' + (function () {
+        var n = 0; gB.forEach(function (b) { if (b.key === "cloudpub") n += b.n; }); return n;
+      })() + ' 题（平台没给答案，自判）· 考场抄录占位 · 学习地图单列在下面</span></td></tr>') : "";
+    rows.innerHTML = headA + gA.map(bankRow).join("") + headB + gB.map(bankRow).join("");
     Array.prototype.forEach.call(rows.querySelectorAll("[data-start]"), function (btn) {
       btn.addEventListener("click", function (ev) { ev.stopPropagation(); openDrill(btn.getAttribute("data-start"), "seq"); });
     });
@@ -1640,11 +1662,23 @@
         openDrill(tr.getAttribute("data-bank"), "seq");
       });
     });
-    var mc = document.getElementById("mCount");
-    if (mc) mc.textContent = String(DATA.count || Q.length);
+    var ca = document.getElementById("mCaseA");
+    if (ca) {
+      var aN = 0, aK = 0;
+      list.forEach(function (b) { if (caseOf(b) === "A") { aN += b.n; aK++; } });
+      ca.textContent = aK + " 库 · " + aN + " 题";
+    }
+    var cbEl = document.getElementById("mCaseB");
+    if (cbEl) {
+      var bN = 0, bK = 0, bSeed = 0;
+      list.forEach(function (b) {
+        if (caseOf(b) !== "B") return;
+        if (b.seed) { bSeed++; return; }
+        bN += b.n; bK++;
+      });
+      cbEl.textContent = bK + " 库 · " + bN + " 题" + (bSeed ? " · 考场占位 " + bSeed : "");
+    }
     renderMapEntry();
-    var mb = document.getElementById("mBanks");
-    if (mb) mb.textContent = String(list.filter(function (x) { return !x.custom && !x.seed; }).length);
   }
   function tierTxt() { return ""; }
 

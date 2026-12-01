@@ -351,11 +351,12 @@
     quickOpen();
   }
 
-  function renderBanks() {
-    var rows = document.getElementById("bankRows");
-    if (!rows) return;
-    var list = bankList();
-    rows.innerHTML = list.map(function (b) {
+  function caseOf(b) {
+    if (b.seed || b.key === "cloudpub" || b.key === "cloud") return "B";
+    return "A";
+  }
+
+  function bankRow(b) {
       if (b.seed) {
         return '<tr class="bank seed" data-bank="cloud" data-seed="cloud">' +
           '<td><div class="lib-name">' + esc(b.name) + '<span class="imp-tag">待录入</span><span>考场抄录 · 题干与选项自录 · 判卷走自判</span></div></td>' +
@@ -387,7 +388,24 @@
         '<td>' + tierTxt(b) + tiers + '</td>' +
         '<td><div class="row" style="gap:6px">' +
         '<button class="go" data-start="' + esc(b.key) + '">进入</button></div></td></tr>';
-    }).join("");
+  }
+
+  function renderBanks() {
+    var rows = document.getElementById("bankRows");
+    if (!rows) return;
+    var list = bankList();
+    var gA = [], gB = [];
+    list.forEach(function (b) { (caseOf(b) === "B" ? gB : gA).push(b); });
+    var nA = 0, kB = 0;
+    gA.forEach(function (b) { nA += b.n; });
+    gB.forEach(function (b) { if (b.n > 0) kB++; });
+    var headA = '<tr class="casehdr"><td colspan="5"><b>第一例 · HCIA-AI 方向</b>' +
+      '<span>' + gA.length + ' 套子库 · ' + nA + ' 题 · 同一采集批次，答案同源</span></td></tr>';
+    var headB = gB.length ? ('<tr class="casehdr"><td colspan="5"><b>第二例 · 云赛道</b>' +
+      '<span>公开练习卷 ' + (function () {
+        var n = 0; gB.forEach(function (b) { if (b.key === "cloudpub") n += b.n; }); return n;
+      })() + ' 题（平台没给答案，自判）· 考场抄录占位 · 学习地图单列在下面</span></td></tr>') : "";
+    rows.innerHTML = headA + gA.map(bankRow).join("") + headB + gB.map(bankRow).join("");
     Array.prototype.forEach.call(rows.querySelectorAll("[data-start]"), function (btn) {
       btn.addEventListener("click", function (ev) { ev.stopPropagation(); openDrill(btn.getAttribute("data-start"), "seq"); });
     });
@@ -403,11 +421,23 @@
         openDrill(tr.getAttribute("data-bank"), "seq");
       });
     });
-    var mc = document.getElementById("mCount");
-    if (mc) mc.textContent = String(DATA.count || Q.length);
+    var ca = document.getElementById("mCaseA");
+    if (ca) {
+      var aN = 0, aK = 0;
+      list.forEach(function (b) { if (caseOf(b) === "A") { aN += b.n; aK++; } });
+      ca.textContent = aK + " 库 · " + aN + " 题";
+    }
+    var cbEl = document.getElementById("mCaseB");
+    if (cbEl) {
+      var bN = 0, bK = 0, bSeed = 0;
+      list.forEach(function (b) {
+        if (caseOf(b) !== "B") return;
+        if (b.seed) { bSeed++; return; }
+        bN += b.n; bK++;
+      });
+      cbEl.textContent = bK + " 库 · " + bN + " 题" + (bSeed ? " · 考场占位 " + bSeed : "");
+    }
     renderMapEntry();
-    var mb = document.getElementById("mBanks");
-    if (mb) mb.textContent = String(list.filter(function (x) { return !x.custom && !x.seed; }).length);
   }
   function tierTxt() { return ""; }
 
