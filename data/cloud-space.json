@@ -1,38 +1,500 @@
 {
-  "generated": "2026-11-30",
-  "space": "华为ICT大赛 - 云赛道学习空间（中国区）",
-  "source": "https://talent.shixizhi.huawei.com/center/privateCenter.htm?schoolId=1365189427395223554&type=studyCenter_LearningTask&sxz-lang=zh_CN&mapDetail=3&mapDetailId=1621422414293909506",
-  "mode": "自判",
-  "total_items": 60,
-  "distinct_items": 42,
-  "distinct_courses": 29,
-  "distinct_links": 13,
-  "chapters": [
-    { "no": 1, "name": "第十一届大赛学习空间", "count": 1 },
-    { "no": 2, "name": "历届真题及考纲解读", "count": 8 },
-    { "no": 3, "name": "省资格赛学习资源", "count": 15 },
-    { "no": 4, "name": "省赛学习资源", "count": 20 },
-    { "no": 5, "name": "全国/全球总决赛学习资源", "count": 12 },
-    { "no": 6, "name": "认证专区", "count": 2 },
-    { "no": 7, "name": "产品文档", "count": 2 }
-  ],
-  "exam": {
-    "title": "第十届华为ICT大赛实践赛-省初赛-云赛道样题",
-    "examId": "2080474438973210626",
-    "code": "20260724001",
-    "score": 1000,
-    "minutes": 60,
-    "questions": 60,
-    "typeMix": { "判断": 15, "单选": 25, "多选": 20 },
-    "bankMix": { "Cloud": 36, "AI": 24 },
-    "attempts": "不限",
-    "lastResult": { "date": "2026-11-15", "score": 932, "correct": 56, "total": 60, "cloud": "34/36", "ai": "22/24" }
+ "generated": "2026-11-30",
+ "space": "华为ICT大赛 - 云赛道学习空间（中国区）",
+ "source": "https://talent.shixizhi.huawei.com/center/privateCenter.htm?schoolId=1365189427395223554&type=studyCenter_LearningTask&mapDetail=3&mapDetailId=1621422414293909506",
+ "mode": "自判",
+ "total_items": 60,
+ "distinct_items": 42,
+ "distinct_courses": 29,
+ "distinct_links": 13,
+ "chapters": [
+  {
+   "no": 1,
+   "name": "第十一届大赛学习空间",
+   "count": 1,
+   "items": [
+    {
+     "no": 1,
+     "kind": "课程",
+     "right": "必修",
+     "title": "第十一届华为ICT大赛 - 云赛道大赛空间（中国区）",
+     "note": null
+    }
+   ]
   },
-  "blockers": [
-    "平台不提供逐题解析：结果页只有概况与知识点得分表，点知识点不展开",
-    "考试域接口需要页面内 token，浏览器外请求一律 403",
-    "除已报名的 2025-2026 一门，其余七届真题课显示「我要报名」，考纲与真题不可读",
-    "交卷后仅返回总分，答案需自行判定"
-  ],
-  "howto": "进考场抄题干与选项 → 在导入页按「题干 / 选项 / 答案留空」录入 → 站内按自判模式作答并记录"
+  {
+   "no": 2,
+   "name": "历届真题及考纲解读",
+   "count": 8,
+   "items": [
+    {
+     "no": 1,
+     "kind": "课程",
+     "right": "选修",
+     "title": "华为ICT大赛 2025-2026 - 云赛道大赛空间（中国区） - 云赛道",
+     "note": "已学 12%"
+    },
+    {
+     "no": 2,
+     "kind": "课程",
+     "right": "选修",
+     "title": "华为ICT大赛 2024-2025 - 云赛道大赛空间（中国区） - 云赛道",
+     "note": null
+    },
+    {
+     "no": 3,
+     "kind": "课程",
+     "right": "选修",
+     "title": "华为ICT大赛2023-2024实践赛云赛道真题实战课程",
+     "note": null
+    },
+    {
+     "no": 4,
+     "kind": "课程",
+     "right": "选修",
+     "title": "华为ICT大赛 2023-2024 - 云赛道大赛空间（中国区） - 云赛道",
+     "note": null
+    },
+    {
+     "no": 5,
+     "kind": "课程",
+     "right": "选修",
+     "title": "华为ICT大赛 2022-2023 - 云赛道大赛空间（中国区） - 云赛道",
+     "note": null
+    },
+    {
+     "no": 6,
+     "kind": "课程",
+     "right": "选修",
+     "title": "华为ICT大赛 2021-2022 - 云赛道大赛空间（中国区） - 云赛道",
+     "note": null
+    },
+    {
+     "no": 7,
+     "kind": "课程",
+     "right": "选修",
+     "title": "华为ICT大赛 2019-2020 - 云赛道大赛空间（中国区） - 云赛道",
+     "note": null
+    },
+    {
+     "no": 8,
+     "kind": "课程",
+     "right": "选修",
+     "title": "华为ICT大赛 2018-2019 - 云赛道大赛空间（中国区） - 云赛道",
+     "note": null
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "name": "省资格赛学习资源",
+   "count": 15,
+   "items": [
+    {
+     "no": 1,
+     "kind": "课程",
+     "right": "选修",
+     "title": "AI Coding入门与实践",
+     "note": "2026-10-16 开课，6章+5实验+随堂测试+结课测试"
+    },
+    {
+     "no": 2,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDA-AI 人工智能入门级开发者认证在线课程 V2.0",
+     "note": null
+    },
+    {
+     "no": 3,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDA-Tech Essentials 云技术精髓入门级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 4,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDA-Cloud Native 云原生入门级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 5,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIA-Cloud Computing V5.5 华为认证云计算工程师在线课程",
+     "note": null
+    },
+    {
+     "no": 6,
+     "kind": "课程",
+     "right": "选修",
+     "title": "搜索与人工智能",
+     "note": null
+    },
+    {
+     "no": 7,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIA-AI V4.0 华为认证人工智能工程师在线课程",
+     "note": null
+    },
+    {
+     "no": 8,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIA-AI Solution V1.0 华为认证AI解决方案工程师在线课程",
+     "note": null
+    },
+    {
+     "no": 9,
+     "kind": "课程",
+     "right": "选修",
+     "title": "课程介绍：HCCDA-Tech Essentials 云技术精髓入门级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 10,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIA-Cloud Service V3.5 Course",
+     "note": null
+    },
+    {
+     "no": 11,
+     "kind": "课程",
+     "right": "选修",
+     "title": "人工智能通识V1.0",
+     "note": null
+    },
+    {
+     "no": 12,
+     "kind": "课程",
+     "right": "选修",
+     "title": "软件需求工程V1.0",
+     "note": null
+    },
+    {
+     "no": 13,
+     "kind": "链接",
+     "right": "选修",
+     "title": "人工智能通识模块化实验合集",
+     "note": null
+    },
+    {
+     "no": 14,
+     "kind": "链接",
+     "right": "选修",
+     "title": "软件需求工程模块化实验合集",
+     "note": null
+    },
+    {
+     "no": 15,
+     "kind": "课程",
+     "right": "选修",
+     "title": "基于华为云的WordPress个人博客搭建",
+     "note": null
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "name": "省赛学习资源",
+   "count": 20,
+   "items": [
+    {
+     "no": 1,
+     "kind": "课程",
+     "right": "选修",
+     "title": "AI Coding入门与实践",
+     "note": null
+    },
+    {
+     "no": 2,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDA-Cloud Native 云原生入门级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 3,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDA-Tech Essentials 云技术精髓入门级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 4,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDA-AI 人工智能入门级开发者认证在线课程 V1.0",
+     "note": "下线日期 2026-12-31"
+    },
+    {
+     "no": 5,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDP-Cloud Migration 云迁移工作级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 6,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDP-Solution Architectures 解决方案架构工作级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 7,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIA-Cloud Computing V5.5 华为认证云计算工程师在线课程",
+     "note": null
+    },
+    {
+     "no": 8,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCIA-Cloud Service",
+     "note": null
+    },
+    {
+     "no": 9,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIA-AI Solution V1.0 华为认证AI解决方案工程师在线课程",
+     "note": null
+    },
+    {
+     "no": 10,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIA-AI V4.0 华为认证人工智能工程师在线课程",
+     "note": null
+    },
+    {
+     "no": 11,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIP-Cloud Computing V5.0 华为认证云计算高级工程师在线课程",
+     "note": null
+    },
+    {
+     "no": 12,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCIP-Cloud Service Solutions Architect",
+     "note": null
+    },
+    {
+     "no": 13,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCIP-AI-EI Developer V2.5",
+     "note": null
+    },
+    {
+     "no": 14,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIP-AI-MindSpore Developer V1.0 华为认证MindSpore高级工程师在线课程",
+     "note": null
+    },
+    {
+     "no": 15,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCIP-AI Solution Architect",
+     "note": null
+    },
+    {
+     "no": 16,
+     "kind": "课程",
+     "right": "选修",
+     "title": "人工智能通识V1.0",
+     "note": null
+    },
+    {
+     "no": 17,
+     "kind": "课程",
+     "right": "选修",
+     "title": "搜索与人工智能",
+     "note": null
+    },
+    {
+     "no": 18,
+     "kind": "链接",
+     "right": "选修",
+     "title": "人工智能通识模块化实验合集",
+     "note": null
+    },
+    {
+     "no": 19,
+     "kind": "链接",
+     "right": "选修",
+     "title": "软件需求工程模块化实验合集",
+     "note": null
+    },
+    {
+     "no": 20,
+     "kind": "课程",
+     "right": "选修",
+     "title": "基于华为云的WordPress个人博客搭建",
+     "note": null
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "name": "全国/全球总决赛学习资源",
+   "count": 12,
+   "items": [
+    {
+     "no": 1,
+     "kind": "课程",
+     "right": "选修",
+     "title": "AI Coding入门与实践",
+     "note": null
+    },
+    {
+     "no": 2,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDP-Cloud Migration 云迁移工作级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 3,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDP-Solution Architectures 解决方案架构工作级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 4,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCCDE-Solution Architectures 解决方案架构专业级开发者认证",
+     "note": null
+    },
+    {
+     "no": 5,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIP-Cloud Computing V5.0 华为认证云计算高级工程师在线课程",
+     "note": null
+    },
+    {
+     "no": 6,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCIP-Cloud Service Solutions Architect",
+     "note": null
+    },
+    {
+     "no": 7,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCIP-AI-EI Developer V2.5",
+     "note": null
+    },
+    {
+     "no": 8,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCIP-AI Solution Architect",
+     "note": null
+    },
+    {
+     "no": 9,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCCDP-AI 人工智能工作级开发者认证在线课程",
+     "note": null
+    },
+    {
+     "no": 10,
+     "kind": "课程",
+     "right": "选修",
+     "title": "HCIE-Cloud Service Solutions Architect V2.0 华为认证云服务架构专家在线课程",
+     "note": null
+    },
+    {
+     "no": 11,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCIE-Cloud Computing",
+     "note": null
+    },
+    {
+     "no": 12,
+     "kind": "链接",
+     "right": "选修",
+     "title": "HCIE-AI Solution Architect",
+     "note": null
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "name": "认证专区",
+   "count": 2,
+   "items": [
+    {
+     "no": 1,
+     "kind": "链接",
+     "right": "选修",
+     "title": "华为云开发者认证",
+     "note": "指向 edu.huaweicloud.com 认证体系"
+    },
+    {
+     "no": 2,
+     "kind": "链接",
+     "right": "选修",
+     "title": "华为职业认证",
+     "note": "指向 e.huawei.com/cn/talent 职业认证体系"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "name": "产品文档",
+   "count": 2,
+   "items": [
+    {
+     "no": 1,
+     "kind": "链接",
+     "right": "选修",
+     "title": "华为云帮助中心",
+     "note": null
+    },
+    {
+     "no": 2,
+     "kind": "链接",
+     "right": "选修",
+     "title": "云学堂",
+     "note": null
+    }
+   ]
+  }
+ ],
+ "exam": {
+  "title": "第十届华为ICT大赛实践赛-省初赛-云赛道样题",
+  "examId": "2080474438973210626",
+  "code": "20260724001",
+  "score": 1000,
+  "minutes": 60,
+  "questions": 60,
+  "typeMix": {
+   "单选": 25,
+   "多选": 20,
+   "判断": 15
+  },
+  "bankMix": {
+   "Cloud": 36,
+   "AI": 24
+  },
+  "note": "平台只给总分与对错，不给逐题答案；练习次数无限制，60 分钟倒计时",
+  "url": "https://talent.shixizhi.huawei.com/iexam/1365189427395223554/examInfo?examId=2080474438973210626&sxz-lang=zh_CN&source=course&headershow=true&hiddenCrumbs=true"
+ }
 }

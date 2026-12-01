@@ -156,9 +156,132 @@
     return cb;
   }
 
+  /* ---------- 云赛道学习地图 ---------- */
+  var CLOUD_KEY = "tikuHub.cloud.v1";
+  var CLOUD_OPEN = {};
+
+  function cloudDone() {
+    try { return JSON.parse(localStorage.getItem(CLOUD_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function cloudDoneSave(o) {
+    try { localStorage.setItem(CLOUD_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+
+  function renderCloud() {
+    var d = DATA.cloud || {};
+    var chs = d.chapters || [];
+    var done = cloudDone();
+    var total = 0, dn = 0;
+    chs.forEach(function (c) {
+      (c.items || []).forEach(function (it) {
+        total++; if (done[c.no + "-" + it.no]) dn++;
+      });
+    });
+    var lead = document.getElementById("clLead");
+    if (lead) {
+      lead.innerHTML = "<b>" + esc(d.space || "华为ICT大赛 · 云赛道学习空间") + "</b>：平台按 7 关铺了 " +
+        esc(String(d.total_items || total)) + " 条资源，去掉重复 " + esc(String(d.distinct_items || "?")) +
+        " 条（课程 " + esc(String(d.distinct_courses || "?")) + " + 链接 " + esc(String(d.distinct_links || "?")) +
+        "）。这里按关卡原样列出，勾一条算一条，进度只存本机。";
+    }
+    var stats = document.getElementById("clStats");
+    if (stats) {
+      var cells = [
+        ["资源条数", d.total_items || total],
+        ["去重后", d.distinct_items || "?"],
+        ["课程", d.distinct_courses || "?"],
+        ["链接", d.distinct_links || "?"],
+        ["已勾", dn + " / " + total]
+      ];
+      stats.innerHTML = cells.map(function (c) {
+        return '<div class="cl-stat"><b>' + esc(String(c[1])) + "</b>" + esc(c[0]) + "</div>";
+      }).join("");
+    }
+    var box = document.getElementById("clChapters");
+    if (!box) return;
+    box.innerHTML = chs.map(function (c) {
+      var items = c.items || [];
+      var cnt = items.filter(function (it) { return done[c.no + "-" + it.no]; }).length;
+      var open = CLOUD_OPEN[c.no] || (c.no === 1);
+      return '<div class="cl-ch' + (open ? " open" : "") + '" data-ch="' + c.no + '">' +
+        '<div class="cl-hd"><span class="cl-no">' + c.no + "</span><b>" + esc(c.name) + "</b>" +
+        "<em>" + cnt + " / " + items.length + "</em></div>" +
+        '<div class="cl-items">' + items.map(function (it) {
+          var k = c.no + "-" + it.no;
+          return '<div class="cl-item' + (done[k] ? " on" : "") + '">' +
+            '<input type="checkbox" data-ck="' + k + '"' + (done[k] ? " checked" : "") + ">" +
+            '<span class="cl-kind">' + esc(it.kind || "资源") + "</span>" +
+            '<span class="cl-t">' + esc(it.title || "") +
+            (it.right ? ' <span class="cl-kind">' + esc(it.right) + "</span>" : "") + "</span>" +
+            (it.note ? '<span class="cl-note">' + esc(it.note) + "</span>" : "") +
+            "</div>";
+        }).join("") + "</div></div>";
+    }).join("");
+    var prog = document.getElementById("clProg");
+    if (prog) prog.textContent = "已勾 " + dn + " / " + total;
+  }
+
+  function openCloud() {
+    var st = document.getElementById("cloudStage");
+    if (!st) return;
+    var qk = document.getElementById("quickStage");
+    if (qk) qk.hidden = true;
+    st.hidden = false;
+    document.body.style.overflow = "hidden";
+    var d = DATA.cloud || {};
+    var sp = document.getElementById("clSpace"), ex = document.getElementById("clExam");
+    if (sp && d.source) sp.href = d.source;
+    if (ex && d.exam && d.exam.url) ex.href = d.exam.url;
+    renderCloud();
+  }
+
+  function closeCloud() {
+    var st = document.getElementById("cloudStage");
+    if (st) st.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function bindCloud() {
+    var st = document.getElementById("cloudStage");
+    if (!st) return;
+    on("clBack", "click", closeCloud);
+    st.addEventListener("click", function (ev) {
+      var hd = ev.target.closest ? ev.target.closest(".cl-hd") : null;
+      if (hd) {
+        var ch = hd.parentNode;
+        var no = ch.getAttribute("data-ch");
+        CLOUD_OPEN[no] = !ch.classList.contains("open");
+        ch.classList.toggle("open");
+        return;
+      }
+      var ck = ev.target;
+      if (ck && ck.getAttribute && ck.getAttribute("data-ck")) {
+        var o = cloudDone();
+        if (ck.checked) o[ck.getAttribute("data-ck")] = 1; else delete o[ck.getAttribute("data-ck")];
+        cloudDoneSave(o);
+        var row = ck.parentNode;
+        if (row && row.classList) row.classList.toggle("on", ck.checked);
+        var chs = DATA.cloud && DATA.cloud.chapters ? DATA.cloud.chapters : [];
+        var n = 0, t = 0;
+        chs.forEach(function (c) { (c.items || []).forEach(function (it) { t++; if (o[c.no + "-" + it.no]) n++; }); });
+        var prog = document.getElementById("clProg");
+        if (prog) prog.textContent = "已勾 " + n + " / " + t;
+        var chEl = ck.closest ? ck.closest(".cl-ch") : null;
+        if (chEl) {
+          var em = chEl.querySelector(".cl-hd em");
+          var items = chEl.querySelectorAll(".cl-item").length;
+          var cnt = chEl.querySelectorAll(".cl-item.on").length;
+          if (em) em.textContent = cnt + " / " + items;
+        }
+      }
+    });
+  }
+
   function quickOpen() {
     var st = document.getElementById("quickStage");
     if (!st) return;
+    var cl = document.getElementById("cloudStage");
+    if (cl) cl.hidden = true;
     st.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("qkCount").textContent = "已录 " + cloudBank().questions.length + " 题";
@@ -207,13 +330,14 @@
       if (b.seed) {
         var sc = (DATA.cloud && DATA.cloud.chapters) || [];
         var sum = sc.map(function (c) { return c.name + " " + c.count; }).join(" · ");
-        return '<tr class="bank seed" data-bank="cloud" data-seed="cloud">' +
+        return '<tr class="bank seed" data-bank="cloud" data-seed="cloud" data-map="cloud">' +
           '<td><div class="lib-name">' + esc(b.name) + '<span class="imp-tag">待录入</span><span>平台不给逐题答案 · 走自判记录</span></div>' +
           (sum ? '<div class="seedline">' + esc(sum) + '</div>' : '') + '</td>' +
           '<td><span class="num">—</span></td>' +
           '<td><span class="num">0</span></td>' +
           '<td><div class="tierline"><em>自判模式 · 题干与选项自录，判对判错自己定</em></div></td>' +
-          '<td><button class="go" data-seed="cloud">录入</button></td></tr>';
+          '<td><div class="row" style="gap:6px"><button class="go" data-map="cloud">地图</button>' +
+          '<button class="go ghost" data-seed="cloud">录题</button></div></td></tr>';
       }
       var typed = [b.s ? "单选 " + b.s : "", b.m ? "多选 " + b.m : "", b.j ? "判断 " + b.j : ""].filter(Boolean).join(" · ");
       var isCloudSeeded = b.custom && b.key === "cloud";
@@ -235,7 +359,9 @@
         '<td><span class="num">' + esc(typed || "—") + '</span></td>' +
         '<td><span class="num">' + b.n + '</span></td>' +
         '<td>' + tierTxt(b) + tiers + '</td>' +
-        '<td><button class="go" data-start="' + esc(b.key) + '">进入</button></td></tr>';
+        '<td><div class="row" style="gap:6px">' +
+        ((b.custom && b.key === "cloud") ? '<button class="go" data-map="cloud">地图</button>' : '') +
+        '<button class="go" data-start="' + esc(b.key) + '">进入</button></div></td></tr>';
     }).join("");
     Array.prototype.forEach.call(rows.querySelectorAll("[data-start]"), function (btn) {
       btn.addEventListener("click", function (ev) { ev.stopPropagation(); openDrill(btn.getAttribute("data-start"), "seq"); });
@@ -243,9 +369,12 @@
     Array.prototype.forEach.call(rows.querySelectorAll("[data-seed]"), function (btn) {
       btn.addEventListener("click", function (ev) { ev.stopPropagation(); seedTip(); });
     });
+    Array.prototype.forEach.call(rows.querySelectorAll("[data-map]"), function (btn) {
+      btn.addEventListener("click", function (ev) { ev.stopPropagation(); if (btn.tagName === "TR") openCloud(); else openCloud(); });
+    });
     Array.prototype.forEach.call(rows.querySelectorAll("tr.bank"), function (tr) {
       tr.addEventListener("click", function () {
-        if (tr.getAttribute("data-seed")) { seedTip(); return; }
+        if (tr.getAttribute("data-map")) { openCloud(); return; }
         openDrill(tr.getAttribute("data-bank"), "seq");
       });
     });
@@ -1768,7 +1897,7 @@
   }
   function syncLocalSize() {
     var n = 0;
-    ["tikuHub.v2", "tikuHub.vol.v1", "tikuHub.volLocal.v1", "tikuHub.set.v1"].forEach(function (k) {
+    ["tikuHub.v2", "tikuHub.vol.v1", "tikuHub.cloud.v1", "tikuHub.volLocal.v1", "tikuHub.set.v1"].forEach(function (k) {
       n += (localStorage.getItem(k) || "").length;
     });
     return Math.round(n / 1024);
@@ -1780,6 +1909,7 @@
       at: new Date().toISOString(),
       store: store,
       vol: volStore(),
+      cloud: (function () { try { return JSON.parse(localStorage.getItem("tikuHub.cloud.v1") || "{}"); } catch (e) { return {}; } })(),
       volLocal: localVols(),
       set: SET
     };
@@ -1843,6 +1973,7 @@
         if (!confirm("云端 v" + j.ver + "（" + j.updated + "）会覆盖本机记录，继续？")) return;
         localStorage.setItem("tikuHub.v2", JSON.stringify(p.store || {}));
         localStorage.setItem("tikuHub.vol.v1", JSON.stringify(p.vol || {}));
+        if (p.cloud) localStorage.setItem("tikuHub.cloud.v1", JSON.stringify(p.cloud));
         localStorage.setItem("tikuHub.volLocal.v1", JSON.stringify(p.volLocal || []));
         localStorage.setItem("tikuHub.set.v1", JSON.stringify(p.set || {}));
         cfg.ver = j.ver; cfg.at = j.updated; syncCfgSave(cfg);
@@ -2571,6 +2702,7 @@
   bindVolumes();
   bindVolNew();
   bindSync();
+  bindCloud();
   initVolumes();
   renderBanks();
   renderPlan();

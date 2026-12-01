@@ -79,6 +79,17 @@
 
 上线路径写在 `cloud/README.md`：Docker / compose 起服务，Nginx 反代 + certbot 证书，安全组只开 22 和 443，SQLite 备份用 rclone 推 OBS。**口令单值共用、非多用户**，够个人自用；要区分人得加账号表，现在没做。
 
+## 云赛道：把学习空间的 7 关搬进站里
+
+平台的学习空间按 7 关铺了 60 条资源，去掉重复是 42 条（29 课程 + 13 链接）。这些原本只能在华为人才在线的页面里翻，动线和学习记录分家。站里给了一份**同构的地图**：
+
+- 数据来自 `data/cloud-space.json`，由 `tools/ingest_cloud_space.py` 从 `data/cloud-space-src.json` 生成——只搬清单里真实有的东西：章、条号、类型（课程/链接）、选修/必修、平台给的进度备注。
+- 逐条入口平台没给，所以**不编 URL**；地图只保留两个真链：学习空间与省初赛样题页。
+- 库列表里云赛道那一行点「地图」进入：7 关折叠、勾一条算一条、章内与全局计数联动，进度存 `tikuHub.cloud.v1`，随云同步一起搬走。
+- 底部直达「快速录题」：考场里抄下的题干与选项直接进第 5 库，判卷走自判。
+
+样题口径也写进同一份数据：60 题 / 1000 分 / 60 分钟 / 25 单选 + 20 多选 + 15 判断 / Cloud 36 + AI 24，平台只回总分与对错，不给逐题答案。
+
 ## 目录结构
 
 ```
@@ -92,6 +103,8 @@ tiku-hub/
 ├─ data/
 │  ├─ questions.json      544 题结构化数据（由 CSV 提取，已剔重复与坏行）
 │  ├─ topics-ai-suite.json 知识点分档统计
+│  ├─ cloud-space.json    云赛道学习地图（7 关 60 条 + 样题口径）
+│  ├─ cloud-space-src.json 学习空间原始清单（重跑摄取用）
 │  └─ knowledge/
 │     ├─ index.json       卷册索引（列表页直接读这份）
 │     ├─ hist-gangyao.json  《纲要》应知应会知识点：章节 → 条目 → 展开段
@@ -100,7 +113,8 @@ tiku-hub/
 ├─ tools/
 │  ├─ extract_bank.py     本地 CSV + 分档表 → data/questions.json
 │  ├─ build_site.py       模板 + 引擎 + 数据 → docs/index.html
-│  └─ ingest_knowledge.py docx / zip → 知识卷 JSON（按结构分型编录）
+│  ├─ ingest_knowledge.py docx / zip → 知识卷 JSON（按结构分型编录）
+│  └─ ingest_cloud_space.py 资源清单 → 云赛道学习地图 JSON
 ├─ cloud/
 │  ├─ server.py           同步服务：SQLite + HTTP，单文件零依赖
 │  ├─ Dockerfile / docker-compose.yml / nginx.conf

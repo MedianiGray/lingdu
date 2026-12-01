@@ -107,6 +107,8 @@
   .dot.g{background:var(--g)} .dot.y{background:var(--y)} .dot.r{background:var(--r)}
   .go{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 12px;font-size:13px;color:var(--ink)}
   .go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+  .go.ghost{color:#8a8a8a;border-style:dashed}
+  .go.ghost:hover{background:#fff;border-color:var(--line);color:var(--ink)}
   .lib-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;font-size:12.5px;color:var(--sub);background:#FCFCFA}
   .lib-foot a{color:var(--brand);text-decoration:none;border-bottom:1px solid var(--brand-soft)}
   .imp-tag{font-size:11px;color:var(--brand);border:1px solid var(--brand-soft);background:var(--brand-soft);border-radius:4px;padding:1px 6px;margin-left:6px}
@@ -170,6 +172,28 @@
   /* stage */
   .stage{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}
   .stage[hidden]{display:none}
+  .cl-body{flex:1;overflow:auto;padding:22px}
+  .cl-wrap{max-width:920px;margin:0 auto}
+  .cl-lead{font-size:14px;color:#555;line-height:1.7;margin-bottom:14px}
+  .cl-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .cl-stat{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-size:12px;color:#777;min-width:96px}
+  .cl-stat b{display:block;font-size:19px;color:var(--brand);font-weight:600;line-height:1.4}
+  .cl-ch{border:1px solid var(--line);background:#fff;border-radius:8px;margin-bottom:10px;overflow:hidden}
+  .cl-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;background:#faf9f5;user-select:none}
+  .cl-hd:hover{background:#f4f2ea}
+  .cl-hd b{flex:1;font-size:14px}
+  .cl-hd em{font-style:normal;font-size:12px;color:#999}
+  .cl-no{flex:none;width:20px;height:20px;border-radius:4px;background:var(--brand);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .cl-items{display:none;padding:0 14px 10px}
+  .cl-ch.open .cl-items{display:block}
+  .cl-item{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}
+  .cl-item input{margin-top:4px;flex:none}
+  .cl-kind{flex:none;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#7a7a7a;margin-top:2px}
+  .cl-t{flex:1;line-height:1.55}
+  .cl-item.on .cl-t{color:#a8a8a8;text-decoration:line-through}
+  .cl-note{flex:none;font-size:12px;color:var(--brand);margin-top:3px}
+  .cl-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
   .qk-body{flex:1;overflow:auto;padding:22px}
   .qk-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
   .qk-card textarea{min-height:104px}
@@ -1050,6 +1074,26 @@
     <div class="set-foot">
       <button class="btn-line" id="setReset">恢复默认</button>
       <span class="cap">改动立即生效，只存本机；换设备回到默认。</span>
+    </div>
+  </div>
+</div>
+
+<div class="stage" id="cloudStage" hidden>
+  <div class="stage-hd">
+    <button class="btn-line" id="clBack">返回</button>
+    <div class="stage-title"><b>云赛道学习地图</b><span class="mono" id="clProg">—</span></div>
+  </div>
+  <div class="cl-body">
+    <div class="cl-wrap">
+      <div class="cl-lead" id="clLead"></div>
+      <div class="cl-stats" id="clStats"></div>
+      <div id="clChapters"></div>
+      <div class="cl-foot">
+        <button class="btn-main" data-seed="cloud">快速录题</button>
+        <a class="btn-line" id="clSpace" href="#" target="_blank" rel="noopener">打开学习空间</a>
+        <a class="btn-line" id="clExam" href="#" target="_blank" rel="noopener">打开省初赛样题</a>
+      </div>
+      <div class="cap" style="margin-top:12px">勾选只记在这台设备（可随云同步搬走）；平台没给逐条入口，按标题在学习空间里搜最快。</div>
     </div>
   </div>
 </div>
