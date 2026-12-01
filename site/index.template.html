@@ -563,6 +563,7 @@
   /* 做题工具抽屉 */
   .ovcard.tools{max-width:640px}
   .tool-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+  .tool-grid3{grid-template-columns:repeat(3,1fr)}
   .tool{text-align:left;border:1px solid var(--line);border-radius:9px;background:#fff;padding:11px 13px}
   .tool:hover{border-color:var(--brand);background:var(--brand-soft)}
   .tool b{display:block;font-size:13.5px;font-weight:650;color:var(--ink)}
@@ -652,7 +653,7 @@
   html[data-el-exp="large"] .expl dl{font-size:14px}
   @media (min-width:641px){
     .pp-grid{grid-template-columns:repeat(14,1fr)}
-    .tool-grid{grid-template-columns:1fr 1fr}
+    .tool-grid:not(.tool-grid3){grid-template-columns:1fr 1fr}
     .mode-cards{grid-template-columns:1fr 1fr}
   }
   @media (min-width:960px){.pp-grid{grid-template-columns:repeat(18,1fr)}}
@@ -1461,25 +1462,16 @@
 <div class="overlay" id="toolsOv" hidden>
   <div class="ovcard tools">
     <div class="ov-h"><h3>做题工具</h3><button class="ov-x" data-close="toolsOv" aria-label="关闭">×</button></div>
-    <div class="cap">桌面端侧栏有同样的入口；这里保证缩窄窗口、放大字号或手机上也能找到。</div>
-    <div class="rv-sec">显示</div>
-    <button class="tool tool-wide" data-tool="settings"><b>显示设置 / 阅读模式</b><span>极简模式一路点下去，解析模式完整展开；字号、疏密、主色自己定，自动适配屏幕</span></button>
-    <div class="rv-sec">全卷与背题</div>
-    <div class="tool-grid">
-      <button class="tool" data-tool="paper"><b>整卷总览 / 阅卷结果</b><span>答题卡、卷面顺序、每题对错与答案，一览到底</span></button>
-      <button class="tool" data-tool="mem"><b>背题模式</b><span>答案置顶、遮住答案自测，按视觉记忆法背</span></button>
-      <button class="tool" data-tool="recite"><b>速记扫读</b><span>正确答案、干扰项、视觉锚点同屏扫读</span></button>
-      <button class="tool" data-tool="search"><b>全库检索</b><span>题干、选项、答案、题号都能搜，命中直接回原题</span></button>
-    </div>
-    <div class="rv-sec">范围与总结</div>
-    <div class="tool-grid">
-      <button class="tool" data-tool="review"><b>生成复习单</b><span>自己选范围，不按固定题量切批，点行末回原题</span></button>
-      <button class="tool" data-tool="report"><b>总体总结</b><span>正确率、分题型表现、错题档位与下一步</span></button>
-    </div>
-    <div class="rv-sec">本机记录</div>
-    <div class="tool-grid">
-      <button class="tool" data-tool="export"><b>导出红叉 JSON</b><span>带走错题记录，或换设备导入</span></button>
-      <button class="tool" data-tool="reset"><b>清空本机记录</b><span>只清做题记录，导入的自建题库保留</span></button>
+    <div class="tool-grid tool-grid3">
+      <button class="tool" data-tool="settings"><b>显示设置</b></button>
+      <button class="tool" data-tool="paper"><b>整卷总览</b></button>
+      <button class="tool" data-tool="mem"><b>背题模式</b></button>
+      <button class="tool" data-tool="recite"><b>速记扫读</b></button>
+      <button class="tool" data-tool="search"><b>全库检索</b></button>
+      <button class="tool" data-tool="review"><b>生成复习单</b></button>
+      <button class="tool" data-tool="report"><b>总体总结</b></button>
+      <button class="tool" data-tool="export"><b>导出记录</b></button>
+      <button class="tool" data-tool="reset"><b>清空记录</b></button>
     </div>
   </div>
 </div>
