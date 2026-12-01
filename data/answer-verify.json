@@ -1,9 +1,10 @@
 {
  "schema": "tkc.verify/1",
  "stats": {
-  "total": 2706,
-  "consistent": 227,
-  "doubt": 12,
+  "total": 2705,
+  "consistent": 232,
+  "reviewed": 4,
+  "doubt": 2,
   "src": 2467,
   "platform": 0
  },
@@ -460,6 +461,14 @@
    "status": "consistent",
    "reason": "多源变体答案内容一致"
   },
+  "990087": {
+   "status": "consistent",
+   "reason": "多源变体答案内容一致"
+  },
+  "990348": {
+   "status": "consistent",
+   "reason": "多源变体答案内容一致"
+  },
   "990088": {
    "status": "consistent",
    "reason": "多源变体答案内容一致"
@@ -641,6 +650,18 @@
    "reason": "多源变体答案内容一致"
   },
   "990700": {
+   "status": "consistent",
+   "reason": "多源变体答案内容一致"
+  },
+  "990644": {
+   "status": "consistent",
+   "reason": "多源变体答案内容一致"
+  },
+  "990710": {
+   "status": "consistent",
+   "reason": "多源变体答案内容一致"
+  },
+  "990894": {
    "status": "consistent",
    "reason": "多源变体答案内容一致"
   },
@@ -917,54 +938,32 @@
    "reason": "多源变体答案内容一致"
   }
  },
- "doubt": {
-  "13402": {
-   "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
-  },
+ "reviewed": {
   "13001": {
-   "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
+   "status": "reviewed",
+   "reason": "与 13402 同题：选项为详略关系，人类授权、参与在两题均选中，判定一致"
   },
+  "13402": {
+   "status": "reviewed",
+   "reason": "与 13001 同题：监督/授权/参与，13001 为其子集，无矛盾"
+  },
+  "990952": {
+   "status": "reviewed",
+   "reason": "与 991418 同一 Port 知识点：多选 ABCD 全选，与判断「正确」方向一致"
+  },
+  "991418": {
+   "status": "reviewed",
+   "reason": "与 990952 同一 Port 知识点：判断「正确」，与多选全选方向一致"
+  }
+ },
+ "doubt": {
   "13403": {
    "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
+   "reason": "两版本答案不同（文档清洗/知识库预处理）；权威资料对「预处理是否属索引」口径不一，待平台验证"
   },
   "13023": {
    "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
-  },
-  "990087": {
-   "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
-  },
-  "990348": {
-   "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
-  },
-  "990644": {
-   "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
-  },
-  "990710": {
-   "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
-  },
-  "990894": {
-   "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
-  },
-  "990952": {
-   "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
-  },
-  "991418": {
-   "status": "doubt",
-   "reason": "多源答案语义冲突，待平台验证"
-  },
-  "991501": {
-   "status": "doubt",
-   "reason": "原卷答案疑为考点标签误填，待平台验证"
+   "reason": "两版本答案不同（文档清洗/知识库预处理）；权威资料对「预处理是否属索引」口径不一，待平台验证"
   }
  }
 }

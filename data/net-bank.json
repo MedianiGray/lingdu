@@ -7,12 +7,12 @@
   "note": "第三方整理的备赛 docx，非官方发布；数通/安全/无线方向，独立成第四例。"
  },
  "stats": {
-  "n": 1508,
+  "n": 1507,
   "s": 543,
   "m": 554,
   "j": 402,
-  "f": 9,
-  "withAnswer": 1508,
+  "f": 8,
+  "withAnswer": 1507,
   "blank": 0,
   "dropped": 0
  },
@@ -1044,14 +1044,10 @@
    "t": "s",
    "q": "以下关于创建静态负载均衡组的命令正确的是？",
    "o": [
-    "[AC-wlan-view] regulatory-domain-profile",
-    "Name domain1",
-    "[AC-wlan-view] air-scan-profile name",
-    "Wlan-airscan",
-    "[AC-wlan-view] rrm-profile name",
-    "Profile-name",
-    "[AC-wlan-view] sta-load-balance",
-    "Static-group name static-1"
+    "[AC-wlan-view] regulatory-domain-profile Name domain1",
+    "[AC-wlan-view] air-scan-profile name Wlan-airscan",
+    "[AC-wlan-view] rrm-profile name Profile-name",
+    "[AC-wlan-view] sta-load-balance Static-group name static-1"
    ],
    "a": [
     "D"
@@ -1102,13 +1098,10 @@
    "t": "s",
    "q": "以下能够查看AP信道和发送功率是否使能自动选择功能的命令是？",
    "o": [
-    "[AC-wlan-view] display station ssid",
-    "Wlan-net",
-    "[AC-wlan-view] display rrm-profile name",
-    "Profile-name",
+    "[AC-wlan-view] display station ssid Wlan-net",
+    "[AC-wlan-view] display rrm-profile name Profile-name",
     "[AC-wlan-view] display radio all",
-    "[AC-wlan-view] display yap-profile name",
-    "Profile-name"
+    "[AC-wlan-view] display yap-profile name Profile-name"
    ],
    "a": [
     "B"
@@ -1594,15 +1587,12 @@
    "t": "s",
    "q": "运行MPLS设备的标签转发表中，对于同一条路由，入标签和出标签：（网络考点）",
    "o": [
-    "A.",
     "一定不同",
-    "B.",
     "一定相同",
-    "C.",
     "可能相同"
    ],
    "a": [
-    "B"
+    "C"
    ],
    "af": "",
    "topic": "路由与交换",
@@ -2230,14 +2220,10 @@
    "t": "s",
    "q": "VRP操作平台对于输入命令不完整使用下列哪条信息提示？（网络考点）",
    "o": [
-    "Error：Wrong",
-    "Parameter found at '^position",
-    "Error：Ambiguous",
-    "Command found at 'position",
-    "Error：Too many",
-    "Parameters found at 'position",
-    "Error：Imcomplete",
-    "Command found at 'position"
+    "Error：Wrong Parameter found at '^position",
+    "Error：Ambiguous Command found at 'position",
+    "Error：Too many Parameters found at 'position",
+    "Error：Imcomplete Command found at 'position"
    ],
    "a": [
     "D"
@@ -5643,9 +5629,7 @@
    "q": "以下哪一项是防火墙虚拟系统正确的用户名格式？",
    "o": [
     "虚拟系统名＠管理员名",
-    "管理员名＠虚拟系统名",
-    "管理员名＠虚拟系统名",
-    "虚拟系统名＠管理员名"
+    "管理员名＠虚拟系统名"
    ],
    "a": [
     "B"
@@ -6344,10 +6328,8 @@
    "o": [
     "LDP发现机制包括LDP基本发现机制和LDP扩展发现机制",
     "LDP基本发现机制可以自动发现直连在同条链路上的LDP Peer",
-    "LDP扩展发现机制够发现非直连LDP",
-    "Peer",
-    "LDP发现机制都需要明确指明LDP",
-    "Peer"
+    "LDP扩展发现机制够发现非直连LDP Peer",
+    "LDP发现机制都需要明确指明LDP Peer"
    ],
    "a": [
     "D"
@@ -6571,11 +6553,9 @@
    "t": "s",
    "q": "以下哪条命令可以被用来在PE上查看BGP VPNV4路由和BGP私网路由的信息（网络考点）",
    "o": [
-    "display bgp routing-table address-family",
-    "Vpnv4",
+    "display bgp routing-table address-family Vpnv4",
     "display bgp vpnv4 routing-table",
-    "display bgp routing-table ipv4-family",
-    "Vpnv4",
+    "display bgp routing-table ipv4-family Vpnv4",
     "display vpnv4 bgp routing-table"
    ],
    "a": [
@@ -6828,8 +6808,7 @@
    "o": [
     "P设备只需要具备基本MPLS转发能力，不维护VPN相关信息",
     "站点之间可以通过VPN互访，一个站点只可以属于1个VPN",
-    "一般情况下，CE设备感知不到VPN的存在，且CE设备不需要支持MPLS、MP—BGP等/DBGP／MPLS IP VPN网络架构由CE（Customer",
-    "Edge）、PE（ProviderEdge）和P（Provider）三部分组成，其中PE和P是运营商设备，CE是BGP／MPLS IP VPN用户设备"
+    "一般情况下，CE设备感知不到VPN的存在，且CE设备不需要支持MPLS、MP—BGP等/DBGP／MPLS IP VPN网络架构由CE（Customer Edge）、PE（ProviderEdge）和P（Provider）三部分组成，其中PE和P是运营商设备，CE是BGP／MPLS IP VPN用户设备"
    ],
    "a": [
     "B"
@@ -6878,13 +6857,10 @@
    "t": "s",
    "q": "MPLS中有转发等价类（FEC-Fowarding Equivalence Class）的概念，那么FEC不能基于下列哪些标 准进行分配？（网络考点）",
    "o": [
-    "服务类别（Class of",
-    "Service）",
+    "服务类别（Class of Service）",
     "碎片偏移量（Fragment offiset）",
-    "应用协议（Application",
-    "Protocol）",
-    "目标地址（Destination",
-    "Addess）"
+    "应用协议（Application Protocol）",
+    "目标地址（Destination Addess）"
    ],
    "a": [
     "B"
@@ -11922,11 +11898,9 @@
    "t": "m",
    "q": "MPLS称为多协议标签交换，关于MPLS中的标签描述，正确的是（网络考点）",
    "o": [
-    "标签栈按后进先出（Last In",
-    "First Out）方式组织标签，从栈顶开始处理标签",
+    "标签栈按后进先出（Last In First Out）方式组织标签，从栈顶开始处理标签",
     "标签封装在链路层和网络层之间",
-    "标签按后进先出（Lastln",
-    "First Out）方式组织标签，从栈底开始处理标签",
+    "标签按后进先出（Lastln First Out）方式组织标签，从栈底开始处理标签",
     "标签上固定长度的4个字节"
    ],
    "a": [
@@ -11945,9 +11919,7 @@
    "q": "关于华为频谱导航特性以下描述正确的是？ A. 华为频谱导航特性中考虑了2.4G和5G射频之间的负载均衡，根据负载情况决定当前终端接入时是从2.4G优先接入还是从5G优先接入",
    "o": [
     "先判断AP的接入用户数是否超过双频间负载均衡的起始门限，如果没有，则STA可以优先接入5G射频",
-    "C.",
     "如果超过双频间负载均衡的起始门限，则AP将根据公式(5G射频接入的用户数-2.4G射频接入的用户数)/5G射频接入的用户数∗100%，计算出两个射频间负载差值与双频间负载均衡的差值门限比较，从而判断让STA在哪个频段接入",
-    "D.",
     "当AP的接入用户数达到双频间负载均衡的起始门限后，如果（5G射频接入的用户数-2.4G射频接入的用户数/5G射频接入的用户数∗100% gap-threshold，则优先使该用户在5G射频上线"
    ],
    "a": [
@@ -12146,9 +12118,7 @@
    "q": "关于华为频谱导航特性以下描述正确的是？ A. 华为频谱导航特性中考虑了2.4G和5G射频之间的负载均衡，根据负载情况决定当前终端接入时是从2.4G优先接入还是从5G优先接入",
    "o": [
     "先判断AP的接入用户数是否超过双频间负载均衡的起始门限，如果没有，则STA可以优先接入5G射频",
-    "C.",
     "如果超过双频间负载均衡的起始门限，则AP将根据公式(5G射频接入的用户数-2.4G射频接入的用户数)/5G射频接入的用户数∗100%，计算出两个射频间负载差值与双频间负载均衡的差值门限比较，从而判断让STA在哪个频段接入",
-    "D.",
     "当AP的接入用户数达到双频间负载均衡的起始门限后，如果（5G射频接入的用户数-2.4G射频接入的用户数/5G射频接入的用户数∗100% gap-threshold，则优先使该用户在5G射频上线"
    ],
    "a": [
@@ -13095,11 +13065,9 @@
    "t": "m",
    "q": "MPLS称为多协议标签交换，关于MPLS中的标签描述，正确的是（网络考点）",
    "o": [
-    "标签栈按后进先出（Last In",
-    "Furst Out）方式组织标签，从栈顶开始处理标签",
+    "标签栈按后进先出（Last In Furst Out）方式组织标签，从栈顶开始处理标签",
     "标签封装在链路层和网络层之间",
-    "标签栈按后进先出（Last In",
-    "Furst Out）方式组织标签，从栈底开始处理标签",
+    "标签栈按后进先出（Last In Furst Out）方式组织标签，从栈底开始处理标签",
     "标签上固定长度的4个字节"
    ],
    "a": [
@@ -13165,7 +13133,8 @@
    ],
    "a": [
     "A",
-    "B"
+    "B",
+    "D"
    ],
    "af": "",
    "topic": "网络安全",
@@ -13882,10 +13851,8 @@
    "t": "m",
    "q": "一台AR2200路由器需要恢复初始配置，则下面哪些操作是必须的？（网络考点）",
    "o": [
-    "重置saved",
-    "Configuration",
-    "清除current",
-    "Configuration",
+    "重置saved Configuration",
+    "清除current Configuration",
     "重启该AR2200路由器",
     "重新指定下次启动加载的配置文件"
    ],
@@ -14787,8 +14754,7 @@
    "q": "通过SR（Segment Routing）可以简易的定义一条显式路径，网络中的节点只需要维护SegmentRouting信息，即可应对业务的实时快速发展。Segment Routing具有如下哪些特点？（网络考点）",
    "o": [
     "同时支持控制器的集中控制模式和转发器的分布控制模式，提供集中控制和分布控制之间的平衡",
-    "SR（Segment",
-    "Routing）采用IP转发，不需要额外维护另外一张标签转发表",
+    "SR（Segment Routing）采用IP转发，不需要额外维护另外一张标签转发表",
     "通过对现有协议（例如IGP）进行扩展，能使现有网络更好的平滑演进",
     "采用源路由技术，提供网络和上层应用快速交互的能力"
    ],
@@ -14827,10 +14793,8 @@
    "q": "下面选项中关于NFV架构的概念描述正确的是？（网络考点）",
    "o": [
     "MANO由NFVO、VNFM和VIM组成。",
-    "NFVO（NFV",
-    "Orchestrator）.负责业务的编排。",
-    "VIM（Virtualised",
-    "Infrastructure Manager）虚拟资源管理，负责实现基础设施的虚拟化。",
+    "NFVO（NFV Orchestrator）.负责业务的编排。",
+    "VIM（Virtualised Infrastructure Manager）虚拟资源管理，负责实现基础设施的虚拟化。",
     "VNFM虚拟网络功能管理，负责VNF的生命周期管理。"
    ],
    "a": [
@@ -17573,11 +17537,9 @@
    "t": "m",
    "q": "MPLS称为多协议标签交换，关于MPLS中的标签描述，正确的是（网络考点）",
    "o": [
-    "标签栈按后进先出（Last In",
-    "Furst Out）方式组织标签，从栈顶开始处理标签",
+    "标签栈按后进先出（Last In Furst Out）方式组织标签，从栈顶开始处理标签",
     "标签封装在链路层和网络层之间",
-    "标签栈按后进先出（Last In",
-    "Furst Out）方式组织标签，从栈底开始处理标签",
+    "标签栈按后进先出（Last In Furst Out）方式组织标签，从栈底开始处理标签",
     "标签上固定长度的4个字节"
    ],
    "a": [
@@ -19073,8 +19035,7 @@
    "t": "m",
    "q": "在数据中心网络中，以下关于负载均衡的描述，正确的有哪些项？",
    "o": [
-    "负载均衡可以旁挂Service",
-    "Leaf或Border Leaf部署",
+    "负载均衡可以旁挂Service Leaf或Border Leaf部署",
     "若想实现数据中心间的负载均衡，还需借助DNS服务",
     "SLB是实现数据中心内的负载均衡，GSLB是实现数据中心间的负载均衡",
     "负载均衡可以采用主备方式部署，提高可靠性"
@@ -19155,8 +19116,7 @@
    "o": [
     "一个EPG内只能有一个子网",
     "一个VPC中只能有一个网段",
-    "EPG（End Point",
-    "Group）表示一组业务端口的集合，每个EPG内部的业务端口具有相同的安全策略",
+    "EPG（End Point Group）表示一组业务端口的集合，每个EPG内部的业务端口具有相同的安全策略",
     "一个子网可以支持多个VM接入"
    ],
    "a": [
@@ -19417,8 +19377,7 @@
    "o": [
     "控制器会在Border Leaf上根据租户网络和外部网络创建相对应的租户VRF和出口VRF",
     "Border Leaf上到达外部网络的路由由iMaster NCE-Fabric控制器下发，且仅支持下发静态路由与外部网络对接",
-    "控制器会在Service",
-    "Leaf上根据租户网络和外部网络创建相对应的租户VRF和出口VRF",
+    "控制器会在Service Leaf上根据租户网络和外部网络创建相对应的租户VRF和出口VRF",
     "外部网络到租户网络的回程路由，需要外部网络自行配置，iMaster NCE-Fabric控制器无法下发"
    ],
    "a": [
@@ -19775,10 +19734,8 @@
    "q": "以下关于VAS类型的描述中，错误的是哪些项？",
    "o": [
     "路由模式转发型VAS不会对源目IP进行更改，如不执行NAT操作的防火墙",
-    "Border Leaf与Service",
-    "Leaf合设的场景下，LB设备一定是路由模式转发型",
-    "Border Leaf与Service",
-    "Leaf合设的场景下，旁挂部署在Service Leaf上的WAF一定不会是透明模式",
+    "Border Leaf与Service Leaf合设的场景下，LB设备一定是路由模式转发型",
+    "Border Leaf与Service Leaf合设的场景下，旁挂部署在Service Leaf上的WAF一定不会是透明模式",
     "采用桥接模式串接在网络中的WAF属于透明模式VAS"
    ],
    "a": [
@@ -20324,12 +20281,8 @@
    "t": "m",
    "q": "某企业数据中心，客户为财务部(VPC1)和销售部(VPC2)各自分配了一台虚拟防火墙(VSYS1和VSYS2)，VSYS1和VSYS2位于同一ServiceLeaf，对该场景下流量编排的描述，正确的有哪些项？",
    "o": [
-    "Border Leaf与Service",
-    "Leaf分设的场景下，VPC互通的流量需要经过Border",
-    "Leaf",
-    "Border Leaf与Service",
-    "Leaf分设的场景下，控制器会根据VPC互通的需求在Service",
-    "Leaf 上创建与VPC1和VPC2关联的VRF",
+    "Border Leaf与Service Leaf分设的场景下，VPC互通的流量需要经过Border Leaf",
+    "Border Leaf与Service Leaf分设的场景下，控制器会根据VPC互通的需求在Service Leaf 上创建与VPC1和VPC2关联的VRF",
     "租户需要在控制器上指定互通VRF用于完成该场景下的VPC互通",
     "无论Border Leaf与Service Leaf合设还是分设的场景，流量模型是一致的"
    ],
@@ -20370,8 +20323,7 @@
    "o": [
     "Project是资源单元，与租户一一对应",
     "Project与PoD一一对应，即一个PoD内只能部署一个Project",
-    "PoD（Point of",
-    "Delivery）是物理单元，作为承载业务的基本部署单元",
+    "PoD（Point of Delivery）是物理单元，作为承载业务的基本部署单元",
     "一个Project中可以创建多个Router，并关联多个Network"
    ],
    "a": [
@@ -27375,17 +27327,6 @@
    "topic": "路由与交换",
    "tip": "",
    "seq": 1500
-  },
-  {
-   "no": 1501,
-   "t": "f",
-   "q": "某工程师正在部署无线网络，用户接入采用802.1X认证方式，认证点为无线控制器，认证服务器采用iMaster NCE—Campus。在无线控制器上配置RADIUS认证参数如下，以下关于配置的描述，正确的是哪些项？（ ） [WAC-wlan-view]quit [WAC]radius-server template wlan-net [WAC-radius-wlan-net]radius-serverauthentication",
-   "o": [],
-   "a": [],
-   "af": "安全考点",
-   "topic": "网络安全",
-   "tip": "",
-   "seq": 1501
   },
   {
    "no": 1502,

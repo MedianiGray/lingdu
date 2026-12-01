@@ -1,6 +1,17 @@
 {
-  "note": "544 口径：原先剔除的 9 条完全重复与 2 条坏行已全部恢复；坏行 13127/13214 已修，13127 吞掉的第 50 题拆出补录。仅 13365 与同库另一条完全重复，合并保留一条，内容未丢失。",
-  "removed": [
-    {"id": 13365, "why": "merged-exact-dup"}
-  ]
+ "note": "544 口径：原先剔除的 9 条完全重复与 2 条坏行已全部恢复；坏行 13127/13214 已修，13127 吞掉的第 50 题拆出补录。仅 13365 与同库另一条完全重复，合并保留一条，内容未丢失。",
+ "removed": [
+  {
+   "id": 13365,
+   "why": "merged-exact-dup"
+  },
+  {
+   "id": 991501,
+   "bank": "netbank",
+   "no": 1501,
+   "why": "options-missing-af-tag",
+   "detail": "原卷选项缺失、af 误填为「安全考点」，无法作答；题干存档，移出做题台。",
+   "stem": "某工程师正在部署无线网络，用户接入采用802.1X认证方式，认证点为无线控制器，认证服务器采用iMaster NCE—Campus。在无线控制器上配置RADIUS认证参数如下，以下关于配置的描述，正确的是哪些项？（ ） [WAC-wlan-view]quit [WAC]radius-server template wlan-net [WAC-radius-wlan-net]radius-serverauthentication"
+  }
+ ]
 }

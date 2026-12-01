@@ -8,3 +8,5 @@ node_modules/
 cloud/data/
 cloud/sync.db
 cloud/.env
+__pycache__/
+*.pyc

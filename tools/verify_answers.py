@@ -21,6 +21,15 @@ OCR_FIX = (("al", "ai"), ("图数", "函数"), ("furst", "first"), ("vrrf", "vrr
            ("fusionacess", "fusionaccess"), ("fusionaceess", "fusionaccess"))
 
 
+# 经逐题复核确认「方向一致、非真冲突」的题（选项详略/题型差异导致自动匹配误报）
+REVIEWED = {
+    13001: "与 13402 同题：选项为详略关系，人类授权、参与在两题均选中，判定一致",
+    13402: "与 13001 同题：监督/授权/参与，13001 为其子集，无矛盾",
+    990952: "与 991418 同一 Port 知识点：多选 ABCD 全选，与判断「正确」方向一致",
+    991418: "与 990952 同一 Port 知识点：判断「正确」，与多选全选方向一致",
+}
+
+
 def load():
     src = open(HTML, encoding="utf-8").read()
     m = re.search(r'id="bankData"[^>]*>(.*?)</script>', src, re.S)
@@ -93,11 +102,25 @@ def main():
         if q["t"] == "f" and q.get("af") in TAG_NAMES:
             doubt[q["id"]] = {"status": "doubt", "reason": "原卷答案疑为考点标签误填，待平台验证"}
 
+    # RAG 索引组：权威工程资料口径不统一（预处理是否算索引），保留待平台裁决
+    for rid in (13023, 13403):
+        if rid in doubt:
+            doubt[rid]["reason"] = "两版本答案不同（文档清洗/知识库预处理）；权威资料对「预处理是否属索引」口径不一，待平台验证"
+
+    # 复核一致覆盖：把已逐题确认方向一致的伪冲突从 doubt 移到 reviewed
+    reviewed = {}
+    for rid, why in REVIEWED.items():
+        if rid in doubt:
+            del doubt[rid]
+            reviewed[rid] = {"status": "reviewed", "reason": why}
+
     out = {
         "schema": "tkc.verify/1",
-        "stats": {"total": len(Q), "consistent": len(consistent), "doubt": len(doubt),
-                  "src": len(Q) - len(consistent) - len(doubt), "platform": 0},
+        "stats": {"total": len(Q), "consistent": len(consistent), "reviewed": len(reviewed),
+                  "doubt": len(doubt),
+                  "src": len(Q) - len(consistent) - len(reviewed) - len(doubt), "platform": 0},
         "consistent": consistent,
+        "reviewed": reviewed,
         "doubt": doubt,
     }
     dst = os.path.join(ROOT, "data", "answer-verify.json")

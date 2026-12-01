@@ -1,0 +1,43 @@
+{
+ "schema": "tkc.corrections/1",
+ "note": "权威来源可证实的原卷答案修正，逐条附依据；平台逐题判分仍以 platform 为准。",
+ "corrected": [
+  87,
+  710
+ ],
+ "items": {
+  "87": {
+   "id": 990087,
+   "from": [
+    "B"
+   ],
+   "to": [
+    "C"
+   ],
+   "point": "同一条路由的入标签（本地分配）与出标签（下游分配）独立分配，可能相同也可能不同",
+   "sources": [
+    "https://news.sohu.com/a/1094175055_121425822",
+    "https://m.docin.com/touch_new/preview_new.do?id=4777528643",
+    "https://m.book118.com/try_down/096012155235011013.pdf"
+   ],
+   "note": "多份 2026 网络赛道题库一致标 C「可能相同」；原卷 B「一定相同」不成立。"
+  },
+  "710": {
+   "id": 990710,
+   "from": [
+    "A",
+    "B"
+   ],
+   "to": [
+    "A",
+    "B",
+    "D"
+   ],
+   "point": "华为 ACL fragment-type 可分别匹配非分片、首片（fragment-spe-first）、后续片（fragment-subseq）",
+   "sources": [
+    "https://info.support.huawei.com/hedex/api/pages/EDOC1100277650/AZM1016J/06/resources/command/yunshan/RULE-IPV4-BASIC(ACLOM).html"
+   ],
+   "note": "首片同样可过滤；同题另两变体 990644/990894 均为 ABD，原卷 AB 漏选首片 D。"
+  }
+ }
+}

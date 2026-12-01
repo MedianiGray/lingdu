@@ -139,11 +139,13 @@
     if (platformMap()[q.id]) return { status: "platform", reason: "已在官方平台作答并通过判分" };
     var d = (DATA.verify || {}).doubt || {};
     if (d[q.id]) return d[q.id];
+    var r = (DATA.verify || {}).reviewed || {};
+    if (r[q.id]) return r[q.id];
     var c = (DATA.verify || {}).consistent || {};
     if (c[q.id]) return c[q.id];
     return { status: "src", reason: "答案来自带答案原卷，未独立核验" };
   }
-  var VLABEL = { src: "原卷来源", consistent: "多源一致", doubt: "存疑 · 待平台验证", platform: "平台已验证" };
+  var VLABEL = { src: "原卷来源", consistent: "多源一致", reviewed: "复核一致", doubt: "存疑 · 待平台验证", platform: "平台已验证" };
 
   /* ---------- 题库列表 ---------- */
   function bankList() {
@@ -594,7 +596,9 @@
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
       (vs0.status === "doubt" ? '<span class="pill vpill-doubt">存疑 · 待平台验证</span>' :
-        vs0.status === "platform" ? '<span class="pill vpill-platform">平台已验证</span>' : '') +
+        vs0.status === "platform" ? '<span class="pill vpill-platform">平台已验证</span>' :
+        vs0.status === "reviewed" ? '<span class="pill vpill-reviewed">复核一致</span>' :
+        vs0.status === "consistent" ? '<span class="pill vpill-consistent">多源一致</span>' : '') +
       '<span class="mono" style="margin-left:auto">#' + q.id + '</span>';
     stem.className = "stem" + (S.ghosted ? " ghost" : "");
     stem.innerHTML = markWords(esc(q.q)) +
