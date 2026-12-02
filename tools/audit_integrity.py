@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""全量结构合法性校验：对做题台全部 2706 题做机器可判定的硬检查。
+"""全量结构合法性校验：对做题台全部题库做机器可判定的硬检查。
 
 只判「结构是否合法」，不判内容对错（内容对错由 verify_answers / 平台负责）。
 退出码非 0 表示存在硬错误，可纳入构建前检查。
@@ -16,6 +16,7 @@ FILES = [
     ("net-bank.json", "questions"),
     ("cloud-bank.json", "questions"),
     ("cloud-exam-2023.json", "questions"),
+    ("cloud-prov-final.json", "questions"),
 ]
 VALID_TYPES = {"s", "m", "j", "f"}
 

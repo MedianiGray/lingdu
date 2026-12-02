@@ -96,6 +96,31 @@ if os.path.exists(cx_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("cloudexam:", len(extra3), "题（平台判对", st["platformRight"], "/ 判错", st["platformWrong"], "）")
 
+# 云赛道省复赛样题 150 题（936 分通过那套，截图逐题转录，离线复核非平台判分）
+cf_path = os.path.join(ROOT, "data", "cloud-prov-final.json")
+if os.path.exists(cf_path):
+    cf = json.load(open(cf_path, encoding="utf-8"))
+    name = cf["meta"]["name"]
+    extra4 = []
+    for q in cf["questions"]:
+        item = {
+            "id": 1020000 + int(q["seq"]), "b": "cloudfinal", "bn": name, "no": int(q["seq"]),
+            "t": q["t"], "q": q["q"], "o": q["o"], "a": q.get("a") or [],
+            "topic": q["topic"], "tier": "g",
+        }
+        if q.get("af"):
+            item["af"] = q["af"]
+        if q.get("tip"):
+            item["tip"] = q["tip"]
+        extra4.append(item)
+    payload["questions"] = payload["questions"] + extra4
+    st = cf["stats"]
+    payload["banks"]["cloudfinal"] = {"n": len(extra4), "s": st["s"], "m": st["m"], "j": st["j"],
+                                      "f": st.get("f", 0), "g": len(extra4), "y": 0, "r": 0}
+    payload["count"] = len(payload["questions"])
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("cloudfinal:", len(extra4), "题（离线答案，含答案", st["withAnswer"], "）")
+
 # 云赛道考场实测：只存平台报告页给得出口径与战绩，不含题原文
 ce_path = os.path.join(ROOT, "data", "cloud-exam.json")
 if os.path.exists(ce_path):
