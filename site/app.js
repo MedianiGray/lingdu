@@ -519,15 +519,14 @@
       var selfN = Q.filter(noKey).length;
       var autoN = total - selfN;
       var pct = total ? Math.round(autoN / total * 100) : 0;
-      var cell = function (t, v, d) {
-        return '<div class="cs-cell"><div class="t">' + t + '</div><div class="v">' + v +
-          '</div>' + (d ? '<div class="d">' + d + "</div>" : "") + "</div>";
+      var cell = function (t, v) {
+        return '<div class="cs-cell"><div class="t">' + t + '</div><div class="v">' + v + "</div></div>";
       };
       csEl.innerHTML =
-        cell("收集总题数", total, "四例合计，全部可进入做题台") +
-        cell("带参考答案 · 自动判", autoN, "含填空 " + fills + " 题，作答即红绿评分") +
-        cell("平台未给答案 · 自判", selfN, "公开问卷原文，不编答案") +
-        cell("参考答案覆盖率", pct + "%", "提交后自动判分，与平台评分同口径");
+        cell("总题数", total) +
+        cell("带参考答案", autoN) +
+        cell("无答案 · 自判", selfN) +
+        cell("覆盖率", pct + "%");
     }
     renderExamCard();
     renderMockEntry();

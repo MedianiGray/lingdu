@@ -94,11 +94,12 @@
 
   /* library table */
   .lib{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .collect-stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-  .cs-cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-  .cs-cell .t{font-size:12px;color:var(--mute);margin-bottom:6px}
-  .cs-cell .v{font-size:22px;font-weight:650;letter-spacing:-.02em}
-  .cs-cell .d{font-size:11.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+  .collect-stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:18px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .cs-cell{padding:11px 16px;border-left:1px solid var(--line-2)}
+  .cs-cell:first-child{border-left:0;padding-left:0}
+  .cs-cell .t{font-size:11px;color:var(--mute);margin-bottom:3px;letter-spacing:.04em}
+  .cs-cell .v{font-size:19px;font-weight:650;letter-spacing:-.02em}
 
   /* 首页：四例入口（每例一个 UI 口），详细模块下沉 */
   .home-extra{display:none}
@@ -1114,7 +1115,7 @@
         <span class="ver" id="verLine">四例：第一例 HCIA-AI · 第二例 云赛道 · 第三例 基础软件 · 第四例 网络赛道</span>
         <h1>把题收进来，<br>用眼睛记住它。</h1>
         <p>题库只是第一个模块，按赛道分了四例。真正交付的是一套能自己长大的背题方式：题干统一，靠颜色和位置记，解析在本机跑，资料随手导进来。</p>
-        <p class="byline">覃祖悦（MedianiGray）维护 · 最近更新 <span class="mono">2026-12-01</span> · <a href="https://github.com/MedianiGray/tiku-hub" target="_blank" rel="noopener">采集与修复记录在仓库</a></p>
+        <p class="byline">覃祖悦（MedianiGray）维护 · 最近更新 <span class="mono">2026-12-02</span> · <a href="https://github.com/MedianiGray/tiku-hub" target="_blank" rel="noopener">采集与修复记录在仓库</a></p>
       </div>
       <ul class="meta">
         <li><span>第一例 · HCIA-AI</span><b id="mCaseA">4 库 · 544 题</b></li>
@@ -1122,7 +1123,6 @@
         <li><span>第三例 · 基础软件</span><b id="mCaseC">0 库</b></li>
         <li><span>第四例 · 网络赛道</span><b id="mCaseD">0 库</b></li>
         <li><span>知识卷</span><b>2 卷 · 304 条</b></li>
-        <li><span>记忆档位</span><b>综合常规 / 细节易错 / 低频可跳</b></li>
         <li><span>外部依赖</span><b>0</b></li>
         <li><span>解析来源</span><b>本机生成</b></li>
       </ul>
@@ -2259,15 +2259,14 @@
       var selfN = Q.filter(noKey).length;
       var autoN = total - selfN;
       var pct = total ? Math.round(autoN / total * 100) : 0;
-      var cell = function (t, v, d) {
-        return '<div class="cs-cell"><div class="t">' + t + '</div><div class="v">' + v +
-          '</div>' + (d ? '<div class="d">' + d + "</div>" : "") + "</div>";
+      var cell = function (t, v) {
+        return '<div class="cs-cell"><div class="t">' + t + '</div><div class="v">' + v + "</div></div>";
       };
       csEl.innerHTML =
-        cell("收集总题数", total, "四例合计，全部可进入做题台") +
-        cell("带参考答案 · 自动判", autoN, "含填空 " + fills + " 题，作答即红绿评分") +
-        cell("平台未给答案 · 自判", selfN, "公开问卷原文，不编答案") +
-        cell("参考答案覆盖率", pct + "%", "提交后自动判分，与平台评分同口径");
+        cell("总题数", total) +
+        cell("带参考答案", autoN) +
+        cell("无答案 · 自判", selfN) +
+        cell("覆盖率", pct + "%");
     }
     renderExamCard();
     renderMockEntry();
