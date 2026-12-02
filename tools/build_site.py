@@ -58,6 +58,8 @@ for fn, key, base in (("cloud-prov.json", "cloudprov", 970000), ("base-sw.json",
             item["af"] = q["af"]
         if q.get("tip"):
             item["tip"] = q["tip"]
+        if q.get("tip"):
+            item["tip"] = q["tip"]
         extra2.append(item)
     payload["questions"] = payload["questions"] + extra2
     st = b["stats"]
@@ -79,9 +81,12 @@ if os.path.exists(cx_path):
             "t": q["t"], "q": q["q"], "o": q["o"], "a": q.get("a") or [],
             "topic": q["topic"], "tier": q.get("tier", "g"), "src": q.get("src"),
             "platform": q.get("platform"),
+            "docVerify": q.get("docVerify"),
         }
         if q.get("af"):
             item["af"] = q["af"]
+        if q.get("tip"):
+            item["tip"] = q["tip"]
         extra3.append(item)
     payload["questions"] = payload["questions"] + extra3
     st = cx["stats"]

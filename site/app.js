@@ -141,6 +141,12 @@
       if (q.platform.verdict === "right") {
         return { status: "platform", reason: "官方考试页判分通过 · " + (q.platform.takenAt || "") };
       }
+      if (q.docVerify && (q.docVerify.answer || []).length) {
+        return { status: "docv", reason: "文档核定 · 未过平台：平台 " +
+          ((q.platform.attempts || []).length ? "已试 " + (q.platform.attempts || []).length + " 次均判错" : "未回显答案") +
+          "；核定依据为" + (q.docVerify.confidence === "high" ? "官方文档" : "任务常识推论") +
+          "，结论 " + q.docVerify.answer.join("、") + "（非平台判分）" };
+      }
       if ((q.platform.official || []).length) {
         return { status: "corrected", reason: "官方考试页判错（本站提交 " + ((q.platform.picked || []).join("、") || "—") +
           "），答案依" + (q.platform.basisType === "doc" ? "官方文档" : "推论") + "核定为 " +
@@ -162,7 +168,7 @@
     return { status: "src", reason: "答案来自带答案原卷，未独立核验" };
   }
   var VLABEL = { src: "原卷来源", consistent: "多源一致", reviewed: "复核一致", doubt: "待核 · 平台不回显答案",
-    platform: "平台已验证", corrected: "平台判错 · 已核定" };
+    platform: "平台已验证", corrected: "平台判错 · 已核定", docv: "文档核定 · 未过平台" };
 
   /* ---------- 题库列表 ---------- */
   function bankList() {
@@ -653,11 +659,12 @@
 
   function renderCaseStats(ck) {
     var panel = document.getElementById("caseStatPanel"), items = buildCaseItems(ck), v = DATA.verify || {};
-    var c2 = 0, rv = 0, db = 0, src = 0, ans = 0, pf = 0, pw = 0;
+    var c2 = 0, rv = 0, db = 0, src = 0, ans = 0, pf = 0, pw = 0, doc = 0;
     items.forEach(function (q) {
       if (q.platform && q.platform.verdict === "right") { pf++; ans++; return; }
       if (q.platform && q.platform.verdict === "wrong") {
-        if ((q.platform.official || []).length) { rv++; ans++; } else { pw++; db++; }
+        if (q.docVerify) { doc++; ans++; pw++; }
+        else if ((q.platform.official || []).length) { rv++; ans++; } else { pw++; db++; }
         return;
       }
       if (v.consistent && v.consistent[q.id]) c2++;
@@ -671,9 +678,9 @@
     };
     panel.innerHTML = '<h3>' + esc(CASES[ck].name) + ' · 数据与可信度</h3><div class="cc-statgrid">' +
       cell("总题数", items.length) + cell("带参考答案", ans) +
-      cell("平台判对", pf) + cell("平台判错待核", pw) +
+      cell("平台判对", pf) + cell("平台判错 · 已核定", pw) +
       cell("多源一致", c2) + cell("复核一致", rv) +
-      cell("原卷来源", src) + cell("存疑待平台", db) + '</div>';
+      cell("原卷来源", src) + cell("文档核定", doc) + '</div>';
     // 第二例补一张真题三场战绩卡：平台判分口径与次数上限都摆明
     if (ck === "B") panel.insertAdjacentHTML("beforeend", examRunsHtml());
   }
@@ -718,7 +725,8 @@
       '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
-      (vs0.status === "corrected" ? '<span class="pill vpill-reviewed">平台判错 · 已核定</span>' :
+      (vs0.status === "docv" ? '<span class="pill vpill-doc">文档核定 · 未过平台</span>' :
+        vs0.status === "corrected" ? '<span class="pill vpill-reviewed">平台判错 · 已核定</span>' :
         vs0.status === "doubt" ? '<span class="pill vpill-doubt">待核 · 平台不回显答案</span>' :
         vs0.status === "platform" ? '<span class="pill vpill-platform">平台已验证</span>' :
         vs0.status === "reviewed" ? '<span class="pill vpill-reviewed">复核一致</span>' :

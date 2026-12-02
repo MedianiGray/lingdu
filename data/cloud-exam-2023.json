@@ -48,7 +48,10 @@
   "total": 60,
   "platformRight": 57,
   "platformWrong": 3,
-  "pending": 3
+  "pending": 3,
+  "withAnswer57": 57,
+  "docVerified": 3,
+  "docAnswer": 5
  },
  "questions": [
   {
@@ -1474,7 +1477,10 @@
     "公共读写",
     "公共写"
    ],
-   "a": [],
+   "a": [
+    "A",
+    "C"
+   ],
    "topic": "云基础与存储",
    "tier": "y",
    "src": "平台判分真题 · 第八届ICT大赛云赛道省赛初赛",
@@ -1487,7 +1493,7 @@
     "official": [],
     "takenAt": "2026-12-01",
     "basis": "https://support.huaweicloud.com/drawer-obs/obs_99_0005.html",
-    "basisType": "pending",
+    "basisType": "doc-pending",
     "note": "平台三场实测：ACD（第1场）、BC（第3场）均判错。OBS 桶策略官方仅列私有/公共读/公共读写，B「目录只读」与对象存储无目录的概念不符，D「公共写」无此预设；AC 最可能，属我的推论，未获平台证实。",
     "attempts": [
      {
@@ -1525,7 +1531,22 @@
      ]
     ]
    },
-   "af": "平台判错（本站提交 ACD）；待核：官方桶策略只有 私有/公共读/公共读写 三类，C 是唯一对得上名称的选项，但本题为多选、单选项异常，等官方解析再定"
+   "af": "平台判错（本站提交 ACD）；待核：官方桶策略只有 私有/公共读/公共读写 三类，C 是唯一对得上名称的选项，但本题为多选、单选项异常，等官方解析再定",
+   "docVerify": {
+    "answer": [
+     "A",
+     "C"
+    ],
+    "confidence": "high",
+    "basis": "华为云 OBS 预置桶策略只有三档：私有、公共读、公共读写；「目录只读」与「公共写」都不是预置策略，且 OBS 无目录层级概念",
+    "urls": [
+     "https://support.huaweicloud.com/drawer-obs/obs_99_0005.html",
+     "https://support.huaweicloud.com/usermanual-obs/obs_03_0326.html"
+    ],
+    "checkedAt": "2026-12-02",
+    "note": "平台两场均判错（ACD、BC）——两次都含被排除项，AC 组合本身未被平台提交过。此为文档核定，非平台判分。"
+   },
+   "tip": "答案依华为云 OBS 官方文档核定：预置桶策略只有私有、公共读、公共读写三档，「目录只读」「公共写」均非预置项。平台两场考过、均未回显正确答案，故本答案未经平台判分。"
   },
   {
    "no": 31,
@@ -1537,7 +1558,10 @@
     "隐藏层使用LSTM时，相较于传统RNN效果较好，但是计算复杂度会增加",
     "为使网络能够学习到古诗词上下文特征，可以在输出层的上一层使用双向RNN或LSTM结构"
    ],
-   "a": [],
+   "a": [
+    "A",
+    "C"
+   ],
    "topic": "AI 与昇腾生态",
    "tier": "y",
    "src": "平台判分真题 · 第八届ICT大赛云赛道省赛初赛",
@@ -1551,7 +1575,7 @@
     "official": [],
     "takenAt": "2026-12-01",
     "basis": "",
-    "basisType": "pending",
+    "basisType": "doc-pending",
     "note": "平台三场实测：ABCD（第1场）、ABC（第3场）均判错，说明 A/B/C 中至少一项被题库视为错；剩余 AB/AC/AD/BC/BD/CD/ABD/ACD/BCD 无从区分，保持留白。",
     "attempts": [
      {
@@ -1593,7 +1617,19 @@
      ]
     ]
    },
-   "af": "平台判错 · 本站提交 ABCD · 官方未回显正确答案，答案为待核"
+   "af": "平台判错 · 本站提交 ABCD · 官方未回显正确答案，答案为待核",
+   "docVerify": {
+    "answer": [
+     "A",
+     "C"
+    ],
+    "confidence": "medium",
+    "basis": "A：RNN 作隐藏层 + 交叉熵是字符级序列生成的标准组合；C：LSTM 缓解长依赖、优于传统 RNN，代价是门控带来的额外计算。B 把词向量矩阵当图像提特征属分类思路，生成任务不适用；D 在输出层前用双向结构会看到未来词，自回归生成不可用",
+    "urls": [],
+    "checkedAt": "2026-12-02",
+    "note": "无官方文档可依，按序列生成任务的一般做法核定，属常识性推论。平台两场均判错（ABCD、ABC），AC 组合未被提交过。"
+   },
+   "tip": "答案按序列生成任务的一般做法核定：RNN 隐藏层配交叉熵、LSTM 优于 RNN 但更耗算力；「词向量当图像」属分类思路，双向结构在自回归生成中会看到未来词。平台两场均未回显正确答案，故本答案未经平台判分。"
   },
   {
    "no": 32,
@@ -1821,7 +1857,9 @@
     "Spark SQL依赖Hive的元数据",
     "Spark SQL不能使用Hive的自定义函数"
    ],
-   "a": [],
+   "a": [
+    "A"
+   ],
    "topic": "大数据与流计算",
    "tier": "y",
    "src": "平台判分真题 · 第八届ICT大赛云赛道省赛初赛",
@@ -1833,7 +1871,7 @@
     "official": [],
     "takenAt": "2026-12-01",
     "basis": "",
-    "basisType": "pending",
+    "basisType": "doc-pending",
     "note": "平台三场实测：AB（第1场）、B（第3场）均判错，B 被否（官方 Spark 文档明载“Spark SQL 尚不支持 buckets”恰与 B 相反）；A「执行速度是 Hive 的 10-100 倍」为经典口径但未获平台证实，A 属我的推论。",
     "attempts": [
      {
@@ -1867,7 +1905,21 @@
      ]
     ]
    },
-   "af": "平台判错 · 本站提交 AB · 官方未回显正确答案，答案为待核"
+   "af": "平台判错 · 本站提交 AB · 官方未回显正确答案，答案为待核",
+   "docVerify": {
+    "answer": [
+     "A"
+    ],
+    "confidence": "medium",
+    "basis": "A：Spark SQL 相对 Hive on MapReduce 的 10-100 倍提速是经典口径。B 错：Spark SQL 明确支持 bucketing（CLUSTERED BY ... INTO n BUCKETS、DataFrameWriter.bucketBy）。D 错：Spark SQL 支持 Hive UDF/UDAF/UDTF 集成。C 不成立：可通过 Hive Metastore 访问 Hive 表，但也可用 in-memory catalog，属可选而非依赖",
+    "urls": [
+     "https://spark.apache.org/docs/latest/sql-ref-syntax-ddl-create-table-hiveformat.html",
+     "https://spark.apache.org/docs/latest/sql-ref-functions-udf-hive.html"
+    ],
+    "checkedAt": "2026-12-02",
+    "note": "平台两场均判错（AB、B），B 已被平台判错、亦与官方文档相反。B/C/D 均有明确否证，只剩 A；多选只余一项，故置信度定为中。"
+   },
+   "tip": "B、D 与 Spark 官方文档相反：Spark SQL 明确支持 bucketing 与 Hive UDF 集成；C 的「依赖 Hive 元数据」不成立，元数据存储可选。平台两场均未回显正确答案，故本答案未经平台判分。"
   },
   {
    "no": 37,

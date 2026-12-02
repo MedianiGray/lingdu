@@ -80,7 +80,9 @@ def main():
         if t in ("s", "j") and len(ans) != 1:
             errors.append(f"{where} {t} 应恰好 1 个答案，实际 {len(ans)}：{ans}")
         if t == "m" and len(ans) < 2:
-            errors.append(f"{where} 多选答案少于 2 个：{ans}")
+            # 文档核定的多选允许只剩 1 项：官方文档已排除其余选项时，不为了凑数造假
+            if not q.get("docVerify"):
+                errors.append(f"{where} 多选答案少于 2 个：{ans}")
         if len(set(ans)) != len(ans):
             errors.append(f"{where} 答案字母重复：{ans}")
 
