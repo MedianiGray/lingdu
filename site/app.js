@@ -844,7 +844,7 @@
     if (isFill(q)) {
       fb.innerHTML = '<div class="verdict self">对照参考答案，自己判这一次' +
         '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">填空自判</span></div>' +
-        '<div class="ansbox">✅ 参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
+        '<div class="ansbox">参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
         '<div class="fb-brief"><span class="lab">你写的</span>' + esc(sj.txt || "（空着）") + '</div>' +
         '<div class="fb-actions">' +
         '<button class="btn-main" id="selfOk">记对了（进绿档）</button>' +
@@ -889,8 +889,8 @@
       fb.innerHTML =
         '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "记对了" : "没记住") +
         '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">填空 · 自判</span></div>' +
-        '<div class="ansbox">✅ 参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
-        '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你写的：' + esc(rec.txt || "（空着）") + '</div>' +
+        '<div class="ansbox">参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
+        '<div class="choice ' + (ok ? "ok" : "") + '">' + '你写的：' + esc(rec.txt || "（空着）") + '</div>' +
         '<div class="fb-brief"><span class="lab">记法</span>填空只考一个词，把题干限定词和这个词绑成一对：' +
         esc(pickKeyword(q.q) || (q.topic || "考点")) + ' → ' + esc(q.af || "答案") + '</div>' +
         '<div class="fb-actions">' +
@@ -931,9 +931,9 @@
       '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
       (noKey(q)
         ? '<div class="ansbox">平台未给答案 · 本题按自判记录</div>'
-        : '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>') +
+        : '<div class="ansbox">正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>') +
       '<div class="fb-brief"><span class="lab">解析</span>' + esc(why) + '</div>' +
-      '<div class="choice ' + (ok ? "ok" : "") + '">' + (ok ? "🟢" : "❌") + ' 你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
+      '<div class="choice ' + (ok ? "ok" : "") + '">' + '你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
       moreBlock +
       '<div class="fb-actions">' +
       '<button class="btn-line mem-open" id="memOpen">进入背题模式</button>' +
@@ -993,13 +993,13 @@
     fb.innerHTML =
       '<div class="verdict ok">速记扫读<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">' + tier.t + ' · ' + tier.n + '</span></div>' +
       (isFill(q)
-        ? '<div class="ansbox">✅ 参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>'
+        ? '<div class="ansbox">参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>'
         : (noKey(q)
           ? '<div class="ansbox">平台未给答案 · 速记只能扫题干与选项，判断靠自己</div>'
-          : '<div class="ansbox">✅ 正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>')) +
+          : '<div class="ansbox">正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>')) +
       '<div class="expl">' +
       '<div><span class="lab">一句话</span>' + esc(cached && cached.why ? cached.why : ('看到「' + kw + '」就落 ' + right + '，这是本题唯一的触发器。')) + '</div>' +
-      (wrongs.length ? '<div class="choice">❌ 干扰项：' + wrongs.join("、") + '，扫读时直接划掉</div>' : '') +
+      (wrongs.length ? '<div class="choice"> 干扰项：' + wrongs.join("、") + '，扫读时直接划掉</div>' : '') +
       '<div class="anchor">视觉锚点：' + esc(cached && cached.anchor ? cached.anchor : defaultAnchor(q)) + '</div>' +
       '</div>' +
       '<div class="fb-actions"><button class="btn-main next" id="fbNextRecite">下一题</button></div>';
@@ -2002,11 +2002,11 @@
       '<div class="mem-stem">' + markWords(esc(q.q)) + '</div>' +
       '<div class="mem-opts">' + opts + '</div>' +
       (MEM.veil ? '<div class="mem-veil-tip">答案已遮住：先口头说一遍题干在问什么、正确项是哪几个，再点「放开答案」核对。</div>' : '') +
-      '<div class="mem-ans">✅ 正确答案：' + right + '　' + esc(ansText(q)) + '</div>' +
+      '<div class="mem-ans">正确答案：' + right + '　' + esc(ansText(q)) + '</div>' +
       '<div class="mem-expl"><span class="lab">解析</span>' + esc(whyText(q)) +
       '<dl><dt>' + (rec && rec.ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd>' +
       '<dt>视觉锚点</dt><dd>' + esc(anchor) + '</dd></dl>' +
-      (rec ? '<div class="choice ' + (rec.ok ? "ok" : "") + '">' + (rec.ok ? "🟢" : "❌") + ' 你的选择：' + esc((rec.p || []).join("、") || "未选") +
+      (rec ? '<div class="choice ' + (rec.ok ? "ok" : "") + '">' + (rec.ok ? "" : "") + ' 你的选择：' + esc((rec.p || []).join("、") || "未选") +
         (ansPickText(q, rec.p) ? '（' + esc(ansPickText(q, rec.p)) + '）' : '') + '</div>' : '<div class="expl-sub">还没作答：先遮住答案自己说一遍，再放开。</div>') +
       '<div class="expl-sub">' + esc(schedLine(q)) + '</div></div>';
   }

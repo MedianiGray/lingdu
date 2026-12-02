@@ -240,7 +240,7 @@
   .imp-tag{font-size:11px;color:var(--brand);border:1px solid var(--brand-soft);background:var(--brand-soft);border-radius:4px;padding:1px 6px;margin-left:6px}
 
   /* method */
-  .method{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .method{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .m-cell{background:#fff;padding:24px 22px 26px}
   .m-cell .k{font-family:var(--mono);font-size:12px;color:var(--mute)}
   .m-cell h3{margin:8px 0 8px;font-size:16px;font-weight:650}
@@ -1198,7 +1198,7 @@
         <div class="m-cell">
           <div class="k">STEP 01</div>
           <h3>视觉排版法</h3>
-          <p>题干在上，✅ 答案置顶，一句解析，末尾是你 ❌ 的选择。视线走 Z 字：答案 → 为什么 → 我错在哪。</p>
+          <p>题干在上，答案置顶，一句解析，末尾是你的选择。视线走 Z 字：答案 → 为什么 → 我错在哪。</p>
         </div>
         <div class="m-cell">
           <div class="k">STEP 02</div>
@@ -1217,8 +1217,8 @@
         </div>
       </div>
       <div class="visual-strip">
-        <div class="vs"><div class="lab">答案置顶</div><div class="demo"><span class="ans-demo">✅ 正确答案：B</span> 加粗、带选项文字，一眼见结果。</div></div>
-        <div class="vs"><div class="lab">你的选择紧跟</div><div class="demo">解析最后一句：<b style="color:#A33B2E">❌ 你的选择：C</b>，视线不用上下跳。</div></div>
+        <div class="vs"><div class="lab">答案置顶</div><div class="demo"><span class="ans-demo">正确答案：B</span> 加粗、带选项文字，一眼见结果。</div></div>
+        <div class="vs"><div class="lab">你的选择紧跟</div><div class="demo">解析最后一句：<b style="color:#A33B2E">你的选择：C</b>，视线不用上下跳。</div></div>
         <div class="vs"><div class="lab">红绿灯</div><div class="demo"><span class="dot g"></span> 综合常规死磕 · <span class="dot y"></span> 细节易错对比记 · <span class="dot r"></span> 低频最后扫</div></div>
         <div class="vs"><div class="lab">速查表</div><div class="demo">先给一张「题号 → 答案」的表，核对完再看错题解析。</div></div>
       </div>
@@ -1238,7 +1238,6 @@
         <button class="btn-line" id="reportAll">总体总结</button>
         <button class="btn-line" id="paperAll">整卷总览</button>
         <button class="btn-line" id="setAll">显示设置</button>
-        <span class="hint">范围自己选，不按固定题量切批；复习单是索引，点行末「去做」回原题作答。</span>
       </div>
     </div>
   </section>
