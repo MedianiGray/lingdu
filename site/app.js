@@ -638,10 +638,11 @@
     if (!bar) return;
     if (!ck) { bar.hidden = true; bar.innerHTML = ""; return; }
     bar.hidden = false;
-    var total = buildCaseItems(ck, "all").length;
+    var allItems = buildCaseItems(ck, "all"), total = allItems.length, exAll = 0;
+    allItems.forEach(function (x) { if (x.ex && x.ex.w) exAll++; });
     var html = '<span class="bklab">分库</span>' +
       '<button class="bkchip' + (S.sub === "all" ? " on" : "") + ' mix" data-sub="all">' +
-      '全部<b>' + total + '</b></button>';
+      '全部<b>' + total + '</b>' + (exAll ? '<i class="bkex">精' + exAll + '</i>' : '') + '</button>';
     CASES[ck].banks.forEach(function (bk) {
       var list = buildCaseItems(ck, bk), n = list.length;
       if (!n) return;
