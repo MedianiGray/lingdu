@@ -541,15 +541,24 @@
   function tierTxt() { return ""; }
 
   /* ---------- 做题台 ---------- */
-  var S = { items: [], i: 0, bank: "hcia", mode: "seq", ghosted: false, filter: "all", type: "all", recite: false, qa: false, draft: {}, selfJudge: null, verifyMode: false };
+  var S = { items: [], i: 0, bank: "hcia", sub: "all", mode: "seq", ghosted: false, filter: "all", type: "all", recite: false, qa: false, draft: {}, selfJudge: null, verifyMode: false };
 
   function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
+
+  function bankName(key) {
+    var l = bankList().filter(function (b) { return b.key === key; })[0];
+    if (l && l.name) return l.name;
+    var hit = Q.filter(function (q) { return q.b === key; })[0];
+    return (hit && hit.bn) || key;
+  }
 
   function buildItems(bank, mode) {
     var all = [];
     if (bank === "all") {
       all = Q.slice();
       store.custom.forEach(function (cb) { all = all.concat(cb.questions); });
+    } else if (bank.indexOf("case:") === 0) {
+      all = buildCaseItems(bank.slice(5), S.sub);
     } else {
       var custom = store.custom.filter(function (c) { return c.key === bank; })[0];
       all = custom ? custom.questions.slice() : Q.filter(function (q) { return q.b === bank; });
@@ -592,9 +601,10 @@
         banks: ["netbank"], tracks: ["net", "general"]},
   };
 
-  function buildCaseItems(ck) {
+  function buildCaseItems(ck, sub) {
     var all = [];
     CASES[ck].banks.forEach(function (bk) {
+      if (sub && sub !== "all" && bk !== sub) return;
       var custom = store.custom.filter(function (c) { return c.key === bk; })[0];
       if (custom) all = all.concat(custom.questions);
       else all = all.concat(Q.filter(function (q) { return q.b === bk; }));
@@ -602,16 +612,71 @@
     return all;
   }
 
+  /* 分库条上的短名：全名太长会把条撑爆，按语义收成常住叫法 */
+  function shortBankName(key) {
+    var n = bankName(key) || key;
+    var rules = [
+      [/初赛|实践赛/, "省赛初赛真卷"],
+      [/复赛/, "省复赛样卷"],
+      [/公开练习|公开问卷/, "公开练习卷"],
+      [/考场抄录/, "考场抄录"],
+      [/省赛题库/, "省赛题库"],
+      [/基础软件/, "基础软件"],
+      [/网络赛道/, "网络赛道"],
+      [/RAG/i, "RAG 与 DeepSeek"],
+      [/技术链/, "技术链与实践"],
+      [/Agent/i, "AI Agent"],
+      [/HCIA/i, "HCIA-AI"]
+    ];
+    for (var i = 0; i < rules.length; i++) if (rules[i][0].test(n)) return rules[i][1];
+    return n.length > 16 ? n.slice(0, 15) + "…" : n;
+  }
+
+  /* 例内分库条：每库单独一个入口，题数直接摆出来，来源不再糊成一条 */
+  function renderBankBar(ck) {
+    var bar = document.getElementById("bankBar");
+    if (!bar) return;
+    if (!ck) { bar.hidden = true; bar.innerHTML = ""; return; }
+    bar.hidden = false;
+    var total = buildCaseItems(ck, "all").length;
+    var html = '<span class="bklab">分库</span>' +
+      '<button class="bkchip' + (S.sub === "all" ? " on" : "") + ' mix" data-sub="all">' +
+      '全部<b>' + total + '</b></button>';
+    CASES[ck].banks.forEach(function (bk) {
+      var n = buildCaseItems(ck, bk).length;
+      if (!n) return;
+      html += '<button class="bkchip' + (S.sub === bk ? " on" : "") + '" data-sub="' + esc(bk) + '">' +
+        esc(shortBankName(bk)) + '<b>' + n + '</b></button>';
+    });
+    bar.innerHTML = html;
+  }
+
+  function switchSub(bk) {
+    var ck = (S.bank.indexOf("case:") === 0) ? S.bank.slice(5) : null;
+    if (!ck) return;
+    S.sub = bk;
+    S.items = buildCaseItems(ck, bk);
+    if (S.type && S.type !== "all") S.items = S.items.filter(function (q) { return q.t === S.type; });
+    S.i = 0; S.ghosted = false; S.selfJudge = null;
+    var jb = document.getElementById("judgeBox"); if (jb) { jb.hidden = true; jb.className = "judgebox"; }
+    renderBankBar(ck);
+    var title = document.getElementById("stageBank");
+    if (title) title.textContent = CASES[ck].name + (bk === "all" ? "" : " · " + shortBankName(bk));
+    renderAll();
+  }
+
   function openCase(ck) {
     var st = document.getElementById("stage");
     if (!st || !CASES[ck]) return;
-    S.bank = "case:" + ck; S.mode = "seq"; S.i = 0; S.ghosted = false;
+    S.bank = "case:" + ck; S.sub = "all"; S.mode = "seq"; S.i = 0; S.ghosted = false;
     S.recite = false; S.qa = false; S.selfJudge = null; S.type = "all"; markTypes();
-    S.items = buildCaseItems(ck);
+    S.items = buildCaseItems(ck, "all");
     st.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("stageBank").textContent = CASES[ck].name;
+    var jb = document.getElementById("judgeBox"); if (jb) { jb.hidden = true; jb.className = "judgebox"; }
     switchCaseTab("drill");
+    renderBankBar(ck);
     renderAll();
     renderCaseResources(ck);
     renderCaseStats(ck);
@@ -635,8 +700,13 @@
         '<div class="cc-no">0' + CASE_ORDER[ck] + ' / CASE</div>' +
         '<div class="cc-name">' + esc(meta.name) + '</div>' +
         '<div class="cc-sub">' + esc(meta.sub) + '</div>' +
+        '<div class="cc-banks">' + meta.banks.map(function (bk) {
+          var n = buildCaseItems(ck, bk).length;
+          if (!n) return '';
+          return '<span class="ccbk">' + esc(shortBankName(bk)) + '<b>' + n + '</b></span>';
+        }).join("") + '</div>' +
         '<div class="cc-meta"><b>' + items.length + '</b><span>题 · ' +
-        meta.banks.length + ' 库</span></div>' +
+        meta.banks.length + ' 库，分库进</span></div>' +
         '<button class="cc-go" data-case="' + ck + '">进入</button></div>';
     }).join("");
   }
@@ -694,12 +764,14 @@
     switchCaseTab("drill");
     st.hidden = false;
     document.body.style.overflow = "hidden";
+    renderBankBar(bank.indexOf("case:") === 0 ? bank.slice(5) : null);
     document.getElementById("stageBank").textContent = title ||
       (bank === "all" ? "全部四库" : (bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库");
     renderAll();
   }
   function closeDrill() {
     document.getElementById("stage").hidden = true;
+    var bb = document.getElementById("bankBar"); if (bb) { bb.hidden = true; bb.innerHTML = ""; }
     document.body.style.overflow = "";
     persist();
     renderPlan();
@@ -720,11 +792,15 @@
     }
     var tier = TIER[q.tier] || { t: "未分档", d: "" };
     var vs0 = verifyStatus(q);
+    var jb0 = document.getElementById("judgeBox");
+    if (jb0 && jb0.getAttribute("data-qid") !== String(q.id)) { jb0.hidden = true; jb0.className = "judgebox"; }
+    var inCase = S.bank.indexOf("case:") === 0;
     meta.innerHTML = '<span class="pill">' + (TYPE[q.t] || "单选") + '</span>' +
       (noKey(q) ? '<span class="pill selfpill">未给答案 · 自判</span>' : '') +
       '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
+      (inCase ? '<span class="pill srctag" title="' + esc(q.bn || bankName(q.b)) + '">来源 · ' + esc(shortBankName(q.b)) + '</span>' : '') +
       (vs0.status === "docv" ? '<span class="pill vpill-doc">文档核定 · 未过平台</span>' :
         vs0.status === "corrected" ? '<span class="pill vpill-reviewed">平台判错 · 已核定</span>' :
         vs0.status === "doubt" ? '<span class="pill vpill-doubt">待核 · 平台不回显答案</span>' :
@@ -1107,6 +1183,95 @@
   }
 
   var SHEET_KEY = null, SHEET_CELLS = [], SHEET_GEN = 0;
+
+  /* ---------- 自动判对错：按题库答案就地比对，不写记录、不动统计 ---------- */
+  function normTxt(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\s\u3000]+/g, "")
+      .replace(/[，。、；：""''（）()【】\[\]…—－·,.;:!?！？"']/g, "")
+      .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .toUpperCase();
+  }
+
+  function topicStat(q) {
+    var same = S.items.filter(function (x) { return (x.topic || "") === (q.topic || ""); });
+    var done = 0, right = 0;
+    same.forEach(function (x) {
+      var r = store.ans[x.id];
+      if (!r) return;
+      done++; if (r.ok) right++;
+    });
+    return { n: same.length, done: done, right: right };
+  }
+
+  function autoJudge() {
+    var q = S.items[S.i], box = document.getElementById("judgeBox");
+    if (!q || !box) return;
+    box.setAttribute("data-qid", String(q.id));
+    box.hidden = false;
+    box.className = "judgebox";
+
+    if (isFill(q)) {
+      var vin = document.getElementById("fillIn");
+      var txt = vin ? String(vin.value || "").trim() : "";
+      if (!txt) { box.className = "judgebox warn"; box.innerHTML = '<span class="jv">还没写</span>先在输入框写答案，再判。'; return; }
+      var ref = q.af || "";
+      if (!ref) { box.className = "judgebox warn"; box.innerHTML = '<span class="jv">判不了</span>本题原卷没写参考答案，按「提交答案」走自判。'; return; }
+      var a1 = normTxt(txt), b1 = normTxt(ref);
+      var okF = a1 === b1 || (b1.length >= 3 && a1.length >= 2 && b1.indexOf(a1) > -1);
+      box.className = "judgebox " + (okF ? "ok" : "no");
+      box.innerHTML = '<span class="jv">' + (okF ? "✓ 判对" : "✗ 判错") + '</span>（就地判，不记记录）' +
+        '<div class="jrow">参考答案：<b>' + esc(ref) + '</b></div>' +
+        '<div class="jrow">你的作答：<b>' + esc(txt) + '</b></div>' +
+        '<div class="jmore">' + (okF ? '' : '<button id="jdRecord">记入错题</button>') +
+        '<button id="jdKnow">看知识点</button></div>';
+      bindJudgeMore();
+      return;
+    }
+
+    if (noKey(q)) {
+      box.className = "judgebox warn";
+      box.innerHTML = '<span class="jv">判不了</span>本题平台未给答案，自动判没有依据；按「提交答案」走自判，靠复测收敛。';
+      return;
+    }
+
+    var picks = (S.draft[q.id] || []).slice();
+    if (!picks.length) {
+      box.className = "judgebox warn";
+      box.innerHTML = '<span class="jv">还没选</span>先点选项，再按一次「自动判对错」。';
+      return;
+    }
+    var right = (q.a || []).slice().sort().join(",");
+    var mine = picks.slice().sort().join(",");
+    var ok = right === mine;
+    box.className = "judgebox " + (ok ? "ok" : "no");
+    box.innerHTML = '<span class="jv">' + (ok ? "✓ 判对" : "✗ 判错") + '</span>（就地判，不记记录）' +
+      '<div class="jrow">正确答案：<b>' + esc((q.a || []).join("、")) + '</b></div>' +
+      '<div class="jrow">你的选择：<b>' + esc(picks.join("、")) + '</b></div>' +
+      (q.tip ? '<div class="jrow">提示：' + esc(q.tip) + '</div>' : '') +
+      '<div class="jmore">' + (ok ? '' : '<button id="jdRecord">记入错题</button>') +
+      '<button id="jdKnow">看知识点</button></div>';
+    bindJudgeMore();
+  }
+
+  function bindJudgeMore() {
+    var rec = document.getElementById("jdRecord");
+    if (rec) rec.addEventListener("click", function () { submit(); });
+    var kn = document.getElementById("jdKnow");
+    if (kn) kn.addEventListener("click", function () {
+      var q = S.items[S.i], box = document.getElementById("judgeBox");
+      if (!q || !box) return;
+      var st = topicStat(q);
+      var rate = st.done ? Math.round(st.right / st.done * 100) : null;
+      box.insertAdjacentHTML("beforeend",
+        '<div class="jrow" style="margin-top:8px">' +
+        '章节 <b>' + esc(q.topic || "未归类") + '</b> · 本章 ' + st.n + ' 题 · 已做 ' + st.done +
+        (rate === null ? ' · 还没做过' : ' · 正确率 ' + rate + '%') +
+        (S.sub !== "all" ? ' · 当前库 <b>' + esc(shortBankName(S.sub)) + '</b>' : '') +
+        '</div>');
+      kn.disabled = true;
+    });
+  }
 
   function sheetCellClass(q, i) {
     var cls = "cell";
@@ -3141,9 +3306,39 @@
     });
   });
 
+  /* 自动判对错 + 分库切换 + 知识脑图 的绑定 */
+  (function bindJudgeBankMind() {
+    var jb = document.getElementById("judgeBtn");
+    if (jb) jb.addEventListener("click", autoJudge);
+
+    var bar = document.getElementById("bankBar");
+    if (bar) bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".bkchip") : null;
+      if (!b) return;
+      switchSub(b.getAttribute("data-sub"));
+    });
+
+    var mb = document.getElementById("mindBtn");
+    if (mb) mb.addEventListener("click", openMind);
+    var mback = document.getElementById("mindBack");
+    if (mback) mback.addEventListener("click", closeMind);
+    Array.prototype.forEach.call(document.querySelectorAll("#mindStage .chip[data-mdepth]"), function (c) {
+      c.addEventListener("click", function () {
+        MIND.depth = parseInt(c.getAttribute("data-mdepth"), 10) || 2;
+        Array.prototype.forEach.call(document.querySelectorAll("#mindStage .chip[data-mdepth]"), function (x) {
+          x.classList.toggle("on", x === c);
+        });
+        renderMind();
+      });
+    });
+    var ms = document.getElementById("mindSvgBtn");
+    if (ms) ms.addEventListener("click", mindExportSvg);
+    var mp = document.getElementById("mindPngBtn");
+    if (mp) mp.addEventListener("click", mindExportPng);
+  })();
+
   function markTypes() {
-    var cur = S.type || "all";
-    Array.prototype.forEach.call(document.querySelectorAll(".tfilters .chip"), function (x) {
+    var cur = S.type || "all";    Array.prototype.forEach.call(document.querySelectorAll(".tfilters .chip"), function (x) {
       x.classList.toggle("on", x.getAttribute("data-qt") === cur);
     });
   }
@@ -3189,6 +3384,7 @@
     if (e.key === " ") { e.preventDefault(); document.getElementById("ghostBtn").click(); }
     if (e.key === "ArrowRight") go(1);
     if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "j" || e.key === "J") { e.preventDefault(); autoJudge(); }
     if (e.key === "Escape") closeDrill();
     if (e.key === "Enter") {
       var cq = S.items[S.i];
@@ -3728,6 +3924,201 @@
     catch (e) { lsSt.textContent = "被禁用"; }
   }
   document.querySelectorAll(".modes .chip.on").forEach(function (c) { S.mode = c.getAttribute("data-mode"); });
+
+  /* ===== 知识脑图：按当前范围聚合章节 → 知识点，出可导出的 SVG ===== */
+  var MIND = { depth: 2, title: "", items: [], topics: [] };
+
+  function mindTopics(items) {
+    var map = {};
+    items.forEach(function (q) {
+      var t = q.topic || "未归类";
+      if (!map[t]) map[t] = { name: t, n: 0, kw: {}, qs: [] };
+      map[t].n++;
+      map[t].qs.push(q);
+      var hay = (q.q || "") + " " + (q.o || []).join(" ");
+      KWS.forEach(function (w) {
+        if (hay.indexOf(w) > -1) map[t].kw[w] = (map[t].kw[w] || 0) + 1;
+      });
+    });
+    return Object.keys(map).map(function (k) {
+      var o = map[k];
+      o.kwList = Object.keys(o.kw).map(function (w) { return { w: w, c: o.kw[w] }; })
+        .sort(function (a, b) { return b.c - a.c; }).slice(0, 7);
+      return o;
+    }).sort(function (a, b) { return b.n - a.n; });
+  }
+
+  function mw(str) {
+    var w = 0;
+    for (var i = 0; i < str.length; i++) w += str.charCodeAt(i) > 255 ? 13 : 7.4;
+    return w;
+  }
+  function clip(s, max) {
+    if (typeof max === "number" && s.length > max) return s.slice(0, max - 1) + "…";
+    return s;
+  }
+
+  function renderMind() {
+    var canvas = document.getElementById("mindCanvas");
+    if (!canvas) return;
+    var topics = MIND.topics.slice(0, 26);
+    var more = MIND.topics.length - topics.length;
+    var topH = 34, kwH = 23, gap = 12;
+    var y = 30, blocks = [];
+    topics.forEach(function (t) {
+      var kids = MIND.depth >= 3 ? t.kwList : [];
+      var h = Math.max(topH, kids.length ? kids.length * kwH : topH);
+      blocks.push({ t: t, kids: kids, y: y, h: h, cy: y + h / 2 });
+      y += h + gap;
+    });
+    var totalH = y + 10;
+    var maxKw = 0;
+    blocks.forEach(function (b) {
+      b.kids.forEach(function (k) { maxKw = Math.max(maxKw, mw(k.w) + 46); });
+      maxKw = Math.max(maxKw, mw(b.t.name) + 60);
+    });
+    var rootX = 26, rootW = mw(MIND.title) > 150 ? 150 : mw(MIND.title) + 24;
+    var c1x = rootX + rootW + 60;
+    var c2x = c1x + (maxKw + 40) + 46;
+    var width = Math.max(560, c2x + maxKw + 40);
+    var rootCy = totalH / 2;
+
+    var out = [];
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + Math.round(width) + ' ' + Math.round(totalH) +
+      '" width="' + Math.round(width) + '" height="' + Math.round(totalH) + '" font-family="sans-serif">');
+    out.push('<rect x="0" y="0" width="' + Math.round(width) + '" height="' + Math.round(totalH) + '" fill="#fff"/>');
+
+    // 根 → 章节
+    blocks.forEach(function (b) {
+      var x1 = rootX + rootW, y1 = rootCy, x2 = c1x - 8, y2 = b.cy;
+      var mx = (x1 + x2) / 2;
+      out.push('<path class="mn-link" d="M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2 + '"/>');
+    });
+    // 章节 → 知识点
+    if (MIND.depth >= 3) {
+      blocks.forEach(function (b) {
+        b.kids.forEach(function (k, i) {
+          var ky = b.y + i * kwH + kwH / 2;
+          var x1 = c1x + mw(b.t.name) + 18, y1 = b.cy, x2 = c2x - 8, y2 = ky;
+          var mx = (x1 + x2) / 2;
+          out.push('<path class="mn-link l2" d="M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2 + '"/>');
+        });
+      });
+    }
+
+    // 根节点
+    out.push('<g class="mn-node mn-root"><rect x="' + rootX + '" y="' + (rootCy - 15) + '" width="' + rootW +
+      '" height="30" rx="15" fill="var(--brand)"/>' +
+      '<text class="mn-t" x="' + (rootX + rootW / 2) + '" y="' + (rootCy + 4.5) + '" text-anchor="middle">' +
+      esc(clip(MIND.title, 12)) + '</text></g>');
+
+    // 章节节点
+    blocks.forEach(function (b) {
+      var label = clip(b.t.name, 16);
+      out.push('<g class="mn-node mn-topic" data-topic="' + esc(b.t.name) + '">');
+      out.push('<circle class="mn-dot" cx="' + c1x + '" cy="' + b.cy + '" r="4.2"/>');
+      out.push('<text class="mn-t" x="' + (c1x + 11) + '" y="' + (b.cy + 4.2) + '">' + esc(label) + '</text>');
+      out.push('<text class="mn-n" x="' + (c1x + 11) + '" y="' + (b.cy + 17) + '">' + b.t.n + ' 题</text>');
+      out.push('</g>');
+      if (MIND.depth >= 3) {
+        b.kids.forEach(function (k, i) {
+          var ky = b.y + i * kwH + kwH / 2;
+          out.push('<g class="mn-node"><circle class="mn-dot" cx="' + (c2x - 4) + '" cy="' + ky +
+            '" r="2.6" style="stroke-width:1"/><text class="mn-t sm" x="' + (c2x + 5) + '" y="' + (ky + 3.6) + '">' +
+            esc(k.w) + '</text><text class="mn-n" x="' + (c2x + 6 + mw(k.w) + 4) + '" y="' + (ky + 3.6) + '">' +
+            (k.c > 1 ? "×" + k.c : "") + '</text></g>');
+        });
+      }
+    });
+    if (more > 0) {
+      out.push('<text class="mn-n" x="' + c1x + '" y="' + (totalH - 4) + '">其余 ' + more + ' 章未画，按题数取前 26 章</text>');
+    }
+    out.push('</svg>');
+    canvas.innerHTML = out.join("");
+    var st = document.getElementById("mindStat");
+    if (st) st.textContent = MIND.topics.length + " 章 · " + MIND.items.length + " 题";
+
+    Array.prototype.forEach.call(canvas.querySelectorAll(".mn-topic"), function (g) {
+      g.addEventListener("click", function () { jumpTopic(g.getAttribute("data-topic")); });
+    });
+  }
+
+  function jumpTopic(topic) {
+    var idx = -1;
+    for (var i = 0; i < S.items.length; i++) {
+      if ((S.items[i].topic || "未归类") === topic) { idx = i; break; }
+    }
+    closeMind();
+    if (idx > -1) { S.i = idx; S.ghosted = false; S.selfJudge = null; renderAll(); flashNav("已跳到「" + topic + "」第一题"); }
+    else flashNav("当前范围里没有这一章");
+  }
+
+  function openMind() {
+    var items = S.items.length ? S.items.slice() : Q.slice();
+    MIND.items = items;
+    MIND.topics = mindTopics(items);
+    MIND.title = (document.getElementById("stageBank") || {}).textContent || "题库";
+    if (MIND.title.length > 30) MIND.title = MIND.title.slice(0, 29) + "…";
+    var ms = document.getElementById("mindStage");
+    ms.hidden = false;
+    document.body.style.overflow = "hidden";
+    var mt = document.getElementById("mindTitle");
+    if (mt) mt.textContent = "知识脑图 · " + MIND.title;
+    renderMind();
+  }
+
+  function closeMind() {
+    var ms = document.getElementById("mindStage");
+    if (ms) ms.hidden = true;
+    document.body.style.overflow = document.getElementById("stage").hidden ? "" : "hidden";
+  }
+
+  function downloadSvgBlob(name, blob) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+  }
+
+  function mindExportSvg() {
+    var svg = document.querySelector("#mindCanvas svg");
+    if (!svg) return;
+    var s = new XMLSerializer().serializeToString(svg);
+    downloadSvgBlob("知识脑图-" + new Date().toISOString().slice(0, 10) + ".svg",
+      new Blob([s], { type: "image/svg+xml;charset=utf-8" }));
+    flashNavSafe("SVG 已导出");
+  }
+
+  function mindExportPng() {
+    var svg = document.querySelector("#mindCanvas svg");
+    if (!svg) return;
+    var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number);
+    var w = vb[2], h = vb[3];
+    var s = new XMLSerializer().serializeToString(svg)
+      .replace(/var\(--brand\)/g, "#0E5A46");
+    var img = new Image();
+    var url = URL.createObjectURL(new Blob([s], { type: "image/svg+xml;charset=utf-8" }));
+    img.onload = function () {
+      var scale = 2;
+      var cv = document.createElement("canvas");
+      cv.width = w * scale; cv.height = h * scale;
+      var ctx = cv.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      cv.toBlob(function (b) {
+        downloadSvgBlob("知识脑图-" + new Date().toISOString().slice(0, 10) + ".png", b);
+        flashNavSafe("PNG 已导出");
+      }, "image/png");
+    };
+    img.src = url;
+  }
+
+  function flashNavSafe(msg) {
+    var tip = document.getElementById("navTip");
+    if (tip) { tip.textContent = msg; setTimeout(function () { tip.textContent = ""; }, 2000); }
+  }
 
   /* ===== 资源库（资源平台统一资源层） ===== */
   var RKIND = { link: "链接", lab: "实验手册", doc: "文档", img: "图片题库" };
