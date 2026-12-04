@@ -121,6 +121,27 @@ if os.path.exists(cf_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("cloudfinal:", len(extra4), "题（离线答案，含答案", st["withAnswer"], "）")
 
+# 参考解析：按 库:题号 挂到题上，逐题真解析（不是模板拼句）
+ex_path = os.path.join(ROOT, "data", "explain.json")
+if os.path.exists(ex_path):
+    ex = json.load(open(ex_path, encoding="utf-8"))
+    hit = 0
+    cov = {}
+    for it in payload["questions"]:
+        k = str(it.get("b")) + ":" + str(it.get("no"))
+        e = ex.get(k)
+        tot = cov.setdefault(it.get("b"), [0, 0])
+        tot[1] += 1
+        if isinstance(e, dict) and e.get("w"):
+            it["ex"] = {"w": e.get("w", ""), "d": e.get("d", ""), "s": e.get("s", "")}
+            tot[0] += 1
+            hit += 1
+    for b in sorted(cov):
+        got, allq = cov[b]
+        payload["banks"].setdefault(b, {})["ex"] = got
+        print("  解析覆盖 %-11s %d/%d" % (b, got, allq))
+    print("解析:", hit, "题命中 /", len(ex), "条解析")
+
 # 云赛道考场实测：只存平台报告页给得出口径与战绩，不含题原文
 ce_path = os.path.join(ROOT, "data", "cloud-exam.json")
 if os.path.exists(ce_path):

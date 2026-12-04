@@ -643,10 +643,13 @@
       '<button class="bkchip' + (S.sub === "all" ? " on" : "") + ' mix" data-sub="all">' +
       '全部<b>' + total + '</b></button>';
     CASES[ck].banks.forEach(function (bk) {
-      var n = buildCaseItems(ck, bk).length;
+      var list = buildCaseItems(ck, bk), n = list.length;
       if (!n) return;
-      html += '<button class="bkchip' + (S.sub === bk ? " on" : "") + '" data-sub="' + esc(bk) + '">' +
-        esc(shortBankName(bk)) + '<b>' + n + '</b></button>';
+      var ex = 0;
+      list.forEach(function (x) { if (x.ex && x.ex.w) ex++; });
+      html += '<button class="bkchip' + (S.sub === bk ? " on" : "") + '" data-sub="' + esc(bk) + '"' +
+        ' title="' + esc(shortBankName(bk) + '：' + n + ' 题，其中 ' + ex + ' 题有逐题精讲解析') + '">' +
+        esc(shortBankName(bk)) + '<b>' + n + '</b>' + (ex ? '<i class="bkex">精' + ex + '</i>' : '') + '</button>';
     });
     bar.innerHTML = html;
   }
@@ -801,6 +804,7 @@
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
       (inCase ? '<span class="pill srctag" title="' + esc(q.bn || bankName(q.b)) + '">来源 · ' + esc(shortBankName(q.b)) + '</span>' : '') +
+      (q.ex && q.ex.w ? '<span class="pill exppill" title="本库已有逐题手写解析">精讲</span>' : '') +
       (SET.read !== "full" ? '' :
       vs0.status === "docv" ? '<span class="pill vpill-doc">文档核定 · 未过平台</span>' :
         vs0.status === "corrected" ? '<span class="pill vpill-reviewed">平台判错 · 已核定</span>' :
@@ -952,6 +956,7 @@
 
   function whyText(q) {
     if (noKey(q)) return "本题平台未给答案：先把选项差异落到「" + (q.topic || "未归类") + "」这组，再自己判对错，靠后面的复测收敛。";
+    if (q.ex && q.ex.w) return q.ex.w;   /* 逐题真解析优先，模板句只兜底 */
     var cached = store.cache[q.id];
     if (cached && cached.why) return cached.why;
     var right = (q.a || []).slice().sort().join("、");
@@ -1033,8 +1038,10 @@
         '<div class="ansbox">参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
         credHtml(cf) + knowHtml(q) +
         '<div class="choice ' + (ok ? "ok" : "") + '">' + '你写的：' + esc(rec.txt || "（空着）") + '</div>' +
-        '<div class="fb-brief"><span class="lab">记法</span>填空只考一个词，把题干限定词和这个词绑成一对：' +
-        esc(pickKeyword(q.q) || (q.topic || "考点")) + ' → ' + esc(q.af || "答案") + '</div>' +
+        '<div class="fb-brief"><span class="lab">' + (q.ex && q.ex.w ? "解析" : "记法") + '</span>' +
+        (q.ex && q.ex.w ? esc(q.ex.w)
+          : '填空只考一个词，把题干限定词和这个词绑成一对：' +
+            esc(pickKeyword(q.q) || (q.topic || "考点")) + ' → ' + esc(q.af || "答案")) + '</div>' +
         '<div class="fb-actions">' +
         '<button class="btn-line mem-open" id="memOpen">进入背题模式</button>' +
         '<button class="btn-line" id="fbPaper">看整卷结果</button>' +
@@ -1060,13 +1067,16 @@
     var aiReady = !!lmApi();
     var full = SET.read === "full";
     var detail =
-      '<dl><dt>' + (ok ? "易错点" : "错因") + '</dt><dd>' + esc(trap) + '</dd></dl>' +
+      (q.ex && q.ex.d ? '<dl><dt>辨析</dt><dd>' + esc(q.ex.d) + '</dd></dl>' : '') +
+      (q.ex && q.ex.w && ok ? '<dl><dt>易错点</dt><dd>' + esc(trap) + '</dd></dl>' :
+        (q.ex && q.ex.w ? '' : '<dl><dt>错因</dt><dd>' + esc(trap) + '</dd></dl>')) +
       (age !== null ? '<div class="expl-sub">首错在 ' + age + ' 天前 · 按二次重测：第 3 天遮住答案复述，第 7 天回原题库重做</div>' : '') +
       '<div class="expl-sub">' + esc(schedLine(q)) + '</div>' +
+      (q.ex && q.ex.s ? '<div class="expl-sub">解析出处：' + esc(q.ex.s) + '</div>' : '') +
       '<div class="anchor">视觉锚点：' + esc(anchor) + '</div>' +
       (aiReady ? '<button class="btn-line ai-btn" id="aiGen" style="margin-top:8px">' + (cached ? "重新生成解析（本机模型）" : "生成深度解析（本机模型）") + '</button>' : '');
     var moreBlock = full
-      ? '<div class="fb-more open"><div class="fb-more-h">完整解析 · ' + (ok ? "易错点" : "错因") + ' / 锚点 / 排期</div><div class="expl">' + detail + '</div></div>'
+      ? '<div class="fb-more open"><div class="fb-more-h">完整解析 · ' + ((q.ex && q.ex.w) ? "排期 / 出处 / 锚点" : (ok ? "易错点" : "错因") + " / 锚点 / 排期") + '</div><div class="expl">' + detail + '</div></div>'
       : '<details class="fb-more"><summary>' + (ok ? "易错点" : "错因") + '、视觉锚点与复测排期</summary><div class="expl">' + detail + '</div></details>';
     fb.innerHTML =
       '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") + (rec.self ? "（自判）" : "") +
