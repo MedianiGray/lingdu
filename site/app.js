@@ -593,8 +593,8 @@
   var CASES = {
     A: {name: "第一例 · HCIA-AI", sub: "基础 · RAG · 技术链 · Agent",
         banks: ["hcia", "rag", "chain", "agent"], tracks: ["general"]},
-    B: {name: "第二例 · 云赛道", sub: "省赛题库 · 平台判分 · 考场实测",
-        banks: ["cloudexam", "cloudprov", "cloudpub", "cloud"], tracks: ["cloud", "general"]},
+    B: {name: "第二例 · 云赛道", sub: "省初赛真卷 · 省复赛样卷 · 省赛题库 · 考场实测",
+        banks: ["cloudexam", "cloudfinal", "cloudprov", "cloudpub", "cloud"], tracks: ["cloud", "general"]},
     C: {name: "第三例 · 基础软件", sub: "openEuler · PostgreSQL",
         banks: ["basesw"], tracks: ["general"]},
     D: {name: "第四例 · 网络赛道", sub: "数通 DCN · 安全方向",
@@ -616,8 +616,8 @@
   function shortBankName(key) {
     var n = bankName(key) || key;
     var rules = [
-      [/初赛|实践赛/, "省赛初赛真卷"],
-      [/复赛/, "省复赛样卷"],
+      [/复赛|决赛/, "省复赛样卷"],
+      [/初赛/, "省赛初赛真卷"],
       [/公开练习|公开问卷/, "公开练习卷"],
       [/考场抄录/, "考场抄录"],
       [/省赛题库/, "省赛题库"],
