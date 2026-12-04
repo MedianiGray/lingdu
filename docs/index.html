@@ -1118,6 +1118,23 @@
   .judgebox .jmore button{border:1px solid currentColor;background:transparent;color:inherit;
     border-radius:6px;padding:4px 10px;font-size:12px}
 
+  /* 极简档 / 详细档：同一套反馈，两档密度 */
+  .verdict.lean{font-size:15px;padding-bottom:8px}
+  .ansbox.leanans{font-size:16px;padding:10px 0 4px}
+  .ansbox.leanans b{font-family:var(--mono);font-size:19px;letter-spacing:.02em}
+  .credbox{display:flex;align-items:flex-start;gap:9px;margin:10px 0 2px;padding:9px 12px;
+    background:var(--bg);border:1px solid var(--line-2);border-radius:8px}
+  .credbox .crd{flex:0 0 auto;font-size:11.5px;font-weight:600;border-radius:5px;padding:2px 8px;
+    border:1px solid currentColor;line-height:1.6}
+  .credbox .crd.ok{color:var(--ok-ink);background:var(--ok-soft);border-color:var(--ok-border)}
+  .credbox .crd.mid{color:var(--y);background:#FBF6E8;border-color:#E4D8B4}
+  .credbox .crd.doubt{color:var(--r);background:#FBF0EE;border-color:#E2B6AE}
+  .credbox .crd-why{font-size:12.5px;color:var(--sub);line-height:1.6}
+  .knowbox{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:8px 0 2px;font-size:13px}
+  .knowbox .lab{font-size:11px;color:var(--mute);letter-spacing:.06em}
+  .knowbox b{font-weight:600}
+  .knowbox .ksub{font-size:11.5px;color:var(--mute)}
+
   /* 知识脑图 */
   .mind-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
   .mind-tip{padding:10px 22px;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line-2);background:#fff}
@@ -1548,8 +1565,8 @@
     <div class="cap">只改这台设备上的显示与阅读方式，不动题库和作答记录；版式会随屏幕宽度自动适配。</div>
     <div class="rv-sec">阅读模式</div>
     <div class="mode-cards">
-      <button class="mode-card" data-set-read="lean"><b>极简模式（默认）</b><span>答案、一句解析、下一题；反馈压在一屏内，一路点下去。</span></button>
-      <button class="mode-card" data-set-read="full"><b>解析模式</b><span>解析、错因、视觉锚点、复测排期全部展开，讲清楚，不删减。</span></button>
+      <button class="mode-card" data-set-read="lean"><b>极简模式（默认）</b><span>只给答案：答对 / 答错 + 正确答案 + 下一题。解析、可信度、知识点一概不显示。</span></button>
+      <button class="mode-card" data-set-read="full"><b>解析模式</b><span>答案 + 可信度四档（高 / 中 / 存疑）+ 知识点 + 解析、错因、视觉锚点、复测排期。</span></button>
     </div>
     <div class="rv-sec">界面大小</div>
     <div class="set-row"><span class="lab">字号</span>
@@ -2613,7 +2630,8 @@
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
       (inCase ? '<span class="pill srctag" title="' + esc(q.bn || bankName(q.b)) + '">来源 · ' + esc(shortBankName(q.b)) + '</span>' : '') +
-      (vs0.status === "docv" ? '<span class="pill vpill-doc">文档核定 · 未过平台</span>' :
+      (SET.read !== "full" ? '' :
+      vs0.status === "docv" ? '<span class="pill vpill-doc">文档核定 · 未过平台</span>' :
         vs0.status === "corrected" ? '<span class="pill vpill-reviewed">平台判错 · 已核定</span>' :
         vs0.status === "doubt" ? '<span class="pill vpill-doubt">待核 · 平台不回显答案</span>' :
         vs0.status === "platform" ? '<span class="pill vpill-platform">平台已验证</span>' :
@@ -2776,16 +2794,73 @@
         : "；看到题干里的「" + kw + "」，先落到「" + (q.topic || "未归类") + "」再核对答案。");
   }
 
+  /* 可信度四档：由已有的验证链路口径换算，不另编一套 */
+  function credOf(q) {
+    if (noKey(q)) return { lv: "存疑", cls: "doubt", why: "平台没给答案，站内也不编，只能自判" };
+    var v = verifyStatus(q), s = v.status;
+    var map = {
+      platform: ["高", "ok"],
+      consistent: ["高", "ok"],
+      corrected: ["高", "ok"],
+      reviewed: ["中", "mid"],
+      docv: ["中", "mid"],
+      src: ["中", "mid"],
+      doubt: ["存疑", "doubt"]
+    };
+    var hit = map[s] || ["中", "mid"];
+    return { lv: hit[0], cls: hit[1], why: v.reason || "" };
+  }
+
+  function credHtml(c) {
+    if (!c) return "";
+    return '<div class="credbox"><span class="crd ' + c.cls + '">可信度 · ' + c.lv + '</span>' +
+      '<span class="crd-why">' + esc(c.why) + '</span></div>';
+  }
+
+  function knowHtml(q) {
+    var topic = q.topic || "未归类";
+    var same = S.items.filter(function (x) { return (x.topic || "未归类") === topic; });
+    var hay = (q.q || "") + " " + (q.o || []).join(" ");
+    var kws = KWS.filter(function (w) { return hay.indexOf(w) > -1; }).slice(0, 4);
+    return '<div class="knowbox"><span class="lab">知识点</span><b>' + esc(topic) + '</b>' +
+      '<span class="ksub">本章 ' + same.length + ' 题' +
+      (kws.length ? ' · 关键词 ' + esc(kws.join(" / ")) : '') + '</span></div>';
+  }
+
+  /* 极简档：只给答案，一个字解析都不带 */
+  function renderFbLean(q, rec) {
+    var fb = document.getElementById("fb");
+    fb.hidden = false;
+    var ok = rec.ok;
+    var body;
+    if (isFill(q)) {
+      body = '<div class="ansbox leanans">参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>';
+    } else if (noKey(q)) {
+      body = '<div class="ansbox leanans">本题平台未给答案</div>';
+    } else {
+      body = '<div class="ansbox leanans">正确答案：<b>' + (q.a || []).slice().sort().join("、") + '</b></div>';
+    }
+    fb.innerHTML =
+      '<div class="verdict lean ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") + '</div>' +
+      body +
+      '<div class="fb-actions"><button class="btn-main next" id="fbNext">下一题</button></div>';
+    var n = document.getElementById("fbNext");
+    if (n) n.addEventListener("click", function () { go(1); });
+  }
+
   function renderFb(q, rec) {
     var fb = document.getElementById("fb");
     fb.hidden = false;
     var ok = rec.ok;
+    if (SET.read !== "full") { renderFbLean(q, rec); return; }
     if (isFill(q)) {
       var tierf = TIER[q.tier] || { t: "未分档", n: "" };
+      var cf = credOf(q);
       fb.innerHTML =
         '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "记对了" : "没记住") +
         '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">填空 · 自判</span></div>' +
         '<div class="ansbox">参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
+        credHtml(cf) + knowHtml(q) +
         '<div class="choice ' + (ok ? "ok" : "") + '">' + '你写的：' + esc(rec.txt || "（空着）") + '</div>' +
         '<div class="fb-brief"><span class="lab">记法</span>填空只考一个词，把题干限定词和这个词绑成一对：' +
         esc(pickKeyword(q.q) || (q.topic || "考点")) + ' → ' + esc(q.af || "答案") + '</div>' +
@@ -2828,6 +2903,7 @@
       (noKey(q)
         ? '<div class="ansbox">平台未给答案 · 本题按自判记录</div>'
         : '<div class="ansbox">正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>') +
+      credHtml(credOf(q)) + knowHtml(q) +
       '<div class="fb-brief"><span class="lab">解析</span>' + esc(why) + '</div>' +
       '<div class="choice ' + (ok ? "ok" : "") + '">' + '你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
       moreBlock +

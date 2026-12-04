@@ -801,7 +801,8 @@
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
       (inCase ? '<span class="pill srctag" title="' + esc(q.bn || bankName(q.b)) + '">来源 · ' + esc(shortBankName(q.b)) + '</span>' : '') +
-      (vs0.status === "docv" ? '<span class="pill vpill-doc">文档核定 · 未过平台</span>' :
+      (SET.read !== "full" ? '' :
+      vs0.status === "docv" ? '<span class="pill vpill-doc">文档核定 · 未过平台</span>' :
         vs0.status === "corrected" ? '<span class="pill vpill-reviewed">平台判错 · 已核定</span>' :
         vs0.status === "doubt" ? '<span class="pill vpill-doubt">待核 · 平台不回显答案</span>' :
         vs0.status === "platform" ? '<span class="pill vpill-platform">平台已验证</span>' :
@@ -964,16 +965,73 @@
         : "；看到题干里的「" + kw + "」，先落到「" + (q.topic || "未归类") + "」再核对答案。");
   }
 
+  /* 可信度四档：由已有的验证链路口径换算，不另编一套 */
+  function credOf(q) {
+    if (noKey(q)) return { lv: "存疑", cls: "doubt", why: "平台没给答案，站内也不编，只能自判" };
+    var v = verifyStatus(q), s = v.status;
+    var map = {
+      platform: ["高", "ok"],
+      consistent: ["高", "ok"],
+      corrected: ["高", "ok"],
+      reviewed: ["中", "mid"],
+      docv: ["中", "mid"],
+      src: ["中", "mid"],
+      doubt: ["存疑", "doubt"]
+    };
+    var hit = map[s] || ["中", "mid"];
+    return { lv: hit[0], cls: hit[1], why: v.reason || "" };
+  }
+
+  function credHtml(c) {
+    if (!c) return "";
+    return '<div class="credbox"><span class="crd ' + c.cls + '">可信度 · ' + c.lv + '</span>' +
+      '<span class="crd-why">' + esc(c.why) + '</span></div>';
+  }
+
+  function knowHtml(q) {
+    var topic = q.topic || "未归类";
+    var same = S.items.filter(function (x) { return (x.topic || "未归类") === topic; });
+    var hay = (q.q || "") + " " + (q.o || []).join(" ");
+    var kws = KWS.filter(function (w) { return hay.indexOf(w) > -1; }).slice(0, 4);
+    return '<div class="knowbox"><span class="lab">知识点</span><b>' + esc(topic) + '</b>' +
+      '<span class="ksub">本章 ' + same.length + ' 题' +
+      (kws.length ? ' · 关键词 ' + esc(kws.join(" / ")) : '') + '</span></div>';
+  }
+
+  /* 极简档：只给答案，一个字解析都不带 */
+  function renderFbLean(q, rec) {
+    var fb = document.getElementById("fb");
+    fb.hidden = false;
+    var ok = rec.ok;
+    var body;
+    if (isFill(q)) {
+      body = '<div class="ansbox leanans">参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>';
+    } else if (noKey(q)) {
+      body = '<div class="ansbox leanans">本题平台未给答案</div>';
+    } else {
+      body = '<div class="ansbox leanans">正确答案：<b>' + (q.a || []).slice().sort().join("、") + '</b></div>';
+    }
+    fb.innerHTML =
+      '<div class="verdict lean ' + (ok ? "ok" : "no") + '">' + (ok ? "答对" : "答错") + '</div>' +
+      body +
+      '<div class="fb-actions"><button class="btn-main next" id="fbNext">下一题</button></div>';
+    var n = document.getElementById("fbNext");
+    if (n) n.addEventListener("click", function () { go(1); });
+  }
+
   function renderFb(q, rec) {
     var fb = document.getElementById("fb");
     fb.hidden = false;
     var ok = rec.ok;
+    if (SET.read !== "full") { renderFbLean(q, rec); return; }
     if (isFill(q)) {
       var tierf = TIER[q.tier] || { t: "未分档", n: "" };
+      var cf = credOf(q);
       fb.innerHTML =
         '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "记对了" : "没记住") +
         '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">填空 · 自判</span></div>' +
         '<div class="ansbox">参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
+        credHtml(cf) + knowHtml(q) +
         '<div class="choice ' + (ok ? "ok" : "") + '">' + '你写的：' + esc(rec.txt || "（空着）") + '</div>' +
         '<div class="fb-brief"><span class="lab">记法</span>填空只考一个词，把题干限定词和这个词绑成一对：' +
         esc(pickKeyword(q.q) || (q.topic || "考点")) + ' → ' + esc(q.af || "答案") + '</div>' +
@@ -1016,6 +1074,7 @@
       (noKey(q)
         ? '<div class="ansbox">平台未给答案 · 本题按自判记录</div>'
         : '<div class="ansbox">正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>') +
+      credHtml(credOf(q)) + knowHtml(q) +
       '<div class="fb-brief"><span class="lab">解析</span>' + esc(why) + '</div>' +
       '<div class="choice ' + (ok ? "ok" : "") + '">' + '你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
       moreBlock +
