@@ -955,10 +955,18 @@
     if (!fb || !sj) return;
     fb.hidden = false;
     if (isFill(q)) {
+      var fullF = SET.read === "full";
+      var cfF = credOf(q);
       fb.innerHTML = '<div class="verdict self">对照参考答案，自己判这一次' +
         '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">填空自判</span></div>' +
         '<div class="ansbox">参考答案：<b>' + esc(q.af || "原卷没写") + '</b></div>' +
+        (fullF ? credHtml(cfF) + knowHtml(q) : '') +
         '<div class="fb-brief"><span class="lab">你写的</span>' + esc(sj.txt || "（空着）") + '</div>' +
+        (fullF ? '<div class="fb-brief"><span class="lab">' + (q.ex && q.ex.w ? "解析" : "记法") + '</span>' +
+          (q.ex && q.ex.w ? esc(q.ex.w)
+            : '填空只考一个词，把题干限定词和这个词绑成一对：' +
+              esc(pickKeyword(q.q) || (q.topic || "考点")) + ' → ' + esc(q.af || "答案")) + '</div>' : '') +
+        (fullF && q.ex && q.ex.s ? '<div class="expl-sub">解析出处：' + esc(q.ex.s) + '</div>' : '') +
         '<div class="fb-actions">' +
         '<button class="btn-main" id="selfOk">记对了（进绿档）</button>' +
         '<button class="btn-line" id="selfNo">没记住（进错题）</button>' +
