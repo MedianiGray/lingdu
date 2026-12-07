@@ -10,3 +10,8 @@ cloud/sync.db
 cloud/.env
 __pycache__/
 *.pyc
+
+# 体检脚本的中间产物（不入门户仓库）
+_*.txt
+build.log
+tools/_*.py

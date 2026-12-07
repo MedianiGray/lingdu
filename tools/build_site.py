@@ -31,6 +31,9 @@ if os.path.exists(cb_path):
         }
         if q.get("flag"):
             item["tip"] = q["flag"]
+        for _f in ("answerNote", "doubtNote", "dupOf", "inferred"):
+            if q.get(_f):
+                item[_f] = q[_f]
         extra.append(item)
     payload["questions"] = payload["questions"] + extra
     payload["banks"]["cloudpub"] = {"n": len(extra), "s": cb["stats"]["s"], "m": cb["stats"]["m"],
@@ -58,8 +61,9 @@ for fn, key, base in (("cloud-prov.json", "cloudprov", 970000), ("base-sw.json",
             item["af"] = q["af"]
         if q.get("tip"):
             item["tip"] = q["tip"]
-        if q.get("tip"):
-            item["tip"] = q["tip"]
+        for _f in ("answerNote", "doubtNote", "dupOf"):
+            if q.get(_f):
+                item[_f] = q[_f]
         extra2.append(item)
     payload["questions"] = payload["questions"] + extra2
     st = b["stats"]

@@ -827,6 +827,8 @@
       (q.setKey ? '<span class="pill settag" title="' + esc((q.setSrc || "") + " · 上传于 " + (q.setDate || "") + " · 单独成套，可独立搜、独立练") + '">套 · ' + esc(shortBankName(q.b)) + ' · ' + esc(q.setDate || "") + '</span>' : '') +
       (q.xv ? '<span class="pill xvtpill" title="同一题的另一种转录答案为「' + esc((q.xv.a || []).join("、") || "空") + '」（' + esc(q.xv.bank || "其他库") + ' 第 ' + esc(q.xv.no) + ' 题，相似度 ' + esc(q.xv.r) + '）">双版' + (q.xv.state === "缺答案" ? "互补" : "不一致") + '</span>' : '') +
       (q.ex && q.ex.w ? '<span class="pill exppill" title="本库已有逐题手写解析">精讲</span>' : '') +
+      (q.dupOf ? '<span class="pill duppill" title="与第 ' + esc(q.dupOf) + ' 题题干、选项、答案完全相同，练一遍即可">重复题</span>' : '') +
+      (q.inferred ? '<span class="pill infpill" title="' + esc(q.answerNote || "答案由站点推定，非平台判分") + '">推定</span>' : '') +
       (SET.read !== "full" ? '' :
       vs0.status === "docv" ? '<span class="pill vpill-doc">文档核定 · 未过平台</span>' :
         vs0.status === "corrected" ? '<span class="pill vpill-reviewed">平台判错 · 已核定</span>' :
@@ -967,6 +969,7 @@
     }
     fb.innerHTML = '<div class="verdict self">平台未提供本题答案' +
       '<span class="mono" style="font-weight:400;color:var(--mute);margin-left:8px">自判记录</span></div>' +
+      (q.doubtNote ? '<div class="notebox warn"><b>为什么没给答案</b>' + esc(q.doubtNote) + '</div>' : '') +
       '<div class="fb-brief"><span class="lab">自判</span>你选了 <b>' + esc(sj.p.join("、")) + '</b>。按你自己的判断记这一次——判对就进绿档，判错就进错题和复测排期。</div>' +
       '<div class="fb-actions">' +
       '<button class="btn-main" id="selfOk">我判对了</button>' +
@@ -1107,6 +1110,8 @@
         ? '<div class="ansbox">平台未给答案 · 本题按自判记录</div>'
         : '<div class="ansbox">正确答案：<b>' + right + '</b>　' + esc(ansText(q)) + '</div>') +
       credHtml(credOf(q)) + knowHtml(q) +
+      (q.answerNote ? '<div class="notebox"><b>答案来由</b>' + esc(q.answerNote) + '</div>' : '') +
+      (q.doubtNote ? '<div class="notebox warn"><b>为什么没给答案</b>' + esc(q.doubtNote) + '</div>' : '') +
       '<div class="fb-brief"><span class="lab">解析</span>' + esc(why) + '</div>' +
       '<div class="choice ' + (ok ? "ok" : "") + '">' + '你的选择：' + esc(picks) + (pickTxt ? '（' + esc(pickTxt) + '）' : '') + '</div>' +
       moreBlock +
