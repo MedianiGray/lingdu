@@ -113,6 +113,8 @@
   .case-card .cc-banks .ccbk{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--sub);
     background:var(--bg);border:1px solid var(--line-2);border-radius:5px;padding:2px 7px;line-height:1.5}
   .case-card .cc-banks .ccbk b{font-family:var(--mono);font-size:10px;color:var(--mute);font-weight:600}
+  .case-card .cc-banks .ccbk .ccdate{font-family:var(--mono);font-size:9.5px;color:#7C8B84;font-style:normal;
+    background:#F3F5F2;border-radius:3px;padding:0 3px}
   .case-card .cc-meta{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding-top:11px}
   .case-card .cc-meta b{font-size:20px;font-weight:650;letter-spacing:-.02em}
   .case-card .cc-meta span{font-size:11.5px;color:var(--mute)}
@@ -352,6 +354,8 @@
   .pill{border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--sub);background:#FAFAF8}
   .pill.selfpill{border-color:var(--y);color:var(--y);background:#FBF4E9}
   .pill.exppill{border-color:var(--pri);color:var(--pri);background:var(--pri-soft,#F1F6F3);font-weight:600}
+  .pill.settag{border-color:#C9DCEB;color:#1E4F73;background:#F1F7FC}
+  .pill.xvtpill{border-color:#E4CDA8;color:#8A5A16;background:#FBF3E7}
   .pill.vpill-doubt{border-color:var(--r);color:var(--r);background:#FAEEEC}
   .pill.vpill-doc{border-color:#C08A22;color:#8A5F10;background:#FDF6E6}
   .pill.vpill-platform{border-color:var(--ok-border);color:var(--ok-ink);background:var(--ok-soft)}
@@ -508,6 +512,14 @@
   .srow:hover{background:#FAFAF7}
   .srow .cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .srow .bk{font-size:11px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .srow2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .sfield{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+  .sfield select{border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:12.5px;font-family:inherit;background:#fff;color:var(--ink);max-width:320px}
+  .srow.sr4{grid-template-columns:44px 44px 76px minmax(0,1fr) 58px}
+  .srow mark{background:#FBF0C4;color:inherit;padding:0 1px;border-radius:2px}
+  .srow .sk{font-size:11px;color:var(--mute);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #sList{max-height:56vh;overflow:auto}
+  .srow .dvt{font-size:10.5px;padding:1px 5px;border-radius:4px;background:#FBEFE3;color:#8A5A16;border:1px solid #EFD9BC;white-space:nowrap}
 
   /* 整卷：答题卡 / 卷面 / 阅卷 */
   .ovcard.paper{max-width:1040px}
@@ -1466,10 +1478,24 @@
   <div class="ovcard">
     <div class="ov-h"><h3>全库检索</h3><button class="ov-x" data-close="searchOv" aria-label="关闭">×</button></div>
     <div class="row" style="margin-top:12px">
-      <input id="sInput" class="sinput" placeholder="题干关键词 / 知识点 / 题号 / 题 ID" autocomplete="off">
+      <input id="sInput" class="sinput" placeholder="题干关键词 / 选项 / 答案 / 知识点 / 题号 / 题 ID" autocomplete="off">
       <button class="btn-main" id="sGo">检索</button>
     </div>
-    <div class="cap" id="sMeta" style="margin-top:8px">回车检索，最多列出 40 条；点「去做」回原题。</div>
+    <div class="srow2">
+      <label class="sfield"><span>范围</span>
+        <select id="sScope"></select>
+      </label>
+      <label class="sfield"><span>题型</span>
+        <select id="sType">
+          <option value="all">全部题型</option>
+          <option value="s">单选</option>
+          <option value="m">多选</option>
+          <option value="j">判断</option>
+          <option value="f">填空</option>
+        </select>
+      </label>
+      <span class="cap" id="sMeta">输入即搜（回车也行）；点「去做」直接跳到那道题。</span>
+    </div>
     <div id="sList" style="margin-top:12px"></div>
   </div>
 </div>
@@ -1704,7 +1730,7 @@
       <button class="chip" data-mode="wrong">错题</button>
       <button class="chip" data-mode="due">到期复测</button>
       <button class="chip" data-mode="hard">细节易错 + 低频</button>
-      <button class="chip" data-mode="all">全部四库</button>
+      <button class="chip" data-mode="all">全部题库</button>
     </div>
     <div class="case-tabs" id="caseTabs">
       <button class="ctab on" data-ctab="drill">做题</button>

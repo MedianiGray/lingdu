@@ -121,6 +121,73 @@ if os.path.exists(cf_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("cloudfinal:", len(extra4), "题（离线答案，含答案", st["withAnswer"], "）")
 
+# 上传套（用户每一次上传的习题集）：一套一库，独立成例，不与既有库合并
+sets_dir = os.path.join(ROOT, "data", "sets")
+if os.path.isdir(sets_dir):
+    sidx_p = os.path.join(sets_dir, "index.json")
+    if os.path.exists(sidx_p):
+        sidx = json.load(open(sidx_p, encoding="utf-8"))
+        xchk_p = os.path.join(sets_dir, "crosscheck.json")
+        xchk = json.load(open(xchk_p, encoding="utf-8")) if os.path.exists(xchk_p) else {}
+        sets_meta, order = [], 0
+        for s in sidx.get("sets", []):
+            sp = os.path.join(sets_dir, s["key"] + ".json")
+            if not os.path.exists(sp):
+                continue
+            sd = json.load(open(sp, encoding="utf-8"))
+            base = 1030000 + order * 5000
+            order += 1
+            got = []
+            for q in sd["questions"]:
+                item = {
+                    "id": base + int(q["no"]), "b": s["key"], "bn": sd["meta"]["name"],
+                    "no": int(q["no"]), "t": q["t"], "q": q["q"], "o": q["o"],
+                    "a": q.get("a") or [], "topic": q.get("topic") or "其他", "tier": "g",
+                    "setKey": s["key"], "setName": sd["meta"]["name"],
+                    "setDate": sd["meta"]["uploaded"], "setSrc": sd["meta"]["source"],
+                }
+                xs = (xchk.get("q") or {}).get(s["key"] + ":" + str(q["no"]))
+                if xs:
+                    item["xv"] = xs
+                got.append(item)
+            payload["questions"] = payload["questions"] + got
+            st = sd["stats"]
+            payload["banks"][s["key"]] = {"n": len(got), "s": st["s"], "m": st["m"], "j": st["j"],
+                                          "f": st.get("f", 0), "g": len(got), "y": 0, "r": 0}
+            payload["count"] = len(payload["questions"])
+            sets_meta.append({"key": s["key"], "name": sd["meta"]["name"],
+                              "source": sd["meta"]["source"], "uploaded": sd["meta"]["uploaded"],
+                              "stats": st})
+            print("set " + s["key"] + ":", len(got), "题（", sd["meta"]["uploaded"], "）")
+        payload["sets"] = sets_meta
+        if xchk:
+            payload["xcheck"] = xchk.get("meta") or {}
+            print("  双版比对:", len((xchk.get("q") or {})), "条已标记")
+            # 反向标记：既有库里同一道题也挂上「另有转录答案不同」，练旧库时不会踩到暗坑
+            bmap = {}
+            for it in payload["questions"]:
+                if it.get("setKey"):
+                    continue
+                bmap.setdefault(str(it.get("b")) + ":" + str(it.get("no")), it)
+            rc = 0
+            for k, v in (xchk.get("q") or {}).items():
+                sk, sno = k.split(":")
+                tgt = bmap.get(str(v.get("bank")) + ":" + str(v.get("no")))
+                if not tgt:
+                    continue
+                sq = None
+                for it in payload["questions"]:
+                    if it.get("setKey") == sk and str(it.get("no")) == sno:
+                        sq = it
+                        break
+                tgt["xv"] = {"bank": sk, "no": sno, "r": v.get("r"),
+                             "a": (sq or {}).get("a") or [],
+                             "state": v.get("state"),
+                             "setName": (sq or {}).get("setName", sk)}
+                rc += 1
+            print("  反向标记:", rc, "题")
+        data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
 # 参考解析：按 库:题号 挂到题上，逐题真解析（不是模板拼句）
 ex_path = os.path.join(ROOT, "data", "explain.json")
 if os.path.exists(ex_path):

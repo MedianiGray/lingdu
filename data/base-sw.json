@@ -12,7 +12,7 @@
   "m": 24,
   "j": 75,
   "f": 0,
-  "withAnswer": 144,
+  "withAnswer": 145,
   "blank": 1,
   "dropped": 2
  },
@@ -80,8 +80,10 @@
     "/etc/fstab",
     "/etc/fstba"
    ],
-   "a": [],
-   "af": "",
+   "a": [
+    "C"
+   ],
+   "af": "由《任务三：习题集》同题补全（/etc/fstab）",
    "topic": "数据库 PostgreSQL",
    "tip": "",
    "seq": 4

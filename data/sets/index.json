@@ -1,0 +1,20 @@
+{
+ "schema": "tkc.sets/1",
+ "sets": [
+  {
+   "key": "swtask3",
+   "name": "任务三：习题集（openEuler + PostgreSQL）",
+   "source": "任务三：习题集.docx",
+   "uploaded": "2026-12-07",
+   "stats": {
+    "n": 145,
+    "s": 45,
+    "m": 25,
+    "j": 75,
+    "f": 0,
+    "withAnswer": 145,
+    "dropped": 0
+   }
+  }
+ ]
+}

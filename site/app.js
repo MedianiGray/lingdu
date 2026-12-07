@@ -601,6 +601,16 @@
         banks: ["netbank"], tracks: ["net", "general"]},
   };
 
+  /* 上传套：每一次上传的习题集单列一套、单列一库，可单独搜、单独练，不并进上面的赛道例 */
+  var SETS = (DATA.sets || []);
+  function setMeta(key) {
+    return SETS.filter(function (s) { return s.key === key; })[0] || null;
+  }
+  if (SETS.length) {
+    CASES.E = {name: "第五例 · 我的上传", sub: "每一次上传单列一套 · 单独搜 · 单独练",
+               banks: SETS.map(function (s) { return s.key; }), tracks: ["general"]};
+  }
+
   function buildCaseItems(ck, sub) {
     var all = [];
     CASES[ck].banks.forEach(function (bk) {
@@ -614,6 +624,12 @@
 
   /* 分库条上的短名：全名太长会把条撑爆，按语义收成常住叫法 */
   function shortBankName(key) {
+    if (key === "basesw") return "基础软件";
+    var sm = setMeta(key);
+    if (sm) {
+      var sn = sm.name.replace(/\s*[（(].*$/, "");
+      return sn.length > 14 ? sn.slice(0, 13) + "…" : sn;
+    }
     var n = bankName(key) || key;
     var rules = [
       [/复赛|决赛/, "省复赛样卷"],
@@ -694,7 +710,7 @@
     });
   }
 
-  var CASE_ORDER = {A: 1, B: 2, C: 3, D: 4};
+  var CASE_ORDER = {A: 1, B: 2, C: 3, D: 4, E: 5};
   function renderCaseEntries() {
     var el = document.getElementById("caseEntries");
     if (!el) return;
@@ -707,10 +723,13 @@
         '<div class="cc-banks">' + meta.banks.map(function (bk) {
           var n = buildCaseItems(ck, bk).length;
           if (!n) return '';
-          return '<span class="ccbk">' + esc(shortBankName(bk)) + '<b>' + n + '</b></span>';
+          var sm = setMeta(bk);
+          return '<span class="ccbk"' + (sm ? ' title="' + esc(sm.source + " · 上传于 " + sm.uploaded) + '"' : '') + '>' +
+            esc(shortBankName(bk)) + (sm ? '<i class="ccdate">' + esc(sm.uploaded.slice(5)) + '</i>' : '') +
+            '<b>' + n + '</b></span>';
         }).join("") + '</div>' +
         '<div class="cc-meta"><b>' + items.length + '</b><span>题 · ' +
-        meta.banks.length + ' 库，分库进</span></div>' +
+        (ck === "E" ? SETS.length + ' 套，按套单独进' : meta.banks.length + ' 库，分库进') + '</span></div>' +
         '<button class="cc-go" data-case="' + ck + '">进入</button></div>';
     }).join("");
   }
@@ -770,7 +789,7 @@
     document.body.style.overflow = "hidden";
     renderBankBar(bank.indexOf("case:") === 0 ? bank.slice(5) : null);
     document.getElementById("stageBank").textContent = title ||
-      (bank === "all" ? "全部四库" : (bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库");
+      (bank === "all" ? "全部题库" : (bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库");
     renderAll();
   }
   function closeDrill() {
@@ -804,7 +823,9 @@
       '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
-      (inCase ? '<span class="pill srctag" title="' + esc(q.bn || bankName(q.b)) + '">来源 · ' + esc(shortBankName(q.b)) + '</span>' : '') +
+      (inCase && !q.setKey ? '<span class="pill srctag" title="' + esc(q.bn || bankName(q.b)) + '">来源 · ' + esc(shortBankName(q.b)) + '</span>' : '') +
+      (q.setKey ? '<span class="pill settag" title="' + esc((q.setSrc || "") + " · 上传于 " + (q.setDate || "") + " · 单独成套，可独立搜、独立练") + '">套 · ' + esc(shortBankName(q.b)) + ' · ' + esc(q.setDate || "") + '</span>' : '') +
+      (q.xv ? '<span class="pill xvtpill" title="同一题的另一种转录答案为「' + esc((q.xv.a || []).join("、") || "空") + '」（' + esc(q.xv.bank || "其他库") + ' 第 ' + esc(q.xv.no) + ' 题，相似度 ' + esc(q.xv.r) + '）">双版' + (q.xv.state === "缺答案" ? "互补" : "不一致") + '</span>' : '') +
       (q.ex && q.ex.w ? '<span class="pill exppill" title="本库已有逐题手写解析">精讲</span>' : '') +
       (SET.read !== "full" ? '' :
       vs0.status === "docv" ? '<span class="pill vpill-doc">文档核定 · 未过平台</span>' :
@@ -1792,10 +1813,23 @@
   }
 
   function gotoQuestion(id) {
-    if (document.getElementById("stage").hidden) openDrill("all", "seq");
-    var idx = -1;
-    for (var i = 0; i < S.items.length; i++) { if (S.items[i].id === id) { idx = i; break; } }
     closeOverlay("reviewOv"); closeOverlay("reportOv"); closeOverlay("searchOv");
+    var q = null;
+    var all = allItems();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) { q = all[i]; break; }
+    if (!q) return;
+    var ck = null;
+    Object.keys(CASES).forEach(function (k) {
+      if (CASES[k].banks.indexOf(q.b) > -1) ck = k;
+    });
+    if (ck) {
+      openCase(ck);
+      if (q.b && CASES[ck].banks.length > 1) switchSub(q.b);
+    } else if (document.getElementById("stage").hidden) {
+      openDrill("all", "seq");
+    }
+    var idx = -1;
+    for (var j = 0; j < S.items.length; j++) if (S.items[j].id === id) { idx = j; break; }
     if (idx > -1) {
       S.i = idx; S.ghosted = false; S.recite = false; S.qa = false;
       renderQ(); renderSheet(); renderProgress();
@@ -2261,33 +2295,110 @@
     renderMem();
   }
 
-  /* ---------- 全库检索 ---------- */
-  function openSearch() {
+  /* ---------- 全库检索：范围可选（全部 / 某一例 / 某一套）、题型可选、命中高亮 ---------- */
+  function scopeLabel(v) {
+    if (v === "all") return "全部题库";
+    if (v.indexOf("case:") === 0) {
+      var ck = v.slice(5);
+      return CASES[ck] ? CASES[ck].name : v;
+    }
+    if (v.indexOf("bank:") === 0) return shortBankName(v.slice(5));
+    return v;
+  }
+  function buildScopeOptions() {
+    var sel = document.getElementById("sScope");
+    if (!sel || sel.getAttribute("data-built") === "1") return;
+    var html = '<option value="all">全部题库（' + allItems().length + ' 题）</option>';
+    Object.keys(CASES).forEach(function (ck) {
+      var n = buildCaseItems(ck, "all").length;
+      if (!n) return;
+      html += '<option value="case:' + ck + '">' + esc(CASES[ck].name) + '（' + n + '）</option>';
+    });
+    if (SETS.length) {
+      html += '<optgroup label="按套">';
+      SETS.forEach(function (s) {
+        var n = Q.filter(function (q) { return q.b === s.key; }).length;
+        html += '<option value="bank:' + esc(s.key) + '">套 · ' + esc(s.name) +
+          '（' + n + ' 题 · ' + esc(s.uploaded) + '）</option>';
+      });
+      html += '</optgroup>';
+    }
+    var per = [];
+    Object.keys(CASES).forEach(function (ck) {
+      if (ck === "E") return;
+      CASES[ck].banks.forEach(function (bk) {
+        var n = Q.filter(function (q) { return q.b === bk; }).length;
+        if (n) per.push('<option value="bank:' + esc(bk) + '">库 · ' + esc(shortBankName(bk)) + '（' + n + '）</option>');
+      });
+    });
+    if (per.length) html += '<optgroup label="按库">' + per.join("") + '</optgroup>';
+    sel.innerHTML = html;
+    sel.setAttribute("data-built", "1");
+  }
+  function searchPool() {
+    var sc = (document.getElementById("sScope") || {}).value || "all";
+    var ty = (document.getElementById("sType") || {}).value || "all";
+    var pool;
+    if (sc.indexOf("case:") === 0) pool = buildCaseItems(sc.slice(5), "all");
+    else if (sc.indexOf("bank:") === 0) pool = allItems().filter(function (q) { return q.b === sc.slice(5); });
+    else pool = allItems();
+    if (ty !== "all") pool = pool.filter(function (q) { return q.t === ty; });
+    return pool;
+  }
+  function openSearch(scope) {
+    buildScopeOptions();
+    if (scope) {
+      var sel = document.getElementById("sScope");
+      if (sel) sel.value = scope;
+    }
     openOverlay("searchOv");
     var inp = document.getElementById("sInput");
     setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
     if (inp.value.trim()) runSearch();
   }
+  function hl(text, kws) {
+    var s = esc(text);
+    kws.forEach(function (k) {
+      if (!k) return;
+      var re = new RegExp("(" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      s = s.replace(re, "<mark>$1</mark>");
+    });
+    return s;
+  }
   function runSearch() {
-    var kw = document.getElementById("sInput").value.trim().toLowerCase();
+    buildScopeOptions();
+    var raw = document.getElementById("sInput").value.trim();
     var list = document.getElementById("sList");
     var meta = document.getElementById("sMeta");
-    if (!kw) {
+    if (!raw) {
       list.innerHTML = "";
-      meta.textContent = "回车检索，最多列出 40 条；点「去做」回原题。";
+      meta.textContent = "输入即搜：题干 / 选项 / 答案 / 知识点 / 题号都进检索；多个词用空格隔开，需同时命中。";
       return;
     }
-    var hits = allItems().filter(function (q) {
-      var hay = String(q.q) + " " + (q.a || []).join(" ") + " " + (q.o || []).join(" ") + " " + (q.topic || "") + " " + (q.no || "") + " " + q.id;
-      return hay.toLowerCase().indexOf(kw) > -1;
+    var kws = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    var pool = searchPool();
+    var hits = pool.filter(function (q) {
+      var hay = (String(q.q) + " " + (q.o || []).join(" ") + " " + (q.a || []).join(" ") + " " +
+        (q.topic || "") + " " + (q.no || "") + " " + q.id + " " +
+        (q.bn || "") + " " + (q.setName || "") + " " + (q.setDate || "")).toLowerCase();
+      for (var i = 0; i < kws.length; i++) if (hay.indexOf(kws[i]) < 0) return false;
+      return true;
     });
-    meta.textContent = "命中 " + hits.length + " 题" + (hits.length > 40 ? "，显示前 40 条" : "") + " · 关键词「" + kw + "」";
-    list.innerHTML = hits.slice(0, 40).map(function (q) {
-      return '<div class="srow"><span class="mono">' + (q.no || "—") + '</span>' +
-        '<span class="mono" style="color:#0B4A3A">' + ((q.a || []).join("、") || "—") + '</span>' +
-        '<span class="cut" title="' + esc(q.bn || "") + ' · ' + esc(q.topic || "") + '">' + esc(q.q) + '</span>' +
+    var scLen = pool.length;
+    var cap = 80;
+    meta.textContent = scopeLabel((document.getElementById("sScope") || {}).value || "all") +
+      " · 命中 " + hits.length + " / " + scLen + " 题" +
+      (hits.length > cap ? "，显示前 " + cap + " 条（加词再收窄）" : "");
+    list.innerHTML = hits.slice(0, cap).map(function (q) {
+      var tname = (TYPE || {})[q.t] || "题";
+      return '<div class="srow sr4">' +
+        '<span class="dvt">' + esc(tname) + '</span>' +
+        '<span class="mono">' + esc(q.no || "—") + '</span>' +
+        '<span class="mono" style="color:#0B4A3A">' + esc((q.a || []).join("、") || "—") + '</span>' +
+        '<span class="cut" title="' + esc(q.bn || "") + ' · ' + esc(q.topic || "") + '">' +
+        hl(q.q, kws) + '<i class="sk"> · ' + esc(shortBankName(q.b)) + '</i></span>' +
         '<button class="go s-go" data-qid="' + q.id + '">去做</button></div>';
-    }).join("") || '<div class="empty">没有命中，换个关键词，比如「过采样」「RAG」「13080」</div>';
+    }).join("") || '<div class="empty">这个范围里没有命中，换个关键词或把范围放到「全部题库」。</div>';
     Array.prototype.forEach.call(list.querySelectorAll(".s-go"), function (b) {
       b.addEventListener("click", function () { gotoQuestion(parseInt(b.getAttribute("data-qid"), 10)); });
     });
@@ -3154,7 +3265,26 @@
     inp.addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); runSearch(); }
     });
+    var tm = null;
+    inp.addEventListener("input", function () {
+      clearTimeout(tm);
+      tm = setTimeout(runSearch, 140);
+    });
+    ["sScope", "sType"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("change", runSearch);
+    });
   })();
+
+  /* 快捷键：Ctrl/Cmd+K 直接搜题，/ 也可（避免在输入框里触发） */
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    var typing = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);
+    if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault(); openSearch(); return;
+    }
+    if (e.key === "/" && !typing) { e.preventDefault(); openSearch(); }
+  });
 
   on("expProg", "click", function () {
     var blob = new Blob([JSON.stringify({ v: 2, at: new Date().toISOString(), data: store }, null, 2)], { type: "application/json" });
@@ -3291,7 +3421,15 @@
     }
     else if (tool === "review") openReview(S.items.length ? S.items : allItems(), title);
     else if (tool === "report") openReport(S.items.length ? S.items : allItems(), title);
-    else if (tool === "search") openSearch();
+    else if (tool === "search") {
+      var sc0 = "all";
+      if (S.bank.indexOf("case:") === 0) {
+        sc0 = (S.sub && S.sub !== "all") ? ("bank:" + S.sub) : ("case:" + S.bank.slice(5));
+      } else if (S.bank && S.bank !== "all") {
+        sc0 = "bank:" + S.bank;
+      }
+      openSearch(sc0);
+    }
     else if (tool === "export") document.getElementById("exportBtn").click();
     else if (tool === "reset") document.getElementById("resetBtn").click();
   });
