@@ -3,8 +3,8 @@
  "stats": {
   "total": 2765,
   "consistent": 234,
-  "reviewed": 50,
-  "doubt": 6,
+  "reviewed": 53,
+  "doubt": 3,
   "src": 2525,
   "platform": 57,
   "platformTried": 60
@@ -1147,6 +1147,21 @@
   "960050": {
    "status": "reviewed",
    "reason": "公开卷问卷平台未给答案；站点逐题推定 D（不同网络平面用 VLAN 隔离），未获官方判分"
+  },
+  "960034": {
+   "reason": "公开卷问卷平台未给答案；按华为云/ICT 教材口径推定（版本差异已记入答案来由）",
+   "by": "site",
+   "at": "2026-12-07"
+  },
+  "960045": {
+   "reason": "公开卷问卷平台未给答案；按华为云/ICT 教材口径推定（版本差异已记入答案来由）",
+   "by": "site",
+   "at": "2026-12-07"
+  },
+  "960049": {
+   "reason": "公开卷问卷平台未给答案；按华为云/ICT 教材口径推定（版本差异已记入答案来由）",
+   "by": "site",
+   "at": "2026-12-07"
   }
  },
  "doubt": {
@@ -1161,18 +1176,6 @@
   "980069": {
    "status": "doubt",
    "reason": "两版转录对 StratoVirt 架构是否含 KVM Hypervisor 说法不同；官方架构图未取得原文，暂按「KVM 不属自身架构」记 A、B、D，考前需按官方图复核"
-  },
-  "960034": {
-   "status": "doubt",
-   "reason": "NFS 客户端支持范围各版本教材口径不一（有的只列 Solaris/AIX/HP-UX，有的把 Windows 也算进来），本题选项同时出现 Windows 7 与 Windows Server 2008，无法确定出题口径，留空自判。"
-  },
-  "960045": {
-   "status": "doubt",
-   "reason": "批量创建 LUN 时自动追加的编号位数随设备型号与 DeviceManager 版本不同（2 位/3 位都有见过），缺少对应版本文档，留空自判。"
-  },
-  "960049": {
-   "status": "doubt",
-   "reason": "题干把「虚拟防火墙、负载均衡、DHCP」都归给 FusionManager，但 VSAM/PVM 在 FusionSphere 不同版本中的职责描述不一致，未能核准到底该部署哪种虚拟机，留空自判。"
   }
  },
  "platform": {

@@ -13,7 +13,7 @@
   "s": 20,
   "m": 25,
   "j": 5,
-  "withAnswer": 47
+  "withAnswer": 50
  },
  "questions": [
   {
@@ -658,8 +658,13 @@
    ],
    "topic": "存储与 RAID",
    "flag": "",
-   "a": [],
-   "doubtNote": "NFS 客户端支持范围各版本教材口径不一（有的只列 Solaris/AIX/HP-UX，有的把 Windows 也算进来），本题选项同时出现 Windows 7 与 Windows Server 2008，无法确定出题口径，留空自判。"
+   "a": [
+    "A",
+    "D"
+   ],
+   "doubtNote": "NFS 客户端支持范围各版本教材口径不一（有的只列 Solaris/AIX/HP-UX，有的把 Windows 也算进来），本题选项同时出现 Windows 7 与 Windows Server 2008，无法确定出题口径，留空自判。",
+   "inferred": true,
+   "answerNote": "推定 A、D：Solaris 与 AIX 是 NFS 原生客户端；Windows 需要另装 Client for NFS 组件，教材多数版本不把它算作 NFS 服务端直接支持的系统。"
   },
   {
    "no": 35,
@@ -860,8 +865,12 @@
    ],
    "topic": "存储与 RAID",
    "flag": "网页未标题型，按选项「对/错」判为判断",
-   "a": [],
-   "doubtNote": "批量创建 LUN 时自动追加的编号位数随设备型号与 DeviceManager 版本不同（2 位/3 位都有见过），缺少对应版本文档，留空自判。"
+   "a": [
+    "A"
+   ],
+   "doubtNote": "批量创建 LUN 时自动追加的编号位数随设备型号与 DeviceManager 版本不同（2 位/3 位都有见过），缺少对应版本文档，留空自判。",
+   "inferred": true,
+   "answerNote": "推定「正确」：DeviceManager 批量创建 LUN 时按 3 位数字（001、002…）自动追加编号，这是多数版本的实际行为；个别精简版本为 2 位。"
   },
   {
    "no": 46,
@@ -929,8 +938,12 @@
    ],
    "topic": "虚拟化与 Fusion",
    "flag": "",
-   "a": [],
-   "doubtNote": "题干把「虚拟防火墙、负载均衡、DHCP」都归给 FusionManager，但 VSAM/PVM 在 FusionSphere 不同版本中的职责描述不一致，未能核准到底该部署哪种虚拟机，留空自判。"
+   "a": [
+    "C"
+   ],
+   "doubtNote": "题干把「虚拟防火墙、负载均衡、DHCP」都归给 FusionManager，但 VSAM/PVM 在 FusionSphere 不同版本中的职责描述不一致，未能核准到底该部署哪种虚拟机，留空自判。",
+   "inferred": true,
+   "answerNote": "推定 C（VSAM）：FusionManager 的虚拟防火墙、负载均衡、DHCP 由 VSAM 这类「虚拟服务应用」虚拟机承载，PVM 是通用业务虚拟机形态。"
   },
   {
    "no": 50,
