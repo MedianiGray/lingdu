@@ -53,7 +53,7 @@
   var DAY = 86400000;
   var store = load();
   function load() {
-    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {} };
+    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {}, log: {} };
     try {
       var raw = JSON.parse(localStorage.getItem(LS) || "{}");
       if (raw && typeof raw === "object") {
@@ -64,6 +64,7 @@
         base.custom = raw.custom || [];
         base.wrongAt = raw.wrongAt || {};
         base.sched = raw.sched || {};
+        base.log = raw.log || {};
         Object.keys(base.ans).forEach(function (id) {
           if (base.sched[id]) return;
           var rec = base.ans[id];
@@ -708,6 +709,11 @@
     document.querySelectorAll("#caseTabs .ctab").forEach(function (b) {
       b.classList.toggle("on", b.getAttribute("data-ctab") === tab);
     });
+    // 统计页每次都重算：答完题切回来看的必须是最新数字
+    if (tab === "stat") {
+      var ck = (S.bank || "").indexOf("case:") === 0 ? S.bank.slice(5) : null;
+      if (ck) renderCaseStats(ck);
+    }
   }
 
   var CASE_ORDER = {A: 1, B: 2, C: 3, D: 4, E: 5};
@@ -750,32 +756,275 @@
       }).join("") + '</div>';
   }
 
+  /* ---------- 图表：纯内联 SVG，无依赖、离线可看 ---------- */
+  var CH = ["#0E5A46", "#3F7D64", "#6E9C84", "#A6C1B2", "#C9A227", "#B4593F", "#5B6B8C", "#8A6FA8"];
+  function pctOf(a, b) { return b ? Math.round(a / b * 100) : 0; }
+  function shortLab(s, n) { s = String(s || "未归类"); return s.length > (n || 12) ? s.slice(0, n || 12) + "…" : s; }
+
+  function chartCard(title, sub, svg, foot) {
+    return '<div class="cc-chart"><div class="cc-ch-head"><b>' + esc(title) + '</b>' +
+      (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>' + svg +
+      (foot ? '<div class="cc-ch-foot">' + foot + '</div>' : '') + '</div>';
+  }
+
+  function svgDonut(parts, centerLab, centerSub) {
+    var cx = 88, cy = 88, r = 58, sw = 20, C = 2 * Math.PI * r, tot = 0, off = 0;
+    parts.forEach(function (p) { tot += p.v; });
+    var seg = "";
+    parts.forEach(function (p, k) {
+      if (!p.v) return;
+      var len = tot ? p.v / tot * C : 0;
+      seg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + (p.c || CH[k % CH.length]) +
+        '" stroke-width="' + sw + '" stroke-dasharray="' + Math.max(0, len - 1.4).toFixed(2) + ' ' + (C - len + 1.4).toFixed(2) +
+        '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>';
+      off += len;
+    });
+    var leg = parts.map(function (p, k) {
+      return '<g transform="translate(178,' + (30 + k * 23) + ')">' +
+        '<rect width="8" height="8" rx="2" fill="' + (p.c || CH[k % CH.length]) + '"/>' +
+        '<text x="14" y="8" font-size="11.5" fill="var(--sub)">' + esc(p.lab) + '</text>' +
+        '<text x="196" y="8" font-size="11.5" fill="var(--ink)" text-anchor="end">' + p.v + '</text>' +
+        '<text x="240" y="8" font-size="10.5" fill="var(--mute)" text-anchor="end">' + pctOf(p.v, tot) + '%</text></g>';
+    }).join("");
+    return '<svg viewBox="0 0 430 176" class="chart-svg" role="img">' + seg +
+      '<text x="' + cx + '" y="' + (cy - 1) + '" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">' + esc(String(centerLab)) + '</text>' +
+      '<text x="' + cx + '" y="' + (cy + 17) + '" text-anchor="middle" font-size="10.5" fill="var(--mute)">' + esc(centerSub || "题") + '</text>' +
+      leg + '</svg>';
+  }
+
+  function svgHBars(rows, unit, emptyMsg) {
+    if (!rows.length) return '<div class="cc-ch-empty">' + esc(emptyMsg || "暂无数据") + '</div>';
+    var W = 430, labW = 132, barX = labW + 6, barW = W - barX - 44, rowH = 25, H = rows.length * rowH + 10, max = 1;
+    rows.forEach(function (r) { if (r.v > max) max = r.v; });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg" role="img">' + rows.map(function (r, i) {
+      var y = 6 + i * rowH, w = Math.max(2, r.v / max * barW), c = r.c || CH[i % CH.length];
+      return '<text x="0" y="' + (y + 12) + '" font-size="11.5" fill="var(--sub)">' + esc(shortLab(r.lab, 12)) + '</text>' +
+        '<rect x="' + barX + '" y="' + (y + 3) + '" width="' + barW + '" height="11" rx="3" fill="#EDF1EE"/>' +
+        '<rect x="' + barX + '" y="' + (y + 3) + '" width="' + w.toFixed(1) + '" height="11" rx="3" fill="' + c + '"/>' +
+        '<text x="' + (W - 2) + '" y="' + (y + 12) + '" font-size="11.5" text-anchor="end" fill="var(--ink)">' + r.v + (unit || "") + '</text>';
+    }).join("") + '</svg>';
+  }
+
+  function svgStack(parts) {
+    var W = 430, tot = 0, x = 0;
+    parts.forEach(function (p) { tot += p.v; });
+    tot = tot || 1;
+    var seg = parts.map(function (p, k) {
+      var w = p.v / tot * W, s = "";
+      if (p.v) s = '<rect x="' + x.toFixed(1) + '" y="8" width="' + Math.max(0, w - 1.6).toFixed(1) + '" height="18" rx="3" fill="' + CH[k % CH.length] + '"/>';
+      x += w; return s;
+    }).join("");
+    var leg = parts.map(function (p, k) {
+      return '<span class="cc-lg"><i style="background:' + CH[k % CH.length] + '"></i>' + esc(p.lab) + ' <b>' + p.v + '</b></span>';
+    }).join("");
+    return '<svg viewBox="0 0 430 34" class="chart-svg chart-stack" role="img">' + seg + '</svg><div class="cc-legend">' + leg + '</div>';
+  }
+
+  function svgDays(map, days) {
+    var W = 430, H = 132, padB = 22, n = days.length, gap = 5, bw = (W - 32) / n - gap, max = 1;
+    days.forEach(function (d) { max = Math.max(max, (map[d.k] || {}).n || 0); });
+    var bars = days.map(function (d, i) {
+      var o = map[d.k] || { n: 0, ok: 0 }, x = 8 + i * (bw + gap), hAll = (H - padB - 12) * (o.n / max);
+      var hOk = o.n ? hAll * (o.ok / o.n) : 0;
+      var body = '<rect x="' + x.toFixed(1) + '" y="' + (H - padB - hAll).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hAll.toFixed(1) + '" rx="2" fill="' + CH[3] + '"/>';
+      if (hAll > 0.5) body += '<rect x="' + x.toFixed(1) + '" y="' + (H - padB - hOk).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hOk.toFixed(1) + '" rx="2" fill="' + CH[0] + '"/>';
+      var lab = (i % 3 === 0 || i === n - 1) ? '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 6) + '" font-size="9.5" text-anchor="middle" fill="var(--mute)">' + esc(d.m + "/" + d.d) + '</text>' : "";
+      return body + lab;
+    }).join("");
+    return '<svg viewBox="0 0 430 ' + H + '" class="chart-svg" role="img">' +
+      '<line x1="8" y1="' + (H - padB) + '" x2="' + (W - 10) + '" y2="' + (H - padB) + '" stroke="#E3E9E5"/>' + bars + '</svg>' +
+      '<div class="cc-legend"><span class="cc-lg"><i style="background:' + CH[3] + '"></i>答题量 <b>' + max + ' 峰值</b></span>' +
+      '<span class="cc-lg"><i style="background:' + CH[0] + '"></i>答对 <b>深色段</b></span></div>';
+  }
+
+  function dayKeys(n) {
+    var out = [], now = new Date();
+    for (var i = n - 1; i >= 0; i--) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      out.push({ k: d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2), m: d.getMonth() + 1, d: d.getDate() });
+    }
+    return out;
+  }
+
   function renderCaseStats(ck) {
     var panel = document.getElementById("caseStatPanel"), items = buildCaseItems(ck), v = DATA.verify || {};
-    var c2 = 0, rv = 0, db = 0, src = 0, ans = 0, pf = 0, pw = 0, doc = 0;
+    var c2 = 0, rv = 0, db = 0, src = 0, ans = 0, pf = 0, pw = 0, doc = 0, withEx = 0;
+    var typeC = { s: 0, m: 0, j: 0, f: 0 }, topicC = {}, bankC = {}, done = 0, right = 0, due = 0, topicStat = {};
+    var now = Date.now();
     items.forEach(function (q) {
-      if (q.platform && q.platform.verdict === "right") { pf++; ans++; return; }
-      if (q.platform && q.platform.verdict === "wrong") {
+      if (q.platform && q.platform.verdict === "right") { pf++; ans++; }
+      else if (q.platform && q.platform.verdict === "wrong") {
         if (q.docVerify) { doc++; ans++; pw++; }
         else if ((q.platform.official || []).length) { rv++; ans++; } else { pw++; db++; }
-        return;
+      } else {
+        if (v.consistent && v.consistent[q.id]) c2++;
+        else if (v.reviewed && v.reviewed[q.id]) rv++;
+        else if (v.doubt && v.doubt[q.id]) db++;
+        else src++;
+        if (!noKey(q)) ans++;
       }
-      if (v.consistent && v.consistent[q.id]) c2++;
-      else if (v.reviewed && v.reviewed[q.id]) rv++;
-      else if (v.doubt && v.doubt[q.id]) db++;
-      else src++;
-      if (!noKey(q)) ans++;
+      if (q.ex && q.ex.w) withEx++;
+      typeC[q.t || "s"] = (typeC[q.t || "s"] || 0) + 1;
+      topicC[q.topic || "未归类"] = (topicC[q.topic || "未归类"] || 0) + 1;
+      var bn = shortBankName(q.b) || q.bn || "未分库";
+      bankC[bn] = (bankC[bn] || 0) + 1;
+      var rec = store.ans[q.id];
+      if (rec) { done++; if (rec.ok) right++; }
+      var tp = q.topic || "未归类", ts = topicStat[tp] || (topicStat[tp] = { n: 0, ok: 0 });
+      if (rec) { ts.n++; if (rec.ok) ts.ok++; }
+      var sc = store.sched[q.id];
+      if (sc && sc.s > 0 && sc.s < 4 && sc.next && sc.next <= now) due++;
     });
-    var cell = function (t, val) {
-      return '<div class="cc-statcell"><div class="t">' + t + '</div><div class="v">' + val + '</div></div>';
+    var donut = svgDonut([
+      { lab: "单选", v: typeC.s || 0 }, { lab: "多选", v: typeC.m || 0 },
+      { lab: "判断", v: typeC.j || 0 }, { lab: "填空", v: typeC.f || 0 }
+    ], items.length, "题");
+    var topics = Object.keys(topicC).map(function (k) { return { lab: k, v: topicC[k] }; })
+      .sort(function (a, b) { return b.v - a.v; }).slice(0, 8);
+    var banks = Object.keys(bankC).map(function (k, i) { return { lab: k, v: bankC[k], c: CH[i % CH.length] }; })
+      .sort(function (a, b) { return b.v - a.v; }).slice(0, 8);
+    var conf = svgStack([
+      { lab: "平台判对", v: pf }, { lab: "判错已核定", v: pw }, { lab: "多源一致", v: c2 },
+      { lab: "复核一致", v: rv }, { lab: "原卷", v: src }
+    ]);
+    var logs = store.log || {};
+    var daily = svgDays(logs, dayKeys(14));
+    var resItems = ((DATA.resources || {}).items || []).filter(function (r) { return CASES[ck].tracks.indexOf(r.track) > -1; });
+    var resKind = {}, RES = { link: "链接", lab: "实验手册", doc: "文档", img: "图片题库" };
+    resItems.forEach(function (r) { var k = RES[r.kind] || r.kind; resKind[k] = (resKind[k] || 0) + 1; });
+    var resBars = svgHBars(Object.keys(resKind).map(function (k) { return { lab: k, v: resKind[k] }; }), " 份");
+    var weak = Object.keys(topicStat).filter(function (k) { return topicStat[k].n >= 3; })
+      .map(function (k) {
+        var o = topicStat[k], errRate = 1 - o.ok / o.n;
+        return { lab: k, v: Math.round(errRate * 100), n: o.n, c: errRate >= 0.5 ? CH[5] : (errRate > 0 ? CH[4] : CH[2]) };
+      }).sort(function (a, b) { return b.v - a.v || b.n - a.n; }).slice(0, 6);
+    var weakBars = svgHBars(weak.map(function (w) { return { lab: w.lab, v: w.v, c: w.c }; }), "%",
+      done ? "样本还不够：同一知识点答满 3 题才统计" : "本例题库还没开练");
+
+    var kpi = function (t, val, sub) {
+      return '<div class="cc-kpi"><div class="t">' + t + '</div><div class="v">' + val + '</div>' +
+        (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
     };
-    panel.innerHTML = '<h3>' + esc(CASES[ck].name) + ' · 数据与可信度</h3><div class="cc-statgrid">' +
-      cell("总题数", items.length) + cell("带参考答案", ans) +
-      cell("平台判对", pf) + cell("平台判错 · 已核定", pw) +
-      cell("多源一致", c2) + cell("复核一致", rv) +
-      cell("原卷来源", src) + cell("文档核定", doc) + '</div>';
-    // 第二例补一张真题三场战绩卡：平台判分口径与次数上限都摆明
+    panel.innerHTML = '<h3>' + esc(CASES[ck].name) + ' · 数据看板</h3>' +
+      '<div class="cc-kpis">' +
+        kpi("总题数", items.length, meta_note(ck)) +
+        kpi("带答案", ans, pctOf(ans, items.length) + "% 覆盖") +
+        kpi("有解析", withEx, pctOf(withEx, items.length) + "% 覆盖") +
+        kpi("我已答", done, pctOf(done, items.length) + "% 过一遍") +
+        kpi("正确率", done ? pctOf(right, done) + "%" : "—", done ? right + " / " + done : "还没开始") +
+        kpi("待复习", due, due ? "到期的先扫" : "没有到期的") +
+      '</div>' +
+      '<div class="cc-chartgrid">' +
+        chartCard("题型分布", "本题库 " + items.length + " 题", donut, "单选" + (typeC.s || 0) + " · 多选" + (typeC.m || 0) + " · 判断" + (typeC.j || 0) + " · 填空" + (typeC.f || 0)) +
+        chartCard("答案可信度构成", "按来源分档", conf, "「原卷」= 答案随题给出、未独立核验；「复核/一致」= 至少两处对得上") +
+        chartCard("知识点分布 Top 8", "该背的密度", svgHBars(topics, " 题"), topics.length ? "最长的那条就是最该先扫的" : "") +
+        chartCard("分库题量", "按库分开练", svgHBars(banks, " 题"), banks.length > 1 ? "进题库后可用上方分库条单独练" : "") +
+        chartCard("近 14 天答题", "本机记录 · 深色为答对", daily, "空的格子就是没练的日子") +
+        chartCard("配套资料", resItems.length + " 份", resBars, resItems.length ? "在「资源」页签里打开" : "本例暂无配套资料") +
+        chartCard("薄弱知识点", done ? "按错误率排 · 样本≥3 题" : "做几题后就有", weakBars,
+          done ? "红色=错一半以上，黄色=有错，绿色=全对" : "本例题库还没开练，先去做题") +
+      '</div>';
     if (ck === "B") panel.insertAdjacentHTML("beforeend", examRunsHtml());
+  }
+
+  function meta_note(ck) {
+    var m = (CASES[ck] || {});
+    if (ck === "E") return SETS.length + " 套上传";
+    return m.banks ? m.banks.length + " 库" : "";
+  }
+
+  /* ---------- 首页：全局数据看板 ---------- */
+  function svgProg(rows) {
+    var W = 430, labW = 138, barX = labW + 6, barW = W - barX - 78, rowH = 27, H = rows.length * rowH + 8;
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg" role="img">' + rows.map(function (r, i) {
+      var y = 4 + i * rowH, p = r.total ? Math.min(1, r.done / r.total) : 0;
+      return '<text x="0" y="' + (y + 13) + '" font-size="11.5" fill="var(--sub)">' + esc(shortLab(r.lab, 14)) + '</text>' +
+        '<rect x="' + barX + '" y="' + (y + 4) + '" width="' + barW + '" height="12" rx="3" fill="#EDF1EE"/>' +
+        '<rect x="' + barX + '" y="' + (y + 4) + '" width="' + (barW * p).toFixed(1) + '" height="12" rx="3" fill="' + CH[i % CH.length] + '"/>' +
+        '<text x="' + (W - 2) + '" y="' + (y + 14) + '" font-size="11" text-anchor="end" fill="var(--ink)">' +
+        pctOf(r.done, r.total) + '% <tspan fill="var(--mute)">' + r.done + "/" + r.total + '</tspan></text>';
+    }).join("") + '</svg>';
+  }
+
+  function streakDays(log) {
+    var n = 0, d = new Date();
+    for (;;) {
+      var k = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+      if ((log[k] || {}).n) { n++; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1); }
+      else break;
+    }
+    return n;
+  }
+
+  function renderHomeDash() {
+    var host = document.getElementById("homeDash");
+    if (!host || !Q.length) return;
+    var log = store.log || {}, cases = ["A", "B", "C", "D"];
+    var tot = Q.length, done = 0, right = 0, ex = 0;
+    var per = [], idBank = {}, wrongBank = {};
+    cases.forEach(function (ck) {
+      var its = buildCaseItems(ck), d = 0, r2 = 0;
+      its.forEach(function (q) {
+        idBank[q.id] = ck;
+        if (q.ex && q.ex.w) ex++;
+        var rec = store.ans[q.id];
+        if (rec) { d++; if (rec.ok) r2++; }
+      });
+      done += d; right += r2;
+      per.push({ lab: (CASES[ck] || {}).name || ck, done: d, total: its.length });
+    });
+    store.wrong.forEach(function (id) { var ck = idBank[id] || "?"; wrongBank[ck] = (wrongBank[ck] || 0) + 1; });
+    var wrongRows = cases.map(function (ck, i) {
+      return { lab: (CASES[ck] || {}).name || ck, v: wrongBank[ck] || 0, c: CH[i % CH.length] };
+    }).filter(function (r) { return r.v; }).sort(function (a, b) { return b.v - a.v; });
+    var res = (DATA.resources || {}).items || [], rk = {}, RES = { link: "链接", lab: "实验手册", doc: "文档", img: "图片题库" };
+    res.forEach(function (r) { var k = RES[r.kind] || r.kind; rk[k] = (rk[k] || 0) + 1; });
+    var days = dayKeys(30), span = 0, spanOk = 0;
+    days.forEach(function (d) { span += (log[d.k] || {}).n || 0; spanOk += (log[d.k] || {}).ok || 0; });
+    var st = streakDays(log);
+    var kpi = function (t, val, sub) {
+      return '<div class="cc-kpi"><div class="t">' + t + '</div><div class="v">' + val + '</div>' +
+        (sub ? '<div class="s">' + sub + '</div>' : '') + '</div>';
+    };
+    host.innerHTML = '<div class="dash-head"><b>数据看板</b><span>题库构成 + 你的学习记录，全部本机计算</span>' +
+        '<button class="btn-line dh-export" id="dashExport">导出学习记录</button></div>' +
+      '<div class="cc-kpis">' +
+        kpi("全库题量", tot, cases.length + " 例 · " + bankList().length + " 库") +
+        kpi("我已答", done, pctOf(done, tot) + "% 过一遍") +
+        kpi("正确率", done ? pctOf(right, done) + "%" : "—", done ? right + "/" + done : "还没开始") +
+        kpi("解析覆盖", pctOf(ex, tot) + "%", ex + " 题有逐题解析") +
+        kpi("错题本", store.wrong.length, store.wrong.length ? "去第四例下方清" : "干净") +
+        kpi("连续打卡", st ? st + " 天" : "0 天", span ? "近 30 天 " + span + " 题" : "近 30 天没练") +
+      '</div>' +
+      '<div class="cc-chartgrid">' +
+        chartCard("各例掌握度", "已答 / 总题", svgProg(per), "四例体量差得远，看百分比不看条长") +
+        chartCard("近 30 天答题", span ? "共 " + span + " 题 · 对 " + spanOk : "本机无记录", svgDays(log, days), "换设备/清缓存会清零，这里不做云同步") +
+        chartCard("错题分布", store.wrong.length + " 题待清", svgHBars(wrongRows, " 题"), wrongRows.length ? "哪一例错得多，就先回头扫那例" : "没有错题") +
+        chartCard("资料构成", res.length + " 份", svgHBars(Object.keys(rk).map(function (k) { return { lab: k, v: rk[k] }; }), " 份"), "外链、实验手册、文档、图片题库") +
+      '</div>';
+    var ex2 = document.getElementById("dashExport");
+    if (ex2) ex2.addEventListener("click", exportLog);
+  }
+
+  function exportLog() {
+    var log = store.log || {}, rows = ["日期,答题数,答对数,正确率"];
+    Object.keys(log).sort().forEach(function (k) {
+      var o = log[k] || { n: 0, ok: 0 };
+      rows.push(k + "," + o.n + "," + (o.ok || 0) + "," + (o.n ? Math.round((o.ok || 0) / o.n * 100) + "%" : ""));
+    });
+    rows.push("");
+    rows.push("题号,结果,自判");
+    Object.keys(store.ans || {}).forEach(function (id) {
+      var r = store.ans[id] || {};
+      rows.push(id + "," + (r.ok ? "对" : "错") + "," + (r.self ? "是" : ""));
+    });
+    if (rows.length <= 4) { rows.push("（还没有答题记录）"); }
+    var blob = new Blob(["\ufeff" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "学习记录-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
 
   function openDrill(bank, mode, items, title) {
@@ -798,6 +1047,7 @@
     document.body.style.overflow = "";
     persist();
     renderPlan();
+    renderHomeDash();
   }
 
   function renderAll() { renderQ(); renderSheet(); renderProgress(); }
@@ -1239,10 +1489,20 @@
     }
   }
 
+  function logDay(rec) {
+    if (!store.log) store.log = {};
+    var d = new Date();
+    var k = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    var o = store.log[k] || { n: 0, ok: 0 };
+    o.n++; if (rec && rec.ok) o.ok++;
+    store.log[k] = o;
+  }
+
   function finalize(q, rec) {
     delete S.draft[q.id];
     store.ans[q.id] = rec;
     applySched(q, rec);
+    logDay(rec);
     persist();
     renderQ(); renderSheet(); renderProgress(); renderPlan();
   }
@@ -4101,6 +4361,7 @@
   initVolumes();
   renderBanks();
   renderCaseEntries();
+  renderHomeDash();
   // 首页四例入口（事件委托）
   document.addEventListener("click", function (ev) {
     var go = ev.target.closest ? ev.target.closest(".cc-go") : null;
