@@ -103,6 +103,9 @@
 
   /* 首页：四例入口（每例一个 UI 口），详细模块下沉 */
   .home-extra{display:none}
+  .home-extra.on{display:block}
+  .extra-toggle{margin:2px 0 18px}
+  .extra-toggle .fold-more{margin-top:0}
   .case-entries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
   .case-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 17px 16px;display:flex;flex-direction:column;gap:9px;transition:border-color .15s,box-shadow .15s}
   .case-card:hover{border-color:var(--brand);box-shadow:0 6px 20px rgba(20,40,32,.07)}
@@ -168,9 +171,30 @@
   .dash-head b{font-size:15px;font-weight:650;white-space:nowrap}
   .dash-head span{font-size:12px;color:var(--mute)}
   .dash-head .dh-export{margin-left:auto;font-size:12px;padding:5px 12px}
+  .dash-head .dh-btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .dh-fold{font-size:12px;padding:5px 12px}
+  /* 首页长块折叠：默认只露前几条，剩下的点「展开」再看 */
+  .fold-more{display:block;width:100%;margin-top:10px;padding:9px;border:1px dashed var(--line);
+    border-radius:8px;background:#fff;color:var(--sub);font-size:12.5px;cursor:pointer}
+  .fold-more:active{background:var(--soft,#f4f6f4)}
+  /* 资料明细：把每份资料的文字说明摊开，不再是「有这么一条」 */
+  .dash-src{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .ds-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+  .ds-head b{font-size:13.5px}
+  .ds-head span{font-size:11.5px;color:var(--mute)}
+  .ds-head .ds-btn{margin-left:auto;font-size:12px;padding:4px 11px}
+  .ds-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .ds-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;
+    padding:9px 11px;border-radius:9px;background:#FCFCFA;border:1px solid var(--line)}
+  .ds-list .dsk{font-size:10.5px;font-weight:600;color:var(--brand);background:#EAF2EE;border-radius:5px;
+    padding:2px 7px;align-self:start;white-space:nowrap}
+  .ds-list .dst{font-size:13px;font-weight:600;line-height:1.45;word-break:break-word}
+  .ds-list .dsd{grid-column:2;font-size:11.5px;color:var(--sub);line-height:1.65;word-break:break-word}
+  .ds-list .dsx{grid-column:2;font-size:11.5px;color:var(--brand);line-height:1.65}
   @media(max-width:680px){
     .dash-head span{flex:1 1 100%;order:3}
-    .dash-head .dh-export{order:2}
+    .dash-head .dh-btns{order:2;width:100%;margin-left:0}
+    .dash-src{padding:12px}
   }
   .exam-runs{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:16px;
     padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px}
@@ -373,6 +397,8 @@
   .stage-title{display:flex;align-items:baseline;gap:10px;font-size:14px}
   .stage-title b{font-weight:650}
   .stage-title .mono{font-size:12px;color:var(--mute)}
+  #hdFold{display:none}
+  #hdNow{display:none;font-style:normal;font-size:11.5px;color:var(--mute)}
   .modes{display:flex;gap:6px;margin-left:auto}
   .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:12.5px;color:var(--sub)}
   .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -1043,6 +1069,25 @@
   .stage-hd{flex-wrap:wrap}
   .stage-hd .stage-title{flex:1 1 100%;order:2;font-size:13.5px;gap:4px 10px;flex-wrap:wrap}
   .modes{flex:1 1 100%;order:3;margin-left:0}
+  /* 顶栏折叠：一条横排装下「返回 · 例名进度 · 答题卡 · 工具 · 收起」，模式与分库收起来 */
+  #hdFold{display:inline-block;order:1;margin-left:0;flex:none;padding:8px 12px;font-size:12.5px}
+  /* 展开态也省一行：返回与三个页签同一行 */
+  .stage-hd #closeStage{order:0;flex:none}
+  .stage-hd .case-tabs{order:0;flex:0 1 auto;width:auto;margin-left:4px}
+  #stage.hd-min .stage-hd{flex-wrap:nowrap;gap:6px;padding:5px 9px;height:auto}
+  #stage.hd-min .stage-hd .btn-line{padding:5px 9px;font-size:12px;white-space:nowrap}
+  #stage.hd-min #closeStage{order:0;flex:none}
+  #stage.hd-min .stage-title{order:1;flex:1 1 auto;min-width:0;display:block;flex-wrap:nowrap;
+    font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #stage.hd-min .stage-title b{display:inline;font-size:12px;margin-right:5px}
+  #stage.hd-min .stage-title .mono{font-size:10.5px}
+  #stage.hd-min #hdNow{display:inline;margin-left:6px;font-size:10.5px}
+  #stage.hd-min #qaSheetBtn{order:2;margin-left:0;flex:none}
+  #stage.hd-min #toolsBtn{order:3;flex:none}
+  #stage.hd-min #hdFold{order:4;flex:none}
+  #stage.hd-min .modes,#stage.hd-min .case-tabs{display:none}
+  #stage.hd-min .bankbar{display:none}
+  #stage.hd-min .qmain{padding-top:14px}
   .stage-body{position:relative}
   .qside{display:none;position:absolute;left:0;right:0;bottom:0;top:auto;z-index:30;
     max-height:72vh;overflow:auto;padding:16px;border-left:0;border-top:1px solid var(--line);
@@ -1133,6 +1178,15 @@
   .rlocal{font-size:12px;color:var(--mute);font-family:var(--mono)}
   .rpoints{margin:2px 0 0;padding-left:18px;font-size:13px;color:var(--sub);line-height:1.85;display:none}
   .rcard.open .rpoints{display:block}
+  /* 图片类资料：把图里的文字落成可读、可点的文字版，而不是只写「有截图」 */
+  .rtext{margin-top:10px;padding:10px 12px;border-radius:9px;background:#FCFCFA;border:1px dashed var(--line)}
+  .rtext .rx-h{font-size:11.5px;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+  .rtext .rx-n{font-size:12.5px;color:var(--sub);line-height:1.7}
+  .rtext .rx-q{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .rtext .rx-q li{font-size:12px;line-height:1.6;color:var(--ink);background:#fff;border:1px solid var(--line);
+    border-radius:7px;padding:7px 9px;word-break:break-word}
+  .rtext .rx-q li i{font-style:normal;color:var(--mute);margin-right:5px;font-size:11px}
+  .rtext .rgo{margin-top:8px;font-size:12.5px}
   .rnone{font-size:13px;color:var(--mute);padding:24px 0}
   @media (max-width:680px){
     .rgrid{grid-template-columns:1fr;gap:11px}
@@ -1257,7 +1311,8 @@
       </div>
       <div class="case-entries" id="caseEntries"></div>
       <div class="collect-stat" id="collectStat"></div>
-      <div class="home-extra">
+      <div class="extra-toggle"><button class="fold-more" id="extraBtn">展开今日任务 · 全库题表</button></div>
+      <div class="home-extra" id="homeExtra">
         <div class="plan" id="planStrip">
           <div class="pcell"><div class="t">今日到期</div><div class="v" id="pDue">0</div></div>
           <div class="pcell"><div class="t">还没做</div><div class="v" id="pNew">0</div></div>
@@ -1306,6 +1361,7 @@
         <button data-k="img">图片题库</button>
       </div>
       <div class="rgrid" id="rGrid"><div class="rnone">正在读取资源索引…</div></div>
+      <div class="rmorewrap" id="rMoreWrap" hidden><button class="fold-more" id="rMore">展开全部资料</button></div>
     </div>
   </section>
 
@@ -1758,9 +1814,10 @@
 <div class="stage" id="stage" hidden>
   <div class="stage-hd">
     <button class="btn-line" id="closeStage">返回</button>
-    <div class="stage-title"><b id="stageBank">题库</b><span class="mono" id="stageProg">0 / 0</span></div>
+    <div class="stage-title"><b id="stageBank">题库</b><span class="mono" id="stageProg">0 / 0</span><i id="hdNow"></i></div>
     <button class="btn-line" id="qaSheetBtn" aria-expanded="false">答题卡</button>
     <button class="btn-line" id="toolsBtn">工具</button>
+    <button class="btn-line" id="hdFold" aria-expanded="true" title="收起顶栏，把屏幕让给题干">收起顶栏</button>
     <div class="modes">
       <button class="chip on" data-mode="seq">顺序</button>
       <button class="chip" data-mode="rand">随机</button>

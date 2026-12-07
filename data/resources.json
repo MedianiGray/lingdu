@@ -1,286 +1,291 @@
 {
- "schema": "tkc.resources/1",
- "stats": {
-  "link": 17,
-  "lab": 7,
-  "doc": 3,
-  "img": 3
- },
- "items": [
-  {
-   "id": 1,
-   "kind": "link",
-   "track": "general",
-   "title": "第十一届华为ICT大赛广西实践赛省资格赛晋级名单公示",
-   "desc": "官方公示页",
-   "url": "https://e.huawei.com/cn/talent/news/#/details?consultationId=6039"
+  "schema": "tkc.resources/1",
+  "stats": {
+    "link": 17,
+    "lab": 7,
+    "doc": 3,
+    "img": 3
   },
-  {
-   "id": 2,
-   "kind": "link",
-   "track": "general",
-   "title": "第十一届ICT大赛官方大赛学习空间",
-   "desc": "大赛总入口，含任务与学习资源",
-   "url": "https://talent.shixizhi.huawei.com/portal/1365189427395223554?pageId=1608380789321072641&activeIndex=-1&sxz-lang=zh_CN"
-  },
-  {
-   "id": 3,
-   "kind": "link",
-   "track": "cloud",
-   "title": "ICT大赛实验赛题平台",
-   "desc": "实验赛题说明与操作指引",
-   "url": "https://gallery.developer.huaweicloud.com/gallery/competition/guide?f_link_type=f_linkinlinenote&faq=lab-remaining-time"
-  },
-  {
-   "id": 4,
-   "kind": "link",
-   "track": "cloud",
-   "title": "云赛道官方学习空间",
-   "desc": "云赛道 7 关学习地图",
-   "url": "https://talent.shixizhi.huawei.com/h5/weportal/#/mapFreedom/1621422414293909506"
-  },
-  {
-   "id": 5,
-   "kind": "link",
-   "track": "cloud",
-   "title": "华为云 VPC 虚拟私有云文档",
-   "desc": "产品官方文档",
-   "url": "https://support.huaweicloud.com/vpc/index.html"
-  },
-  {
-   "id": 6,
-   "kind": "link",
-   "track": "cloud",
-   "title": "华为云 ECS 弹性云服务器文档",
-   "desc": "产品官方文档",
-   "url": "https://support.huaweicloud.com/ecs/index.html"
-  },
-  {
-   "id": 7,
-   "kind": "link",
-   "track": "cloud",
-   "title": "华为云 ModelArts 文档",
-   "desc": "AI 开发平台官方文档",
-   "url": "https://support.huaweicloud.com/modelarts/index.html"
-  },
-  {
-   "id": 8,
-   "kind": "link",
-   "track": "cloud",
-   "title": "华为云 RDS 关系型数据库文档",
-   "desc": "产品官方文档",
-   "url": "https://support.huaweicloud.com/rds/index.html"
-  },
-  {
-   "id": 9,
-   "kind": "link",
-   "track": "cloud",
-   "title": "KooLabs 大赛专属实验平台（正式考试环境）",
-   "desc": "考试同环境实验",
-   "url": "https://gallery.developer.huaweicloud.com/gallery/competition/"
-  },
-  {
-   "id": 10,
-   "kind": "link",
-   "track": "cloud",
-   "title": "华为云日常训练实验平台",
-   "desc": "沙箱实验",
-   "url": "https://lab.huaweicloud.com/"
-  },
-  {
-   "id": 11,
-   "kind": "link",
-   "track": "general",
-   "title": "华为ICT大赛总览（宣讲PPT链接）",
-   "desc": "大赛介绍页",
-   "url": "https://e.huawei.com/cn/talent/#/ict/contest?compId=&navType=talentAlliance"
-  },
-  {
-   "id": 12,
-   "kind": "link",
-   "track": "general",
-   "title": "华为人才在线个人中心",
-   "desc": "认证与学习记录",
-   "url": "https://e.huawei.com/cn/talent/usercenter/#/realinfosystem"
-  },
-  {
-   "id": 13,
-   "kind": "link",
-   "track": "general",
-   "title": "华为人才在线首页",
-   "desc": "官方门户",
-   "url": "https://e.huawei.com"
-  },
-  {
-   "id": 14,
-   "kind": "link",
-   "track": "general",
-   "title": "https://talent.shixizhi.huawei.com/center/privateCenter.htm?schoolId=1365189427395223554&type=studyCenter_LearningTask&sxz-lang=zh_CN&mapDetail=3&mapDetailId=1681867714800390146",
-   "desc": "宣讲材料内链（自动提取）",
-   "url": "https://talent.shixizhi.huawei.com/center/privateCenter.htm?schoolId=1365189427395223554&type=studyCenter_LearningTask&sxz-lang=zh_CN&mapDetail=3&mapDetailId=1681867714800390146"
-  },
-  {
-   "id": 15,
-   "kind": "link",
-   "track": "general",
-   "title": "https://e.huawei.com/cn/talent/#/news/details?consultationId=1333",
-   "desc": "宣讲材料内链（自动提取）",
-   "url": "https://e.huawei.com/cn/talent/#/news/details?consultationId=1333"
-  },
-  {
-   "id": 16,
-   "kind": "link",
-   "track": "general",
-   "title": "https://e.huawei.com/cn/talent/news/#/details?consultationId=4540",
-   "desc": "宣讲材料内链（自动提取）",
-   "url": "https://e.huawei.com/cn/talent/news/#/details?consultationId=4540"
-  },
-  {
-   "id": 17,
-   "kind": "link",
-   "track": "general",
-   "title": "https://e.huawei.com/cn",
-   "desc": "宣讲材料内链（自动提取）",
-   "url": "https://e.huawei.com/cn"
-  },
-  {
-   "id": 18,
-   "kind": "lab",
-   "track": "cloud",
-   "title": "模块 1 · VPC 虚拟私有云（共 4 题）",
-   "desc": "VPC 基础、子网、路由表、安全组、网络 ACL 综合配置实验；创建 VPC / 子网；安全组入 / 出方向规则；网络 ACL 无状态双向放行；安全组与 ACL 的区别配置；；ACL 是无状态，回程流量也要放行；安全组默认拒绝入方向；名称严格匹配题干；VPC 对等连接",
-   "points": [
-    "VPC 基础、子网、路由表、安全组、网络 ACL 综合配置实验",
-    "创建 VPC / 子网；安全组入 / 出方向规则；网络 ACL 无状态双向放行；安全组与 ACL 的区别配置；",
-    "ACL 是无状态，回程流量也要放行；安全组默认拒绝入方向；名称严格匹配题干",
-    "VPC 对等连接",
-    "创建对等连接；两端 VPC 的路由表分别添加对端网段路由；网段不能重叠；同区域对等连接；",
-    "只建对等连接、不加路由，ping 通也无法通过平台校验；很多只配一侧路由出错",
-    "VPC NAT 网关（SNAT）配置",
-    "SNAT 规则，让子网内 ECS 访问公网；不绑定 EIP 给 ECS；",
-    "弹性公网 EIP 绑定、解绑"
-   ]
-  },
-  {
-   "id": 19,
-   "kind": "lab",
-   "track": "cloud",
-   "title": "模块 2 · ECS 弹性云服务器（共 3 题）",
-   "desc": "ECS 创建、密钥登录、VNC 登录；密钥对导入、使用密钥登录；密码登录对比；；EVS 云硬盘挂载、卸载、扩容；创建 EVS 盘、挂载到 ECS、磁盘分区格式化、扩容；",
-   "points": [
-    "ECS 创建、密钥登录、VNC 登录",
-    "密钥对导入、使用密钥登录；密码登录对比；",
-    "EVS 云硬盘挂载、卸载、扩容",
-    "创建 EVS 盘、挂载到 ECS、磁盘分区格式化、扩容；",
-    "镜像、快照管理",
-    "ECS 创建快照；快照创建镜像；IMS 镜像导入；"
-   ]
-  },
-  {
-   "id": 20,
-   "kind": "lab",
-   "track": "cloud",
-   "title": "模块 3 · 存储服务（2 题）",
-   "desc": "SFS 弹性文件存储；SFS 文件系统创建、挂载到多台 ECS；多 ECS 共享文件；；OBS 对象存储基础桶配置；创建桶、上传文件、桶策略、IAM 委托、桶权限；",
-   "points": [
-    "SFS 弹性文件存储",
-    "SFS 文件系统创建、挂载到多台 ECS；多 ECS 共享文件；",
-    "OBS 对象存储基础桶配置",
-    "创建桶、上传文件、桶策略、IAM 委托、桶权限；",
-    "OBS 桶不能中文名称；ModelArts 访问 OBS 依赖委托，不是单纯桶策略开放"
-   ]
-  },
-  {
-   "id": 21,
-   "kind": "lab",
-   "track": "cloud",
-   "title": "模块 4 · 数据库 RDS（2 题）",
-   "desc": "RDS MySQL 实例创建、参数配置；实例规格、版本选择、存储；安全组放通 3306；；RDS 只读实例、自动备份；创建只读实例；备份策略设置；手动备份；",
-   "points": [
-    "RDS MySQL 实例创建、参数配置",
-    "实例规格、版本选择、存储；安全组放通 3306；",
-    "RDS 只读实例、自动备份",
-    "创建只读实例；备份策略设置；手动备份；"
-   ]
-  },
-  {
-   "id": 22,
-   "kind": "lab",
-   "track": "cloud",
-   "title": "模块 5 · 负载均衡 ELB（1 题）",
-   "desc": "ELB 四层（TCP）/ 七层（HTTP）负载均衡；监听器、后端服务器组、健康检查；区分四层传输层、七层应用层；",
-   "points": [
-    "ELB 四层（TCP）/ 七层（HTTP）负载均衡",
-    "监听器、后端服务器组、健康检查；区分四层传输层、七层应用层；"
-   ]
-  },
-  {
-   "id": 23,
-   "kind": "lab",
-   "track": "cloud",
-   "title": "模块 6 · 云原生 CCE 容器（1 题）",
-   "desc": "CCE 集群基础：创建 Pod、Deployment、Service",
-   "points": [
-    "CCE 集群基础：创建 Pod、Deployment、Service"
-   ]
-  },
-  {
-   "id": 24,
-   "kind": "lab",
-   "track": "cloud",
-   "title": "模块 7 · IAM 身份访问管理（1 题）",
-   "desc": "IAM 用户、角色、委托配置",
-   "points": [
-    "IAM 用户、角色、委托配置"
-   ]
-  },
-  {
-   "id": 25,
-   "kind": "doc",
-   "track": "general",
-   "title": "第十一届华为ICT大赛-中国赛.pptx",
-   "desc": "大赛中国赛宣讲材料，含赛道、赛程与规则",
-   "size": "109 MB"
-  },
-  {
-   "id": 26,
-   "kind": "doc",
-   "track": "general",
-   "title": "第十一届华为ICT大赛中国赛认证成长专项计划赋能-09.03.pptx",
-   "desc": "认证成长专项计划说明",
-   "size": "1.6 MB"
-  },
-  {
-   "id": 27,
-   "kind": "doc",
-   "track": "general",
-   "title": "第十一届华为ICT大赛参赛手册.pdf",
-   "desc": "18 页参赛手册：报名、赛程、规则与奖项",
-   "size": "16 MB"
-  },
-  {
-   "id": 28,
-   "kind": "img",
-   "track": "cloud",
-   "title": "ICT大赛-云赛道（最新省赛题库）.docx",
-   "desc": "60 张网页截图，题干在图里、答案单独成行",
-   "count": "60 题"
-  },
-  {
-   "id": 29,
-   "kind": "img",
-   "track": "cloud",
-   "title": "华为ict云赛道.docx",
-   "desc": "126 张网页截图，含「收起答案」按钮",
-   "count": "126 题"
-  },
-  {
-   "id": 30,
-   "kind": "img",
-   "track": "net",
-   "title": "网络赛道943题-wlan部分.doc",
-   "desc": "235 页 / 235 张题目截图（.doc 老格式，约 943 题），文字仅 315 词",
-   "count": "235 图"
-  }
- ]
+  "items": [
+    {
+      "id": 1,
+      "kind": "link",
+      "track": "general",
+      "title": "第十一届华为ICT大赛广西实践赛省资格赛晋级名单公示",
+      "desc": "官方公示页",
+      "url": "https://e.huawei.com/cn/talent/news/#/details?consultationId=6039"
+    },
+    {
+      "id": 2,
+      "kind": "link",
+      "track": "general",
+      "title": "第十一届ICT大赛官方大赛学习空间",
+      "desc": "大赛总入口，含任务与学习资源",
+      "url": "https://talent.shixizhi.huawei.com/portal/1365189427395223554?pageId=1608380789321072641&activeIndex=-1&sxz-lang=zh_CN"
+    },
+    {
+      "id": 3,
+      "kind": "link",
+      "track": "cloud",
+      "title": "ICT大赛实验赛题平台",
+      "desc": "实验赛题说明与操作指引",
+      "url": "https://gallery.developer.huaweicloud.com/gallery/competition/guide?f_link_type=f_linkinlinenote&faq=lab-remaining-time"
+    },
+    {
+      "id": 4,
+      "kind": "link",
+      "track": "cloud",
+      "title": "云赛道官方学习空间",
+      "desc": "云赛道 7 关学习地图",
+      "url": "https://talent.shixizhi.huawei.com/h5/weportal/#/mapFreedom/1621422414293909506"
+    },
+    {
+      "id": 5,
+      "kind": "link",
+      "track": "cloud",
+      "title": "华为云 VPC 虚拟私有云文档",
+      "desc": "产品官方文档",
+      "url": "https://support.huaweicloud.com/vpc/index.html"
+    },
+    {
+      "id": 6,
+      "kind": "link",
+      "track": "cloud",
+      "title": "华为云 ECS 弹性云服务器文档",
+      "desc": "产品官方文档",
+      "url": "https://support.huaweicloud.com/ecs/index.html"
+    },
+    {
+      "id": 7,
+      "kind": "link",
+      "track": "cloud",
+      "title": "华为云 ModelArts 文档",
+      "desc": "AI 开发平台官方文档",
+      "url": "https://support.huaweicloud.com/modelarts/index.html"
+    },
+    {
+      "id": 8,
+      "kind": "link",
+      "track": "cloud",
+      "title": "华为云 RDS 关系型数据库文档",
+      "desc": "产品官方文档",
+      "url": "https://support.huaweicloud.com/rds/index.html"
+    },
+    {
+      "id": 9,
+      "kind": "link",
+      "track": "cloud",
+      "title": "KooLabs 大赛专属实验平台（正式考试环境）",
+      "desc": "考试同环境实验",
+      "url": "https://gallery.developer.huaweicloud.com/gallery/competition/"
+    },
+    {
+      "id": 10,
+      "kind": "link",
+      "track": "cloud",
+      "title": "华为云日常训练实验平台",
+      "desc": "沙箱实验",
+      "url": "https://lab.huaweicloud.com/"
+    },
+    {
+      "id": 11,
+      "kind": "link",
+      "track": "general",
+      "title": "华为ICT大赛总览（宣讲PPT链接）",
+      "desc": "大赛介绍页",
+      "url": "https://e.huawei.com/cn/talent/#/ict/contest?compId=&navType=talentAlliance"
+    },
+    {
+      "id": 12,
+      "kind": "link",
+      "track": "general",
+      "title": "华为人才在线个人中心",
+      "desc": "认证与学习记录",
+      "url": "https://e.huawei.com/cn/talent/usercenter/#/realinfosystem"
+    },
+    {
+      "id": 13,
+      "kind": "link",
+      "track": "general",
+      "title": "华为人才在线首页",
+      "desc": "官方门户",
+      "url": "https://e.huawei.com"
+    },
+    {
+      "id": 14,
+      "kind": "link",
+      "track": "general",
+      "title": "https://talent.shixizhi.huawei.com/center/privateCenter.htm?schoolId=1365189427395223554&type=studyCenter_LearningTask&sxz-lang=zh_CN&mapDetail=3&mapDetailId=1681867714800390146",
+      "desc": "宣讲材料内链（自动提取）",
+      "url": "https://talent.shixizhi.huawei.com/center/privateCenter.htm?schoolId=1365189427395223554&type=studyCenter_LearningTask&sxz-lang=zh_CN&mapDetail=3&mapDetailId=1681867714800390146"
+    },
+    {
+      "id": 15,
+      "kind": "link",
+      "track": "general",
+      "title": "https://e.huawei.com/cn/talent/#/news/details?consultationId=1333",
+      "desc": "宣讲材料内链（自动提取）",
+      "url": "https://e.huawei.com/cn/talent/#/news/details?consultationId=1333"
+    },
+    {
+      "id": 16,
+      "kind": "link",
+      "track": "general",
+      "title": "https://e.huawei.com/cn/talent/news/#/details?consultationId=4540",
+      "desc": "宣讲材料内链（自动提取）",
+      "url": "https://e.huawei.com/cn/talent/news/#/details?consultationId=4540"
+    },
+    {
+      "id": 17,
+      "kind": "link",
+      "track": "general",
+      "title": "https://e.huawei.com/cn",
+      "desc": "宣讲材料内链（自动提取）",
+      "url": "https://e.huawei.com/cn"
+    },
+    {
+      "id": 18,
+      "kind": "lab",
+      "track": "cloud",
+      "title": "模块 1 · VPC 虚拟私有云（共 4 题）",
+      "desc": "VPC 基础、子网、路由表、安全组、网络 ACL 综合配置实验；创建 VPC / 子网；安全组入 / 出方向规则；网络 ACL 无状态双向放行；安全组与 ACL 的区别配置；；ACL 是无状态，回程流量也要放行；安全组默认拒绝入方向；名称严格匹配题干；VPC 对等连接",
+      "points": [
+        "VPC 基础、子网、路由表、安全组、网络 ACL 综合配置实验",
+        "创建 VPC / 子网；安全组入 / 出方向规则；网络 ACL 无状态双向放行；安全组与 ACL 的区别配置；",
+        "ACL 是无状态，回程流量也要放行；安全组默认拒绝入方向；名称严格匹配题干",
+        "VPC 对等连接",
+        "创建对等连接；两端 VPC 的路由表分别添加对端网段路由；网段不能重叠；同区域对等连接；",
+        "只建对等连接、不加路由，ping 通也无法通过平台校验；很多只配一侧路由出错",
+        "VPC NAT 网关（SNAT）配置",
+        "SNAT 规则，让子网内 ECS 访问公网；不绑定 EIP 给 ECS；",
+        "弹性公网 EIP 绑定、解绑"
+      ]
+    },
+    {
+      "id": 19,
+      "kind": "lab",
+      "track": "cloud",
+      "title": "模块 2 · ECS 弹性云服务器（共 3 题）",
+      "desc": "ECS 创建、密钥登录、VNC 登录；密钥对导入、使用密钥登录；密码登录对比；；EVS 云硬盘挂载、卸载、扩容；创建 EVS 盘、挂载到 ECS、磁盘分区格式化、扩容；",
+      "points": [
+        "ECS 创建、密钥登录、VNC 登录",
+        "密钥对导入、使用密钥登录；密码登录对比；",
+        "EVS 云硬盘挂载、卸载、扩容",
+        "创建 EVS 盘、挂载到 ECS、磁盘分区格式化、扩容；",
+        "镜像、快照管理",
+        "ECS 创建快照；快照创建镜像；IMS 镜像导入；"
+      ]
+    },
+    {
+      "id": 20,
+      "kind": "lab",
+      "track": "cloud",
+      "title": "模块 3 · 存储服务（2 题）",
+      "desc": "SFS 弹性文件存储；SFS 文件系统创建、挂载到多台 ECS；多 ECS 共享文件；；OBS 对象存储基础桶配置；创建桶、上传文件、桶策略、IAM 委托、桶权限；",
+      "points": [
+        "SFS 弹性文件存储",
+        "SFS 文件系统创建、挂载到多台 ECS；多 ECS 共享文件；",
+        "OBS 对象存储基础桶配置",
+        "创建桶、上传文件、桶策略、IAM 委托、桶权限；",
+        "OBS 桶不能中文名称；ModelArts 访问 OBS 依赖委托，不是单纯桶策略开放"
+      ]
+    },
+    {
+      "id": 21,
+      "kind": "lab",
+      "track": "cloud",
+      "title": "模块 4 · 数据库 RDS（2 题）",
+      "desc": "RDS MySQL 实例创建、参数配置；实例规格、版本选择、存储；安全组放通 3306；；RDS 只读实例、自动备份；创建只读实例；备份策略设置；手动备份；",
+      "points": [
+        "RDS MySQL 实例创建、参数配置",
+        "实例规格、版本选择、存储；安全组放通 3306；",
+        "RDS 只读实例、自动备份",
+        "创建只读实例；备份策略设置；手动备份；"
+      ]
+    },
+    {
+      "id": 22,
+      "kind": "lab",
+      "track": "cloud",
+      "title": "模块 5 · 负载均衡 ELB（1 题）",
+      "desc": "ELB 四层（TCP）/ 七层（HTTP）负载均衡；监听器、后端服务器组、健康检查；区分四层传输层、七层应用层；",
+      "points": [
+        "ELB 四层（TCP）/ 七层（HTTP）负载均衡",
+        "监听器、后端服务器组、健康检查；区分四层传输层、七层应用层；"
+      ]
+    },
+    {
+      "id": 23,
+      "kind": "lab",
+      "track": "cloud",
+      "title": "模块 6 · 云原生 CCE 容器（1 题）",
+      "desc": "CCE 集群基础：创建 Pod、Deployment、Service",
+      "points": [
+        "CCE 集群基础：创建 Pod、Deployment、Service"
+      ]
+    },
+    {
+      "id": 24,
+      "kind": "lab",
+      "track": "cloud",
+      "title": "模块 7 · IAM 身份访问管理（1 题）",
+      "desc": "IAM 用户、角色、委托配置",
+      "points": [
+        "IAM 用户、角色、委托配置"
+      ]
+    },
+    {
+      "id": 25,
+      "kind": "doc",
+      "track": "general",
+      "title": "第十一届华为ICT大赛-中国赛.pptx",
+      "desc": "大赛中国赛宣讲材料，含赛道、赛程与规则",
+      "size": "109 MB"
+    },
+    {
+      "id": 26,
+      "kind": "doc",
+      "track": "general",
+      "title": "第十一届华为ICT大赛中国赛认证成长专项计划赋能-09.03.pptx",
+      "desc": "认证成长专项计划说明",
+      "size": "1.6 MB"
+    },
+    {
+      "id": 27,
+      "kind": "doc",
+      "track": "general",
+      "title": "第十一届华为ICT大赛参赛手册.pdf",
+      "desc": "18 页参赛手册：报名、赛程、规则与奖项",
+      "size": "16 MB"
+    },
+    {
+      "id": 28,
+      "kind": "img",
+      "track": "cloud",
+      "title": "ICT大赛-云赛道（最新省赛题库）.docx",
+      "desc": "60 张网页截图，题干在图里、答案单独成行",
+      "count": "60 题",
+      "textBank": "cloudexam",
+      "textNote": "60 张网页截图里的题干已转成文字：站内「第八届云赛道省赛初赛」60 题一套，平台判分 57/60，可直接练。"
+    },
+    {
+      "id": 29,
+      "kind": "img",
+      "track": "cloud",
+      "title": "华为ict云赛道.docx",
+      "desc": "126 张网页截图，含「收起答案」按钮",
+      "count": "126 题",
+      "textNote": "126 张网页截图（题干+选项，答案默认收起）。文字侧按考点落在第二例：FusionCompute 374 题、FusionAccess 76 题，整库可检索对照；这批图未逐张对齐题号。"
+    },
+    {
+      "id": 30,
+      "kind": "img",
+      "track": "net",
+      "title": "网络赛道943题-wlan部分.doc",
+      "desc": "235 页 / 235 张题目截图（.doc 老格式，约 943 题），文字仅 315 词",
+      "count": "235 图",
+      "textBank": "netbank",
+      "textNote": "235 页题目截图里的题干已转成文字入库：无线 WLAN 228 题单独成知识点，可只练这一块。"
+    }
+  ]
 }
