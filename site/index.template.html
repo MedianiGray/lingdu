@@ -1252,6 +1252,11 @@
   .wps-name{font-size:14px;font-weight:550;line-height:1.45;word-break:break-word}
   .wps-name mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:3px;padding:0 2px}
   .wps-path{font-size:11.5px;color:var(--mute);font-family:var(--mono);margin-top:3px;word-break:break-all;line-height:1.5}
+  .wps-topic{color:var(--brand);font-weight:600}
+  .wps-topics{margin:0 0 10px;gap:6px;flex-wrap:wrap}
+  .nrefs{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+  .nref{font-size:11.5px;color:var(--brand);text-decoration:none;border:1px solid rgba(0,0,0,.08);border-radius:6px;padding:3px 8px;background:rgba(0,0,0,.02)}
+  .nref:hover{border-color:var(--brand)}
   .wps-act{flex:0 0 auto;font-size:12.5px;color:var(--brand);text-decoration:none;white-space:nowrap;padding-top:7px}
   .wps-act:hover{text-decoration:underline}
   .wps-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
@@ -1465,6 +1470,8 @@
         <div class="note">只收【专业学习资料】这一棵：<span id="wpsBrief">目录 113 · 文件 239</span>。班务、通知、名单、作业提交、私人文件夹不进索引；点“去云库”跳到对应目录。</div>
       </div>
       <div class="wps-sum" id="wpsSum"></div>
+      <div class="note" style="margin:2px 0 10px">目录树是摆放习惯，主题层是“拿来干什么”：同一件事的资料不管散在哪一层都归到一起。先按主题收窄，再按类型或关键词找。</div>
+      <div class="rchips wps-topics" id="wpsTopics"></div>
       <div class="wps-bar">
         <input id="wpsQ" type="text" placeholder="搜资料名或路径，如 华为 / 网安 / 题库 / 大纲">
         <div class="rchips" id="wpsChips">

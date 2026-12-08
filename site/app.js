@@ -1174,11 +1174,15 @@
       : "";
     var tags = (n.tags || []).slice(0, 3).map(function (t) { return '<span class="ntag">' + esc(t) + "</span>"; }).join("");
     var rel = n.rel ? '<a class="nrel" href="#" data-rel="' + esc(n.rel) + '">去相关题库 →</a>' : "";
+    var refs = (n.ref || []).map(function (r) {
+      return '<a class="nref" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">配套资料：' + esc(r.n) + " ↗</a>";
+    }).join("");
     return '<article class="ncard" data-id="' + esc(n.id) + '">' +
       '<div class="nh">' + tags + '<span class="nd">' + esc(n.d || "") + " · " + esc(track || "") + "</span></div>" +
       "<h3>" + esc(n.t) + "</h3>" +
       (pts ? '<ul class="npts">' + pts + "</ul>" : "") +
       cmd +
+      (refs ? '<div class="nrefs">' + refs + "</div>" : "") +
       '<div class="nf"><span>来源：' + esc(n.src || "—") + "</span>" + rel + "</div>" +
       "</article>";
   }
@@ -4949,7 +4953,7 @@
 
   /* ===== WPS 班级云库资料层 ===== */
   var WPS = (DATA.wps && DATA.wps.items) ? DATA.wps.items : [];
-  var WPS_ST = { q: "", kind: "all", show: 30 };
+  var WPS_ST = { q: "", kind: "all", topic: "all", show: 30 };
   var WPS_ICO = { "文档": "DOC", "表格": "XLS", "演示": "PPT", "PDF": "PDF", "压缩包": "ZIP", "文本": "TXT", "视频": "VID", "其他": "FILE" };
   var WPS_OTHER = { "图片": 1, "文本": 1, "视频": 1, "演示": 1, "其他": 1 };
 
@@ -4959,6 +4963,7 @@
     var kws = WPS_ST.q.toLowerCase().split(/\s+/).filter(Boolean);
     return WPS.filter(function (it) {
       var k = wpsKind(it);
+      if (WPS_ST.topic !== "all" && (it.topic || "其他资料") !== WPS_ST.topic) return false;
       if (WPS_ST.kind !== "all") {
         if (WPS_ST.kind === "其他") { if (!WPS_OTHER[k]) return false; }
         else if (k !== WPS_ST.kind) return false;
@@ -5000,7 +5005,7 @@
         return '<div class="wps-row">' +
           '<div class="wps-ico' + (it.t === "dir" ? " dir" : "") + '">' + escR(ico) + "</div>" +
           '<div class="wps-main"><div class="wps-name">' + hl(it.n, kws) + "</div>" +
-          '<div class="wps-path">' + escR(path) + " · " + escR(k) + (it.d ? " · L" + it.d : "") + "</div></div>" +
+          '<div class="wps-path">' + escR(path) + " · " + escR(k) + (it.d ? " · L" + it.d : "") + (it.topic ? ' · <b class="wps-topic">' + escR(it.topic) + "</b>" : "") + "</div></div>" +
           (it.u ? '<a class="wps-act" href="' + escR(it.u) + '" target="_blank" rel="noopener noreferrer">去云库 ↗</a>' : "") +
           "</div>";
       }).join("");
@@ -5028,6 +5033,24 @@
     }
     var root = document.getElementById("wpsRoot");
     if (root && DATA.wps && DATA.wps.root) root.href = DATA.wps.root;
+    var tops = document.getElementById("wpsTopics");
+    if (tops && DATA.wps && DATA.wps.stats && DATA.wps.stats.topics) {
+      var tp = DATA.wps.stats.topics;
+      var th = '<button class="on" data-topic="all">不分主题</button>';
+      Object.keys(tp).forEach(function (k) {
+        th += '<button data-topic="' + escR(k) + '">' + escR(k) + ' <span class="nnum">' + tp[k] + "</span></button>";
+      });
+      tops.innerHTML = th;
+      tops.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        tops.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        WPS_ST.topic = b.getAttribute("data-topic");
+        WPS_ST.show = 30;
+        renderWps();
+      });
+    }
     var q = document.getElementById("wpsQ");
     if (q) q.addEventListener("input", function () {
       WPS_ST.q = q.value.trim();
