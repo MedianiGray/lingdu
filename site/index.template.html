@@ -1232,6 +1232,36 @@
     .rcard{padding:16px 15px;border-radius:12px}
   }
 
+  /* ===== WPS 班级云库资料层 ===== */
+  .wps-sum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .wps-kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 15px;min-width:92px}
+  .wps-kpi span{display:block;font-size:11px;color:var(--mute);font-family:var(--mono);letter-spacing:.05em;margin-bottom:3px}
+  .wps-kpi b{font-size:19px;font-family:var(--mono);font-weight:600;line-height:1}
+  .wps-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  .wps-bar input{flex:1 1 240px;min-width:170px;border:1px solid var(--line);border-radius:9px;
+    padding:9px 13px;font-size:13.5px;font-family:var(--sans);background:#fff;color:var(--ink)}
+  .wps-bar input:focus{outline:none;border-color:var(--brand)}
+  .wps-bar .rchips{margin-bottom:0}
+  .wps-list{border-top:1px solid var(--line)}
+  .wps-row{display:flex;align-items:flex-start;gap:11px;padding:11px 2px;border-bottom:1px solid var(--line)}
+  .wps-ico{flex:0 0 36px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:10px;letter-spacing:.02em;background:var(--brand-soft);color:var(--brand);
+    border:1px solid var(--line);text-align:center;line-height:1.1}
+  .wps-ico.dir{background:var(--mark-bg);color:var(--mark-ink);border-color:var(--mark-line)}
+  .wps-main{flex:1 1 auto;min-width:0}
+  .wps-name{font-size:14px;font-weight:550;line-height:1.45;word-break:break-word}
+  .wps-name mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:3px;padding:0 2px}
+  .wps-path{font-size:11.5px;color:var(--mute);font-family:var(--mono);margin-top:3px;word-break:break-all;line-height:1.5}
+  .wps-act{flex:0 0 auto;font-size:12.5px;color:var(--brand);text-decoration:none;white-space:nowrap;padding-top:7px}
+  .wps-act:hover{text-decoration:underline}
+  .wps-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .wps-foot span{font-size:12px;color:var(--mute);font-family:var(--mono)}
+  @media (max-width:680px){
+    .wps-row{padding:10px 0;gap:9px}
+    .wps-name{font-size:13.5px}
+    .wps-act{padding-top:5px;font-size:12px}
+  }
+
   /* 例内分库条：来源分开摆，不合库 */
   .bankbar{display:flex;align-items:center;gap:7px;padding:9px 22px;background:#fff;
     border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1411,7 +1441,7 @@
           <span class="no">RESOURCES / 统一资源层</span>
           <h2>不只是题库，是一个备赛资源平台</h2>
         </div>
-        <div class="note">外链新窗口打开；本地大文件只登记、不下载。</div>
+        <div class="note">外链新窗口打开；本地大文件只登记、不下载。 · <a href="#wps">云库学习资料 <span id="wpsN">352</span> 项 →</a></div>
       </div>
       <div class="rchips" id="rChips">
         <button class="on" data-k="all">全部</button>
@@ -1422,6 +1452,37 @@
       </div>
       <div class="rgrid" id="rGrid"><div class="rnone">正在读取资源索引…</div></div>
       <div class="rmorewrap" id="rMoreWrap" hidden><button class="fold-more" id="rMore">展开全部资料</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="wps">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <span class="no">WPS / 云库学习资料</span>
+          <h2>云库里的学习资料，也进同一个搜索框</h2>
+        </div>
+        <div class="note">只收【专业学习资料】这一棵：<span id="wpsBrief">目录 113 · 文件 239</span>。班务、通知、名单、作业提交、私人文件夹不进索引；点“去云库”跳到对应目录。</div>
+      </div>
+      <div class="wps-sum" id="wpsSum"></div>
+      <div class="wps-bar">
+        <input id="wpsQ" type="text" placeholder="搜资料名或路径，如 华为 / 网安 / 题库 / 大纲">
+        <div class="rchips" id="wpsChips">
+          <button class="on" data-k="all">全部</button>
+          <button data-k="目录">目录</button>
+          <button data-k="文档">文档</button>
+          <button data-k="表格">表格</button>
+          <button data-k="PDF">PDF</button>
+          <button data-k="压缩包">压缩包</button>
+          <button data-k="其他">图片/其他</button>
+        </div>
+      </div>
+      <div class="wps-list" id="wpsList"><div class="rnone">正在读取云库索引…</div></div>
+      <div class="wps-foot">
+        <button class="btn-line" id="wpsMore">再看 30 条</button>
+        <span id="wpsCount"></span>
+        <a class="rgo" id="wpsRoot" href="#" target="_blank" rel="noopener noreferrer">打开班级云库根目录 ↗</a>
+      </div>
     </div>
   </section>
 

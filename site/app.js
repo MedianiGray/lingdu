@@ -4947,4 +4947,108 @@
     });
   })();
 
+  /* ===== WPS 班级云库资料层 ===== */
+  var WPS = (DATA.wps && DATA.wps.items) ? DATA.wps.items : [];
+  var WPS_ST = { q: "", kind: "all", show: 30 };
+  var WPS_ICO = { "文档": "DOC", "表格": "XLS", "演示": "PPT", "PDF": "PDF", "压缩包": "ZIP", "文本": "TXT", "视频": "VID", "其他": "FILE" };
+  var WPS_OTHER = { "图片": 1, "文本": 1, "视频": 1, "演示": 1, "其他": 1 };
+
+  function wpsKind(it) { return it.t === "dir" ? "目录" : (it.e || "其他"); }
+
+  function wpsFilter() {
+    var kws = WPS_ST.q.toLowerCase().split(/\s+/).filter(Boolean);
+    return WPS.filter(function (it) {
+      var k = wpsKind(it);
+      if (WPS_ST.kind !== "all") {
+        if (WPS_ST.kind === "其他") { if (!WPS_OTHER[k]) return false; }
+        else if (k !== WPS_ST.kind) return false;
+      }
+      if (!kws.length) return true;
+      var hay = (it.n + " " + it.p + " " + it.e).toLowerCase();
+      for (var i = 0; i < kws.length; i++) if (hay.indexOf(kws[i]) < 0) return false;
+      return true;
+    });
+  }
+
+  function renderWpsSum() {
+    var host = document.getElementById("wpsSum");
+    if (!host || !DATA.wps) return;
+    var s = DATA.wps.stats || {};
+    host.innerHTML =
+      '<div class="wps-kpi"><span>目录</span><b>' + (s.dirs || 0) + "</b></div>" +
+      '<div class="wps-kpi"><span>文件</span><b>' + (s.files || 0) + "</b></div>" +
+      '<div class="wps-kpi"><span>文档</span><b>' + ((s.byExt || {})["文档"] || 0) + "</b></div>" +
+      '<div class="wps-kpi"><span>表格</span><b>' + ((s.byExt || {})["表格"] || 0) + "</b></div>" +
+      '<div class="wps-kpi"><span>PDF</span><b>' + ((s.byExt || {})["PDF"] || 0) + "</b></div>" +
+      '<div class="wps-kpi"><span>压缩包</span><b>' + ((s.byExt || {})["压缩包"] || 0) + "</b></div>" +
+      '<div class="wps-kpi"><span>最深</span><b>' + (s.depth || 0) + "</b></div>";
+  }
+
+  function renderWps() {
+    var list = document.getElementById("wpsList");
+    if (!list) return;
+    var hits = wpsFilter();
+    var kws = WPS_ST.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var show = hits.slice(0, WPS_ST.show);
+    if (!hits.length) {
+      list.innerHTML = '<div class="rnone">没有匹配的条目。换个词，或点“全部”。</div>';
+    } else {
+      list.innerHTML = show.map(function (it) {
+        var k = wpsKind(it);
+        var ico = it.t === "dir" ? "DIR" : (WPS_ICO[k] || "FILE");
+        var path = it.p || "班级云库";
+        return '<div class="wps-row">' +
+          '<div class="wps-ico' + (it.t === "dir" ? " dir" : "") + '">' + escR(ico) + "</div>" +
+          '<div class="wps-main"><div class="wps-name">' + hl(it.n, kws) + "</div>" +
+          '<div class="wps-path">' + escR(path) + " · " + escR(k) + (it.d ? " · L" + it.d : "") + "</div></div>" +
+          (it.u ? '<a class="wps-act" href="' + escR(it.u) + '" target="_blank" rel="noopener noreferrer">去云库 ↗</a>' : "") +
+          "</div>";
+      }).join("");
+    }
+    var cnt = document.getElementById("wpsCount");
+    if (cnt) cnt.textContent = "命中 " + hits.length + " / " + WPS.length + " 条" +
+      (hits.length > show.length ? "，已显示 " + show.length + " 条" : "");
+    var more = document.getElementById("wpsMore");
+    if (more) {
+      more.hidden = hits.length <= WPS_ST.show;
+      more.textContent = "再看 30 条（还剩 " + Math.max(0, hits.length - WPS_ST.show) + "）";
+    }
+  }
+
+  (function initWps() {
+    var host = document.getElementById("wpsList");
+    if (!host) return;
+    renderWpsSum();
+    renderWps();
+    if (DATA.wps && DATA.wps.stats) {
+      var nEl = document.getElementById("wpsN");
+      if (nEl) nEl.textContent = DATA.wps.stats.total;
+      var bEl = document.getElementById("wpsBrief");
+      if (bEl) bEl.textContent = "目录 " + DATA.wps.stats.dirs + " · 文件 " + DATA.wps.stats.files;
+    }
+    var root = document.getElementById("wpsRoot");
+    if (root && DATA.wps && DATA.wps.root) root.href = DATA.wps.root;
+    var q = document.getElementById("wpsQ");
+    if (q) q.addEventListener("input", function () {
+      WPS_ST.q = q.value.trim();
+      WPS_ST.show = 30;
+      renderWps();
+    });
+    var chips = document.getElementById("wpsChips");
+    if (chips) chips.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      chips.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      WPS_ST.kind = b.getAttribute("data-k");
+      WPS_ST.show = 30;
+      renderWps();
+    });
+    var more = document.getElementById("wpsMore");
+    if (more) more.addEventListener("click", function () {
+      WPS_ST.show += 30;
+      renderWps();
+    });
+  })();
+
 })();

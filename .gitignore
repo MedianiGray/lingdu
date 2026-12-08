@@ -18,3 +18,6 @@ tools/_*.py
 
 # 本地实测脚本与截图，不入库
 _probe/
+
+# WPS 云库原始抓取（含同学姓名，不入公开仓库）
+data/wps/raw-nodes.jsonl

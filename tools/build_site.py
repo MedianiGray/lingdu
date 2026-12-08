@@ -236,6 +236,14 @@ if os.path.exists(res_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("resources:", payload["resources"]["stats"])
 
+# WPS 班级云库索引：目录与文件逐层抓取，站内可搜、可跳回云库
+wps_path = os.path.join(ROOT, "data", "wps", "library.json")
+if os.path.exists(wps_path):
+    payload["wps"] = json.load(open(wps_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    st = payload["wps"]["stats"]
+    print("wps:", st["dirs"], "目录 /", st["files"], "文件")
+
 # 答案验证分层：doubt 存疑清单，platform 状态由前端回填
 verify_path = os.path.join(ROOT, "data", "answer-verify.json")
 if os.path.exists(verify_path):
