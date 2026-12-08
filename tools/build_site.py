@@ -243,6 +243,13 @@ if os.path.exists(verify_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("verify: 存疑", payload["verify"]["stats"]["doubt"])
 
+# 学习记录：实操沉淀成可检索条目（命令可复制、可跳回题库）
+notes_path = os.path.join(ROOT, "data", "notes", "notes.json")
+if os.path.exists(notes_path):
+    payload["notes"] = json.load(open(notes_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("notes:", len(payload["notes"]["items"]), "条 ·", len(payload["notes"]["tracks"]), "栏")
+
 # 知识卷按需加载：只有卷 JSON 发布到站点，不内联进首页（长文卷十几万字）
 kn_src = os.path.join(ROOT, "data", "knowledge")
 kn_dst = os.path.join(ROOT, "docs", "data", "knowledge")

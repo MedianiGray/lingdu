@@ -1160,6 +1160,107 @@
     paint();
   }
 
+  /* ===== 学习记录（笔记） ===== */
+  var NT = { track: "all", q: "", show: 0 };
+  function noteMatch(n, kw) {
+    if (!kw) return true;
+    var hay = [n.t, n.src, n.d, (n.tags || []).join(" "), (n.pts || []).join(" "), (n.cmd || []).join(" ")].join(" ").toLowerCase();
+    return kw.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function noteCard(n, track) {
+    var pts = (n.pts || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    var cmd = (n.cmd || []).length
+      ? '<pre class="ncmd"><code>' + esc(n.cmd.join("\n")) + '</code><button class="ncopy" type="button">复制</button></pre>'
+      : "";
+    var tags = (n.tags || []).slice(0, 3).map(function (t) { return '<span class="ntag">' + esc(t) + "</span>"; }).join("");
+    var rel = n.rel ? '<a class="nrel" href="#" data-rel="' + esc(n.rel) + '">去相关题库 →</a>' : "";
+    return '<article class="ncard" data-id="' + esc(n.id) + '">' +
+      '<div class="nh">' + tags + '<span class="nd">' + esc(n.d || "") + " · " + esc(track || "") + "</span></div>" +
+      "<h3>" + esc(n.t) + "</h3>" +
+      (pts ? '<ul class="npts">' + pts + "</ul>" : "") +
+      cmd +
+      '<div class="nf"><span>来源：' + esc(n.src || "—") + "</span>" + rel + "</div>" +
+      "</article>";
+  }
+  function renderNotes() {
+    var grid = document.getElementById("nGrid");
+    if (!grid) return;
+    var NB = DATA.notes;
+    if (!NB || !NB.items) { grid.innerHTML = '<div class="nempty">笔记数据没加载到。</div>'; return; }
+    var chips = document.getElementById("nChips");
+    if (chips && !chips.getAttribute("data-built")) {
+      var order = NB.tracks.map(function (t) { return t.id; });
+      var count = function (id) { return NB.items.filter(function (n) { return id === "all" || n.track === id; }).length; };
+      var html = '<button class="on" data-k="all">全部 <span class="nnum">' + count("all") + "</span></button>";
+      NB.tracks.forEach(function (t) {
+        html += '<button data-k="' + esc(t.id) + '">' + esc(t.name) + ' <span class="nnum">' + count(t.id) + "</span></button>";
+      });
+      chips.innerHTML = html;
+      chips.setAttribute("data-built", "1");
+      chips.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-k]");
+        if (!b) return;
+        Array.prototype.forEach.call(chips.children, function (x) { x.classList.toggle("on", x === b); });
+        NT.track = b.getAttribute("data-k");
+        NT.show = 0;
+        renderNotes();
+      });
+    }
+    var qEl = document.getElementById("nQ");
+    if (qEl && !qEl.getAttribute("data-bound")) {
+      qEl.setAttribute("data-bound", "1");
+      qEl.addEventListener("input", function () { NT.q = qEl.value.trim().toLowerCase(); NT.show = 0; renderNotes(); });
+    }
+    var kw = NT.q;
+    var list = NB.items.filter(function (n) {
+      return (NT.track === "all" || n.track === NT.track) && noteMatch(n, kw);
+    });
+    var limit = NT.show || (hdNarrow() ? 6 : 12);
+    var shown = list.slice(0, limit);
+    var trackName = {};
+    NB.tracks.forEach(function (t) { trackName[t.id] = t.name; });
+    grid.innerHTML = shown.length
+      ? shown.map(function (n) { return noteCard(n, trackName[n.track]); }).join("")
+      : '<div class="nempty">这个条件下没有条目，换个词或切回「全部」。</div>';
+    var cnt = document.getElementById("nCnt");
+    if (cnt) cnt.textContent = list.length + " 条" + (list.length > shown.length ? " · 显示 " + shown.length : "");
+    var wrap = document.getElementById("nMoreWrap"), more = document.getElementById("nMore");
+    if (wrap && more) {
+      wrap.hidden = list.length <= shown.length;
+      more.textContent = "展开更多（还有 " + Math.max(0, list.length - shown.length) + " 条）";
+      if (!more.getAttribute("data-bound")) {
+        more.setAttribute("data-bound", "1");
+        more.addEventListener("click", function () {
+          NT.show = (NT.show || (hdNarrow() ? 6 : 12)) + (hdNarrow() ? 8 : 16);
+          renderNotes();
+        });
+      }
+    }
+    grid.querySelectorAll(".ncopy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var code = b.parentElement.querySelector("code").innerText;
+        var done = function () { b.textContent = "已复制"; b.classList.add("done"); setTimeout(function () { b.textContent = "复制"; b.classList.remove("done"); }, 1400); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(code); done(); });
+        } else { fallbackCopy(code); done(); }
+      });
+    });
+    function fallbackCopy(txt) {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    grid.querySelectorAll("[data-rel]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        openDrill(a.getAttribute("data-rel"), "seq");
+        if (hdNarrow()) setHdMin(true, false);
+      });
+    });
+  }
+
   function renderQ() {
     var q = S.items[S.i];
     var stem = document.getElementById("stem"), opts = document.getElementById("opts"),
@@ -2679,6 +2780,12 @@
   /* ---------- 全库检索：范围可选（全部 / 某一例 / 某一套）、题型可选、命中高亮 ---------- */
   function scopeLabel(v) {
     if (v === "all") return "全部题库";
+    if (v === "notes") return "全部学习记录";
+    if (v.indexOf("notes:") === 0) {
+      var nt = (DATA.notes && DATA.notes.tracks) || [];
+      var hit = nt.filter(function (t) { return t.id === v.slice(6); })[0];
+      return hit ? "笔记 · " + hit.name : "学习记录";
+    }
     if (v.indexOf("case:") === 0) {
       var ck = v.slice(5);
       return CASES[ck] ? CASES[ck].name : v;
@@ -2713,6 +2820,14 @@
       });
     });
     if (per.length) html += '<optgroup label="按库">' + per.join("") + '</optgroup>';
+    if (DATA.notes && DATA.notes.items) {
+      html += '<optgroup label="学习记录"><option value="notes">全部笔记（' + DATA.notes.items.length + ' 条）</option>';
+      DATA.notes.tracks.forEach(function (t) {
+        var n = DATA.notes.items.filter(function (x) { return x.track === t.id; }).length;
+        if (n) html += '<option value="notes:' + esc(t.id) + '">' + esc(t.name) + '（' + n + ' 条）</option>';
+      });
+      html += '</optgroup>';
+    }
     sel.innerHTML = html;
     sel.setAttribute("data-built", "1");
   }
@@ -2720,7 +2835,9 @@
     var sc = (document.getElementById("sScope") || {}).value || "all";
     var ty = (document.getElementById("sType") || {}).value || "all";
     var pool;
-    if (sc.indexOf("case:") === 0) pool = buildCaseItems(sc.slice(5), "all");
+    if (sc === "notes") pool = (DATA.notes && DATA.notes.items) || [];
+    else if (sc.indexOf("notes:") === 0) pool = ((DATA.notes && DATA.notes.items) || []).filter(function (n) { return n.track === sc.slice(6); });
+    else if (sc.indexOf("case:") === 0) pool = buildCaseItems(sc.slice(5), "all");
     else if (sc.indexOf("bank:") === 0) pool = allItems().filter(function (q) { return q.b === sc.slice(5); });
     else pool = allItems();
     if (ty !== "all") pool = pool.filter(function (q) { return q.t === ty; });
@@ -2757,7 +2874,35 @@
       return;
     }
     var kws = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    var scNow = (document.getElementById("sScope") || {}).value || "all";
     var pool = searchPool();
+    if (scNow === "notes" || scNow.indexOf("notes:") === 0) {
+      var nhits = pool.filter(function (n) {
+        var hay = [n.t, n.src, n.d, (n.tags || []).join(" "), (n.pts || []).join(" "), (n.cmd || []).join(" ")].join(" ").toLowerCase();
+        for (var i = 0; i < kws.length; i++) if (hay.indexOf(kws[i]) < 0) return false;
+        return true;
+      });
+      meta.textContent = scopeLabel(scNow) + " · 命中 " + nhits.length + " / " + pool.length + " 条";
+      list.innerHTML = nhits.slice(0, 80).map(function (n) {
+        return '<div class="srow sr4">' +
+          '<span class="dvt">笔记</span>' +
+          '<span class="mono">' + esc(n.d || "—") + '</span>' +
+          '<span class="mono" style="color:#0B4A3A">' + esc((n.tags || [])[0] || "—") + '</span>' +
+          '<span class="cut" title="' + esc(n.src || "") + '">' + hl(n.t, kws) + '<i class="sk"> · ' + esc(n.src || "") + '</i></span>' +
+          '<button class="go s-note" data-nid="' + esc(n.id) + '">去看</button></div>';
+      }).join("") || '<div class="empty">这个范围里没有命中，换个关键词或把范围放到「全部题库」。</div>';
+      Array.prototype.forEach.call(list.querySelectorAll(".s-note"), function (b) {
+        b.addEventListener("click", function () {
+          closeOverlay("searchOv");
+          NT.track = "all"; NT.q = raw.toLowerCase(); NT.show = 0;
+          var qi = document.getElementById("nQ"); if (qi) qi.value = raw;
+          renderNotes();
+          var sec = document.getElementById("notes");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      return;
+    }
     var hits = pool.filter(function (q) {
       var hay = (String(q.q) + " " + (q.o || []).join(" ") + " " + (q.a || []).join(" ") + " " +
         (q.topic || "") + " " + (q.no || "") + " " + q.id + " " +
@@ -4472,6 +4617,7 @@
   initHdFold();
   initExtraFold();
   renderBanks();
+  renderNotes();
   renderCaseEntries();
   renderHomeDash();
   // 首页四例入口（事件委托）

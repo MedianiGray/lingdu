@@ -1160,6 +1160,43 @@
   .rchips button{border:1px solid var(--line);background:var(--card);color:var(--sub);
     border-radius:999px;padding:7px 15px;font-size:13px;cursor:pointer;transition:all .15s;font-family:var(--sans)}
   .rchips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  /* 学习记录：命令块 + 条目检索 */
+  .note-tools{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+  .nchips{display:flex;gap:8px;flex-wrap:wrap}
+  .nchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;
+    font-size:12.5px;color:var(--sub);cursor:pointer;display:flex;align-items:center;gap:6px}
+  .nchips button .nnum{font-size:10.5px;color:var(--mute)}
+  .nchips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .nchips button.on .nnum{color:rgba(255,255,255,.75)}
+  .nfind{display:flex;align-items:center;gap:10px}
+  #nQ{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
+    font-size:13px;background:#fff;color:var(--ink)}
+  #nQ:focus{outline:none;border-color:var(--brand)}
+  .ncnt{font-size:11.5px;color:var(--mute);white-space:nowrap}
+  .ngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .ncard{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;
+    display:flex;flex-direction:column;gap:9px}
+  .nh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ntag{font-size:10.5px;padding:2px 7px;border-radius:5px;background:#EEF3F0;color:var(--brand);font-weight:600}
+  .nd{font-size:11px;color:var(--mute);margin-left:auto}
+  .ncard h3{margin:0;font-size:14px;line-height:1.55;font-weight:650}
+  .npts{margin:0;padding-left:17px;font-size:12.5px;line-height:1.8;color:var(--sub)}
+  .ncmd{position:relative;margin:0;background:#101A15;color:#DCE8E1;border-radius:8px;
+    padding:11px 60px 11px 12px;font-size:11.5px;line-height:1.75;overflow:auto}
+  .ncmd code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+  .ncopy{position:absolute;right:8px;top:8px;font-size:10.5px;padding:2px 8px;border-radius:5px;
+    border:1px solid #2E4A3D;background:#16261E;color:#9FC0B0;cursor:pointer}
+  .ncopy.done{color:#8FE3B0;border-color:#3E6B52}
+  .nf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--mute);line-height:1.7}
+  .nrel{margin-left:auto;color:var(--brand);text-decoration:none;font-size:11.5px;white-space:nowrap}
+  .nmore{margin-top:14px}
+  .nhint{margin:14px 0 0;font-size:11.5px;color:var(--mute);line-height:1.85}
+  .nempty{padding:22px;text-align:center;color:var(--mute);font-size:13px;border:1px dashed var(--line);border-radius:12px}
+  @media(max-width:680px){
+    .ngrid{grid-template-columns:1fr}
+    .ncard{padding:12px}
+    #nQ{font-size:12.5px}
+  }
   .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;
     display:flex;flex-direction:column;gap:9px;min-width:0}
@@ -1269,6 +1306,7 @@
     <a class="brand" href="#top"><span class="mark">题</span><span>题库工坊</span><small>TIKU HUB</small></a>
     <nav class="nav">
       <a href="#bank">题库</a>
+      <a href="#notes">学习记录</a>
       <a href="#resources">资源库</a>
       <a href="#method">背题法</a>
       <a href="#volumes">知识卷</a>
@@ -1344,6 +1382,28 @@
     </div>
   </section>
 
+
+  <section class="sec" id="notes">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <span class="no">NOTES / 学习记录</span>
+          <h2>散在对话里的实操，收成能查、能抄的条目</h2>
+        </div>
+        <div class="note">命令点一下就能复制；条目能跳回对应题库。全部在本机。</div>
+      </div>
+      <div class="note-tools">
+        <div class="nchips" id="nChips"></div>
+        <div class="nfind">
+          <input id="nQ" type="search" placeholder="搜条目、命令、知识点，如 auditd / trunk / LVM" autocomplete="off">
+          <span id="nCnt" class="ncnt"></span>
+        </div>
+      </div>
+      <div class="ngrid" id="nGrid"></div>
+      <div class="nmore" id="nMoreWrap" hidden><button class="fold-more" id="nMore">展开更多条目</button></div>
+      <p class="nhint">没写进来的三类：微信导出、网盘链接、实训环境范围——在「待整理」栏里挂着，你把料给我就补齐。</p>
+    </div>
+  </section>
   <section class="sec" id="resources">
     <div class="wrap">
       <div class="sec-h">

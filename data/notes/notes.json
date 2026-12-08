@@ -1,0 +1,1624 @@
+{
+ "schema": "tkh.notes/1",
+ "updated": "2026-12-08",
+ "tracks": [
+  {
+   "id": "hw",
+   "name": "华为 · 数通",
+   "desc": "eNSP 实验 + CE6730 真机，VRP 口径",
+   "icon": "华"
+  },
+  {
+   "id": "cisco",
+   "name": "思科 · IOS",
+   "desc": "IOS 方言与 VRP 逐条对照",
+   "icon": "思"
+  },
+  {
+   "id": "linux",
+   "name": "Linux 运维",
+   "desc": "装机 / 引导 / PXE / LVM / 服务",
+   "icon": "L"
+  },
+  {
+   "id": "sec",
+   "name": "网络安全",
+   "desc": "等保 / 赛项 / 加固 / 应急",
+   "icon": "安"
+  },
+  {
+   "id": "plan",
+   "name": "备考计划",
+   "desc": "华为 3+1 与云赛道节奏",
+   "icon": "计"
+  },
+  {
+   "id": "inbox",
+   "name": "待整理",
+   "desc": "微信、网盘、实训环境，等你给料",
+   "icon": "待"
+  }
+ ],
+ "items": [
+  {
+   "id": "hw-01",
+   "track": "hw",
+   "t": "VLAN 三层互通的最小基线",
+   "d": "2026-10-09",
+   "src": "eNSP 双交换机实验（VLAN10/20/30 全网通）",
+   "tags": [
+    "VLAN",
+    "三层",
+    "trunk"
+   ],
+   "pts": [
+    "三层交换机上建 Vlanif 当网关，二层口用 access 划 VLAN，交换机互联口用 trunk 放行全部业务 VLAN。",
+    "VLAN 建好不等于通：还要 Vlanif 有地址、trunk 放行了该 VLAN、PC 网关指向 Vlanif 地址，三件事缺一不可。",
+    "验收靠 PC 互 ping：同 VLAN 通、跨 VLAN 也通，才算三层通了；只 ping 网关通只能证明本 VLAN 正常。"
+   ],
+   "cmd": [
+    "vlan batch 10 20 30",
+    "interface Vlanif10",
+    " ip address 192.168.10.254 24",
+    "interface GigabitEthernet0/0/1",
+    " port link-type trunk",
+    " port trunk allow-pass vlan 10 20 30"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "hw-02",
+   "track": "hw",
+   "t": "网关改 .254：VRP 重复 ip address 直接覆盖",
+   "d": "2026-10-09",
+   "src": "eNSP 网关地址调整",
+   "tags": [
+    "VLAN",
+    "命令细节"
+   ],
+   "pts": [
+    "VRP 下同一接口再敲一次 ip address 就是覆盖旧地址，不需要先 undo，也不会报错提示冲突。",
+    "改完记得回头改终端网关，否则 PC 的默认网关还指向旧地址，表现是「网关通、外网不通」。"
+   ],
+   "cmd": [
+    "interface Vlanif10",
+    " ip address 192.168.10.254 24"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "hw-03",
+   "track": "hw",
+   "t": "单臂路由：子接口 + dot1q termination",
+   "d": "2026-10-20",
+   "src": "RSTP+STP 综合实验（R1 单臂路由）",
+   "tags": [
+    "单臂路由",
+    "子接口",
+    "VLAN"
+   ],
+   "pts": [
+    "路由器一个物理口承载多个 VLAN，靠子接口封 802.1Q；VRP 必须补 arp broadcast enable，否则 ARP 报文不回，表现为 ping 不通但配置看不出错。",
+    "子接口编号建议与 VLAN 号一致（.10/.20/.30/.40），排障时不用翻表。",
+    "交换机侧对接口必须是 trunk 并放行这些 VLAN，缺一个 VLAN 就只有那一网段不通。"
+   ],
+   "cmd": [
+    "interface GigabitEthernet0/0/0.10",
+    " dot1q termination vid 10",
+    " ip address 192.168.10.254 24",
+    " arp broadcast enable"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "hw-04",
+   "track": "hw",
+   "t": "RSTP / STP 主桥指定与验收",
+   "d": "2026-10-20",
+   "src": "RSTP+STP 实验（SW1 主桥 priority 4096）",
+   "tags": [
+    "STP",
+    "RSTP",
+    "二层"
+   ],
+   "pts": [
+    "主桥靠优先级抢：stp priority 4096 一定比默认 32768 优先级高，数值越小越优先；同优先级才比 MAC。",
+    "两组独立生成树要分别指定主桥（左组 RSTP 的 SW1、右组 STP 的 SW5），不要指望一条命令全管。",
+    "验收看 display stp brief：ROOT 在预期设备上、有 ALTE 阻塞口，说明形成无环树。"
+   ],
+   "cmd": [
+    "stp mode rstp",
+    "stp priority 4096",
+    "display stp brief"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "hw-05",
+   "track": "hw",
+   "t": "OSPF 100 区 0 的可复述基线",
+   "d": "2026-10-10",
+   "src": "静态路由 / 默认路由 / OSPF 综合实验",
+   "tags": [
+    "OSPF",
+    "路由"
+   ],
+   "pts": [
+    "三台设备同一进程 ospf 100、同一区域 0，各自 router-id 唯一（1.1.1.1 / 1.1.1.2 / 1.1.1.3），只宣告直连网段。",
+    "边缘路由器加 default-route-advertise，把默认路由灌进 OSPF，内网就不用逐条写回程。",
+    "邻居起不来先看 area 号、router-id、宣告网段掩码三处，别一上来就抓包。"
+   ],
+   "cmd": [
+    "ospf 100 router-id 1.1.1.1",
+    " area 0.0.0.0",
+    "  network 50.0.0.0 0.0.0.255",
+    "  default-route-advertise",
+    "display ospf peer brief"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "hw-06",
+   "track": "hw",
+   "t": "OSPF router-id 冲突告警怎么读",
+   "d": "2026-10-10",
+   "src": "AR1 配置回读（CONFLICT_ROUTERID 日志）",
+   "tags": [
+    "OSPF",
+    "排障"
+   ],
+   "pts": [
+    "日志里 OSPF/4/CONFLICT_ROUTERID_INTF 表示同区域内有设备 router-id 撞了，不是接口故障。",
+    "改 router-id 后必须 reset ospf process 才生效，敲完确认邻居重新 Full。",
+    "临时现象常是「能通但路由表乱跳」或邻居反复 Up/Down，容易误判成链路问题。"
+   ],
+   "cmd": [
+    "ospf 100 router-id 1.1.1.1",
+    "reset ospf process"
+   ]
+  },
+  {
+   "id": "hw-07",
+   "track": "hw",
+   "t": "浮动静态路由：主备切换的验收动作",
+   "d": "2026-10-14",
+   "src": "三区静态/OSPF 综合实验（蓝色区域）",
+   "tags": [
+    "静态路由",
+    "备份",
+    "验收"
+   ],
+   "pts": [
+    "主路由 preference 默认 60，备路由写 70；只有主路由消失，备路由才进路由表。",
+    "验收不是看配置，是 shutdown 主链路端口后 ping 仍通、tracert 第二跳变成备用下一跳。",
+    "恢复时别忘 undo shutdown，并再次确认第二跳回到主链路。"
+   ],
+   "cmd": [
+    "ip route-static 0.0.0.0 0.0.0.0 20.0.0.2",
+    "ip route-static 0.0.0.0 0.0.0.0 40.0.0.5 preference 70",
+    "display ip routing-table 0.0.0.0"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "hw-08",
+   "track": "hw",
+   "t": "单向通的经典原因：边缘没写回程",
+   "d": "2026-10-14",
+   "src": "综合实验回程配置",
+   "tags": [
+    "静态路由",
+    "排障"
+   ],
+   "pts": [
+    "去程通、回程无路由 → 目标能收到包但回不来，表现出来就是「ping 请求超时」。",
+    "每加一段网络，两端都要有回程：一端明细路由、一端默认路由，缺哪边都不通。",
+    "判断方法：在目的设备上 ping 源地址，若不通就是回程问题，不用再查 ACL。"
+   ],
+   "cmd": [
+    "ip route-static 192.168.10.0 255.255.255.0 10.0.0.1"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "hw-09",
+   "track": "hw",
+   "t": "「配置被清空」长什么样",
+   "d": "2026-10-10",
+   "src": "LSW1/LSW2 回读诊断",
+   "tags": [
+    "排障",
+    "eNSP"
+   ],
+   "pts": [
+    "display port vlan 全是 hybrid、PVID 1，说明端口没做过任何划分，基本等于空配置。",
+    "eNSP 重启时若选了「清空配置」，之前的 VLAN 与 Vlanif 会一起消失；启动前看清选项。",
+    "配完立刻 save，比事后重配便宜得多。"
+   ],
+   "cmd": [
+    "display port vlan",
+    "display saved-configuration",
+    "save"
+   ]
+  },
+  {
+   "id": "hw-10",
+   "track": "hw",
+   "t": "排障顺序：从物理到策略，不要跳步",
+   "d": "2026-10-10",
+   "src": "多次 eNSP 排障归纳",
+   "tags": [
+    "方法论",
+    "排障"
+   ],
+   "pts": [
+    "① 端口物理是否 up（display interface brief）→ ② VLAN/端口类型是否正确 → ③ 网关与 ARP 是否正常 → ④ 路由表是否有目标网段 → ⑤ 最后才怀疑 ACL/NAT。",
+    "跳步的代价：在第 ⑤ 步查半天，最后发现是第 ① 步网线没插好。",
+    "每步都留一条命令回显作证据，复盘时不用凭记忆。"
+   ],
+   "cmd": [
+    "display interface brief",
+    "display vlan",
+    "display arp",
+    "display ip routing-table"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "hw-11",
+   "track": "hw",
+   "t": "ARP 有表项 ≠ 设备在线（代理 ARP 陷阱）",
+   "d": "2026-11-27",
+   "src": "A03 实训室 .41 存储连通性实测",
+   "tags": [
+    "ARP",
+    "真机",
+    "排障"
+   ],
+   "pts": [
+    "核心交换机上 .41 的 ARP 条目 MAC 是 8c1c-da44-ab4e，这是网关/上联代理应答，不是存储自身 MAC。",
+    "同时 VLAN156 的 MAC 表里没有 .41 表项，说明这个地址从没真正发过帧上来。",
+    "结论：ARP 表项只能证明「有人替它应答」，要判断设备在线必须看 MAC 表 + 端口状态 + 对端回包。"
+   ],
+   "cmd": [
+    "display arp | include 10.0.156.41",
+    "display mac-address vlan 156",
+    "display interface XGigabitEthernet1/0/13"
+   ]
+  },
+  {
+   "id": "hw-12",
+   "track": "hw",
+   "t": "端口 down 但没 shutdown，往物理层查",
+   "d": "2026-11-27",
+   "src": "CE6730 对接存储的 XGE1/0/13、2/0/13",
+   "tags": [
+    "真机",
+    "物理层",
+    "排障"
+   ],
+   "pts": [
+    "配置是 access vlan156、没有 shutdown，端口仍 down → 问题在链路本身：光模块、光纤、对端网卡、对端未上电。",
+    "双端口同时 down，优先怀疑对端设备整体没起来（存储双控未上电 / 管理口未配），而不是两个模块同时坏。",
+    "现场动作：换已知好线、换端口、看光模块收发光，三步能定责。"
+   ],
+   "cmd": [
+    "display interface XGigabitEthernet1/0/13",
+    "display transceiver interface XGigabitEthernet1/0/13"
+   ]
+  },
+  {
+   "id": "hw-13",
+   "track": "hw",
+   "t": "华为交换机没有 iBMC，远程兜底是 Console",
+   "d": "2026-11-27",
+   "src": "A03 远程与现场操作指南",
+   "tags": [
+    "真机",
+    "带外管理",
+    "Console"
+   ],
+   "pts": [
+    "服务器有 iBMC（443 Web + 22 SSH），交换机/存储没有独立带外芯片，只有 SSH 22 / Telnet 23 / Web。",
+    "SSH 只回半截 banner（SSH-2.0--）就静默，说明服务在但握手失败，别反复试密码。",
+    "远程全断时唯一入口是 Console：USB-TTL 或串口服务器，9600-8-N-1，登录后看 GE1/Vlanif 状态。"
+   ],
+   "cmd": [
+    "ssh nduser@10.0.156.40",
+    "telnet 10.0.156.40",
+    "display version"
+   ]
+  },
+  {
+   "id": "hw-14",
+   "track": "hw",
+   "t": "CE6730 真机基线信息",
+   "d": "2026-11-27",
+   "src": "A03 核心交换机 SSH 实测",
+   "tags": [
+    "真机",
+    "设备信息"
+   ],
+   "pts": [
+    "型号 S6730-H48X6C，VRP V200R022C00SPC500，管理地址 Vlanif156 10.0.156.40/24。",
+    "用户视图下没有 ssh 客户端命令，不能在交换机上跳转登录别的设备；要跳就在服务器侧发起。",
+    "上联口 1/0/47 是到 .39 的通道，ARP 表里 .39 的 MAC e00c-e551-8621 走这里。"
+   ],
+   "cmd": [
+    "display version",
+    "display cu | include sysname",
+    "display ip interface brief"
+   ]
+  },
+  {
+   "id": "hw-15",
+   "track": "hw",
+   "t": "串口线/Console 的物理维修与线序",
+   "d": "2026-11-27",
+   "src": "现场串口线排查",
+   "tags": [
+    "Console",
+    "硬件",
+    "线序"
+   ],
+   "pts": [
+    "RJ45-Console 与 RJ45-DB9 不是一回事：交换机 Console 口是 DTE，线序 1-8 全反（rollover）。",
+    "线断在 RJ45 头附近最常见，压线钳重压或整根换比焊线快；万用表通断逐芯测比猜准。",
+    "接上没回显先确认三件事：COM 口号、波特率 9600、流控关。"
+   ],
+   "cmd": [
+    "# Windows 侧看串口",
+    "mode",
+    "# 或设备管理器确认 COM 号"
+   ]
+  },
+  {
+   "id": "hw-16",
+   "track": "hw",
+   "t": "hybrid 与 access/trunk 的关系",
+   "d": "2026-10-10",
+   "src": "LSW 端口回读",
+   "tags": [
+    "VLAN",
+    "端口类型"
+   ],
+   "pts": [
+    "华为默认端口类型 hybrid，可以同时带 tagged 与 untagged VLAN，access/trunk 只是它的两种特例写法。",
+    "看到端口全是 hybrid PVID 1，说明没配过；看到 trunk 但 VLAN 列表空，说明放行没写。",
+    "排障时 display port vlan 比 display current-configuration 更快看出「哪个口在哪个 VLAN」。"
+   ],
+   "cmd": [
+    "display port vlan",
+    "port link-type access",
+    "port default vlan 10"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "hw-17",
+   "track": "hw",
+   "t": "云赛道里「路由与交换」占多少",
+   "d": "2026-12-08",
+   "src": "站内 netbank 题库统计",
+   "tags": [
+    "备考",
+    "题库映射"
+   ],
+   "pts": [
+    "netbank 1507 题里路由与交换 452 题，是四类里第二大类（其他考点 583、网安 244、无线 228）。",
+    "这一块几乎全是本页这些实验的变形，实验做过一遍再刷题，正确率差别很明显。",
+    "做题时用分库「路由与交换」筛，按知识点单练。"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "cisco-01",
+   "track": "cisco",
+   "t": "三套命令方言：IOS / VRP-Comware / Junos",
+   "d": "2026-09-30",
+   "src": "网络设备厂商命令体系对比",
+   "tags": [
+    "IOS",
+    "VRP",
+    "方法论"
+   ],
+   "pts": [
+    "IOS 系：思科、锐捷、中兴、迈普、博达、神州数码等（show / no / write）。",
+    "VRP-Comware 系：华为与 H3C（display / undo / save），国内就业主力。",
+    "Junos 系：Juniper，set / commit / rollback 提交制，配置不提交不生效。"
+   ],
+   "cmd": [
+    "show running-config   # 思科",
+    "display current-configuration   # 华为"
+   ]
+  },
+  {
+   "id": "cisco-02",
+   "track": "cisco",
+   "t": "三个动词迁移口诀",
+   "d": "2026-09-30",
+   "src": "同上",
+   "tags": [
+    "IOS",
+    "口诀"
+   ],
+   "pts": [
+    "show = display，no = undo，write/save = save：三组词记牢，命令结构基本能互相猜出来。",
+    "思科 write 是老命令，等价 copy running-config startup-config；华为 save 后要回车确认文件名。",
+    "删除类操作：思科在命令前加 no，华为把命令换成 undo 开头，位置一样在最前。"
+   ],
+   "cmd": [
+    "write memory",
+    "copy running-config startup-config",
+    "save"
+   ]
+  },
+  {
+   "id": "cisco-03",
+   "track": "cisco",
+   "t": "进配置模式的路径差异",
+   "d": "2026-09-30",
+   "src": "厂商命令对照",
+   "tags": [
+    "IOS",
+    "基础"
+   ],
+   "pts": [
+    "思科：用户模式 > → enable → 特权 # → configure terminal → 全局 (config)#。",
+    "华为：用户视图 < > → system-view → 系统视图 [ ]，退出用 quit，回用户视图 return/ctrl+z。",
+    "两边提示符形状就是当前模式，排障时先看提示符再敲命令，能省一半无效输入。"
+   ],
+   "cmd": [
+    "enable",
+    "configure terminal",
+    "# 华为",
+    "system-view"
+   ]
+  },
+  {
+   "id": "cisco-04",
+   "track": "cisco",
+   "t": "VLAN 与接入端口写法对照",
+   "d": "2026-09-30",
+   "src": "厂商命令对照",
+   "tags": [
+    "VLAN",
+    "IOS"
+   ],
+   "pts": [
+    "思科：vlan 10 建 VLAN，switchport mode access + switchport access vlan 10 划端口。",
+    "华为：vlan 10 或 vlan batch 10 20，port link-type access + port default vlan 10。",
+    "记忆点：思科用 access vlan 指定，华为用 default vlan 指定「不带标签的默认 VLAN」。"
+   ],
+   "cmd": [
+    "vlan 10",
+    "interface FastEthernet0/1",
+    " switchport mode access",
+    " switchport access vlan 10"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "cisco-05",
+   "track": "cisco",
+   "t": "Trunk 放行 VLAN 的写法",
+   "d": "2026-09-30",
+   "src": "厂商命令对照",
+   "tags": [
+    "trunk",
+    "IOS"
+   ],
+   "pts": [
+    "思科：switchport trunk encapsulation dot1q → switchport mode trunk → switchport trunk allowed vlan 10,20。",
+    "华为：port link-type trunk → port trunk allow-pass vlan 10 20，没有封装那一步（默认 802.1Q）。",
+    "思科老设备要先选封装（ISL/dot1q），新设备默认 dot1q，敲封装命令会报不支持，不是错。"
+   ],
+   "cmd": [
+    "switchport trunk allowed vlan 10,20",
+    "# 华为",
+    "port trunk allow-pass vlan 10 20"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "cisco-06",
+   "track": "cisco",
+   "t": "三层网关：SVI vs Vlanif",
+   "d": "2026-09-30",
+   "src": "厂商命令对照",
+   "tags": [
+    "三层",
+    "IOS"
+   ],
+   "pts": [
+    "思科叫 SVI：interface vlan 10 + ip address，前提是 ip routing 已开（三层交换机默认可能没开）。",
+    "华为叫 Vlanif：interface Vlanif10 + ip address，三层交换机默认就路由。",
+    "思科不通时先查 show ip routing 是否开启，这是最常见的「配了网关却不通」原因。"
+   ],
+   "cmd": [
+    "ip routing",
+    "interface vlan 10",
+    " ip address 192.168.10.254 255.255.255.0"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "cisco-07",
+   "track": "cisco",
+   "t": "单臂路由：encapsulation dot1Q vs dot1q termination",
+   "d": "2026-09-30",
+   "src": "厂商命令对照",
+   "tags": [
+    "单臂路由",
+    "IOS"
+   ],
+   "pts": [
+    "思科子接口：encapsulation dot1Q 10 指定 VLAN，再配 IP；原生 VLAN 用 encapsulation dot1Q 1 native。",
+    "华为子接口：dot1q termination vid 10，且必须加 arp broadcast enable。",
+    "华为漏了 arp broadcast enable 的典型现象：子接口 up、路由有、就是 ping 不通。"
+   ],
+   "cmd": [
+    "interface GigabitEthernet0/0.10",
+    " encapsulation dot1Q 10",
+    " ip address 192.168.10.254 255.255.255.0"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "cisco-08",
+   "track": "cisco",
+   "t": "静态路由与优先级（AD / preference）",
+   "d": "2026-09-30",
+   "src": "厂商命令对照",
+   "tags": [
+    "静态路由",
+    "IOS"
+   ],
+   "pts": [
+    "思科：ip route 目标 掩码 下一跳 [管理距离]，AD 默认 1，数值越小越优先。",
+    "华为：ip route-static 目标 掩码 下一跳 [preference 值]，默认 60。",
+    "做浮动路由时两边思路一致——改优先级让备份路由平时不进表，只是数字默认值不同。"
+   ],
+   "cmd": [
+    "ip route 0.0.0.0 0.0.0.0 20.0.0.2 70",
+    "# 华为",
+    "ip route-static 0.0.0.0 0 20.0.0.2 preference 70"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "cisco-09",
+   "track": "cisco",
+   "t": "查看类命令一一对应",
+   "d": "2026-09-30",
+   "src": "厂商命令对照",
+   "tags": [
+    "IOS",
+    "速查"
+   ],
+   "pts": [
+    "配置：show running-config ↔ display current-configuration；保存后的：show startup-config ↔ display saved-configuration。",
+    "路由：show ip route ↔ display ip routing-table；接口：show ip interface brief ↔ display ip interface brief。",
+    "MAC：show mac address-table ↔ display mac-address；ARP：show arp ↔ display arp。"
+   ],
+   "cmd": [
+    "show ip route",
+    "show ip interface brief",
+    "show mac address-table"
+   ]
+  },
+  {
+   "id": "cisco-10",
+   "track": "cisco",
+   "t": "保存与清空配置",
+   "d": "2026-09-30",
+   "src": "厂商命令对照",
+   "tags": [
+    "IOS",
+    "运维习惯"
+   ],
+   "pts": [
+    "思科保存 copy run start（或 write），清空用 write erase 后 reload，不保存直接重启等于回滚。",
+    "华为保存 save，清空 reset saved-configuration 后重启。",
+    "实验环境最容易踩的坑：重启时被问「是否保存」，选错就白配一小时——养成配完先 save 的习惯。"
+   ],
+   "cmd": [
+    "copy running-config startup-config",
+    "write erase",
+    "# 华为",
+    "reset saved-configuration"
+   ]
+  },
+  {
+   "id": "linux-01",
+   "track": "linux",
+   "t": "多系统共存的引导铁律",
+   "d": "2026-06~09",
+   "src": "多系统装机复盘（Win10 + 8 个 Linux）",
+   "tags": [
+    "引导",
+    "GRUB",
+    "UEFI"
+   ],
+   "pts": [
+    "统一 UEFI，所有系统共用同一个 600MB 左右 ESP 分区，别每个系统各建一个。",
+    "安装顺序：先 Windows 后 Linux，最后由 Debian 收尾装 GRUB，避免 Windows 引导覆盖 Linux。",
+    "分区不能 100% 占满，分区器会预留不了元数据，装到一半报错。"
+   ],
+   "cmd": [
+    "lsblk -f",
+    "efibootmgr -v",
+    "update-grub"
+   ]
+  },
+  {
+   "id": "linux-02",
+   "track": "linux",
+   "t": "GRUB 坏了的三种救法",
+   "d": "2026-06~09",
+   "src": "引导修复记录",
+   "tags": [
+    "GRUB",
+    "救援"
+   ],
+   "pts": [
+    "能进系统：grub2-mkconfig -o /boot/grub2/grub.cfg（RHEL 系）或 update-grub（Debian 系）重建菜单。",
+    "进不了系统：救援模式或 Live 环境 chroot 后重装 grub-efi。",
+    "忘记密码/系统起不来：内核行加 init=/bin/bash 进单用户，再 mount -o remount,rw /。"
+   ],
+   "cmd": [
+    "grub2-mkconfig -o /boot/grub2/grub.cfg",
+    "grub-install --target=x86_64-efi --efi-directory=/boot/efi"
+   ]
+  },
+  {
+   "id": "linux-03",
+   "track": "linux",
+   "t": "Ventoy：一个 U 盘装所有 ISO",
+   "d": "2026-01~02",
+   "src": "装机工具链选型",
+   "tags": [
+    "装机",
+    "Ventoy"
+   ],
+   "pts": [
+    "Ventoy 装一次到 U 盘，之后把 ISO 直接拷进去就能启动，不用反复格式化。",
+    "VHDX 持久化 + 数据分区，能做「随身系统」；exFAT 数据分区跨 Win/Linux 都能读写。",
+    "Rufus 适合单 ISO 精确写入，微PE 适合 Windows 侧抢救，三者分工不冲突。"
+   ],
+   "cmd": [
+    "# 查看 U 盘设备名后再操作，别写错盘",
+    "lsblk",
+    "sudo dd if=ventoy.iso of=/dev/sdX bs=4M status=progress"
+   ]
+  },
+  {
+   "id": "linux-04",
+   "track": "linux",
+   "t": "Debian 13 装完先做的三件事",
+   "d": "2026-04",
+   "src": "Debian 13 主力系统搭建",
+   "tags": [
+    "Debian",
+    "源",
+    "驱动"
+   ],
+   "pts": [
+    "换源（阿里/清华/USTC），否则 apt 慢到怀疑网络坏了。",
+    "装固件：firmware-linux、iwlwifi（无线）、realtek、amdgpu/mesa（显卡），缺固件表现为没网没声音花屏。",
+    "时区用 timedatectl set-local-rtc 0 保持 RTC 走 UTC，双系统时间才不会差 8 小时。"
+   ],
+   "cmd": [
+    "sudo apt update && sudo apt install -y firmware-linux firmware-iwlwifi",
+    "sudo timedatectl set-local-rtc 0",
+    "timedatectl"
+   ]
+  },
+  {
+   "id": "linux-05",
+   "track": "linux",
+   "t": "Rocky 10.1 手动分区的一组可用数字",
+   "d": "2026-05~09",
+   "src": "Rocky 10.1 安装记录",
+   "tags": [
+    "Rocky",
+    "分区"
+   ],
+   "pts": [
+    "/ 35G、swap 8G、/boot/efi 778M(vfat)：这套能过「缺少 EFI 系统分区」报错。",
+    "EFI 分区必须 vfat/FAT32 且带 esp 标志，否则安装器不认。",
+    "SMT 提示可以忽略（取决于 CPU 是否支持同步多线程），不影响装完使用。"
+   ],
+   "cmd": [
+    "lsblk -f",
+    "parted -l"
+   ]
+  },
+  {
+   "id": "linux-06",
+   "track": "linux",
+   "t": "LVM 三层与在线扩容",
+   "d": "2026-12",
+   "src": "Ubuntu 六台服务器 LVM 实操",
+   "tags": [
+    "LVM",
+    "存储"
+   ],
+   "pts": [
+    "PV（物理卷）→ VG（卷组）→ LV（逻辑卷）：扩容先加 PV 进 VG，再扩 LV，最后扩文件系统。",
+    "lvextend -r 会自动 resize 文件系统（ext4/xfs 都支持），少一步手工 resize2fs。",
+    "df -h 看到的是文件系统大小，lsblk 看到的是块设备大小，两者不一致说明只扩了 LV 没扩 FS。"
+   ],
+   "cmd": [
+    "pvcreate /dev/sdb",
+    "vgextend vg0 /dev/sdb",
+    "lvextend -r -L +20G /dev/vg0/lv_root",
+    "df -h /"
+   ]
+  },
+  {
+   "id": "linux-07",
+   "track": "linux",
+   "t": "PXE 批量装六台的正确顺序",
+   "d": "2026-12",
+   "src": "Ubuntu 六台服务器 PXE 部署",
+   "tags": [
+    "PXE",
+    "批量部署"
+   ],
+   "pts": [
+    "一套最小组合：dnsmasq（DHCP+TFTP）+ HTTP 放内核与镜像 + 自动应答（preseed/kickstart）。",
+    "顺序必须是「先 1 台跑通全流程，再批量」；直接 6 台一起上，出错时 6 份日志互相干扰。",
+    "DHCP 只在这段网络里发，避免和现网 DHCP 打架——这是最容易把整个实训室搞断网的一步。"
+   ],
+   "cmd": [
+    "sudo systemctl status dnsmasq",
+    "sudo journalctl -u dnsmasq -n 50 --no-pager",
+    "ip addr show"
+   ]
+  },
+  {
+   "id": "linux-08",
+   "track": "linux",
+   "t": "SSH 别名与多节点批量执行",
+   "d": "2026-12",
+   "src": "六台服务器 SSH 多节点运维",
+   "tags": [
+    "SSH",
+    "运维"
+   ],
+   "pts": [
+    "~/.ssh/config 里写 Host 别名 + HostName + User + Port，之后 ssh sw01 就够，脚本里也不用记 IP。",
+    "批量执行用 for 循环 + ssh -o BatchMode=yes，避免每台都卡在输密码。",
+    "远程跑需要 tty 的命令加 -t，否则 sudo 会报「no tty present」。"
+   ],
+   "cmd": [
+    "cat >> ~/.ssh/config <<'EOF'\nHost node1\n  HostName 10.0.0.11\n  User ubuntu\nEOF",
+    "for h in node1 node2 node3; do ssh -o BatchMode=yes $h 'uptime'; done"
+   ]
+  },
+  {
+   "id": "linux-09",
+   "track": "linux",
+   "t": "LAMP + WordPress 一条命令串起来",
+   "d": "2026-12-03",
+   "src": "华为云 ECS 实验手册（5.2–5.11 合并）",
+   "tags": [
+    "LAMP",
+    "WordPress",
+    "一条命令"
+   ],
+   "pts": [
+    "顺序：装包 → 写 ServerName → 下载解压 → 权限 → 启服务 → 设开机自启；漏 mysqld 是最常见的「网页 500」。",
+    "chmod -R 777 只适合实验；生产改成 chown -R apache:apache /var/www/html。",
+    "网站默认落在 /var/www/html/wordpress，要占根目录得 mv 出来再删空目录。"
+   ],
+   "cmd": [
+    "yum install -y httpd php php-fpm php-mysql mysql unzip wget && echo 'ServerName localhost:80' >> /etc/httpd/conf/httpd.conf && wget -c -O /tmp/wp.zip https://example.com/wordpress.zip && unzip -o -d /var/www/html /tmp/wp.zip && chmod -R 777 /var/www/html && systemctl enable --now httpd php-fpm mysqld && systemctl status httpd php-fpm --no-pager"
+   ]
+  },
+  {
+   "id": "linux-10",
+   "track": "linux",
+   "t": "本地算力就是一个 HTTP 服务",
+   "d": "2026-12-08",
+   "src": "本机 infer_server 实测",
+   "tags": [
+    "本地模型",
+    "HTTP",
+    "llama.cpp"
+   ],
+   "pts": [
+    "自写 infer_server.py 用 llama-cpp-python 加载 GGUF，对外是 OpenAI 兼容接口，端口 11434 只是沿了 Ollama 的习惯，不是 Ollama。",
+    "五个端点：/health、/v1/models、/api/tags（伪装 Ollama）、/v1/chat/completions（主入口）、/api/chat 与 /api/generate。",
+    "任何 OpenAI 兼容客户端只改 base_url 为 http://127.0.0.1:11434/v1、api_key 随便填，就能直接用。"
+   ],
+   "cmd": [
+    "curl -s http://127.0.0.1:11434/health",
+    "curl -s http://127.0.0.1:11434/v1/chat/completions -H 'Content-Type: application/json' -d '{\"model\":\"qwen2.5-3b-instruct-q4_k_m\",\"messages\":[{\"role\":\"user\",\"content\":\"说一句话\"}],\"max_tokens\":50}'"
+   ]
+  },
+  {
+   "id": "linux-11",
+   "track": "linux",
+   "t": "3B 模型在这台机器上的真实数字",
+   "d": "2026-12-08",
+   "src": "infer_server 压测记录",
+   "tags": [
+    "性能",
+    "实测"
+   ],
+   "pts": [
+    "冷启动首次调用约 17 秒（加载权重），之后不再重复。",
+    "非流式 108 token 用了 13.67 秒 ≈ 7.9 tok/s；流式首字 0.69 秒、总时长 9.21 秒。",
+    "结论：同样算力，流式和非流式体感差一个档次——必须用流式。"
+   ],
+   "cmd": [
+    "# 流式：把 stream 设为 true",
+    "curl -N -s http://127.0.0.1:11434/v1/chat/completions -H 'Content-Type: application/json' -d '{\"model\":\"qwen2.5-3b-instruct-q4_k_m\",\"messages\":[{\"role\":\"user\",\"content\":\"写一句话\"}],\"stream\":true}'"
+   ]
+  },
+  {
+   "id": "linux-12",
+   "track": "linux",
+   "t": "串行锁：并发不提吞吐",
+   "d": "2026-12-08",
+   "src": "并发实测（A 1.3s / B 6.37s）",
+   "tags": [
+    "性能",
+    "并发"
+   ],
+   "pts": [
+    "服务里有 GPU_LOCK，两个请求同时来是排队，不是并行；后到的那个等前一个算完。",
+    "要吞吐只能靠队列、批处理、夜间跑，不能靠同时发多个请求。",
+    "另一个硬限制：只绑 127.0.0.1，别的机器连不上，跨机要 --host 0.0.0.0 或隧道。"
+   ],
+   "cmd": [
+    "netstat -ano | findstr 11434"
+   ]
+  },
+  {
+   "id": "linux-13",
+   "track": "linux",
+   "t": "TokenHub：把用量记在账上",
+   "d": "2026-12-08",
+   "src": "tokenhub 记账网关",
+   "tags": [
+    "网关",
+    "记账"
+   ],
+   "pts": [
+    "8420 端口的 tokenhub.py 把 11434 当上游，/v1/models 返回 ollama 风格，兼容不认 OpenAI 的客户端。",
+    "好处：所有调用走一层，token 用量、调用方、时间都能落库，不用改客户端。",
+    "换模型必须重启服务（ai-serve.ps1 -Model 3b|1.5b|1.5b-q8），重启后首个请求仍要等冷启动。"
+   ],
+   "cmd": [
+    "curl -s http://127.0.0.1:8420/v1/models"
+   ]
+  },
+  {
+   "id": "linux-14",
+   "track": "linux",
+   "t": "U 盘与磁盘故障的处置顺序",
+   "d": "2026-09",
+   "src": "U 盘维修与坏盘实战",
+   "tags": [
+    "磁盘",
+    "修复"
+   ],
+   "pts": [
+    "先 lsblk / blkid 认清设备名，再动手；名字搞错就是格掉系统盘。",
+    "NTFS 脏位：ntfsfix 能救回挂载；exFAT 乱码用 iocharset=gb18030 挂载 + convmv 转码。",
+    "坏块先 badblocks -sv 扫，出现 error -110（超时）多半是硬件寿命到了，别浪费时间修复。"
+   ],
+   "cmd": [
+    "lsblk -f",
+    "sudo ntfsfix /dev/sdb1",
+    "sudo badblocks -sv /dev/sdb"
+   ]
+  },
+  {
+   "id": "linux-15",
+   "track": "linux",
+   "t": "后台任务与端口排查",
+   "d": "2026-09",
+   "src": "Linux 操作手册（jobs -l 一节）",
+   "tags": [
+    "进程",
+    "端口",
+    "速查"
+   ],
+   "pts": [
+    "jobs -l 看当前 shell 的后台任务；ps -l 看进程优先级与状态；两者不是一回事。",
+    "端口占用：netstat -tlnp 或 lsof -i:8080，先确认监听再谈防火墙。",
+    "服务起不来先 journalctl -u 服务名 -n 50，日志比猜快十倍。"
+   ],
+   "cmd": [
+    "jobs -l",
+    "ps -ef | grep nginx",
+    "sudo lsof -i:8080",
+    "sudo journalctl -u nginx -n 50 --no-pager"
+   ]
+  },
+  {
+   "id": "linux-16",
+   "track": "linux",
+   "t": "Windows 侧读写 UTF-8 的两个坑",
+   "d": "2026-12",
+   "src": "PowerShell 构建站点时的编码问题",
+   "tags": [
+    "编码",
+    "PowerShell"
+   ],
+   "pts": [
+    "PowerShell 里 Get-Content / ConvertFrom-Json 读无 BOM 的 UTF-8 会乱码；先重定向到文件再按 UTF8 读能绕开。",
+    "发中文 JSON 必须用 [Text.Encoding]::UTF8.GetBytes() 转字节，否则服务端收到乱码。",
+    "curl 在 PowerShell 里是 Invoke-WebRequest 的别名，参数不通用，要写 curl.exe。"
+   ],
+   "cmd": [
+    "$b = @{model='m';messages=@(@{role='user';content='你好'})} | ConvertTo-Json -Depth 5 -Compress",
+    "Invoke-RestMethod $u -Method Post -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($b))"
+   ]
+  },
+  {
+   "id": "linux-17",
+   "track": "linux",
+   "t": "显卡加速跑不起来先看注册表",
+   "d": "2026-12",
+   "src": "Vulkan/OpenCL 注册表修复",
+   "tags": [
+    "驱动",
+    "GPU"
+   ],
+   "pts": [
+    "llama.cpp 拿不到 GPU，常见原因是 Vulkan/OpenCL 的注册表项缺失（驱动装了但 ICD 没注册）。",
+    "顺序：装官方驱动 → 确认 vulkaninfo / clinfo 能列出设备 → 再让推理后端选 GPU。",
+    "注册表修完要重开终端，环境变量与 ICD 列表是进程启动时读的。"
+   ],
+   "cmd": [
+    "vulkaninfo --summary",
+    "clinfo | head -20"
+   ]
+  },
+  {
+   "id": "linux-18",
+   "track": "linux",
+   "t": "Docker 与 K8s：先分清该不该上",
+   "d": "2026-12",
+   "src": "课程与实训整理",
+   "tags": [
+    "Docker",
+    "K8s"
+   ],
+   "pts": [
+    "单机小服务用 Docker 就够，K8s 适合多节点编排；八台机器以内强上 K8s，维护成本远超收益。",
+    "容器网络与端口映射是最容易卡的地方：-p 宿主:容器，容器内监听必须 0.0.0.0 而不是 127.0.0.1。",
+    "镜像构建缓存失效多半是 COPY 顺序问题，把变动少的层放前面。"
+   ],
+   "cmd": [
+    "docker ps -a",
+    "docker logs --tail 100 容器名",
+    "docker run -d -p 8080:80 --name web nginx:alpine"
+   ]
+  },
+  {
+   "id": "linux-19",
+   "track": "linux",
+   "t": "防火墙与 SELinux：先关再开更省事",
+   "d": "2026-12",
+   "src": "服务部署排障归纳",
+   "tags": [
+    "firewalld",
+    "SELinux"
+   ],
+   "pts": [
+    "服务本机 curl 通、外面不通，九成是 firewalld 没放行端口：firewall-cmd --add-port=8080/tcp --permanent && --reload。",
+    "SELinux 拦 Apache 读文件时，audit.log 里会有 AVC denied，用 setsebool / chcon 解决，别直接 setenforce 0 交货。",
+    "ufw 与 firewalld 不要同时开，规则会互相打架。"
+   ],
+   "cmd": [
+    "sudo firewall-cmd --add-port=8080/tcp --permanent && sudo firewall-cmd --reload",
+    "sudo ausearch -m avc -ts recent"
+   ]
+  },
+  {
+   "id": "linux-20",
+   "track": "linux",
+   "t": "写运维文档的粒度：命令 + 回显 + 结论",
+   "d": "2026-09",
+   "src": "Linux 操作手册（28 页 / 58 表）重构经验",
+   "tags": [
+    "文档",
+    "方法论"
+   ],
+   "pts": [
+    "每条操作按「终端输出块 → 逐项解释表 → 参数表 → 操作步骤」四层写，别人照着能复现。",
+    "只写命令不写回显，半年后自己都不知道当时看到的是什么状态。",
+    "踩坑要单列一节：错误原文 + 原因 + 修法，这是文档里最值钱的部分。"
+   ],
+   "cmd": [
+    "# 记录模板：场景 / 命令 / 回显要点 / 结论 / 坑"
+   ]
+  },
+  {
+   "id": "sec-01",
+   "track": "sec",
+   "t": "等保 2.0 的五个动作",
+   "d": "2026-09",
+   "src": "安全方向学习清单",
+   "tags": [
+    "等保",
+    "合规"
+   ],
+   "pts": [
+    "定级 → 备案 → 建设整改 → 等级测评 → 监督检查，这是一条固定流程，不是技术活。",
+    "技术要求分物理、网络、主机、应用、数据五层，另有管理要求（制度、机构、人员、建设、运维）。",
+    "做项目时先出资产清单和差距分析表，测评机构看的就是这两样。"
+   ],
+   "cmd": [
+    "# 资产梳理是第一步：设备 / IP / 端口 / 责任人 / 定级"
+   ]
+  },
+  {
+   "id": "sec-02",
+   "track": "sec",
+   "t": "资产梳理：等保的地基",
+   "d": "2026-11",
+   "src": "安全工具与台账选型",
+   "tags": [
+    "资产",
+    "台账",
+    "NetBox"
+   ],
+   "pts": [
+    "资产台账要能回答：有哪些设备、在哪个机柜、什么 IP、谁负责、什么定级。",
+    "NetBox 这类工具的价值是「出表」——测评要的表能直接导出，不用临时拼 Excel。",
+    "漏一台设备，后面所有加固与测评都白做，这是最常见的返工原因。"
+   ],
+   "cmd": [
+    "# NetBox 部署在 ECS，本机只做台账维护"
+   ]
+  },
+  {
+   "id": "sec-03",
+   "track": "sec",
+   "t": "金砖网安赛七模块与时间分配",
+   "d": "2026-11-13",
+   "src": "BRICS2026-ST-082 样题手册",
+   "tags": [
+    "赛项",
+    "BRICS"
+   ],
+   "pts": [
+    "七模块：网络安全设备、资产梳理、流量分析、安全加固、应急响应、日志分析、渗透测试。",
+    "240 分钟里，设备配置与加固是「确定能拿」的分，先做；渗透放最后，避免卡死。",
+    "每题都要交 MD5 或指定结果，做完立刻记录，别攒到最后一起交。"
+   ],
+   "cmd": [
+    "md5sum 结果文件"
+   ]
+  },
+  {
+   "id": "sec-04",
+   "track": "sec",
+   "t": "WAF 加固的四项写实",
+   "d": "2026-11-22",
+   "src": "43 题复盘（WAF 第 3 题）",
+   "tags": [
+    "WAF",
+    "加固"
+   ],
+   "pts": [
+    "反向代理 8888 端口不改（改了业务就断）；把「仅记录」关掉；OWASP 规则集切到拦截；阈值收紧到 CRS 默认 5。",
+    "校验用 --guard 参数跑一遍，不是看界面变绿就算完。",
+    "顺序错了会把自己挡在外面：先放行管理 IP，再切拦截。"
+   ],
+   "cmd": [
+    "# 改完必须跑一次校验",
+    "waf-cli --guard"
+   ]
+  },
+  {
+   "id": "sec-05",
+   "track": "sec",
+   "t": "白名单与漏扫参数（易错点）",
+   "d": "2026-11-22",
+   "src": "43 题复盘（第 4 题）",
+   "tags": [
+    "漏扫",
+    "赛项"
+   ],
+   "pts": [
+    "白名单备注写「内网授权漏扫」，这是给审计看的，不是给工具看的。",
+    "校验后缀是 --denoise，此前误记为 guanqian，属于听音写错。",
+    "凡是听来的参数，一律回原厂文档或 --help 核一遍再写进答案。"
+   ],
+   "cmd": [
+    "漏扫工具 --help | grep -i denoise"
+   ]
+  },
+  {
+   "id": "sec-06",
+   "track": "sec",
+   "t": "sudo 最小权限的正确落点",
+   "d": "2026-11-22",
+   "src": "43 题复盘（加固第 5 题）",
+   "tags": [
+    "sudo",
+    "加固"
+   ],
+   "pts": [
+    "不要动 /etc/sudoers 主文件，写到 /etc/sudoers.d/student-ops 单独一份。",
+    "用 visudo -f 编辑，语法错会被拒绝保存，避免把自己锁在外面。",
+    "授权到具体命令而不是 ALL，这才是「最小权限」的考点。"
+   ],
+   "cmd": [
+    "sudo visudo -f /etc/sudoers.d/student-ops",
+    "student-ops ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx"
+   ]
+  },
+  {
+   "id": "sec-07",
+   "track": "sec",
+   "t": "auditd 审计规则的完整写法",
+   "d": "2026-11-22",
+   "src": "43 题复盘（加固第 6 题）",
+   "tags": [
+    "auditd",
+    "日志"
+   ],
+   "pts": [
+    "要覆盖 execve、init_module、finit_module、settimeofday、adjtimex 五类系统调用。",
+    "写完用 augenrules --load 生成并加载，再 -e 2 锁定规则，锁定后重启才能改。",
+    "查证据用 ausearch -k 关键字 或 aureport，别翻 /var/log/messages。"
+   ],
+   "cmd": [
+    "-a always,exit -F arch=b64 -S execve -k exec",
+    "-a always,exit -F arch=b64 -S init_module -S finit_module -k modules",
+    "augenrules --load",
+    "auditctl -e 2"
+   ]
+  },
+  {
+   "id": "sec-08",
+   "track": "sec",
+   "t": "日志分析的四步法",
+   "d": "2026-11",
+   "src": "赛项训练与课程",
+   "tags": [
+    "日志",
+    "应急"
+   ],
+   "pts": [
+    "先定时间窗（攻击发生在几点），再筛五元组（源/目的 IP、端口、协议），再看账号，最后看结果成功还是失败。",
+    "Web 日志重点看状态码与 UA；系统日志重点看认证失败与提权。",
+    "结论要能落到「哪台机器、哪个账号、什么时候、做了什么」，否则等于没分析。"
+   ],
+   "cmd": [
+    "grep ' 500 ' access.log | awk '{print $1,$7}' | sort | uniq -c | sort -rn | head",
+    "ausearch -m USER_LOGIN -ts today"
+   ]
+  },
+  {
+   "id": "sec-09",
+   "track": "sec",
+   "t": "流量分析常用过滤式",
+   "d": "2026-11",
+   "src": "赛项样题（流量分析模块）",
+   "tags": [
+    "Wireshark",
+    "流量"
+   ],
+   "pts": [
+    "找上传行为：http.request.method == \"POST\"；找扫描：tcp.flags.syn == 1 && tcp.flags.ack == 0。",
+    "还原文件：File → Export Objects → HTTP；还原凭据看 http.authorization 或表单字段。",
+    "先看会话统计（Statistics → Conversations）定位异常 IP，再下钻到单包，比一上来就翻包快。"
+   ],
+   "cmd": [
+    "tshark -r a.pcap -Y 'http.request.method==\"POST\"' -T fields -e ip.src -e http.host -e http.request.uri"
+   ]
+  },
+  {
+   "id": "sec-10",
+   "track": "sec",
+   "t": "渗透题的接口路径必须抓包确认",
+   "d": "2026-11-22",
+   "src": "43 题复盘遗留项",
+   "tags": [
+    "渗透",
+    "赛项"
+   ],
+   "pts": [
+    "题目给的接口路径可能不全，真实参数要从浏览器抓包或源码里拿，凭猜会一直 404。",
+    "43 题里渗透应 7 题，现场只拍到 6 题，缺的那题题面未录，属于证据缺口，复盘时要标明。",
+    "凡是「没拍到/没验证」的结论，一律标注为待确认，不写成事实。"
+   ],
+   "cmd": [
+    "# 浏览器 F12 → Network → 复制为 cURL"
+   ]
+  },
+  {
+   "id": "sec-11",
+   "track": "sec",
+   "t": "197 个渗透工具的三梯队分法",
+   "d": "2026-11-07",
+   "src": "天狐工具箱 V3.0 拆解",
+   "tags": [
+    "工具",
+    "学习路径"
+   ],
+   "pts": [
+    "第一梯队必学约 25 个：Fscan、TscanPlus、Yakit、sqlmap、nuclei、Ehole、DirSearch、GOlin 等保核查。",
+    "第二梯队了解约 15 个：WebShell 管理器、弱口令、DNSLOG、云沙箱。",
+    "第三梯队直接跳过约 157 个：破解版 CS、免杀、后渗透、翻墙类——这些与等保合规方向无关，且有法律风险。"
+   ],
+   "cmd": [
+    "# 只装第一梯队，其余留在压缩包里"
+   ]
+  },
+  {
+   "id": "sec-12",
+   "track": "sec",
+   "t": "NISP 二级：在校生才有的窗口",
+   "d": "2026-09-19",
+   "src": "安全方向路线讨论",
+   "tags": [
+    "NISP",
+    "考证"
+   ],
+   "pts": [
+    "在校生才能考，毕业即失资格，考过可换 CISP，这是时间窗口最紧的一张证。",
+    "重点背三法：网络安全法、数据安全法、个人信息保护法；技术部分比 CISSP 浅。",
+    "本学期只主攻这一张，WPS 与四级按原计划不砍。"
+   ],
+   "cmd": [
+    "# 教材 + 官方题库，先刷三法再刷技术"
+   ]
+  },
+  {
+   "id": "sec-13",
+   "track": "sec",
+   "t": "Linux 安全加固四件套",
+   "d": "2026-09-19",
+   "src": "三层学习清单",
+   "tags": [
+    "加固",
+    "Linux"
+   ],
+   "pts": [
+    "权限最小化（sudo 细则 + 关 root 远程登录）、firewalld 只开业务口、日志审计（auditd/rsyslog）、fail2ban 防爆破。",
+    "顺序有讲究：先配 fail2ban 再改 SSH 端口，否则可能把自己锁在外面。",
+    "加固完要做一次「自测登录 + 端口扫描」，确认业务没被自己挡掉。"
+   ],
+   "cmd": [
+    "sudo systemctl enable --now fail2ban",
+    "sudo ss -tlnp"
+   ]
+  },
+  {
+   "id": "sec-14",
+   "track": "sec",
+   "t": "应急响应的最小闭环",
+   "d": "2026-11",
+   "src": "赛项应急模块训练",
+   "tags": [
+    "应急",
+    "流程"
+   ],
+   "pts": [
+    "断（隔离）→ 留（取证，先镜像内存与磁盘）→ 查（账号/进程/计划任务/启动项/日志）→ 清（清除后门）→ 复（改密码、补漏洞）→ 报。",
+    "取证先做再清，顺序反了证据就没了。",
+    "写报告要能复现：时间线 + 影响范围 + 处置动作 + 加固建议。"
+   ],
+   "cmd": [
+    "ps -ef --forest",
+    "crontab -l",
+    "systemctl list-units --type=service --state=running"
+   ]
+  },
+  {
+   "id": "sec-15",
+   "track": "sec",
+   "t": "靶场/实训环境的功能清单（待建）",
+   "d": "2026-12-08",
+   "src": "本次提出的需求",
+   "tags": [
+    "实训环境",
+    "需求"
+   ],
+   "pts": [
+    "要能复现四类任务：设备配置（WAF/防火墙）、安全加固（sudo/auditd）、日志与流量分析、渗透接口调试。",
+    "前端做「模拟环境」即可承载大部分训练：假终端 + 预置回显 + 判分规则，不必真起虚拟机。",
+    "真环境留给必须真跑的部分（iptables/WAF 实机），用一台实验机按需开。"
+   ],
+   "cmd": [
+    "# 计划：先做静态靶场（题干 + 假终端 + 校验），再接真机"
+   ]
+  },
+  {
+   "id": "sec-16",
+   "track": "sec",
+   "t": "参考别人站点的边界：学结构，不搬代码",
+   "d": "2026-12-08",
+   "src": "本次需求边界",
+   "tags": [
+    "版权",
+    "工程"
+   ],
+   "pts": [
+    "看别人的页面结构、交互节奏、信息层级，属于学习；把对方的 JS/CSS 直接拷进来，属于侵权。",
+    "可行做法：读它的 DOM 结构想清「为什么这样排」，再用自己的数据与组件重写一遍。",
+    "本站所有模拟器都自己写，只借鉴公开的交互范式，不引入第三方闭源代码。"
+   ],
+   "cmd": [
+    "# 只记录交互要点，不落对方源码"
+   ]
+  },
+  {
+   "id": "sec-17",
+   "track": "sec",
+   "t": "为什么选「安全服务 + 等保合规」而不是红队",
+   "d": "2026-09-19",
+   "src": "职业路线判断",
+   "tags": [
+    "职业",
+    "判断"
+   ],
+   "pts": [
+    "合规测评岗受等保 2.0 与数据安全法驱动，岗位量增速高于纯技术岗，且对学历门槛相对友好。",
+    "红队门槛在实战经验与圈子，起步期很难靠自学补上。",
+    "本地坐标：广西的数字国信、网信类服务商常年招驻场，5–8K 起，体制内信息中心可作保底。"
+   ],
+   "cmd": [
+    "# 路线：NISP → 驻场 → 项目负责 → 区域安全负责人"
+   ]
+  },
+  {
+   "id": "sec-18",
+   "track": "sec",
+   "t": "网安题库与笔记的对应关系",
+   "d": "2026-12-08",
+   "src": "站内统计",
+   "tags": [
+    "题库映射",
+    "备考"
+   ],
+   "pts": [
+    "netbank 里网络安全 244 题，是四类里第三大类，题目多来自设备安全配置与协议细节。",
+    "笔记里的加固、日志、审计条目，正好对应这一类题的「为什么这么配」。",
+    "刷题时遇到不确定的加固项，回到本页搜命令，比重新查文档快。"
+   ],
+   "rel": "netbank"
+  },
+  {
+   "id": "plan-01",
+   "track": "plan",
+   "t": "华为 3+1：目前确定的部分",
+   "d": "2026-12-08",
+   "src": "华为人才在线记录",
+   "tags": [
+    "HCIA-AI",
+    "3+1"
+   ],
+   "pts": [
+    "三门微认证已完成（截图可查），这是「3」的实底。",
+    "「+1」的官方名称与考核方式我还没有权威原文，先不臆造，等官网/群通知核对后再补。",
+    "在没确认前，按「综合实践 + 云赛道实操」两条线准备，不会白做。"
+   ],
+   "cmd": [
+    "# 待核：3+1 的 +1 具体指综合考试还是项目实践"
+   ]
+  },
+  {
+   "id": "plan-02",
+   "track": "plan",
+   "t": "云赛道最短闭环：ECS 上把站跑起来",
+   "d": "2026-12-08",
+   "src": "云赛道备考",
+   "tags": [
+    "云赛道",
+    "实操"
+   ],
+   "pts": [
+    "一条完整链：买 ECS → 安全组放行 → LAMP → WordPress → 域名/HTTPS，这一套走通，云赛道一半的实操题都有底。",
+    "每一步都留截图与命令，最后能拼成一份实验报告。",
+    "题库对应：cloudprov 459 题里 FusionCompute/FusionAccess 是重点。"
+   ],
+   "cmd": [
+    "ssh root@EIP",
+    "yum install -y httpd php php-fpm php-mysql mysql"
+   ],
+   "rel": "cloudprov"
+  },
+  {
+   "id": "plan-03",
+   "track": "plan",
+   "t": "HCIA-AI 四库的复习顺序",
+   "d": "2026-12-08",
+   "src": "站内题库结构",
+   "tags": [
+    "HCIA-AI",
+    "题库"
+   ],
+   "pts": [
+    "顺序建议：hcia 334（基础概念）→ rag 66 → chain 82 → agent 62，前三库是后一库的前提。",
+    "四库解析都已逐题写完，带可信度，可直接看「为什么错」。",
+    "做题用极简档先过一遍，错题再切解析档。"
+   ],
+   "cmd": [
+    "# 极简档：只判对错；解析档：看理由与可信度"
+   ],
+   "rel": "hcia"
+  },
+  {
+   "id": "plan-04",
+   "track": "plan",
+   "t": "八周节奏（可改，不硬排）",
+   "d": "2026-12-08",
+   "src": "备考排期建议",
+   "tags": [
+    "节奏"
+   ],
+   "pts": [
+    "每周两次云实验（各 90 分钟）、一次题库专项（100 题）、一次复盘（写进本页）。",
+    "实验优先做「能出成品」的：能截图的站、能测速的服务、能导出的表。",
+    "遇到赛事冲突就顺延，不硬闯——按水的原则，条件变了就拐弯。"
+   ],
+   "cmd": [
+    "# 每周产出：1 条笔记 + 1 张截图 + 1 份实验记录"
+   ]
+  },
+  {
+   "id": "plan-05",
+   "track": "plan",
+   "t": "省初赛/省复赛样卷的解析状态",
+   "d": "2026-12-08",
+   "src": "题库补解析工程",
+   "tags": [
+    "样卷",
+    "解析"
+   ],
+   "pts": [
+    "省初赛 60 题（平台判分 57/60）已全量解析，含可信度分档。",
+    "省复赛错题 9 道已离线复核，答案与官方口径对齐。",
+    "全站 3060 题解析满覆盖，缺解析的库为 0。"
+   ],
+   "cmd": [
+    "# 站内检索：按套 → 省赛题库"
+   ],
+   "rel": "cloudexam"
+  },
+  {
+   "id": "plan-06",
+   "track": "plan",
+   "t": "下一步要补的三块",
+   "d": "2026-12-08",
+   "src": "本轮盘点",
+   "tags": [
+    "待办"
+   ],
+   "pts": [
+    "思维导图导出 PDF、按知识点出专项卷（站内已有脑图，导出还没做）。",
+    "实训环境模拟器（假终端 + 判分），先从 WAF 加固与 sudo/auditd 两题做起。",
+    "笔记接入全站检索（现在只在学习记录区内搜）。"
+   ],
+   "cmd": [
+    "# 按优先级：模拟器 > 专项卷 > 全站检索"
+   ]
+  },
+  {
+   "id": "inbox-01",
+   "track": "inbox",
+   "t": "微信里的网安资料（待导出）",
+   "d": "2026-12-08",
+   "src": "你本轮交代",
+   "tags": [
+    "微信",
+    "待整理"
+   ],
+   "pts": [
+    "需要你把聊天记录或文件导出/转发过来，我按「设备配置 / 加固 / 日志 / 渗透」四类归到网络安全这一栏。",
+    "如果是群里的图片或语音，直接转发给对话即可，我逐条转文字再归类。",
+    "整理完会在本页生成对应条目，并标注来源（哪个群、哪一天）。"
+   ],
+   "cmd": [
+    "# 待你提供：聊天记录导出 / 文件转发"
+   ]
+  },
+  {
+   "id": "inbox-02",
+   "track": "inbox",
+   "t": "网盘里的资料（待给入口）",
+   "d": "2026-12-08",
+   "src": "你本轮交代",
+   "tags": [
+    "网盘",
+    "待整理"
+   ],
+   "pts": [
+    "给我分享链接（带提取码）或直接上传，我先做目录盘点，再按课程/赛项/工具分类。",
+    "大文件（镜像、录屏）只登记不下载，避免占空间；文档类才做文字化。",
+    "盘里如果有往届真题，优先转成题库格式进站。"
+   ],
+   "cmd": [
+    "# 待你提供：分享链接 + 提取码"
+   ]
+  },
+  {
+   "id": "inbox-03",
+   "track": "inbox",
+   "t": "网安实训环境的范围（待确认）",
+   "d": "2026-12-08",
+   "src": "你本轮交代",
+   "tags": [
+    "实训环境",
+    "待确认"
+   ],
+   "pts": [
+    "要确认覆盖哪几类：WAF 配置、系统加固、日志分析、流量分析、渗透接口，还是全都要。",
+    "确认后我先做「假终端 + 判分」的静态版，能在手机上练；需要真机的部分单独开实验机。",
+    "这套东西独立于题库站，先做成站点里的一个模块。"
+   ],
+   "cmd": [
+    "# 待你确认：模块范围与是否要判分"
+   ]
+  },
+  {
+   "id": "inbox-04",
+   "track": "inbox",
+   "t": "华为 3+1 的官方口径（待核）",
+   "d": "2026-12-08",
+   "src": "备考计划缺口",
+   "tags": [
+    "HCIA-AI",
+    "待核"
+   ],
+   "pts": [
+    "需要官网课程页或群里通知原文，确认「+1」是综合考试、项目实践还是答辩。",
+    "拿到原文我再改备考计划，现在这一栏只是占位，不当作结论。",
+    "顺带核对微认证的有效期与换证规则。"
+   ],
+   "cmd": [
+    "# 待你提供：官网链接或通知截图"
+   ]
+  },
+  {
+   "id": "inbox-05",
+   "track": "inbox",
+   "t": "思科侧的材料（目前只有对照）",
+   "d": "2026-12-08",
+   "src": "本轮盘点",
+   "tags": [
+    "思科",
+    "待补"
+   ],
+   "pts": [
+    "现在思科部分只有命令方言与逐条对照，没有你自己的 Packet Tracer/GNS3 实验记录。",
+    "如果课程里有思科实验，把拓扑与配置贴过来，我按华为那套结构给你建档。",
+    "没有也不影响，对照表已经够应付「换设备就懵」的问题。"
+   ],
+   "cmd": [
+    "# 待你提供：思科实验拓扑/配置"
+   ]
+  },
+  {
+   "id": "inbox-06",
+   "track": "inbox",
+   "t": "专项卷与脑图导出还没做",
+   "d": "2026-12-08",
+   "src": "功能缺口",
+   "tags": [
+    "待做",
+    "功能"
+   ],
+   "pts": [
+    "笔记已接进全站检索（检索框范围选「学习记录」即可搜命令与条目）。",
+    "还没有按知识点自动组专项卷：选定一个 topic 直接生成 20 题一份的卷子。",
+    "知识脑图只能在页面里看，导出 PDF/PNG 还没做。"
+   ],
+   "cmd": [
+    "# 待做：按 topic 出卷 + 脑图导出"
+   ]
+  }
+ ]
+}
