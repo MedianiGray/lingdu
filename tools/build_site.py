@@ -36,6 +36,20 @@ if os.path.exists(fin_path):
           sum(len(s.get("quiz", [])) for s in payload["final"].get("subjects", [])), "道自测题")
 
 cloud_path = os.path.join(ROOT, "data", "cloud-space.json")
+# 赛项大纲：云库《华为ICT大赛考试大纲》拆出的 93 个知识点
+syl_path = os.path.join(ROOT, "data", "syllabus-ict.json")
+if os.path.exists(syl_path):
+    payload["syllabus"] = {"exams": [dict(key="ict", **json.load(open(syl_path, encoding="utf-8")))]}
+    ai_path = os.path.join(ROOT, "data", "syllabus-aisec.json")
+    if os.path.exists(ai_path):
+        payload["syllabus"]["exams"].append(dict(key="aisec", **json.load(open(ai_path, encoding="utf-8"))))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("syllabus:", [(e["key"], e["meta"]["total"]) for e in payload["syllabus"]["exams"]])
+audit_path = os.path.join(ROOT, "data", "wps", "exam-audit.json")
+if os.path.exists(audit_path):
+    payload["examAudit"] = json.load(open(audit_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("examAudit:", payload["examAudit"]["meta"]["count"], "份")
 if os.path.exists(cloud_path):
     payload["cloud"] = json.load(open(cloud_path, encoding="utf-8"))
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
