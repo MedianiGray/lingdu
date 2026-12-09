@@ -5456,7 +5456,7 @@
     var hits = bodyHits(q);
     var cnt = document.getElementById("wpsCount");
     if (!hits.length) {
-      list.innerHTML = '<div class="rnone">82 份正文里没有这个关键词。</div>';
+      list.innerHTML = '<div class="rnone">' + Object.keys(WPS_DOC).length + " 份正文里没有这个关键词。</div>";
     } else {
       list.innerHTML = hits.slice(0, 40).map(function (h) {
         return '<div class="wps-row bodyhit"><div class="wps-ico">TXT</div>' +
@@ -5469,6 +5469,64 @@
     }
     if (cnt) cnt.textContent = "正文命中 " + hits.length + " 份文件" +
       (hits.length > 40 ? "，显示前 40 份" : "");
+  }
+
+  function renderWps2() {
+    var host = document.getElementById("wps2");
+    if (!host || !DATA.wps2) return;
+    var C = DATA.wps2, sets = C.sets || [], extra = C.extra || [];
+    var read = 0, all = 0;
+    sets.forEach(function (s) {
+      (s.files || []).forEach(function (f) {
+        all++;
+        var d = WPS_DOC[f.id];
+        if (d && d.ok) read++;
+      });
+    });
+    function docBtn(id, label) {
+      var d = WPS_DOC[id];
+      if (d && d.ok) return '<button data-doc="' + escR(id) + '">' + (label || "读全文") + "</button>";
+      return '<span class="noread" title="这份抽不出文字（扫描件或纯图片）">无正文</span>';
+    }
+    function cloudA(id, label) {
+      return '<a href="' + escR(C.root.replace(/545141162822$/, id)) + '" target="_blank" rel="noopener noreferrer">' + escR(label) + " ↗</a>";
+    }
+    var h = '<div class="wps2-h"><h3>计算机二级 WPS · 上机 16 套</h3>' +
+      '<span class="tag">二级</span>' +
+      '<span class="meta">' + sets.length + " 套 · 参考答案 " + all + " 份 · 站内可读 " + read + " 份</span></div>" +
+      '<p class="wps2-note">' + escR(C.note) + "</p>";
+    h += '<div class="wps2-x">' + extra.map(function (f) {
+      var d = WPS_DOC[f.id];
+      return '<div class="w2row"><span class="nm" title="' + escR(f.n) + '">' + escR(f.n) + "</span>" +
+        (d && d.ok ? '<button data-doc="' + escR(f.id) + '">' + (d.chars >= 1000 ? Math.round(d.chars / 1000) + "k字" : d.chars + "字") + "</button>" : docBtn(f.id)) +
+        "</div>";
+    }).join("") + "</div>";
+    var U = C.units;
+    if (U && U.units && U.units.length) {
+      h += '<div class="w2unit"><div class="w2unit-h">考点手册按单元读 <span>' + U.total + " 字 · " +
+        U.units.length + ' 节</span></div><div class="w2unit-x">' +
+        U.units.map(function (u) {
+          return '<button data-doc="' + escR(U.doc) + '" data-q="' + escR(u.title.slice(0, 12)) + '">' +
+            escR(u.title) + "</button>";
+        }).join("") + "</div></div>";
+    }
+    h += '<div class="wps2-grid">' + sets.map(function (s) {
+      var rows = (s.files || []).map(function (f) {
+        var ext = (f.n.split(".").pop() || "").toLowerCase();
+        var ico = ext === "xlsx" ? "XLS" : ext === "pdf" ? "PDF" : ext === "pptx" || ext === "ppsx" ? "PPT" : "DOC";
+        return '<div class="f"><i>' + ico + "</i><span title=\"" + escR(f.n) + "\">" + escR(f.n) + "</span>" + docBtn(f.id) + "</div>";
+      }).join("");
+      return '<div class="w2set"><div class="no">SET ' + String(s.no).padStart(2, "0") + "</div>" +
+        '<div class="ttl">第 ' + s.no + " 套</div>" + rows +
+        '<div class="dirs">' + cloudA(s.raw, "原始素材") + cloudA(s.work, "作答文件") + cloudA(s.ans, "参考答案夹") + "</div></div>";
+    }).join("") + "</div>";
+    host.innerHTML = h;
+    host.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-doc]");
+      if (!b) return;
+      e.preventDefault();
+      openDoc(b.getAttribute("data-doc"), b.getAttribute("data-q") || "");
+    });
   }
 
   function renderWpsSum() {
@@ -5522,6 +5580,7 @@
   (function initWps() {
     var host = document.getElementById("wpsList");
     if (!host) return;
+    renderWps2();
     renderWpsSum();
     renderWps();
     if (DATA.wps && DATA.wps.stats) {

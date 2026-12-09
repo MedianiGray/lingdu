@@ -1268,6 +1268,39 @@
   .wps-act:hover{text-decoration:underline}
   .wps-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
   .wps-foot span{font-size:12px;color:var(--mute);font-family:var(--mono)}
+  /* WPS 二级：16 套上机 + 系统资料 */
+  .wps2{margin:6px 0 22px}
+  .wps2-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  .wps2-h h3{margin:0;font-size:16.5px;letter-spacing:-.01em}
+  .wps2-h .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#fff;background:var(--brand);border-radius:4px;padding:2px 6px}
+  .wps2-h .meta{font-size:12px;color:var(--mute);font-family:var(--mono)}
+  .wps2-note{font-size:12.5px;color:var(--sub);line-height:1.9;margin:0 0 12px}
+  .wps2-x{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-bottom:20px}
+  .w2row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;
+    padding:8px 11px;background:#fff;font-size:12.5px}
+  .w2row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .w2row button,.w2row a{flex:0 0 auto;border:0;background:none;color:var(--brand);font-size:12px;
+    cursor:pointer;text-decoration:none;font-family:var(--sans);padding:0}
+  .w2row .noread{color:var(--mute)}
+  .wps2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:10px}
+  .w2set{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--card)}
+  .w2set .no{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.06em}
+  .w2set .ttl{font-size:13.5px;font-weight:600;margin:2px 0 7px}
+  .w2set .f{display:flex;align-items:center;gap:7px;font-size:12.2px;line-height:1.7;color:var(--sub)}
+  .w2set .f i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--mute);flex:0 0 34px}
+  .w2set .f span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .w2set .f button,.w2set .f a{border:0;background:none;color:var(--brand);font-size:12px;cursor:pointer;
+    padding:0;font-family:var(--sans);flex:0 0 auto;text-decoration:none}
+  .w2set .f .noread{color:var(--mute)}
+  .w2set .dirs{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);display:flex;gap:12px;flex-wrap:wrap}
+  .w2set .dirs a{font-size:11.8px;color:var(--brand);text-decoration:none;font-family:var(--sans)}
+  .w2unit{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fbfcfb;margin-bottom:22px}
+  .w2unit-h{font-size:13.5px;font-weight:600;margin-bottom:9px}
+  .w2unit-h span{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400;margin-left:8px}
+  .w2unit-x{display:flex;flex-wrap:wrap;gap:7px}
+  .w2unit-x button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;
+    font-size:12.2px;color:var(--sub);cursor:pointer;font-family:var(--sans)}
+  .w2unit-x button:hover{border-color:var(--brand);color:var(--brand)}
   @media (max-width:680px){
     .wps-row{padding:10px 0;gap:9px}
     .wps-name{font-size:13.5px}
@@ -1814,9 +1847,10 @@
           <span class="no">WPS / 云库学习资料</span>
           <h2>云库里的学习资料，也进同一个搜索框</h2>
         </div>
-        <div class="note">只收【专业学习资料】这一棵：<span id="wpsBrief">目录 113 · 文件 239</span>。刻意没收的目录：<b>练习WPS</b>（WPS 上机练习）、三下乡、班务/名单/作业提交/私人文件夹——按“练习素材不是资料”处理，要收说一声就放回来。</div>
+        <div class="note">收【专业学习资料】整棵，含 <b>练习WPS</b>（计算机二级 WPS 上机 16 套）：<span id="wpsBrief">目录 244 · 文件 923</span>。正文已抽成站内文本的，直接点「读全文」；还没抽的，云库原件仍在。</div>
       </div>
       <div class="wps-sum" id="wpsSum"></div>
+      <div class="wps2" id="wps2"></div>
       <div class="note" style="margin:2px 0 10px">目录树是摆放习惯，主题层是“拿来干什么”：同一件事的资料不管散在哪一层都归到一起。先按主题收窄，再按类型或关键词找。</div>
       <div class="rchips wps-topics" id="wpsTopics"></div>
       <div class="wps-bar">

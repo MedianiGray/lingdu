@@ -26,3 +26,8 @@ data/wps/raw-nodes.jsonl
 data/wps/files/
 data/wps/signed.json
 data/wps/extract.log
+
+# 浏览器回传的中间数据与本地收件服务日志，不进仓库
+data/_inbox/
+data/bridge.log
+data/bridge.err

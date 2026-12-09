@@ -284,6 +284,18 @@ if os.path.exists(wps_path):
     st = payload["wps"]["stats"]
     print("wps:", st["dirs"], "目录 /", st["files"], "文件")
 
+# WPS 二级上机 16 套（云库 练习WPS 那一支，参考答案正文已抽成本地文本）
+w2_path = os.path.join(ROOT, "data", "wps2", "catalog.json")
+if os.path.exists(w2_path):
+    payload["wps2"] = json.load(open(w2_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("wps2:", payload["wps2"]["stats"]["sets"], "套 /", payload["wps2"]["stats"]["files"], "份参考答案")
+u2_path = os.path.join(ROOT, "data", "wps2", "units.json")
+if os.path.exists(u2_path) and "wps2" in payload:
+    payload["wps2"]["units"] = json.load(open(u2_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("wps2 units:", len(payload["wps2"]["units"]["units"]), "个")
+
 # 云库正文层：文件已抽成本地纯文本，站内直接读、直接搜，不再只是外链
 wt_idx = os.path.join(ROOT, "data", "wps", "text-index.json")
 wt_dir = os.path.join(ROOT, "data", "wps", "text")
@@ -306,7 +318,10 @@ if os.path.exists(wt_idx):
         j = json.load(open(os.path.join(wt_dir, fn), encoding="utf-8"))
         json.dump(j, open(os.path.join(wt_out, fn), "w", encoding="utf-8"),
                   ensure_ascii=False, separators=(",", ":"))
-        allmap[str(j["id"])] = {"n": j["n"], "p": j.get("p", ""), "text": j.get("text", "")}
+        # 搜正文只带前 8 万字：表格答案类的数据量能到几百万字，整份塞进 all.json 会拖垮首屏
+        t = j.get("text", "")
+        allmap[str(j["id"])] = {"n": j["n"], "p": j.get("p", ""), "text": t[:80000],
+                               "chars": j.get("chars", len(t)), "trunc": len(t) > 80000}
     json.dump(allmap, open(os.path.join(wt_out, "all.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     print("wpsText:", len(slim), "份（抽到字", sum(1 for r in slim if r["ok"]), "份 /",
