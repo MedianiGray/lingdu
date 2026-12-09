@@ -15,6 +15,23 @@ if "</script" in app:
     raise SystemExit("app.js 含有 </script，不能内联")
 payload = json.loads(data)  # 校验
 
+# 期末冲刺：三门课的考点清单与自测题（data/final.json）
+fin_path = os.path.join(ROOT, "data", "final.json")
+if os.path.exists(fin_path):
+    payload["final"] = json.load(open(fin_path, encoding="utf-8"))
+    # 自测题另存一份：data/final-quiz.json 按科目 key 覆盖 quiz，题目单独维护不动考点
+    fq_path = os.path.join(ROOT, "data", "final-quiz.json")
+    if os.path.exists(fq_path):
+        fq = json.load(open(fq_path, encoding="utf-8"))
+        for s in payload["final"].get("subjects", []):
+            qs = fq.get(s.get("key"))
+            if qs:
+                s["quiz"] = qs
+        print("finalquiz:", {s["key"]: len(s.get("quiz", [])) for s in payload["final"]["subjects"]})
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("final:", len(payload["final"].get("subjects", [])), "科",
+          sum(len(s.get("quiz", [])) for s in payload["final"].get("subjects", [])), "道自测题")
+
 cloud_path = os.path.join(ROOT, "data", "cloud-space.json")
 if os.path.exists(cloud_path):
     payload["cloud"] = json.load(open(cloud_path, encoding="utf-8"))

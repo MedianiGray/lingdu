@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>题库工坊 · Tiku Hub</title>
-<meta name="description" content="华为 ICT 大赛备赛资源平台，四例分开摆：第一例 HCIA-AI 与三套微认证子库共 544 题，第二例云赛道 509 题（公开练习卷 50 + 省赛题库 459 含填空），第三例基础软件赛道 145 题，第四例网络赛道 1508 题；另含官方链接、实验手册与文档资源。题目与答案同源于公开页面，解析本机生成，单文件静态页、无追踪、无第三方脚本。">
+<title>灵度工坊 · 题库与期末</title>
+<meta name="description" content="灵度工坊：以题库为主驾的学习平台。五例共 3060 题（HCIA-AI、云赛道、基础软件、网络赛道、我的上传），按题型抽卷、答完自动切题、答案以原始文档为准；另有期末冲刺（Linux / Python / 华为路由与交换）、本机虚练台、资料库与记录。单文件静态页、无追踪、无第三方脚本。">
 <meta name="theme-color" content="#0E5A46">
 <link rel="canonical" href="https://medianigray.github.io/tiku-hub/">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="题库工坊">
+<meta name="apple-mobile-web-app-title" content="灵度工坊">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="题库工坊 · Tiku Hub">
-<meta property="og:description" content="华为 ICT 大赛备赛资源平台：四例题库共 2706 题（HCIA-AI、云赛道、基础软件、网络赛道），另含官方链接、实验手册与文档，按红绿分区背题，答案同源、解析本机生成。">
+<meta property="og:title" content="灵度工坊 · 题库与期末">
+<meta property="og:description" content="灵度工坊：以题库为主驾的学习平台，五例 3060 题；期末冲刺覆盖 Linux、Python、华为路由与交换；另有本机虚练台、资料库与记录，单文件静态页。">
 <meta property="og:url" content="https://medianigray.github.io/tiku-hub/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"题库工坊 · Tiku Hub","url":"https://medianigray.github.io/tiku-hub/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/tiku-hub/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
 <style>
   :root{
     --bg:#F7F7F4; --card:#FFFFFF; --ink:#15191C; --sub:#5C645E; --mute:#8A928B;
@@ -1408,7 +1408,46 @@
     .mnav a{flex:0 0 auto;font-size:12.5px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:4px 12px;background:var(--bg)}
     .mnav a:first-child{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
   }
-  .platgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  /* ---------- 期末冲刺 ---------- */
+  .fintabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .fintabs button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-size:13px;color:var(--sub);cursor:pointer;display:flex;flex-direction:column;gap:1px;text-align:left;line-height:1.4}
+  .fintabs button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--ink)}
+  .fintabs button small{font-size:11px;color:var(--mute)}
+  .fintabs button.on small{color:var(--brand)}
+  .finhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:12.5px;color:var(--sub)}
+  .finhead b{font-family:var(--mono);color:var(--ink)}
+  .finhead .fh-sub{color:var(--mute);font-size:12px}
+  .finops{margin-left:auto;display:flex;gap:8px}
+  .finops button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:12px;color:var(--mute);cursor:pointer;font-family:inherit}
+  .finops button:hover{border-color:var(--brand);color:var(--brand)}
+  .finbar{flex:1;min-width:160px;height:6px;background:var(--line-2);border-radius:4px;overflow:hidden}
+  .finbar i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s}
+  .fingrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+  @media (max-width:900px){.fingrid{grid-template-columns:1fr}}
+  .finch{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 8px;margin-bottom:12px}
+  .finch h4{margin:0 0 8px;font-size:14px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .finch h4 span{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400}
+  .finpt{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line-2);font-size:13px;color:var(--sub);line-height:1.65;cursor:pointer}
+  .finpt:hover{color:var(--ink)}
+  .finpt .fp-box{flex:0 0 auto;width:15px;height:15px;border:1px solid var(--line);border-radius:4px;margin-top:3px;font-size:10px;line-height:13px;text-align:center;color:transparent;background:#fff}
+  .finpt.on .fp-box{background:var(--brand);border-color:var(--brand);color:#fff}
+  .finpt.on{color:var(--mute)}
+  .finpt.on .fp-t{text-decoration:line-through;text-decoration-color:var(--line)}
+  .finq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .finq .fq-t{font-size:13.5px;color:var(--ink);line-height:1.7;margin-bottom:10px}
+  .finq .fq-t i{font-family:var(--mono);font-size:11px;color:var(--mute);font-style:normal;margin-right:6px}
+  .fq-opts{display:flex;flex-direction:column;gap:7px}
+  .fq-opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 11px;font-size:13px;color:var(--sub);cursor:pointer;text-align:left;line-height:1.6}
+  .fq-opt:hover{border-color:var(--brand)}
+  .fq-opt .ol{font-family:var(--mono);font-size:11px;color:var(--mute);flex:0 0 auto;margin-top:2px}
+  .fq-opt.ok{border-color:var(--brand);background:var(--brand-soft);color:var(--ink)}
+  .fq-opt.bad{border-color:#D8A7A0;background:#FBF1EF;color:#8C3A2E}
+  .fq-why{margin-top:9px;font-size:12.5px;color:var(--sub);background:var(--bg);border-left:2px solid var(--brand);padding:7px 10px;border-radius:0 6px 6px 0;line-height:1.7;display:none}
+  .fq-why.on{display:block}
+  .finlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .finlinks a{font-size:12.5px;color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:5px 11px;background:#fff}
+  .finlinks a:hover{border-color:var(--brand)}
+  .platgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}
   .modcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;position:relative;transition:border-color .15s,box-shadow .15s}
   .modcard:hover{border-color:var(--brand);box-shadow:0 6px 20px rgba(14,90,70,.07)}
   .modcard.main{border-color:var(--brand);background:linear-gradient(180deg,#FBFDFB,#FFFFFF)}
@@ -1422,8 +1461,7 @@
   .modcard .mc-num b{color:var(--ink);font-size:20px;font-weight:700;margin-right:4px}
   .modcard .mc-go{margin-top:auto;font-size:12.5px;color:var(--brand);text-decoration:none;border-top:1px solid var(--line-2);padding-top:9px;display:flex;justify-content:space-between;align-items:center}
   .modcard .mc-go:hover{text-decoration:underline}
-  @media (max-width:980px){.platgrid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:560px){.platgrid{grid-template-columns:1fr}}
+  @media (max-width:660px){.platgrid{grid-template-columns:1fr}}
 
   /* ---------- 虚练台 ---------- */
   .labwrap{display:grid;grid-template-columns:286px minmax(0,1fr);gap:14px;align-items:start}
@@ -1472,9 +1510,10 @@
 
 <header class="hd">
   <div class="wrap hd-in">
-    <a class="brand" href="#top"><span class="mark">题</span><span>题库工坊</span><small>TIKU HUB</small></a>
+    <a class="brand" href="#top"><span class="mark">灵</span><span>灵度工坊</span><small>LINGDU</small></a>
     <nav class="nav">
       <a href="#plat">平台</a>
+      <a href="#final">期末</a>
       <a href="#bank">题库</a>
       <a href="#lab">虚练台</a>
       <a href="#resources">资料库</a>
@@ -1491,6 +1530,7 @@
   </div>
   <div class="mnav" id="mnav">
     <a href="#plat">平台</a>
+    <a href="#final">期末</a>
     <a href="#bank">题库</a>
     <a href="#lab">虚练台</a>
     <a href="#resources">资料库</a>
@@ -1507,11 +1547,11 @@
       <div>
         <span class="ver" id="verLine">四例：第一例 HCIA-AI · 第二例 云赛道 · 第三例 基础软件 · 第四例 网络赛道</span>
         <h1>把题收进来，<br>用眼睛记住它。</h1>
-        <p>这是一个平台。题库是它的第一个模块，也是主驾；资料库、学习记录、虚练台先当副驾——没做起来的也留最小可用入口，不拿装饰凑数。</p>
+        <p>灵度工坊。题库是主驾，也是第 1 卖点；资料库、记录、虚练台是副驾。这学期先把期末保住——Linux、Python、华为路由与交换三科，考点与自测已经摆上桌。</p>
         <p class="byline">覃祖悦（MedianiGray）维护 · 最近更新 <span class="mono">__BUILD_DATE__</span> · <a href="https://github.com/MedianiGray/tiku-hub" target="_blank" rel="noopener">采集与修复记录在仓库</a></p>
       </div>
       <ul class="meta">
-        <li><span>平台模块</span><b>4 · 题库为主驾</b></li>
+        <li><span>平台模块</span><b>5 · 题库为主驾</b></li>
         <li><span>第一例 · HCIA-AI</span><b id="mCaseA">4 库 · 544 题</b></li>
         <li><span>第二例 · 云赛道</span><b id="mCaseB">1 库 · 50 题 · 考场占位 1</b></li>
         <li><span>第三例 · 基础软件</span><b id="mCaseC">0 库</b></li>
@@ -1529,11 +1569,25 @@
       <div class="sec-h">
         <div>
           <span class="no">00 / PLATFORM</span>
-          <h2>一个平台，四块：题库是主驾，其余先当副驾</h2>
+          <h2>一个平台：期末先保三科，题库当主驾</h2>
         </div>
-        <div class="note">名字还没定：主模块做实，副模块先留最小可用入口。</div>
+        <div class="note">名字定了叫灵度工坊；主模块做实，副模块先留最小可用入口。</div>
       </div>
       <div class="platgrid" id="platGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="final">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <span class="no">01 / FINAL · 期末冲刺</span>
+          <h2>先把要考的拿下：Linux、Python、华为路由与交换</h2>
+        </div>
+        <div class="note">考点按通用大纲整理，不是老师划的重点；自测题是自拟练习，不是期末原题。</div>
+      </div>
+      <div class="fintabs" id="finTabs"></div>
+      <div class="finbody" id="finBody"></div>
     </div>
   </section>
 
@@ -2328,7 +2382,7 @@
 
 <footer>
   <div class="wrap">
-    <span>MIT · 2026 覃祖悦 · 题库工坊 Tiku Hub</span>
+    <span>MIT · 2026 覃祖悦 · 灵度工坊</span>
     <span>静态页面 · 无追踪 · 无第三方脚本</span>
   </div>
 </footer>

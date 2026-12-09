@@ -26,8 +26,21 @@ window.__BOOT_PLATFORM = function (ctx) {
     var wpsN = (DATA.wps && DATA.wps.items) ? DATA.wps.items.length : 0;
     var noteN = (DATA.notes && DATA.notes.items) ? DATA.notes.items.length : 0;
     var labN = LAB_TASKS.length, labDone = labDoneCount();
+    var finSub = (DATA.final && DATA.final.subjects) || [];
+    var finPts = 0, finQ = 0, finGot = 0, finRight = 0;
+    finSub.forEach(function (s) {
+      var st = finOf(s.key);
+      finPts += finPtsTotal(s);
+      finGot += finPtsDone(s, st);
+      finQ += (s.quiz || []).length;
+      finRight += finQuizDone(s, st).right;
+    });
 
     var mods = [
+      { cls: "build", name: "期末冲刺", tag: "当前优先",
+        desc: "Linux、Python、华为路由与交换三科：章节考点一条条勾掌握，配自拟自测题查漏，串到对应题库接着练。",
+        num: finSub.length, unit: "科 · 考点 " + finGot + "/" + finPts + " · 自测 " + finRight + "/" + finQ,
+        go: "#final", goT: "开始复习" },
       { cls: "main", name: "题库", tag: "主驾 · 第 1 卖点",
         desc: "五例按赛道分好，再按题型抽成卷；答完自动切下一题，答案以原始文档为准，存异的题单独标出来。",
         num: qn, unit: "题", go: "#bank", goT: "进题库" },
@@ -566,9 +579,168 @@ window.__BOOT_PLATFORM = function (ctx) {
     });
   }
 
+  /* ---------------- 期末冲刺：三科考点 + 自测 ---------------- */
+  var FIN_KEY = "ld.final.v1";
+  var FIN = (DATA.final && DATA.final.subjects) || [];
+  var FIN_CUR = 0;
+
+  function finAll() {
+    try { return JSON.parse(localStorage.getItem(FIN_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function finOf(key) {
+    var all = finAll(), o = all[key];
+    if (!o || typeof o !== "object") o = {};
+    if (!o.p) o.p = {};
+    if (!o.q) o.q = {};
+    return o;
+  }
+  function finPut(key, obj) {
+    var all = finAll();
+    all[key] = obj;
+    try { localStorage.setItem(FIN_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function finPtsTotal(s) {
+    var n = 0;
+    (s.chapters || []).forEach(function (c) { n += (c.p || []).length; });
+    return n;
+  }
+  function finPtsDone(s, st) {
+    var n = 0;
+    (s.chapters || []).forEach(function (c) {
+      (c.p || []).forEach(function (_, i) { if (st.p[c.t + "#" + i]) n++; });
+    });
+    return n;
+  }
+  function finQuizDone(s, st) {
+    var right = 0;
+    (s.quiz || []).forEach(function (q, i) {
+      var v = st.q[i];
+      if (typeof v === "number" && v === q.a) right++;
+    });
+    return { right: right };
+  }
+
+  function renderFinTabs() {
+    var host = document.getElementById("finTabs");
+    if (!host) return;
+    host.innerHTML = FIN.map(function (s, i) {
+      var st = finOf(s.key), q = finQuizDone(s, st);
+      return '<button data-fin="' + i + '" class="' + (i === FIN_CUR ? "on" : "") + '">' +
+        esc(s.name) + "<small>考点 " + finPtsDone(s, st) + "/" + finPtsTotal(s) +
+        " · 自测 " + q.right + "/" + (s.quiz || []).length + "</small></button>";
+    }).join("");
+    if (!host._bound) {
+      host._bound = true;
+      host.addEventListener("click", function (e) {
+        var b = e.target.closest ? e.target.closest("[data-fin]") : null;
+        if (!b) return;
+        FIN_CUR = parseInt(b.getAttribute("data-fin"), 10) || 0;
+        renderFinTabs(); renderFinBody();
+      });
+    }
+  }
+
+  function renderFinBody() {
+    var host = document.getElementById("finBody");
+    if (!host) return;
+    var s = FIN[FIN_CUR];
+    if (!s) { host.innerHTML = ""; return; }
+    var st = finOf(s.key);
+    var tot = finPtsTotal(s), done = finPtsDone(s, st), qz = finQuizDone(s, st);
+    var pct = tot ? Math.round(done / tot * 100) : 0;
+
+    var head = '<div class="finhead"><span class="fh-sub">' + esc(s.sub || "") + "</span>" +
+      "<span>掌握考点 <b>" + done + "</b>/" + tot + "</span>" +
+      '<span class="finbar"><i style="width:' + pct + '%"></i></span>' +
+      "<span>自测答对 <b>" + qz.right + "</b>/" + (s.quiz || []).length + "</span>" +
+      '<span class="finops"><button data-freset="q">重做自测</button><button data-freset="all">清空本科</button></span></div>';
+
+    var left = (s.chapters || []).map(function (c) {
+      var ps = (c.p || []).map(function (p, i) {
+        var k = c.t + "#" + i, on = !!st.p[k];
+        return '<div class="finpt' + (on ? " on" : "") + '" data-fk="' + esc(k) + '"><span class="fp-box">✓</span><span class="fp-t">' + esc(p) + "</span></div>";
+      }).join("");
+      return '<div class="finch"><h4>' + esc(c.t) + "<span>" + (c.p || []).length + " 条</span></h4>" + ps + "</div>";
+    }).join("");
+
+    var right = (s.quiz || []).map(function (q, qi) {
+      var picked = st.q[qi];
+      var opts = (q.o || []).map(function (o, oi) {
+        var cls = "fq-opt";
+        if (typeof picked === "number") {
+          if (oi === q.a) cls += " ok";
+          else if (oi === picked) cls += " bad";
+        }
+        return '<button class="' + cls + '" data-fqi="' + qi + '" data-fqo="' + oi + '">' +
+          '<span class="ol">' + String.fromCharCode(65 + oi) + "</span><span>" + esc(o) + "</span></button>";
+      }).join("");
+      var why = typeof picked === "number"
+        ? '<div class="fq-why on">' + (picked === q.a ? "<b>对。</b>" : "<b>错。</b>") + esc(q.why || "") + "</div>"
+        : '<div class="fq-why"></div>';
+      return '<div class="finq"><div class="fq-t"><i>' + (qi + 1 < 10 ? "0" : "") + (qi + 1) + "</i>" + esc(q.q) + "</div>" +
+        '<div class="fq-opts">' + opts + "</div>" + why + "</div>";
+    }).join("");
+
+    var links = (s.links || []).map(function (l) {
+      return '<a href="' + esc(l.href) + '">' + esc(l.t) + " →</a>";
+    }).join("");
+
+    host.innerHTML = head +
+      '<div class="fingrid"><div>' + left + "</div><div>" + right +
+      '<div class="finlinks">' + links + "</div></div></div>";
+
+    if (!host._bound) {
+      host._bound = true;
+      host.addEventListener("click", function (e) {
+        var s2 = FIN[FIN_CUR];
+        if (!s2) return;
+        var st2 = finOf(s2.key);
+        var rb = e.target.closest ? e.target.closest("[data-freset]") : null;
+        if (rb) {
+          if (rb.getAttribute("data-freset") === "q") st2.q = {};
+          else { st2.p = {}; st2.q = {}; }
+          finPut(s2.key, st2);
+          renderFinTabs(); renderFinBody();
+          return;
+        }
+        var pt = e.target.closest ? e.target.closest("[data-fk]") : null;
+        if (pt) {
+          var k = pt.getAttribute("data-fk");
+          st2.p[k] = !st2.p[k];
+          finPut(s2.key, st2);
+          pt.classList.toggle("on", !!st2.p[k]);
+          renderFinTabs(); refreshFinHead(s2);
+          return;
+        }
+        var ob = e.target.closest ? e.target.closest("[data-fqo]") : null;
+        if (ob) {
+          var qi = parseInt(ob.getAttribute("data-fqi"), 10);
+          var oi = parseInt(ob.getAttribute("data-fqo"), 10);
+          if (typeof st2.q[qi] === "number") return;
+          st2.q[qi] = oi;
+          finPut(s2.key, st2);
+          renderFinTabs(); renderFinBody();
+        }
+      });
+    }
+  }
+
+  function refreshFinHead(s) {
+    var host = document.getElementById("finBody");
+    if (!host) return;
+    var st = finOf(s.key);
+    var tot = finPtsTotal(s), done = finPtsDone(s, st);
+    var bar = host.querySelector(".finbar i");
+    if (bar) bar.style.width = (tot ? Math.round(done / tot * 100) : 0) + "%";
+    var lab = host.querySelector(".finhead span b");
+    if (lab) lab.textContent = done;
+  }
+
   /* ---------------- 五、启动 ---------------- */
   renderPlat();
   renderLabList();
   renderBrief();
   initLab();
+  renderFinTabs();
+  renderFinBody();
 };
