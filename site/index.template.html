@@ -1086,7 +1086,9 @@
   #stage.hd-min #toolsBtn{order:3;flex:none}
   #stage.hd-min #hdFold{order:4;flex:none}
   #stage.hd-min .modes,#stage.hd-min .case-tabs{display:none}
-  #stage.hd-min .bankbar{display:none}
+  #stage.hd-min #bankBar{display:none}
+  /* 题型条在窄屏也留着：换题型是做题主线，和分库条不一样 */
+  #stage.hd-min .typebar{padding:6px 12px}
   #stage.hd-min .qmain{padding-top:14px}
   .stage-body{position:relative}
   .qside{display:none;position:absolute;left:0;right:0;bottom:0;top:auto;z-index:30;
@@ -1279,6 +1281,22 @@
   .bkchip.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);font-weight:600}
   .bkchip.on b{color:var(--brand)}
   .bkchip.mix{border-style:dashed}
+
+  /* 题型条：和分库条同形，颜色上退一层，先分库再分题型 */
+  .typebar{background:#FAFBFA}
+  .typebar .bkchip{font-size:12px;padding:4px 10px}
+  .typebar .bkchip.on{font-weight:600}
+
+  /* 首页卡片里的题型专练：直入该题型整套做 */
+  .case-card .cc-types{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .case-card .cc-types .ctl{font-size:10.5px;color:var(--mute);letter-spacing:.06em;margin-right:1px}
+  .case-card .cc-types .ctype{border:1px solid var(--line);background:#fff;border-radius:6px;
+    padding:3px 9px;font-size:11.5px;color:var(--sub);display:inline-flex;align-items:center;gap:5px}
+  .case-card .cc-types .ctype:hover{border-color:var(--brand);color:var(--brand)}
+  .case-card .cc-types .ctype b{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--mute)}
+
+  /* 自动跳题按钮：开着时和主色一致，一眼看出答题是连着的 */
+  #autoNextBtn.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
 
   /* 自动判对错：就地出结果，不写记录 */
   .judgebox{margin-top:12px;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.75;
@@ -1812,9 +1830,22 @@
   <div class="ovcard set">
     <div class="ov-h"><h3>显示设置</h3><button class="ov-x" data-close="setOv" aria-label="关闭">×</button></div>
     <div class="cap">只改这台设备上的显示与阅读方式，不动题库和作答记录；版式会随屏幕宽度自动适配。</div>
+    <div class="rv-sec">做题节奏</div>
+    <div class="set-row"><span class="lab">自动跳题</span>
+      <div class="seg">
+        <button data-set-next="1.5">快 · 1.5 秒</button>
+        <button data-set-next="3.5">慢 · 3.5 秒</button>
+        <button data-set-next="0">关</button>
+      </div>
+      <span class="cap">判定出结果后自动切下一题，像平台里连着做；关掉就停在本题看解析</span>
+    </div>
+    <div class="set-row"><span class="lab">点选即判</span>
+      <label class="switch"><input type="checkbox" id="setQuick"> 单选 / 判断点中选项就直接判</label>
+      <span class="cap">多选仍要点「提交答案」，填空要先写完再提交</span>
+    </div>
     <div class="rv-sec">阅读模式</div>
     <div class="mode-cards">
-      <button class="mode-card" data-set-read="lean"><b>极简模式（默认）</b><span>只给答案：答对 / 答错 + 正确答案 + 下一题。解析、可信度、知识点一概不显示。</span></button>
+      <button class="mode-card" data-set-read="lean"><b>极简模式（默认）</b><span>只给答案：答对 / 答错 + 正确答案，随后自动切下一题。解析、可信度、知识点一概不显示。</span></button>
       <button class="mode-card" data-set-read="full"><b>解析模式</b><span>答案 + 可信度四档（高 / 中 / 存疑）+ 知识点 + 解析、错因、视觉锚点、复测排期。</span></button>
     </div>
     <div class="rv-sec">界面大小</div>
@@ -1961,6 +1992,7 @@
     </div>
   </div>
   <div class="bankbar" id="bankBar" hidden></div>
+  <div class="bankbar typebar" id="typeBar" hidden></div>
   <div class="stage-body" id="stageBody">
     <section class="casepanel" id="caseResPanel" hidden></section>
     <section class="casepanel" id="caseStatPanel" hidden></section>
@@ -1973,7 +2005,7 @@
           <div class="judgebox" id="judgeBox" hidden></div>
           <div class="acts">
             <button class="btn-main" id="submitBtn">提交答案</button>
-            <button class="btn-line" id="judgeBtn" title="按题库答案就地判对错，不写记录（J）">自动判对错</button>
+            <button class="btn-line" id="autoNextBtn" aria-pressed="true" title="判定后自动切下一题，点一下换档（A）">自动跳题 · 1.5 秒</button>
             <button class="btn-line" id="ghostBtn">遮题回忆</button>
             <span class="sp"></span>
             <button class="linkbtn" id="ansPeek">查看参考答案</button>
@@ -2036,7 +2068,7 @@
         <summary>导出与快捷键</summary>
         <button class="linkbtn" id="exportBtn">导出红叉 JSON</button>
         <button class="linkbtn" id="resetBtn">清空本机记录</button>
-        <div class="side-tip">空格遮题 · Enter 提交 · ←→ 切题；记录只在本机</div>
+        <div class="side-tip">空格遮题 · Enter 提交 · ←→ 切题 · A 自动跳题；记录只在本机</div>
       </details>
     </aside>
   </div>

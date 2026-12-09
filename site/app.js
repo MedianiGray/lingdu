@@ -12,7 +12,7 @@
   var SET_KEY = "tikuHub.set.v2";
   var SET = loadSet();
   function loadSet() {
-    var base = { read: "lean", size: "m", density: "compact", accent: "green", tags: true, q: "plain", right: "full", ans: "solid", exp: "normal", custom: "#0E5A46" };
+    var base = { read: "lean", size: "m", density: "compact", accent: "green", tags: true, q: "plain", right: "full", ans: "solid", exp: "normal", custom: "#0E5A46", autoNext: "1.5", quickPick: true };
     try {
       var raw = JSON.parse(localStorage.getItem(SET_KEY) || "{}");
       if (raw && typeof raw === "object") {
@@ -26,6 +26,9 @@
         if (raw.ans === "solid" || raw.ans === "outline") base.ans = raw.ans;
         if (raw.exp === "normal" || raw.exp === "large") base.exp = raw.exp;
         if (typeof raw.custom === "string" && /^#[0-9a-f]{6}$/i.test(raw.custom)) base.custom = raw.custom;
+        /* 做题节奏：autoNext 是判定后等待的秒数，"0" 表示答完停在本题 */
+        if (raw.autoNext === "0" || raw.autoNext === "1.5" || raw.autoNext === "3.5") base.autoNext = raw.autoNext;
+        if (typeof raw.quickPick === "boolean") base.quickPick = raw.quickPick;
       }
     } catch (e) {}
     return base;
@@ -553,7 +556,7 @@
     return (hit && hit.bn) || key;
   }
 
-  function buildItems(bank, mode) {
+  function buildItems(bank, mode, ignoreType) {
     var all = [];
     if (bank === "all") {
       all = Q.slice();
@@ -578,7 +581,7 @@
         return sc && sc.s > 0 && sc.s < 4 && sc.next <= now;
       });
     }
-    if (S.type && S.type !== "all") {
+    if (!ignoreType && S.type && S.type !== "all") {
       all = all.filter(function (q) { return q.t === S.type; });
     }
     if (mode === "rand") {
@@ -676,28 +679,94 @@
     var ck = (S.bank.indexOf("case:") === 0) ? S.bank.slice(5) : null;
     if (!ck) return;
     S.sub = bk;
-    S.items = buildCaseItems(ck, bk);
-    if (S.type && S.type !== "all") S.items = S.items.filter(function (q) { return q.t === S.type; });
+    S.items = typeScopeItems();
     S.i = 0; S.ghosted = false; S.selfJudge = null;
+    clearNextTimer();
     var jb = document.getElementById("judgeBox"); if (jb) { jb.hidden = true; jb.className = "judgebox"; }
     renderBankBar(ck);
+    renderTypeBar();
     var title = document.getElementById("stageBank");
-    if (title) title.textContent = CASES[ck].name + (bk === "all" ? "" : " · " + shortBankName(bk));
+    if (title) title.textContent = CASES[ck].name + (bk === "all" ? "" : " · " + shortBankName(bk)) +
+      (S.type === "all" ? "" : " · " + (TYPE[S.type] || "") + "专练");
     renderAll();
   }
 
-  function openCase(ck) {
+  /* ---------- 题型：先分好类，再按题型单独抽成一套 ----------
+     scope 是"当前库 + 当前模式"的全部题（不受题型影响），题型条与统计都从它算，
+     这样题型数量始终是全量口径，不会被上一次的筛选越筛越少。 */
+  var TYPE_ORDER = ["s", "m", "j", "f"];
+  function typeScopeItems(raw) {
+    if ((S.bank || "").indexOf("case:") === 0) {
+      var arr = buildCaseItems(S.bank.slice(5), S.sub);
+      if (!raw && S.type && S.type !== "all") {
+        arr = arr.filter(function (q) { return q.t === S.type; });
+      }
+      return arr;
+    }
+    return buildItems(S.bank, S.mode, raw);
+  }
+
+  function typeCounts() {
+    var pool = typeScopeItems(true), cnt = { s: 0, m: 0, j: 0, f: 0 };
+    pool.forEach(function (q) { if (cnt[q.t] !== undefined) cnt[q.t]++; });
+    return { total: pool.length, cnt: cnt };
+  }
+
+  function renderTypeBar() {
+    var bar = document.getElementById("typeBar");
+    if (!bar) return;
+    var st = typeCounts(), cnt = st.cnt;
+    if (!st.total) { bar.hidden = true; bar.innerHTML = ""; return; }
+    var html = '<span class="bklab">题型</span>' +
+      '<button class="bkchip' + (!S.type || S.type === "all" ? " on" : "") + '" data-qt="all" ' +
+      'title="不按题型切，整卷混着做">全部<b>' + st.total + '</b></button>';
+    TYPE_ORDER.forEach(function (t) {
+      if (!cnt[t]) return;
+      html += '<button class="bkchip' + (S.type === t ? " on" : "") + '" data-qt="' + t + '" ' +
+        'title="' + (TYPE[t] || t) + '专练：只抽这一种题型，成一套连着做">' +
+        (TYPE[t] || t) + '<b>' + cnt[t] + '</b></button>';
+    });
+    bar.hidden = false;
+    bar.innerHTML = html;
+  }
+
+  function applyType(t) {
+    S.type = t || "all";
+    markTypes();
+    S.items = typeScopeItems();
+    S.i = 0; S.ghosted = false; S.selfJudge = null;
+    clearNextTimer();
+    var jb = document.getElementById("judgeBox"); if (jb) { jb.hidden = true; jb.className = "judgebox"; }
+    renderTypeBar();
+    /* 标题跟着题型走：切到哪种就把后缀换成哪种，回「全部」就去掉后缀 */
+    var hd = document.getElementById("stageBank");
+    if (hd) {
+      hd.textContent = hd.textContent.replace(/ · (单选|多选|判断|填空)专练$/, "") +
+        (S.type === "all" ? "" : " · " + (TYPE[S.type] || "") + "专练");
+    }
+    if (S.items.length) {
+      renderAll();
+      flashNav((S.type === "all" ? "全部题型" : (TYPE[S.type] || S.type) + "专练") + " · 共 " + S.items.length + " 题");
+    } else {
+      renderAll();
+      flashNav("这个范围里没有" + (TYPE[S.type] || "") + "题");
+    }
+  }
+
+  function openCase(ck, type) {
     var st = document.getElementById("stage");
     if (!st || !CASES[ck]) return;
     S.bank = "case:" + ck; S.sub = "all"; S.mode = "seq"; S.i = 0; S.ghosted = false;
-    S.recite = false; S.qa = false; S.selfJudge = null; S.type = "all"; markTypes();
-    S.items = buildCaseItems(ck, "all");
+    S.recite = false; S.qa = false; S.selfJudge = null;
+    S.type = (type && TYPE[type]) ? type : "all"; markTypes(); clearNextTimer();
+    S.items = typeScopeItems();
     st.hidden = false;
     document.body.style.overflow = "hidden";
-    document.getElementById("stageBank").textContent = CASES[ck].name;
+    document.getElementById("stageBank").textContent = CASES[ck].name + (S.type === "all" ? "" : " · " + TYPE[S.type] + "专练");
     var jb = document.getElementById("judgeBox"); if (jb) { jb.hidden = true; jb.className = "judgebox"; }
     switchCaseTab("drill");
     renderBankBar(ck);
+    renderTypeBar();
     renderAll();
     renderCaseResources(ck);
     renderCaseStats(ck);
@@ -734,6 +803,15 @@
             esc(shortBankName(bk)) + (sm ? '<i class="ccdate">' + esc(sm.uploaded.slice(5)) + '</i>' : '') +
             '<b>' + n + '</b></span>';
         }).join("") + '</div>' +
+        '<div class="cc-types">' + (function () {
+          var tc = { s: 0, m: 0, j: 0, f: 0 };
+          items.forEach(function (x) { if (tc[x.t] !== undefined) tc[x.t]++; });
+          var out = TYPE_ORDER.filter(function (t) { return tc[t] > 0; }).map(function (t) {
+            return '<button class="ctype" data-case-type="' + ck + ':' + t + '" ' +
+              'title="只做本例的' + TYPE[t] + '题，单独成一套">' + TYPE[t] + '<b>' + tc[t] + '</b></button>';
+          }).join("");
+          return out ? '<span class="ctl">题型专练</span>' + out : "";
+        })() + '</div>' +
         '<div class="cc-meta"><b>' + items.length + '</b><span>题 · ' +
         (ck === "E" ? SETS.length + ' 套，按套单独进' : meta.banks.length + ' 库，分库进') + '</span></div>' +
         '<button class="cc-go" data-case="' + ck + '">进入</button></div>';
@@ -1073,23 +1151,27 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
 
-  function openDrill(bank, mode, items, title) {
+  function openDrill(bank, mode, items, title, type) {
     var st = document.getElementById("stage");
     if (!st) return;
     S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false; S.selfJudge = null;
-    S.type = "all"; markTypes();
-    S.items = items || buildItems(bank, mode);
+    S.type = (type && TYPE[type]) ? type : "all"; markTypes(); clearNextTimer();
+    S.items = items || typeScopeItems();
     switchCaseTab("drill");
     st.hidden = false;
     document.body.style.overflow = "hidden";
     renderBankBar(bank.indexOf("case:") === 0 ? bank.slice(5) : null);
-    document.getElementById("stageBank").textContent = title ||
-      (bank === "all" ? "全部题库" : (bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库");
+    renderTypeBar();
+    document.getElementById("stageBank").textContent = (title ||
+      (bank === "all" ? "全部题库" : (bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库")) +
+      (S.type === "all" ? "" : " · " + TYPE[S.type] + "专练");
     renderAll();
   }
   function closeDrill() {
     document.getElementById("stage").hidden = true;
     var bb = document.getElementById("bankBar"); if (bb) { bb.hidden = true; bb.innerHTML = ""; }
+    var tb = document.getElementById("typeBar"); if (tb) { tb.hidden = true; tb.innerHTML = ""; }
+    clearNextTimer();
     document.body.style.overflow = "";
     persist();
     renderPlan();
@@ -1674,6 +1756,13 @@
     }
     S.draft[q.id] = picks;
     renderQ();
+    /* 单选 / 判断：点中即判，判完交给自动跳题。多选必须留「提交答案」，填空要先写再提交。 */
+    if (SET.quickPick && q.t !== "m" && !noKey(q) && !isFill(q)) {
+      setTimeout(function () {
+        var now = S.items[S.i];
+        if (now && now.id === q.id) submit();
+      }, 120);
+    }
   }
 
   function applySched(q, rec) {
@@ -1711,6 +1800,77 @@
     store.log[k] = o;
   }
 
+  /* ---------- 答完自动切下一题 ----------
+    平台式连贯做题：判定落记录后按设定节奏往前推一格，不再要求手点「下一题」。
+    设成 0 就退回手动；题目已手动切走、面板被遮挡时定时器会自动作废，不会抢跳。 */
+  var NEXT_T = null, NEXT_FOR = null;
+  function clearNextTimer() {
+    if (NEXT_T) { clearTimeout(NEXT_T); NEXT_T = null; }
+    NEXT_FOR = null;
+  }
+  function nextStepLabel(v) {
+    v = String(v == null ? SET.autoNext : v);
+    return v === "0" ? "关" : v + " 秒";
+  }
+  function renderAutoNextBtn() {
+    var b = document.getElementById("autoNextBtn");
+    if (!b) return;
+    var on = String(SET.autoNext) !== "0";
+    b.textContent = "自动跳题 · " + nextStepLabel();
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.title = on ? "判定后 " + SET.autoNext + " 秒自动切下一题，点一下换档（A）" : "当前答完停在本题，点一下开启自动切题（A）";
+  }
+  function cycleAutoNext() {
+    var steps = ["1.5", "3.5", "0"];
+    var at = steps.indexOf(String(SET.autoNext));
+    SET.autoNext = steps[(at + 1) % steps.length];
+    saveSet();
+    renderAutoNextBtn();
+    renderSettings();
+    flashNav(SET.autoNext === "0" ? "自动跳题已关：答完停在本题看解析" : "自动跳题：" + SET.autoNext + " 秒后切下一题");
+  }
+  function advanceNext() {
+    if (!S.items.length) return false;
+    /* 连着做时自动跳过"已经做过、也不在复测档"的题，落到下一道真正要做的 */
+    var n = S.i + 1, skipped = 0;
+    while (n < S.items.length && isSettled(S.items[n])) { n++; skipped++; }
+    if (n < S.items.length) {
+      S.i = n; S.ghosted = false; S.selfJudge = null;
+      renderAll();
+      var qm = document.querySelector(".qmain"); if (qm) qm.scrollTop = 0;
+      if (skipped) flashNav("跳过 " + skipped + " 道已做的题");
+      return true;
+    }
+    flashNav("本卷最后一题（共 " + S.items.length + " 题），开答题卡回看或换题型卷");
+    return false;
+  }
+  function isSettled(q) {
+    if (!store.ans[q.id]) return false;
+    var sc = store.sched[q.id];
+    return !(sc && sc.s > 0 && sc.s < 4);
+  }
+  function queueNext(qid) {
+    clearNextTimer();
+    var sec = parseFloat(SET.autoNext);
+    if (!sec) return;
+    NEXT_FOR = qid;
+    NEXT_T = setTimeout(function () {
+      NEXT_T = null;
+      if (NEXT_FOR !== qid) return;
+      NEXT_FOR = null;
+      var cur = S.items[S.i];
+      if (!cur || cur.id !== qid) return;
+      var stg = document.getElementById("stage");
+      if (!stg || stg.hidden) return;
+      var setOv = document.getElementById("setOv");
+      if (setOv && !setOv.hidden) return;
+      var memOv = document.getElementById("memOv");
+      if (memOv && !memOv.hidden) return;
+      advanceNext();
+    }, sec * 1000);
+  }
+
   function finalize(q, rec) {
     delete S.draft[q.id];
     store.ans[q.id] = rec;
@@ -1718,6 +1878,7 @@
     logDay(rec);
     persist();
     renderQ(); renderSheet(); renderProgress(); renderPlan();
+    queueNext(q.id);
   }
 
   function judgeSelf(ok) {
@@ -1760,95 +1921,6 @@
   }
 
   var SHEET_KEY = null, SHEET_CELLS = [], SHEET_GEN = 0;
-
-  /* ---------- 自动判对错：按题库答案就地比对，不写记录、不动统计 ---------- */
-  function normTxt(s) {
-    return String(s == null ? "" : s)
-      .replace(/[\s\u3000]+/g, "")
-      .replace(/[，。、；：""''（）()【】\[\]…—－·,.;:!?！？"']/g, "")
-      .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
-      .toUpperCase();
-  }
-
-  function topicStat(q) {
-    var same = S.items.filter(function (x) { return (x.topic || "") === (q.topic || ""); });
-    var done = 0, right = 0;
-    same.forEach(function (x) {
-      var r = store.ans[x.id];
-      if (!r) return;
-      done++; if (r.ok) right++;
-    });
-    return { n: same.length, done: done, right: right };
-  }
-
-  function autoJudge() {
-    var q = S.items[S.i], box = document.getElementById("judgeBox");
-    if (!q || !box) return;
-    box.setAttribute("data-qid", String(q.id));
-    box.hidden = false;
-    box.className = "judgebox";
-
-    if (isFill(q)) {
-      var vin = document.getElementById("fillIn");
-      var txt = vin ? String(vin.value || "").trim() : "";
-      if (!txt) { box.className = "judgebox warn"; box.innerHTML = '<span class="jv">还没写</span>先在输入框写答案，再判。'; return; }
-      var ref = q.af || "";
-      if (!ref) { box.className = "judgebox warn"; box.innerHTML = '<span class="jv">判不了</span>本题原卷没写参考答案，按「提交答案」走自判。'; return; }
-      var a1 = normTxt(txt), b1 = normTxt(ref);
-      var okF = a1 === b1 || (b1.length >= 3 && a1.length >= 2 && b1.indexOf(a1) > -1);
-      box.className = "judgebox " + (okF ? "ok" : "no");
-      box.innerHTML = '<span class="jv">' + (okF ? "✓ 判对" : "✗ 判错") + '</span>（就地判，不记记录）' +
-        '<div class="jrow">参考答案：<b>' + esc(ref) + '</b></div>' +
-        '<div class="jrow">你的作答：<b>' + esc(txt) + '</b></div>' +
-        '<div class="jmore">' + (okF ? '' : '<button id="jdRecord">记入错题</button>') +
-        '<button id="jdKnow">看知识点</button></div>';
-      bindJudgeMore();
-      return;
-    }
-
-    if (noKey(q)) {
-      box.className = "judgebox warn";
-      box.innerHTML = '<span class="jv">判不了</span>本题平台未给答案，自动判没有依据；按「提交答案」走自判，靠复测收敛。';
-      return;
-    }
-
-    var picks = (S.draft[q.id] || []).slice();
-    if (!picks.length) {
-      box.className = "judgebox warn";
-      box.innerHTML = '<span class="jv">还没选</span>先点选项，再按一次「自动判对错」。';
-      return;
-    }
-    var right = (q.a || []).slice().sort().join(",");
-    var mine = picks.slice().sort().join(",");
-    var ok = right === mine;
-    box.className = "judgebox " + (ok ? "ok" : "no");
-    box.innerHTML = '<span class="jv">' + (ok ? "✓ 判对" : "✗ 判错") + '</span>（就地判，不记记录）' +
-      '<div class="jrow">正确答案：<b>' + esc((q.a || []).join("、")) + '</b></div>' +
-      '<div class="jrow">你的选择：<b>' + esc(picks.join("、")) + '</b></div>' +
-      (q.tip ? '<div class="jrow">提示：' + esc(q.tip) + '</div>' : '') +
-      '<div class="jmore">' + (ok ? '' : '<button id="jdRecord">记入错题</button>') +
-      '<button id="jdKnow">看知识点</button></div>';
-    bindJudgeMore();
-  }
-
-  function bindJudgeMore() {
-    var rec = document.getElementById("jdRecord");
-    if (rec) rec.addEventListener("click", function () { submit(); });
-    var kn = document.getElementById("jdKnow");
-    if (kn) kn.addEventListener("click", function () {
-      var q = S.items[S.i], box = document.getElementById("judgeBox");
-      if (!q || !box) return;
-      var st = topicStat(q);
-      var rate = st.done ? Math.round(st.right / st.done * 100) : null;
-      box.insertAdjacentHTML("beforeend",
-        '<div class="jrow" style="margin-top:8px">' +
-        '章节 <b>' + esc(q.topic || "未归类") + '</b> · 本章 ' + st.n + ' 题 · 已做 ' + st.done +
-        (rate === null ? ' · 还没做过' : ' · 正确率 ' + rate + '%') +
-        (S.sub !== "all" ? ' · 当前库 <b>' + esc(shortBankName(S.sub)) + '</b>' : '') +
-        '</div>');
-      kn.disabled = true;
-    });
-  }
 
   function sheetCellClass(q, i) {
     var cls = "cell";
@@ -3883,14 +3955,20 @@
     if (dot) dot.style.background = SET.custom;
     var tags = document.getElementById("setTags");
     if (tags) tags.checked = SET.tags;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-set-next]"), function (b) {
+      b.classList.toggle("on", String(SET.autoNext) === b.getAttribute("data-set-next"));
+    });
+    var quick = document.getElementById("setQuick");
+    if (quick) quick.checked = !!SET.quickPick;
   }
   function refreshReading() {
     if (!document.getElementById("stage").hidden && S.items.length) renderQ();
     if (!document.getElementById("paperOv").hidden) renderPaper();
   }
   document.getElementById("setOv").addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-set-read],[data-set-size],[data-set-density],[data-set-accent],[data-set-el]") : null;
+    var b = e.target.closest ? e.target.closest("[data-set-read],[data-set-size],[data-set-density],[data-set-accent],[data-set-el],[data-set-next]") : null;
     if (!b) return;
+    if (b.hasAttribute("data-set-next")) SET.autoNext = b.getAttribute("data-set-next");
     if (b.hasAttribute("data-set-read")) SET.read = b.getAttribute("data-set-read");
     if (b.hasAttribute("data-set-size")) SET.size = b.getAttribute("data-set-size");
     if (b.hasAttribute("data-set-density")) SET.density = b.getAttribute("data-set-density");
@@ -3898,6 +3976,7 @@
     if (b.hasAttribute("data-set-el")) SET[b.getAttribute("data-set-el")] = b.getAttribute("data-val");
     saveSet();
     renderSettings();
+    renderAutoNextBtn();
     refreshReading();
   });
   on("setColor", "input", function () {
@@ -3911,11 +3990,18 @@
     SET.tags = document.getElementById("setTags").checked;
     saveSet();
   });
+  on("setQuick", "change", function () {
+    SET.quickPick = document.getElementById("setQuick").checked;
+    saveSet();
+    flashNav(SET.quickPick ? "单选 / 判断 点选即判已开" : "单选 / 判断 点选即判已关，改回选完点「提交答案」");
+  });
   on("setReset", "click", function () {
     SET.read = "lean"; SET.size = "m"; SET.density = "md"; SET.accent = "green"; SET.tags = true;
     SET.q = "plain"; SET.right = "full"; SET.ans = "solid"; SET.exp = "normal"; SET.custom = "#0E5A46";
+    SET.autoNext = "1.5"; SET.quickPick = true;
     saveSet();
     renderSettings();
+    renderAutoNextBtn();
     refreshReading();
   });
   on("paperBtn", "click", function () { openPaper(paperScope(), paperTitle(), "card"); });
@@ -4047,14 +4133,23 @@
 
   /* 自动判对错 + 分库切换 + 知识脑图 的绑定 */
   (function bindJudgeBankMind() {
-    var jb = document.getElementById("judgeBtn");
-    if (jb) jb.addEventListener("click", autoJudge);
+    var an = document.getElementById("autoNextBtn");
+    if (an) { an.addEventListener("click", cycleAutoNext); renderAutoNextBtn(); }
 
     var bar = document.getElementById("bankBar");
     if (bar) bar.addEventListener("click", function (ev) {
       var b = ev.target.closest ? ev.target.closest(".bkchip") : null;
       if (!b) return;
       switchSub(b.getAttribute("data-sub"));
+      if (hdNarrow()) setHdMin(true, false);
+    });
+
+    /* 顶栏题型条：点哪种就只抽那种，成一整套连着做 */
+    var tbar = document.getElementById("typeBar");
+    if (tbar) tbar.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".bkchip") : null;
+      if (!b) return;
+      applyType(b.getAttribute("data-qt"));
       if (hdNarrow()) setHdMin(true, false);
     });
 
@@ -4084,19 +4179,7 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll(".tfilters .chip"), function (c) {
-    c.addEventListener("click", function () {
-      S.type = c.getAttribute("data-qt");
-      markTypes();
-      S.items = buildItems(S.bank, S.mode);
-      S.i = 0; S.ghosted = false; S.selfJudge = null;
-      if (S.items.length) {
-        renderAll();
-        flashNav("题型 " + (TYPE[S.type] || "全部") + " · " + S.items.length + " 题");
-      } else {
-        renderAll();
-        flashNav("这个库里没有" + (TYPE[S.type] || "") + "题");
-      }
-    });
+    c.addEventListener("click", function () { applyType(c.getAttribute("data-qt")); });
   });
 
   Array.prototype.forEach.call(document.querySelectorAll(".side-filters .chip"), function (c) {
@@ -4122,14 +4205,14 @@
     if (tag === "TEXTAREA" || tag === "INPUT") return;
     if (document.getElementById("stage").hidden) return;
     if (e.key === " ") { e.preventDefault(); document.getElementById("ghostBtn").click(); }
-    if (e.key === "ArrowRight") go(1);
-    if (e.key === "ArrowLeft") go(-1);
-    if (e.key === "j" || e.key === "J") { e.preventDefault(); autoJudge(); }
+    if (e.key === "ArrowRight") { clearNextTimer(); go(1); }
+    if (e.key === "ArrowLeft") { clearNextTimer(); go(-1); }
+    if (e.key === "a" || e.key === "A") { e.preventDefault(); cycleAutoNext(); }
     if (e.key === "Escape") closeDrill();
     if (e.key === "Enter") {
       var cq = S.items[S.i];
       var shown = cq && !document.getElementById("fb").hidden && (store.ans[cq.id] || S.recite);
-      if (shown) go(1); else submit();
+      if (shown) { clearNextTimer(); go(1); } else submit();
     }
   });
 
@@ -4630,6 +4713,14 @@
     if (go && document.contains(go)) {
       ev.preventDefault();
       openCase(go.getAttribute("data-case"));
+      return;
+    }
+    /* 卡片上的题型专练：直接进该例的单选题卷 / 多选题卷 / 判断题卷 */
+    var ct = ev.target.closest ? ev.target.closest(".ctype") : null;
+    if (ct && document.contains(ct)) {
+      ev.preventDefault();
+      var pair = String(ct.getAttribute("data-case-type") || "").split(":");
+      if (pair[0] && pair[1]) openCase(pair[0], pair[1]);
     }
   });
   // 例详情 tab 切换
