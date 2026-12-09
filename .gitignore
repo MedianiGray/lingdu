@@ -21,3 +21,8 @@ _probe/
 
 # WPS 云库原始抓取（含同学姓名，不入公开仓库）
 data/wps/raw-nodes.jsonl
+
+# WPS 云库原始文件（176.8MB）与临时签名地址不入库；只提交抽好的正文层
+data/wps/files/
+data/wps/signed.json
+data/wps/extract.log

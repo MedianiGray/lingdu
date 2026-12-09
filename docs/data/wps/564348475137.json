@@ -1,0 +1,1 @@
+{"id":"564348475137","n":"linux命令.docx","p":"共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg22[mg_87096])/未整理","e":"docx","chars":105,"text":"【图形化界面，在课本上30页】\n\nSudo dnf install ukui -y && sudo systemctl set-default graphical.target && sudo reboot |"}

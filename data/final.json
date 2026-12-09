@@ -1,210 +1,561 @@
 {
-  "schema": "ld.final/1",
-  "updated": "2026-12-10",
-  "note": "考点按三门课的通用教学大纲整理，不是老师划的重点；自测题是自拟练习题，不是期末原题，只用来查漏。拿到本课程大纲或往年卷再替换。",
-  "subjects": [
+ "schema": "ld.final/1",
+ "updated": "2026-12-10",
+ "note": "考点按三门课的通用教学大纲整理，不是老师划的重点；自测题是自拟练习题，不是期末原题，只用来查漏。拿到本课程大纲或往年卷再替换。",
+ "subjects": [
+  {
+   "key": "linux",
+   "name": "Linux 系统管理",
+   "sub": "期末 · 笔试 + 上机",
+   "accent": "#2F6B5A",
+   "chapters": [
     {
-      "key": "linux",
-      "name": "Linux 系统管理",
-      "sub": "期末 · 笔试 + 上机",
-      "accent": "#2F6B5A",
-      "chapters": [
-        { "t": "一、文件与目录", "p": [
-          "ls -l 七列：权限、硬链接数、属主、属组、大小、修改时间、文件名",
-          "绝对路径与相对路径；. 当前目录、.. 上级目录、~ 家目录",
-          "cp -r 递归、mv 改名或移动、rm -rf 慎用；* ? [] 通配符",
-          "硬链接 ln 与软链接 ln -s：硬链接同 inode、不能跨分区；软链接可跨、可指向目录"
-        ] },
-        { "t": "二、权限与用户", "p": [
-          "rwx 对目录的 x = 能否进入、能否访问其下文件",
-          "数字法 chmod 755 / 644；符号法 u+x、g-w、o=r",
-          "umask 022：新建目录 755、新建文件 644（目录 777-umask，文件 666-umask）",
-          "/etc/passwd 七字段：用户名:密码占位:UID:GID:描述:家目录:登录 Shell",
-          "/etc/shadow 存密码哈希；/etc/group 存组；useradd、usermod、userdel、groupadd、id"
-        ] },
-        { "t": "三、进程与服务", "p": [
-          "ps aux 与 ps -ef；STAT 里 R 运行、S 睡眠、D 不可中断、Z 僵尸",
-          "top 看 load average、%CPU、%MEM；kill -15 请求退出、kill -9 强制",
-          "前台后台：命令 & 、Ctrl+Z 挂起、jobs、bg、fg",
-          "systemctl start 立即启动、enable 开机自启、status 查状态、restart 重启"
-        ] },
-        { "t": "四、磁盘与文件系统", "p": [
-          "df -h 看文件系统整体占用；du -sh 看目录/文件实际占用",
-          "mount / umount 挂载卸载；/etc/fstab 开机自动挂载",
-          "fdisk 分区、mkfs 格式化、blkid 看 UUID",
-          "LVM 三层 PV → VG → LV；扩容顺序 lvextend 后 resize2fs / xfs_growfs"
-        ] },
-        { "t": "五、网络与远程", "p": [
-          "ip addr 看地址、ip route 看路由；旧命令 ifconfig / route",
-          "ss -lntp 看监听端口与进程；netstat -lntp 等价用法",
-          "ssh 远程登录、scp 传文件、ssh-keygen 免密",
-          "firewalld：firewall-cmd --add-port=80/tcp --permanent 后 reload"
-        ] },
-        { "t": "六、文本处理与脚本", "p": [
-          "重定向 > 覆盖、>> 追加、2> 错误；管道 | 把前一条输出交给后一条",
-          "grep 按行筛、sed 替换、awk 按列取；三件套组合是排障主力",
-          "vim 三模式：命令模式（默认）、插入模式（i/a/o）、末行模式（:wq :q!）",
-          "Shell 脚本：#! /bin/bash、$0 $1 $# $?、if [ ]; then、for i in、while read",
-          "crontab 五段：分 时 日 月 周，例 0 3 * * * 每天 3 点"
-        ] }
-      ],
-      "quiz": [
-        { "q": "目录的权限为 rwxr-x---，对属组用户来说，这个目录的 x 位意味着什么？", "o": ["可以列出目录内容", "可以进入该目录、访问其中的文件", "可以删除目录本身", "可以修改目录权限"], "a": 1, "why": "目录的 r 才是列目录（ls），x 是进入（cd）与访问其下文件的前提，w 是在目录内增删改名。" },
-        { "q": "umask 为 022 时，用户新建一个目录，默认权限是：", "o": ["777", "755", "644", "700"], "a": 1, "why": "目录基数 777，减去 umask 022 得 755；文件基数是 666，同样 umask 下得 644。" },
-        { "q": "要看本机哪些端口在监听、分别是哪个进程，用哪条命令最直接？", "o": ["ps aux", "ss -lntp", "df -h", "top"], "a": 1, "why": "ss -lntp：l 监听、n 数字端口、t TCP、p 显示进程；netstat -lntp 是老写法。" },
-        { "q": "kill -9 与 kill -15 的区别是：", "o": ["没有区别，只是信号编号不同", "-15 是 SIGTERM 请求退出，进程可清理后退出；-9 是 SIGKILL 强制杀死，无法被捕获", "-9 更温和，-15 更暴力", "-15 只能杀 root 进程"], "a": 1, "why": "先 -15 给进程收尾机会，卡死再用 -9；-9 不可被程序捕获，可能丢数据。" },
-        { "q": "关于软链接与硬链接，正确的是：", "o": ["两者都能跨文件系统创建", "硬链接指向同一 inode，不能跨分区；软链接是独立文件，存目标路径，可跨分区", "软链接会复制一份文件内容", "删除源文件后硬链接立即失效"], "a": 1, "why": "硬链接是同一 inode 的另一个名字，删源文件不影响；软链接存路径，源被删就成断链。" },
-        { "q": "systemctl enable nginx 的作用是：", "o": ["立刻启动 nginx", "设置 nginx 开机自启，但不立即启动", "重启 nginx", "查看 nginx 状态"], "a": 1, "why": "enable 管开机自启，start 管当前启动；两个动作常一起用，但语义不同。" },
-        { "q": "crontab 里 0 3 * * * /root/bak.sh 表示：", "o": ["每 3 分钟执行一次", "每天 3:00 执行一次", "每月 3 号执行", "每周三 0 点执行"], "a": 1, "why": "五段是 分 时 日 月 周，0 3 * * * 即每天 03:00。" },
-        { "q": "df -h 与 du -sh 的区别是：", "o": ["完全一样", "df 看文件系统整体已用/可用，du 统计指定目录实际占用", "df 只能看根分区，du 能看所有分区", "du 需要 root 才能用"], "a": 1, "why": "排查磁盘满：df 定位哪个分区满，du 再逐层找是谁占的。" }
-      ],
-      "links": [
-        { "t": "云库 · Linux与运维 34 项", "href": "#wps" },
-        { "t": "题库 · 第三例 基础软件（openEuler / PostgreSQL 145 题）", "href": "#bank" },
-        { "t": "虚练台 · 命令动手 8 关", "href": "#lab" }
-      ]
+     "t": "一、文件与目录",
+     "p": [
+      "ls -l 七列：权限、硬链接数、属主、属组、大小、修改时间、文件名",
+      "绝对路径与相对路径；. 当前目录、.. 上级目录、~ 家目录",
+      "cp -r 递归、mv 改名或移动、rm -rf 慎用；* ? [] 通配符",
+      "硬链接 ln 与软链接 ln -s：硬链接同 inode、不能跨分区；软链接可跨、可指向目录"
+     ]
     },
     {
-      "key": "python",
-      "name": "Python 程序设计",
-      "sub": "期末 · 笔试 + 编程题",
-      "accent": "#2B5C86",
-      "chapters": [
-        { "t": "一、基础语法与数据类型", "p": [
-          "缩进即语法；单双引号等价，三引号保留换行（文档字符串）",
-          "int / float / bool / str / None；type() 与 isinstance()",
-          "list 有序可变、tuple 有序不可变、dict 键值、set 去重无序",
-          "可变对象赋值是引用：b = a 后改 b，a 跟着变；要独立用 copy / 切片 / list()",
-          "切片 [start:stop:step]：含头不含尾，负索引从尾部算"
-        ] },
-        { "t": "二、运算符与字符串", "p": [
-          "/ 真除法得浮点、// 整除向下取整、% 取余、** 幂",
-          "字符串方法：split / join / strip / replace / find / startswith / upper",
-          "f\"{name} 得了 {score:.1f} 分\" —— 格式化与精度控制",
-          "in 判断成员；+ 拼接、* 重复；字符串不可原地修改"
-        ] },
-        { "t": "三、控制流", "p": [
-          "if / elif / else 逐级判断；条件里 0、''、[]、None 都为假",
-          "for 遍历可迭代对象；range(start, stop, step) 不含 stop",
-          "while 条件循环；break 跳出、continue 跳过本轮；循环的 else 在未 break 时执行"
-        ] },
-        { "t": "四、函数", "p": [
-          "def 定义；无 return 时返回 None；return 可返回多个值（元组）",
-          "位置参数、关键字参数、默认值（默认值不要用可变对象）、*args、**kwargs",
-          "局部变量 vs 全局变量；改全局要 global；嵌套函数与闭包",
-          "lambda 匿名函数；map / filter / sorted(key=...) 常配合使用"
-        ] },
-        { "t": "五、容器进阶", "p": [
-          "列表推导式 [x*2 for x in range(5) if x % 2 == 0]；字典/集合推导式同理",
-          "浅拷贝 copy.copy 只复制第一层，深拷贝 copy.deepcopy 递归复制",
-          "排序 sorted 返回新列表、list.sort 原地；key 指定排序依据",
-          "enumerate 同时取下标与值；zip 并行遍历"
-        ] },
-        { "t": "六、文件与异常", "p": [
-          "open(path, 'r'/'w'/'a'/'rb')，encoding='utf-8'；with 自动关闭",
-          "read / readline / readlines；写入要 write 后 flush 或关闭",
-          "try / except / else / finally；捕获具体异常，别裸 except",
-          "raise 主动抛异常；自定义异常继承 Exception"
-        ] },
-        { "t": "七、面向对象", "p": [
-          "class 定义类；__init__ 初始化；self 指实例本身，必须写在参数首位",
-          "实例属性与类属性区别；方法、类方法 @classmethod、静态方法 @staticmethod",
-          "继承 class Dog(Animal)；super().__init__()；方法重写",
-          "特殊方法 __str__ / __len__ / __eq__ 决定打印与比较行为"
-        ] },
-        { "t": "八、模块与标准库", "p": [
-          "import module / from module import func / import as 起别名",
-          "if __name__ == '__main__': 只在直接运行时执行",
-          "常用库：os、sys、datetime、json、random、re、math、collections",
-          "pip 安装第三方包；虚拟环境 venv 隔离依赖"
-        ] },
-        { "t": "九、常见算法", "p": [
-          "冒泡排序、选择排序：双层循环，时间复杂度 O(n²)",
-          "二分查找：前提是序列有序，每次砍一半，O(log n)",
-          "递归必须有出口；斐波那契、阶乘是典型例子",
-          "遍历字典用 items()；统计频次用 dict.get(k, 0) 或 Counter"
-        ] }
-      ],
-      "quiz": [
-        { "q": "list(range(1, 5)) 的结果是：", "o": ["[1, 2, 3, 4, 5]", "[1, 2, 3, 4]", "[0, 1, 2, 3, 4]", "[2, 3, 4]"], "a": 1, "why": "range 含头不含尾，range(1,5) 是 1、2、3、4。" },
-        { "q": "执行 a = [1, 2, 3]; b = a; b.append(4) 之后，a 的值是：", "o": ["[1, 2, 3]", "[1, 2, 3, 4]", "[4]", "报错"], "a": 1, "why": "列表是可变对象，b = a 只复制引用，指向同一个列表；要独立用 a.copy() 或 a[:]。" },
-        { "q": "[x * 2 for x in range(3)] 的结果是：", "o": ["[2, 4, 6]", "[0, 2, 4]", "[0, 1, 2]", "[2, 4]"], "a": 1, "why": "range(3) 是 0、1、2，各乘 2 得 0、2、4。" },
-        { "q": "下面哪种类型是不可变的？", "o": ["list", "dict", "tuple", "set"], "a": 2, "why": "tuple 创建后不能改元素；list、dict、set 都是可变类型。" },
-        { "q": "with open('a.txt', encoding='utf-8') as f: 这样的写法主要好处是：", "o": ["读得更快", "自动关闭文件，异常时也能正确释放", "自动创建文件", "自动转成二进制"], "a": 1, "why": "with 是上下文管理器，退出代码块必关文件，避免忘记 close 导致句柄泄漏。" },
-        { "q": "读字典里可能不存在的键、又不想抛 KeyError，应该用：", "o": ["d['k']", "d.get('k')", "d.k", "d['k'] or 0"], "a": 1, "why": "get 不存在时返回 None 或指定默认值；d['k'] 会直接抛 KeyError。" },
-        { "q": "关于 copy.copy() 和 copy.deepcopy()，正确的是：", "o": ["两者完全等价", "copy 只复制第一层，嵌套的可变对象仍共享；deepcopy 递归复制", "deepcopy 只能用于列表", "copy 会删除原对象"], "a": 1, "why": "浅拷贝遇到嵌套列表时内外仍指向同一对象，改嵌套元素会影响原数据。" },
-        { "q": "if __name__ == '__main__': 这段代码的作用是：", "o": ["判断文件是否存在", "只在脚本被直接运行时执行其下代码，被 import 时不执行", "定义主函数", "强制程序退出"], "a": 1, "why": "直接运行时 __name__ 为 '__main__'，被 import 时是模块名，常用来放测试或入口逻辑。" }
-      ],
-      "links": [
-        { "t": "云库 · 编程与开发环境 42 项", "href": "#wps" },
-        { "t": "虚练台 · 先把手感练出来", "href": "#lab" }
-      ]
+     "t": "二、权限与用户",
+     "p": [
+      "rwx 对目录的 x = 能否进入、能否访问其下文件",
+      "数字法 chmod 755 / 644；符号法 u+x、g-w、o=r",
+      "umask 022：新建目录 755、新建文件 644（目录 777-umask，文件 666-umask）",
+      "/etc/passwd 七字段：用户名:密码占位:UID:GID:描述:家目录:登录 Shell",
+      "/etc/shadow 存密码哈希；/etc/group 存组；useradd、usermod、userdel、groupadd、id"
+     ]
     },
     {
-      "key": "hcie",
-      "name": "华为路由与交换",
-      "sub": "期末 · 笔试 + 配置题",
-      "accent": "#8A5B12",
-      "chapters": [
-        { "t": "一、网络基础", "p": [
-          "OSI 七层与 TCP/IP 四层对应：物理/数据链路/网络/传输/应用",
-          "封装与解封装：数据 → 段 → 包 → 帧 → 比特",
-          "常见端口：HTTP 80、HTTPS 443、SSH 22、Telnet 23、FTP 20/21、DNS 53、DHCP 67/68",
-          "TCP 三次握手（SYN、SYN+ACK、ACK）与四次挥手；UDP 无连接、开销小"
-        ] },
-        { "t": "二、IP 地址与子网", "p": [
-          "私网段：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16",
-          "子网掩码与可用主机数 2^n - 2（n 为主机位）；/26 可用 62 台",
-          "VLSM 变长子网、CIDR 路由汇总",
-          "网关、ARP 解析 MAC、广播地址与网络地址不可分配给主机"
-        ] },
-        { "t": "三、交换基础", "p": [
-          "交换机 MAC 地址表：学习源 MAC、按目的 MAC 转发、未知单播泛洪",
-          "VLAN 隔离广播域；Access 口只属一个 VLAN，Trunk 口承载多个 VLAN",
-          "802.1Q 打 Tag；华为命令 vlan batch 10 20、port link-type access/trunk、port default vlan 10",
-          "链路聚合 Eth-Trunk：manual 手工 / LACP 动态，提升带宽与冗余",
-          "STP 防二层环路：选根桥（优先级小者胜、再比 MAC）、端口状态 Blocking/Listening/Learning/Forwarding"
-        ] },
-        { "t": "四、路由基础", "p": [
-          "路由表三要素：目的网段 / 掩码 / 下一跳或出接口",
-          "静态路由：ip route-static 192.168.2.0 255.255.255.0 10.0.0.2",
-          "默认路由 0.0.0.0/0.0.0.0，指向出口",
-          "华为默认优先级：直连 0、OSPF 10、静态 60；越小越优",
-          "最长掩码匹配优先；浮动静态路由靠调优先级做备份"
-        ] },
-        { "t": "五、动态路由", "p": [
-          "RIP：距离矢量、跳数上限 15、每 30 秒更新、防环靠水平分割/毒性逆转",
-          "OSPF：链路状态、用 SPF 算最短路径、骨干区域 Area 0、非骨干必须挂骨干",
-          "OSPF 邻居建立：Hello → 2-Way → ExStart → Exchange → Loading → Full",
-          "DR/BDR 选举：比较接口优先级（默认 1，0 不参选）再比 Router ID"
-        ] },
-        { "t": "六、网络服务与安全", "p": [
-          "DHCP 四步：Discover → Offer → Request → ACK；华为 dhcp enable + ip pool",
-          "NAT：静态一对一、动态多对多、NAPT（easy-ip）多对一PAT",
-          "ACL：基本 ACL 2000-2999 匹配源 IP；高级 ACL 3000-3999 匹配源/目的/协议/端口",
-          "ACL 通配符掩码：0 表示必须匹配，1 表示忽略"
-        ] },
-        { "t": "七、VRP 操作", "p": [
-          "system-view 进系统视图、sysname 改名、quit 退一层、save 保存",
-          "interface GigabitEthernet 0/0/1 → ip address 192.168.1.1 24",
-          "display current-configuration 看当前配置、display ip routing-table 看路由表",
-          "display vlan / display port vlan 查 VLAN 与端口归属；undo 撤销配置"
-        ] }
-      ],
-      "quiz": [
-        { "q": "默认路由的写法是：", "o": ["0.0.0.0 255.255.255.255", "0.0.0.0/0（0.0.0.0 0.0.0.0）", "255.255.255.255/32", "127.0.0.0/8"], "a": 1, "why": "目的 0.0.0.0 掩码 0.0.0.0 表示任意目的，匹配不上明细路由时走它。" },
-        { "q": "VLAN 主要隔离的是：", "o": ["冲突域", "广播域", "路由域", "管理域"], "a": 1, "why": "同一 VLAN 一个广播域；VLAN 之间要通必须走三层（VLANIF 或路由）。" },
-        { "q": "Trunk 端口的作用是：", "o": ["只允许一个 VLAN 通过", "承载多个 VLAN，用 802.1Q 打 Tag 区分", "自动分配 IP 地址", "做链路聚合"], "a": 1, "why": "Trunk 用于交换机之间/上行，帧带 VLAN Tag；Access 口接终端，通常 untagged。" },
-        { "q": "华为设备上配置一条静态路由的完整命令是：", "o": ["ip route 192.168.2.0 24 10.0.0.2", "ip route-static 192.168.2.0 255.255.255.0 10.0.0.2", "route add 192.168.2.0 mask 255.255.255.0 10.0.0.2", "static-route 192.168.2.0/24 next 10.0.0.2"], "a": 1, "why": "华为 VRP 用 ip route-static 目的网段 掩码 下一跳；ip route 是 Linux 的写法。" },
-        { "q": "OSPF 的骨干区域是：", "o": ["Area 1", "Area 0", "Area 100", "任意区域都行"], "a": 1, "why": "骨干区域固定 Area 0，非骨干区域必须与骨干相连（或经虚连接）。" },
-        { "q": "DHCP 客户端获取地址的四步顺序是：", "o": ["Offer → Discover → Request → ACK", "Discover → Offer → Request → ACK", "Request → Offer → Discover → ACK", "Discover → Request → Offer → ACK"], "a": 1, "why": "先广播找服务器（Discover），服务器给（Offer），客户端正式请求（Request），服务器确认（ACK）。" },
-        { "q": "子网 192.168.1.0/26 可用主机地址有多少个？", "o": ["64", "62", "30", "126"], "a": 1, "why": "/26 主机位 6 位，2^6 - 2 = 62，去掉网络地址与广播地址。" },
-        { "q": "STP 的主要作用是：", "o": ["提高带宽", "防止二层环路导致广播风暴", "隔离广播域", "做地址转换"], "a": 1, "why": "STP 通过阻塞冗余端口把环状拓扑变成树，防广播帧无限循环。" }
-      ],
-      "links": [
-        { "t": "题库 · 第四例 网络赛道（数通 DCN 1507 题）", "href": "#bank" },
-        { "t": "云库 · 华为与ICT 20 项 / 网络与安全 69 项", "href": "#wps" }
-      ]
+     "t": "三、进程与服务",
+     "p": [
+      "ps aux 与 ps -ef；STAT 里 R 运行、S 睡眠、D 不可中断、Z 僵尸",
+      "top 看 load average、%CPU、%MEM；kill -15 请求退出、kill -9 强制",
+      "前台后台：命令 & 、Ctrl+Z 挂起、jobs、bg、fg",
+      "systemctl start 立即启动、enable 开机自启、status 查状态、restart 重启"
+     ]
+    },
+    {
+     "t": "四、磁盘与文件系统",
+     "p": [
+      "df -h 看文件系统整体占用；du -sh 看目录/文件实际占用",
+      "mount / umount 挂载卸载；/etc/fstab 开机自动挂载",
+      "fdisk 分区、mkfs 格式化、blkid 看 UUID",
+      "LVM 三层 PV → VG → LV；扩容顺序 lvextend 后 resize2fs / xfs_growfs"
+     ]
+    },
+    {
+     "t": "五、网络与远程",
+     "p": [
+      "ip addr 看地址、ip route 看路由；旧命令 ifconfig / route",
+      "ss -lntp 看监听端口与进程；netstat -lntp 等价用法",
+      "ssh 远程登录、scp 传文件、ssh-keygen 免密",
+      "firewalld：firewall-cmd --add-port=80/tcp --permanent 后 reload"
+     ]
+    },
+    {
+     "t": "六、文本处理与脚本",
+     "p": [
+      "重定向 > 覆盖、>> 追加、2> 错误；管道 | 把前一条输出交给后一条",
+      "grep 按行筛、sed 替换、awk 按列取；三件套组合是排障主力",
+      "vim 三模式：命令模式（默认）、插入模式（i/a/o）、末行模式（:wq :q!）",
+      "Shell 脚本：#! /bin/bash、$0 $1 $# $?、if [ ]; then、for i in、while read",
+      "crontab 五段：分 时 日 月 周，例 0 3 * * * 每天 3 点"
+     ]
     }
-  ]
+   ],
+   "quiz": [
+    {
+     "q": "目录的权限为 rwxr-x---，对属组用户来说，这个目录的 x 位意味着什么？",
+     "o": [
+      "可以列出目录内容",
+      "可以进入该目录、访问其中的文件",
+      "可以删除目录本身",
+      "可以修改目录权限"
+     ],
+     "a": 1,
+     "why": "目录的 r 才是列目录（ls），x 是进入（cd）与访问其下文件的前提，w 是在目录内增删改名。"
+    },
+    {
+     "q": "umask 为 022 时，用户新建一个目录，默认权限是：",
+     "o": [
+      "777",
+      "755",
+      "644",
+      "700"
+     ],
+     "a": 1,
+     "why": "目录基数 777，减去 umask 022 得 755；文件基数是 666，同样 umask 下得 644。"
+    },
+    {
+     "q": "要看本机哪些端口在监听、分别是哪个进程，用哪条命令最直接？",
+     "o": [
+      "ps aux",
+      "ss -lntp",
+      "df -h",
+      "top"
+     ],
+     "a": 1,
+     "why": "ss -lntp：l 监听、n 数字端口、t TCP、p 显示进程；netstat -lntp 是老写法。"
+    },
+    {
+     "q": "kill -9 与 kill -15 的区别是：",
+     "o": [
+      "没有区别，只是信号编号不同",
+      "-15 是 SIGTERM 请求退出，进程可清理后退出；-9 是 SIGKILL 强制杀死，无法被捕获",
+      "-9 更温和，-15 更暴力",
+      "-15 只能杀 root 进程"
+     ],
+     "a": 1,
+     "why": "先 -15 给进程收尾机会，卡死再用 -9；-9 不可被程序捕获，可能丢数据。"
+    },
+    {
+     "q": "关于软链接与硬链接，正确的是：",
+     "o": [
+      "两者都能跨文件系统创建",
+      "硬链接指向同一 inode，不能跨分区；软链接是独立文件，存目标路径，可跨分区",
+      "软链接会复制一份文件内容",
+      "删除源文件后硬链接立即失效"
+     ],
+     "a": 1,
+     "why": "硬链接是同一 inode 的另一个名字，删源文件不影响；软链接存路径，源被删就成断链。"
+    },
+    {
+     "q": "systemctl enable nginx 的作用是：",
+     "o": [
+      "立刻启动 nginx",
+      "设置 nginx 开机自启，但不立即启动",
+      "重启 nginx",
+      "查看 nginx 状态"
+     ],
+     "a": 1,
+     "why": "enable 管开机自启，start 管当前启动；两个动作常一起用，但语义不同。"
+    },
+    {
+     "q": "crontab 里 0 3 * * * /root/bak.sh 表示：",
+     "o": [
+      "每 3 分钟执行一次",
+      "每天 3:00 执行一次",
+      "每月 3 号执行",
+      "每周三 0 点执行"
+     ],
+     "a": 1,
+     "why": "五段是 分 时 日 月 周，0 3 * * * 即每天 03:00。"
+    },
+    {
+     "q": "df -h 与 du -sh 的区别是：",
+     "o": [
+      "完全一样",
+      "df 看文件系统整体已用/可用，du 统计指定目录实际占用",
+      "df 只能看根分区，du 能看所有分区",
+      "du 需要 root 才能用"
+     ],
+     "a": 1,
+     "why": "排查磁盘满：df 定位哪个分区满，du 再逐层找是谁占的。"
+    }
+   ],
+   "links": [
+    {
+     "t": "云库原文 · Linux操作手册（23.9k 字）",
+     "doc": "564715519257"
+    },
+    {
+     "t": "云库原文 · linux命令（0.1k 字）",
+     "doc": "564348475137"
+    },
+    {
+     "t": "云库原文 · 26.10.8 笔记（1.1k 字）",
+     "doc": "570595376349"
+    },
+    {
+     "t": "题库 · 基础软件 openEuler/PostgreSQL 145 题",
+     "href": "#bank"
+    },
+    {
+     "t": "虚练台 · Linux 命令 8 关",
+     "href": "#lab"
+    }
+   ]
+  },
+  {
+   "key": "python",
+   "name": "Python 程序设计",
+   "sub": "期末 · 笔试 + 编程题",
+   "accent": "#2B5C86",
+   "chapters": [
+    {
+     "t": "一、基础语法与数据类型",
+     "p": [
+      "缩进即语法；单双引号等价，三引号保留换行（文档字符串）",
+      "int / float / bool / str / None；type() 与 isinstance()",
+      "list 有序可变、tuple 有序不可变、dict 键值、set 去重无序",
+      "可变对象赋值是引用：b = a 后改 b，a 跟着变；要独立用 copy / 切片 / list()",
+      "切片 [start:stop:step]：含头不含尾，负索引从尾部算"
+     ]
+    },
+    {
+     "t": "二、运算符与字符串",
+     "p": [
+      "/ 真除法得浮点、// 整除向下取整、% 取余、** 幂",
+      "字符串方法：split / join / strip / replace / find / startswith / upper",
+      "f\"{name} 得了 {score:.1f} 分\" —— 格式化与精度控制",
+      "in 判断成员；+ 拼接、* 重复；字符串不可原地修改"
+     ]
+    },
+    {
+     "t": "三、控制流",
+     "p": [
+      "if / elif / else 逐级判断；条件里 0、''、[]、None 都为假",
+      "for 遍历可迭代对象；range(start, stop, step) 不含 stop",
+      "while 条件循环；break 跳出、continue 跳过本轮；循环的 else 在未 break 时执行"
+     ]
+    },
+    {
+     "t": "四、函数",
+     "p": [
+      "def 定义；无 return 时返回 None；return 可返回多个值（元组）",
+      "位置参数、关键字参数、默认值（默认值不要用可变对象）、*args、**kwargs",
+      "局部变量 vs 全局变量；改全局要 global；嵌套函数与闭包",
+      "lambda 匿名函数；map / filter / sorted(key=...) 常配合使用"
+     ]
+    },
+    {
+     "t": "五、容器进阶",
+     "p": [
+      "列表推导式 [x*2 for x in range(5) if x % 2 == 0]；字典/集合推导式同理",
+      "浅拷贝 copy.copy 只复制第一层，深拷贝 copy.deepcopy 递归复制",
+      "排序 sorted 返回新列表、list.sort 原地；key 指定排序依据",
+      "enumerate 同时取下标与值；zip 并行遍历"
+     ]
+    },
+    {
+     "t": "六、文件与异常",
+     "p": [
+      "open(path, 'r'/'w'/'a'/'rb')，encoding='utf-8'；with 自动关闭",
+      "read / readline / readlines；写入要 write 后 flush 或关闭",
+      "try / except / else / finally；捕获具体异常，别裸 except",
+      "raise 主动抛异常；自定义异常继承 Exception"
+     ]
+    },
+    {
+     "t": "七、面向对象",
+     "p": [
+      "class 定义类；__init__ 初始化；self 指实例本身，必须写在参数首位",
+      "实例属性与类属性区别；方法、类方法 @classmethod、静态方法 @staticmethod",
+      "继承 class Dog(Animal)；super().__init__()；方法重写",
+      "特殊方法 __str__ / __len__ / __eq__ 决定打印与比较行为"
+     ]
+    },
+    {
+     "t": "八、模块与标准库",
+     "p": [
+      "import module / from module import func / import as 起别名",
+      "if __name__ == '__main__': 只在直接运行时执行",
+      "常用库：os、sys、datetime、json、random、re、math、collections",
+      "pip 安装第三方包；虚拟环境 venv 隔离依赖"
+     ]
+    },
+    {
+     "t": "九、常见算法",
+     "p": [
+      "冒泡排序、选择排序：双层循环，时间复杂度 O(n²)",
+      "二分查找：前提是序列有序，每次砍一半，O(log n)",
+      "递归必须有出口；斐波那契、阶乘是典型例子",
+      "遍历字典用 items()；统计频次用 dict.get(k, 0) 或 Counter"
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "list(range(1, 5)) 的结果是：",
+     "o": [
+      "[1, 2, 3, 4, 5]",
+      "[1, 2, 3, 4]",
+      "[0, 1, 2, 3, 4]",
+      "[2, 3, 4]"
+     ],
+     "a": 1,
+     "why": "range 含头不含尾，range(1,5) 是 1、2、3、4。"
+    },
+    {
+     "q": "执行 a = [1, 2, 3]; b = a; b.append(4) 之后，a 的值是：",
+     "o": [
+      "[1, 2, 3]",
+      "[1, 2, 3, 4]",
+      "[4]",
+      "报错"
+     ],
+     "a": 1,
+     "why": "列表是可变对象，b = a 只复制引用，指向同一个列表；要独立用 a.copy() 或 a[:]。"
+    },
+    {
+     "q": "[x * 2 for x in range(3)] 的结果是：",
+     "o": [
+      "[2, 4, 6]",
+      "[0, 2, 4]",
+      "[0, 1, 2]",
+      "[2, 4]"
+     ],
+     "a": 1,
+     "why": "range(3) 是 0、1、2，各乘 2 得 0、2、4。"
+    },
+    {
+     "q": "下面哪种类型是不可变的？",
+     "o": [
+      "list",
+      "dict",
+      "tuple",
+      "set"
+     ],
+     "a": 2,
+     "why": "tuple 创建后不能改元素；list、dict、set 都是可变类型。"
+    },
+    {
+     "q": "with open('a.txt', encoding='utf-8') as f: 这样的写法主要好处是：",
+     "o": [
+      "读得更快",
+      "自动关闭文件，异常时也能正确释放",
+      "自动创建文件",
+      "自动转成二进制"
+     ],
+     "a": 1,
+     "why": "with 是上下文管理器，退出代码块必关文件，避免忘记 close 导致句柄泄漏。"
+    },
+    {
+     "q": "读字典里可能不存在的键、又不想抛 KeyError，应该用：",
+     "o": [
+      "d['k']",
+      "d.get('k')",
+      "d.k",
+      "d['k'] or 0"
+     ],
+     "a": 1,
+     "why": "get 不存在时返回 None 或指定默认值；d['k'] 会直接抛 KeyError。"
+    },
+    {
+     "q": "关于 copy.copy() 和 copy.deepcopy()，正确的是：",
+     "o": [
+      "两者完全等价",
+      "copy 只复制第一层，嵌套的可变对象仍共享；deepcopy 递归复制",
+      "deepcopy 只能用于列表",
+      "copy 会删除原对象"
+     ],
+     "a": 1,
+     "why": "浅拷贝遇到嵌套列表时内外仍指向同一对象，改嵌套元素会影响原数据。"
+    },
+    {
+     "q": "if __name__ == '__main__': 这段代码的作用是：",
+     "o": [
+      "判断文件是否存在",
+      "只在脚本被直接运行时执行其下代码，被 import 时不执行",
+      "定义主函数",
+      "强制程序退出"
+     ],
+     "a": 1,
+     "why": "直接运行时 __name__ 为 '__main__'，被 import 时是模块名，常用来放测试或入口逻辑。"
+    }
+   ],
+   "links": [
+    {
+     "t": "（云库现无 Python 讲义正文，待补）",
+     "note": true
+    },
+    {
+     "t": "云库原文 · 编程软件下载地址（1.2k 字）",
+     "doc": "578343033378"
+    },
+    {
+     "t": "题库 · Python 相关题",
+     "href": "#bank"
+    }
+   ]
+  },
+  {
+   "key": "hcie",
+   "name": "华为路由与交换",
+   "sub": "期末 · 笔试 + 配置题",
+   "accent": "#8A5B12",
+   "chapters": [
+    {
+     "t": "一、网络基础",
+     "p": [
+      "OSI 七层与 TCP/IP 四层对应：物理/数据链路/网络/传输/应用",
+      "封装与解封装：数据 → 段 → 包 → 帧 → 比特",
+      "常见端口：HTTP 80、HTTPS 443、SSH 22、Telnet 23、FTP 20/21、DNS 53、DHCP 67/68",
+      "TCP 三次握手（SYN、SYN+ACK、ACK）与四次挥手；UDP 无连接、开销小"
+     ]
+    },
+    {
+     "t": "二、IP 地址与子网",
+     "p": [
+      "私网段：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16",
+      "子网掩码与可用主机数 2^n - 2（n 为主机位）；/26 可用 62 台",
+      "VLSM 变长子网、CIDR 路由汇总",
+      "网关、ARP 解析 MAC、广播地址与网络地址不可分配给主机"
+     ]
+    },
+    {
+     "t": "三、交换基础",
+     "p": [
+      "交换机 MAC 地址表：学习源 MAC、按目的 MAC 转发、未知单播泛洪",
+      "VLAN 隔离广播域；Access 口只属一个 VLAN，Trunk 口承载多个 VLAN",
+      "802.1Q 打 Tag；华为命令 vlan batch 10 20、port link-type access/trunk、port default vlan 10",
+      "链路聚合 Eth-Trunk：manual 手工 / LACP 动态，提升带宽与冗余",
+      "STP 防二层环路：选根桥（优先级小者胜、再比 MAC）、端口状态 Blocking/Listening/Learning/Forwarding"
+     ]
+    },
+    {
+     "t": "四、路由基础",
+     "p": [
+      "路由表三要素：目的网段 / 掩码 / 下一跳或出接口",
+      "静态路由：ip route-static 192.168.2.0 255.255.255.0 10.0.0.2",
+      "默认路由 0.0.0.0/0.0.0.0，指向出口",
+      "华为默认优先级：直连 0、OSPF 10、静态 60；越小越优",
+      "最长掩码匹配优先；浮动静态路由靠调优先级做备份"
+     ]
+    },
+    {
+     "t": "五、动态路由",
+     "p": [
+      "RIP：距离矢量、跳数上限 15、每 30 秒更新、防环靠水平分割/毒性逆转",
+      "OSPF：链路状态、用 SPF 算最短路径、骨干区域 Area 0、非骨干必须挂骨干",
+      "OSPF 邻居建立：Hello → 2-Way → ExStart → Exchange → Loading → Full",
+      "DR/BDR 选举：比较接口优先级（默认 1，0 不参选）再比 Router ID"
+     ]
+    },
+    {
+     "t": "六、网络服务与安全",
+     "p": [
+      "DHCP 四步：Discover → Offer → Request → ACK；华为 dhcp enable + ip pool",
+      "NAT：静态一对一、动态多对多、NAPT（easy-ip）多对一PAT",
+      "ACL：基本 ACL 2000-2999 匹配源 IP；高级 ACL 3000-3999 匹配源/目的/协议/端口",
+      "ACL 通配符掩码：0 表示必须匹配，1 表示忽略"
+     ]
+    },
+    {
+     "t": "七、VRP 操作",
+     "p": [
+      "system-view 进系统视图、sysname 改名、quit 退一层、save 保存",
+      "interface GigabitEthernet 0/0/1 → ip address 192.168.1.1 24",
+      "display current-configuration 看当前配置、display ip routing-table 看路由表",
+      "display vlan / display port vlan 查 VLAN 与端口归属；undo 撤销配置"
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "默认路由的写法是：",
+     "o": [
+      "0.0.0.0 255.255.255.255",
+      "0.0.0.0/0（0.0.0.0 0.0.0.0）",
+      "255.255.255.255/32",
+      "127.0.0.0/8"
+     ],
+     "a": 1,
+     "why": "目的 0.0.0.0 掩码 0.0.0.0 表示任意目的，匹配不上明细路由时走它。"
+    },
+    {
+     "q": "VLAN 主要隔离的是：",
+     "o": [
+      "冲突域",
+      "广播域",
+      "路由域",
+      "管理域"
+     ],
+     "a": 1,
+     "why": "同一 VLAN 一个广播域；VLAN 之间要通必须走三层（VLANIF 或路由）。"
+    },
+    {
+     "q": "Trunk 端口的作用是：",
+     "o": [
+      "只允许一个 VLAN 通过",
+      "承载多个 VLAN，用 802.1Q 打 Tag 区分",
+      "自动分配 IP 地址",
+      "做链路聚合"
+     ],
+     "a": 1,
+     "why": "Trunk 用于交换机之间/上行，帧带 VLAN Tag；Access 口接终端，通常 untagged。"
+    },
+    {
+     "q": "华为设备上配置一条静态路由的完整命令是：",
+     "o": [
+      "ip route 192.168.2.0 24 10.0.0.2",
+      "ip route-static 192.168.2.0 255.255.255.0 10.0.0.2",
+      "route add 192.168.2.0 mask 255.255.255.0 10.0.0.2",
+      "static-route 192.168.2.0/24 next 10.0.0.2"
+     ],
+     "a": 1,
+     "why": "华为 VRP 用 ip route-static 目的网段 掩码 下一跳；ip route 是 Linux 的写法。"
+    },
+    {
+     "q": "OSPF 的骨干区域是：",
+     "o": [
+      "Area 1",
+      "Area 0",
+      "Area 100",
+      "任意区域都行"
+     ],
+     "a": 1,
+     "why": "骨干区域固定 Area 0，非骨干区域必须与骨干相连（或经虚连接）。"
+    },
+    {
+     "q": "DHCP 客户端获取地址的四步顺序是：",
+     "o": [
+      "Offer → Discover → Request → ACK",
+      "Discover → Offer → Request → ACK",
+      "Request → Offer → Discover → ACK",
+      "Discover → Request → Offer → ACK"
+     ],
+     "a": 1,
+     "why": "先广播找服务器（Discover），服务器给（Offer），客户端正式请求（Request），服务器确认（ACK）。"
+    },
+    {
+     "q": "子网 192.168.1.0/26 可用主机地址有多少个？",
+     "o": [
+      "64",
+      "62",
+      "30",
+      "126"
+     ],
+     "a": 1,
+     "why": "/26 主机位 6 位，2^6 - 2 = 62，去掉网络地址与广播地址。"
+    },
+    {
+     "q": "STP 的主要作用是：",
+     "o": [
+      "提高带宽",
+      "防止二层环路导致广播风暴",
+      "隔离广播域",
+      "做地址转换"
+     ],
+     "a": 1,
+     "why": "STP 通过阻塞冗余端口把环状拓扑变成树，防广播帧无限循环。"
+    }
+   ],
+   "links": [
+    {
+     "t": "云库原文 · 华为ICT备赛知识库（总表）（558.4k 字）",
+     "doc": "575282019216"
+    },
+    {
+     "t": "云库原文 · 华为ICT大赛备赛知识库（182.2k 字）",
+     "doc": "575432155550"
+    },
+    {
+     "t": "云库原文 · 华为ICT大赛考试大纲（6.5k 字）",
+     "doc": "575433683636"
+    },
+    {
+     "t": "云库原文 · 计算机网络协会培训会（0.9k 字）",
+     "doc": "559403834873"
+    },
+    {
+     "t": "虚练台 · VRP 命令（新）",
+     "href": "#lab"
+    }
+   ]
+  }
+ ]
 }

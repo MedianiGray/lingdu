@@ -682,7 +682,9 @@ window.__BOOT_PLATFORM = function (ctx) {
     }).join("");
 
     var links = (s.links || []).map(function (l) {
-      return '<a href="' + esc(l.href) + '">' + esc(l.t) + " →</a>";
+      if (l.doc) return '<button class="finlnk doc" data-fdoc="' + esc(l.doc) + '">' + esc(l.t) + "<i>站内读全文</i></button>";
+      if (l.note) return '<span class="finlnk note">' + esc(l.t) + "</span>";
+      return '<a class="finlnk" href="' + esc(l.href) + '">' + esc(l.t) + " →</a>";
     }).join("");
 
     host.innerHTML = head +
@@ -701,6 +703,12 @@ window.__BOOT_PLATFORM = function (ctx) {
           else { st2.p = {}; st2.q = {}; }
           finPut(s2.key, st2);
           renderFinTabs(); renderFinBody();
+          return;
+        }
+        var db = e.target.closest ? e.target.closest("[data-fdoc]") : null;
+        if (db) {
+          var did = db.getAttribute("data-fdoc");
+          if (window.__LD_OPEN_DOC) window.__LD_OPEN_DOC(did);
           return;
         }
         var pt = e.target.closest ? e.target.closest("[data-fk]") : null;
@@ -743,4 +751,5 @@ window.__BOOT_PLATFORM = function (ctx) {
   initLab();
   renderFinTabs();
   renderFinBody();
+  window.__LD_PLAT_REFRESH = function () { renderPlat(); };
 };

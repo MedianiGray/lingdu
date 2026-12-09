@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -6,7 +6,7 @@
 <title>灵度工坊 · 题库与期末</title>
 <meta name="description" content="灵度工坊：以题库为主驾的学习平台。五例共 3060 题（HCIA-AI、云赛道、基础软件、网络赛道、我的上传），按题型抽卷、答完自动切题、答案以原始文档为准；另有期末冲刺（Linux / Python / 华为路由与交换）、本机虚练台、资料库与记录。单文件静态页、无追踪、无第三方脚本。">
 <meta name="theme-color" content="#0E5A46">
-<link rel="canonical" href="https://medianigray.github.io/tiku-hub/">
+<link rel="canonical" href="https://medianigray.github.io/lingdu/">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="灵度工坊">
@@ -15,10 +15,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="灵度工坊 · 题库与期末">
 <meta property="og:description" content="灵度工坊：以题库为主驾的学习平台，五例 3060 题；期末冲刺覆盖 Linux、Python、华为路由与交换；另有本机虚练台、资料库与记录，单文件静态页。">
-<meta property="og:url" content="https://medianigray.github.io/tiku-hub/">
+<meta property="og:url" content="https://medianigray.github.io/lingdu/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/tiku-hub/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
 <style>
   :root{
     --bg:#F7F7F4; --card:#FFFFFF; --ink:#15191C; --sub:#5C645E; --mute:#8A928B;
@@ -1420,6 +1420,34 @@
   .finops{margin-left:auto;display:flex;gap:8px}
   .finops button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:12px;color:var(--mute);cursor:pointer;font-family:inherit}
   .finops button:hover{border-color:var(--brand);color:var(--brand)}
+  /* 云库正文层：阅读器 + 正文搜索 */
+  .wps-mode{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+  .wps-mode button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 11px;font-size:12px;color:var(--mute);cursor:pointer;font-family:inherit}
+  .wps-mode button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--ink)}
+  .wps-read{font-family:var(--mono);font-size:10.5px;color:var(--brand);border:1px solid var(--brand);border-radius:5px;padding:1px 5px;margin-left:8px;vertical-align:1px}
+  .wps-act.doc{border:0;background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:4px 9px;font-size:12px;cursor:pointer;font-family:inherit;margin-right:6px}
+  .wps-row.bodyhit{align-items:flex-start}
+  .bhit-n{font-family:var(--mono);font-size:11px;color:var(--brand);margin-left:8px}
+  .bhit-s{font-size:12px;color:var(--mute);line-height:1.7;margin-top:3px;word-break:break-all}
+  .docmask{position:fixed;inset:0;background:rgba(24,26,24,.42);display:none;z-index:900;padding:28px 18px;overflow:auto}
+  .docmask.on{display:block}
+  .docbox{max-width:1000px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.22);display:flex;flex-direction:column;max-height:calc(100vh - 56px)}
+  .dochead{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .docid b{font-size:15px;display:block;line-height:1.4}
+  .docid span{font-family:var(--mono);font-size:11px;color:var(--mute);display:block;margin-top:3px;word-break:break-all}
+  .docops{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .docops input{border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:12.5px;font-family:inherit;width:170px;color:var(--ink)}
+  .docops span{font-family:var(--mono);font-size:11px;color:var(--mute)}
+  .docops button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 11px;font-size:12.5px;color:var(--sub);cursor:pointer;font-family:inherit}
+  .docops button:hover{border-color:var(--brand);color:var(--brand)}
+  .docbody{overflow:auto;padding:16px 20px 26px}
+  .docpre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:12.8px;line-height:1.85;color:var(--ink)}
+  .docpre mark{background:#ffeaa0;color:inherit;padding:0 1px;border-radius:2px}
+  @media (max-width:640px){
+    .docmask{padding:10px 8px}
+    .docbox{max-height:calc(100vh - 20px)}
+    .docops input{width:120px}
+  }
   .finbar{flex:1;min-width:160px;height:6px;background:var(--line-2);border-radius:4px;overflow:hidden}
   .finbar i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s}
   .fingrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -1445,8 +1473,12 @@
   .fq-why{margin-top:9px;font-size:12.5px;color:var(--sub);background:var(--bg);border-left:2px solid var(--brand);padding:7px 10px;border-radius:0 6px 6px 0;line-height:1.7;display:none}
   .fq-why.on{display:block}
   .finlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-  .finlinks a{font-size:12.5px;color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:5px 11px;background:#fff}
-  .finlinks a:hover{border-color:var(--brand)}
+  .finlinks a,.finlinks .finlnk{font-size:12.5px;color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:5px 11px;background:#fff;font-family:inherit;cursor:pointer}
+  .finlinks a:hover,.finlinks .finlnk:hover{border-color:var(--brand)}
+  .finlinks .finlnk.doc{color:#0d6b45;border-color:#bfe4d3;background:#f3fbf7}
+  .finlinks .finlnk.doc:hover{border-color:#0d6b45;background:#e9f7f0}
+  .finlinks .finlnk.doc i{font-style:normal;font-size:10.5px;color:#5d8a76;margin-left:6px}
+  .finlinks .finlnk.note{color:#8a8f96;border-style:dashed;background:#fafafa;cursor:default}
   .platgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}
   .modcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;position:relative;transition:border-color .15s,box-shadow .15s}
   .modcard:hover{border-color:var(--brand);box-shadow:0 6px 20px rgba(14,90,70,.07)}
@@ -1504,6 +1536,12 @@
   .labbrief .lb-ans{margin-top:9px;font-family:var(--mono);font-size:12px;color:var(--brand);background:var(--brand-soft);border:1px solid #D8E7DF;border-radius:7px;padding:7px 10px;display:none}
   .labbrief .lb-ans.show{display:block}
   @media (max-width:900px){.labwrap{grid-template-columns:1fr}.labterm{max-height:340px}}
+  .labmodes{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+  .labmodes button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--sub);cursor:pointer;font-family:inherit}
+  .labmodes button:hover{border-color:var(--brand);color:var(--brand)}
+  .labmodes button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  #labVrp[hidden],#labLinux[hidden]{display:none}
+  .labbrief pre{font-family:var(--mono);font-size:11.5px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -1525,7 +1563,7 @@
     </nav>
     <div class="hd-act">
       <span class="ai-dot" id="aiDot"><i></i><span id="aiText">本地模型检测中</span></span>
-      <a class="gh" id="repoLink" href="https://github.com/MedianiGray/tiku-hub" target="_blank" rel="noopener">GitHub</a>
+      <a class="gh" id="repoLink" href="https://github.com/MedianiGray/lingdu" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
   <div class="mnav" id="mnav">
@@ -1548,7 +1586,7 @@
         <span class="ver" id="verLine">四例：第一例 HCIA-AI · 第二例 云赛道 · 第三例 基础软件 · 第四例 网络赛道</span>
         <h1>把题收进来，<br>用眼睛记住它。</h1>
         <p>灵度工坊。题库是主驾，也是第 1 卖点；资料库、记录、虚练台是副驾。这学期先把期末保住——Linux、Python、华为路由与交换三科，考点与自测已经摆上桌。</p>
-        <p class="byline">覃祖悦（MedianiGray）维护 · 最近更新 <span class="mono">__BUILD_DATE__</span> · <a href="https://github.com/MedianiGray/tiku-hub" target="_blank" rel="noopener">采集与修复记录在仓库</a></p>
+        <p class="byline">覃祖悦（MedianiGray）维护 · 最近更新 <span class="mono">__BUILD_DATE__</span> · <a href="https://github.com/MedianiGray/lingdu" target="_blank" rel="noopener">采集与修复记录在仓库</a></p>
       </div>
       <ul class="meta">
         <li><span>平台模块</span><b>5 · 题库为主驾</b></li>
@@ -1642,6 +1680,11 @@
         </div>
         <div class="note">本机假终端，不连真机、不发请求：命令在页面里跑，判分看输出。做完打进本机记录。</div>
       </div>
+      <div class="labmodes" id="labModes">
+        <button data-lm="linux" class="on">Linux 命令 · 8 关</button>
+        <button data-lm="vrp">VRP 路由交换 · 8 关</button>
+      </div>
+      <div id="labLinux">
       <div class="labwrap">
         <aside class="labtasks">
           <div class="lt-h"><span>关卡</span><b id="labProg">0 / 8</b></div>
@@ -1670,6 +1713,8 @@
           <div class="labbrief" id="labBrief"></div>
         </div>
       </div>
+      </div>
+      <div id="labVrp" hidden></div>
     </div>
   </section>
 
@@ -1944,7 +1989,7 @@
         </div>
       </div>
       <div class="legal-foot">
-        <span>完整条款见仓库 <a href="https://github.com/MedianiGray/tiku-hub/blob/main/DISCLAIMER.md">DISCLAIMER.md</a></span>
+        <span>完整条款见仓库 <a href="https://github.com/MedianiGray/lingdu/blob/main/DISCLAIMER.md">DISCLAIMER.md</a></span>
         <span>联系邮箱：3534226279@qq.com</span>
       </div>
     </div>

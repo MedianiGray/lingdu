@@ -9,6 +9,9 @@ app = open(os.path.join(ROOT, "site", "app.js"), encoding="utf-8").read()
 plat_path = os.path.join(ROOT, "site", "platform.js")
 if os.path.exists(plat_path):
     app = open(plat_path, encoding="utf-8").read() + "\n" + app
+vrp_path = os.path.join(ROOT, "site", "vrp.js")
+if os.path.exists(vrp_path):
+    app = app + "\n" + open(vrp_path, encoding="utf-8").read()
 data = open(os.path.join(ROOT, "data", "questions.json"), encoding="utf-8").read()
 
 if "</script" in app:
@@ -266,6 +269,35 @@ if os.path.exists(wps_path):
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     st = payload["wps"]["stats"]
     print("wps:", st["dirs"], "目录 /", st["files"], "文件")
+
+# 云库正文层：文件已抽成本地纯文本，站内直接读、直接搜，不再只是外链
+wt_idx = os.path.join(ROOT, "data", "wps", "text-index.json")
+wt_dir = os.path.join(ROOT, "data", "wps", "text")
+wt_out = os.path.join(ROOT, "docs", "data", "wps")
+if os.path.exists(wt_idx):
+    widx = json.load(open(wt_idx, encoding="utf-8"))
+    slim = [{"id": r["id"], "n": r["n"], "p": r.get("p", ""), "e": r.get("e", ""),
+             "chars": r.get("chars", 0), "topic": r.get("topic", ""),
+             "ok": bool(r.get("ok")), "note": r.get("note", "")} for r in widx["items"]]
+    payload["wpsText"] = {"schema": widx.get("schema"), "note": widx.get("note"),
+                          "stats": widx.get("stats"), "items": slim}
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    if os.path.isdir(wt_out):
+        shutil.rmtree(wt_out)
+    os.makedirs(wt_out)
+    allmap = {}
+    for fn in os.listdir(wt_dir):
+        if not fn.endswith(".json"):
+            continue
+        j = json.load(open(os.path.join(wt_dir, fn), encoding="utf-8"))
+        json.dump(j, open(os.path.join(wt_out, fn), "w", encoding="utf-8"),
+                  ensure_ascii=False, separators=(",", ":"))
+        allmap[str(j["id"])] = {"n": j["n"], "p": j.get("p", ""), "text": j.get("text", "")}
+    json.dump(allmap, open(os.path.join(wt_out, "all.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, separators=(",", ":"))
+    print("wpsText:", len(slim), "份（抽到字", sum(1 for r in slim if r["ok"]), "份 /",
+          round(sum(r["chars"] for r in slim) / 10000.0, 1), "万字）",
+          "| all.json", round(os.path.getsize(os.path.join(wt_out, "all.json")) / 1048576.0, 2), "MB")
 
 # 答案验证分层：doubt 存疑清单，platform 状态由前端回填
 verify_path = os.path.join(ROOT, "data", "answer-verify.json")

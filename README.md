@@ -2,15 +2,19 @@
 
 把散落在各处的题库，收进一个能用眼睛记住的仓库。
 
-在线页面：**https://medianigray.github.io/tiku-hub/** ｜ 仓库：[MedianiGray/tiku-hub](https://github.com/MedianiGray/tiku-hub)
+在线页面：**https://medianigray.github.io/lingdu/** ｜ 仓库：[MedianiGray/lingdu](https://github.com/MedianiGray/lingdu)
 
 ## 先说清楚定位
 
-这是一个**平台**，名字定了叫**灵度工坊**。骨架先定：题库是主驾（第 1 卖点），期末冲刺、资料库、记录、虚练台当副驾——副驾也留最小可用入口，不做成装饰。仓库名与域名暂时还是 `tiku-hub`，换壳不动肉。
+这是一个**平台**，名字定了叫**灵度工坊**。骨架先定：题库是主驾（第 1 卖点），期末冲刺、资料库、记录、虚练台当副驾——副驾也留最小可用入口，不做成装饰。仓库已随名字改成 `lingdu`，旧地址 `tiku-hub` 由 GitHub 自动重定向。
 
 首页最上面那张「00 / PLATFORM」就是这张地图：谁在主位、谁在建、各有多少东西，一眼看得到，点进去就是那个模块。
 
 **这一轮的重心是期末**：先把 Linux、Python、华为路由与交换三科保住，考点清单 + 自测卷已经摆在 `#final` 里，勾一条算一条，答一题算一题，进度存本机。
+
+云库资料不再只是外链：WPS 云库里 82 份文本类文件（docx / pdf / pptx / xlsx / sql / py / md / txt …）已下载并抽成本地纯文本，178.8 万字，站内可读全文、可跨文件搜正文。抽不到字的（扫描件 PDF、老版 .doc/.ppt 二进制）在索引里逐条标了原因，不假装有内容。
+
+虚练台现在有两个模式：**Linux 命令**（假终端 22 条命令，按输出判分）与 **VRP 路由交换**（华为 S5700 命令行模拟：用户/系统/接口三视图、命令缩写、错误提示、`display current-configuration` / `display ip routing-table` 等，8 关按设备状态判分）。
 
 题库这块真正想解决的是三件事：
 

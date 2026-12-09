@@ -5307,7 +5307,10 @@
 
   /* ===== WPS 班级云库资料层 ===== */
   var WPS = (DATA.wps && DATA.wps.items) ? DATA.wps.items : [];
-  var WPS_ST = { q: "", kind: "all", topic: "all", show: 30 };
+  var WPS_ST = { q: "", kind: "all", topic: "all", show: 30, mode: "name" };
+  var WPS_DOC = {};
+  ((DATA.wpsText && DATA.wpsText.items) || []).forEach(function (r) { WPS_DOC[r.id] = r; });
+  var WPS_ALL = null, WPS_ALL_LOADING = false;
   var WPS_ICO = { "文档": "DOC", "表格": "XLS", "演示": "PPT", "PDF": "PDF", "压缩包": "ZIP", "文本": "TXT", "视频": "VID", "其他": "FILE" };
   var WPS_OTHER = { "图片": 1, "文本": 1, "视频": 1, "演示": 1, "其他": 1 };
 
@@ -5327,6 +5330,145 @@
       for (var i = 0; i < kws.length; i++) if (hay.indexOf(kws[i]) < 0) return false;
       return true;
     });
+  }
+
+  /* ---- 正文阅读器：云端文件已抽成本地纯文本，点开就能读，不必回 WPS ---- */
+  var docMask = null, docCache = {};
+
+  function ensureDocMask() {
+    if (docMask) return docMask;
+    var d = document.createElement("div");
+    d.className = "docmask";
+    d.innerHTML = '<div class="docbox" role="dialog" aria-modal="true">' +
+      '<div class="dochead"><div class="docid"><b id="docTitle">正文</b><span id="docPath"></span></div>' +
+      '<div class="docops"><input id="docFind" placeholder="页内搜关键词" autocomplete="off">' +
+      '<span id="docHitN"></span><button id="docCopy">复制全文</button><button id="docClose">关闭</button></div></div>' +
+      '<div class="docbody"><pre class="docpre" id="docBody"></pre></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) {
+      if (e.target === d) closeDoc();
+    });
+    d.querySelector("#docClose").addEventListener("click", closeDoc);
+    d.querySelector("#docCopy").addEventListener("click", function () {
+      var t = d.querySelector("#docBody").getAttribute("data-raw") || "";
+      try {
+        navigator.clipboard.writeText(t);
+        this.textContent = "已复制";
+        var b = this;
+        setTimeout(function () { b.textContent = "复制全文"; }, 1400);
+      } catch (err) {}
+    });
+    d.querySelector("#docFind").addEventListener("input", function () { paintDoc(this.value.trim()); });
+    docMask = d;
+    return d;
+  }
+
+  function closeDoc() { if (docMask) docMask.classList.remove("on"); }
+
+  function paintDoc(q) {
+    if (!docMask) return;
+    var pre = docMask.querySelector("#docBody");
+    var raw = pre.getAttribute("data-raw") || "";
+    var hit = docMask.querySelector("#docHitN");
+    if (!q) {
+      pre.innerHTML = escR(raw);
+      hit.textContent = "";
+      return;
+    }
+    var low = raw.toLowerCase(), ql = q.toLowerCase(), i = 0, n = 0, out = "";
+    while (true) {
+      var p = low.indexOf(ql, i);
+      if (p < 0) { out += escR(raw.slice(i)); break; }
+      out += escR(raw.slice(i, p)) + "<mark>" + escR(raw.slice(p, p + q.length)) + "</mark>";
+      i = p + q.length;
+      n++;
+      if (n > 400) { out += escR(raw.slice(i)); break; }
+    }
+    pre.innerHTML = out;
+    hit.textContent = n ? n + " 处" : "没找到";
+    var first = pre.querySelector("mark");
+    if (first && first.scrollIntoView) first.scrollIntoView({ block: "center" });
+  }
+
+  function openDoc(id, q) {
+    var meta = WPS_DOC[id] || {};
+    var d = ensureDocMask();
+    var pre = d.querySelector("#docBody");
+    d.querySelector("#docTitle").textContent = meta.n || id;
+    d.querySelector("#docPath").textContent = (meta.p || "") + (meta.chars ? " · " + meta.chars + " 字" : "");
+    d.querySelector("#docFind").value = q || "";
+    var local = WPS_ALL ? (WPS_ALL[id] && WPS_ALL[id].text) : null;
+    if (local) {
+      pre.setAttribute("data-raw", local);
+      d.classList.add("on");
+      paintDoc(q || "");
+      return;
+    }
+    pre.textContent = "正在取正文…";
+    pre.setAttribute("data-raw", "");
+    d.classList.add("on");
+    fetch("data/wps/" + id + ".json").then(function (r) { return r.json(); }).then(function (j) {
+      var t = j.text || "";
+      docCache[id] = t;
+      pre.setAttribute("data-raw", t);
+      paintDoc(q || "");
+    }).catch(function () {
+      pre.textContent = "取不到这份正文（构建时可能没抽出字，见索引里的说明）。";
+    });
+  }
+  window.__LD_OPEN_DOC = openDoc;
+
+  function ensureAll(cb) {
+    if (WPS_ALL) return cb();
+    if (WPS_ALL_LOADING) { setTimeout(function () { ensureAll(cb); }, 250); return; }
+    WPS_ALL_LOADING = true;
+    fetch("data/wps/all.json").then(function (r) { return r.json(); }).then(function (j) {
+      WPS_ALL = j;
+      WPS_ALL_LOADING = false;
+      cb();
+    }).catch(function () { WPS_ALL = {}; WPS_ALL_LOADING = false; cb(); });
+  }
+
+  function bodyHits(q) {
+    var out = [], ql = q.toLowerCase();
+    Object.keys(WPS_ALL || {}).forEach(function (id) {
+      var rec = WPS_ALL[id] || {}, t = rec.text || "";
+      var low = t.toLowerCase(), n = 0, i = 0, snips = [];
+      while (n < 3) {
+        var p = low.indexOf(ql, i);
+        if (p < 0) break;
+        snips.push(t.slice(Math.max(0, p - 55), Math.min(t.length, p + q.length + 75)).replace(/\s+/g, " "));
+        i = p + ql.length;
+        n++;
+      }
+      if (n) {
+        var total = low.split(ql).length - 1;
+        out.push({ id: id, n: rec.n || id, p: rec.p || "", total: total, snips: snips });
+      }
+    });
+    out.sort(function (a, b) { return b.total - a.total; });
+    return out;
+  }
+
+  function renderBodyHits(q) {
+    var list = document.getElementById("wpsList");
+    if (!list) return;
+    var hits = bodyHits(q);
+    var cnt = document.getElementById("wpsCount");
+    if (!hits.length) {
+      list.innerHTML = '<div class="rnone">82 份正文里没有这个关键词。</div>';
+    } else {
+      list.innerHTML = hits.slice(0, 40).map(function (h) {
+        return '<div class="wps-row bodyhit"><div class="wps-ico">TXT</div>' +
+          '<div class="wps-main"><div class="wps-name"><a href="javascript:;" data-doc="' + escR(h.id) + '" data-q="' + escR(q) + '">' +
+          escR(h.n) + "</a><span class=\"bhit-n\">" + h.total + " 处</span></div>" +
+          '<div class="wps-path">' + escR(h.p) + "</div>" +
+          h.snips.map(function (s) { return '<div class="bhit-s">…' + escR(s) + "…</div>"; }).join("") +
+          "</div></div>";
+      }).join("");
+    }
+    if (cnt) cnt.textContent = "正文命中 " + hits.length + " 份文件" +
+      (hits.length > 40 ? "，显示前 40 份" : "");
   }
 
   function renderWpsSum() {
@@ -5356,10 +5498,13 @@
         var k = wpsKind(it);
         var ico = it.t === "dir" ? "DIR" : (WPS_ICO[k] || "FILE");
         var path = it.p || "班级云库";
+        var doc = WPS_DOC[it.id];
         return '<div class="wps-row">' +
           '<div class="wps-ico' + (it.t === "dir" ? " dir" : "") + '">' + escR(ico) + "</div>" +
-          '<div class="wps-main"><div class="wps-name">' + hl(it.n, kws) + "</div>" +
+          '<div class="wps-main"><div class="wps-name">' + hl(it.n, kws) +
+          (doc && doc.ok ? '<span class="wps-read">可读 ' + (doc.chars >= 1000 ? Math.round(doc.chars / 1000) + "k" : doc.chars) + " 字</span>" : "") + "</div>" +
           '<div class="wps-path">' + escR(path) + " · " + escR(k) + (it.d ? " · L" + it.d : "") + (it.topic ? ' · <b class="wps-topic">' + escR(it.topic) + "</b>" : "") + "</div></div>" +
+          (doc && doc.ok ? '<button class="wps-act doc" data-doc="' + escR(it.id) + '">读全文</button>' : "") +
           (it.u ? '<a class="wps-act" href="' + escR(it.u) + '" target="_blank" rel="noopener noreferrer">去云库 ↗</a>' : "") +
           "</div>";
       }).join("");
@@ -5406,10 +5551,43 @@
       });
     }
     var q = document.getElementById("wpsQ");
-    if (q) q.addEventListener("input", function () {
-      WPS_ST.q = q.value.trim();
-      WPS_ST.show = 30;
-      renderWps();
+    if (q) {
+      var bar = document.createElement("div");
+      bar.className = "wps-mode";
+      bar.innerHTML = '<button data-mode="name" class="on">搜文件名</button>' +
+        '<button data-mode="body">搜正文（' + Object.keys(WPS_DOC).length + ' 份，已抽成本地文本）</button>';
+      q.parentNode.insertBefore(bar, q.nextSibling);
+      bar.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        bar.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        WPS_ST.mode = b.getAttribute("data-mode");
+        if (WPS_ST.mode === "body") {
+          ensureAll(function () {
+            if (WPS_ST.q.length >= 2) renderBodyHits(WPS_ST.q);
+            else {
+              var list = document.getElementById("wpsList");
+              if (list) list.innerHTML = '<div class="rnone">输入两个字以上，在 ' + Object.keys(WPS_DOC).length + " 份正文里搜。</div>";
+            }
+          });
+        } else renderWps();
+      });
+      q.addEventListener("input", function () {
+        WPS_ST.q = q.value.trim();
+        WPS_ST.show = 30;
+        if (WPS_ST.mode === "body") {
+          if (WPS_ST.q.length >= 2) ensureAll(function () { renderBodyHits(WPS_ST.q); });
+          else renderWps();
+        } else renderWps();
+      });
+    }
+    var wl = document.getElementById("wpsList");
+    if (wl) wl.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-doc]");
+      if (!b) return;
+      e.preventDefault();
+      openDoc(b.getAttribute("data-doc"), b.getAttribute("data-q") || "");
     });
     var chips = document.getElementById("wpsChips");
     if (chips) chips.addEventListener("click", function (e) {
