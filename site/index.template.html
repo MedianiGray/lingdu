@@ -1295,8 +1295,56 @@
   .case-card .cc-types .ctype:hover{border-color:var(--brand);color:var(--brand)}
   .case-card .cc-types .ctype b{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--mute)}
 
+  /* 做过的场次：一行一场，右侧一个 × 精确删 */
+  .histlist{max-height:52vh;overflow:auto;margin:10px 0 6px}
+  .hrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+  .hrow:last-child{border-bottom:0}
+  .h-main{flex:1 1 auto;min-width:0}
+  .h-main b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .h-sub{font-size:11px;color:var(--mute)}
+  .h-num{flex:0 0 auto;display:flex;gap:8px;font-size:11.5px;color:var(--sub);font-family:var(--mono)}
+  .h-dur{flex:0 0 auto;font-size:11px;color:var(--mute)}
+  .h-del{flex:0 0 auto;width:24px;height:24px;border:1px solid var(--line);background:#fff;border-radius:6px;
+    color:var(--mute);font-size:15px;line-height:1;cursor:pointer}
+  .h-del:hover{border-color:#D8A79E;color:#8C3428;background:#FDECEA}
+  .hist-foot{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px;border-top:1px solid var(--line)}
+  .hist-q{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .hist-q .lab{font-size:12px;color:var(--mute)}
+  .hist-q input{border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12.5px;width:130px;font-family:var(--mono)}
+  .hist-q .cap{flex:1 0 100%;font-size:11px;color:var(--mute)}
+
   /* 自动跳题按钮：开着时和主色一致，一眼看出答题是连着的 */
   #autoNextBtn.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+
+  /* 题干按文档原样排版：代码段独立成块，保留换行与缩进 */
+  .stem .qline{margin:0 0 6px;font-weight:600}
+  .stem .qline:last-child{margin-bottom:0}
+  .stem .qcode{margin:9px 0;padding:10px 12px;background:#F5F7F4;border:1px solid var(--line);
+    border-left:3px solid #C4CFC6;border-radius:6px;font-family:var(--mono);font-size:12.8px;
+    line-height:1.62;font-weight:400;color:#20302A;white-space:pre;overflow-x:auto;tab-size:2}
+  .stem .qcode + .qline{margin-top:9px}
+  .opt>span:not(.l){white-space:pre-wrap}
+
+  /* 答案与文档不一致：题面上直接说清楚，不能只藏在标签里 */
+  .srcflag{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 12px;
+    padding:8px 11px;border-radius:8px;font-size:12.5px;font-weight:400;line-height:1.6;
+    border:1px solid #E3C98A;background:#FDF7E6;color:#6B4E12}
+  .srcflag.bysite{border-color:#B9CBDD;background:#EEF4FA;color:#1E4E79}
+  .srcflag b{font-family:var(--mono);font-weight:700}
+  .srcflag .sf-w{color:#7A5A16;opacity:.92}
+  .srcflag.bysite .sf-w{color:#2B5C86}
+  .srcflag .sf-r{font-size:11px;opacity:.7}
+  .srcflag .linkbtn{font-size:12px;color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .qmeta .srcpill{border-color:#E3C98A;background:#FDF7E6;color:#6B4E12}
+  .qmeta-more{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:6px;
+    padding:0 8px;height:22px;line-height:20px;font-size:13px;color:var(--mute);cursor:pointer}
+  .qmeta-more:hover{border-color:var(--brand);color:var(--brand)}
+
+  /* 简洁档：题型条压成一行小字，标签行不抢题干的位置 */
+  html[data-lean="on"] .typebar{padding-top:3px;padding-bottom:3px}
+  html[data-lean="on"] .typebar .bkchip{font-size:11.5px;padding:2px 9px;border-radius:6px}
+  html[data-lean="on"] .qmeta{margin-bottom:8px;gap:8px}
+  html[data-lean="on"] .qcard{padding-top:14px}
 
   /* 自动判对错：就地出结果，不写记录 */
   .judgebox{margin-top:12px;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.75;
@@ -1807,6 +1855,7 @@
       <button class="tool" data-tool="search"><b>全库检索</b></button>
       <button class="tool" data-tool="review"><b>生成复习单</b></button>
       <button class="tool" data-tool="report"><b>总体总结</b></button>
+      <button class="tool" data-tool="hist"><b>做过的场次</b></button>
       <button class="tool" data-tool="export"><b>导出记录</b></button>
       <button class="tool" data-tool="reset"><b>清空记录</b></button>
     </div>
@@ -1822,6 +1871,24 @@
       <button class="btn-line" id="memPrev">上一题</button>
       <button class="btn-line" id="memVeil">遮住答案</button>
       <button class="btn-line" id="memNext">下一题</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="histOv" hidden>
+  <div class="ovcard set">
+    <div class="ov-h"><h3>做过的场次</h3><button class="ov-x" data-close="histOv" aria-label="关闭">×</button></div>
+    <div class="cap">每开一套题算一场，记题量、做对几道、花了多久。哪条没价值就单独删，删错了能撤回。</div>
+    <div class="histlist" id="histList"></div>
+    <div class="hist-foot">
+      <button class="linkbtn" id="histUndo" hidden>撤回刚才删掉的一条</button>
+      <button class="linkbtn" id="histClear">清空场次记录（不动答题记录）</button>
+    </div>
+    <div class="hist-q">
+      <span class="lab">按题清记录</span>
+      <input id="histQid" inputmode="numeric" maxlength="8" placeholder="题号，如 1030012">
+      <button class="linkbtn" id="histQdel">删掉这题的全部记录</button>
+      <span class="cap">错题、复测排期、作答一并清掉，只动这一道，别的题不受影响</span>
     </div>
   </div>
 </div>
@@ -1842,6 +1909,17 @@
     <div class="set-row"><span class="lab">点选即判</span>
       <label class="switch"><input type="checkbox" id="setQuick"> 单选 / 判断点中选项就直接判</label>
       <span class="cap">多选仍要点「提交答案」，填空要先写完再提交</span>
+    </div>
+    <div class="set-row"><span class="lab">判分口径</span>
+      <div class="seg">
+        <button data-set-ansmode="doc">文档答案（默认）</button>
+        <button data-set-ansmode="site">本站复核答案</button>
+      </div>
+      <span class="cap">站内答案和你给的文档不一致时，默认按文档判；改过的地方在题面标出，随时可换回来</span>
+    </div>
+    <div class="set-row"><span class="lab">界面简洁</span>
+      <label class="switch"><input type="checkbox" id="setLean"> 题目卡只留题型、题号、题干、选项</label>
+      <span class="cap">来源、套、精讲、重复这些标签收进「⋯」，点一下再展开</span>
     </div>
     <div class="rv-sec">阅读模式</div>
     <div class="mode-cards">
@@ -2062,6 +2140,7 @@
         <button class="linkbtn" id="paperBtn">整卷总览</button>
         <button class="linkbtn" id="reviewBtn">复习单</button>
         <button class="linkbtn" id="reportBtn">总体总结</button>
+        <button class="linkbtn" id="histBtn">做过的场次</button>
         <button class="linkbtn" id="setBtn">显示设置</button>
       </div>
       <details class="side-more">

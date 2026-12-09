@@ -61,7 +61,7 @@ for fn, key, base in (("cloud-prov.json", "cloudprov", 970000), ("base-sw.json",
             item["af"] = q["af"]
         if q.get("tip"):
             item["tip"] = q["tip"]
-        for _f in ("answerNote", "doubtNote", "dupOf"):
+        for _f in ("answerNote", "doubtNote", "dupOf", "fmt"):
             if q.get(_f):
                 item[_f] = q[_f]
         extra2.append(item)
@@ -150,6 +150,9 @@ if os.path.isdir(sets_dir):
                     "setKey": s["key"], "setName": sd["meta"]["name"],
                     "setDate": sd["meta"]["uploaded"], "setSrc": sd["meta"]["source"],
                 }
+                for _f in ("answerNote", "doubtNote", "dupOf", "inferred", "tip", "af", "fmt"):
+                    if q.get(_f):
+                        item[_f] = q[_f]
                 xs = (xchk.get("q") or {}).get(s["key"] + ":" + str(q["no"]))
                 if xs:
                     item["xv"] = xs
@@ -250,6 +253,19 @@ if os.path.exists(verify_path):
     payload["verify"] = json.load(open(verify_path, encoding="utf-8"))
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("verify: 存疑", payload["verify"]["stats"]["doubt"])
+
+# 答案溯源账本：文档原答案 vs 站内当前答案，差一条就得在界面上标一条
+asrc_path = os.path.join(ROOT, "data", "answer-source.json")
+if os.path.exists(asrc_path):
+    asrc = json.load(open(asrc_path, encoding="utf-8"))
+    amap = {}
+    for it in payload["questions"]:
+        rec = (asrc.get("map") or {}).get(str(it.get("id")))
+        if rec:
+            amap[str(it.get("id"))] = rec
+    payload["answerSource"] = {"meta": asrc.get("meta") or {}, "map": amap}
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("answerSource:", len(amap), "题答案与文档不一致（账本内", len(asrc.get("map") or {}), "条）")
 
 # 学习记录：实操沉淀成可检索条目（命令可复制、可跳回题库）
 notes_path = os.path.join(ROOT, "data", "notes", "notes.json")

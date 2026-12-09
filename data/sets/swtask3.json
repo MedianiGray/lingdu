@@ -37,7 +37,7 @@
   {
    "no": 2,
    "t": "s",
-   "q": "现有分区表t定义语句如下 CREATE TABLE t ( col1 integer NOT NULL, col2 character varying(60) ) PARTITION BY RANGE (col1) ( PARTITION P1 VALUES LESS THAN(5000), PARTITION P2 VALUES LESS THAN(10000), PARTITION P3 VALUES LESS THAN(15000) ); 现执行插入语句:INSERT INTO t VALUES(20000); 以下选项哪个是正确的执行结果？",
+   "q": "现有分区表t定义语句如下：\nCREATE TABLE t\n(\ncol1 integer NOT NULL,\ncol2 character varying(60)\n) PARTITION BY RANGE (col1)\n(\nPARTITION P1 VALUES LESS THAN(5000),\nPARTITION P2 VALUES LESS THAN(10000),\nPARTITION P3 VALUES LESS THAN(15000)\n);\n现执行插入语句：INSERT INTO t VALUES(20000);\n以下选项哪个是正确的执行结果？",
    "o": [
     "插入失败，原因是无法匹配到合适的分区",
     "插入失败，原因是语法错误",
@@ -49,7 +49,8 @@
    ],
    "ansRaw": "A",
    "sn": 2,
-   "topic": "PostgreSQL"
+   "topic": "PostgreSQL",
+   "fmt": "code"
   },
   {
    "no": 3,
@@ -1083,7 +1084,7 @@
   {
    "no": 62,
    "t": "m",
-   "q": "void foo(float a1, float a2, float b1, float b2, float* A) { A[0] = a1(a1 + b1); A[1] = a2*(a2 + b2); A[2] = a1(a1 + b1); A[3] = a2*(a2 + b2); } 编译后: mov v0.s[1], v1.s[0] mov v2.s[1], v3.s[0] fadd v1.2s, v0.2s, v2.2s fmul v0.2s, v1.2s, v0.2s mov v0.d[1], v0.d(0] str q0.[x0] ret 上述这种优化效果，可以使用哪个选项开启?（多选）",
+   "q": "void foo(float a1, float a2, float b1, float b2, float* A) {\nA[0] = a1(a1 + b1);\nA[1] = a2*(a2 + b2);\nA[2] = a1(a1 + b1);\nA[3] = a2*(a2 + b2);\n}\n编译后：\nmov v0.s[1], v1.s[0]\nmov v2.s[1], v3.s[0]\nfadd v1.2s, v0.2s, v2.2s\nfmul v0.2s, v1.2s, v0.2s\nmov v0.d[1], v0.d[0]\nstr q0,[x0]\nret\n上述这种优化效果，可以使用哪个选项开启？（多选）",
    "o": [
     "-02",
     "-ftree-vectorize",
@@ -1098,7 +1099,9 @@
    ],
    "ansRaw": "ABCD",
    "sn": 17,
-   "topic": "其他"
+   "topic": "其他",
+   "fmt": "code",
+   "doubtNote": "原卷答案被浮层工具条遮挡，站内答案按 OCR 记录为 ABCD，未能与文档逐字核对。技术复核：这段是直线代码（无循环）的 SLP 向量化，由 -O2 / -ftree-vectorize / -ftree-slp-vectorize 开启；-ftree-loop-vectorize 只作用于循环，本题不适用。D 项是否应算对，待拿到文档清晰页再定。"
   },
   {
    "no": 63,
