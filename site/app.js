@@ -5428,4 +5428,11 @@
     });
   })();
 
+  /* 平台层 + 虚练台（代码在 site/platform.js，构建时拼在前面） */
+  try {
+    if (window.__BOOT_PLATFORM) window.__BOOT_PLATFORM({ DATA: DATA, esc: esc });
+  } catch (e) {
+    if (window.console && console.warn) console.warn("platform boot failed", e);
+  }
+
 })();

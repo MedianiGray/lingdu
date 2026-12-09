@@ -6,6 +6,9 @@ import json, os, datetime, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tpl = open(os.path.join(ROOT, "site", "index.template.html"), encoding="utf-8").read().lstrip("\ufeff")
 app = open(os.path.join(ROOT, "site", "app.js"), encoding="utf-8").read()
+plat_path = os.path.join(ROOT, "site", "platform.js")
+if os.path.exists(plat_path):
+    app = open(plat_path, encoding="utf-8").read() + "\n" + app
 data = open(os.path.join(ROOT, "data", "questions.json"), encoding="utf-8").read()
 
 if "</script" in app:
