@@ -17,6 +17,15 @@ window.__BOOT_PLATFORM = function (ctx) {
     Object.keys(d).forEach(function (k) { if (d[k]) n++; });
     return n;
   }
+  /* VRP 那一套存自己的 key，这里只读，不依赖 vrp.js 先加载 */
+  function vrpDoneCount() {
+    try {
+      var j = JSON.parse(localStorage.getItem("ld.vrp.v1") || "{}");
+      var d = j.done || {}, n = 0;
+      Object.keys(d).forEach(function (k) { if (d[k]) n++; });
+      return n;
+    } catch (e) { return 0; }
+  }
 
   function renderPlat() {
     var host = document.getElementById("platGrid");
@@ -25,7 +34,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     var resN = ((DATA.resources || {}).items || []).length;
     var wpsN = (DATA.wps && DATA.wps.items) ? DATA.wps.items.length : 0;
     var noteN = (DATA.notes && DATA.notes.items) ? DATA.notes.items.length : 0;
-    var labN = LAB_TASKS.length, labDone = labDoneCount();
+    var labN = LAB_TASKS.length + 8, labDone = labDoneCount() + vrpDoneCount();
     var finSub = (DATA.final && DATA.final.subjects) || [];
     var finPts = 0, finQ = 0, finGot = 0, finRight = 0;
     finSub.forEach(function (s) {
@@ -45,7 +54,7 @@ window.__BOOT_PLATFORM = function (ctx) {
         desc: "五例按赛道分好，再按题型抽成卷；答完自动切下一题，答案以原始文档为准，存异的题单独标出来。",
         num: qn, unit: "题", go: "#bank", goT: "进题库" },
       { cls: "build", name: "虚练台", tag: "在建",
-        desc: "假终端里动手：查账号、翻日志、看端口、改权限、打包、查定时任务。判分看输出，不连真机。",
+        desc: "两个模式：Linux 假终端（查账号、翻日志、改权限、打包、定时任务）+ 华为 VRP 路由交换模拟（VLAN / Trunk / Vlanif / 静态路由，三视图与命令缩写照 VRP 来）。判分看设备状态与输出，不连真机。",
         num: labN, unit: "关 · 已完成 " + labDone, go: "#lab", goT: "进虚练台" },
       { cls: "sub", name: "资料库", tag: "副驾",
         desc: "资源索引与云库学习资料合在一条搜索里：外链新窗口打开，本地大文件只登记不下载。",
