@@ -1,0 +1,240 @@
+﻿files 239
+564708945271 文档 【学校官方FTP仓库或者web VPN资源】.docx || 共享学习空间/专业学习资料
+576872510223 文本 一些好用的网站.txt || 共享学习空间/专业学习资料
+567265539081 文档 各种网络资源.docx || 共享学习空间/专业学习资料
+580779426701 文档 感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx || 共享学习空间/专业学习资料
+545644667604 文档 网盘学习资料.DOCX || 共享学习空间/专业学习资料
+586785020429 文档 金砖一带一路网安防护治理赛.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+575458552168 文档 AI安全备赛知识库 (2).docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+575566457463 文档 AI安全备赛知识库 (4).docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+575434608720 文档 AI安全备赛知识库.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+575452988426 文档 AI安全比赛大纲 (2).docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+575572729418 文档 AI安全比赛大纲 (3).docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+575439282607 文档 AI安全比赛大纲.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+575455201385 文档 附件1：2026年广西人工智能安全大赛参赛指南.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+575458604679 文档 附件2：安全保密承诺书及队员信息表.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580773536536 其他 LICENSE || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580785901144 其他 One-Fox安全团队.png || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580770644158 其他 One-Fox安全团队2.png || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580784941232 其他 app.log || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580782846573 其他 config.py || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580766216936 其他 loader.py || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580782846566 其他 main.py || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580773549221 其他 utils.py || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580775757670 其他 widgets.py || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580784941217 其他 创建桌面快捷方式.bat || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580766513539 其他 狐狸说安全.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580784941189 其他 狐狸说安全1.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580784941121 其他 纷传内部圈子.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+580530082283 文档 Lakera Agent Breaker 安全靶场综合学习笔记.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+587285720753 其他 README_使用总索引.md || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/AI安
+585755415915 PDF ICT大赛.pdf || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/ict
+575282019216 表格 华为ICT备赛知识库.xlsx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/ict
+580201297284 文档 华为ICT大赛云计算赛道基础原理.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/ict
+580191263868 文档 华为ICT大赛云计算赛道知识库.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/ict
+575432155550 文档 华为ICT大赛备赛知识库.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/ict
+575434430239 PDF 华为ICT大赛备赛知识库.pdf || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/ict
+575433683636 文档 华为ICT大赛考试大纲.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/ict
+575283200210 表格 华为ICT比赛大纲.xlsx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/ict
+572666574307 文档 我刷的题文档.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/ict
+559430373262 演示 6.2小麦栽培技术.ppt || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+559437139717 PDF 附件-AI+无人机农情巡检与分析应用初赛样题(1).pdf || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+559430877989 PDF 附件-Al+无人机农情巡检与分析应用初赛样题(2).pdf || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+559430340047 文档 附件-Al+无人机农情巡检与分析应用初赛样题(2)练习版.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+559434519328 文档 附件1：2026年全国职业院校智慧农业技能大赛参赛回执表(1).docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+559432285924 PDF 附件3：2026年全国职业院校智慧农业技能大赛赛项规程（赛项二）.pdf || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+559434518294 文档 附件：AI+无人机农情巡检与分析应用初赛样题练习版（4）.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+559437139841 PDF 附件：AI+无人机农情巡检与分析应用初赛样题（3）.pdf || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+559434477256 文档 附件：AI+无人机农情巡检与分析应用初赛样题（3）练习版.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+559437207439 PDF 附件：AI+无人机农情巡检与分析应用初赛样题（4）.pdf || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+561876529107 PDF 附件：AI+无人机农情巡检与分析应用初赛样题（5）.pdf || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工
+560221129202 文档 AI + 无人机农情巡检与分析应用赛项资料.docx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工/
+560226103576 表格 AI + 无人机农情巡检与分析应用赛项资料相关表格.xlsx || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/农工/
+578738796820 其他 IMG_20261027_145323.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578736317126 其他 IMG_20261027_150426.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578734706528 其他 IMG_20261027_151038.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578737201703 其他 IMG_20261027_151352.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578738783705 其他 IMG_20261027_151542.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578738575487 其他 IMG_20261027_151645.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578735105572 其他 IMG_20261027_151804.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578738007657 其他 IMG_20261027_152143.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578738771244 其他 IMG_20261027_152610.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578738767966 其他 IMG_20261027_152826.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578734851900 其他 IMG_20261027_153112.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578734849545 其他 IMG_20261027_153644.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578738554390 其他 IMG_20261027_153826.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578738551418 其他 IMG_20261027_154326.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578737985602 其他 IMG_20261027_154450.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578735080695 其他 IMG_20261027_154829.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+578734836903 其他 IMG_20261027_154834.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579144297322 其他 IMG_20261028_153558.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579147362118 其他 IMG_20261028_153612.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143433802 其他 IMG_20261028_153636.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579142268591 其他 IMG_20261028_153658.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143910053 其他 IMG_20261028_153700.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143905223 其他 IMG_20261028_153715.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579147330317 其他 IMG_20261028_153726.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143896440 其他 IMG_20261028_153743.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143891118 其他 IMG_20261028_153803.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579142109630 其他 IMG_20261028_153853.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143703603 其他 IMG_20261028_153901.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579144230976 其他 IMG_20261028_153927.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143689759 其他 IMG_20261028_153939.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143866003 其他 IMG_20261028_153952.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143675653 其他 IMG_20261028_154003.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579144735673 其他 IMG_20261028_154017.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143662930 其他 IMG_20261028_154034.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579144726708 其他 IMG_20261028_154114.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579143360240 其他 IMG_20261028_154333.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+579142058609 其他 IMG_20261028_154339.jpg || 共享学习空间/专业学习资料/Explosive-level project/比赛相关/职规赛
+571659099495 压缩包 Lenovo LJ3303DN_LJ3803DN_Driver.iso || 共享学习空间/专业学习资料/Explosive-level project/网络信息维护员工
+559404745805 文档 史上最强路由器重置攻略.docx || 共享学习空间/专业学习资料/Explosive-level project/网络信息维护员工
+559403782880 文档 四大运营商Oppp拨号错误及中文转义.doc || 共享学习空间/专业学习资料/Explosive-level project/网络信息维护员工
+545637098924 PDF 思博网络华为HCIA基础班(6)(2)(37)(4)(45)(7)(13)(4)(4)(3)(5)( || 共享学习空间/专业学习资料/Explosive-level project/网络信息维护员工
+545644125695 PDF 思博网络华为HCIP提升班(5)(2)(33)(4)(37)(5)(15)(4)(4)(1)(4)( || 共享学习空间/专业学习资料/Explosive-level project/网络信息维护员工
+563578795658 文档 移动、广电、联通.docx || 共享学习空间/专业学习资料/Explosive-level project/网络信息维护员工
+558927187065 演示 覃祖悦网络工程技术（本）2502班.pptx || 共享学习空间/专业学习资料/Explosive-level project/网络信息维护员工
+559403834873 演示 计算机网络协会培训会.pptx || 共享学习空间/专业学习资料/Explosive-level project/网络信息维护员工
+579313304226 文档 SiliconMeta&DaoMeta project.docx || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304250 文档 《元的基本概念与元时代概述》.docx || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+576903575142 文档 大道元灵·产品产出总纲.docx || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579312878765 其他 README.md || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304160 其他 admin.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304159 其他 anon-utils.js || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304256 其他 auth.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304168 其他 community.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304169 其他 demo_articles_with_covers.sql || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304181 其他 demo_data.sql || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579312878805 其他 favicon.svg || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304212 其他 games.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304213 其他 index.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304182 其他 qr.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304232 其他 quiz-admin.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304260 其他 quiz.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579312878863 其他 register.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304142 其他 sandbox.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304267 其他 sandbox3d.html || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304147 其他 setup_admin_auth.sql || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579312878819 其他 setup_admin_auth_v2.sql || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579312878871 其他 setup_admin_user_functions.sql || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+579313304145 其他 setup_admins.sql || 共享学习空间/专业学习资料/Explosive-level project/自给自足（自制）
+578558229242 文档 Windows系统深度优化方案（通用版）.docx || 共享学习空间/专业学习资料/专业软件
+582581195226 其他 winrar-x64-621scp.exe || 共享学习空间/专业学习资料/专业软件
+580767799071 压缩包 winrar-x64-621scp.rar || 共享学习空间/专业学习资料/专业软件
+578791455804 压缩包 VMware-Workstation-Chinese-Localization-main（中文包）. || 共享学习空间/专业学习资料/专业软件/VM
+578565504029 压缩包 VMware-Workstation-Full-26H1u1-25688693.rar || 共享学习空间/专业学习资料/专业软件/VM
+578567644999 压缩包 VMware虚拟机.rar || 共享学习空间/专业学习资料/专业软件/VM/学委收集
+578339772108 文档 VMware虚拟机免费版与AI与Agent时代使用方案.docx || 共享学习空间/专业学习资料/专业软件/VM/学委收集
+578560122624 压缩包 VirtualBox-7.2.22-175245-Win.rar || 共享学习空间/专业学习资料/专业软件/VM/学委收集
+578660976703 其他 screenshot_20261027_101601_com.netease.uuremote.jp || 共享学习空间/专业学习资料/专业软件/VM/学委收集
+564695577143 压缩包 VMware Workstationv10注册机.rar || 共享学习空间/专业学习资料/专业软件/VM/学校原仓库
+579843554167 压缩包 windows server 2019(gxnzd@9665).part1.rar || 共享学习空间/专业学习资料/专业软件/Windows
+579844214630 压缩包 windows server 2019(gxnzd@9665).part2.rar || 共享学习空间/专业学习资料/专业软件/Windows
+572332173331 其他 cn_windows_server_2019_updated_jan_2020_x64_dvd_4b || 共享学习空间/专业学习资料/专业软件/Windows/cn_windows_server_2
+572322717756 其他 cn_windows_server_2019_updated_jan_2020_x64_dvd_4b || 共享学习空间/专业学习资料/专业软件/Windows/cn_windows_server_2
+572284202731 文本 windows server 2019安装密钥.txt || 共享学习空间/专业学习资料/专业软件/Windows/cn_windows_server_2
+565862525933 文档 学习文档.docx || 共享学习空间/专业学习资料/专业软件/Windows/copy的文件
+572220299988 文档 （作业参考）文件夹共享服务.docx || 共享学习空间/专业学习资料/专业软件/Windows/copy的文件
+584264090976 文档 Linux ICT学习工具脚本库.docx.doc || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+584269224554 文档 Xfce 重建脚本：Debian 系统定制与优化方案.docx.doc || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564333730846 压缩包 openEuler-22.03-LTS-SP4-x86_64-dvd.iso || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+570595376349 文档 26.10.8.docx || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564423983719 其他 Linux学习历史.png || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564715519257 文档 Linux操作手册_从第一条命令到多系统生态.docx || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564348475137 文档 linux命令.docx || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564443805169 其他 开机装图形界面（下载完整观看）.gif || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+567219058716 文档 首先怎么唤出字典.docx || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564370183870 其他 564d7c4d-99d8-a982-3dea-cff5db4a279c.vmem || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564367910759 其他 MG测试机-s001.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564361143703 其他 MG测试机-s002.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564372969637 其他 MG测试机-s003.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564361305201 其他 MG测试机-s004.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564359596791 其他 MG测试机-s005.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564362004809 其他 MG测试机-s006.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564361376963 其他 MG测试机-s007.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564362005443 其他 MG测试机-s008.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564358749485 其他 MG测试机-s009.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564359362782 其他 MG测试机-s010.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564361302749 其他 MG测试机-s011.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564359614514 其他 MG测试机-s012.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564360007513 其他 MG测试机-s013.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564357216233 其他 MG测试机.nvram || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564362328497 其他 MG测试机.scoreboard || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+564358282943 其他 MG测试机.vmdk || 共享学习空间/专业学习资料/专业软件/linuxopenEuler(mg_87096)(mg
+582347825915 其他 ChromeSetup.exe || 共享学习空间/专业学习资料/专业软件/浏览器
+580759395372 压缩包 FlyDisk-main.zip || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+580767040391 其他 Git-2.56.0.4-64-bit.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+580767814922 其他 GitHub-Copilot-windows-x64-setup.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+578548967325 文档 GitHub学生认证与JetBrains授权申请流程.docx || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+580768904049 其他 HandBrake-1.11.2-x86_64-Win_GUI.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+580768946169 其他 OpenAgents-1.1.8-win-x64.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+578547972112 其他 RunAsTI64.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+578547954809 文档 VMware虚拟机免费版与AI与Agent时代使用方案.docx || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+578547699065 其他 VirtualBox-7.2.22-175245-Win.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+578548562125 其他 VisualStudioSetup.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+578555091591 其他 audacity-win-3.7.9-64bit.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+580767042044 其他 dsh-latest-windows-x64.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+578548630329 其他 pycharm-2026.2.3.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+578550414570 其他 pycharm-community-2025.2.6.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+580759395113 压缩包 tailspin-toys-main.zip || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+578548578350 其他 uuyc_4.44.0.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/没有整理的文件
+566254073403 其他 winrar-x64-621scp.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/软件
+545469540363 其他 Dcnetsingle单文件版本.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/镜像
+545478765615 其他 Winodows_8.1_Pro_9600.19599_By_Lopatkin_Auto_NewEF || 共享学习空间/专业学习资料/专业软件/班级军火库/镜像
+561827948970 压缩包 openEuler-22.03-LTS-SP4-x86_64-dvd.iso || 共享学习空间/专业学习资料/专业软件/班级军火库/镜像
+545473938025 其他 游戏常用运行库合集（解决游戏运行不了等问题）.exe || 共享学习空间/专业学习资料/专业软件/班级军火库/镜像
+578573883710 压缩包 pycharm-community-2025.2.6.rar || 共享学习空间/专业学习资料/专业软件/编程/python
+578795981780 压缩包 python-manager-26.4.rar || 共享学习空间/专业学习资料/专业软件/编程/python
+578556711926 文档 GitHub学生认证与JetBrains授权申请流程.docx || 共享学习空间/专业学习资料/专业软件/编程/python/学委收集
+564702920900 其他 pycharm-2025.1.2.exe || 共享学习空间/专业学习资料/专业软件/编程/python/学委收集
+578573764527 压缩包 pycharm-2026.2.3.rar || 共享学习空间/专业学习资料/专业软件/编程/python/学委收集
+564702273398 其他 python-3.13.5-amd64.exe || 共享学习空间/专业学习资料/专业软件/编程/python/学委收集
+578653337105 其他 python-manager-26.4.msi || 共享学习空间/专业学习资料/专业软件/编程/python/学委收集
+578676031441 其他 python-manager-26.4.msix || 共享学习空间/专业学习资料/专业软件/编程/python/学委收集
+572298865361 压缩包 python开发工具-新版本.zip || 共享学习空间/专业学习资料/专业软件/编程/python/学委收集
+578559938020 文档 免费版VisualStudio与PyCharm的AI与Agent新时代技术方案.docx || 共享学习空间/专业学习资料/专业软件/编程/python/学委收集
+577712047522 其他 JavaSetup8u241.exe || 共享学习空间/专业学习资料/专业软件/编程/未整理/原仓库
+577709081825 其他 Python-3.7.2.tgz || 共享学习空间/专业学习资料/专业软件/编程/未整理/原仓库
+577707865987 压缩包 corejava.zip || 共享学习空间/专业学习资料/专业软件/编程/未整理/原仓库
+577713770146 压缩包 eclipse-java-2020-03-R-win32-x86_64.zip || 共享学习空间/专业学习资料/专业软件/编程/未整理/原仓库
+577712057164 压缩包 jdk-11.0.7_doc-all.zip || 共享学习空间/专业学习资料/专业软件/编程/未整理/原仓库
+577713732184 其他 jdk-11.0.7_windows-x64_bin.exe || 共享学习空间/专业学习资料/专业软件/编程/未整理/原仓库
+577707848152 其他 pycharm-professional-2019.3.4.exe || 共享学习空间/专业学习资料/专业软件/编程/未整理/原仓库
+577707669811 其他 python-3.7.4.exe || 共享学习空间/专业学习资料/专业软件/编程/未整理/原仓库
+577708058538 压缩包 win7 32位&amp;64位支持的win TC(dosbox版).zip || 共享学习空间/专业学习资料/专业软件/编程/未整理/原仓库
+578341259838 文档 GitHub学生认证与JetBrains授权申请流程.docx || 共享学习空间/专业学习资料/专业软件/编程/未整理/学校ftp专项编程软件（带py激活教程）
+578330224991 压缩包 PyCharm Community Edition 2019.3.1 x64.rar || 共享学习空间/专业学习资料/专业软件/编程/未整理/学校ftp专项编程软件（带py激活教程）
+578329867442 压缩包 javaagent.rar || 共享学习空间/专业学习资料/专业软件/编程/未整理/学校ftp专项编程软件（带py激活教程）
+578327092140 压缩包 python-3.7.6-amd64.rar || 共享学习空间/专业学习资料/专业软件/编程/未整理/学校ftp专项编程软件（带py激活教程）
+578339409027 文档 免费版VS与PyCharm的AI与Agent新时代技术方案.docx || 共享学习空间/专业学习资料/专业软件/编程/未整理/学校ftp专项编程软件（带py激活教程）
+578343033378 文本 编程软件下载地址.txt || 共享学习空间/专业学习资料/专业软件/编程/未整理/学校ftp专项编程软件（带py激活教程）
+580771273309 压缩包 Windows11轻松设置1.11正式版【20250603】.rar || 共享学习空间/专业学习资料/专业软件/网络
+575473764216 压缩包 eNSP最新工具（带环境检测工具）.rar || 共享学习空间/专业学习资料/专业软件/网络
+537498087103 其他 CiscoPacketTracer822_64bit_setup_signed.exe || 共享学习空间/专业学习资料/专业软件/网络/未整理
+566255924808 其他 HyperV-off.exe || 共享学习空间/专业学习资料/专业软件/网络/未整理
+566253166872 压缩包 RunAsTI-master.zip || 共享学习空间/专业学习资料/专业软件/网络/未整理
+566253250518 其他 RunAsTI64.exe || 共享学习空间/专业学习资料/专业软件/网络/未整理
+566252750601 其他 eNSP环境检测工具v2.2.0.exe || 共享学习空间/专业学习资料/专业软件/网络/未整理
+588015516379 其他 ChromeSetup.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9
+584079532461 文本 全栈极客终极兵器谱.txt || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9
+584137306034 文本 技术博主常用｜工具 & 开源项目汇总.txt || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9
+584143262783 其他 1by1_217.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584141795716 其他 7z2606-x64.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584137248441 其他 AweSun_16.8.0.33445_x64.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584135567493 其他 ChromeSetup.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584141215231 其他 CodeArts-0.2.8-37bfaec-x64-prod.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584097697931 压缩包 DG6201829_x64.zip || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584143039269 其他 DevSidecar-2.3.5-windows-x86_64.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584097683113 压缩包 FlyDisk-main.zip || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584098996326 其他 FolderMove-Setup-4.0.0.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584099627158 文档 GitHub学生认证与JetBrains授权申请流程.docx || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584094771548 其他 Gopeed-v1.9.3-windows-amd64.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584141272159 其他 balenaEtcher-2.1.9.Setup.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584133888315 压缩包 bootice.zip || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584108097377 其他 codearts-agent-x64-26.10.100-6b88470.exe || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584136744538 压缩包 debian-13.7.0-amd64-DVD-1.iso || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584156520304 其他 debian-13.7.0-amd64-DVD-1.iso.part || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584099847258 其他 debian-13.7.0-amd64-DVD-1.iso.torrent || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584141802326 压缩包 fastgithub-win-x64.zip || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584139761247 文档 httpschoosealicense.comzhlicensesmpl-2.0.rtf || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱
+584139788267 压缩包 【批量下载】SpaceSniffer等.zip || 共享学习空间/专业学习资料/按日期收集摆放的资源/2026.11.9/全栈极客终极兵器谱

@@ -872,6 +872,18 @@ window.__BOOT_PLATFORM = function (ctx) {
       rows + "</tbody></table></details>";
   }
 
+  function renderUplNote() {
+    var host = document.getElementById("uplNote");
+    var S = (DATA && DATA.sets) || null;
+    if (!host || !S || !S.length) return;
+    host.innerHTML = "<b>对话资源里传上来的文件，已入库的不再另挂外链：</b><br>" + S.map(function (s) {
+      var st = s.stats || {};
+      return "· " + esc(s.name) + "（" + esc(s.source || "") + "，" + (s.uploaded || "") +
+        " 上传）→ 已拆成 <b>" + (st.n || 0) + "</b> 题（选 " + (st.s || 0) + " / 多选 " + (st.m || 0) +
+        " / 判断 " + (st.j || 0) + "），<a href=\"#bank\">在题库里当独立一套练 →</a>";
+    }).join("<br>");
+  }
+
   /* ---------------- 三、启动 ---------------- */
   renderPlat();
   renderLabList();
@@ -883,5 +895,6 @@ window.__BOOT_PLATFORM = function (ctx) {
   renderSylTabs();
   renderSylBody();
   renderSylAudit();
+  renderUplNote();
   window.__LD_PLAT_REFRESH = function () { renderPlat(); };
 };
