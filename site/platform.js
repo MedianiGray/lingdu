@@ -658,7 +658,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     var tot = finPtsTotal(s), done = finPtsDone(s, st), qz = finQuizDone(s, st);
     var pct = tot ? Math.round(done / tot * 100) : 0;
 
-    var head = '<div class="finhead"><span class="fh-sub">' + esc(s.sub || "") + "</span>" +
+    var head = '<div class="finhead"><span class="fh-sub">' + esc(s.sub || "") + (s.src ? "｜" + esc(s.src) : "") + "</span>" +
       "<span>掌握考点 <b>" + done + "</b>/" + tot + "</span>" +
       '<span class="finbar"><i style="width:' + pct + '%"></i></span>' +
       "<span>自测答对 <b>" + qz.right + "</b>/" + (s.quiz || []).length + "</span>" +
