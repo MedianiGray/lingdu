@@ -42,9 +42,16 @@ for it in files:
             by_topic[tp]["ok"] += 1
             by_topic[tp]["chars"] += r["chars"]
         else:
+            why = (r or {}).get("note") or ""
+            if not why:
+                if (it.get("sz") or 0) == 0:
+                    why = "云端文件 0 字节，本身没有内容"
+                elif e in ("docx", "pptx", "xlsx"):
+                    why = "文档里只有空白段落，没有正文"
+                else:
+                    why = "老版 Office 二进制，本机无转换器" if e in ("doc", "ppt", "xls") else "未抽或抽不出字"
             empty.append({"id": it["id"], "n": it["n"], "e": e, "topic": tp, "p": it.get("p", ""),
-                          "sz": it.get("sz", 0),
-                          "why": (r or {}).get("note") or ("老版 Office 二进制，本机无转换器" if e in ("doc", "ppt", "xls") else "未抽或抽不出字")})
+                          "sz": it.get("sz", 0), "why": why})
     else:
         binary.append({"id": it["id"], "n": it["n"], "e": e, "topic": tp, "p": it.get("p", ""),
                        "sz": it.get("sz", 0), "kind": KIND.get(e, "其他")})
@@ -81,11 +88,29 @@ for it in files:
 cert.sort(key=lambda x: (not x["ok"], -x["chars"]))
 cert31 = {"total": len(cert), "ok": sum(1 for c in cert if c["ok"]),
           "chars": sum(c["chars"] for c in cert), "items": cert}
+
+# 范围外的另一片：我的云文档（个人工作区），只清点、没搬，如实标注
+my = os.path.join(D, "..", "_inbox", "mydocs.json")
+outside = []
+if os.path.exists(my):
+    md = json.load(open(my, encoding="utf-8"))["items"]
+    mf = [x for x in md if x[2] != "folder"]
+    TEXT_SET = TEXT
+
+    def _e(n):
+        return n.rsplit(".", 1)[-1].lower() if "." in n else ""
+
+    mt = [x for x in mf if _e(x[1]) in TEXT_SET]
+    outside.append({"name": "我的云文档（个人工作区）", "files": len(mf), "dirs": len(md) - len(mf),
+                    "textFiles": len(mt), "textBytes": sum((x[3] or 0) for x in mt),
+                    "bytes": sum((x[3] or 0) for x in mf),
+                    "note": "已清点目录，还没有逐份搬进站内；pptx/压缩包/镜像占大部分体积，要搬得先挑范围"})
 out = {
     "schema": "ld.wps.coverage/1",
     "updated": "2026-12-10",
     "note": ("云库里的每一份文件都在这里有一条：有文字的抽成正文（站内直读、可全文搜），"
-             "抽不出字的写明原因，图片/压缩包/安装包/镜像/音视频没有文字层，只登记不冒充已读。"),
+             "抽不出字的写明原因，图片/压缩包/安装包/镜像/音视频没有文字层，只登记不冒充已读。"
+             "其中 %d 张图片还没做逐张识图，要做可另开一轮。" % len([b for b in binary if b["kind"] == "图片"])),
     "stats": {
         "files": len(files),
         "dirs": len(lib["items"]) - len(files),
@@ -101,6 +126,7 @@ out = {
     "byTopic": [{"topic": k, **v} for k, v in sorted(by_topic.items(), key=lambda x: -(x[1]["text"] + x[1]["bin"]))],
     "readList": sorted(read, key=lambda x: (x["topic"], -x["chars"])),
     "cert31": cert31,
+    "outside": outside,
     "emptyList": sorted(empty, key=lambda x: x["topic"]),
     "binaryList": sorted(binary, key=lambda x: (x["kind"], x["topic"], x["n"])),
 }

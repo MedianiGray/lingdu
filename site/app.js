@@ -5706,6 +5706,14 @@
       '<button data-wcov="binary">非文本 ' + s.binary + " 份（" + fmtSz(s.binaryBytes) + "）</button>" +
       '<button data-wcov="more" hidden>再看</button></div>' +
       '<div class="wcov-list" hidden></div>';
+    if (C.outside && C.outside.length) {
+      h += C.outside.map(function (o) {
+        return '<div class="wcov-n" style="margin-top:10px;border-top:1px dashed var(--line);padding-top:8px">' +
+          "范围外还有一片：<b>" + escR(o.name) + "</b> —— 文件 " + o.files + " 份（其中文本类 " + o.textFiles +
+          " 份 / " + fmtSz(o.textBytes) + "，全部 " + fmtSz(o.bytes) + "），目录 " + o.dirs +
+          " 个。" + escR(o.note) + "</div>";
+      }).join("");
+    }
     host.innerHTML = h;
     WCOV.mode = ""; WCOV.show = 80;
     host.addEventListener("click", function (e) {
