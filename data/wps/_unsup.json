@@ -1,0 +1,67 @@
+[
+ {
+  "id": "580782846573",
+  "e": "py",
+  "n": "config.py"
+ },
+ {
+  "id": "580766216936",
+  "e": "py",
+  "n": "loader.py"
+ },
+ {
+  "id": "580782846566",
+  "e": "py",
+  "n": "main.py"
+ },
+ {
+  "id": "580773549221",
+  "e": "py",
+  "n": "utils.py"
+ },
+ {
+  "id": "580775757670",
+  "e": "py",
+  "n": "widgets.py"
+ },
+ {
+  "id": "580784941217",
+  "e": "bat",
+  "n": "创建桌面快捷方式.bat"
+ },
+ {
+  "id": "579313304159",
+  "e": "js",
+  "n": "anon-utils.js"
+ },
+ {
+  "id": "579313304169",
+  "e": "sql",
+  "n": "demo_articles_with_covers.sql"
+ },
+ {
+  "id": "579313304181",
+  "e": "sql",
+  "n": "demo_data.sql"
+ },
+ {
+  "id": "579313304147",
+  "e": "sql",
+  "n": "setup_admin_auth.sql"
+ },
+ {
+  "id": "579312878819",
+  "e": "sql",
+  "n": "setup_admin_auth_v2.sql"
+ },
+ {
+  "id": "579312878871",
+  "e": "sql",
+  "n": "setup_admin_user_functions.sql"
+ },
+ {
+  "id": "579313304145",
+  "e": "sql",
+  "n": "setup_admins.sql"
+ }
+]

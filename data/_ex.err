@@ -1,0 +1,32 @@
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+C:\Users\35342\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Slicer List extension is not supported and will be removed
+  warn(msg)
+C:\Users\35342\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+C:\Users\35342\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be removed
+  warn(msg)

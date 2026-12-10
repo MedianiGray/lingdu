@@ -1,0 +1,41 @@
+﻿OK      37258  计算机二级 WPS 全程通关系统复习资料.docx
+OK       1213  文字素材.docx
+OK       2020  WPS演示.pptx
+OK       1213  文字素材.docx
+OK         80  WPS演示.pptx
+OK       1345  WPP演示.pptx
+OK       1243  WPS文字.docx
+OK      13999  极光.docx
+OK       6230  苏轼简介.pptx
+OK       1637  WPS演示.pptx
+OK      12606  WPS表格.xlsx
+OK      12606  WPS表格.xlsx
+OK         75  WPS演示.pptx
+OK       4867  WPS文字.pdf
+OK       2020  WPS演示.pptx
+OK        744  WPS演示.pptx
+OK       3196  WPS文字.docx
+OK       1380  WPP演示.pptx
+OK       2499  WPS表格.xlsx
+OK       2499  WPS表格.xlsx
+OK      13999  极光.docx
+OK       2895  颐和园介绍.pptx
+OK       4708  入职人员信息登记表.xlsx
+OK       6230  苏轼简介.pptx
+OK       3751  种子植物科普.docx
+python : C:\Users\35342\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Li
+b\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+所在位置 行:1 字符: 69
++ ... 3\tiku-hub'; python -X utf8 tools\wps_extract.py > data\_ex5.log 2>&1
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\35342\...will be removed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warn(msg)
+C:\Users\35342\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib\site-pa
+ckages\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be re
+moved
+  warn(msg)
+OK      14369  WPS表格.xlsx
+OK        936  北京主要景点介绍-文字.docx
+OK     132904  WPS表格素材.xlsx

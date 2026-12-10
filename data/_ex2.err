@@ -1,0 +1,42 @@
+﻿python : invalid pdf header: b'<?xml'
+所在位置 行:1 字符: 69
++ ... \tiku-hub'; python -X utf8 tools\wps_extract.py > data\_ex2.log 2> da ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (invalid pdf header: b'<?xml':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+invalid pdf header: b'<?xml'
+EOF marker not found
+C:\Users\35342\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib\site-pa
+ckages\openpyxl\worksheet\_reader.py:329: UserWarning: Slicer List extension is not supported and will be removed
+  warn(msg)
+C:\Users\35342\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib\site-pa
+ckages\openpyxl\worksheet\_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+C:\Users\35342\AppData\Local\Doubao\User Data\sandbox_runtime\bases\ca52cca8393ceb2a8741a52854fa7fa0\python\Lib\site-pa
+ckages\openpyxl\worksheet\_reader.py:329: UserWarning: Conditional Formatting extension is not supported and will be re
+moved
+  warn(msg)

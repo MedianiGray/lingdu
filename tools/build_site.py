@@ -300,6 +300,14 @@ if os.path.exists(s2_path) and "wps2" in payload:
     payload["wps2"]["steps"] = json.load(open(s2_path, encoding="utf-8"))
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("wps2 steps:", payload["wps2"]["steps"]["stats"]["n"], "题")
+cov_path = os.path.join(ROOT, "data", "wps", "coverage.json")
+if os.path.exists(cov_path):
+    payload["wpsCover"] = json.load(open(cov_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("wpsCover:", payload["wpsCover"]["stats"]["files"], "份文件 /",
+          payload["wpsCover"]["stats"]["textOk"], "份可读 /",
+          payload["wpsCover"]["stats"]["textEmpty"], "份抽不出 /",
+          payload["wpsCover"]["stats"]["binary"], "份非文本")
 
 # 云库正文层：文件已抽成本地纯文本，站内直接读、直接搜，不再只是外链
 wt_idx = os.path.join(ROOT, "data", "wps", "text-index.json")

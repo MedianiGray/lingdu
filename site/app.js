@@ -5622,6 +5622,108 @@
     });
   }
 
+  /* 资料覆盖台账：云库每一份文件都在这里有一条，能读的读，不能读的写明为什么 */
+  var WCOV = { mode: "", show: 80 };
+
+  function fmtSz(n) {
+    n = n || 0;
+    return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+  }
+
+  function renderCoverList() {
+    var host = document.getElementById("wpsCover");
+    if (!host) return;
+    var box = host.querySelector(".wcov-list");
+    if (!box) return;
+    var C = DATA.wpsCover;
+    var rows = WCOV.mode === "empty" ? C.emptyList : (WCOV.mode === "read" ? (C.readList || []) : C.binaryList);
+    if (!WCOV.mode) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    if (!rows.length) {
+      box.innerHTML = '<div class="r"><b>这一类全部覆盖，没有剩下的。</b></div>';
+      return;
+    }
+    if (WCOV.mode === "read") {
+      box.innerHTML = rows.slice(0, WCOV.show).map(function (r) {
+        var cz = r.chars >= 10000 ? (r.chars / 10000).toFixed(1) + " 万字" : r.chars + " 字";
+        return '<div class="r" data-doc="' + escR(r.id) + '" style="cursor:pointer">' +
+          '<i>' + escR((r.e || "?").toUpperCase()) + "</i>" +
+          '<b title="' + escR(r.n) + '">' + escR(r.n) + "</b>" +
+          '<em title="' + escR(r.p) + '">' + escR(r.p) + "</em>" +
+          '<em style="max-width:20%">' + cz + " · 点开读</em></div>";
+      }).join("") + (rows.length > WCOV.show
+        ? '<div class="r"><b>还有 ' + (rows.length - WCOV.show) + " 条没展开。</b></div>" : "");
+    } else {
+      box.innerHTML = rows.slice(0, WCOV.show).map(function (r) {
+        var right = WCOV.mode === "empty" ? escR(r.why || "") : "非文本 · " + escR(r.kind || "") + " · " + fmtSz(r.sz);
+        return '<div class="r"><i>' + escR((r.e || "?").toUpperCase()) + "</i>" +
+          '<b title="' + escR(r.n) + '">' + escR(r.n) + "</b>" +
+          '<em title="' + escR(r.p) + '">' + escR(r.p) + "</em>" +
+          '<em style="max-width:26%">' + right + "</em></div>";
+      }).join("") + (rows.length > WCOV.show
+        ? '<div class="r"><b>还有 ' + (rows.length - WCOV.show) + " 条没展开。</b></div>" : "");
+    }
+    var more = host.querySelector('[data-wcov="more"]');
+    if (more) {
+      more.hidden = rows.length <= WCOV.show;
+      more.textContent = "再看 80 条（剩 " + Math.max(0, rows.length - WCOV.show) + "）";
+    }
+  }
+
+  function renderCover() {
+    var host = document.getElementById("wpsCover");
+    if (!host || !DATA.wpsCover) return;
+    var C = DATA.wpsCover, s = C.stats;
+    var h = '<div class="wcov-h">云库核账 · 每一份都在账上 <span>文件 ' + s.files + " · 目录 " + s.dirs + "</span></div>" +
+      '<div class="wcov-n">' + escR(C.note) + "</div>" +
+      '<div class="wcov-kpi">' +
+      "<div><b>" + s.files + "</b><span>云库文件</span></div>" +
+      '<div class="good"><b>' + s.textOk + "</b><span>站内可读正文</span></div>" +
+      '<div class="' + (s.textEmpty ? "warn" : "") + '"><b>' + s.textEmpty + "</b><span>待补 / 抽不出</span></div>" +
+      "<div><b>" + s.binary + "</b><span>非文本（无字可抽）</span></div>" +
+      "<div><b>" + (s.chars / 10000).toFixed(0) + "万</b><span>正文总字数</span></div>" +
+      "</div>";
+    if (C.cert31 && C.cert31.total) {
+      var c31 = C.cert31;
+      h += '<div class="wcov-sub">3+1 · 华为三门微认证 + 升级考：<b>' + c31.total + "</b> 份资料，站内可读 <b>" +
+        c31.ok + "</b> 份 · 共 " + (c31.chars / 10000).toFixed(1) + " 万字（点条目直接读正文，虚线的是没文字层的工具包）</div>" +
+        '<div class="wcov-cert">' + c31.items.map(function (x) {
+          var cz = x.ok ? (x.chars >= 10000 ? (x.chars / 10000).toFixed(1) + " 万字" : x.chars + " 字") : "无文字层";
+          return '<div class="c' + (x.ok ? "" : " miss") + '"' + (x.ok ? ' data-doc="' + escR(x.id) + '"' : "") +
+            ' title="' + escR(x.n) + '"><i>' + escR((x.e || "?").toUpperCase()) + "</i><span>" +
+            escR(x.n.length > 34 ? x.n.slice(0, 33) + "…" : x.n) + "</span><em>" + cz + "</em></div>";
+        }).join("") + "</div>";
+    }
+    h += '<table class="wcov-tb"><tr><th>主题</th><th>文本类</th><th>可读</th><th>非文本</th><th>字数</th></tr>' +
+      C.byTopic.map(function (t) {
+        return "<tr><td>" + escR(t.topic) + "</td><td>" + t.text + "</td><td><b>" + t.ok + "</b></td><td>" +
+          t.bin + "</td><td>" + (t.chars >= 10000 ? Math.round(t.chars / 10000) + "万" : t.chars) + "</td></tr>";
+      }).join("") +
+      '<tr class="tot"><td>合计</td><td>' + s.textFiles + "</td><td>" + s.textOk + "</td><td>" + s.binary +
+      "</td><td>" + (s.chars / 10000).toFixed(1) + "万</td></tr></table>";
+    h += '<div class="wcov-ops"><button data-wcov="read">站内可读 ' + s.textOk + " 份</button>" +
+      '<button data-wcov="empty">待补 / 抽不出 ' + s.textEmpty + " 份</button>" +
+      '<button data-wcov="binary">非文本 ' + s.binary + " 份（" + fmtSz(s.binaryBytes) + "）</button>" +
+      '<button data-wcov="more" hidden>再看</button></div>' +
+      '<div class="wcov-list" hidden></div>';
+    host.innerHTML = h;
+    WCOV.mode = ""; WCOV.show = 80;
+    host.addEventListener("click", function (e) {
+      var row = e.target.closest("[data-doc]");
+      if (row) { openDoc(row.getAttribute("data-doc"), ""); return; }
+      var b = e.target.closest("[data-wcov]");
+      if (!b) return;
+      var a = b.getAttribute("data-wcov");
+      if (a === "more") { WCOV.show += 80; renderCoverList(); return; }
+      WCOV.mode = WCOV.mode === a ? "" : a;
+      WCOV.show = 80;
+      host.querySelectorAll("[data-wcov]").forEach(function (x) {
+        if (x.getAttribute("data-wcov") !== "more") x.classList.toggle("on", x.getAttribute("data-wcov") === WCOV.mode);
+      });
+      renderCoverList();
+    });
+  }
+
   function renderWps2() {
     var host = document.getElementById("wps2");
     if (!host || !DATA.wps2) return;
@@ -5770,6 +5872,7 @@
     var host = document.getElementById("wpsList");
     if (!host) return;
     renderWps2();
+    renderCover();
     renderWpsSum();
     renderWps();
     if (DATA.wps && DATA.wps.stats) {
