@@ -1294,6 +1294,17 @@
   .w2set .f .noread{color:var(--mute)}
   .w2set .dirs{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);display:flex;gap:12px;flex-wrap:wrap}
   .w2set .dirs a{font-size:11.8px;color:var(--brand);text-decoration:none;font-family:var(--sans)}
+  .w2set .dirs .w2cp{border:0;background:none;padding:0;font-size:11.8px;color:var(--mute);cursor:pointer;font-family:var(--sans)}
+  .w2set .dirs .w2cp:hover{color:var(--brand)}
+  .w2set.hl{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,0,0,.05)}
+  .ldurl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--line);border-radius:10px;
+    padding:9px 13px;margin:2px 0 14px;font-size:12.4px;color:var(--sub)}
+  .ldurl a{color:var(--brand);text-decoration:none;font-family:var(--mono);font-size:12px}
+  .ldurl button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;
+    font-size:11.8px;color:var(--sub);cursor:pointer;font-family:var(--sans)}
+  .ldurl button:hover{border-color:var(--brand);color:var(--brand)}
+  .ldurl .ldurl-n{color:var(--mute);font-size:11.8px}
+  #docLink{margin-right:2px}
   .w2unit{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fbfcfb;margin-bottom:22px}
   .w2unit-h{font-size:13.5px;font-weight:600;margin-bottom:9px}
   .w2unit-h span{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400;margin-left:8px}
@@ -1850,6 +1861,7 @@
         <div class="note">收【专业学习资料】整棵，含 <b>练习WPS</b>（计算机二级 WPS 上机 16 套）：<span id="wpsBrief">目录 244 · 文件 923</span>。正文已抽成站内文本的，直接点「读全文」；还没抽的，云库原件仍在。</div>
       </div>
       <div class="wps-sum" id="wpsSum"></div>
+      <div class="ldurl" id="ldUrl"></div>
       <div class="wps2" id="wps2"></div>
       <div class="note" style="margin:2px 0 10px">目录树是摆放习惯，主题层是“拿来干什么”：同一件事的资料不管散在哪一层都归到一起。先按主题收窄，再按类型或关键词找。</div>
       <div class="rchips wps-topics" id="wpsTopics"></div>
@@ -8740,6 +8752,33 @@ window.__BOOT_PLATFORM = function (ctx) {
   /* ---- 正文阅读器：云端文件已抽成本地纯文本，点开就能读，不必回 WPS ---- */
   var docMask = null, docCache = {};
 
+  /* 地址栏即书签：读到哪份、搜的什么、哪一套，都写回 URL，收藏/转发出去还能回到原地 */
+  var LD_URL = {
+    path: function () { return location.origin + location.pathname; },
+    set: function (o) {
+      var p = new URLSearchParams();
+      if (o.doc) p.set("doc", o.doc);
+      if (o.q) p.set("q", o.q);
+      if (o.set) p.set("set", o.set);
+      var s = p.toString(), h = location.hash || "";
+      try { history.replaceState(null, "", (s ? "?" + s : location.pathname) + h); } catch (e) {}
+    },
+    copy: function (txt, btn) {
+      if (!txt) return;
+      var done = function () {
+        if (!btn) return;
+        var old = btn.getAttribute("data-t") || btn.textContent;
+        btn.setAttribute("data-t", old);
+        btn.textContent = "已复制";
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      };
+      try {
+        navigator.clipboard.writeText(txt).then(done, function () { done(); });
+      } catch (e) { done(); }
+    }
+  };
+  window.__LD_URL = LD_URL;
+
   function ensureDocMask() {
     if (docMask) return docMask;
     var d = document.createElement("div");
@@ -8747,13 +8786,19 @@ window.__BOOT_PLATFORM = function (ctx) {
     d.innerHTML = '<div class="docbox" role="dialog" aria-modal="true">' +
       '<div class="dochead"><div class="docid"><b id="docTitle">正文</b><span id="docPath"></span></div>' +
       '<div class="docops"><input id="docFind" placeholder="页内搜关键词" autocomplete="off">' +
-      '<span id="docHitN"></span><button id="docCopy">复制全文</button><button id="docClose">关闭</button></div></div>' +
+      '<span id="docHitN"></span><button id="docLink">复制链接</button><button id="docCopy">复制全文</button><button id="docClose">关闭</button></div></div>' +
       '<div class="docbody"><pre class="docpre" id="docBody"></pre></div></div>';
     document.body.appendChild(d);
     d.addEventListener("click", function (e) {
       if (e.target === d) closeDoc();
     });
     d.querySelector("#docClose").addEventListener("click", closeDoc);
+    d.querySelector("#docLink").addEventListener("click", function () {
+      var id = d.getAttribute("data-doc") || "";
+      if (!id) return;
+      var q = d.querySelector("#docFind").value.trim();
+      LD_URL.copy(LD_URL.path() + "?doc=" + id + (q ? "&q=" + encodeURIComponent(q) : "") + "#wps", this);
+    });
     d.querySelector("#docCopy").addEventListener("click", function () {
       var t = d.querySelector("#docBody").getAttribute("data-raw") || "";
       try {
@@ -8768,7 +8813,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     return d;
   }
 
-  function closeDoc() { if (docMask) docMask.classList.remove("on"); }
+  function closeDoc() { if (docMask) { docMask.classList.remove("on"); LD_URL.set({}); } }
 
   function paintDoc(q) {
     if (!docMask) return;
@@ -8798,6 +8843,8 @@ window.__BOOT_PLATFORM = function (ctx) {
   function openDoc(id, q) {
     var meta = WPS_DOC[id] || {};
     var d = ensureDocMask();
+    d.setAttribute("data-doc", id);
+    LD_URL.set({ doc: id, q: (q || "").trim() });
     var pre = d.querySelector("#docBody");
     d.querySelector("#docTitle").textContent = meta.n || id;
     d.querySelector("#docPath").textContent = (meta.p || "") + (meta.chars ? " · " + meta.chars + " 字" : "");
@@ -8923,16 +8970,44 @@ window.__BOOT_PLATFORM = function (ctx) {
       }).join("");
       return '<div class="w2set"><div class="no">SET ' + String(s.no).padStart(2, "0") + "</div>" +
         '<div class="ttl">第 ' + s.no + " 套</div>" + rows +
-        '<div class="dirs">' + cloudA(s.raw, "原始素材") + cloudA(s.work, "作答文件") + cloudA(s.ans, "参考答案夹") + "</div></div>";
+        '<div class="dirs">' + cloudA(s.raw, "原始素材") + cloudA(s.work, "作答文件") + cloudA(s.ans, "参考答案夹") +
+        '<button class="w2cp" data-copyset="' + s.no + '">复制本套链接</button></div></div>';
     }).join("") + "</div>";
     host.innerHTML = h;
     host.addEventListener("click", function (e) {
+      var cp = e.target.closest("[data-copyset]");
+      if (cp) {
+        e.preventDefault();
+        var no = cp.getAttribute("data-copyset");
+        var url = LD_URL.path() + "?set=" + no + "#wps2";
+        LD_URL.copy(url, cp);
+        LD_URL.set({ set: no });
+        gotoSet(no);
+        return;
+      }
       var b = e.target.closest("[data-doc]");
       if (!b) return;
       e.preventDefault();
       openDoc(b.getAttribute("data-doc"), b.getAttribute("data-q") || "");
     });
   }
+
+  /* 把某一套滚到眼前并闪一下，配合 ?set=N 的书签 */
+  function gotoSet(no) {
+    var host = document.getElementById("wps2");
+    if (!host) return;
+    var cards = host.querySelectorAll(".w2set");
+    for (var i = 0; i < cards.length; i++) {
+      var head = cards[i].querySelector(".no");
+      if (head && parseInt(head.textContent.replace(/\D/g, ""), 10) === parseInt(no, 10)) {
+        if (cards[i].scrollIntoView) cards[i].scrollIntoView({ block: "center" });
+        cards[i].classList.add("hl");
+        setTimeout(function () { cards[i].classList.remove("hl"); }, 2600);
+        return;
+      }
+    }
+  }
+  window.__LD_GOTO_SET = gotoSet;
 
   function renderWpsSum() {
     var host = document.getElementById("wpsSum");
@@ -9068,6 +9143,20 @@ window.__BOOT_PLATFORM = function (ctx) {
       WPS_ST.show += 30;
       renderWps();
     });
+    /* 站点固定地址：一条可复制的入口，另把 ?doc= / ?set= 还原回来 */
+    var ldu = document.getElementById("ldUrl");
+    if (ldu) {
+      var fixed = LD_URL.path() + "#wps";
+      ldu.innerHTML = '这个题库的固定地址 <a href="' + escR(fixed) + '">' +
+        escR(fixed.replace(/^https?:\/\//, "")) + "</a> <button id=\"ldUrlCp\">复制地址</button>" +
+        '<span class="ldurl-n">收藏这一条就行：读到哪份、哪一套，地址栏会跟着变，存下来下次直接回到那一页。</span>';
+      var cp = ldu.querySelector("#ldUrlCp");
+      if (cp) cp.addEventListener("click", function () { LD_URL.copy(fixed, this); });
+    }
+    var P;
+    try { P = new URLSearchParams(location.search); } catch (e) { P = { get: function () { return null; } }; }
+    if (P.get("doc")) setTimeout(function () { openDoc(P.get("doc"), P.get("q") || ""); }, 260);
+    else if (P.get("set")) setTimeout(function () { gotoSet(P.get("set")); }, 420);
   })();
 
   /* 平台层 + 虚练台（代码在 site/platform.js，构建时拼在前面） */
