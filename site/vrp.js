@@ -873,7 +873,19 @@
     bar.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-lm]") : null;
       if (!b) return;
-      switchMode(b.getAttribute("data-lm"));
+      var m = b.getAttribute("data-lm");
+      /* 第三格不是面板，是去资料库里那套 WPS 二级菜单定位练习 */
+      if (m === "wps") {
+        var drill = document.getElementById("w2Drill");
+        if (drill) {
+          if (location.hash !== "#wps2") location.hash = "#wps2";
+          drill.scrollIntoView({ block: "center" });
+          drill.classList.add("hl");
+          setTimeout(function () { drill.classList.remove("hl"); }, 1600);
+        }
+        return;
+      }
+      switchMode(m);
     });
     var last = "linux";
     try { last = localStorage.getItem("ld.labmode") || "linux"; } catch (e) {}

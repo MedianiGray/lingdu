@@ -5506,6 +5506,122 @@
       (hits.length > 40 ? "，显示前 40 份" : "");
   }
 
+  /* 上机练：菜单定位。题面与路径全部取自复习资料原文的「点击 … → …」，
+     判分只判“这条要求走哪条路径”，不假装能验真机操作 */
+  var W2D = { i: 0, list: [], ok: 0, bad: 0, wrong: {}, mode: "all", on: null };
+  var W2D_KEY = "ld.wps2d.v1";
+
+  function w2dLoad() {
+    try {
+      var j = JSON.parse(localStorage.getItem(W2D_KEY) || "{}");
+      W2D.ok = j.ok || 0; W2D.bad = j.bad || 0;
+      W2D.wrong = j.wrong || {}; W2D.mode = j.mode === "wrong" ? "wrong" : "all";
+    } catch (e) {}
+  }
+  function w2dSave() {
+    try {
+      localStorage.setItem(W2D_KEY, JSON.stringify({ ok: W2D.ok, bad: W2D.bad, wrong: W2D.wrong, mode: W2D.mode }));
+    } catch (e) {}
+  }
+  function w2dAll() { return (DATA.wps2 && DATA.wps2.steps && DATA.wps2.steps.items) || []; }
+  function w2dBuild() {
+    var all = w2dAll();
+    W2D.list = W2D.mode === "wrong" ? all.filter(function (x) { return W2D.wrong[x.req]; }) : all.slice();
+    if (W2D.i >= W2D.list.length) W2D.i = 0;
+    W2D.on = null;
+  }
+  function w2dPaint() {
+    var host = document.getElementById("w2Drill");
+    if (!host) return;
+    var box = host.querySelector(".w2d-body");
+    if (!box) return;
+    var S = DATA.wps2.steps || {};
+    var n = W2D.list.length;
+    host.querySelector(".pg").innerHTML = n
+      ? "第 <b>" + (W2D.i + 1) + "</b>/" + n + " · 对 <b>" + W2D.ok + "</b> 错 <b>" + W2D.bad + "</b>" +
+        (W2D.mode === "wrong" ? ' <i>（只练错题）</i>' : "")
+      : "对 <b>" + W2D.ok + "</b> 错 <b>" + W2D.bad + "</b>";
+    var mw = host.querySelector('[data-w2d="wrong"]');
+    if (mw) mw.classList.toggle("on", W2D.mode === "wrong");
+    if (!n) {
+      box.innerHTML = '<div class="w2d-q">' +
+        (W2D.mode === "wrong" ? "错题清空了。切回“全部”继续练。" : "这份练习还没有题目。") + "</div>";
+      return;
+    }
+    var it = W2D.list[W2D.i];
+    box.innerHTML = '<div class="w2d-q"><span class="k">Q' + (W2D.i + 1) + '</span>' +
+      '做「<em>' + escR(it.req) + '</em>」这一步，从哪条菜单路径进？</div>' +
+      '<div class="w2d-o">' + it.opts.map(function (o, k) {
+        return '<button data-k="' + k + '">' + escR(o) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="w2d-f"></div>';
+    box.setAttribute("data-i", W2D.i);
+  }
+  function w2dAnswer(k) {
+    var host = document.getElementById("w2Drill");
+    if (!host) return;
+    var it = W2D.list[W2D.i];
+    if (!it || W2D.on) return;
+    var right = k === it.ans;
+    W2D.on = k;
+    if (right) { W2D.ok++; delete W2D.wrong[it.req]; }
+    else { W2D.bad++; W2D.wrong[it.req] = 1; }
+    w2dSave();
+    var btns = host.querySelectorAll(".w2d-o button");
+    for (var i = 0; i < btns.length; i++) {
+      var kk = parseInt(btns[i].getAttribute("data-k"), 10);
+      btns[i].disabled = true;
+      if (kk === it.ans) btns[i].classList.add("ok");
+      else if (kk === k) btns[i].classList.add("bad");
+    }
+    var f = host.querySelector(".w2d-f");
+    f.className = "w2d-f on";
+    f.innerHTML = (right ? '<span class="ok">对了</span>' : '<span class="bad">不对</span>') +
+      " · 原文路径 <b>" + escR(it.path.join(" → ")) + "</b>" +
+      '<div style="color:var(--mute)">出自复习资料 · 第 ' + it.unit + " 单元「" + escR(it.unitName || "") + "」</div>" +
+      '<div class="ops"><button data-w2d="doc">看原文这一步</button>' +
+      '<button data-w2d="next">' + (W2D.i + 1 >= W2D.list.length ? "练完了，从头再来" : "下一题") + "</button></div>";
+    var pg = host.querySelector(".pg");
+    if (pg) pg.innerHTML = "第 <b>" + (W2D.i + 1) + "</b>/" + W2D.list.length +
+      " · 对 <b>" + W2D.ok + "</b> 错 <b>" + W2D.bad + "</b>" +
+      (W2D.mode === "wrong" ? ' <i>（只练错题）</i>' : "");
+  }
+  function w2dNext() {
+    W2D.on = null;
+    W2D.i = (W2D.i + 1) % Math.max(1, W2D.list.length);
+    if (W2D.i === 0 && W2D.mode === "wrong") w2dBuild();
+    w2dPaint();
+  }
+  function w2dInit() {
+    var host = document.getElementById("w2Drill");
+    if (!host) return;
+    w2dLoad();
+    w2dBuild();
+    w2dPaint();
+    host.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-k]");
+      if (b && !b.disabled) { w2dAnswer(parseInt(b.getAttribute("data-k"), 10)); return; }
+      var t = e.target.closest("[data-w2d]");
+      if (!t) return;
+      var act = t.getAttribute("data-w2d");
+      if (act === "next") { w2dNext(); return; }
+      if (act === "doc") {
+        var it = W2D.list[W2D.i];
+        if (!it) return;
+        openDoc(DATA.wps2.steps.doc, (it.unitName || "").slice(0, 12));
+        return;
+      }
+      if (act === "wrong") {
+        W2D.mode = W2D.mode === "wrong" ? "all" : "wrong";
+        W2D.i = 0; w2dSave(); w2dBuild(); w2dPaint(); return;
+      }
+      if (act === "reset") {
+        W2D.ok = 0; W2D.bad = 0; W2D.wrong = {}; W2D.mode = "all"; W2D.i = 0;
+        w2dSave(); w2dBuild(); w2dPaint(); return;
+      }
+    });
+  }
+
   function renderWps2() {
     var host = document.getElementById("wps2");
     if (!host || !DATA.wps2) return;
@@ -5545,6 +5661,15 @@
             escR(u.title) + "</button>";
         }).join("") + "</div></div>";
     }
+    var ST2 = C.steps;
+    if (ST2 && ST2.items && ST2.items.length) {
+      h += '<div class="w2drill" id="w2Drill"><div class="w2drill-h">上机练 · 菜单定位 ' +
+        '<span>' + ST2.items.length + " 题 · 来自复习资料原文路径</span></div>" +
+        '<div class="w2drill-n">' + escR(ST2.note) + "</div>" +
+        '<div class="w2d-top"><span class="pg"></span>' +
+        '<button data-w2d="wrong">只练错题</button><button data-w2d="reset">重置成绩</button></div>' +
+        '<div class="w2d-body"></div></div>';
+    }
     h += '<div class="wps2-grid">' + sets.map(function (s) {
       var rows = (s.files || []).map(function (f) {
         var ext = (f.n.split(".").pop() || "").toLowerCase();
@@ -5557,6 +5682,7 @@
         '<button class="w2cp" data-copyset="' + s.no + '">复制本套链接</button></div></div>';
     }).join("") + "</div>";
     host.innerHTML = h;
+    w2dInit();
     host.addEventListener("click", function (e) {
       var cp = e.target.closest("[data-copyset]");
       if (cp) {

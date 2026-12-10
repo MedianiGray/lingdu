@@ -1315,6 +1315,40 @@
   .w2unit-x button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;
     font-size:12.2px;color:var(--sub);cursor:pointer;font-family:var(--sans)}
   .w2unit-x button:hover{border-color:var(--brand);color:var(--brand)}
+
+  /* 上机练：菜单定位（41 条路径题，按复习资料原文出） */
+  .w2drill{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;margin-bottom:22px}
+  .w2drill-h{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+  .w2drill-h span{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400}
+  .w2drill-n{font-size:11.8px;color:var(--mute);line-height:1.65;margin:6px 0 10px}
+  .w2drill.hl{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,0,0,.05)}
+  .w2d-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .w2d-top .pg{font-family:var(--mono);font-size:11.5px;color:var(--sub);margin-right:auto}
+  .w2d-top .pg b{color:var(--ink)}
+  .w2d-top .pg i{font-style:normal;color:var(--mute)}
+  .w2d-top button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 11px;
+    font-size:11.8px;color:var(--sub);cursor:pointer;font-family:var(--sans)}
+  .w2d-top button:hover{border-color:var(--brand);color:var(--brand)}
+  .w2d-top button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .w2d-q{font-size:13px;line-height:1.75;color:var(--ink);margin-bottom:9px}
+  .w2d-q .k{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.05em;margin-right:6px}
+  .w2d-q em{font-style:normal;font-weight:600;border-bottom:2px solid #e6ece7;padding-bottom:1px}
+  .w2d-o{display:flex;flex-direction:column;gap:6px}
+  .w2d-o button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;
+    font-size:12.6px;color:var(--sub);cursor:pointer;font-family:var(--sans);transition:border-color .12s}
+  .w2d-o button:hover{border-color:var(--brand);color:var(--ink)}
+  .w2d-o button.ok{border-color:#2f7a4f;color:#2f7a4f;background:#f3faf5}
+  .w2d-o button.bad{border-color:#b3453c;color:#b3453c;background:#fdf4f3}
+  .w2d-o button:disabled{cursor:default}
+  .w2d-f{font-size:12.4px;line-height:1.7;margin-top:9px;color:var(--sub);display:none}
+  .w2d-f.on{display:block}
+  .w2d-f b{color:var(--ink)}
+  .w2d-f .ok{color:#2f7a4f;font-weight:600}
+  .w2d-f .bad{color:#b3453c;font-weight:600}
+  .w2d-f .ops{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px}
+  .w2d-f .ops button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;
+    font-size:11.8px;color:var(--brand);cursor:pointer;font-family:var(--sans)}
+  .w2d-f .ops button:hover{border-color:var(--brand)}
   @media (max-width:680px){
     .wps-row{padding:10px 0;gap:9px}
     .wps-name{font-size:13.5px}
@@ -1776,6 +1810,7 @@
       <div class="labmodes" id="labModes">
         <button data-lm="linux" class="on">Linux 命令 · 8 关</button>
         <button data-lm="vrp">VRP 路由交换 · 8 关</button>
+        <button data-lm="wps">WPS 二级菜单定位 · 41 题 ↗</button>
       </div>
       <div id="labLinux">
       <div class="labwrap">

@@ -295,6 +295,11 @@ if os.path.exists(u2_path) and "wps2" in payload:
     payload["wps2"]["units"] = json.load(open(u2_path, encoding="utf-8"))
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print("wps2 units:", len(payload["wps2"]["units"]["units"]), "个")
+s2_path = os.path.join(ROOT, "data", "wps2", "steps.json")
+if os.path.exists(s2_path) and "wps2" in payload:
+    payload["wps2"]["steps"] = json.load(open(s2_path, encoding="utf-8"))
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    print("wps2 steps:", payload["wps2"]["steps"]["stats"]["n"], "题")
 
 # 云库正文层：文件已抽成本地纯文本，站内直接读、直接搜，不再只是外链
 wt_idx = os.path.join(ROOT, "data", "wps", "text-index.json")
