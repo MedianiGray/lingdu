@@ -1304,6 +1304,9 @@
     font-size:11.8px;color:var(--sub);cursor:pointer;font-family:var(--sans)}
   .ldurl button:hover{border-color:var(--brand);color:var(--brand)}
   .ldurl .ldurl-n{color:var(--mute);font-size:11.8px}
+  .ldurl b{font-weight:600;color:var(--ink)}
+  .ldurl .ldurl-alt{font-family:var(--mono);font-size:10.5px;color:var(--mute);letter-spacing:.06em;
+    border:1px solid var(--line);border-radius:4px;padding:1px 5px}
   #docLink{margin-right:2px}
   .w2unit{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fbfcfb;margin-bottom:22px}
   .w2unit-h{font-size:13.5px;font-weight:600;margin-bottom:9px}
@@ -9147,11 +9150,20 @@ window.__BOOT_PLATFORM = function (ctx) {
     var ldu = document.getElementById("ldUrl");
     if (ldu) {
       var fixed = LD_URL.path() + "#wps";
-      ldu.innerHTML = '这个题库的固定地址 <a href="' + escR(fixed) + '">' +
-        escR(fixed.replace(/^https?:\/\//, "")) + "</a> <button id=\"ldUrlCp\">复制地址</button>" +
-        '<span class="ldurl-n">收藏这一条就行：读到哪份、哪一套，地址栏会跟着变，存下来下次直接回到那一页。</span>';
-      var cp = ldu.querySelector("#ldUrlCp");
-      if (cp) cp.addEventListener("click", function () { LD_URL.copy(fixed, this); });
+      var alt = fixed.replace("/lingdu/", "/tiku-hub/");
+      ldu.innerHTML = '<b>题库地址（两条都行）</b>' +
+        '<a href="' + escR(fixed) + '">' + escR(fixed.replace(/^https?:\/\//, "")) + "</a>" +
+        '<button data-cp="' + escR(fixed) + '">复制</button>' +
+        (alt !== fixed ? '<span class="ldurl-alt">旧名</span><a href="' + escR(alt) + '">' +
+          escR(alt.replace(/^https?:\/\//, "")) + "</a>" +
+          '<button data-cp="' + escR(alt) + '">复制</button>' : "") +
+        '<span class="ldurl-n">两条都固定生效：旧名 /tiku-hub/ 自动转到 /lingdu/，参数与锚点都带着。地址栏会随阅读位置变（?doc= 某份、?set= 某套），存下来下次回到原处。</span>';
+      ldu.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cp]");
+        if (!b) return;
+        e.preventDefault();
+        LD_URL.copy(b.getAttribute("data-cp"), b);
+      });
     }
     var P;
     try { P = new URLSearchParams(location.search); } catch (e) { P = { get: function () { return null; } }; }
