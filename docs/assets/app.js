@@ -7177,6 +7177,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     try {
       var j = JSON.parse(localStorage.getItem(KEY) || "{}");
       if (j.done) done = j.done;
+      if (j.sc) SC = j.sc;
       if (j.dev && j.dev.ifs) {
         D = j.dev;
         D.view = "user";
@@ -7197,7 +7198,7 @@ window.__BOOT_PLATFORM = function (ctx) {
   function saveState() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        done: done, dev: {
+        done: done, sc: SC, dev: {
           sysname: D.sysname, saved: D.saved, vlans: D.vlans, ifs: D.ifs, routes: D.routes,
           dhcp: D.dhcp, acls: D.acls, ospf: D.ospf
         }
@@ -8190,6 +8191,129 @@ window.__BOOT_PLATFORM = function (ctx) {
     }
   ];
 
+  /* --------------------------------------------------------------------------
+     判分点：照国家虚拟仿真平台那套「步骤赋分表」拆——一关不是一个“过/不过”，
+     是几个判分点各给分，缺哪个点一眼看清。满分统一 10 分。
+     -------------------------------------------------------------------------- */
+  function hasRoute(dst, mask, nh) {
+    return D.routes.some(function (r) { return r.dst === dst && r.mask === mask && (!nh || r.nh === nh); });
+  }
+  var PTS = {
+    t1: [
+      { n: "sysname 改成 SW1", w: 6, f: function () { return D.sysname === "SW1"; } },
+      { n: "配置已写进存储（save → y）", w: 4, f: function () { return D.saved === true; } }
+    ],
+    t2: [
+      { n: "VLAN 10 建出来了", w: 5, f: function () { return !!D.vlans["10"]; } },
+      { n: "VLAN 20 建出来了", w: 5, f: function () { return !!D.vlans["20"]; } }
+    ],
+    t3: [
+      { n: "GE0/0/1 是 access", w: 2, f: function () { return D.ifs["GigabitEthernet0/0/1"].link === "access"; } },
+      { n: "GE0/0/1 默认 VLAN 10", w: 3, f: function () { return D.ifs["GigabitEthernet0/0/1"].pvid === 10; } },
+      { n: "GE0/0/2 是 access", w: 2, f: function () { return D.ifs["GigabitEthernet0/0/2"].link === "access"; } },
+      { n: "GE0/0/2 默认 VLAN 20", w: 3, f: function () { return D.ifs["GigabitEthernet0/0/2"].pvid === 20; } }
+    ],
+    t4: [
+      { n: "GE0/0/3 改成 trunk", w: 4, f: function () { return D.ifs["GigabitEthernet0/0/3"].link === "trunk"; } },
+      { n: "trunk 放通 VLAN 10", w: 3, f: function () { return D.ifs["GigabitEthernet0/0/3"].allow.indexOf(10) > -1; } },
+      { n: "trunk 放通 VLAN 20", w: 3, f: function () { return D.ifs["GigabitEthernet0/0/3"].allow.indexOf(20) > -1; } }
+    ],
+    t5: [
+      { n: "Vlanif10 地址 192.168.10.1/24", w: 3, f: function () { var a = D.ifs["Vlanif10"]; return !!a && a.ip === "192.168.10.1" && a.mask === 24; } },
+      { n: "Vlanif10 状态 up", w: 2, f: function () { return vlanifUp("Vlanif10"); } },
+      { n: "Vlanif20 地址 192.168.20.1/24", w: 3, f: function () { var b = D.ifs["Vlanif20"]; return !!b && b.ip === "192.168.20.1" && b.mask === 24; } },
+      { n: "Vlanif20 状态 up", w: 2, f: function () { return vlanifUp("Vlanif20"); } }
+    ],
+    t6: [
+      { n: "有一条 0.0.0.0/0 默认路由", w: 5, f: function () { return hasRoute("0.0.0.0", "0.0.0.0"); } },
+      { n: "下一跳是 192.168.10.254", w: 5, f: function () { return hasRoute("0.0.0.0", "0.0.0.0", "192.168.10.254"); } }
+    ],
+    t7: [
+      { n: "明细路由 172.16.0.0/16", w: 3, f: function () { return hasRoute("172.16.0.0", "255.255.0.0"); } },
+      { n: "下一跳 192.168.20.254", w: 3, f: function () { return hasRoute("172.16.0.0", "255.255.0.0", "192.168.20.254"); } },
+      { n: "GE0/0/4 描述 to-PC", w: 4, f: function () { return D.ifs["GigabitEthernet0/0/4"].desc === "to-PC"; } }
+    ],
+    t8: [
+      { n: "VLAN 30 建出来", w: 1, f: function () { return !!D.vlans["30"]; } },
+      { n: "GE0/0/4 划进 VLAN 30", w: 3, f: function () { var f = D.ifs["GigabitEthernet0/0/4"]; return f.link === "access" && f.pvid === 30; } },
+      { n: "trunk 放通 VLAN 30", w: 2, f: function () { return D.ifs["GigabitEthernet0/0/3"].allow.indexOf(30) > -1; } },
+      { n: "Vlanif30 地址并对上", w: 2, f: function () { var v = D.ifs["Vlanif30"]; return !!v && v.ip === "192.168.30.1" && v.mask === 24 && vlanifUp("Vlanif30"); } },
+      { n: "路由 10.0.0.0/8 指向 192.168.30.254", w: 2, f: function () { return hasRoute("10.0.0.0", "255.0.0.0", "192.168.30.254"); } }
+    ],
+    t9: [
+      { n: "Eth-Trunk1 建出来", w: 1, f: function () { return !!D.ifs["Eth-Trunk1"]; } },
+      { n: "工作模式 lacp", w: 2, f: function () { var t = D.ifs["Eth-Trunk1"]; return !!t && t.mode === "lacp"; } },
+      { n: "成员口 GE0/0/1 加进聚合", w: 2, f: function () { return D.ifs["GigabitEthernet0/0/1"].ethTrunk === "Eth-Trunk1"; } },
+      { n: "成员口 GE0/0/2 加进聚合", w: 2, f: function () { return D.ifs["GigabitEthernet0/0/2"].ethTrunk === "Eth-Trunk1"; } },
+      { n: "聚合口 trunk 放通 10 / 20", w: 3, f: function () { var t = D.ifs["Eth-Trunk1"]; return !!t && t.link === "trunk" && t.allow.indexOf(10) > -1 && t.allow.indexOf(20) > -1; } }
+    ],
+    t10: [
+      { n: "子接口 GE0/0/1.10 存在", w: 2, f: function () { return !!D.ifs["GigabitEthernet0/0/1.10"]; } },
+      { n: "dot1q 终结 VLAN 10", w: 3, f: function () { var s = D.ifs["GigabitEthernet0/0/1.10"]; return !!s && s.dot1q === 10; } },
+      { n: "地址 192.168.10.254/24", w: 3, f: function () { var s = D.ifs["GigabitEthernet0/0/1.10"]; return !!s && s.ip === "192.168.10.254" && s.mask === 24; } },
+      { n: "arp broadcast enable", w: 2, f: function () { var s = D.ifs["GigabitEthernet0/0/1.10"]; return !!s && s.arp === true; } }
+    ],
+    t11: [
+      { n: "主用默认路由（优先级 60）", w: 5, f: function () { return D.routes.some(function (r) { return r.dst === "0.0.0.0" && r.mask === "0.0.0.0" && r.nh === "192.168.10.254" && (r.pref || 60) === 60; }); } },
+      { n: "备用默认路由 preference 70", w: 5, f: function () { return D.routes.some(function (r) { return r.dst === "0.0.0.0" && r.mask === "0.0.0.0" && r.nh === "192.168.20.254" && r.pref === 70; }); } }
+    ],
+    t12: [
+      { n: "全局 dhcp enable", w: 2, f: function () { return !!(D.dhcp && D.dhcp.enable); } },
+      { n: "Vlanif10 用接口地址池", w: 4, f: function () { var p = D.dhcp && D.dhcp.pools && D.dhcp.pools["Vlanif10"]; return !!p && p.select === "interface"; } },
+      { n: "DNS 114.114.114.114", w: 2, f: function () { var p = D.dhcp && D.dhcp.pools && D.dhcp.pools["Vlanif10"]; return !!p && (p.dns || []).indexOf("114.114.114.114") > -1; } },
+      { n: "DNS 8.8.8.8", w: 2, f: function () { var p = D.dhcp && D.dhcp.pools && D.dhcp.pools["Vlanif10"]; return !!p && (p.dns || []).indexOf("8.8.8.8") > -1; } }
+    ],
+    t13: [
+      { n: "基本 ACL 2000 建出来", w: 2, f: function () { return !!D.acls["2000"]; } },
+      { n: "rule 5 拒绝 192.168.10.0/24", w: 3, f: function () { var a = D.acls["2000"]; return !!a && a.rules.some(function (r) { return r.action === "deny" && r.src === "192.168.10.0" && r.wild === "0.0.0.255"; }); } },
+      { n: "rule 10 放通其余", w: 3, f: function () { var a = D.acls["2000"]; return !!a && a.rules.some(function (r) { return r.action === "permit" && (r.any || !r.src); }); } },
+      { n: "在 GE0/0/3 入方向应用", w: 2, f: function () { return D.ifs["GigabitEthernet0/0/3"].filterIn === "2000"; } }
+    ],
+    t14: [
+      { n: "ACL 2001 建出来", w: 2, f: function () { return !!D.acls["2001"]; } },
+      { n: "放通 192.168.10.0/24", w: 3, f: function () { var a = D.acls["2001"]; return !!a && a.rules.some(function (r) { return r.action === "permit" && r.src === "192.168.10.0" && r.wild === "0.0.0.255"; }); } },
+      { n: "GE0/0/4 nat outbound 2001", w: 5, f: function () { return D.ifs["GigabitEthernet0/0/4"].nat === "2001"; } }
+    ],
+    t15: [
+      { n: "router-id 1.1.1.1", w: 3, f: function () { return !!(D.ospf && D.ospf.routerId === "1.1.1.1"); } },
+      { n: "area 0 建出来", w: 2, f: function () { return !!(D.ospf && D.ospf.areas && D.ospf.areas["0"]); } },
+      { n: "宣告 192.168.10.0/24", w: 2.5, f: function () { return !!(D.ospf && D.ospf.areas && D.ospf.areas["0"] && D.ospf.areas["0"].nets.some(function (x) { return x.net === "192.168.10.0" && x.wild === "0.0.0.255"; })); } },
+      { n: "宣告 192.168.20.0/24", w: 2.5, f: function () { return !!(D.ospf && D.ospf.areas && D.ospf.areas["0"] && D.ospf.areas["0"].nets.some(function (x) { return x.net === "192.168.20.0" && x.wild === "0.0.0.255"; })); } }
+    ],
+    t16: [
+      { n: "VLAN 40 + GE0/0/4 划进去", w: 2, f: function () { var f = D.ifs["GigabitEthernet0/0/4"]; return !!D.vlans["40"] && f.link === "access" && f.pvid === 40; } },
+      { n: "Eth-Trunk1 放通 VLAN 40", w: 1, f: function () { var t = D.ifs["Eth-Trunk1"]; return !!t && t.allow.indexOf(40) > -1; } },
+      { n: "Vlanif40 地址并对上", w: 2, f: function () { var v = D.ifs["Vlanif40"]; return !!v && v.ip === "192.168.40.1" && v.mask === 24 && vlanifUp("Vlanif40"); } },
+      { n: "接口地址池开着", w: 2, f: function () { var p = D.dhcp && D.dhcp.pools && D.dhcp.pools["Vlanif40"]; return !!p && p.select === "interface"; } },
+      { n: "OSPF 宣告 192.168.40.0/24", w: 3, f: function () { return !!(D.ospf && D.ospf.areas && D.ospf.areas["0"] && D.ospf.areas["0"].nets.some(function (x) { return x.net === "192.168.40.0" && x.wild === "0.0.0.255"; })); } }
+    ]
+  };
+  /* 过关时把当时的分数记下来，之后改设备不清历史（报告用的就是这份） */
+  var SC = {};
+
+  function scoreOf(tk) {
+    var rows = PTS[tk.id] || [{ n: "整关配置达标", w: 10, f: tk.test }];
+    var got = 0, tot = 0, out = [];
+    rows.forEach(function (r) {
+      var ok = false;
+      try { ok = !!r.f(); } catch (e) { ok = false; }
+      tot += r.w;
+      if (ok) got += r.w;
+      out.push({ n: r.n, w: r.w, ok: ok });
+    });
+    return { got: Math.round(got * 10) / 10, tot: Math.round(tot * 10) / 10, rows: out };
+  }
+  function totalScore() {
+    /* 只算已通过的关（过关时存下来的分数）；没过的不给分，避免半成品把总分撑起来 */
+    var got = 0, tot = 0;
+    TASKS.forEach(function (tk) {
+      tot += 10;
+      var s = SC[tk.id];
+      if (s) got += s.got;
+    });
+    return { got: Math.round(got * 10) / 10, tot: Math.round(tot * 10) / 10 };
+  }
+
   /* ---------------- 渲染 ---------------- */
   function term() { return document.getElementById("vrTerm"); }
 
@@ -8235,13 +8359,24 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (!box) return;
     var tk = TASKS[cur];
     if (!tk) { box.innerHTML = ""; return; }
+    var sc = scoreOf(tk);
+    var rows = sc.rows.map(function (r) {
+      return '<tr class="' + (r.ok ? "ok" : "") + '"><td>' + (r.ok ? "✓" : "○") + "</td><td>" + escF(r.n) +
+        '</td><td style="text-align:right">' + (r.ok ? r.w : 0) + " / " + r.w + "</td></tr>";
+    }).join("");
     box.innerHTML = '<div class="lb-ti">第 ' + (cur + 1) + " 关 · " + escF(tk.t) +
-      (done[tk.id] ? ' <span style="color:var(--brand);font-size:12px">已通过</span>' : "") + "</div>" +
+      (done[tk.id] ? ' <span style="color:var(--brand);font-size:12px">已通过</span>' : "") +
+      '<span class="lb-score">' + sc.got + " / " + sc.tot + " 分</span></div>" +
       "<div>" + tk.brief + "</div>" +
+      '<table class="lb-pts"><tbody>' + rows + "</tbody></table>" +
       '<div class="lb-row"><button class="lb-btn" id="vrHint">给点提示</button>' +
       '<button class="lb-btn" id="vrCfg">看当前配置</button>' +
+      '<button class="lb-btn" id="vrEnsp">搬到 eNSP 真机做</button>' +
+      '<button class="lb-btn" id="vrReport">导出实验报告</button>' +
       '<button class="lb-btn" id="vrReset">重置设备</button></div>' +
-      '<div class="lb-ans" id="vrAns">参考命令：<pre style="margin:6px 0 0;white-space:pre-wrap">' + escF(tk.answer) + "</pre></div>";
+      '<div class="lb-ans" id="vrAns">参考命令：<pre style="margin:6px 0 0;white-space:pre-wrap">' + escF(tk.answer) + "</pre></div>" +
+      '<div class="lb-ans" id="vrEnspBox"></div>' +
+      '<div class="lb-ans" id="vrRepBox"></div>';
     var h = document.getElementById("vrHint"), a = document.getElementById("vrAns");
     if (h) h.addEventListener("click", function () {
       a.classList.add("show");
@@ -8249,26 +8384,148 @@ window.__BOOT_PLATFORM = function (ctx) {
     });
     var c = document.getElementById("vrCfg");
     if (c) c.addEventListener("click", function () { run("display current-configuration"); });
+    var en = document.getElementById("vrEnsp");
+    if (en) en.addEventListener("click", function () { showEnsp(tk); });
+    var rp = document.getElementById("vrReport");
+    if (rp) rp.addEventListener("click", function () { showReport(); });
     var r = document.getElementById("vrReset");
     if (r) r.addEventListener("click", function () {
       if (!confirm("把 VRP 设备恢复出厂（不动已通关记录）？")) return;
-      var keep = done;
+      var keep = done, keepSc = SC;
       D = blankDev();
-      done = keep;
+      done = keep; SC = keepSc;
       saveState();
       var t = term(); if (t) t.innerHTML = "";
       banner();
       push('<span class="lb-tip">设备已恢复出厂配置。</span>', "lb-tip");
       var wh = document.getElementById("vrWhere");
       if (wh) wh.textContent = promptStr();
+      renderBrief();
     });
+  }
+
+  /* 迁移到真 eNSP：把这一关的脚本、设备型号、连线关系一次给全，粘过去就能真配 */
+  var TOPO_HINT = "拓扑：一台 S5700（或 S3700）当主设备；GE0/0/1、GE0/0/2 各接一台 PC；GE0/0/3 接上级交换机做 trunk；GE0/0/4 接出口 / PC（按本关要求）。";
+  function showEnsp(tk) {
+    var box = document.getElementById("vrEnspBox");
+    if (!box) return;
+    box.classList.add("show");
+    box.innerHTML = "<b>在 eNSP 里真做这一关</b>" +
+      '<div class="lb-ensp">1. 拖设备：交换机选 <code>S5700</code>（VRP V200R 系列），终端选 <code>PC</code>。' +
+      "<br>2. 连线：" + escF(TOPO_HINT) +
+      "<br>3. 双击交换机进命令行，先把下面整段脚本粘进去（eNSP 支持右键粘贴）；<b>粘之前确认已经在 <code>&lt;Huawei&gt;</code> 用户视图</b>。" +
+      "<br>4. 配完用 <code>display current-configuration</code> 对一遍，再按本页的判分点逐条核。" +
+      "<br>5. eNSP 本身有「考试工程」：评分点 + 答案卷 + 自动批量评分。这页给的是同一套判分口径的预览版。</div>" +
+      '<div class="lb-row"><button class="lb-btn" id="vrCopy">复制本关脚本</button>' +
+      '<button class="lb-btn" id="vrDl">下载 .txt</button></div>' +
+      '<pre class="lb-code" id="vrCode">' + escF(tk.answer) + "</pre>";
+    var cp = document.getElementById("vrCopy");
+    if (cp) cp.addEventListener("click", function () {
+      var txt = tk.answer;
+      try {
+        navigator.clipboard.writeText(txt).then(function () {
+          push('<span class="lb-ok">脚本已复制，去 eNSP 里粘。</span>', "lb-ok");
+        }, function () { fallbackCopy(txt); });
+      } catch (e) { fallbackCopy(txt); }
+    });
+    var dl = document.getElementById("vrDl");
+    if (dl) dl.addEventListener("click", function () {
+      download("vrp-" + tk.id + "-" + tk.t.replace(/[^\u4e00-\u9fa5A-Za-z0-9]+/g, "") + ".txt",
+        "# " + tk.t + "\n# " + TOPO_HINT + "\n" + tk.answer + "\n", "text/plain");
+    });
+  }
+  function fallbackCopy(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); push('<span class="lb-ok">脚本已复制。</span>', "lb-ok"); }
+    catch (e) { push('<span class="lb-no">复制失败，手动选中下面的脚本。</span>', "lb-no"); }
+    document.body.removeChild(ta);
+  }
+  function download(name, text, mime) {
+    try {
+      var blob = new Blob(["\ufeff" + text], { type: (mime || "text/plain") + ";charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      push('<span class="lb-ok">已生成下载：' + escF(name) + "</span>", "lb-ok");
+    } catch (e) {
+      push('<span class="lb-no">这个浏览器不让直接下载，改用复制。</span>', "lb-no");
+    }
+  }
+
+  /* 实验报告：照国家平台那套「成绩构成 + 步骤得分 + 评语」出 Markdown */
+  function reportMd() {
+    var t = totalScore();
+    var d = new Date();
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var when = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    var passN = TASKS.filter(function (x) { return done[x.id]; }).length;
+    var L = [];
+    L.push("# 灵度工坊 · VRP 虚练台实验报告");
+    L.push("");
+    L.push("- 生成时间：" + when);
+    L.push("- 设备环境：本机浏览器内 VRP 模拟器（不连真机、不发请求），命令按华为 VRP 语法");
+    L.push("- 完成情况：" + passN + " / " + TASKS.length + " 关；得分 " + t.got + " / " + t.tot + "（" + Math.round(t.got * 100 / t.tot) + "%）");
+    L.push("- 成绩构成：每关 10 分，按判分点拆（配置点全中才满分）");
+    L.push("");
+    L.push("## 一、关卡得分明细");
+    L.push("");
+    L.push("| # | 关卡 | 状态 | 得分 | 没拿到的点 |");
+    L.push("|---|---|---|---|---|");
+    TASKS.forEach(function (tk, i) {
+      var s = SC[tk.id] || { got: 0, tot: 10, rows: [] };
+      var miss = s.rows.filter(function (r) { return !r.ok; }).map(function (r) { return r.n; }).join("；") ||
+        (done[tk.id] ? "—" : "整关未做");
+      L.push("| " + (i + 1) + " | " + tk.t + " | " + (done[tk.id] ? "已通过" : "未通过") + " | " + s.got + " / " + s.tot + " | " + miss + " |");
+    });
+    L.push("");
+    L.push("## 二、我做过的事（按关汇总的参考命令，可直接搬到 eNSP）");
+    TASKS.forEach(function (tk, i) {
+      if (!done[tk.id]) return;
+      L.push("");
+      L.push("### 第 " + (i + 1) + " 关 · " + tk.t);
+      L.push("```");
+      L.push(tk.answer);
+      L.push("```");
+    });
+    if (!passN) { L.push(""); L.push("（还没有通过的关卡。）"); }
+    L.push("");
+    L.push("## 三、评语");
+    var pct = t.got * 100 / t.tot;
+    L.push(pct >= 90 ? "- 判分点基本全中，可以往 eNSP 真机整网综合做。" :
+      pct >= 60 ? "- 主干能配，缺的点集中在个别参数上，按上表「没拿到的点」逐条补。" :
+        "- 大部分判分点还没拿到，先把 01–06 关的二层部分做顺再往后。");
+    L.push("- 说明：这份报告由本机浏览器生成，数据只在你这台机器上，不上传任何地方。");
+    return L.join("\n");
+  }
+  function showReport() {
+    var box = document.getElementById("vrRepBox");
+    if (!box) return;
+    box.classList.add("show");
+    var md = reportMd();
+    box.innerHTML = "<b>实验报告（Markdown，可直接交或粘进文档）</b>" +
+      '<div class="lb-row"><button class="lb-btn" id="vrRepCopy">复制报告</button>' +
+      '<button class="lb-btn" id="vrRepDl">下载 .md</button></div>' +
+      '<pre class="lb-code" id="vrRepCode">' + escF(md) + "</pre>";
+    var c = document.getElementById("vrRepCopy");
+    if (c) c.addEventListener("click", function () {
+      try { navigator.clipboard.writeText(md).then(function () { push('<span class="lb-ok">报告已复制。</span>', "lb-ok"); }, function () { fallbackCopy(md); }); }
+      catch (e) { fallbackCopy(md); }
+    });
+    var d = document.getElementById("vrRepDl");
+    if (d) d.addEventListener("click", function () { download("灵度工坊-VRP实验报告.md", md, "text/markdown"); });
   }
 
   function markDone(tk) {
     if (done[tk.id]) return;
     done[tk.id] = true;
+    var snap = scoreOf(tk);
+    SC[tk.id] = { got: snap.got, tot: snap.tot, rows: snap.rows };
     saveState();
-    push('<span class="lb-ok">✓ 第 ' + (cur + 1) + " 关通过：" + escF(tk.t) + "</span>", "lb-ok");
+    push('<span class="lb-ok">✓ 第 ' + (cur + 1) + " 关通过：" + escF(tk.t) + "　得分 " + snap.got + " / " + snap.tot + "</span>", "lb-ok");
     renderList(); renderBrief(); bootPlat();
     /* 换关回用户视图：真机在接口视图里打 system-view 会报错，这里替学生省掉 quit */
     D.view = "user"; D.ctx = null; OUT = ""; ERR = "";
@@ -8486,7 +8743,8 @@ window.__BOOT_PLATFORM = function (ctx) {
         '<span class="lm-bar"><i style="width:' + pct + '%"></i></span>' +
         '<span class="lm-c"><b>' + r.d + '</b> / ' + r.t + '</span>' +
         '</button>';
-    }).join("") + '<div class="lm-sum"><span><b>' + sumD + '</b> / ' + sumT + ' 关</span><span>三科合起来算，各存各的进度</span></div>';
+    }).join("") + '<div class="lm-sum"><span><b>' + sumD + '</b> / ' + sumT + ' 关　·　VRP 得分 <b>' +
+      totalScore().got + "</b> / " + totalScore().tot + '</span><span>三科合起来算，各存各的进度</span></div>';
   }
 
   /* 模式切换：Linux / VRP / Python */

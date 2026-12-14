@@ -1773,3 +1773,14 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 .lm-sum b{color:var(--fg);font-size:13px}
 @media (max-width:760px){.labmap{grid-template-columns:1fr}}
 
+
+/* 判分点表 / 迁移 / 报告 */
+.lb-score{margin-left:10px;font-size:12px;color:var(--brand);font-weight:600}
+.lb-pts{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:12.5px}
+.lb-pts td{padding:4px 6px;border-bottom:1px solid var(--line);color:var(--mute)}
+.lb-pts td:first-child{width:18px;color:var(--mute)}
+.lb-pts tr.ok td{color:var(--fg)}
+.lb-pts tr.ok td:first-child{color:var(--brand);font-weight:700}
+.lb-code{margin:8px 0 0;padding:10px 12px;background:#0d1418;color:#cfe3dc;border-radius:8px;font-size:12px;line-height:1.6;white-space:pre-wrap;max-height:260px;overflow:auto}
+.lb-ensp{font-size:12.5px;line-height:1.9;color:var(--sub);margin-top:6px}
+
