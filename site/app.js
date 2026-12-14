@@ -3,7 +3,13 @@
 
   var DATA = { questions: [], banks: {}, count: 0 };
   try {
-    DATA = JSON.parse(document.getElementById("bankData").textContent);
+    /* 题库数据已外置成 data/bank.js（window.__BANK_DATA__），不再内联进 HTML 首屏；
+       老的单文件版本还留着 #bankData，两条路都认，离线双击打开照样能跑。 */
+    if (window.__BANK_DATA__) {
+      DATA = window.__BANK_DATA__;
+    } else {
+      DATA = JSON.parse(document.getElementById("bankData").textContent);
+    }
   } catch (e) {
     DATA = { questions: [], banks: {}, count: 0 };
   }

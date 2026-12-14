@@ -383,7 +383,32 @@ if os.path.isdir(kn_src):
     if os.path.exists(idx):
         print("volumes:", len(json.load(open(idx, encoding="utf-8")).get("volumes", [])))
 
-html = tpl.replace("__BANK_DATA__", data).replace("__APP_JS__", app).replace("__BUILD_DATE__", datetime.date.today().isoformat())
+html = tpl.replace("__BUILD_DATE__", datetime.date.today().isoformat())
 out = os.path.join(ROOT, "docs", "index.html")
+
+# ---- 拆文件：样式 / 脚本 / 题库数据各自成文件，index.html 只留骨架 ----
+# 单文件时代一个 index.html 2.3M 字符，改一行样式也要重建整页；现在三样独立发、可缓存。
+import hashlib
+
+
+def v_of(s):
+    return hashlib.md5(s.encode("utf-8")).hexdigest()[:10]
+
+
+assets = os.path.join(ROOT, "docs", "assets")
+os.makedirs(assets, exist_ok=True)
+css = open(os.path.join(ROOT, "site", "app.css"), encoding="utf-8").read()
+open(os.path.join(assets, "app.css"), "w", encoding="utf-8", newline="\n").write(css)
+open(os.path.join(assets, "app.js"), "w", encoding="utf-8", newline="\n").write(app)
+bank_js = "window.__BANK_DATA__=" + data + ";\n"
+open(os.path.join(ROOT, "docs", "data", "bank.js"), "w", encoding="utf-8", newline="\n").write(bank_js)
+
+html = (html.replace("__CSS_V__", v_of(css))
+            .replace("__APP_V__", v_of(app))
+            .replace("__DATA_V__", v_of(data)))
 open(out, "w", encoding="utf-8", newline="\n").write(html)
+print("index.html: %d 字节 | assets/app.css %d | assets/app.js %d | data/bank.js %d"
+      % (os.path.getsize(out), os.path.getsize(os.path.join(assets, "app.css")),
+         os.path.getsize(os.path.join(assets, "app.js")),
+         os.path.getsize(os.path.join(ROOT, "docs", "data", "bank.js"))))
 print("bytes:", os.path.getsize(out), "questions:", len(json.loads(data)["questions"]))

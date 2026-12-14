@@ -293,10 +293,18 @@
 ```
 tiku-hub/
 ├─ docs/
-│  ├─ index.html          构建产物：单文件站点（样式、引擎、544 题全部内联）
+│  ├─ index.html          构建产物：页面骨架（约 52 KB），只留结构、不留数据
+│  ├─ assets/
+│  │  ├─ app.css          样式（117 KB，带内容哈希版本号，改样式不影响题库缓存）
+│  │  └─ app.js           引擎（364 KB：platform.js + app.js + vrp.js 合成一份）
+│  ├─ data/
+│  │  ├─ bank.js          题库数据（window.__BANK_DATA__，3060 题，3.1 MB）
+│  │  ├─ knowledge/       知识卷按需 fetch
+│  │  └─ wps/             云库正文（逐份 JSON + all.json 搜索层）
 │  └─ .nojekyll
 ├─ site/
-│  ├─ index.template.html 页面模板（含 __BANK_DATA__ / __APP_JS__ 两个占位）
+│  ├─ index.template.html 页面模板（结构 + 占位：__CSS_V__ / __APP_V__ / __DATA_V__）
+│  ├─ app.css             样式源文件（构建时原样搬到 docs/assets/app.css）
 │  └─ app.js              做题引擎、视觉记忆、本机 AI、导入解析
 ├─ data/
 │  ├─ questions.json      第一例：544 题结构化数据（由 CSV 提取，已剔重复与坏行）
@@ -316,7 +324,7 @@ tiku-hub/
 │     └─ _src/            上传原件（docx / zip），重跑提取脚本用
 ├─ tools/
 │  ├─ extract_bank.py     本地 CSV + 分档表 → data/questions.json
-│  ├─ build_site.py       模板 + 引擎 + 数据 → docs/index.html
+│  ├─ build_site.py       模板 + 引擎 + 数据 → docs/index.html + assets/ + data/bank.js
 │  ├─ ingest_knowledge.py docx / zip → 知识卷 JSON（按结构分型编录）
 │  ├─ ingest_cloud_space.py 资源清单 → 云赛道学习地图 JSON
 │  ├─ ingest_cloud_bank.py  公开问卷网页 → 云赛道练习卷 JSON
@@ -341,7 +349,7 @@ python tools/build_site.py
 python -m http.server 8000
 ```
 
-`docs/index.html` 是单文件、零外部依赖的：没有 CDN、没有第三方脚本、没有追踪。
+`docs/` 是纯静态、零外部依赖的：没有 CDN、没有第三方脚本、没有追踪。三份产物各管一段——`index.html` 只放骨架，`assets/app.css` 与 `assets/app.js` 带内容哈希版本号可长期缓存，`data/bank.js` 是题库数据。整站下载下来双击 `docs/index.html` 也能离线做题（知识卷正文走 fetch，离线时看不了，其余不受影响）。
 
 ## 免责与边界
 
