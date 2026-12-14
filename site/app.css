@@ -1671,3 +1671,12 @@
   .labmodes button.on{background:var(--brand);border-color:var(--brand);color:#fff}
   #labVrp[hidden],#labLinux[hidden]{display:none}
   .labbrief pre{font-family:var(--mono);font-size:11.5px;line-height:1.6}
+
+/* ===== 一屏一个模块（2026-12-14）：模块各自独立成 view，首页只留英雄区 + 平台概览 ===== */
+.sec{display:none}
+.sec.act{display:block}
+.hero{display:none}
+body[data-view="plat"] .hero{display:grid}
+body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
+.nav a.on,.mnav a.on{color:var(--brand);border-bottom-color:var(--brand)}
+.mnav a.on{border-color:var(--brand);background:var(--brand-soft)}

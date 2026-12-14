@@ -1,0 +1,47 @@
+  <section class="sec" id="lab">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <span class="no">LAB / 虚练台（在建）</span>
+          <h2>题目背会了，手还得会动</h2>
+        </div>
+        <div class="note">本机假终端，不连真机、不发请求：命令在页面里跑，判分看输出。做完打进本机记录。</div>
+      </div>
+      <div class="labmodes" id="labModes">
+        <button data-lm="linux" class="on">Linux 命令 · 8 关</button>
+        <button data-lm="vrp">VRP 路由交换 · 8 关</button>
+        <button data-lm="wps">WPS 二级菜单定位 · 41 题 ↗</button>
+      </div>
+      <div id="labLinux">
+      <div class="labwrap">
+        <aside class="labtasks">
+          <div class="lt-h"><span>关卡</span><b id="labProg">0 / 8</b></div>
+          <div id="labList"></div>
+          <div class="lt-h" style="border-top:1px solid var(--line);border-bottom:0;color:var(--mute);font-size:11.5px">
+            <span>点关卡看要求</span><span>↑↓ 调历史命令</span>
+          </div>
+        </aside>
+        <div>
+          <div class="labbay">
+            <div class="lb-h">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="lb-t">student@lab:~ <b id="labWhere">/home/student</b></span>
+              <span class="lb-r">
+                <button id="labHelp">help</button>
+                <button id="labClear">clear</button>
+                <button id="labReset">重来</button>
+              </span>
+            </div>
+            <div class="labterm" id="labTerm"></div>
+            <form class="labin" id="labForm" autocomplete="off">
+              <span class="ps">$</span>
+              <input id="labCmd" placeholder="输入命令，回车执行（先试 help）" spellcheck="false">
+            </form>
+          </div>
+          <div class="labbrief" id="labBrief"></div>
+        </div>
+      </div>
+      </div>
+      <div id="labVrp" hidden></div>
+    </div>
+  </section>

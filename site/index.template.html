@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
 <link rel="stylesheet" href="assets/app.css?v=__CSS_V__">
 </head>
-<body>
+<body data-view="plat">
 
 <header class="hd">
   <div class="wrap hd-in">
@@ -33,6 +33,7 @@
       <a href="#bank">题库</a>
       <a href="#lab">虚练台</a>
       <a href="#resources">资料库</a>
+      <a href="#wps">云库</a>
       <a href="#notes">记录</a>
       <a href="#method">背题法</a>
       <a href="#volumes">知识卷</a>
@@ -50,6 +51,7 @@
     <a href="#bank">题库</a>
     <a href="#lab">虚练台</a>
     <a href="#resources">资料库</a>
+    <a href="#wps">云库</a>
     <a href="#notes">记录</a>
     <a href="#method">背题法</a>
     <a href="#volumes">知识卷</a>
@@ -80,285 +82,25 @@
     </section>
   </div>
 
-  <section class="sec" id="plat">
-    <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <span class="no">00 / PLATFORM</span>
-          <h2>一个平台：期末先保三科，题库当主驾</h2>
-        </div>
-        <div class="note">名字定了叫灵度工坊；主模块做实，副模块先留最小可用入口。</div>
-      </div>
-      <div class="platgrid" id="platGrid"></div>
-    </div>
-  </section>
+<!--@mod:plat-->
 
-  <section class="sec" id="final">
-    <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <span class="no">01 / FINAL · 期末冲刺</span>
-          <h2>先把要考的拿下：Linux、Python、华为路由与交换</h2>
-        </div>
-        <div class="note">华为路由与交换按云库 HCIA 课程表 16 章归并（扫描件已逐页读过）；Linux、Python 仍是通用大纲，等课程大纲或往年卷到手再替换。自测题是自拟练习，不是期末原题。</div>
-      </div>
-      <div class="fintabs" id="finTabs"></div>
-      <div class="finbody" id="finBody"></div>
-    </div>
-  </section>
+<!--@mod:final-->
 
-  <section class="sec" id="syllabus">
-    <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <span class="no">02 / OUTLINE · 赛项大纲</span>
-          <h2>官方考纲拆到知识点，不是转述</h2>
-        </div>
-        <div class="note">来自云库：华为 ICT 大赛考试大纲.docx（93 知识点）与 AI 安全比赛大纲.docx（85 知识点），能力模型与能力细则原文照录；勾一条算一条，进度存本机。</div>
-      </div>
-      <div class="sylxams" id="sylExams"></div>
-      <div class="fintabs" id="sylTabs"></div>
-      <div class="sylbody" id="sylBody"></div>
-      <div class="sylaudit" id="sylAudit"></div>
-    </div>
-  </section>
+<!--@mod:syllabus-->
 
-  <section class="sec" id="bank">
-    <div class="wrap">
-      <div class="sec-h">
-        <div><div class="no">01 / LIBRARY</div><h2>四个例子：HCIA-AI、云赛道、基础软件、网络赛道</h2></div>
-        <div class="note">点进去是该例的完整界面。</div>
-      </div>
-      <div class="case-entries" id="caseEntries"></div>
-      <div class="collect-stat" id="collectStat"></div>
-      <div class="extra-toggle"><button class="fold-more" id="extraBtn">展开今日任务 · 全库题表</button></div>
-      <div class="home-extra" id="homeExtra">
-        <div class="plan" id="planStrip">
-          <div class="pcell"><div class="t">今日到期</div><div class="v" id="pDue">0</div></div>
-          <div class="pcell"><div class="t">还没做</div><div class="v" id="pNew">0</div></div>
-          <div class="pcell"><div class="t">已掌握</div><div class="v" id="pMast">0<small>%</small></div></div>
-          <div class="pcell"><div class="t">待复测</div><div class="v" id="pReview">0</div></div>
-          <div class="pbtn">
-            <button class="btn-main" id="startToday">开始今日任务</button>
-            <span class="cap" id="pNote">到期优先 → 新题 → 薄弱知识点</span>
-          </div>
-        </div>
-        <div class="lib">
-          <table>
-            <thead>
-              <tr><th style="width:38%">题库</th><th style="width:16%">题型</th><th style="width:10%">题量</th><th style="width:24%">档位</th><th style="width:12%"></th></tr>
-            </thead>
-            <tbody id="bankRows"></tbody>
-          </table>
-          <div class="mapentry" id="examCard" hidden></div>
-          <div class="mapentry" id="mockEntry" hidden></div>
-          <div class="mapentry" id="cloudMapEntry" hidden></div>
-
-          <div class="lib-foot">
-            <span>主线为 2026AI 方向 HCIA-AI；三套微认证子库来自同一采集批次，答案同源。</span>
-            <span><a href="#import">再收一套</a> · <a href="#" id="openSearch">全库检索 →</a></span>
-          </div>
-        </div>
-      </div>
-      <div class="home-dash" id="homeDash"></div>
-    </div>
-  </section>
+<!--@mod:bank-->
 
 
-  <section class="sec" id="lab">
-    <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <span class="no">LAB / 虚练台（在建）</span>
-          <h2>题目背会了，手还得会动</h2>
-        </div>
-        <div class="note">本机假终端，不连真机、不发请求：命令在页面里跑，判分看输出。做完打进本机记录。</div>
-      </div>
-      <div class="labmodes" id="labModes">
-        <button data-lm="linux" class="on">Linux 命令 · 8 关</button>
-        <button data-lm="vrp">VRP 路由交换 · 8 关</button>
-        <button data-lm="wps">WPS 二级菜单定位 · 41 题 ↗</button>
-      </div>
-      <div id="labLinux">
-      <div class="labwrap">
-        <aside class="labtasks">
-          <div class="lt-h"><span>关卡</span><b id="labProg">0 / 8</b></div>
-          <div id="labList"></div>
-          <div class="lt-h" style="border-top:1px solid var(--line);border-bottom:0;color:var(--mute);font-size:11.5px">
-            <span>点关卡看要求</span><span>↑↓ 调历史命令</span>
-          </div>
-        </aside>
-        <div>
-          <div class="labbay">
-            <div class="lb-h">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <span class="lb-t">student@lab:~ <b id="labWhere">/home/student</b></span>
-              <span class="lb-r">
-                <button id="labHelp">help</button>
-                <button id="labClear">clear</button>
-                <button id="labReset">重来</button>
-              </span>
-            </div>
-            <div class="labterm" id="labTerm"></div>
-            <form class="labin" id="labForm" autocomplete="off">
-              <span class="ps">$</span>
-              <input id="labCmd" placeholder="输入命令，回车执行（先试 help）" spellcheck="false">
-            </form>
-          </div>
-          <div class="labbrief" id="labBrief"></div>
-        </div>
-      </div>
-      </div>
-      <div id="labVrp" hidden></div>
-    </div>
-  </section>
+<!--@mod:lab-->
 
-  <section class="sec" id="notes">
-    <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <span class="no">NOTES / 学习记录</span>
-          <h2>散在对话里的实操，收成能查、能抄的条目</h2>
-        </div>
-        <div class="note">命令点一下就能复制；条目能跳回对应题库。全部在本机。</div>
-      </div>
-      <div class="note-tools">
-        <div class="nchips" id="nChips"></div>
-        <div class="nfind">
-          <input id="nQ" type="search" placeholder="搜条目、命令、知识点，如 auditd / trunk / LVM" autocomplete="off">
-          <span id="nCnt" class="ncnt"></span>
-        </div>
-      </div>
-      <div class="ngrid" id="nGrid"></div>
-      <div class="nmore" id="nMoreWrap" hidden><button class="fold-more" id="nMore">展开更多条目</button></div>
-      <p class="nhint">没写进来的三类：微信导出、网盘链接、实训环境范围——在「待整理」栏里挂着，你把料给我就补齐。</p>
-      <div class="uplnote" id="uplNote"></div>
-    </div>
-  </section>
-  <section class="sec" id="resources">
-    <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <span class="no">RESOURCES / 统一资源层</span>
-          <h2>不只是题库，是一个备赛资源平台</h2>
-        </div>
-        <div class="note">外链新窗口打开；本地大文件只登记、不下载。 · <a href="#wps">云库学习资料 <span id="wpsN">352</span> 项 →</a></div>
-      </div>
-      <div class="rchips" id="rChips">
-        <button class="on" data-k="all">全部</button>
-        <button data-k="link">链接</button>
-        <button data-k="lab">实验手册</button>
-        <button data-k="doc">文档</button>
-        <button data-k="img">图片题库</button>
-      </div>
-      <div class="rgrid" id="rGrid"><div class="rnone">正在读取资源索引…</div></div>
-      <div class="rmorewrap" id="rMoreWrap" hidden><button class="fold-more" id="rMore">展开全部资料</button></div>
-    </div>
-  </section>
+<!--@mod:notes-->
+<!--@mod:resources-->
 
-  <section class="sec" id="wps">
-    <div class="wrap">
-      <div class="sec-h">
-        <div>
-          <span class="no">WPS / 云库学习资料</span>
-          <h2>云库里的学习资料，也进同一个搜索框</h2>
-        </div>
-        <div class="note">收【专业学习资料】整棵，含 <b>练习WPS</b>（计算机二级 WPS 上机 16 套）：<span id="wpsBrief">目录 244 · 文件 923</span>。正文已抽成站内文本的，直接点「读全文」；还没抽的，云库原件仍在。</div>
-      </div>
-      <div class="wps-sum" id="wpsSum"></div>
-      <div class="ldurl" id="ldUrl"></div>
-      <div class="wps2" id="wps2"></div>
-      <div class="wcov" id="wpsCover"></div>
-      <div class="note" style="margin:2px 0 10px">目录树是摆放习惯，主题层是“拿来干什么”：同一件事的资料不管散在哪一层都归到一起。先按主题收窄，再按类型或关键词找。</div>
-      <div class="rchips wps-topics" id="wpsTopics"></div>
-      <div class="wps-bar">
-        <input id="wpsQ" type="text" placeholder="搜资料名或路径，如 华为 / 网安 / 题库 / 大纲">
-        <div class="rchips" id="wpsChips">
-          <button class="on" data-k="all">全部</button>
-          <button data-k="目录">目录</button>
-          <button data-k="文档">文档</button>
-          <button data-k="表格">表格</button>
-          <button data-k="PDF">PDF</button>
-          <button data-k="压缩包">压缩包</button>
-          <button data-k="其他">图片/其他</button>
-        </div>
-      </div>
-      <div class="wps-list" id="wpsList"><div class="rnone">正在读取云库索引…</div></div>
-      <div class="wps-foot">
-        <button class="btn-line" id="wpsMore">再看 30 条</button>
-        <span id="wpsCount"></span>
-        <a class="rgo" id="wpsRoot" href="#" target="_blank" rel="noopener noreferrer">打开班级云库根目录 ↗</a>
-      </div>
-    </div>
-  </section>
+<!--@mod:wps-->
 
-  <section class="sec" id="method">
-    <div class="wrap">
-      <div class="sec-h">
-        <div><div class="no">02 / METHOD</div><h2>四步背题法：视线先落地，错题才扎根</h2></div>
-        <div class="note">视觉排版、红绿分区、错因归类、二次重测，都能点。</div>
-      </div>
-      <div class="method">
-        <div class="m-cell">
-          <div class="k">STEP 01</div>
-          <h3>视觉排版法</h3>
-          <p>题干在上，答案置顶，一句解析，末尾是你的选择。视线走 Z 字：答案 → 为什么 → 我错在哪。</p>
-        </div>
-        <div class="m-cell">
-          <div class="k">STEP 02</div>
-          <h3>红绿分区</h3>
-          <p>答错进红叉，答对进绿勾。考前只开红叉反复盘；绿勾扫一眼，确认不是蒙的。</p>
-        </div>
-        <div class="m-cell">
-          <div class="k">STEP 03</div>
-          <h3>错因归类</h3>
-          <p>三种错法：文字陷阱（参数 / 超参数）、概念边界（监督 / 无监督）、算法对照（Bagging 独立、Boosting 串行）。抓类型，做一道会一类。</p>
-        </div>
-        <div class="m-cell">
-          <div class="k">STEP 04</div>
-          <h3>二次重测</h3>
-          <p>第 1 天看解析，第 3 天遮答案复述，第 7 天回原题重做。没经过复述的「懂了」，多半是假性记忆。</p>
-        </div>
-      </div>
-      <div class="visual-strip">
-        <div class="vs"><div class="lab">答案置顶</div><div class="demo"><span class="ans-demo">正确答案：B</span> 加粗、带选项文字，一眼见结果。</div></div>
-        <div class="vs"><div class="lab">你的选择紧跟</div><div class="demo">解析最后一句：<b style="color:#A33B2E">你的选择：C</b>，视线不用上下跳。</div></div>
-        <div class="vs"><div class="lab">红绿灯</div><div class="demo"><span class="dot g"></span> 综合常规死磕 · <span class="dot y"></span> 细节易错对比记 · <span class="dot r"></span> 低频最后扫</div></div>
-        <div class="vs"><div class="lab">速查表</div><div class="demo">先给一张「题号 → 答案」的表，核对完再看错题解析。</div></div>
-      </div>
-      <div class="guard">
-        <span class="guard-t">考场避坑三条</span>
-        <span>看到「只能 / 必须 / 一定」绝对化表述，先按错处理</span>
-        <span>公有云题目里出现「物理隔离」，基本是错的</span>
-        <span>「必须手动」多半错，云服务默认自动化</span>
-      </div>
-      <div class="cta-row">
-        <button class="btn-main" id="startMain">进入背题台</button>
-        <button class="btn-line" id="startHard">只看红叉与黄灯</button>
-        <span class="hint">空格遮题 · ←→ 切题 · 记录只存在本机浏览器</span>
-      </div>
-      <div class="cta-row cta-sub">
-        <button class="btn-line" id="reviewAll">生成复习单</button>
-        <button class="btn-line" id="reportAll">总体总结</button>
-        <button class="btn-line" id="paperAll">整卷总览</button>
-        <button class="btn-line" id="setAll">显示设置</button>
-      </div>
-    </div>
-  </section>
+<!--@mod:method-->
 
-  <section class="sec" id="volumes">
-    <div class="wrap">
-      <div class="sec-h">
-        <div><div class="no">03 / VOLUMES</div><h2>题目之外：知识卷按结构分型收纳</h2></div>
-        <div class="note">条目型挖空回忆，长文型分段诵读。正文按需加载，原文留在仓库，可重跑。</div>
-      </div>
-      <div class="vol-list" id="volList"><div class="vnote">正在读取卷册索引…</div></div>
-      <div class="lib-foot">
-        <span>结构不同就分型收纳：新增一种结构只需加一个 kind，已有的卷不受影响。</span>
-        <span><a href="#" id="volNewBtn">新建一卷</a> · <a href="#" id="syncOpen">云同步</a> · <span class="mono" id="volFoot">data/knowledge</span></span>
-      </div>
-    </div>
-  </section>
+<!--@mod:volumes-->
 
   <div class="overlay" id="volNew" hidden>
     <div class="ovcard" style="max-width:720px">
@@ -419,80 +161,9 @@
     </div>
   </div>
 
-  <section class="sec" id="import">
-    <div class="wrap">
-      <div class="sec-h">
-        <div><div class="no">04 / IMPORT</div><h2>把别人的题库，变成你的背题界面</h2></div>
-        <div class="note">文字、CSV、JSON、截图都能进；识别在本机完成，不上传。</div>
-      </div>
-      <div class="imp">
-        <div class="panel">
-          <div class="h3">原始资料</div>
-          <div class="drop" id="dropZone">
-            <b>拖一份文件到这里</b>，或点击选择<br>
-            <span class="cap">支持 .txt / .md / .csv / .tsv / .json；截图走本机 OCR</span>
-          </div>
-          <input type="file" id="fileInput" accept=".txt,.md,.csv,.tsv,.json,image/*" hidden>
-          <textarea id="rawText" placeholder="也可以直接粘贴：&#10;1. RAG 的主要作用是什么？&#10;A. 降低显存  B. 检索外部知识增强回答  C. 压缩模型  D. 加速训练&#10;答案：B&#10;解析：先检索再生成，降低幻觉。"></textarea>
-          <div class="row">
-            <button class="btn-main" id="parseBtn">解析成题目</button>
-            <button class="btn-line" id="aiParseBtn">用本机模型整理</button>
-            <button class="btn-line" id="saveBankBtn" disabled>存为本地题库</button>
-          </div>
-          <div class="row"><span class="cap" id="parseMsg">未解析</span></div>
-          <div class="row" id="cloudQuickRow" hidden>
-            <button class="btn-line" id="cloudQuickBtn">云赛道快速录题</button>
-            <span class="cap">考场里逐题抄：题干 + 选项，答案留空，判卷走自判</span>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="h3">本机能力与预览</div>
-          <div class="stat-list">
-            <div class="stat-line"><span>本机语言模型</span><b id="stLM">检测中</b></div>
-            <div class="stat-line"><span>本机 OCR</span><b id="stOCR">检测中</b></div>
-            <div class="stat-line"><span>本机存储</span><b id="stLS">—</b></div>
-          </div>
-          <div class="row">
-            <button class="btn-line" id="expProg">导出做题进度</button>
-            <button class="btn-line" id="impProg">导入进度</button>
-            <input type="file" id="progFile" accept=".json" hidden>
-          </div>
-          <div class="pv" id="pvWrap"><div class="empty">解析后在这里预览前 8 题</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<!--@mod:import-->
 
-  <section class="sec" id="legal">
-    <div class="wrap">
-      <div class="sec-h">
-        <div><div class="no">05 / SCOPE</div><h2>收录边界与免责</h2></div>
-        <div class="note">参照考试机构条款与开源素材仓库的通行写法：学习索引、非官方、不售卖、有异议即下线。</div>
-      </div>
-      <div class="legal">
-        <div class="lg">
-          <h3>来源与权属</h3>
-          <p>题目文本采集自公开的模拟考试页面，原始版权归出题机构与培训方所有。本页不是官方平台，不售卖题库、不投放广告，题目仅用于个人备考与记忆训练。</p>
-        </div>
-        <div class="lg">
-          <h3>使用边界</h3>
-          <p>不托管账号、不提供代考、不绕过付费墙，也不提供原平台的付费替代品。答案、档位、解析都可能出错，正式考试以官方考纲和课程为准。</p>
-        </div>
-        <div class="lg">
-          <h3>异议与下线</h3>
-          <p>权利人（机构或个人）提出异议后，对应题库在 <code>24 小时内</code> 下线，不做申诉拖延。这条承诺参照常见开源素材仓库的做法，但不等同于已获得授权。</p>
-        </div>
-        <div class="lg">
-          <h3>本机数据</h3>
-          <p>做题记录、错题、导入的自建题库只写进浏览器 <code>localStorage</code>，不上传服务器；清除浏览器数据即全部消失。</p>
-        </div>
-      </div>
-      <div class="legal-foot">
-        <span>完整条款见仓库 <a href="https://github.com/MedianiGray/lingdu/blob/main/DISCLAIMER.md">DISCLAIMER.md</a></span>
-        <span>联系邮箱：3534226279@qq.com</span>
-      </div>
-    </div>
-  </section>
+<!--@mod:legal-->
 
 <div class="overlay" id="searchOv" hidden>
   <div class="ovcard">

@@ -12,6 +12,25 @@ if os.path.exists(plat_path):
 vrp_path = os.path.join(ROOT, "site", "vrp.js")
 if os.path.exists(vrp_path):
     app = app + "\n" + open(vrp_path, encoding="utf-8").read()
+route_path = os.path.join(ROOT, "site", "router.js")
+if os.path.exists(route_path):
+    app = app + "\n" + open(route_path, encoding="utf-8").read()
+
+# 模块片段：模板里只留 <!--@mod:xxx--> 标记，正文放在 site/mods/<xxx>.html，单独维护
+import re as _re
+mods_dir = os.path.join(ROOT, "site", "mods")
+
+
+def _mod(m):
+    mid = m.group(1)
+    p = os.path.join(mods_dir, mid + ".html")
+    if not os.path.exists(p):
+        raise SystemExit("缺模块片段：" + p)
+    return open(p, encoding="utf-8").read().rstrip()
+
+
+tpl = _re.sub(r"<!--@mod:([a-z0-9_]+)-->", _mod, tpl)
+
 data = open(os.path.join(ROOT, "data", "questions.json"), encoding="utf-8").read()
 
 if "</script" in app:

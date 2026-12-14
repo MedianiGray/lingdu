@@ -7810,3 +7810,66 @@ window.__BOOT_PLATFORM = function (ctx) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+/* 一屏一个模块的路由（2026-12-14）
+   原来 12 个模块首尾相接堆成一长卷，改一个模块要在几千行里找位置，浏览时也得一路滚。
+   现在每个模块是独立 view：地址栏 #模块名 决定显示哪一个，默认回平台概览。
+   深链保持兼容：#wps2 / #wps1 归到 wps，任何子锚点按它所在的 section 归属。 */
+(function () {
+  "use strict";
+
+  var VIEWS = ["plat", "final", "syllabus", "bank", "lab", "resources", "notes",
+               "wps", "method", "volumes", "import", "legal"];
+  var BELONG = { top: "plat", home: "plat", wps1: "wps", wps2: "wps", res: "resources", note: "notes" };
+  var last = "";
+
+  function resolve(h) {
+    h = (h || "").replace(/^#/, "");
+    if (!h) return "plat";
+    var v = BELONG[h] || h;
+    if (VIEWS.indexOf(v) >= 0) return v;
+    var el = document.getElementById(h);
+    if (el && el.closest) {
+      var s = el.closest("section.sec");
+      if (s && s.id) return s.id;
+    }
+    return "plat";
+  }
+
+  function apply(v) {
+    if (last === v) return;
+    last = v;
+    document.body.setAttribute("data-view", v);
+    var secs = document.querySelectorAll("section.sec"), i;
+    for (i = 0; i < secs.length; i++) secs[i].classList.toggle("act", secs[i].id === v);
+    var links = document.querySelectorAll(".nav a,.mnav a");
+    for (i = 0; i < links.length; i++) {
+      var t = (links[i].getAttribute("href") || "").replace("#", "");
+      links[i].classList.toggle("on", t === v);
+    }
+    /* 全屏练习层（做题 / 模考 / 知识卷阅读）都是 fixed 覆盖的，换模块时先收起来，
+       免得它压在新模块上面 */
+    var sts = document.querySelectorAll(".stage");
+    for (i = 0; i < sts.length; i++) if (!sts[i].hidden) sts[i].hidden = true;
+    if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+  }
+
+  function route() {
+    var h = (location.hash || "").replace(/^#/, "");
+    apply(resolve(h));
+    var el = h && h !== "top" ? document.getElementById(h) : null;
+    if (el && el.tagName) {
+      try { el.scrollIntoView({ block: "start" }); } catch (e) { el.scrollIntoView(); }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  window.addEventListener("hashchange", route);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", route);
+  } else {
+    route();
+  }
+  window.__LD_ROUTE = route;
+  window.__LD_SHOW = function (v) { location.hash = v; };
+})();

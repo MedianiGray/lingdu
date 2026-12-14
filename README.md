@@ -53,6 +53,7 @@
 | 解析 | 平台原题没有解析（544 条全空）；站内按 20 组知识点写“考点要点”，答题后接正确项逐字核对，不冒充原文，也不凭空编题外结论 |
 | 背题台 | 顺序 / 随机 / 错题 / 易混+低频 / 全部四库；作答即判；答题卡跳题；标记；错题导出 JSON |
 | 平台层 | 首页「00 / PLATFORM」五张模块卡：期末冲刺（当前优先）、题库（主驾）、虚练台（在建）、资料库（副驾）、记录（副驾），各自带体量数字与入口；顶栏与手机端模块条按同一顺序排，先立骨架再长肉 |
+| 一屏一模块 | 12 个模块各是一个 view，地址栏 `#模块名` 决定显示哪一个（`#plat` 平台概览、`#final` 期末、`#syllabus` 大纲、`#bank` 题库、`#lab` 虚练台、`#resources` 资料库、`#wps` 云库台账、`#notes` 记录、`#method` 背题法、`#volumes` 知识卷、`#import` 导入、`#legal` 声明）；首页只留英雄区 + 平台概览，不再把十个模块首尾相接堆成一长卷。子锚点按归属映射（`#wps2` 归 `#wps`），没写 hash 一律回平台概览；换模块时自动收起做题/模考/知识卷这些全屏层，免得它们压在新模块上 |
 | 期末冲刺 | 三科（Linux 26 条 / Python 36 条 / 华为路由与交换 30 条考点）+ 每科 20 道四选一自测（共 60 道）；勾考点记掌握、答自测查漏，顶部进度条与「重做自测 / 清空本科」两个动作，进度存 `ld.final.v1`。考点按通用教学大纲整理、题目自拟，页面明示不是老师划的范围、不是期末原题 |
 | 分库模式 | 每例里再按库分条，题数直接标在按钮上：第一例拆 4 库、第二例拆 3 库、第五例按套分条；点哪个库只做哪个库，题卡「来源」标签写明出处，不合库混做，来源不再糊成一条 |
 | 题型专练 | 每例卡片上先按题型分好并标出题量（单选 / 多选 / 判断 / 填空），点一下只抽这一种，单独成一套连着做；进到做题页顶栏还有一条随库切换的题型条，库里换题型不用回首页 |
@@ -303,8 +304,11 @@ tiku-hub/
 │  │  └─ wps/             云库正文（逐份 JSON + all.json 搜索层）
 │  └─ .nojekyll
 ├─ site/
-│  ├─ index.template.html 页面模板（结构 + 占位：__CSS_V__ / __APP_V__ / __DATA_V__）
+│  ├─ index.template.html 页面骨架（头部、英雄区、模块占位 <!--@mod:xxx-->、页脚）
+│  ├─ mods/               12 个模块各一个片段：plat / final / syllabus / bank / lab /
+│  │                      resources / wps / notes / method / volumes / import / legal
 │  ├─ app.css             样式源文件（构建时原样搬到 docs/assets/app.css）
+│  ├─ router.js           一屏一模块的 hash 路由（换视图、导航高亮、收起全屏层）
 │  └─ app.js              做题引擎、视觉记忆、本机 AI、导入解析
 ├─ data/
 │  ├─ questions.json      第一例：544 题结构化数据（由 CSV 提取，已剔重复与坏行）
@@ -324,7 +328,8 @@ tiku-hub/
 │     └─ _src/            上传原件（docx / zip），重跑提取脚本用
 ├─ tools/
 │  ├─ extract_bank.py     本地 CSV + 分档表 → data/questions.json
-│  ├─ build_site.py       模板 + 引擎 + 数据 → docs/index.html + assets/ + data/bank.js
+│  ├─ build_site.py       骨架 + mods 片段 + 引擎 + 数据 → docs/index.html + assets/ + data/bank.js
+│  ├─ split_mods.py       一次性迁移：把模板里的顶层模块段拆成 site/mods/*.html
 │  ├─ ingest_knowledge.py docx / zip → 知识卷 JSON（按结构分型编录）
 │  ├─ ingest_cloud_space.py 资源清单 → 云赛道学习地图 JSON
 │  ├─ ingest_cloud_bank.py  公开问卷网页 → 云赛道练习卷 JSON
