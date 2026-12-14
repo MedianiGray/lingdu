@@ -8288,6 +8288,7 @@ window.__BOOT_PLATFORM = function (ctx) {
 
   function bootPlat() {
     try { if (window.__LD_PLAT_REFRESH) window.__LD_PLAT_REFRESH(); } catch (e) {}
+    try { paintMap(); } catch (e) {}
   }
 
   function run(line) {
@@ -8451,8 +8452,46 @@ window.__BOOT_PLATFORM = function (ctx) {
     renderList(); renderBrief();
   }
 
+  /* 科目地图：三科各多少关、过了几关，点卡直接切 */
+  var LIN_KEY = "tikuHub.lab.v1";
+  var curMode = "linux";
+  function countTrue(o) { var n = 0; if (o) for (var k in o) if (o[k]) n++; return n; }
+  function readStore(k, sub) {
+    try {
+      var j = JSON.parse(localStorage.getItem(k) || "{}");
+      return (sub ? j[sub] : j) || {};
+    } catch (e) { return {}; }
+  }
+  function mapRows() {
+    var pyTotal = window.__LD_PY && window.__LD_PY.tasks ? window.__LD_PY.tasks.length : 8;
+    return [
+      { m: "vrp", name: "网络 · VRP 路由交换", sub: "二层 → 三层 → 路由 → DHCP / ACL / NAT → OSPF",
+        d: countTrue(done), t: TASKS.length },
+      { m: "linux", name: "Linux · 命令行", sub: "文件 权限 进程 磁盘 网络 文本",
+        d: countTrue(readStore(LIN_KEY)), t: window.__LD_LAB_N || 8 },
+      { m: "py", name: "Python · 读代码写输出", sub: "表达式 切片 异常 类",
+        d: countTrue(readStore("ld.py.v1", "done")), t: pyTotal }
+    ];
+  }
+  function paintMap() {
+    var host = document.getElementById("labMap");
+    if (!host) return;
+    var sumD = 0, sumT = 0;
+    host.innerHTML = mapRows().map(function (r) {
+      sumD += r.d; sumT += r.t;
+      var pct = r.t ? Math.round(r.d * 100 / r.t) : 0;
+      return '<button class="lm-card' + (curMode === r.m ? " on" : "") + '" data-lm="' + r.m + '">' +
+        '<span class="lm-n">' + r.name + '</span>' +
+        '<span class="lm-s">' + r.sub + '</span>' +
+        '<span class="lm-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="lm-c"><b>' + r.d + '</b> / ' + r.t + '</span>' +
+        '</button>';
+    }).join("") + '<div class="lm-sum"><span><b>' + sumD + '</b> / ' + sumT + ' 关</span><span>三科合起来算，各存各的进度</span></div>';
+  }
+
   /* 模式切换：Linux / VRP / Python */
   function switchMode(mode) {
+    curMode = mode;
     var lin = document.getElementById("labLinux");
     var vrp = document.getElementById("labVrp");
     var py = document.getElementById("labPy");
@@ -8468,6 +8507,7 @@ window.__BOOT_PLATFORM = function (ctx) {
       b.classList.toggle("on", b.getAttribute("data-lm") === mode);
     });
     try { localStorage.setItem("ld.labmode", mode); } catch (e) {}
+    paintMap();
   }
 
   function init() {
@@ -8497,10 +8537,18 @@ window.__BOOT_PLATFORM = function (ctx) {
     var q = "";
     try { q = (new URLSearchParams(location.search).get("lab") || "").toLowerCase(); } catch (e2) {}
     if (q === "vrp" || q === "linux" || q === "py" || q === "wps") last = q === "wps" ? "linux" : q;
+
+    var map = document.getElementById("labMap");
+    if (map) map.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-lm]") : null;
+      if (b) switchMode(b.getAttribute("data-lm"));
+    });
+    paintMap();
     switchMode(last);
   }
 
   window.__LD_VRP = { run: run, dev: function () { return D; }, tasks: TASKS, done: function () { return done; } };
+  window.__LD_LABMAP = { refresh: function () { try { paintMap(); } catch (e) {} } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
