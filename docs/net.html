@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网络 · 路由与交换｜灵度工坊</title>
+<meta name="description" content="网络（路由与交换）期末单页：老师三点更正、命令速查、25 份 eNSP 作业拓扑（设备/链路/题面/地址标注）、虚练台关卡、题库分布与待补清单。">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><path d="M8 22h16M11 16h10M14 10h4" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/></svg>'>
+<style>
+  :root{--bg:#F7F7F4;--card:#FFF;--ink:#15191C;--sub:#5B6166;--mute:#8B9096;--line:#E3E4E0;
+    --brand:#0E5A46;--soft:#EDF6F2;--warn:#8A312C;--warnbg:#FBF0EF;--amber:#6D5410;--amberbg:#FDF7E8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:26px 20px 80px}
+  a{color:var(--brand)}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-bottom:20px}
+  .top a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;text-decoration:none;color:var(--sub)}
+  .top a:hover{border-color:var(--brand);color:var(--brand)}
+  .top .brand{font-weight:700;color:var(--brand);font-size:13.5px;margin-right:4px}
+  h1{font-size:30px;line-height:1.3;margin:0 0 8px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:14px;max-width:64ch}
+  .count{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 8px}
+  .pill{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;font-size:12px;color:var(--sub)}
+  .pill b{display:block;font-size:23px;line-height:1.2;color:var(--brand);font-family:ui-monospace,Menlo,monospace}
+  .pill i{font-style:normal;display:block;font-size:11px;color:var(--mute)}
+  h2{font-size:18px;margin:38px 0 12px;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+  h2 small{font-size:11.5px;color:var(--mute);font-weight:400}
+  h3{font-size:14.5px;margin:20px 0 8px}
+  p{margin:8px 0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#FBFBF9;font-size:12px;color:var(--sub);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  .mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+  code{background:#F1F3F1;border-radius:4px;padding:1px 5px}
+  pre{background:#12211C;color:#D7E6DF;border-radius:9px;padding:13px 15px;overflow:auto;font-size:12.5px;line-height:1.7;margin:8px 0}
+  pre b{color:#8FD8BB;font-weight:600}
+  .fix{display:grid;grid-template-columns:1fr;gap:0}
+  .fix td.ok{color:var(--brand);font-weight:600}
+  .fix td.bad{color:var(--warn);text-decoration:line-through;text-decoration-color:#D9A6A2}
+  .note{border-left:3px solid var(--amber);background:var(--amberbg);padding:10px 14px;font-size:13px;color:var(--amber);border-radius:0 8px 8px 0;margin:12px 0}
+  .warn{border-left:3px solid var(--warn);background:var(--warnbg);padding:10px 14px;font-size:13px;color:var(--warn);border-radius:0 8px 8px 0;margin:12px 0}
+  .tip{border-left:3px solid var(--brand);background:var(--soft);padding:10px 14px;font-size:13px;color:#0F5443;border-radius:0 8px 8px 0;margin:12px 0}
+  .find{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);backdrop-filter:blur(6px);padding:10px 0;margin:6px 0 12px;border-bottom:1px solid var(--line)}
+  .find input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font:14px/1.5 inherit;background:#fff}
+  .find input:focus{outline:none;border-color:var(--brand)}
+  details.topo{background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:9px;overflow:hidden}
+  details.topo[open]{box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  details.topo summary{display:flex;align-items:center;gap:11px;padding:11px 14px;cursor:pointer;list-style:none}
+  details.topo summary::-webkit-details-marker{display:none}
+  .idx{font:600 11.5px/1 ui-monospace,Menlo,monospace;color:#fff;background:var(--brand);border-radius:5px;padding:5px 7px;flex:none}
+  .tt{font-weight:600;font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .meta{font-size:11.5px;color:var(--mute);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+  .dupe{font-size:11px;color:var(--amber);background:var(--amberbg);border:1px solid #EFDFB8;border-radius:999px;padding:1px 8px;white-space:nowrap}
+  .tbody{padding:0 14px 15px;border-top:1px solid var(--line)}
+  .task b,.ips b{display:block;font-size:12px;color:var(--sub);margin:12px 0 3px}
+  .task p{background:#FBFBF9;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;margin:0}
+  .ips code{display:inline-block;margin:0 5px 5px 0}
+  .svgwrap{border:1px solid var(--line);border-radius:9px;margin:12px 0;overflow:hidden;background:#FCFCFA}
+  .two{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+  .two table{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .hint{font-size:11.5px;color:var(--mute);margin:10px 0 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  ol.levels{margin:8px 0 0 20px;padding:0;font-size:13.5px}
+  ol.levels li{margin:6px 0}
+  ol.levels code{font-size:12px}
+  .gap{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:9px 0;font-size:13.5px}
+  .gap:last-child{border-bottom:0}
+  .gap .who{font-size:11.5px;color:var(--mute);font-family:ui-monospace,Menlo,monospace}
+  .tag{font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid}
+  .tag.have{color:var(--brand);border-color:#CFE3DA;background:var(--soft)}
+  .tag.miss{color:var(--amber);border-color:#EFDFB8;background:var(--amberbg)}
+  .tag.want{color:var(--warn);border-color:#F0CFCC;background:var(--warnbg)}
+  .foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+  .foot a{color:var(--sub)}
+  @media (max-width:820px){
+    .wrap{padding:20px 14px 64px}
+    h1{font-size:24px}
+    .count{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pill b{font-size:20px}
+    .grid2,.two{grid-template-columns:1fr}
+    .tt{white-space:normal}
+    details.topo summary{flex-wrap:wrap;gap:6px 10px}
+    .meta{order:3}
+    table{font-size:12px}
+    th,td{padding:7px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <span class="brand">灵度工坊</span>
+    <a href="./">← 回主站</a>
+    <a href="./#bank">题库</a>
+    <a href="./#lab">虚练台</a>
+    <span>网络 · 路由与交换 · 单页</span>
+  </div>
+
+  <h1>网络：这场期末要配的、要背的、要排错的</h1>
+  <p class="lead">这一页只服务网络一门。上面是老师更正的硬口径，中间是命令速查，下面是把 25 份 eNSP 作业拓扑拆开后的设备表、链路表、题面原文和地址标注——不装 eNSP 也能看清每次作业要求你配成什么样。</p>
+
+  <div class="count">
+    <div class="pill"><b>15</b>份作业拓扑<i>原始 25 份，同结构合并</i></div>
+    <div class="pill"><b>119</b>台设备<i>路由器 / 交换机 / AC / PC</i></div>
+    <div class="pill"><b>108</b>条链路<i>按 .topo 连线还原</i></div>
+    <div class="pill"><b>1507</b>道题<i>网络赛道题库</i></div>
+    <div class="pill"><b>8</b>关虚练台<i>VRP 命令行，按配置结果判分</i></div>
+  </div>
+
+  <h2>01 老师三点更正 <small>先看这条，配置方案都按这个写</small></h2>
+  <div class="card">
+    <table class="fix">
+      <thead><tr><th style="width:90px">项目</th><th>题目原文（错）</th><th>更正后（对）</th></tr></thead>
+      <tbody>
+        <tr><td>业务网段</td><td class="bad mono">vlan90 192.168.90.0/22</td><td class="ok mono">vlan90 192.168.90.0/24</td></tr>
+        <tr><td>Trunk 放通</td><td class="bad mono">trunk allow-pass vlan &lt;具体列表&gt;</td><td class="ok mono">port trunk allow-pass vlan all</td></tr>
+        <tr><td>DHCP 地址池</td><td class="bad mono">dhcp select global</td><td class="ok mono">dhcp select interface（两个池都走接口池）</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">这三条是余老师 12 月初当面更正的，考试按更正后的写；实验环境里原本写的是 <code>vlan 10 20</code> 那种具体列表，两种都留着，见下面 E8 那行。</div>
+  </div>
+
+  <h2>02 命令速查 <small>按考试顺序排：二层 → 三层 → 路由 → DHCP → NAT/ACL → 排错</small></h2>
+
+  <h3>二层：VLAN、Access、Trunk</h3>
+<pre><b>system-view</b>
+vlan batch 10 20 30 90
+interface GigabitEthernet0/0/1
+ port link-type access
+ port default vlan 10
+ quit
+interface GigabitEthernet0/0/3
+ port link-type trunk
+ port trunk allow-pass vlan all      <b># 考试统一 all；实验环境原写法见下</b>
+ quit</pre>
+  <div class="note"><b>E8 速查表那处要按考试口径写：</b>讲义 E8 原表是 <code>port trunk allow-pass vlan 10 20</code>，余老师要求考试统一 <code>allow-pass vlan all</code>。两行都保留，考试抄第二行。</div>
+
+  <h3>链路聚合（Eth-Trunk 2 条）</h3>
+<pre>interface Eth-Trunk1
+ mode lacp-static
+ quit
+interface GigabitEthernet0/0/23
+ eth-trunk 1
+ quit
+interface GigabitEthernet0/0/24
+ eth-trunk 1
+ quit
+display eth-trunk 1        <b># 看两个成员口都 Up、LACP 正常</b></pre>
+
+  <h3>三层网关：Vlanif 与单臂路由</h3>
+<pre>interface Vlanif10
+ ip address 192.168.10.1 255.255.255.0
+ quit
+<b># 单臂路由（AR3 接交换机那条 trunk 口拆子接口）</b>
+interface GigabitEthernet0/0/0.10
+ dot1q termination vid 10
+ ip address 192.168.10.1 255.255.255.0
+ arp broadcast enable
+ quit</pre>
+
+  <h3>静态路由与浮动静态</h3>
+<pre>ip route-static 172.16.0.0 255.255.0.0 192.168.20.254
+ip route-static 172.16.0.0 255.255.0.0 192.168.30.254 preference 70   <b># 备用，主路由断了才顶</b>
+display ip routing-table
+display ip routing-table protocol static</pre>
+
+  <h3>OSPF 100</h3>
+<pre>ospf 100 router-id 1.1.1.1
+ area 0
+  network 192.168.10.0 0.0.0.255
+  network 10.1.1.0 0.0.0.255
+  quit
+ quit
+display ospf peer brief          <b># 期望 FULL</b>
+display ospf routing</pre>
+
+  <h3>DHCP：接口池与中继</h3>
+<pre><b># 接口池（老师要求两个池都用这个）</b>
+dhcp enable
+interface GigabitEthernet0/0/1
+ ip address 172.16.1.1 255.255.255.0
+ dhcp select interface
+ dhcp server dns-list 223.5.5.5
+ quit
+<b># 中继</b>
+interface GigabitEthernet1/0/0
+ ip address 192.168.100.254 255.255.255.0
+ dhcp select relay
+ dhcp relay server-ip 10.3.3.2
+ quit
+display ip pool
+display dhcp relay statistics</pre>
+
+  <h3>NAT 与 ACL</h3>
+<pre>acl 2000
+ rule 5 permit source 192.168.10.0 0.0.0.255
+ quit
+interface GigabitEthernet0/0/1
+ nat outbound 2000
+ quit
+display nat session all
+display acl 2000</pre>
+
+  <h3>无线：AC 与 AP 上线</h3>
+<pre>wlan
+ ap auth-mode no-auth
+ ap-id 0 ap-mac <b># 现场抄 AP 的 MAC</b>
+ ap-name AP1
+ quit
+ security-profile name sp1
+  security wpa2 psk pass-phrase <b># 口令</b> aes
+  quit
+ ssid-profile name ss1
+  ssid <b># 无线名</b>
+  quit
+ vap-profile name vp1
+  service-vlan vlan-id 90
+  ssid-profile ss1
+  security-profile sp1
+  quit
+display ap all</pre>
+
+  <h2>03 作业拓扑库 <small>点开看题面、设备、连线、地址；搜索框按标题或题面筛</small></h2>
+  <div class="find"><input id="q" type="search" placeholder="搜：vrrp / stp / ospf / 静态路由 / vlan / dhcp / 无线" autocomplete="off"></div>
+  
+<details class="topo" data-key="第七次作业 · VRRP和DHCP综合实验 192.168.1.252/24 192.168.1.253/24 192.168.1.254/24 10.1.1.1/24 10.1.1.2/24 10.2.2.1/24 10.2.2.2/24 10.3.3.1/24 1.在AR1和AR2上做vrrp，虚拟网关是192.168.1.254/24。
+2.在AR4上开启DHCP服务，连接pc1使用基于接口的地址池配置方式，
+连接pc3使用基于全">
+  <summary>
+    <span class="idx">01</span>
+    <span class="tt">第七次作业 · VRRP和DHCP综合实验</span>
+    <span class="meta">8 台 · 8 条链路 <span class="dupe">另有 1 份同结构存档</span></span>
+  </summary>
+  <div class="tbody">
+    <div class="task"><b>作业要求（拓扑里原样存的标注）</b><p>1.在AR1和AR2上做vrrp，虚拟网关是192.168.1.254/24。<br>2.在AR4上开启DHCP服务，连接pc1使用基于接口的地址池配置方式，<br>连接pc3使用基于全局地址池的配置方式，在AR3上做DHCP中继，pc1和pc3都是自动获取ip地址。<br>3.所有路由器均使用静态路由进行通信。<br>4.要求所有pc都可以相互ping通。</p></div><div class="ips"><b>拓扑上标的地址</b><code>192.168.1.252/24</code><code>192.168.1.253/24</code><code>192.168.1.254/24</code><code>10.1.1.1/24</code><code>10.1.1.2/24</code><code>10.2.2.1/24</code><code>10.2.2.2/24</code><code>10.3.3.1/24</code><code>10.3.3.2/24</code><code>172.16.1.1/24</code><code>192.168.1.1/24</code><code>192.168.100.254/24</code></div>
+    <div class="svgwrap"><svg viewBox="0 0 680 232" width="100%" height="232" role="img" aria-label="第七次作业_VRRP和DHCP综合实验 拓扑"><rect width="680" height="232" fill="#FCFCFA"/><line x1="207.7" y1="94.9" x2="388.0" y2="145.4" stroke="#9DB3AC" stroke-width="1.6"/><line x1="212.1" y1="207.0" x2="388.0" y2="145.4" stroke="#9DB3AC" stroke-width="1.6"/><line x1="113.2" y1="148.4" x2="207.7" y2="94.9" stroke="#9DB3AC" stroke-width="1.6"/><line x1="113.2" y1="148.4" x2="212.1" y2="207.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="26.0" y1="155.0" x2="113.2" y2="148.4" stroke="#9DB3AC" stroke-width="1.6"/><line x1="388.0" y1="145.4" x2="522.1" y2="146.2" stroke="#9DB3AC" stroke-width="1.6"/><line x1="522.1" y1="146.2" x2="654.0" y2="146.2" stroke="#9DB3AC" stroke-width="1.6"/><line x1="383.6" y1="26.0" x2="388.0" y2="145.4" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="207.7" cy="94.9" r="4.6" fill="#0E5A46"/><text x="213.7" y="89.9" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="212.1" cy="207.0" r="4.6" fill="#0E5A46"/><text x="218.1" y="202.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR2</text><circle cx="388.0" cy="145.4" r="4.6" fill="#0E5A46"/><text x="394.0" y="140.4" font-size="9.5" fill="#3C4448" font-family="monospace">AR3</text><circle cx="522.1" cy="146.2" r="4.6" fill="#0E5A46"/><text x="528.1" y="141.2" font-size="9.5" fill="#3C4448" font-family="monospace">AR4</text><circle cx="113.2" cy="148.4" r="4.6" fill="#4B6B62"/><text x="119.2" y="143.4" font-size="9.5" fill="#3C4448" font-family="monospace">LSW1</text><circle cx="654.0" cy="146.2" r="4.6" fill="#4B6B62"/><text x="660.0" y="141.2" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="26.0" cy="155.0" r="4.6" fill="#4B6B62"/><text x="32.0" y="150.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text><circle cx="383.6" cy="26.0" r="4.6" fill="#4B6B62"/><text x="389.6" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC3</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR1220</td></tr><tr><td class="mono">AR2</td><td>AR1220</td></tr><tr><td class="mono">AR3</td><td>AR1220</td></tr><tr><td class="mono">AR4</td><td>AR1220</td></tr><tr><td class="mono">LSW1</td><td>S3700</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr><tr><td class="mono">PC3</td><td>PC</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">AR1 · GigabitEthernet0/0/0</td><td class="mono">AR3 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet0/0/0</td><td class="mono">AR3 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/0</td><td class="mono">AR1 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/1</td><td class="mono">AR2 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">PC2 · Ethernet0/0/0</td><td class="mono">LSW1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR3 · GigabitEthernet2/0/0</td><td class="mono">AR4 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR4 · GigabitEthernet0/0/1</td><td class="mono">PC1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">PC3 · Ethernet0/0/0</td><td class="mono">AR3 · GigabitEthernet1/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第八次作业 · vrrp ">
+  <summary>
+    <span class="idx">02</span>
+    <span class="tt">第八次作业 · vrrp</span>
+    <span class="meta">6 台 · 6 条链路 <span class="dupe">另有 1 份同结构存档</span></span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 218" width="100%" height="218" role="img" aria-label="第八次作业_vrrp 拓扑"><rect width="680" height="218" fill="#FCFCFA"/><line x1="26.0" y1="90.6" x2="162.6" y2="103.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="162.6" y1="103.3" x2="313.0" y2="26.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="162.6" y1="103.3" x2="292.9" y2="192.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="313.0" y1="26.0" x2="454.9" y2="141.4" stroke="#9DB3AC" stroke-width="1.6"/><line x1="292.9" y1="192.3" x2="454.9" y2="141.4" stroke="#9DB3AC" stroke-width="1.6"/><line x1="454.9" y1="141.4" x2="654.0" y2="142.5" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="313.0" cy="26.0" r="4.6" fill="#0E5A46"/><text x="319.0" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="292.9" cy="192.3" r="4.6" fill="#0E5A46"/><text x="298.9" y="187.3" font-size="9.5" fill="#3C4448" font-family="monospace">AR2</text><circle cx="454.9" cy="141.4" r="4.6" fill="#0E5A46"/><text x="460.9" y="136.4" font-size="9.5" fill="#3C4448" font-family="monospace">AR5</text><circle cx="162.6" cy="103.3" r="4.6" fill="#4B6B62"/><text x="168.6" y="98.3" font-size="9.5" fill="#3C4448" font-family="monospace">LSW1</text><circle cx="26.0" cy="90.6" r="4.6" fill="#4B6B62"/><text x="32.0" y="85.6" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="654.0" cy="142.5" r="4.6" fill="#4B6B62"/><text x="660.0" y="137.5" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">AR2</td><td>AR2220</td></tr><tr><td class="mono">AR5</td><td>AR2220</td></tr><tr><td class="mono">LSW1</td><td>S3700</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">PC1 · Ethernet0/0/0</td><td class="mono">LSW1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/0</td><td class="mono">AR1 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/1</td><td class="mono">AR2 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR1 · GigabitEthernet0/0/1</td><td class="mono">AR5 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet0/0/1</td><td class="mono">AR5 · GigabitEthernet1/0/0</td><td>网线</td></tr><tr><td class="mono">AR5 · GigabitEthernet0/0/0</td><td class="mono">PC2 · Ethernet0/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第二次作业 · 学习2未完成 · 学习2 财务：192.168.10.1/24 行政：192.168.20.1/24 后勤：192.168.30.1/24 销售：192.168.40.1/24 10.12.0.0/24 10.13.0.0/24 10.14.0.0/30 10.15.0.0/24 10.46.0.0/30 10.56.0.0/30 财务server200.100.1.1/24 web：200.100.2.1/24 .1 .">
+  <summary>
+    <span class="idx">03</span>
+    <span class="tt">第二次作业 · 学习2未完成 · 学习2</span>
+    <span class="meta">12 台 · 13 条链路 <span class="dupe">另有 2 份同结构存档</span></span>
+  </summary>
+  <div class="tbody">
+    <div class="task"><b>作业要求（拓扑里原样存的标注）</b><p>一、基础与内网互通配置：<br>1.配置 R1-R6 接口 IP，配置 4 台部门 PC 的 IP 及网关（网关地址采用最后一位可用地址）。<br>2.在 R2 和 R3 上配置去往其他2个部门网段的普通静态路由，下一跳指向 R1。验证财务 PC 能 ping 通后勤 PC。<br>二、外网访问与配置浮动路由实现流量分流：<br>1.在 R2 和 R3 上配置默认路由 0.0.0.0/0 指向 R1，使所有部门具备访问外网能力。<br>2.R1浮动路由配置：<br>- AR1→AR4→AR6作为主链路；AR1→AR5→AR6作为备份链路<br>- 配置去往 Server1 (200.100.1.0/24) 的静态路由：主下一跳 R4 (pref 60)，备下一跳 R5 (pref 80)。<br>- 配置去往 Server2 (200.100.2.0/24) 的静态路由：主下一跳 R5 (pref 60)，备下一跳 R4 (pref 80)。<br>三、骨干回程与边缘默认路由配置：<br>1.在 R4 和 R5 上配置去往内网网段192.168.10.0/24、 192.168.20.0/24、 192.168.30.0/24、 192.168.40.0/24的静态路由，指向 R1。<br>2.在R4上配置去往内网网段192.168.10.0/24、 192.168.20.0/24、 192.168.30.0/24、 192.168.40.0/24的静态路由，<br>指向R5（配置 AR4 与 AR5 互联链路以构建骨干层冗余。在主链路故障切换时，AR4 可通过该链路将回程流量迂回至 AR5，<br>解决纯静态路由下的非对称回程黑洞问题，保障端到端双向通信的可靠性)；R5同理。<br>3.R6 边缘回程配置：配置浮动默认路由，主下一跳 R4 (pref 60)，备下一跳 R5 (pref 80)，确保外网流量能正确返回内网。<br>四、验证与故障演练：<br>1.正常分流验证：财务 PC tracert 200.100.1.1 (应走 R1->R4->R6)；后勤 PC tracert 200.100.2.1 (应走 R1->R5->R6)。<br>2.主链路故障切换：Shutdown R1 的 GE0/0/2。观察 R1 路由表，验证去往 Server1 的路由自动切换至 R5。财务 PC 再次 tracert，验证路径变为 R1->R5->R6。<br>3.内网隔离验证：在 R1 上删除所有外网路由，验证财务 PC 依然可以 ping 通销售 PC（证明内网静态路由与外网浮动路由互不干扰）。</p></div><div class="ips"><b>拓扑上标的地址</b><code>财务：192.168.10.1/24</code><code>行政：192.168.20.1/24</code><code>后勤：192.168.30.1/24</code><code>销售：192.168.40.1/24</code><code>10.12.0.0/24</code><code>10.13.0.0/24</code><code>10.14.0.0/30</code><code>10.15.0.0/24</code><code>10.46.0.0/30</code><code>10.56.0.0/30</code><code>财务server200.100.1.1/24</code><code>web：200.100.2.1/24</code><code>10.45.0.0/24</code></div>
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第二次作业_学习2未完成_学习2 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="197.7" y1="61.7" x2="310.0" y2="149.6" stroke="#9DB3AC" stroke-width="1.6"/><line x1="198.9" y1="228.3" x2="310.0" y2="149.6" stroke="#9DB3AC" stroke-width="1.6"/><line x1="310.0" y1="149.6" x2="429.0" y2="61.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="310.0" y1="149.6" x2="426.2" y2="232.9" stroke="#9DB3AC" stroke-width="1.6"/><line x1="429.0" y1="61.7" x2="544.6" y2="149.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="426.2" y1="232.9" x2="544.6" y2="149.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="544.6" y1="149.0" x2="650.6" y2="65.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="544.6" y1="149.0" x2="654.0" y2="227.2" stroke="#9DB3AC" stroke-width="1.6"/><line x1="197.7" y1="61.7" x2="26.0" y2="26.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="197.7" y1="61.7" x2="30.0" y2="116.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="198.9" y1="228.3" x2="30.0" y2="201.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="198.9" y1="228.3" x2="36.2" y2="292.4" stroke="#9DB3AC" stroke-width="1.6"/><line x1="429.0" y1="61.7" x2="426.2" y2="232.9" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="310.0" cy="149.6" r="4.6" fill="#0E5A46"/><text x="316.0" y="144.6" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="197.7" cy="61.7" r="4.6" fill="#0E5A46"/><text x="203.7" y="56.7" font-size="9.5" fill="#3C4448" font-family="monospace">AR2</text><circle cx="198.9" cy="228.3" r="4.6" fill="#0E5A46"/><text x="204.9" y="223.3" font-size="9.5" fill="#3C4448" font-family="monospace">AR3</text><circle cx="429.0" cy="61.7" r="4.6" fill="#0E5A46"/><text x="435.0" y="56.7" font-size="9.5" fill="#3C4448" font-family="monospace">AR4</text><circle cx="426.2" cy="232.9" r="4.6" fill="#0E5A46"/><text x="432.2" y="227.9" font-size="9.5" fill="#3C4448" font-family="monospace">AR5</text><circle cx="544.6" cy="149.0" r="4.6" fill="#0E5A46"/><text x="550.6" y="144.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR6</text><circle cx="26.0" cy="26.0" r="4.6" fill="#4B6B62"/><text x="32.0" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="30.0" cy="116.1" r="4.6" fill="#4B6B62"/><text x="36.0" y="111.1" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text><circle cx="30.0" cy="201.7" r="4.6" fill="#4B6B62"/><text x="36.0" y="196.7" font-size="9.5" fill="#3C4448" font-family="monospace">PC3</text><circle cx="36.2" cy="292.4" r="4.6" fill="#4B6B62"/><text x="42.2" y="287.4" font-size="9.5" fill="#3C4448" font-family="monospace">PC4</text><circle cx="650.6" cy="65.7" r="4.6" fill="#4B6B62"/><text x="656.6" y="60.7" font-size="9.5" fill="#3C4448" font-family="monospace">Server1</text><circle cx="654.0" cy="227.2" r="4.6" fill="#4B6B62"/><text x="660.0" y="222.2" font-size="9.5" fill="#3C4448" font-family="monospace">Server2</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">AR2</td><td>AR2220</td></tr><tr><td class="mono">AR3</td><td>AR2220</td></tr><tr><td class="mono">AR4</td><td>AR2220</td></tr><tr><td class="mono">AR5</td><td>AR2220</td></tr><tr><td class="mono">AR6</td><td>AR2220</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr><tr><td class="mono">PC3</td><td>PC</td></tr><tr><td class="mono">PC4</td><td>PC</td></tr><tr><td class="mono">Server1</td><td>Server</td></tr><tr><td class="mono">Server2</td><td>Server</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">AR2 · GigabitEthernet0/0/0</td><td class="mono">AR1 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR3 · GigabitEthernet0/0/0</td><td class="mono">AR1 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">AR1 · GigabitEthernet1/0/0</td><td class="mono">AR4 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR1 · GigabitEthernet2/0/0</td><td class="mono">AR5 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR4 · GigabitEthernet0/0/1</td><td class="mono">AR6 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR5 · GigabitEthernet0/0/1</td><td class="mono">AR6 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">AR6 · GigabitEthernet1/0/0</td><td class="mono">Server1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR6 · GigabitEthernet2/0/0</td><td class="mono">Server2 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet0/0/1</td><td class="mono">PC1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet1/0/0</td><td class="mono">PC2 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR3 · GigabitEthernet0/0/1</td><td class="mono">PC3 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR3 · GigabitEthernet1/0/0</td><td class="mono">PC4 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR4 · GigabitEthernet1/0/0</td><td class="mono">AR5 · GigabitEthernet1/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第九次作业 · 第九次作业 · 第九次作业 ">
+  <summary>
+    <span class="idx">04</span>
+    <span class="tt">第九次作业 · 第九次作业 · 第九次作业</span>
+    <span class="meta">4 台 · 1 条链路 <span class="dupe">另有 1 份同结构存档</span></span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第九次作业_第九次作业_第九次作业 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="321.4" y1="26.0" x2="324.2" y2="282.6" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="321.4" cy="26.0" r="4.6" fill="#C79A2E"/><text x="327.4" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">AC1</text><circle cx="324.2" cy="282.6" r="4.6" fill="#4B6B62"/><text x="330.2" y="277.6" font-size="9.5" fill="#3C4448" font-family="monospace">AP1</text><circle cx="26.0" cy="373.0" r="4.6" fill="#4B6B62"/><text x="32.0" y="368.0" font-size="9.5" fill="#3C4448" font-family="monospace">STA1</text><circle cx="654.0" cy="377.3" r="4.6" fill="#4B6B62"/><text x="660.0" y="372.3" font-size="9.5" fill="#3C4448" font-family="monospace">STA2</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AC1</td><td>AC6605</td></tr><tr><td class="mono">AP1</td><td>AP4030</td></tr><tr><td class="mono">STA1</td><td>STA</td></tr><tr><td class="mono">STA2</td><td>STA</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">AC1 · GigabitEthernet0/0/0</td><td class="mono">AP1 · GigabitEthernet0/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第九次作业 · 第九次作业2.0 · 第九次作业2.0 ">
+  <summary>
+    <span class="idx">05</span>
+    <span class="tt">第九次作业 · 第九次作业2.0 · 第九次作业2.0</span>
+    <span class="meta">7 台 · 4 条链路 <span class="dupe">另有 1 份同结构存档</span></span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第九次作业_第九次作业2.0_第九次作业2.0 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="328.4" y1="26.0" x2="321.4" y2="205.9" stroke="#9DB3AC" stroke-width="1.6"/><line x1="321.4" y1="205.9" x2="583.7" y2="199.8" stroke="#9DB3AC" stroke-width="1.6"/><line x1="321.4" y1="205.9" x2="444.0" y2="316.4" stroke="#9DB3AC" stroke-width="1.6"/><line x1="321.4" y1="205.9" x2="190.8" y2="300.3" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="583.7" cy="199.8" r="4.6" fill="#C79A2E"/><text x="589.7" y="194.8" font-size="9.5" fill="#3C4448" font-family="monospace">AC1</text><circle cx="190.8" cy="300.3" r="4.6" fill="#4B6B62"/><text x="196.8" y="295.3" font-size="9.5" fill="#3C4448" font-family="monospace">AP1</text><circle cx="444.0" cy="316.4" r="4.6" fill="#4B6B62"/><text x="450.0" y="311.4" font-size="9.5" fill="#3C4448" font-family="monospace">AP2</text><circle cx="328.4" cy="26.0" r="4.6" fill="#0E5A46"/><text x="334.4" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="321.4" cy="205.9" r="4.6" fill="#4B6B62"/><text x="327.4" y="200.9" font-size="9.5" fill="#3C4448" font-family="monospace">LSW1</text><circle cx="26.0" cy="362.6" r="4.6" fill="#4B6B62"/><text x="32.0" y="357.6" font-size="9.5" fill="#3C4448" font-family="monospace">STA1</text><circle cx="654.0" cy="389.7" r="4.6" fill="#4B6B62"/><text x="660.0" y="384.7" font-size="9.5" fill="#3C4448" font-family="monospace">STA2</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AC1</td><td>AC6605</td></tr><tr><td class="mono">AP1</td><td>AP4030</td></tr><tr><td class="mono">AP2</td><td>AP4030</td></tr><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">LSW1</td><td>S3700</td></tr><tr><td class="mono">STA1</td><td>STA</td></tr><tr><td class="mono">STA2</td><td>STA</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">AR1 · GigabitEthernet0/0/0</td><td class="mono">LSW1 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/1</td><td class="mono">AC1 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW1 · Ethernet0/0/1</td><td class="mono">AP2 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW1 · Ethernet0/0/0</td><td class="mono">AP1 · GigabitEthernet0/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第六次作业 · RSTP+STP vlan10 vlan40 vlan30 vlan20 操作要求：
+1、配置相应设备名（字母大写）及接口IP，如没有特别标识，
+   网关为所属网段最后一个可用IP。
+
+2、配置相应vlan；
+
+3、R1   实施单臂路由:（vlan10,vlan20,vlan30,vlan40）；
+
+4、采用子网划分，192.168.x+1.0/24，x代表学号后两位
+4.1 vlan10需要">
+  <summary>
+    <span class="idx">06</span>
+    <span class="tt">第六次作业 · RSTP+STP</span>
+    <span class="meta">11 台 · 12 条链路 <span class="dupe">另有 1 份同结构存档</span></span>
+  </summary>
+  <div class="tbody">
+    <div class="task"><b>作业要求（拓扑里原样存的标注）</b><p>操作要求：<br>1、配置相应设备名（字母大写）及接口IP，如没有特别标识，<br>   网关为所属网段最后一个可用IP。<br><br>2、配置相应vlan；<br><br>3、R1   实施单臂路由:（vlan10,vlan20,vlan30,vlan40）；<br><br>4、采用子网划分，192.168.x+1.0/24，x代表学号后两位<br>4.1 vlan10需要30台主机<br>4.2 vlan20需要50台主机<br>4.3 vlan30需要25台主机<br>4.4 vlan40需要100台主机<br><br>5、配置RSTP：<br>5.1、主桥为SW1<br><br>6、配置STP：<br>6.1、主桥为SW5</p></div>
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第六次作业_RSTP+STP 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="354.7" y1="26.0" x2="130.7" y2="162.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="26.0" y1="266.7" x2="28.1" y2="474.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="235.3" y1="266.7" x2="235.3" y2="476.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="444.7" y1="266.7" x2="450.9" y2="480.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="654.0" y1="266.7" x2="654.0" y2="476.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="130.7" y1="162.1" x2="26.0" y2="266.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="130.7" y1="162.1" x2="235.3" y2="266.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="26.0" y1="266.7" x2="235.3" y2="266.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="444.7" y1="266.7" x2="549.3" y2="162.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="549.3" y1="162.1" x2="654.0" y2="266.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="444.7" y1="266.7" x2="654.0" y2="266.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="354.7" y1="26.0" x2="549.3" y2="162.1" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="28.1" cy="474.0" r="4.6" fill="#4B6B62"/><text x="34.1" y="469.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="235.3" cy="476.1" r="4.6" fill="#4B6B62"/><text x="241.3" y="471.1" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text><circle cx="450.9" cy="480.3" r="4.6" fill="#4B6B62"/><text x="456.9" y="475.3" font-size="9.5" fill="#3C4448" font-family="monospace">PC3</text><circle cx="654.0" cy="476.1" r="4.6" fill="#4B6B62"/><text x="660.0" y="471.1" font-size="9.5" fill="#3C4448" font-family="monospace">PC4</text><circle cx="354.7" cy="26.0" r="4.6" fill="#0E5A46"/><text x="360.7" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">R1</text><circle cx="130.7" cy="162.1" r="4.6" fill="#4B6B62"/><text x="136.7" y="157.1" font-size="9.5" fill="#3C4448" font-family="monospace">SW1</text><circle cx="26.0" cy="266.7" r="4.6" fill="#4B6B62"/><text x="32.0" y="261.7" font-size="9.5" fill="#3C4448" font-family="monospace">SW2</text><circle cx="235.3" cy="266.7" r="4.6" fill="#4B6B62"/><text x="241.3" y="261.7" font-size="9.5" fill="#3C4448" font-family="monospace">SW3</text><circle cx="549.3" cy="162.1" r="4.6" fill="#4B6B62"/><text x="555.3" y="157.1" font-size="9.5" fill="#3C4448" font-family="monospace">SW4</text><circle cx="444.7" cy="266.7" r="4.6" fill="#4B6B62"/><text x="450.7" y="261.7" font-size="9.5" fill="#3C4448" font-family="monospace">SW5</text><circle cx="654.0" cy="266.7" r="4.6" fill="#4B6B62"/><text x="660.0" y="261.7" font-size="9.5" fill="#3C4448" font-family="monospace">SW6</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr><tr><td class="mono">PC3</td><td>PC</td></tr><tr><td class="mono">PC4</td><td>PC</td></tr><tr><td class="mono">R1</td><td>AR2220</td></tr><tr><td class="mono">SW1</td><td>S5700</td></tr><tr><td class="mono">SW2</td><td>S5700</td></tr><tr><td class="mono">SW3</td><td>S5700</td></tr><tr><td class="mono">SW4</td><td>S5700</td></tr><tr><td class="mono">SW5</td><td>S5700</td></tr><tr><td class="mono">SW6</td><td>S5700</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">R1 · GigabitEthernet0/0/0</td><td class="mono">SW1 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">SW2 · GigabitEthernet0/0/0</td><td class="mono">PC1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">SW3 · GigabitEthernet0/0/0</td><td class="mono">PC2 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">SW5 · GigabitEthernet1/0/0</td><td class="mono">PC3 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">SW6 · GigabitEthernet1/0/0</td><td class="mono">PC4 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">SW1 · GigabitEthernet0/0/1</td><td class="mono">SW2 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">SW1 · GigabitEthernet1/0/0</td><td class="mono">SW3 · GigabitEthernet1/0/0</td><td>网线</td></tr><tr><td class="mono">SW2 · GigabitEthernet2/0/0</td><td class="mono">SW3 · GigabitEthernet2/0/0</td><td>网线</td></tr><tr><td class="mono">SW5 · GigabitEthernet0/0/1</td><td class="mono">SW4 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">SW4 · GigabitEthernet2/0/0</td><td class="mono">SW6 · GigabitEthernet2/0/0</td><td>网线</td></tr><tr><td class="mono">SW5 · GigabitEthernet0/0/0</td><td class="mono">SW6 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">R1 · GigabitEthernet0/0/1</td><td class="mono">SW4 · GigabitEthernet0/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第三次作业 · 3 · 3 ">
+  <summary>
+    <span class="idx">07</span>
+    <span class="tt">第三次作业 · 3 · 3</span>
+    <span class="meta">5 台 · 5 条链路 </span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 260" width="100%" height="260" role="img" aria-label="第三次作业_3_3 拓扑"><rect width="680" height="260" fill="#FCFCFA"/><line x1="255.9" y1="200.3" x2="246.3" y2="42.5" stroke="#9DB3AC" stroke-width="1.6"/><line x1="246.3" y1="42.5" x2="418.1" y2="32.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="418.1" y1="32.1" x2="255.9" y2="200.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="255.9" y1="200.3" x2="26.0" y2="234.2" stroke="#9DB3AC" stroke-width="1.6"/><line x1="418.1" y1="32.1" x2="654.0" y2="26.0" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="255.9" cy="200.3" r="4.6" fill="#0E5A46"/><text x="261.9" y="195.3" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="246.3" cy="42.5" r="4.6" fill="#0E5A46"/><text x="252.3" y="37.5" font-size="9.5" fill="#3C4448" font-family="monospace">AR2</text><circle cx="418.1" cy="32.1" r="4.6" fill="#0E5A46"/><text x="424.1" y="27.1" font-size="9.5" fill="#3C4448" font-family="monospace">AR3</text><circle cx="26.0" cy="234.2" r="4.6" fill="#0E5A46"/><text x="32.0" y="229.2" font-size="9.5" fill="#3C4448" font-family="monospace">AR4</text><circle cx="654.0" cy="26.0" r="4.6" fill="#4B6B62"/><text x="660.0" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">AR2</td><td>AR2220</td></tr><tr><td class="mono">AR3</td><td>AR2220</td></tr><tr><td class="mono">AR4</td><td>AR2220</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">AR1 · GigabitEthernet0/0/0</td><td class="mono">AR2 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet0/0/1</td><td class="mono">AR3 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">AR3 · GigabitEthernet1/0/0</td><td class="mono">AR1 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">AR1 · GigabitEthernet1/0/0</td><td class="mono">AR4 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR3 · GigabitEthernet0/0/0</td><td class="mono">PC1 · Ethernet0/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第三次作业 · 3.2 · 3.2 ">
+  <summary>
+    <span class="idx">08</span>
+    <span class="tt">第三次作业 · 3.2 · 3.2</span>
+    <span class="meta">4 台 · 3 条链路 </span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第三次作业_3.2_3.2 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="26.0" y1="813.1" x2="312.4" y2="596.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="312.4" y1="596.7" x2="654.0" y2="26.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="654.0" y1="26.0" x2="395.2" y2="1383.8" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="312.4" cy="596.7" r="4.6" fill="#0E5A46"/><text x="318.4" y="591.7" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="654.0" cy="26.0" r="4.6" fill="#0E5A46"/><text x="660.0" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR2</text><circle cx="26.0" cy="813.1" r="4.6" fill="#0E5A46"/><text x="32.0" y="808.1" font-size="9.5" fill="#3C4448" font-family="monospace">AR3</text><circle cx="395.2" cy="1383.8" r="4.6" fill="#0E5A46"/><text x="401.2" y="1378.8" font-size="9.5" fill="#3C4448" font-family="monospace">AR4</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">AR2</td><td>AR2220</td></tr><tr><td class="mono">AR3</td><td>AR2220</td></tr><tr><td class="mono">AR4</td><td>AR2220</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">AR3 · GigabitEthernet0/0/0</td><td class="mono">AR1 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR1 · GigabitEthernet0/0/1</td><td class="mono">AR2 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet1/0/0</td><td class="mono">AR4 · GigabitEthernet1/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第十次作业 · 第十次作业 1.1.1.1/24 1.1.1.2/24">
+  <summary>
+    <span class="idx">09</span>
+    <span class="tt">第十次作业 · 第十次作业</span>
+    <span class="meta">9 台 · 8 条链路 </span>
+  </summary>
+  <div class="tbody">
+    <div class="ips"><b>拓扑上标的地址</b><code>1.1.1.1/24</code><code>1.1.1.2/24</code></div>
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第十次作业_第十次作业 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="346.7" y1="26.0" x2="629.5" y2="31.6" stroke="#9DB3AC" stroke-width="1.6"/><line x1="346.7" y1="26.0" x2="190.8" y2="234.2" stroke="#9DB3AC" stroke-width="1.6"/><line x1="190.8" y1="234.2" x2="515.9" y2="269.9" stroke="#9DB3AC" stroke-width="1.6"/><line x1="515.9" y1="269.9" x2="399.0" y2="157.4" stroke="#9DB3AC" stroke-width="1.6"/><line x1="190.8" y1="234.2" x2="26.0" y2="394.6" stroke="#9DB3AC" stroke-width="1.6"/><line x1="190.8" y1="234.2" x2="216.4" y2="404.6" stroke="#9DB3AC" stroke-width="1.6"/><line x1="515.9" y1="269.9" x2="404.6" y2="415.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="515.9" y1="269.9" x2="654.0" y2="419.1" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="346.7" cy="26.0" r="4.6" fill="#0E5A46"/><text x="352.7" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="629.5" cy="31.6" r="4.6" fill="#0E5A46"/><text x="635.5" y="26.6" font-size="9.5" fill="#3C4448" font-family="monospace">ISP</text><circle cx="190.8" cy="234.2" r="4.6" fill="#4B6B62"/><text x="196.8" y="229.2" font-size="9.5" fill="#3C4448" font-family="monospace">LSW1</text><circle cx="515.9" cy="269.9" r="4.6" fill="#4B6B62"/><text x="521.9" y="264.9" font-size="9.5" fill="#3C4448" font-family="monospace">LSW2</text><circle cx="26.0" cy="394.6" r="4.6" fill="#4B6B62"/><text x="32.0" y="389.6" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="216.4" cy="404.6" r="4.6" fill="#4B6B62"/><text x="222.4" y="399.6" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text><circle cx="404.6" cy="415.7" r="4.6" fill="#4B6B62"/><text x="410.6" y="410.7" font-size="9.5" fill="#3C4448" font-family="monospace">PC3</text><circle cx="654.0" cy="419.1" r="4.6" fill="#4B6B62"/><text x="660.0" y="414.1" font-size="9.5" fill="#3C4448" font-family="monospace">PC4</text><circle cx="399.0" cy="157.4" r="4.6" fill="#4B6B62"/><text x="405.0" y="152.4" font-size="9.5" fill="#3C4448" font-family="monospace">Server1</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">ISP</td><td>AR2220</td></tr><tr><td class="mono">LSW1</td><td>S3700</td></tr><tr><td class="mono">LSW2</td><td>S3700</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr><tr><td class="mono">PC3</td><td>PC</td></tr><tr><td class="mono">PC4</td><td>PC</td></tr><tr><td class="mono">Server1</td><td>Server</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">AR1 · GigabitEthernet0/0/1</td><td class="mono">ISP · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">AR1 · GigabitEthernet0/0/0</td><td class="mono">LSW1 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/0</td><td class="mono">LSW2 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW2 · GigabitEthernet0/0/1</td><td class="mono">Server1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW1 · Ethernet0/0/0</td><td class="mono">PC1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW1 · Ethernet0/0/1</td><td class="mono">PC2 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW2 · Ethernet0/0/0</td><td class="mono">PC3 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW2 · Ethernet0/0/1</td><td class="mono">PC4 · Ethernet0/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第四次作业 · 123 · 123 ">
+  <summary>
+    <span class="idx">10</span>
+    <span class="tt">第四次作业 · 123 · 123</span>
+    <span class="meta">9 台 · 8 条链路 </span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第四次作业_123_123 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="49.7" y1="153.7" x2="221.6" y2="150.6" stroke="#9DB3AC" stroke-width="1.6"/><line x1="26.0" y1="311.2" x2="221.6" y2="150.6" stroke="#9DB3AC" stroke-width="1.6"/><line x1="246.3" y1="335.9" x2="221.6" y2="150.6" stroke="#9DB3AC" stroke-width="1.6"/><line x1="654.0" y1="137.2" x2="474.9" y2="153.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="646.8" y1="308.1" x2="474.9" y2="153.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="475.9" y1="305.0" x2="474.9" y2="153.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="221.6" y1="150.6" x2="474.9" y2="153.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="221.6" y1="150.6" x2="252.5" y2="26.0" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="252.5" cy="26.0" r="4.6" fill="#0E5A46"/><text x="258.5" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR3</text><circle cx="221.6" cy="150.6" r="4.6" fill="#4B6B62"/><text x="227.6" y="145.6" font-size="9.5" fill="#3C4448" font-family="monospace">LSW3</text><circle cx="474.9" cy="153.7" r="4.6" fill="#4B6B62"/><text x="480.9" y="148.7" font-size="9.5" fill="#3C4448" font-family="monospace">LSW4</text><circle cx="49.7" cy="153.7" r="4.6" fill="#4B6B62"/><text x="55.7" y="148.7" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="26.0" cy="311.2" r="4.6" fill="#4B6B62"/><text x="32.0" y="306.2" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text><circle cx="246.3" cy="335.9" r="4.6" fill="#4B6B62"/><text x="252.3" y="330.9" font-size="9.5" fill="#3C4448" font-family="monospace">PC3</text><circle cx="475.9" cy="305.0" r="4.6" fill="#4B6B62"/><text x="481.9" y="300.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC4</text><circle cx="646.8" cy="308.1" r="4.6" fill="#4B6B62"/><text x="652.8" y="303.1" font-size="9.5" fill="#3C4448" font-family="monospace">PC5</text><circle cx="654.0" cy="137.2" r="4.6" fill="#4B6B62"/><text x="660.0" y="132.2" font-size="9.5" fill="#3C4448" font-family="monospace">PC6</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR3</td><td>AR2220</td></tr><tr><td class="mono">LSW3</td><td>S3700</td></tr><tr><td class="mono">LSW4</td><td>S3700</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr><tr><td class="mono">PC3</td><td>PC</td></tr><tr><td class="mono">PC4</td><td>PC</td></tr><tr><td class="mono">PC5</td><td>PC</td></tr><tr><td class="mono">PC6</td><td>PC</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">PC1 · Ethernet0/0/0</td><td class="mono">LSW3 · Ethernet0/0/14</td><td>网线</td></tr><tr><td class="mono">PC2 · Ethernet0/0/0</td><td class="mono">LSW3 · Ethernet0/0/15</td><td>网线</td></tr><tr><td class="mono">PC3 · Ethernet0/0/0</td><td class="mono">LSW3 · Ethernet0/0/16</td><td>网线</td></tr><tr><td class="mono">PC6 · Ethernet0/0/0</td><td class="mono">LSW4 · Ethernet0/0/21</td><td>网线</td></tr><tr><td class="mono">PC5 · Ethernet0/0/0</td><td class="mono">LSW4 · Ethernet0/0/20</td><td>网线</td></tr><tr><td class="mono">PC4 · Ethernet0/0/0</td><td class="mono">LSW4 · Ethernet0/0/19</td><td>网线</td></tr><tr><td class="mono">LSW3 · GigabitEthernet0/0/0</td><td class="mono">LSW4 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW3 · GigabitEthernet0/0/1</td><td class="mono">AR3 · GigabitEthernet0/0/1</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第四次作业 · 学习2.2 · 学习2.2 ">
+  <summary>
+    <span class="idx">11</span>
+    <span class="tt">第四次作业 · 学习2.2 · 学习2.2</span>
+    <span class="meta">8 台 · 7 条链路 </span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 258" width="100%" height="258" role="img" aria-label="第四次作业_学习2.2_学习2.2 拓扑"><rect width="680" height="258" fill="#FCFCFA"/><line x1="26.0" y1="26.8" x2="211.9" y2="28.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="39.9" y1="179.5" x2="211.9" y2="28.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="210.4" y1="215.8" x2="211.9" y2="28.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="211.9" y1="28.3" x2="412.5" y2="29.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="439.5" y1="230.4" x2="412.5" y2="29.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="644.0" y1="232.8" x2="412.5" y2="29.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="654.0" y1="26.0" x2="412.5" y2="29.1" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="211.9" cy="28.3" r="4.6" fill="#4B6B62"/><text x="217.9" y="23.3" font-size="9.5" fill="#3C4448" font-family="monospace">LSW1</text><circle cx="412.5" cy="29.1" r="4.6" fill="#4B6B62"/><text x="418.5" y="24.1" font-size="9.5" fill="#3C4448" font-family="monospace">LSW2</text><circle cx="26.0" cy="26.8" r="4.6" fill="#4B6B62"/><text x="32.0" y="21.8" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="39.9" cy="179.5" r="4.6" fill="#4B6B62"/><text x="45.9" y="174.5" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text><circle cx="210.4" cy="215.8" r="4.6" fill="#4B6B62"/><text x="216.4" y="210.8" font-size="9.5" fill="#3C4448" font-family="monospace">PC3</text><circle cx="439.5" cy="230.4" r="4.6" fill="#4B6B62"/><text x="445.5" y="225.4" font-size="9.5" fill="#3C4448" font-family="monospace">PC4</text><circle cx="644.0" cy="232.8" r="4.6" fill="#4B6B62"/><text x="650.0" y="227.8" font-size="9.5" fill="#3C4448" font-family="monospace">PC5</text><circle cx="654.0" cy="26.0" r="4.6" fill="#4B6B62"/><text x="660.0" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC6</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">LSW1</td><td>S3700</td></tr><tr><td class="mono">LSW2</td><td>S3700</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr><tr><td class="mono">PC3</td><td>PC</td></tr><tr><td class="mono">PC4</td><td>PC</td></tr><tr><td class="mono">PC5</td><td>PC</td></tr><tr><td class="mono">PC6</td><td>PC</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">PC1 · Ethernet0/0/0</td><td class="mono">LSW1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">PC2 · Ethernet0/0/0</td><td class="mono">LSW1 · Ethernet0/0/1</td><td>网线</td></tr><tr><td class="mono">PC3 · Ethernet0/0/0</td><td class="mono">LSW1 · Ethernet0/0/2</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/0</td><td class="mono">LSW2 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">PC4 · Ethernet0/0/0</td><td class="mono">LSW2 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">PC5 · Ethernet0/0/0</td><td class="mono">LSW2 · Ethernet0/0/1</td><td>网线</td></tr><tr><td class="mono">PC6 · Ethernet0/0/0</td><td class="mono">LSW2 · Ethernet0/0/2</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第四次作业 · 第四次作业 ">
+  <summary>
+    <span class="idx">12</span>
+    <span class="tt">第四次作业 · 第四次作业</span>
+    <span class="meta">9 台 · 8 条链路 </span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第四次作业_第四次作业 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="26.0" y1="134.8" x2="211.9" y2="136.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="40.7" y1="287.5" x2="211.9" y2="136.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="210.4" y1="324.6" x2="211.9" y2="136.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="211.9" y1="136.3" x2="412.5" y2="137.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="439.5" y1="338.5" x2="412.5" y2="137.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="644.0" y1="340.8" x2="412.5" y2="137.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="654.0" y1="134.0" x2="412.5" y2="137.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="211.9" y1="136.3" x2="231.2" y2="26.0" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="231.2" cy="26.0" r="4.6" fill="#0E5A46"/><text x="237.2" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="211.9" cy="136.3" r="4.6" fill="#4B6B62"/><text x="217.9" y="131.3" font-size="9.5" fill="#3C4448" font-family="monospace">LSW1</text><circle cx="412.5" cy="137.1" r="4.6" fill="#4B6B62"/><text x="418.5" y="132.1" font-size="9.5" fill="#3C4448" font-family="monospace">LSW2</text><circle cx="26.0" cy="134.8" r="4.6" fill="#4B6B62"/><text x="32.0" y="129.8" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="40.7" cy="287.5" r="4.6" fill="#4B6B62"/><text x="46.7" y="282.5" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text><circle cx="210.4" cy="324.6" r="4.6" fill="#4B6B62"/><text x="216.4" y="319.6" font-size="9.5" fill="#3C4448" font-family="monospace">PC3</text><circle cx="439.5" cy="338.5" r="4.6" fill="#4B6B62"/><text x="445.5" y="333.5" font-size="9.5" fill="#3C4448" font-family="monospace">PC4</text><circle cx="644.0" cy="340.8" r="4.6" fill="#4B6B62"/><text x="650.0" y="335.8" font-size="9.5" fill="#3C4448" font-family="monospace">PC5</text><circle cx="654.0" cy="134.0" r="4.6" fill="#4B6B62"/><text x="660.0" y="129.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC6</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">LSW1</td><td>S3700</td></tr><tr><td class="mono">LSW2</td><td>S3700</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr><tr><td class="mono">PC3</td><td>PC</td></tr><tr><td class="mono">PC4</td><td>PC</td></tr><tr><td class="mono">PC5</td><td>PC</td></tr><tr><td class="mono">PC6</td><td>PC</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">PC1 · Ethernet0/0/0</td><td class="mono">LSW1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">PC2 · Ethernet0/0/0</td><td class="mono">LSW1 · Ethernet0/0/1</td><td>网线</td></tr><tr><td class="mono">PC3 · Ethernet0/0/0</td><td class="mono">LSW1 · Ethernet0/0/2</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/0</td><td class="mono">LSW2 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">PC4 · Ethernet0/0/0</td><td class="mono">LSW2 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">PC5 · Ethernet0/0/0</td><td class="mono">LSW2 · Ethernet0/0/1</td><td>网线</td></tr><tr><td class="mono">PC6 · Ethernet0/0/0</td><td class="mono">LSW2 · Ethernet0/0/2</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/1</td><td class="mono">AR1 · GigabitEthernet0/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第五次作业 · 静态路由 · 默认路由 · OSPF 1.黄色区域使用OSPF100，区域号配置为0，配置路由引入，通往绿色区域的服务器
+2.蓝色区域配置浮动静态路由,默认vlan30和vlan40直接走AR3到AR2链路，
+当这条链路断开之后，走备用链路AR3--AR5--AR2
+3.AR1，AR2，AR3之间使用默认路由实现全网互通
+4.终端ip取该网段第1个和第2个ip，网关取最后1个ip。 vlan 10
+192.168.10.0/">
+  <summary>
+    <span class="idx">13</span>
+    <span class="tt">第五次作业 · 静态路由 · 默认路由 · OSPF</span>
+    <span class="meta">16 台 · 17 条链路 <span class="dupe">另有 3 份同结构存档</span></span>
+  </summary>
+  <div class="tbody">
+    <div class="task"><b>作业要求（拓扑里原样存的标注）</b><p>1.黄色区域使用OSPF100，区域号配置为0，配置路由引入，通往绿色区域的服务器<br>2.蓝色区域配置浮动静态路由,默认vlan30和vlan40直接走AR3到AR2链路，<br>当这条链路断开之后，走备用链路AR3--AR5--AR2<br>3.AR1，AR2，AR3之间使用默认路由实现全网互通<br>4.终端ip取该网段第1个和第2个ip，网关取最后1个ip。</p></div><div class="ips"><b>拓扑上标的地址</b><code>vlan 10
+192.168.10.0/24</code><code>vlan 20
+192.168.20.0/24</code><code>vlan 30
+192.168.30.0/24</code><code>172.16.1.0/24</code><code>10.0.0.1/24</code><code>10.0.0.2/24</code><code>20.0.0.2/24</code><code>20.0.0.3/24</code><code>vlan 40
+192.168.40.0/24</code><code>30.0.0.2/24</code><code>30.0.0.5/24</code><code>40.0.0.5/24</code><code>40.0.0.3/24</code><code>50.0.0.1/24</code></div>
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第五次作业_静态路由_默认路由_OSPF 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="358.4" y1="100.1" x2="575.5" y2="26.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="358.4" y1="100.1" x2="177.9" y2="224.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="177.9" y1="224.1" x2="83.6" y2="292.5" stroke="#9DB3AC" stroke-width="1.6"/><line x1="177.9" y1="224.1" x2="273.5" y2="292.5" stroke="#9DB3AC" stroke-width="1.6"/><line x1="83.6" y1="292.5" x2="83.0" y2="421.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="273.5" y1="292.5" x2="272.3" y2="415.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="83.0" y1="421.7" x2="26.0" y2="509.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="83.0" y1="421.7" x2="161.5" y2="509.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="83.6" y1="292.5" x2="273.5" y2="292.5" stroke="#9DB3AC" stroke-width="1.6"/><line x1="272.3" y1="415.3" x2="243.8" y2="511.6" stroke="#9DB3AC" stroke-width="1.6"/><line x1="272.3" y1="415.3" x2="340.0" y2="512.8" stroke="#9DB3AC" stroke-width="1.6"/><line x1="358.4" y1="100.1" x2="590.7" y2="307.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="358.4" y1="100.1" x2="588.8" y2="195.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="590.7" y1="307.7" x2="590.7" y2="393.2" stroke="#9DB3AC" stroke-width="1.6"/><line x1="590.7" y1="393.2" x2="528.0" y2="512.8" stroke="#9DB3AC" stroke-width="1.6"/><line x1="590.7" y1="393.2" x2="654.0" y2="512.2" stroke="#9DB3AC" stroke-width="1.6"/><line x1="588.8" y1="195.7" x2="590.7" y2="307.7" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="177.9" cy="224.1" r="4.6" fill="#0E5A46"/><text x="183.9" y="219.1" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="358.4" cy="100.1" r="4.6" fill="#0E5A46"/><text x="364.4" y="95.1" font-size="9.5" fill="#3C4448" font-family="monospace">AR2</text><circle cx="590.7" cy="307.7" r="4.6" fill="#0E5A46"/><text x="596.7" y="302.7" font-size="9.5" fill="#3C4448" font-family="monospace">AR3</text><circle cx="588.8" cy="195.7" r="4.6" fill="#0E5A46"/><text x="594.8" y="190.7" font-size="9.5" fill="#3C4448" font-family="monospace">AR5</text><circle cx="83.6" cy="292.5" r="4.6" fill="#4B6B62"/><text x="89.6" y="287.5" font-size="9.5" fill="#3C4448" font-family="monospace">LSW1</text><circle cx="273.5" cy="292.5" r="4.6" fill="#4B6B62"/><text x="279.5" y="287.5" font-size="9.5" fill="#3C4448" font-family="monospace">LSW2</text><circle cx="83.0" cy="421.7" r="4.6" fill="#4B6B62"/><text x="89.0" y="416.7" font-size="9.5" fill="#3C4448" font-family="monospace">LSW3</text><circle cx="272.3" cy="415.3" r="4.6" fill="#4B6B62"/><text x="278.3" y="410.3" font-size="9.5" fill="#3C4448" font-family="monospace">LSW4</text><circle cx="590.7" cy="393.2" r="4.6" fill="#4B6B62"/><text x="596.7" y="388.2" font-size="9.5" fill="#3C4448" font-family="monospace">LSW6</text><circle cx="26.0" cy="509.0" r="4.6" fill="#4B6B62"/><text x="32.0" y="504.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="243.8" cy="511.6" r="4.6" fill="#4B6B62"/><text x="249.8" y="506.6" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text><circle cx="340.0" cy="512.8" r="4.6" fill="#4B6B62"/><text x="346.0" y="507.8" font-size="9.5" fill="#3C4448" font-family="monospace">PC3</text><circle cx="528.0" cy="512.8" r="4.6" fill="#4B6B62"/><text x="534.0" y="507.8" font-size="9.5" fill="#3C4448" font-family="monospace">PC4</text><circle cx="654.0" cy="512.2" r="4.6" fill="#4B6B62"/><text x="660.0" y="507.2" font-size="9.5" fill="#3C4448" font-family="monospace">PC6</text><circle cx="161.5" cy="509.7" r="4.6" fill="#4B6B62"/><text x="167.5" y="504.7" font-size="9.5" fill="#3C4448" font-family="monospace">Server1</text><circle cx="575.5" cy="26.0" r="4.6" fill="#4B6B62"/><text x="581.5" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">Server2</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">AR2</td><td>AR2220</td></tr><tr><td class="mono">AR3</td><td>AR1220</td></tr><tr><td class="mono">AR5</td><td>AR2220</td></tr><tr><td class="mono">LSW1</td><td>S5700</td></tr><tr><td class="mono">LSW2</td><td>S5700</td></tr><tr><td class="mono">LSW3</td><td>S3700</td></tr><tr><td class="mono">LSW4</td><td>S3700</td></tr><tr><td class="mono">LSW6</td><td>S5700</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr><tr><td class="mono">PC3</td><td>PC</td></tr><tr><td class="mono">PC4</td><td>PC</td></tr><tr><td class="mono">PC6</td><td>PC</td></tr><tr><td class="mono">Server1</td><td>Server</td></tr><tr><td class="mono">Server2</td><td>Server</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">AR2 · GigabitEthernet0/0/1</td><td class="mono">Server2 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet0/0/0</td><td class="mono">AR1 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR1 · GigabitEthernet0/0/1</td><td class="mono">LSW1 · GigabitEthernet22/0/0</td><td>网线</td></tr><tr><td class="mono">AR1 · GigabitEthernet1/0/0</td><td class="mono">LSW2 · GigabitEthernet22/0/0</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet0/0/0</td><td class="mono">LSW3 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW2 · GigabitEthernet0/0/0</td><td class="mono">LSW4 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW3 · Ethernet0/0/1</td><td class="mono">PC1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW3 · Ethernet0/0/3</td><td class="mono">Server1 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW1 · GigabitEthernet21/0/0</td><td class="mono">LSW2 · GigabitEthernet21/0/0</td><td>网线</td></tr><tr><td class="mono">LSW4 · Ethernet0/0/2</td><td class="mono">PC2 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW4 · Ethernet0/0/3</td><td class="mono">PC3 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet1/0/0</td><td class="mono">AR3 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet2/0/0</td><td class="mono">AR5 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR3 · GigabitEthernet0/0/1</td><td class="mono">LSW6 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW6 · GigabitEthernet0/0/1</td><td class="mono">PC4 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">LSW6 · GigabitEthernet1/0/0</td><td class="mono">PC6 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR5 · GigabitEthernet0/0/1</td><td class="mono">AR3 · GigabitEthernet1/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第一次作业 · 第一章 · 第一章 ">
+  <summary>
+    <span class="idx">14</span>
+    <span class="tt">第一次作业 · 第一章 · 第一章</span>
+    <span class="meta">7 台 · 5 条链路 </span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第一次作业_第一章_第一章 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="222.9" y1="26.0" x2="382.3" y2="60.2" stroke="#9DB3AC" stroke-width="1.6"/><line x1="26.0" y1="642.6" x2="169.2" y2="336.7" stroke="#9DB3AC" stroke-width="1.6"/><line x1="169.2" y1="336.7" x2="423.0" y2="382.3" stroke="#9DB3AC" stroke-width="1.6"/><line x1="423.0" y1="382.3" x2="654.0" y2="418.1" stroke="#9DB3AC" stroke-width="1.6"/><line x1="654.0" y1="418.1" x2="575.9" y2="680.0" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="222.9" cy="26.0" r="4.6" fill="#0E5A46"/><text x="228.9" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="382.3" cy="60.2" r="4.6" fill="#0E5A46"/><text x="388.3" y="55.2" font-size="9.5" fill="#3C4448" font-family="monospace">AR2</text><circle cx="169.2" cy="336.7" r="4.6" fill="#0E5A46"/><text x="175.2" y="331.7" font-size="9.5" fill="#3C4448" font-family="monospace">AR4</text><circle cx="423.0" cy="382.3" r="4.6" fill="#0E5A46"/><text x="429.0" y="377.3" font-size="9.5" fill="#3C4448" font-family="monospace">AR5</text><circle cx="654.0" cy="418.1" r="4.6" fill="#0E5A46"/><text x="660.0" y="413.1" font-size="9.5" fill="#3C4448" font-family="monospace">AR6</text><circle cx="26.0" cy="642.6" r="4.6" fill="#4B6B62"/><text x="32.0" y="637.6" font-size="9.5" fill="#3C4448" font-family="monospace">PC3</text><circle cx="575.9" cy="680.0" r="4.6" fill="#4B6B62"/><text x="581.9" y="675.0" font-size="9.5" fill="#3C4448" font-family="monospace">PC4</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">AR2</td><td>AR2220</td></tr><tr><td class="mono">AR4</td><td>AR2220</td></tr><tr><td class="mono">AR5</td><td>AR2220</td></tr><tr><td class="mono">AR6</td><td>AR2220</td></tr><tr><td class="mono">PC3</td><td>PC</td></tr><tr><td class="mono">PC4</td><td>PC</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">AR1 · Ethernet0/0/0</td><td class="mono">AR2 · Ethernet0/0/0</td><td>网线</td></tr><tr><td class="mono">PC3 · Ethernet0/0/0</td><td class="mono">AR4 · GigabitEthernet1/0/0</td><td>网线</td></tr><tr><td class="mono">AR4 · GigabitEthernet0/0/0</td><td class="mono">AR5 · GigabitEthernet0/0/0</td><td>网线</td></tr><tr><td class="mono">AR5 · GigabitEthernet0/0/1</td><td class="mono">AR6 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">AR6 · GigabitEthernet1/0/0</td><td class="mono">PC4 · Ethernet0/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+<details class="topo" data-key="第一次作业 · 学习1 · 学习1 ">
+  <summary>
+    <span class="idx">15</span>
+    <span class="tt">第一次作业 · 学习1 · 学习1</span>
+    <span class="meta">4 台 · 3 条链路 </span>
+  </summary>
+  <div class="tbody">
+    
+    <div class="svgwrap"><svg viewBox="0 0 680 300" width="100%" height="300" role="img" aria-label="第一次作业_学习1_学习1 拓扑"><rect width="680" height="300" fill="#FCFCFA"/><line x1="26.0" y1="205.3" x2="253.7" y2="26.0" stroke="#9DB3AC" stroke-width="1.6"/><line x1="253.7" y1="26.0" x2="436.2" y2="61.2" stroke="#9DB3AC" stroke-width="1.6"/><line x1="436.2" y1="61.2" x2="654.0" y2="285.6" stroke="#9DB3AC" stroke-width="1.6"/><circle cx="253.7" cy="26.0" r="4.6" fill="#0E5A46"/><text x="259.7" y="21.0" font-size="9.5" fill="#3C4448" font-family="monospace">AR1</text><circle cx="436.2" cy="61.2" r="4.6" fill="#0E5A46"/><text x="442.2" y="56.2" font-size="9.5" fill="#3C4448" font-family="monospace">AR2</text><circle cx="26.0" cy="205.3" r="4.6" fill="#4B6B62"/><text x="32.0" y="200.3" font-size="9.5" fill="#3C4448" font-family="monospace">PC1</text><circle cx="654.0" cy="285.6" r="4.6" fill="#4B6B62"/><text x="660.0" y="280.6" font-size="9.5" fill="#3C4448" font-family="monospace">PC2</text></svg></div>
+    <div class="two">
+      <table><thead><tr><th>设备</th><th>型号</th></tr></thead><tbody><tr><td class="mono">AR1</td><td>AR2220</td></tr><tr><td class="mono">AR2</td><td>AR2220</td></tr><tr><td class="mono">PC1</td><td>PC</td></tr><tr><td class="mono">PC2</td><td>PC</td></tr></tbody></table>
+      <table><thead><tr><th>本端</th><th>对端</th><th>线型</th></tr></thead><tbody><tr><td class="mono">PC1 · Ethernet0/0/0</td><td class="mono">AR1 · GigabitEthernet0/0/1</td><td>网线</td></tr><tr><td class="mono">AR1 · GigabitEthernet1/0/0</td><td class="mono">AR2 · GigabitEthernet1/0/0</td><td>网线</td></tr><tr><td class="mono">AR2 · GigabitEthernet0/0/1</td><td class="mono">PC2 · Ethernet0/0/0</td><td>网线</td></tr></tbody></table>
+    </div>
+    <p class="hint">接口名按 .topo 里的接口序号还原：路由器主控 GE0/0/0–1，子卡 GE1/0/0、GE2/0/0；交换机 Ethernet 从 0/0/0 起。eNSP 里实际显示以设备为准。</p>
+  </div>
+</details>
+
+  <h2>04 虚练台：VRP 8 关 <small>跟着考试顺序练，按配置结果判分</small></h2>
+  <div class="grid2">
+    <div class="card">
+      <ol class="levels">
+        <li>改名 + 保存：<code>sysname</code> → <code>save</code></li>
+        <li>批量建 VLAN 10 / 20：<code>vlan batch</code></li>
+        <li>Access 口划进 VLAN</li>
+        <li>Trunk 口放通 VLAN</li>
+        <li>Vlanif 配网关（两个都要 up）</li>
+        <li>默认路由 + <code>display ip routing-table</code></li>
+        <li>明细路由 + 接口描述</li>
+        <li>综合：加一个 VLAN 全链路</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">为什么先练这 8 关</h3>
+      <p style="font-size:13.5px;color:var(--sub)">期末配置题的错误九成出在头三步：VLAN 没建、口没划、trunk 没放通。这 8 关就是把这几个动作练成肌肉记忆，判分看的是设备状态，不是你敲了什么。</p>
+      <p style="font-size:13.5px;color:var(--sub)">练完回 <a href="./#bank">网络赛道题库</a>做选择判断，两边考点是同一套。</p>
+    </div>
+  </div>
+
+  <h2>05 题库分布 <small>1507 题，按题型和知识点分</small></h2>
+  <div class="card">
+    <p class="mono" style="font-size:13px">单选 543 · 多选 554 · 判断 402 · 填空 8　｜　PC × 45、AR2220 × 33、S3700 × 13、S5700 × 9、AR1220 × 5、Server × 5</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><div class="pill"><b>583</b>其他考点</div><div class="pill"><b>452</b>路由与交换</div><div class="pill"><b>244</b>网络安全</div><div class="pill"><b>228</b>无线 WLAN</div></div>
+    <p style="margin-top:12px"><a href="./#bank">去题库做网络赛道 →</a></p>
+  </div>
+
+  <h2>06 缺口清单 <small>哪些已经有了，哪些还缺</small></h2>
+  <div class="card">
+    <div class="gap"><span>作业拓扑（设备 / 链路 / 题面 / 地址标注）</span><span>25 份 eNSP 工程已解析进本页</span><span class="tag have">已有</span></div>
+    <div class="gap"><span>命令口径（VLAN/Trunk/单臂/OSPF/DHCP/NAT）</span><span>按老师更正 + 第八次作业真实配置整理</span><span class="tag have">已有</span></div>
+    <div class="gap"><span>题库 + 逐题解析</span><span>1507 题，1507 题有答案，解析在题库里逐题可看</span><span class="tag have">已有</span></div>
+    <div class="gap"><span>虚练台 VRP 8 关</span><span>在 <a href="./#lab">练台</a>里可跑</span><span class="tag have">已有</span></div>
+    <div class="gap"><span>老师 25 台设备方案正文</span><span>只拿到骨架（角色、连线表、地址规划、命令口径、验证清单），正文 .md 不在本机</span><span class="tag miss">待补</span></div>
+    <div class="gap"><span>13 章讲义 + E1–E16 实验详解</span><span>《网络技术课程总结与真机实验指导.docx》正文不在本机，本页只按作业序列排了框架</span><span class="tag miss">待补</span></div>
+    <div class="gap"><span>现场三项</span><span>路由器物理口编号对应、两台 AP 的 SN、Server2 内网地址</span><span class="tag want">现场核</span></div>
+  </div>
+  <div class="note">把上面两份正文（.md / .docx）发我，这一页就按节拆开补齐：方案按「设备角色 → 连线 → 地址 → 每台命令 → 验证」排，讲义按「章 → 考点 → 实验」排，都不再另开新页。</div>
+
+  <div class="foot">
+    灵度工坊 · 网络单页　｜　拓扑数据由 <code>tools/net_topo_parse.py</code> 从 eNSP 工程解析，<code>tools/build_net.py</code> 生成本页　｜　<a href="./">回主站</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var q = document.getElementById("q");
+  var cards = [].slice.call(document.querySelectorAll("details.topo"));
+  if (!q) return;
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    cards.forEach(function (c) {
+      var k = (c.getAttribute("data-key") || "").toLowerCase();
+      c.style.display = !v || k.indexOf(v) >= 0 ? "" : "none";
+    });
+  });
+})();
+</script>
+</body>
+</html>

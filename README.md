@@ -303,6 +303,7 @@ tiku-hub/
 │  │  ├─ bank.js          题库数据（window.__BANK_DATA__，3060 题，3.1 MB）
 │  │  ├─ knowledge/       知识卷按需 fetch
 │  │  └─ wps/             云库正文（逐份 JSON + all.json 搜索层）
+│  ├─ net.html            网络单页（一科一页的第一个：拓扑库 + 命令速查 + VRP 8 关 + 题库分布）
 │  └─ .nojekyll
 ├─ site/
 │  ├─ index.template.html 页面骨架（头部、英雄区、模块占位 <!--@mod:xxx-->、页脚）
@@ -318,6 +319,8 @@ tiku-hub/
 │  ├─ cloud-bank.json     第二例：云赛道公开练习卷（50 题，1 题带答案）
 │  ├─ cloud-prov.json     第二例：云赛道省赛题库（459 题，含填空 53）
 │  ├─ base-sw.json        第三例：基础软件赛道（145 题）
+│  ├─ net-bank.json       第四例：网络赛道 1507 题（含题型/知识点标签）
+│  ├─ net-topo.json       25 份 eNSP 作业拓扑解析结果（设备/链路/标注原文，71 KB）
 │  ├─ sets/               第五例：上传套（一文件一套 + index.json 套索引 + crosscheck.json 双版比对）
 │  ├─ explain.json        逐题真解析（键 库:题号，286 条）
 │  ├─ cloud/_src/         公开问卷原件（重跑解析用）
@@ -330,6 +333,8 @@ tiku-hub/
 ├─ tools/
 │  ├─ extract_bank.py     本地 CSV + 分档表 → data/questions.json
 │  ├─ build_site.py       骨架 + mods 片段 + 引擎 + 数据 → docs/index.html + assets/ + data/bank.js
+│  ├─ net_topo_parse.py   eNSP .topo（XML/GBK）→ data/net-topo.json：还原子卡接口名、中文标注
+│  ├─ build_net.py        data/net-topo.json + net-bank.json + 站内命令口径 → docs/net.html（15 张拓扑卡 + 内联 SVG）
 │  ├─ split_mods.py       一次性迁移：把模板里的顶层模块段拆成 site/mods/*.html
 │  ├─ ingest_knowledge.py docx / zip → 知识卷 JSON（按结构分型编录）
 │  ├─ ingest_cloud_space.py 资源清单 → 云赛道学习地图 JSON
@@ -357,6 +362,19 @@ python -m http.server 8000
 
 `docs/` 是纯静态、零外部依赖的：没有 CDN、没有第三方脚本、没有追踪。三份产物各管一段——`index.html` 只放骨架，`assets/app.css` 与 `assets/app.js` 带内容哈希版本号可长期缓存，`data/bank.js` 是题库数据。整站下载下来双击 `docs/index.html` 也能离线做题（知识卷正文走 fetch，离线时看不了，其余不受影响）。
 
+## 一科一页（2026-12 起）
+
+主站是一屏一模块的 SPA，同一视图里只显示一个模块；但**一科一专题的内容不再往首页塞**——科目各自成一个独立 HTML，主站只留入口（顶栏「网络」、平台页「课程单页」那一行）。
+
+第一个落地的是 [`docs/net.html`](docs/net.html)（网络 · 路由与交换）：老师更正过的三条配置口径、按考试顺序排的命令速查、25 份 eNSP 作业拓扑拆出来的设备表/链路表/题面原文/地址标注（同结构存档已合并成 15 组）、VRP 8 关、1507 道网络题的分布与入口、以及一份明写的缺口清单。
+
+这样分的原因是可维护性：一科一页、一个构建脚本，改网络不动题库，改题库不动网络；`docs/sprint.html` 是同一套做法的早期样本（内联 CSS、顶部返回、无外部依赖）。Linux 与 Python 两页按同样方式接在后面。
+
+```bash
+python -X utf8 tools/net_topo_parse.py <topo 目录> data/net-topo.json   # 解析 eNSP 工程
+python -X utf8 tools/build_net.py                                        # 生成 docs/net.html
+```
+
 ## 免责与边界
 
 完整条款见 [DISCLAIMER.md](DISCLAIMER.md)，这里只留要点的三句：
@@ -370,6 +388,7 @@ python -m http.server 8000
 - **2026-11** 第一例落位：544 题全部入库：9 条完全重复作为变体保留，13127/13214 两条坏行修好，13127 吞掉的第 50 题拆出补录，视觉记忆做题台上线，本机 AI 导入可用。
 - **2026-12** 第二例落位：云赛道学习地图 7 关 60 条、公开练习卷 50 题、自托管/Gist 两种同步；导入端补 docx / xlsx 与解析质量校验；错题按知识点聚合成复习卡；知识卷补齐后续结构（时间轴、对照表），并让卷内条目能引用到对应题库题目。自托管同步服务（`cloud/`）已落地，跨设备记录可搬。
 - **2026-12（续）** 第三例落位：省赛题库 docx 两卷入库（云赛道 459 题含填空、基础软件 145 题），做题台新增填空题型（输入 → 对照答案 → 自判），首页分例改三例。
+- **2026-12（续）** 第四例落位 + 首页拆模块：网络赛道 1507 题入库；首页从「11 个模块一长串堆叠」改成一次只显示一个模块、模板按模块拆成 `site/mods/*.html`；网络单独成页 `docs/net.html`（一科一页的第一页）。
 - **2027-01** 多题库并档：同一概念在不同考纲里的口径差摆到一起；同步服务若要区分人，加账号表。
 
 ## 联系

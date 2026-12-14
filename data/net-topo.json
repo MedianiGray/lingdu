@@ -1,0 +1,3339 @@
+{
+ "count": 25,
+ "items": [
+  {
+   "file": "082_作业记录_网络_第八次作业_第九次作业.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR1220",
+     "x": 299.0,
+     "y": 146.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR1220",
+     "x": 305.0,
+     "y": 299.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR1220",
+     "x": 545.0,
+     "y": 215.0
+    },
+    {
+     "name": "AR4",
+     "model": "AR1220",
+     "x": 728.0,
+     "y": 216.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S3700",
+     "x": 170.0,
+     "y": 219.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 908.0,
+     "y": 216.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 51.0,
+     "y": 228.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 539.0,
+     "y": 52.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR2",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC2",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "AR4",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR4",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC3",
+     "ai": "Ethernet0/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "192.168.1.252/24",
+    "192.168.1.253/24",
+    "192.168.1.254/24",
+    "10.1.1.1/24",
+    "10.1.1.2/24",
+    "10.2.2.1/24",
+    "10.2.2.2/24",
+    "10.3.3.1/24",
+    "1.在AR1和AR2上做vrrp，虚拟网关是192.168.1.254/24。\r\n2.在AR4上开启DHCP服务，连接pc1使用基于接口的地址池配置方式，\r\n连接pc3使用基于全局地址池的配置方式，在AR3上做DHCP中继，pc1和pc3都是自动获取ip地址。\r\n3.所有路由器均使用静态路由进行通信。\r\n4.要求所有pc都可以相互ping通。",
+    "10.3.3.2/24",
+    "172.16.1.1/24",
+    "192.168.1.1/24",
+    "192.168.100.254/24"
+   ],
+   "no": 82,
+   "title": "第八次作业_第九次作业"
+  },
+  {
+   "file": "084_作业记录_网络_第八次作业_vrrp.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 380.0,
+     "y": 129.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 361.0,
+     "y": 286.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 514.0,
+     "y": 238.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S3700",
+     "x": 238.0,
+     "y": 202.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 109.0,
+     "y": 190.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 702.0,
+     "y": 239.0
+    }
+   ],
+   "links": [
+    {
+     "a": "PC1",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR2",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR5",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 84,
+   "title": "第八次作业_vrrp"
+  },
+  {
+   "file": "089_作业记录_网络_第二次作业_学习2_学习2.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 554.0,
+     "y": 240.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 356.0,
+     "y": 85.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR2220",
+     "x": 358.0,
+     "y": 379.0
+    },
+    {
+     "name": "AR4",
+     "model": "AR2220",
+     "x": 764.0,
+     "y": 85.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 759.0,
+     "y": 387.0
+    },
+    {
+     "name": "AR6",
+     "model": "AR2220",
+     "x": 968.0,
+     "y": 239.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 53.0,
+     "y": 22.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 60.0,
+     "y": 181.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 60.0,
+     "y": 332.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 71.0,
+     "y": 492.0
+    },
+    {
+     "name": "Server1",
+     "model": "Server",
+     "x": 1155.0,
+     "y": 92.0
+    },
+    {
+     "name": "Server2",
+     "model": "Server",
+     "x": 1161.0,
+     "y": 377.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR4",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR4",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR6",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR6",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "Server1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR6",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "Server2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR4",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "财务：192.168.10.1/24",
+    "行政：192.168.20.1/24",
+    "后勤：192.168.30.1/24",
+    "销售：192.168.40.1/24",
+    "10.12.0.0/24",
+    "10.13.0.0/24",
+    "10.14.0.0/30",
+    "10.15.0.0/24",
+    "10.46.0.0/30",
+    "10.56.0.0/30",
+    "财务server200.100.1.1/24",
+    "web：200.100.2.1/24",
+    ".1",
+    ".2",
+    ".1",
+    ".3",
+    ".1",
+    ".1",
+    ".2",
+    ".5",
+    ".5",
+    ".4",
+    ".6",
+    ".6",
+    "10.45.0.0/24",
+    ".4",
+    ".5",
+    "一、基础与内网互通配置：\r\n1.配置 R1-R6 接口 IP，配置 4 台部门 PC 的 IP 及网关（网关地址采用最后一位可用地址）。\r\n2.在 R2 和 R3 上配置去往其他2个部门网段的普通静态路由，下一跳指向 R1。验证财务 PC 能 ping 通后勤 PC。\r\n二、外网访问与配置浮动路由实现流量分流：\r\n1.在 R2 和 R3 上配置默认路由 0.0.0.0/0 指向 R1，使所有部门具备访问外网能力。\r\n2.R1浮动路由配置：\r\n- AR1→AR4→AR6作为主链路；AR1→AR5→AR6作为备份链路\r\n- 配置去往 Server1 (200.100.1.0/24) 的静态路由：主下一跳 R4 (pref 60)，备下一跳 R5 (pref 80)。\r\n- 配置去往 Server2 (200.100.2.0/24) 的静态路由：主下一跳 R5 (pref 60)，备下一跳 R4 (pref 80)。\r\n三、骨干回程与边缘默认路由配置：\r\n1.在 R4 和 R5 上配置去往内网网段192.168.10.0/24、 192.168.20.0/24、 192.168.30.0/24、 192.168.40.0/24的静态路由，指向 R1。\r\n2.在R4上配置去往内网网段192.168.10.0/24、 192.168.20.0/24、 192.168.30.0/24、 192.168.40.0/24的静态路由，\r\n指向R5（配置 AR4 与 AR5 互联链路以构建骨干层冗余。在主链路故障切换时，AR4 可通过该链路将回程流量迂回至 AR5，\r\n解决纯静态路由下的非对称回程黑洞问题，保障端到端双向通信的可靠性)；R5同理。\r\n3.R6 边缘回程配置：配置浮动默认路由，主下一跳 R4 (pref 60)，备下一跳 R5 (pref 80)，确保外网流量能正确返回内网。\r\n四、验证与故障演练：\r\n1.正常分流验证：财务 PC tracert 200.100.1.1 (应走 R1->R4->R6)；后勤 PC tracert 200.100.2.1 (应走 R1->R5->R6)。\r\n2.主链路故障切换：Shutdown R1 的 GE0/0/2。观察 R1 路由表，验证去往 Server1 的路由自动切换至 R5。财务 PC 再次 tracert，验证路径变为 R1->R5->R6。\r\n3.内网隔离验证：在 R1 上删除所有外网路由，验证财务 PC 依然可以 ping 通销售 PC（证明内网静态路由与外网浮动路由互不干扰）。"
+   ],
+   "no": 89,
+   "title": "第二次作业_学习2_学习2"
+  },
+  {
+   "file": "090_作业记录_网络_第二次作业_学习2未完成_学习2.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 554.0,
+     "y": 240.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 356.0,
+     "y": 85.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR2220",
+     "x": 358.0,
+     "y": 379.0
+    },
+    {
+     "name": "AR4",
+     "model": "AR2220",
+     "x": 764.0,
+     "y": 85.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 759.0,
+     "y": 387.0
+    },
+    {
+     "name": "AR6",
+     "model": "AR2220",
+     "x": 968.0,
+     "y": 239.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 53.0,
+     "y": 22.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 60.0,
+     "y": 181.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 60.0,
+     "y": 332.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 71.0,
+     "y": 492.0
+    },
+    {
+     "name": "Server1",
+     "model": "Server",
+     "x": 1155.0,
+     "y": 92.0
+    },
+    {
+     "name": "Server2",
+     "model": "Server",
+     "x": 1161.0,
+     "y": 377.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR4",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR4",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR6",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR6",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "Server1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR6",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "Server2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR4",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "财务：192.168.10.1/24",
+    "行政：192.168.20.1/24",
+    "后勤：192.168.30.1/24",
+    "销售：192.168.40.1/24",
+    "10.12.0.0/24",
+    "10.13.0.0/24",
+    "10.14.0.0/30",
+    "10.15.0.0/24",
+    "10.46.0.0/30",
+    "10.56.0.0/30",
+    "财务server200.100.1.1/24",
+    "web：200.100.2.1/24",
+    ".1",
+    ".2",
+    ".1",
+    ".3",
+    ".1",
+    ".1",
+    ".2",
+    ".5",
+    ".5",
+    ".4",
+    ".6",
+    ".6",
+    "10.45.0.0/24",
+    ".4",
+    ".5",
+    "一、基础与内网互通配置：\r\n1.配置 R1-R6 接口 IP，配置 4 台部门 PC 的 IP 及网关（网关地址采用最后一位可用地址）。\r\n2.在 R2 和 R3 上配置去往其他2个部门网段的普通静态路由，下一跳指向 R1。验证财务 PC 能 ping 通后勤 PC。\r\n二、外网访问与配置浮动路由实现流量分流：\r\n1.在 R2 和 R3 上配置默认路由 0.0.0.0/0 指向 R1，使所有部门具备访问外网能力。\r\n2.R1浮动路由配置：\r\n- AR1→AR4→AR6作为主链路；AR1→AR5→AR6作为备份链路\r\n- 配置去往 Server1 (200.100.1.0/24) 的静态路由：主下一跳 R4 (pref 60)，备下一跳 R5 (pref 80)。\r\n- 配置去往 Server2 (200.100.2.0/24) 的静态路由：主下一跳 R5 (pref 60)，备下一跳 R4 (pref 80)。\r\n三、骨干回程与边缘默认路由配置：\r\n1.在 R4 和 R5 上配置去往内网网段192.168.10.0/24、 192.168.20.0/24、 192.168.30.0/24、 192.168.40.0/24的静态路由，指向 R1。\r\n2.在R4上配置去往内网网段192.168.10.0/24、 192.168.20.0/24、 192.168.30.0/24、 192.168.40.0/24的静态路由，\r\n指向R5（配置 AR4 与 AR5 互联链路以构建骨干层冗余。在主链路故障切换时，AR4 可通过该链路将回程流量迂回至 AR5，\r\n解决纯静态路由下的非对称回程黑洞问题，保障端到端双向通信的可靠性)；R5同理。\r\n3.R6 边缘回程配置：配置浮动默认路由，主下一跳 R4 (pref 60)，备下一跳 R5 (pref 80)，确保外网流量能正确返回内网。\r\n四、验证与故障演练：\r\n1.正常分流验证：财务 PC tracert 200.100.1.1 (应走 R1->R4->R6)；后勤 PC tracert 200.100.2.1 (应走 R1->R5->R6)。\r\n2.主链路故障切换：Shutdown R1 的 GE0/0/2。观察 R1 路由表，验证去往 Server1 的路由自动切换至 R5。财务 PC 再次 tracert，验证路径变为 R1->R5->R6。\r\n3.内网隔离验证：在 R1 上删除所有外网路由，验证财务 PC 依然可以 ping 通销售 PC（证明内网静态路由与外网浮动路由互不干扰）。"
+   ],
+   "no": 90,
+   "title": "第二次作业_学习2未完成_学习2"
+  },
+  {
+   "file": "091_作业记录_网络_第九次作业_第九次作业_第九次作业.topo",
+   "devices": [
+    {
+     "name": "AC1",
+     "model": "AC6605",
+     "x": 676.0,
+     "y": 222.0
+    },
+    {
+     "name": "AP1",
+     "model": "AP4030",
+     "x": 678.0,
+     "y": 401.0
+    },
+    {
+     "name": "STA1",
+     "model": "STA",
+     "x": 470.0,
+     "y": 464.0
+    },
+    {
+     "name": "STA2",
+     "model": "STA",
+     "x": 908.0,
+     "y": 467.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AC1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AP1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 91,
+   "title": "第九次作业_第九次作业_第九次作业"
+  },
+  {
+   "file": "092_作业记录_网络_第九次作业_第九次作业2.0_第九次作业2.0.topo",
+   "devices": [
+    {
+     "name": "AC1",
+     "model": "AC6605",
+     "x": 1198.0,
+     "y": 371.0
+    },
+    {
+     "name": "AP1",
+     "model": "AP4030",
+     "x": 807.0,
+     "y": 471.0
+    },
+    {
+     "name": "AP2",
+     "model": "AP4030",
+     "x": 1059.0,
+     "y": 487.0
+    },
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 944.0,
+     "y": 198.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S3700",
+     "x": 937.0,
+     "y": 377.0
+    },
+    {
+     "name": "STA1",
+     "model": "STA",
+     "x": 643.0,
+     "y": 533.0
+    },
+    {
+     "name": "STA2",
+     "model": "STA",
+     "x": 1268.0,
+     "y": 560.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AC1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "Ethernet0/0/1",
+     "b": "AP2",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "Ethernet0/0/0",
+     "b": "AP1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 92,
+   "title": "第九次作业_第九次作业2.0_第九次作业2.0"
+  },
+  {
+   "file": "093_作业记录_网络_第九次作业_第九次作业3.0_第九次作业3.0.topo",
+   "devices": [
+    {
+     "name": "AC1",
+     "model": "AC6605",
+     "x": 1198.0,
+     "y": 371.0
+    },
+    {
+     "name": "AP1",
+     "model": "AP4030",
+     "x": 807.0,
+     "y": 471.0
+    },
+    {
+     "name": "AP2",
+     "model": "AP4030",
+     "x": 1059.0,
+     "y": 487.0
+    },
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 944.0,
+     "y": 198.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S3700",
+     "x": 937.0,
+     "y": 377.0
+    },
+    {
+     "name": "STA1",
+     "model": "STA",
+     "x": 643.0,
+     "y": 533.0
+    },
+    {
+     "name": "STA2",
+     "model": "STA",
+     "x": 1283.0,
+     "y": 565.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AC1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "Ethernet0/0/1",
+     "b": "AP2",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "Ethernet0/0/0",
+     "b": "AP1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 93,
+   "title": "第九次作业_第九次作业3.0_第九次作业3.0"
+  },
+  {
+   "file": "094_作业记录_网络_第九次作业_第九次作业.topo",
+   "devices": [
+    {
+     "name": "AC1",
+     "model": "AC6605",
+     "x": 676.0,
+     "y": 222.0
+    },
+    {
+     "name": "AP1",
+     "model": "AP4030",
+     "x": 678.0,
+     "y": 401.0
+    },
+    {
+     "name": "STA1",
+     "model": "STA",
+     "x": 470.0,
+     "y": 464.0
+    },
+    {
+     "name": "STA2",
+     "model": "STA",
+     "x": 908.0,
+     "y": 467.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AC1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AP1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 94,
+   "title": "第九次作业_第九次作业"
+  },
+  {
+   "file": "095_作业记录_网络_第六次作业_RSTP+STP.topo",
+   "devices": [
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 75.0,
+     "y": 571.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 273.0,
+     "y": 573.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 479.0,
+     "y": 577.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 673.0,
+     "y": 573.0
+    },
+    {
+     "name": "R1",
+     "model": "AR2220",
+     "x": 387.0,
+     "y": 143.0
+    },
+    {
+     "name": "SW1",
+     "model": "S5700",
+     "x": 173.0,
+     "y": 273.0
+    },
+    {
+     "name": "SW2",
+     "model": "S5700",
+     "x": 73.0,
+     "y": 373.0
+    },
+    {
+     "name": "SW3",
+     "model": "S5700",
+     "x": 273.0,
+     "y": 373.0
+    },
+    {
+     "name": "SW4",
+     "model": "S5700",
+     "x": 573.0,
+     "y": 273.0
+    },
+    {
+     "name": "SW5",
+     "model": "S5700",
+     "x": 473.0,
+     "y": 373.0
+    },
+    {
+     "name": "SW6",
+     "model": "S5700",
+     "x": 673.0,
+     "y": 373.0
+    }
+   ],
+   "links": [
+    {
+     "a": "R1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "SW1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW3",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW5",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "SW2",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "SW3",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW2",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "SW3",
+     "bi": "GigabitEthernet2/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "SW4",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW4",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "SW6",
+     "bi": "GigabitEthernet2/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW5",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "SW6",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "R1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "SW4",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "vlan10",
+    "vlan40",
+    "vlan30",
+    "vlan20",
+    "操作要求：\r\n1、配置相应设备名（字母大写）及接口IP，如没有特别标识，\r\n   网关为所属网段最后一个可用IP。\r\n\r\n2、配置相应vlan；\r\n\r\n3、R1   实施单臂路由:（vlan10,vlan20,vlan30,vlan40）；\r\n\r\n4、采用子网划分，192.168.x+1.0/24，x代表学号后两位\r\n4.1 vlan10需要30台主机\r\n4.2 vlan20需要50台主机\r\n4.3 vlan30需要25台主机\r\n4.4 vlan40需要100台主机\r\n\r\n5、配置RSTP：\r\n5.1、主桥为SW1\r\n\r\n6、配置STP：\r\n6.1、主桥为SW5"
+   ],
+   "no": 95,
+   "title": "第六次作业_RSTP+STP"
+  },
+  {
+   "file": "098_作业记录_网络_第七次作业_vrrp.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 380.0,
+     "y": 129.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 361.0,
+     "y": 286.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 514.0,
+     "y": 238.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S3700",
+     "x": 238.0,
+     "y": 202.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 109.0,
+     "y": 190.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 702.0,
+     "y": 239.0
+    }
+   ],
+   "links": [
+    {
+     "a": "PC1",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR2",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR5",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 98,
+   "title": "第七次作业_vrrp"
+  },
+  {
+   "file": "099_作业记录_网络_第七次作业_VRRP和DHCP综合实验.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR1220",
+     "x": 299.0,
+     "y": 146.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR1220",
+     "x": 305.0,
+     "y": 299.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR1220",
+     "x": 545.0,
+     "y": 215.0
+    },
+    {
+     "name": "AR4",
+     "model": "AR1220",
+     "x": 728.0,
+     "y": 216.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S3700",
+     "x": 170.0,
+     "y": 219.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 908.0,
+     "y": 216.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 51.0,
+     "y": 228.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 539.0,
+     "y": 52.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR2",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC2",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "AR4",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR4",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC3",
+     "ai": "Ethernet0/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "192.168.1.252/24",
+    "192.168.1.253/24",
+    "192.168.1.254/24",
+    "10.1.1.1/24",
+    "10.1.1.2/24",
+    "10.2.2.1/24",
+    "10.2.2.2/24",
+    "10.3.3.1/24",
+    "1.在AR1和AR2上做vrrp，虚拟网关是192.168.1.254/24。\r\n2.在AR4上开启DHCP服务，连接pc1使用基于接口的地址池配置方式，\r\n连接pc3使用基于全局地址池的配置方式，在AR3上做DHCP中继，pc1和pc3都是自动获取ip地址。\r\n3.所有路由器均使用静态路由进行通信。\r\n4.要求所有pc都可以相互ping通。",
+    "10.3.3.2/24",
+    "172.16.1.1/24",
+    "192.168.1.1/24",
+    "192.168.100.254/24"
+   ],
+   "no": 99,
+   "title": "第七次作业_VRRP和DHCP综合实验"
+  },
+  {
+   "file": "100_作业记录_网络_第三次作业_3_3.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 448.0,
+     "y": 425.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 437.0,
+     "y": 243.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR2220",
+     "x": 635.0,
+     "y": 231.0
+    },
+    {
+     "name": "AR4",
+     "model": "AR2220",
+     "x": 183.0,
+     "y": 464.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 907.0,
+     "y": 224.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR2",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR4",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 100,
+   "title": "第三次作业_3_3"
+  },
+  {
+   "file": "101_作业记录_网络_第三次作业_3.2_3.2.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 453.0,
+     "y": 538.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 614.0,
+     "y": 269.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR2220",
+     "x": 318.0,
+     "y": 640.0
+    },
+    {
+     "name": "AR4",
+     "model": "AR2220",
+     "x": 492.0,
+     "y": 909.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR2",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR4",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 101,
+   "title": "第三次作业_3.2_3.2"
+  },
+  {
+   "file": "102_作业记录_网络_第十次作业_第十次作业.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 307.0,
+     "y": 245.0
+    },
+    {
+     "name": "ISP",
+     "model": "AR2220",
+     "x": 561.0,
+     "y": 250.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S3700",
+     "x": 167.0,
+     "y": 432.0
+    },
+    {
+     "name": "LSW2",
+     "model": "S3700",
+     "x": 459.0,
+     "y": 464.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 19.0,
+     "y": 576.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 190.0,
+     "y": 585.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 359.0,
+     "y": 595.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 583.0,
+     "y": 598.0
+    },
+    {
+     "name": "Server1",
+     "model": "Server",
+     "x": 354.0,
+     "y": 363.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "ISP",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW1",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "Server1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "Ethernet0/0/0",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "Ethernet0/0/1",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW2",
+     "ai": "Ethernet0/0/0",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW2",
+     "ai": "Ethernet0/0/1",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "1.1.1.1/24",
+    "1.1.1.2/24"
+   ],
+   "no": 102,
+   "title": "第十次作业_第十次作业"
+  },
+  {
+   "file": "103_作业记录_网络_第四次作业_123_123.topo",
+   "devices": [
+    {
+     "name": "AR3",
+     "model": "AR2220",
+     "x": 514.0,
+     "y": 43.0
+    },
+    {
+     "name": "LSW3",
+     "model": "S3700",
+     "x": 484.0,
+     "y": 164.0
+    },
+    {
+     "name": "LSW4",
+     "model": "S3700",
+     "x": 730.0,
+     "y": 167.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 317.0,
+     "y": 167.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 294.0,
+     "y": 320.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 508.0,
+     "y": 344.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 731.0,
+     "y": 314.0
+    },
+    {
+     "name": "PC5",
+     "model": "PC",
+     "x": 897.0,
+     "y": 317.0
+    },
+    {
+     "name": "PC6",
+     "model": "PC",
+     "x": 904.0,
+     "y": 151.0
+    }
+   ],
+   "links": [
+    {
+     "a": "PC1",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW3",
+     "bi": "Ethernet0/0/14",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC2",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW3",
+     "bi": "Ethernet0/0/15",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC3",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW3",
+     "bi": "Ethernet0/0/16",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC6",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW4",
+     "bi": "Ethernet0/0/21",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC5",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW4",
+     "bi": "Ethernet0/0/20",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC4",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW4",
+     "bi": "Ethernet0/0/19",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW4",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 103,
+   "title": "第四次作业_123_123"
+  },
+  {
+   "file": "104_作业记录_网络_第四次作业_学习2.2_学习2.2.topo",
+   "devices": [
+    {
+     "name": "LSW1",
+     "model": "S3700",
+     "x": 312.0,
+     "y": 195.0
+    },
+    {
+     "name": "LSW2",
+     "model": "S3700",
+     "x": 572.0,
+     "y": 196.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 71.0,
+     "y": 193.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 89.0,
+     "y": 391.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 310.0,
+     "y": 438.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 607.0,
+     "y": 457.0
+    },
+    {
+     "name": "PC5",
+     "model": "PC",
+     "x": 872.0,
+     "y": 460.0
+    },
+    {
+     "name": "PC6",
+     "model": "PC",
+     "x": 885.0,
+     "y": 192.0
+    }
+   ],
+   "links": [
+    {
+     "a": "PC1",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC2",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC3",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/2",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC4",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC5",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW2",
+     "bi": "Ethernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC6",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW2",
+     "bi": "Ethernet0/0/2",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 104,
+   "title": "第四次作业_学习2.2_学习2.2"
+  },
+  {
+   "file": "105_作业记录_网络_第四次作业_第四次作业.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 337.0,
+     "y": 52.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S3700",
+     "x": 312.0,
+     "y": 195.0
+    },
+    {
+     "name": "LSW2",
+     "model": "S3700",
+     "x": 572.0,
+     "y": 196.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 71.0,
+     "y": 193.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 90.0,
+     "y": 391.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 310.0,
+     "y": 439.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 607.0,
+     "y": 457.0
+    },
+    {
+     "name": "PC5",
+     "model": "PC",
+     "x": 872.0,
+     "y": 460.0
+    },
+    {
+     "name": "PC6",
+     "model": "PC",
+     "x": 885.0,
+     "y": 192.0
+    }
+   ],
+   "links": [
+    {
+     "a": "PC1",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC2",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC3",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW1",
+     "bi": "Ethernet0/0/2",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC4",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC5",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW2",
+     "bi": "Ethernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC6",
+     "ai": "Ethernet0/0/0",
+     "b": "LSW2",
+     "bi": "Ethernet0/0/2",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 105,
+   "title": "第四次作业_第四次作业"
+  },
+  {
+   "file": "106_作业记录_网络_第五次作业_404_404.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 423.0,
+     "y": 323.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 708.0,
+     "y": 127.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR1220",
+     "x": 1075.0,
+     "y": 455.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 1072.0,
+     "y": 278.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S5700",
+     "x": 274.0,
+     "y": 431.0
+    },
+    {
+     "name": "LSW2",
+     "model": "S5700",
+     "x": 574.0,
+     "y": 431.0
+    },
+    {
+     "name": "LSW3",
+     "model": "S3700",
+     "x": 273.0,
+     "y": 635.0
+    },
+    {
+     "name": "LSW4",
+     "model": "S3700",
+     "x": 572.0,
+     "y": 625.0
+    },
+    {
+     "name": "LSW6",
+     "model": "S5700",
+     "x": 1075.0,
+     "y": 590.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 183.0,
+     "y": 773.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 527.0,
+     "y": 777.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 679.0,
+     "y": 779.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 976.0,
+     "y": 779.0
+    },
+    {
+     "name": "PC6",
+     "model": "PC",
+     "x": 1175.0,
+     "y": 778.0
+    },
+    {
+     "name": "Server1",
+     "model": "Server",
+     "x": 397.0,
+     "y": 774.0
+    },
+    {
+     "name": "Server2",
+     "model": "Server",
+     "x": 1051.0,
+     "y": 10.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "Server2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "LSW1",
+     "bi": "GigabitEthernet22/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet22/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "Ethernet0/0/1",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "Ethernet0/0/3",
+     "b": "Server1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet21/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet21/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW4",
+     "ai": "Ethernet0/0/2",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW4",
+     "ai": "Ethernet0/0/3",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "LSW6",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW6",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC6",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR3",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "1.黄色区域使用OSPF100，区域号配置为0，配置路由引入，通往绿色区域的服务器\r\n2.蓝色区域配置浮动静态路由,默认vlan30和vlan40直接走AR3到AR2链路，\r\n当这条链路断开之后，走备用链路AR3--AR5--AR2\r\n3.AR1，AR2，AR3之间使用默认路由实现全网互通\r\n4.终端ip取该网段第1个和第2个ip，网关取最后1个ip。",
+    "vlan 10\r\n192.168.10.0/24",
+    "vlan 20\r\n192.168.20.0/24",
+    "vlan 30\r\n192.168.30.0/24",
+    "172.16.1.0/24",
+    "10.0.0.1/24",
+    "10.0.0.2/24",
+    "20.0.0.2/24",
+    "20.0.0.3/24",
+    "vlan 40\r\n192.168.40.0/24",
+    "30.0.0.2/24",
+    "30.0.0.5/24",
+    "40.0.0.5/24",
+    "40.0.0.3/24",
+    "50.0.0.1/24",
+    "vlan100:50.0.0.2/24",
+    "60.0.0.1/24",
+    "vlan200:60.0.0.2/24",
+    "OSPF100\r\narea 0"
+   ],
+   "no": 106,
+   "title": "第五次作业_404_404"
+  },
+  {
+   "file": "107_作业记录_网络_第五次作业_4040_4040.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 423.0,
+     "y": 323.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 708.0,
+     "y": 127.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR1220",
+     "x": 1075.0,
+     "y": 455.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 1072.0,
+     "y": 278.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S5700",
+     "x": 274.0,
+     "y": 431.0
+    },
+    {
+     "name": "LSW2",
+     "model": "S5700",
+     "x": 574.0,
+     "y": 431.0
+    },
+    {
+     "name": "LSW3",
+     "model": "S3700",
+     "x": 273.0,
+     "y": 635.0
+    },
+    {
+     "name": "LSW4",
+     "model": "S3700",
+     "x": 572.0,
+     "y": 625.0
+    },
+    {
+     "name": "LSW6",
+     "model": "S5700",
+     "x": 1075.0,
+     "y": 590.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 183.0,
+     "y": 773.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 527.0,
+     "y": 777.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 679.0,
+     "y": 779.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 976.0,
+     "y": 779.0
+    },
+    {
+     "name": "PC6",
+     "model": "PC",
+     "x": 1175.0,
+     "y": 778.0
+    },
+    {
+     "name": "Server1",
+     "model": "Server",
+     "x": 397.0,
+     "y": 774.0
+    },
+    {
+     "name": "Server2",
+     "model": "Server",
+     "x": 1051.0,
+     "y": 10.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "Server2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "LSW1",
+     "bi": "GigabitEthernet22/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet22/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "Ethernet0/0/1",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "Ethernet0/0/3",
+     "b": "Server1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet21/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet21/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW4",
+     "ai": "Ethernet0/0/2",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW4",
+     "ai": "Ethernet0/0/3",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "LSW6",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW6",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC6",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR3",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "1.黄色区域使用OSPF100，区域号配置为0，配置路由引入，通往绿色区域的服务器\r\n2.蓝色区域配置浮动静态路由,默认vlan30和vlan40直接走AR3到AR2链路，\r\n当这条链路断开之后，走备用链路AR3--AR5--AR2\r\n3.AR1，AR2，AR3之间使用默认路由实现全网互通\r\n4.终端ip取该网段第1个和第2个ip，网关取最后1个ip。",
+    "vlan 10\r\n192.168.10.0/24",
+    "vlan 20\r\n192.168.20.0/24",
+    "vlan 30\r\n192.168.30.0/24",
+    "172.16.1.0/24",
+    "10.0.0.1/24",
+    "10.0.0.2/24",
+    "20.0.0.2/24",
+    "20.0.0.3/24",
+    "vlan 40\r\n192.168.40.0/24",
+    "30.0.0.2/24",
+    "30.0.0.5/24",
+    "40.0.0.5/24",
+    "40.0.0.3/24",
+    "50.0.0.1/24",
+    "vlan100:50.0.0.2/24",
+    "60.0.0.1/24",
+    "vlan200:60.0.0.2/24",
+    "OSPF100\r\narea 0"
+   ],
+   "no": 107,
+   "title": "第五次作业_4040_4040"
+  },
+  {
+   "file": "108_作业记录_网络_第五次作业_第五次作业.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 423.0,
+     "y": 323.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 708.0,
+     "y": 127.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR1220",
+     "x": 1075.0,
+     "y": 455.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 1072.0,
+     "y": 278.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S5700",
+     "x": 274.0,
+     "y": 431.0
+    },
+    {
+     "name": "LSW2",
+     "model": "S5700",
+     "x": 574.0,
+     "y": 431.0
+    },
+    {
+     "name": "LSW3",
+     "model": "S3700",
+     "x": 273.0,
+     "y": 635.0
+    },
+    {
+     "name": "LSW4",
+     "model": "S3700",
+     "x": 572.0,
+     "y": 625.0
+    },
+    {
+     "name": "LSW6",
+     "model": "S5700",
+     "x": 1075.0,
+     "y": 590.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 183.0,
+     "y": 773.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 527.0,
+     "y": 777.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 679.0,
+     "y": 779.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 976.0,
+     "y": 779.0
+    },
+    {
+     "name": "PC6",
+     "model": "PC",
+     "x": 1175.0,
+     "y": 778.0
+    },
+    {
+     "name": "Server1",
+     "model": "Server",
+     "x": 397.0,
+     "y": 774.0
+    },
+    {
+     "name": "Server2",
+     "model": "Server",
+     "x": 1051.0,
+     "y": 10.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "Server2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "LSW1",
+     "bi": "GigabitEthernet22/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet22/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "Ethernet0/0/1",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "Ethernet0/0/3",
+     "b": "Server1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet21/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet21/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW4",
+     "ai": "Ethernet0/0/2",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW4",
+     "ai": "Ethernet0/0/3",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "LSW6",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW6",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC6",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR3",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "1.黄色区域使用OSPF100，区域号配置为0，配置路由引入，通往绿色区域的服务器\r\n2.蓝色区域配置浮动静态路由,默认vlan30和vlan40直接走AR3到AR2链路，\r\n当这条链路断开之后，走备用链路AR3--AR5--AR2\r\n3.AR1，AR2，AR3之间使用默认路由实现全网互通\r\n4.终端ip取该网段第1个和第2个ip，网关取最后1个ip。",
+    "vlan 10\r\n192.168.10.0/24",
+    "vlan 20\r\n192.168.20.0/24",
+    "vlan 30\r\n192.168.30.0/24",
+    "172.16.1.0/24",
+    "10.0.0.1/24",
+    "10.0.0.2/24",
+    "20.0.0.2/24",
+    "20.0.0.3/24",
+    "vlan 40\r\n192.168.40.0/24",
+    "30.0.0.2/24",
+    "30.0.0.5/24",
+    "40.0.0.5/24",
+    "40.0.0.3/24",
+    "50.0.0.1/24",
+    "vlan100:50.0.0.2/24",
+    "60.0.0.1/24",
+    "vlan200:60.0.0.2/24",
+    "OSPF100\r\narea 0"
+   ],
+   "no": 108,
+   "title": "第五次作业_第五次作业"
+  },
+  {
+   "file": "109_作业记录_网络_第五次作业_静态路由_默认路由_OSPF.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 423.0,
+     "y": 323.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 708.0,
+     "y": 127.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR1220",
+     "x": 1075.0,
+     "y": 455.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 1072.0,
+     "y": 278.0
+    },
+    {
+     "name": "LSW1",
+     "model": "S5700",
+     "x": 274.0,
+     "y": 431.0
+    },
+    {
+     "name": "LSW2",
+     "model": "S5700",
+     "x": 574.0,
+     "y": 431.0
+    },
+    {
+     "name": "LSW3",
+     "model": "S3700",
+     "x": 273.0,
+     "y": 635.0
+    },
+    {
+     "name": "LSW4",
+     "model": "S3700",
+     "x": 572.0,
+     "y": 625.0
+    },
+    {
+     "name": "LSW6",
+     "model": "S5700",
+     "x": 1075.0,
+     "y": 590.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 183.0,
+     "y": 773.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 527.0,
+     "y": 777.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 679.0,
+     "y": 779.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 976.0,
+     "y": 779.0
+    },
+    {
+     "name": "PC6",
+     "model": "PC",
+     "x": 1175.0,
+     "y": 778.0
+    },
+    {
+     "name": "Server1",
+     "model": "Server",
+     "x": 397.0,
+     "y": 774.0
+    },
+    {
+     "name": "Server2",
+     "model": "Server",
+     "x": 1051.0,
+     "y": 10.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "Server2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "LSW1",
+     "bi": "GigabitEthernet22/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet22/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "LSW4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "Ethernet0/0/1",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW3",
+     "ai": "Ethernet0/0/3",
+     "b": "Server1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW1",
+     "ai": "GigabitEthernet21/0/0",
+     "b": "LSW2",
+     "bi": "GigabitEthernet21/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW4",
+     "ai": "Ethernet0/0/2",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW4",
+     "ai": "Ethernet0/0/3",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR3",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "LSW6",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW6",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "LSW6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC6",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR3",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "1.黄色区域使用OSPF100，区域号配置为0，配置路由引入，通往绿色区域的服务器\r\n2.蓝色区域配置浮动静态路由,默认vlan30和vlan40直接走AR3到AR2链路，\r\n当这条链路断开之后，走备用链路AR3--AR5--AR2\r\n3.AR1，AR2，AR3之间使用默认路由实现全网互通\r\n4.终端ip取该网段第1个和第2个ip，网关取最后1个ip。",
+    "vlan 10\r\n192.168.10.0/24",
+    "vlan 20\r\n192.168.20.0/24",
+    "vlan 30\r\n192.168.30.0/24",
+    "172.16.1.0/24",
+    "10.0.0.1/24",
+    "10.0.0.2/24",
+    "20.0.0.2/24",
+    "20.0.0.3/24",
+    "vlan 40\r\n192.168.40.0/24",
+    "30.0.0.2/24",
+    "30.0.0.5/24",
+    "40.0.0.5/24",
+    "40.0.0.3/24",
+    "50.0.0.1/24",
+    "vlan100:50.0.0.2/24",
+    "60.0.0.1/24",
+    "vlan200:60.0.0.2/24",
+    "OSPF100\r\narea 0"
+   ],
+   "no": 109,
+   "title": "第五次作业_静态路由_默认路由_OSPF"
+  },
+  {
+   "file": "110_作业记录_网络_第一次作业_第一章_第一章.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 327.0,
+     "y": 129.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 425.0,
+     "y": 150.0
+    },
+    {
+     "name": "AR4",
+     "model": "AR2220",
+     "x": 294.0,
+     "y": 320.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 450.0,
+     "y": 348.0
+    },
+    {
+     "name": "AR6",
+     "model": "AR2220",
+     "x": 592.0,
+     "y": 370.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 206.0,
+     "y": 508.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 544.0,
+     "y": 531.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR1",
+     "ai": "Ethernet0/0/0",
+     "b": "AR2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "PC3",
+     "ai": "Ethernet0/0/0",
+     "b": "AR4",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR4",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR6",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 110,
+   "title": "第一次作业_第一章_第一章"
+  },
+  {
+   "file": "111_作业记录_网络_第一次作业_学习1_学习1.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 552.0,
+     "y": 223.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 718.0,
+     "y": 255.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 345.0,
+     "y": 386.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 916.0,
+     "y": 459.0
+    }
+   ],
+   "links": [
+    {
+     "a": "PC1",
+     "ai": "Ethernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR2",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [],
+   "no": 111,
+   "title": "第一次作业_学习1_学习1"
+  },
+  {
+   "file": "113_作业记录_网络_第一次作业_静态路由.topo",
+   "devices": [
+    {
+     "name": "AR1",
+     "model": "AR2220",
+     "x": 554.0,
+     "y": 240.0
+    },
+    {
+     "name": "AR2",
+     "model": "AR2220",
+     "x": 356.0,
+     "y": 85.0
+    },
+    {
+     "name": "AR3",
+     "model": "AR2220",
+     "x": 358.0,
+     "y": 379.0
+    },
+    {
+     "name": "AR4",
+     "model": "AR2220",
+     "x": 764.0,
+     "y": 85.0
+    },
+    {
+     "name": "AR5",
+     "model": "AR2220",
+     "x": 759.0,
+     "y": 387.0
+    },
+    {
+     "name": "AR6",
+     "model": "AR2220",
+     "x": 968.0,
+     "y": 239.0
+    },
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 53.0,
+     "y": 22.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 60.0,
+     "y": 181.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 60.0,
+     "y": 332.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 71.0,
+     "y": 492.0
+    },
+    {
+     "name": "Server1",
+     "model": "Server",
+     "x": 1155.0,
+     "y": 92.0
+    },
+    {
+     "name": "Server2",
+     "model": "Server",
+     "x": 1161.0,
+     "y": 377.0
+    }
+   ],
+   "links": [
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "AR1",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR4",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR1",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR4",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR6",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "AR6",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "Server1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR6",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "Server2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR2",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR3",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "AR4",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "AR5",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "财务：192.168.10.1/24",
+    "行政：192.168.20.1/24",
+    "后勤：192.168.30.1/24",
+    "销售：192.168.40.1/24",
+    "10.12.0.0/24",
+    "10.13.0.0/24",
+    "10.14.0.0/30",
+    "10.15.0.0/24",
+    "10.46.0.0/30",
+    "10.56.0.0/30",
+    "财务server200.100.1.1/24",
+    "web：200.100.2.1/24",
+    ".1",
+    ".2",
+    ".1",
+    ".3",
+    ".1",
+    ".1",
+    ".4",
+    ".5",
+    ".5",
+    ".4",
+    ".6",
+    ".6",
+    "10.45.0.0/24",
+    ".4",
+    ".5",
+    "一、基础与内网互通配置：\r\n1.配置 R1-R6 接口 IP，配置 4 台部门 PC 的 IP 及网关（网关地址采用最后一位可用地址）。\r\n2.在 R2 和 R3 上配置去往其他2个部门网段的普通静态路由，下一跳指向 R1。验证财务 PC 能 ping 通后勤 PC。\r\n二、外网访问与配置浮动路由实现流量分流：\r\n1.在 R2 和 R3 上配置默认路由 0.0.0.0/0 指向 R1，使所有部门具备访问外网能力。\r\n2.R1浮动路由配置：\r\n- AR1→AR4→AR6作为主链路；AR1→AR5→AR6作为备份链路\r\n- 配置去往 Server1 (200.100.1.0/24) 的静态路由：主下一跳 R4 (pref 60)，备下一跳 R5 (pref 80)。\r\n- 配置去往 Server2 (200.100.2.0/24) 的静态路由：主下一跳 R5 (pref 60)，备下一跳 R4 (pref 80)。\r\n三、骨干回程与边缘默认路由配置：\r\n1.在 R4 和 R5 上配置去往内网网段192.168.10.0/24、 192.168.20.0/24、 192.168.30.0/24、 192.168.40.0/24的静态路由，指向 R1。\r\n2.在R4上配置去往内网网段192.168.10.0/24、 192.168.20.0/24、 192.168.30.0/24、 192.168.40.0/24的静态路由，\r\n指向R5（配置 AR4 与 AR5 互联链路以构建骨干层冗余。在主链路故障切换时，AR4 可通过该链路将回程流量迂回至 AR5，\r\n解决纯静态路由下的非对称回程黑洞问题，保障端到端双向通信的可靠性)；R5同理。\r\n3.R6 边缘回程配置：配置浮动默认路由，主下一跳 R4 (pref 60)，备下一跳 R5 (pref 80)，确保外网流量能正确返回内网。\r\n四、验证与故障演练：\r\n1.正常分流验证：财务 PC tracert 200.100.1.1 (应走 R1->R4->R6)；后勤 PC tracert 200.100.2.1 (应走 R1->R5->R6)。\r\n2.主链路故障切换：Shutdown R1 的 GE0/0/2。观察 R1 路由表，验证去往 Server1 的路由自动切换至 R5。财务 PC 再次 tracert，验证路径变为 R1->R5->R6。\r\n3.内网隔离验证：在 R1 上删除所有外网路由，验证财务 PC 依然可以 ping 通销售 PC（证明内网静态路由与外网浮动路由互不干扰）。"
+   ],
+   "no": 113,
+   "title": "第一次作业_静态路由"
+  },
+  {
+   "file": "114_作业记录_网络_RSTP+STP.topo",
+   "devices": [
+    {
+     "name": "PC1",
+     "model": "PC",
+     "x": 75.0,
+     "y": 571.0
+    },
+    {
+     "name": "PC2",
+     "model": "PC",
+     "x": 273.0,
+     "y": 573.0
+    },
+    {
+     "name": "PC3",
+     "model": "PC",
+     "x": 473.0,
+     "y": 573.0
+    },
+    {
+     "name": "PC4",
+     "model": "PC",
+     "x": 673.0,
+     "y": 573.0
+    },
+    {
+     "name": "R1",
+     "model": "AR2220",
+     "x": 387.0,
+     "y": 143.0
+    },
+    {
+     "name": "SW1",
+     "model": "S5700",
+     "x": 173.0,
+     "y": 273.0
+    },
+    {
+     "name": "SW2",
+     "model": "S5700",
+     "x": 73.0,
+     "y": 373.0
+    },
+    {
+     "name": "SW3",
+     "model": "S5700",
+     "x": 273.0,
+     "y": 373.0
+    },
+    {
+     "name": "SW4",
+     "model": "S5700",
+     "x": 573.0,
+     "y": 273.0
+    },
+    {
+     "name": "SW5",
+     "model": "S5700",
+     "x": 473.0,
+     "y": 373.0
+    },
+    {
+     "name": "SW6",
+     "model": "S5700",
+     "x": 673.0,
+     "y": 373.0
+    }
+   ],
+   "links": [
+    {
+     "a": "R1",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "SW1",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW2",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "PC1",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW3",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "PC2",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW5",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC3",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW6",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "PC4",
+     "bi": "Ethernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "SW2",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW1",
+     "ai": "GigabitEthernet1/0/0",
+     "b": "SW3",
+     "bi": "GigabitEthernet1/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW2",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "SW3",
+     "bi": "GigabitEthernet2/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW5",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "SW4",
+     "bi": "GigabitEthernet0/0/1",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW4",
+     "ai": "GigabitEthernet2/0/0",
+     "b": "SW6",
+     "bi": "GigabitEthernet2/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "SW5",
+     "ai": "GigabitEthernet0/0/0",
+     "b": "SW6",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    },
+    {
+     "a": "R1",
+     "ai": "GigabitEthernet0/0/1",
+     "b": "SW4",
+     "bi": "GigabitEthernet0/0/0",
+     "kind": "Copper"
+    }
+   ],
+   "notes": [
+    "vlan10",
+    "vlan40",
+    "vlan30",
+    "vlan20",
+    "操作要求：\r\n1、配置相应设备名（字母大写）及接口IP，如没有特别标识，\r\n   网关为所属网段最后一个可用IP。\r\n\r\n2、配置相应vlan；\r\n\r\n3、R1   实施单臂路由:（vlan10,vlan20,vlan30,vlan40）；\r\n\r\n4、采用子网划分，192.168.x+1.0/24，x代表学号后两位\r\n4.1 vlan10需要30台主机\r\n4.2 vlan20需要50台主机\r\n4.3 vlan30需要25台主机\r\n4.4 vlan40需要100台主机\r\n\r\n5、配置RSTP：\r\n5.1、主桥为SW1\r\n\r\n6、配置STP：\r\n6.1、主桥为SW5"
+   ],
+   "no": 114,
+   "title": "RSTP+STP"
+  }
+ ]
+}

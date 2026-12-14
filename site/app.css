@@ -42,7 +42,9 @@
   .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;text-decoration:none}
   .mark{width:24px;height:24px;border-radius:5px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
   .brand small{font-weight:500;color:var(--mute);font-size:12px;letter-spacing:.06em}
-  .nav{display:flex;gap:22px;margin-left:auto;font-size:13.5px;color:var(--sub)}
+  .nav{display:flex;gap:14px;margin-left:auto;font-size:13px;color:var(--sub);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap}
   .nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
   .nav a:hover{color:var(--brand);border-color:var(--brand)}
   .hd-act{display:flex;align-items:center;gap:10px;margin-left:22px}
@@ -1680,6 +1682,17 @@ body[data-view="plat"] .hero{display:grid}
 body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 .nav a.on,.mnav a.on{color:var(--brand);border-bottom-color:var(--brand)}
 .mnav a.on{border-color:var(--brand);background:var(--brand-soft)}
+
+/* ===== 课程单页入口（2026-12-14）：一科一页，主站只留门 ===== */
+.coursenav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:11px}
+.coursenav .cn-t{font-size:11.5px;color:var(--sub);font-family:var(--mono);letter-spacing:.04em}
+.coursenav a.cn-on,.coursenav .cn-off{display:inline-flex;align-items:baseline;gap:7px;text-decoration:none;font-size:13.5px;padding:6px 12px;border-radius:8px;border:1px solid var(--line)}
+.coursenav a.cn-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.coursenav a.cn-on small{font-size:11px;color:#D6EBE2}
+.coursenav .cn-off{color:var(--mute);background:#FBFBF9}
+.coursenav .cn-off small{font-size:10.5px;color:#A8ADB2}
+.coursenav i{font-style:normal;font-size:11.5px;color:var(--mute);line-height:1.6;flex:1 1 240px}
+@media (max-width:600px){.coursenav{padding:11px 12px}.coursenav i{flex-basis:100%}}
 
 /* ===== 记录页：我的做题记录（2026-12-14） ===== */
 .myrec{margin:4px 0 6px}
