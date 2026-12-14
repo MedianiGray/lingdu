@@ -272,7 +272,8 @@ GAPS = {
 }
 
 NAV = [("网络 · 路由与交换", "./net.html", "net"), ("Linux", "./linux.html", "linux"),
-       ("Python", "./python.html", "python"), ("3+1", "./ai31.html", "ai31")]
+       ("Python", "./python.html", "python"), ("3+1", "./ai31.html", "ai31"),
+       ("资料台账", "./ledger.html", "ledger")]
 
 
 def esc(s):
@@ -474,7 +475,7 @@ def build_one(key):
 
   <div class="foot">
     <p>灵度工坊 · __NAME__ 单页｜样式与网络页共用一份 <code>assets/course.css</code>｜数据 <code>data/final.json</code></p>
-    <p><a href="./">回主站</a> · <a href="./net.html">网络</a> · <a href="./linux.html">Linux</a> · <a href="./python.html">Python</a> · <a href="./ai31.html">3+1</a></p>
+    <p><a href="./">回主站</a> · <a href="./net.html">网络</a> · <a href="./linux.html">Linux</a> · <a href="./python.html">Python</a> · <a href="./ai31.html">3+1</a> · <a href="./ledger.html">资料台账</a></p>
   </div>
 </div>
 

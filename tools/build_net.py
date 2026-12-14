@@ -507,6 +507,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <a href="./linux.html">Linux</a>
     <a href="./python.html">Python</a>
     <a href="./ai31.html">3+1</a>
+    <a href="./ledger.html">台账</a>
     <span>网络 · 路由与交换 · 单页</span>
   </div>
 

@@ -21,7 +21,8 @@ BANK_ORDER = [
     ("agent", "3+1 AI Agent", "智能体怎么搭：角色、工具调用、规划、编排"),
 ]
 NAV = [("网络", "./net.html", "net"), ("Linux", "./linux.html", "linux"),
-       ("Python", "./python.html", "python"), ("3+1", "./ai31.html", "ai31")]
+       ("Python", "./python.html", "python"), ("3+1", "./ai31.html", "ai31"),
+       ("资料台账", "./ledger.html", "ledger")]
 TYPE_NAME = {"s": "单选", "m": "多选", "j": "判断", "f": "填空"}
 
 
@@ -238,7 +239,7 @@ def main():
 
   <div class="foot">
     <p>灵度工坊 · 3+1 单页｜样式与网络 / Linux / Python 三页共用 <code>assets/course.css</code>｜数据 <code>data/questions.json</code> + <code>data/explain.json</code></p>
-    <p><a href="./">回主站</a> · <a href="./net.html">网络</a> · <a href="./linux.html">Linux</a> · <a href="./python.html">Python</a> · <a href="./ai31.html">3+1</a></p>
+    <p><a href="./">回主站</a> · <a href="./net.html">网络</a> · <a href="./linux.html">Linux</a> · <a href="./python.html">Python</a> · <a href="./ai31.html">3+1</a> · <a href="./ledger.html">资料台账</a></p>
   </div>
 </div>
 
