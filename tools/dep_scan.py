@@ -69,8 +69,24 @@ def main():
     secs, views, inline, srcs, tpl_ids, mods = scan_template(tpl)
     akeys, afn, abind, aids = scan_js(app)
     vkeys, vfn, vbind, vids = scan_js(vrp)
-    usage = key_usage(app)
-    vusage = key_usage(vrp)
+    # 全部脚本一起扫：五个 .js + 模板里 4 段内联块（重名只有跨文件才看得出来）
+    js_files = ["site/" + f for f in sorted(os.listdir(os.path.join(ROOT, "site")))
+                if f.endswith(".js")]
+    chunks = [(p, read(p)) for p in js_files]
+    for i, body in enumerate(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", tpl, re.S)):
+        chunks.append(("index.template.html#inline%d" % (i + 1), body))
+    fn_all = []
+    fn_locs = defaultdict(list)
+    key_hits = defaultdict(list)
+    for p, body in chunks:
+        names = re.findall(r"\bfunction\s+([A-Za-z0-9_$]+)\s*\(", body)
+        fn_all += names
+        for nm in names:
+            fn_locs[nm].append(p.replace("site/", ""))
+        for j, ln in enumerate(body.split("\n"), 1):
+            for k in re.findall(r"[\"']((?:ld|tikuHub)\.[A-Za-z0-9_.$]+)[\"']", ln):
+                key_hits[k].append("%s:%d" % (p.replace("site/", ""), j))
+    usage, vusage = key_hits, defaultdict(list)
 
     mod_rows = []
     for m in sorted(os.listdir(os.path.join(ROOT, "site", "mods"))):
@@ -84,11 +100,11 @@ def main():
         ids = re.findall(r'\bid="([A-Za-z0-9_-]+)"', body)
         mod_rows.append((mid, sid[0] if sid else "—", title[:40], len(ids), len(body.encode("utf-8")), lines(body)))
 
-    dup = [(k, v) for k, v in Counter(afn).most_common() if v > 1]
+    dup = [(k, v) for k, v in Counter(fn_all).most_common() if v > 1]
     key_rows = []
-    for k in sorted(set(list(akeys) + list(vkeys))):
-        hits = usage.get(k, []) + vusage.get(k, [])
-        where = "app.js" if k in usage else "vrp.js"
+    for k in sorted(set(list(akeys) + list(vkeys) + list(key_hits))):
+        hits = list(key_hits.get(k, []))
+        where = "、".join(sorted(set(h.split(":")[0] for h in hits))) or "—"
         key_rows.append((k, where, hits[:6], len(hits)))
     # 动态键：拼接出来的，扫描看不到字面量，单独列
     dyn = sorted(set(re.findall(r'"(ld\.[a-z0-9]+\.)v\d*"', app)))
@@ -151,14 +167,15 @@ def main():
 
     # 04 同名重复
     tr = "".join('<tr><td><code>%s()</code></td><td style="text-align:right">%d</td>'
-                 '<td>两处实现，改一处忘一处就是「某页闪白」的来源</td></tr>'
-                 % (esc(k), n) for k, n in dup)
+                 '<td>%s</td></tr>'
+                 % (esc(k), n, esc("、".join(sorted(set(fn_locs[k])))))
+                 for k, n in dup)
     body_html.append("""
-  <h2>04 同名函数 <small>包在 IIFE 里所以不报错，但同一件事被写了两遍</small></h2>
+  <h2>04 同名函数 <small>包在各自的 IIFE 里所以不报错，但同一件事被写了两遍以上</small></h2>
   <div class="card"><table class="fix"><thead><tr><th>函数</th>
-  <th style="text-align:right">定义次数</th><th>影响</th></tr></thead><tbody>%s</tbody></table>
-  <div class="tip">扫描口径：<code>function 名字(</code> 在 app.js 里出现几次。
-  只在同一文件内重复，没有全局冲突——问题不是命名，是「同一件事有两个实现」。</div></div>
+  <th style="text-align:right">定义次数</th><th>出现在哪些文件</th></tr></thead><tbody>%s</tbody></table>
+  <div class="tip">扫描口径：<code>function 名字(</code> 在五个 .js 与模板内联块里合计出现几次。
+  没有全局冲突——问题不是命名，是「同一件事有两个实现」，改一处忘一处。</div></div>
 """ % tr)
 
     # 05 影响半径示例：id 绑定

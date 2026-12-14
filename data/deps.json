@@ -33,35 +33,54 @@
   "lines": 6281,
   "keys": [
    [
+    "ld.final.v1",
+    "platform.js",
+    [
+     "platform.js:600"
+    ],
+    1
+   ],
+   [
     "ld.labmode",
     "vrp.js",
     [
-     1647,
-     1673
+     "vrp.js:1647",
+     "vrp.js:1673"
     ],
     2
    ],
    [
     "ld.py.v1",
-    "vrp.js",
+    "platform.js、pylab.js、vrp.js",
     [
-     1610
+     "platform.js:31",
+     "pylab.js:10",
+     "vrp.js:1610"
+    ],
+    3
+   ],
+   [
+    "ld.syl.v1",
+    "platform.js",
+    [
+     "platform.js:766"
     ],
     1
    ],
    [
     "ld.vrp.v2",
-    "vrp.js",
+    "platform.js、vrp.js",
     [
-     11
+     "platform.js:23",
+     "vrp.js:11"
     ],
-    1
+    2
    ],
    [
     "ld.wps2d.v1",
     "app.js",
     [
-     5792
+     "app.js:5792"
     ],
     1
    ],
@@ -69,11 +88,11 @@
     "tikuHub.cloud.v1",
     "app.js",
     [
-     591,
-     3747,
-     3759,
-     3860,
-     3928
+     "app.js:591",
+     "app.js:3747",
+     "app.js:3759",
+     "app.js:3860",
+     "app.js:3928"
     ],
     5
    ],
@@ -81,8 +100,8 @@
     "tikuHub.extra.v1",
     "app.js",
     [
-     1625,
-     1633
+     "app.js:1625",
+     "app.js:1633"
     ],
     2
    ],
@@ -90,23 +109,24 @@
     "tikuHub.hd.v1",
     "app.js",
     [
-     1588
+     "app.js:1588"
     ],
     1
    ],
    [
     "tikuHub.lab.v1",
-    "vrp.js",
+    "platform.js、vrp.js",
     [
-     1593
+     "platform.js:9",
+     "vrp.js:1593"
     ],
-    1
+    2
    ],
    [
     "tikuHub.mock.v1",
     "app.js",
     [
-     4838
+     "app.js:4838"
     ],
     1
    ],
@@ -114,7 +134,7 @@
     "tikuHub.platform.v1",
     "app.js",
     [
-     508
+     "app.js:508"
     ],
     1
    ],
@@ -122,9 +142,9 @@
     "tikuHub.set.v1",
     "app.js",
     [
-     3747,
-     3862,
-     3930
+     "app.js:3747",
+     "app.js:3862",
+     "app.js:3930"
     ],
     3
    ],
@@ -132,7 +152,7 @@
     "tikuHub.set.v2",
     "app.js",
     [
-     34
+     "app.js:34"
     ],
     1
    ],
@@ -140,7 +160,7 @@
     "tikuHub.sync.v1",
     "app.js",
     [
-     3713
+     "app.js:3713"
     ],
     1
    ],
@@ -148,10 +168,10 @@
     "tikuHub.v2",
     "app.js",
     [
-     33,
-     3747,
-     3858,
-     3926
+     "app.js:33",
+     "app.js:3747",
+     "app.js:3858",
+     "app.js:3926"
     ],
     4
    ],
@@ -159,10 +179,10 @@
     "tikuHub.vol.v1",
     "app.js",
     [
-     3471,
-     3747,
-     3859,
-     3927
+     "app.js:3471",
+     "app.js:3747",
+     "app.js:3859",
+     "app.js:3927"
     ],
     4
    ],
@@ -170,10 +190,10 @@
     "tikuHub.volLocal.v1",
     "app.js",
     [
-     3509,
-     3747,
-     3861,
-     3929
+     "app.js:3509",
+     "app.js:3747",
+     "app.js:3861",
+     "app.js:3929"
     ],
     4
    ]
@@ -181,10 +201,42 @@
   "dupes": [
    [
     "esc",
+    3
+   ],
+   [
+    "load",
+    2
+   ],
+   [
+    "pad",
     2
    ],
    [
     "paint",
+    2
+   ],
+   [
+    "fallbackCopy",
+    2
+   ],
+   [
+    "push",
+    2
+   ],
+   [
+    "renderBrief",
+    2
+   ],
+   [
+    "markDone",
+    2
+   ],
+   [
+    "renderList",
+    2
+   ],
+   [
+    "mount",
     2
    ]
   ],
