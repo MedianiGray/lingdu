@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3+1（技术链 / RAG / Agent）单页｜灵度工坊</title>
+<meta name="description" content="3+1 三库 210 题：按 16 个知识点摊开、逐题带解析，抽 20 题自测。">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><path d="M8 22h16M11 16h10M14 10h4" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/></svg>'>
+<link rel="stylesheet" href="./assets/course.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <span class="brand">灵度工坊</span>
+    <a href="./">← 回主站</a>
+    <a href="./#bank">题库</a>
+    <a href="./net.html">网络</a><a href="./linux.html">Linux</a><a href="./python.html">Python</a><a href="./ai31.html" class="on">3+1</a>
+    <span>3+1 · 单页</span>
+  </div>
+
+  <h1>3+1：三个子库 210 题，摊开按知识点看</h1>
+  <p class="lead">这三库在题库里只能一道一道刷。这一页把 210 道题按知识点分组、答案和解析跟着题走，看完再用 20 题自测收一遍。技术链 82、RAG 66、Agent 62，全部有手写解析，不是模板拼句。</p>
+
+  <div class="count">
+    <div class="pill"><b>210</b>道题<i>3 个子库合计</i></div>
+    <div class="pill"><b>3</b>个子库<i>技术链 / RAG / Agent</i></div>
+    <div class="pill"><b>16</b>个知识点<i>矩阵表看分布</i></div>
+    <div class="pill"><b>210</b>条解析<i>逐题，带为什么错</i></div>
+    <div class="pill"><b>20</b>道自测<i>单选 + 判断，选完就判</i></div>
+  </div>
+
+  <h2>01 这批资料是什么 <small>三档分开，别混</small></h2>
+  <div class="card">
+    <table class="fix">
+      <thead><tr><th style="width:96px">档</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td class="ok">可核</td><td>210 道题的题干、选项、答案；每条解析的原文；按题型和知识点的统计数字</td></tr>
+        <tr><td class="bad">我的推论</td><td>知识点怎么排序、先看哪块、自测按 8/6/6 抽——这些是我按题量和考试常见问法定的，不是官方要求</td></tr>
+        <tr><td>待补</td><td>这门课的官方大纲、教材目录、学时分配。题库里只有题，没有课的结构；要按章学，得有大纲</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">题目出处按题库自带标注：华为 ICT 大赛认证题库对应子库。题里的 tier 字段（g / y / r）含义没核实，页面不拿它当难度。</div>
+  </div>
+
+  <h2>02 三库 × 知识点 <small>哪块题多、哪块薄，一眼看出来</small></h2>
+  <div class="card"><table class="fix"><thead><tr><th>知识点</th><th>技术链与实践</th><th>RAG 与 DeepSeek</th><th>AI Agent</th><th style="text-align:center">合计</th></tr></thead><tbody><tr><td>Agent与智能体</td><td style="text-align:center">3</td><td style="text-align:center">·</td><td style="text-align:center">49</td><td style="text-align:center"><b>52</b></td></tr><tr><td>RAG与检索</td><td style="text-align:center">·</td><td style="text-align:center">34</td><td style="text-align:center">1</td><td style="text-align:center"><b>35</b></td></tr><tr><td>基础概念与生态</td><td style="text-align:center">25</td><td style="text-align:center">5</td><td style="text-align:center">3</td><td style="text-align:center"><b>33</b></td></tr><tr><td>大模型技术</td><td style="text-align:center">1</td><td style="text-align:center">19</td><td style="text-align:center">7</td><td style="text-align:center"><b>27</b></td></tr><tr><td>其他杂题</td><td style="text-align:center">9</td><td style="text-align:center">3</td><td style="text-align:center">2</td><td style="text-align:center"><b>14</b></td></tr><tr><td>智算与算力形态</td><td style="text-align:center">10</td><td style="text-align:center">3</td><td style="text-align:center">·</td><td style="text-align:center"><b>13</b></td></tr><tr><td>框架与工具</td><td style="text-align:center">11</td><td style="text-align:center">2</td><td style="text-align:center">·</td><td style="text-align:center"><b>13</b></td></tr><tr><td>芯片与算力</td><td style="text-align:center">6</td><td style="text-align:center">·</td><td style="text-align:center">·</td><td style="text-align:center"><b>6</b></td></tr><tr><td>华为云与生态</td><td style="text-align:center">4</td><td style="text-align:center">·</td><td style="text-align:center">·</td><td style="text-align:center"><b>4</b></td></tr><tr><td>行业场景</td><td style="text-align:center">4</td><td style="text-align:center">·</td><td style="text-align:center">·</td><td style="text-align:center"><b>4</b></td></tr><tr><td>开发流程与部署</td><td style="text-align:center">2</td><td style="text-align:center">·</td><td style="text-align:center">·</td><td style="text-align:center"><b>2</b></td></tr><tr><td>模型压缩与优化</td><td style="text-align:center">2</td><td style="text-align:center">·</td><td style="text-align:center">·</td><td style="text-align:center"><b>2</b></td></tr><tr><td>语音与文本</td><td style="text-align:center">2</td><td style="text-align:center">·</td><td style="text-align:center">·</td><td style="text-align:center"><b>2</b></td></tr><tr><td>张量与计算图</td><td style="text-align:center">1</td><td style="text-align:center">·</td><td style="text-align:center">·</td><td style="text-align:center"><b>1</b></td></tr><tr><td>知识图谱与多模态</td><td style="text-align:center">1</td><td style="text-align:center">·</td><td style="text-align:center">·</td><td style="text-align:center"><b>1</b></td></tr><tr><td>评估与指标</td><td style="text-align:center">1</td><td style="text-align:center">·</td><td style="text-align:center">·</td><td style="text-align:center"><b>1</b></td></tr><tr><td><b>合计</b></td><td style="text-align:center"><b>82</b></td><td style="text-align:center"><b>66</b></td><td style="text-align:center"><b>62</b></td><td style="text-align:center"><b>210</b></td></tr></tbody></table></div>
+
+  <h2>03 逐题解析 <small>210 题；按子库折叠，点开就是题干 + 选项 + 答案 + 解析</small></h2>
+  <div class="prog">
+    <button id="bkOpen">全展开</button>
+    <button id="bkShut">全收起</button>
+  </div>
+  <div class="find"><input id="qs" placeholder="搜题干 / 知识点：RAG、Agent、微调、部署…"></div>
+  
+<details class="bk" data-key="3+1 技术链与实践 Agent与智能体 其他杂题 华为云与生态 基础概念与生态 大模型技术 开发流程与部署 张量与计算图 智算与算力形态 框架与工具 模型压缩与优化 知识图谱与多模态 芯片与算力 行业场景 评估与指标 语音与文本">
+  <summary>
+    <span class="idx">01</span>
+    <span class="tt">3+1 技术链与实践</span>
+    <span class="chbar"><i><b style="width:100%"></b></i><em>82 题</em></span>
+  </summary>
+  <div class="tbody">
+    <p class="hint">从模型、算力到部署的那条链：概念、流程、工具怎么接起来</p>
+    <h3>基础概念与生态 <small>25 题</small></h3>
+<div class="qz answered" data-q="1" data-a="0">
+  <p class="q"><em>02</em>某工程师想要实现一个深度学习算法，可以使用以下哪个框架来实现？ <span class="meta">单选 · 基础概念与生态 · 第 406 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>MindSpore</span></div><div class="opt" data-i="1"><span class="k">B</span><span>MindIE</span></div><div class="opt" data-i="2"><span class="k">C</span><span>GPU</span></div><div class="opt" data-i="3"><span class="k">D</span><span>HCCL</span></div></div>
+  <p class="why"><b>答案 A。</b>MindSpore 是深度学习框架；MindIE 是推理引擎、HCCL 是通信库、GPU 是硬件，都不是「写算法」的框架。可信度：高——产品分类。</p>
+</div>
+<div class="qz answered" data-q="2" data-a="2">
+  <p class="q"><em>03</em>关于AI技术，以下哪项描述是错误的？ <span class="meta">单选 · 基础概念与生态 · 第 410 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>AI模型是从数据中学习，不同类型的任务需要的训练数据也不完全相同</span></div><div class="opt" data-i="1"><span class="k">B</span><span>训练AI模型使用的的数据类别可以是图片、文字或者语言</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>训练AI模型可以不使用数据和Al计算芯片</span></div><div class="opt" data-i="3"><span class="k">D</span><span>AI框架可以提高工程师实现AI模型效率</span></div></div>
+  <p class="why"><b>答案 C。</b>AI 就是「数据＋算力＋算法」三件套，没有数据和计算芯片训不出模型；A、B、D 都成立（不同任务数据不同、数据可为图/文/语音、框架提效率）。可信度：高——AI 三要素。</p>
+</div>
+<div class="qz answered" data-q="3" data-a="1">
+  <p class="q"><em>04</em>在华为银行AI销售系统的全线架构中，以下哪一层可以实现算力底座的资源调度和管理，以及AI模型能力的生产部署，使能算力、数据、算法资源可用？ <span class="meta">单选 · 基础概念与生态 · 第 415 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>底座层</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>平台层</span></div><div class="opt" data-i="2"><span class="k">C</span><span>模型层</span></div><div class="opt" data-i="3"><span class="k">D</span><span>应用层</span></div></div>
+  <p class="why"><b>答案 B。</b>平台层承上启下：向下调度算力、向上把模型能力封装成可部署的服务，让算力/数据/算法「可用」；底座层是硬件与基础设施，模型层是模型本身，应用层是业务系统。可信度：中——原卷答案，按分层职责判。</p>
+</div>
+<div class="qz answered" data-q="4" data-a="3">
+  <p class="q"><em>05</em>某工程师在使用MindSDK构建视频分析AI应用时，可以选择工具中的哪个模块？ <span class="meta">单选 · 基础概念与生态 · 第 418 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>Index SDK</span></div><div class="opt" data-i="1"><span class="k">B</span><span>RAG SDK</span></div><div class="opt" data-i="2"><span class="k">C</span><span>Rec SDK</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>Vision SDK</span></div></div>
+  <p class="why"><b>答案 D。</b>视频分析靠视觉：Vision SDK 提供检测、分类、跟踪等能力；Index SDK 偏检索、RAG SDK 做知识增强、Rec SDK 做推荐。可信度：高——SDK 分工。</p>
+</div>
+<div class="qz answered" data-q="5" data-a="0">
+  <p class="q"><em>06</em>以下哪个选项是 AI模型训练对存储诸多诉求的最终目的？ <span class="meta">单选 · 基础概念与生态 · 第 420 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>提升GPU/NPU利用率</span></div><div class="opt" data-i="1"><span class="k">B</span><span>提升模型准确率</span></div><div class="opt" data-i="2"><span class="k">C</span><span>减少模型训练对设备数量的要求</span></div><div class="opt" data-i="3"><span class="k">D</span><span>减少模型CKPT文件体积</span></div></div>
+  <p class="why"><b>答案 A。</b>存储的一切优化（高带宽、多协议、缓存分层）最终都指向一件事：别让算力卡等数据，把 GPU/NPU 利用率拉满。准确率靠算法与数据，减卡是手段，CKPT 体积只是其中一个细节。可信度：中——原卷答案，逻辑成立。</p>
+</div>
+<div class="qz answered" data-q="6" data-a="3">
+  <p class="q"><em>07</em>根据 AI终端白皮书，以下哪个选项是L4级AI的描述？ <span class="meta">单选 · 基础概念与生态 · 第 422 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>AI 作为工具被调用</span></div><div class="opt" data-i="1"><span class="k">B</span><span>AI执行被分解的任务</span></div><div class="opt" data-i="2"><span class="k">C</span><span>AI自主拆解及分配任务，闭环执行</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>AI 提供达到人类专家水平的定制化服务</span></div></div>
+  <p class="why"><b>答案 D。</b>L4＝专家级：AI 能提供达到人类专家水平的定制化服务；A 是 L1 工具、B 是 L2 执行分解任务、C 是 L3 自主拆解闭环。可信度：高——与 #324 的分级口径一致。</p>
+</div>
+<div class="qz answered" data-q="7" data-a="1">
+  <p class="q"><em>08</em>在华为银行 AI智算系统的全栈架构中，以下哪一层可以实现算力底座的资源调度和管理，以及AI模型能力的生产部署，使能算力、数据、算法资源可用？ <span class="meta">单选 · 基础概念与生态 · 第 424 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>底座层</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>平台层</span></div><div class="opt" data-i="2"><span class="k">C</span><span>模型层</span></div><div class="opt" data-i="3"><span class="k">D</span><span>应用层</span></div></div>
+  <p class="why"><b>答案 B。</b>与 #415 同题：平台层负责算力调度与模型能力的生产部署。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="8" data-a="2">
+  <p class="q"><em>09</em>关于AI技术，以下哪项描述是错误的？ <span class="meta">单选 · 基础概念与生态 · 第 425 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>AI模型是从数据中学习，不同类型的任务需要的训练数据也不完全相同</span></div><div class="opt" data-i="1"><span class="k">B</span><span>训练AI模型使用的数据类别可以是图片、文字或者语音</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>训练AI模型可以不使用数据和AI计算芯片</span></div><div class="opt" data-i="3"><span class="k">D</span><span>AI 框架可以提高工程师实现AI模型的效率</span></div></div>
+  <p class="why"><b>答案 C。</b>与 #410 同题：没有数据和 AI 芯片训不出模型。可信度：高——AI 三要素。</p>
+</div>
+<div class="qz answered" data-q="9" data-a="1">
+  <p class="q"><em>10</em>以下哪一项可以提高工程师编写AI算法的效率？ <span class="meta">单选 · 基础概念与生态 · 第 426 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>AI算力</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>AL框架</span></div><div class="opt" data-i="2"><span class="k">C</span><span>训练数据</span></div><div class="opt" data-i="3"><span class="k">D</span><span>计算机CPU性能</span></div></div>
+  <p class="why"><b>答案 B。</b>AI 框架把算子、自动微分、分布式、模型库都封装好，工程师只写组网与训练逻辑，效率提升最直接；算力、数据、CPU 性能都不改变「写代码」的效率。可信度：高——框架价值。</p>
+</div>
+<div class="qz answered" data-q="10" data-a="0">
+  <p class="q"><em>11</em>随着AI发展，其产业链也越发完善。以下哪些选项属于AI的产业链？（多选） <span class="meta">多选 · 基础概念与生态 · 第 432 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>昇腾服务器</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>MindSpore 框架</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>AI应用</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>生成式模型算法</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>AI 产业链自上而下：芯片与服务器（A）→ 框架（B）→ 算法与模型（D）→ 应用（C），四层齐全。可信度：高——产业链结构。</p>
+</div>
+<div class="qz answered" data-q="11" data-a="0">
+  <p class="q"><em>12</em>以下哪些选项属于ModelZoo一站式模型开发与体验工具？（多选） <span class="meta">多选 · 基础概念与生态 · 第 437 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>昇腾镜像仓库</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>自动迁移工具</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>精度对比工具</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>ModelShow</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>ModelZoo 一站式含昇腾镜像仓库、自动迁移工具、精度对比工具、ModelShow，与 hcia#334 同题同解。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="12" data-a="0">
+  <p class="q"><em>13</em>大模型分布式训练时需要考虑以下哪些问题？（多选） <span class="meta">多选 · 基础概念与生态 · 第 439 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>装得下</span></div><div class="opt" data-i="1"><span class="k">B</span><span>低功耗</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>算得快</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>通信快</span></div></div>
+  <p class="why"><b>答案 ACD。</b>分布式训练三问：装得下（显存/内存切分）、算得快（并行策略与算力）、通信快（互联带宽与集合通信）；低功耗不是训练侧的核心指标。可信度：高——分布式三要素。</p>
+</div>
+<div class="qz answered" data-q="13" data-a="0">
+  <p class="q"><em>14</em>从 A14Science的角度来看，科学是从微观粒子到宏观系统的连续体系，深度学习的方法在微观尺度上可以实现以下哪些功能？（多选） <span class="meta">多选 · 基础概念与生态 · 第 440 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>设计新的药物小分子</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>设计蛋白质大分子</span></div><div class="opt" data-i="2"><span class="k">C</span><span>设计高效的飞行器</span></div><div class="opt" data-i="3"><span class="k">D</span><span>预测全球气象</span></div></div>
+  <p class="why"><b>答案 AB。</b>微观尺度＝分子与生物大分子层面：设计药物小分子（A）、设计蛋白质大分子（B）；飞行器与全球气象是宏观系统尺度。可信度：高——尺度划分。</p>
+</div>
+<div class="qz answered" data-q="14" data-a="0">
+  <p class="q"><em>15</em>AI4Science在以下哪些选项中已经有了实际的应用？（多选） <span class="meta">多选 · 基础概念与生态 · 第 442 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>材料</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>生命科学</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>流体</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>电磁</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>AI4Science 已在材料、生命科学、流体仿真、电磁计算四个方向有实际应用（如分子筛选、蛋白结构预测、CFD 代理模型）。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="15" data-a="0">
+  <p class="q"><em>16</em>AI模型在朝着大多数量、多专家、低位宽精度发展。 <span class="meta">判断 · 基础概念与生态 · 第 445 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>大模型走向「参数多、MoE 多专家、低比特量化」三条并行路线：参数扩容量、专家提稀疏效率、低位宽降成本。可信度：高——行业趋势。</p>
+</div>
+<div class="qz answered" data-q="16" data-a="0">
+  <p class="q"><em>17</em>华为和中科院团队提出的盘古药物分子大模型可以有效提升药物研发效率，推动了AI在制药领域的应用。 <span class="meta">判断 · 基础概念与生态 · 第 455 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>华为与中科院上海药物所等合作的盘古药物分子大模型，用于分子生成与筛选，显著缩短前期研发周期。可信度：中——原卷答案，与公开成果一致。</p>
+</div>
+<div class="qz answered" data-q="17" data-a="0">
+  <p class="q"><em>18</em>通过多协议融合互通，存储设备可以支撑AI模型开发全流程，满足不同阶段使用不同协议的需求。 <span class="meta">判断 · 基础概念与生态 · 第 456 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>训练全流程对存储诉求不同（采集合成用对象/文件、训练读大文件要高带宽、CKPT 要高吞吐），用 NFS/S3/POSIX 多协议互通一套设备全接住，是主流方案。可信度：高——存储架构。</p>
+</div>
+<div class="qz answered" data-q="18" data-a="0">
+  <p class="q"><em>19</em>AscendCL是一套用于在CANN上开发深度神经网络推理应用的C语言AP库，提供模型加载与执行、媒体数据处理、算子加载与执行等APl。 <span class="meta">判断 · 基础概念与生态 · 第 464 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>AscendCL 是 CANN 上的 C 语言 API 库，覆盖模型加载执行、媒体数据处理、算子加载执行、内存与设备管理，是做推理应用的编程接口。可信度：高——官方定义。</p>
+</div>
+<div class="qz answered" data-q="19" data-a="0">
+  <p class="q"><em>20</em>昇腾应用使能组件集，包括昇腾亲和的极致性能应用对接SDK、极简易用的设备纳管明度监控/故障诊断/断点续训等平台对接组件、昇腾推理引擎、昇腾大模型训练加速等工具。 <span class="meta">判断 · 基础概念与生态 · 第 467 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>昇腾应用使能组件集确实包含：极致性能的应用对接 SDK、设备纳管/监控/故障诊断/断点续训的平台对接组件、推理引擎（MindIE）、大模型训练加速工具。可信度：中——原卷答案，与产品划分一致。</p>
+</div>
+<div class="qz answered" data-q="20" data-a="0">
+  <p class="q"><em>21</em>训练大语言模型的关键设备包括（多选） <span class="meta">多选 · 基础概念与生态 · 第 469 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>算力设备</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>网络设备</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>存储设备</span></div></div>
+  <p class="why"><b>答案 ABC。</b>训练大模型的三件套：算力设备（A）、网络设备（B，IB/RoCE 组网）、存储设备（C，喂数据与存 CKPT），缺一不可。可信度：高——基础设施三件套。</p>
+</div>
+<div class="qz answered" data-q="21" data-a="0">
+  <p class="q"><em>22</em>根据AI终端白皮书，以下哪些选项是AI达到L3级以后人类需要做的事情？（多选） <span class="meta">多选 · 基础概念与生态 · 第 471 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>人类授权</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>人类参与</span></div></div>
+  <p class="why"><b>答案 AB。</b>到 L3 级 AI 能自主拆解并闭环执行任务，人的角色收敛为「授权」（A）与「参与」（B）；拆解分配已交给 AI。可信度：中——原卷答案，与 #324 同口径。</p>
+</div>
+<div class="qz answered" data-q="22" data-a="0">
+  <p class="q"><em>23</em>从A4Science的角度来看，科学是从微观粒子到宏观系统的连续体系，深度学习的方法在微观尺度上可以实现以下哪些功能？（多选） <span class="meta">多选 · 基础概念与生态 · 第 474 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>设计新的药物小分子</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>设计蛋白质大分子</span></div></div>
+  <p class="why"><b>答案 AB。</b>与 #440 同题：微观尺度做药物小分子与蛋白质大分子设计。可信度：高——尺度划分。</p>
+</div>
+<div class="qz answered" data-q="23" data-a="1">
+  <p class="q"><em>24</em>进行模型训练时，存储设备主要关注大文件的读写速度。 <span class="meta">判断 · 基础概念与生态 · 第 477 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>训练不只读大文件：海量小样本的随机读、CKPT 的大块顺序写、多卡并发同读，都要求高 IOPS 与低时延，只盯大文件速度会拖垮训练。可信度：高——存储诉求。</p>
+</div>
+<div class="qz answered" data-q="24" data-a="0">
+  <p class="q"><em>25</em>AscendCL(Ascend Computing Language)是一套用于在CANN上开发深度神经网络推理应用的C语言API库，提供模型加载与执行，媒体数据处理，算子加载与执行等API。 <span class="meta">判断 · 基础概念与生态 · 第 478 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #464 同题：AscendCL 是 CANN 上的 C 语言 API 库，覆盖模型加载执行、媒体数据处理、算子加载执行。可信度：高——官方定义。</p>
+</div>
+<div class="qz answered" data-q="25" data-a="0">
+  <p class="q"><em>26</em>AscendCL (Ascend Computing Language)是一套用于在CANN上开发深度神经网络推理应用的C语言API库，提供模型加载与执行、媒体数据处理，算子加载与执行等API。 <span class="meta">判断 · 基础概念与生态 · 第 481 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #464、#478 同题同解：AscendCL 是 CANN 上的 C 语言推理开发 API 库。可信度：高——官方定义。</p>
+</div><h3>框架与工具 <small>11 题</small></h3>
+<div class="qz answered" data-q="26" data-a="3">
+  <p class="q"><em>27</em>以下哪个选项不属于AI开发框架？ <span class="meta">单选 · 框架与工具 · 第 407 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>MindSpore</span></div><div class="opt" data-i="1"><span class="k">B</span><span>PyTorch</span></div><div class="opt" data-i="2"><span class="k">C</span><span>TensorFlow</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>Python</span></div></div>
+  <p class="why"><b>答案 D。</b>Python 是编程语言，不是 AI 开发框架；MindSpore、PyTorch、TensorFlow 才是。可信度：高——概念区分。</p>
+</div>
+<div class="qz answered" data-q="27" data-a="2">
+  <p class="q"><em>28</em>某工程师在使用AI开发框架MindSpore实现深度学习算法时，以下哪个功能不是MindSpore提供的？ <span class="meta">单选 · 框架与工具 · 第 413 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>开发接口</span></div><div class="opt" data-i="1"><span class="k">B</span><span>数据处理</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>集群管理</span></div><div class="opt" data-i="3"><span class="k">D</span><span>调试调优</span></div></div>
+  <p class="why"><b>答案 C。</b>MindSpore 提供开发接口、数据处理（MindData）、调试调优（MindInsight/Profiler）；集群管理归 MindCluster（或平台的集群调度），不是框架本体功能。可信度：中——原卷答案，按「框架 vs 集群套件」划分。</p>
+</div>
+<div class="qz answered" data-q="28" data-a="2">
+  <p class="q"><em>29</em>某工程师在使用 AI开发框架 MindSpore实现深度学习算法时，以下哪个功能不是 MindSpore提供的？ <span class="meta">单选 · 框架与工具 · 第 421 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>开发接口</span></div><div class="opt" data-i="1"><span class="k">B</span><span>数据处理</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>集群管理</span></div><div class="opt" data-i="3"><span class="k">D</span><span>调试调优</span></div></div>
+  <p class="why"><b>答案 C。</b>与 #413 同题：集群管理不是 MindSpore 框架本体提供的功能。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="29" data-a="0">
+  <p class="q"><em>30</em>在MindSpore中，API可以被分为以下哪几个层次？（多选） <span class="meta">多选 · 框架与工具 · 第 435 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>High-Level</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>Medium-Level</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>Low-Level</span></div><div class="opt" data-i="3"><span class="k">D</span><span>Base-Level</span></div></div>
+  <p class="why"><b>答案 ABC。</b>MindSpore 的 API 分 High-Level（nn、训练高层接口）、Medium-Level（算子与自动微分）、Low-Level（底层张量与执行控制）三层；没有单独的 Base-Level。可信度：中——原卷答案，与官方分层一致。</p>
+</div>
+<div class="qz answered" data-q="30" data-a="0">
+  <p class="q"><em>31</em>CANN是华为针对Al 场景推出的异构计算架构，支持多种Al框架，包括MindSpore、PyTorch、TensorFlow等。 <span class="meta">判断 · 框架与工具 · 第 447 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>CANN 是昇腾的异构计算架构，向上对接 MindSpore、PyTorch、TensorFlow 等框架，向下对接昇腾处理器。可信度：高——架构定位。</p>
+</div>
+<div class="qz answered" data-q="31" data-a="1">
+  <p class="q"><em>32</em>同一个AI开发框架无法在不同的平台上使用。 <span class="meta">判断 · 框架与工具 · 第 448 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>框架都强调全场景与可移植：MindSpore 支持端边云、PyTorch 跨 CPU/GPU/NPU，同一套代码换后端即可跑。可信度：高——事实。</p>
+</div>
+<div class="qz answered" data-q="32" data-a="0">
+  <p class="q"><em>33</em>MindSpore可以支持数据并行、模型并行和混合并行训练，具有很强的灵活性。 <span class="meta">判断 · 框架与工具 · 第 457 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>MindSpore 支持数据并行、模型并行、混合并行，还支持自动并行（Auto Parallel），灵活性是它的卖点之一。可信度：高——框架能力。</p>
+</div>
+<div class="qz answered" data-q="33" data-a="1">
+  <p class="q"><em>34</em>MindSpore 框架无法在CPU平台上使用。 <span class="meta">判断 · 框架与工具 · 第 459 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>MindSpore 全场景，CPU 上也能跑（Ascend/GPU/CPU 都支持），只是性能不同。可信度：高——事实。</p>
+</div>
+<div class="qz answered" data-q="34" data-a="1">
+  <p class="q"><em>35</em>同一个AI开发框架无法在不同的平台上使用。 <span class="meta">判断 · 框架与工具 · 第 463 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>与 #448 同题：框架普遍跨平台可移植。可信度：高——事实。</p>
+</div>
+<div class="qz answered" data-q="35" data-a="0">
+  <p class="q"><em>36</em>以下哪些选项属于MindSpore框架的优点？（多选） <span class="meta">多选 · 框架与工具 · 第 475 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>易用</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>高效</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>全场景</span></div></div>
+  <p class="why"><b>答案 ABC。</b>MindSpore 的三个关键词就是易用、高效、全场景：API 友好、图算融合与自动并行提性能、端边云统一。可信度：高——官方定位。</p>
+</div>
+<div class="qz answered" data-q="36" data-a="0">
+  <p class="q"><em>37</em>CANN是华为针对Alt场景推出的异构计算架构，支持多种Al框架，包括MindSpore、Py Torch、TensorFlow等。 <span class="meta">判断 · 框架与工具 · 第 482 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #447 同题：CANN 面向 AI 场景的异构计算架构，支持 MindSpore、PyTorch、TensorFlow 等多种框架。可信度：高——架构定位。</p>
+</div><h3>智算与算力形态 <small>10 题</small></h3>
+<div class="qz answered" data-q="37" data-a="2">
+  <p class="q"><em>38</em>以下哪个选项不是智算设备大内存(显存)的作用？ <span class="meta">单选 · 智算与算力形态 · 第 403 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>减少模型训练时间</span></div><div class="opt" data-i="1"><span class="k">B</span><span>降低模型对算力卡数量的要求</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>提高模型的准确率</span></div><div class="opt" data-i="3"><span class="k">D</span><span>增加模型吞吐量</span></div></div>
+  <p class="why"><b>答案 C。</b>大显存解决的是「装得下、算得快」：减少换入换出与重算（A）、少卡也能放大模型（B）、提高吞吐（D）。它不改变算法与数据质量，因此提不了模型准确率。可信度：高——资源与精度的区别。</p>
+</div>
+<div class="qz answered" data-q="38" data-a="2">
+  <p class="q"><em>39</em>某工程师在Atlas系列硬件上训练模型时，想要优化各个计算节点的通信时长，可以选择CANN的哪个组件？ <span class="meta">单选 · 智算与算力形态 · 第 405 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>GE</span></div><div class="opt" data-i="1"><span class="k">B</span><span>AOL</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>HCCL</span></div><div class="opt" data-i="3"><span class="k">D</span><span>MindIE</span></div></div>
+  <p class="why"><b>答案 C。</b>HCCL 是集合通信库，负责多卡多节点间的 AllReduce/AllGather 等通信，直接决定通信时长；GE 做图优化、AOL 是算子库、MindIE 是推理引擎。可信度：高——组件分工。</p>
+</div>
+<div class="qz answered" data-q="39" data-a="0">
+  <p class="q"><em>40</em>关于智算中心和云数据中心，以下哪个选项说法是错误的？ <span class="meta">单选 · 智算与算力形态 · 第 412 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>智算中心芯片以CPU为主</span></div><div class="opt" data-i="1"><span class="k">B</span><span>智算中心面向AI典型应用场景，如智能制造、智慧农业等</span></div><div class="opt" data-i="2"><span class="k">C</span><span>云数据中心提供混合精度的通用算力</span></div><div class="opt" data-i="3"><span class="k">D</span><span>云数据中心架构统一标准，互联互通互操作方便</span></div></div>
+  <p class="why"><b>答案 A。</b>智算中心以 AI 芯片（NPU/GPU）为主，不是 CPU；B、C、D 都成立（面向智能制造与智慧农业、云中心提供通用算力、架构标准化易互通）。可信度：高——两类中心定位。</p>
+</div>
+<div class="qz answered" data-q="40" data-a="2">
+  <p class="q"><em>41</em>以下哪个选项不是智算设备大内存(显存)的作用？ <span class="meta">单选 · 智算与算力形态 · 第 417 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>减少模型训练时间</span></div><div class="opt" data-i="1"><span class="k">B</span><span>降低模型对算力卡数量的要求</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>提高模型的准确率</span></div><div class="opt" data-i="3"><span class="k">D</span><span>增加模型吞吐量</span></div></div>
+  <p class="why"><b>答案 C。</b>与 #403 同题：大显存解决装得下与吞吐，不改模型精度。可信度：高——资源与精度。</p>
+</div>
+<div class="qz answered" data-q="41" data-a="2">
+  <p class="q"><em>42</em>以下哪个选项是智算的特点？ <span class="meta">单选 · 智算与算力形态 · 第 427 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>高精度</span></div><div class="opt" data-i="1"><span class="k">B</span><span>低功耗</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>大集群</span></div><div class="opt" data-i="3"><span class="k">D</span><span>串行计算</span></div></div>
+  <p class="why"><b>答案 C。</b>智算的形态特征是大集群：成千上万张卡靠高速互联组成一个训练单元；高精度、低功耗不是它的特点，它是并行而非串行。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="42" data-a="0">
+  <p class="q"><em>43</em>关于智算中心和云数据中心，以下哪个选项说法是错误的？ <span class="meta">单选 · 智算与算力形态 · 第 428 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>智算中心芯片以CPU为主</span></div><div class="opt" data-i="1"><span class="k">B</span><span>智算中心面向AI典型应用场景，如智能制造、智慧农业等</span></div><div class="opt" data-i="2"><span class="k">C</span><span>云数据中心提供混合精度的通用算力</span></div><div class="opt" data-i="3"><span class="k">D</span><span>云数据中心架构统一标准，互联互通互操作方便</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #412 同题：智算中心以 AI 芯片为主，不是 CPU 为主。可信度：高——定位差异。</p>
+</div>
+<div class="qz answered" data-q="43" data-a="2">
+  <p class="q"><em>44</em>以下哪些选项是智算芯片面临的挑战？（多选） <span class="meta">多选 · 智算与算力形态 · 第 433 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>高算力</span></div><div class="opt" data-i="1"><span class="k">B</span><span>大带宽</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>高功耗</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>高能效</span></div></div>
+  <p class="why"><b>答案 CD。</b>智算芯片的挑战在「功耗墙」与「能效比」：算力越高越费电（C 高功耗），而每瓦性能必须持续提升（D 高能效）——这两件事才是难点；高算力、大带宽是目标而非挑战。可信度：中——原卷答案，按「挑战＝难点」判。</p>
+</div>
+<div class="qz answered" data-q="44" data-a="0">
+  <p class="q"><em>45</em>以下哪些选项是智算服务器面临的挑战？（多选） <span class="meta">多选 · 智算与算力形态 · 第 434 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>散热</span></div><div class="opt" data-i="1"><span class="k">B</span><span>重量</span></div><div class="opt" data-i="2"><span class="k">C</span><span>体积</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>供电</span></div></div>
+  <p class="why"><b>答案 AD。</b>单机柜功率密度冲到几十千瓦，散热（A）和供电（D）是硬约束；重量、体积不是主要矛盾。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="45" data-a="0">
+  <p class="q"><em>46</em>与CPU相比，NPU中ALU的占比更高。 <span class="meta">判断 · 智算与算力形态 · 第 451 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>NPU 把晶体管预算大量投给乘加阵列，控制与缓存占比很低，所以 ALU/计算单元占比远高于 CPU（CPU 大头在控制与缓存）。可信度：高——架构对比。</p>
+</div>
+<div class="qz answered" data-q="46" data-a="0">
+  <p class="q"><em>47</em>智算芯片适合逻辑简单、计算密集型的高并发任务。 <span class="meta">判断 · 智算与算力形态 · 第 458 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>智算芯片是「少控制、多计算」的架构：逻辑简单、可大规模并行、算力密集，正是神经网络矩阵运算的形态。可信度：高——架构特性。</p>
+</div><h3>其他杂题 <small>9 题</small></h3>
+<div class="qz answered" data-q="47" data-a="1">
+  <p class="q"><em>48</em>关于使用AscendC开发自定义算子的描述，以下哪个选项是错误的？ <span class="meta">单选 · 其他杂题 · 第 404 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>自动并行调度，获得最优执行性能</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>简单易用，遵循Python开发规则</span></div><div class="opt" data-i="2"><span class="k">C</span><span>结构化核函数编程，简化算子开发逻辑</span></div><div class="opt" data-i="3"><span class="k">D</span><span>CPU/NPU学生调试，提升算子调试效率</span></div></div>
+  <p class="why"><b>答案 B。</b>AscendC 是 C/C++ 类语言风格的算子编程（核函数、TPipe/TQue 流水），不遵循 Python 规则；A 自动并行调度、C 结构化核函数、D CPU/NPU 双端调试都成立。可信度：高——官方开发方式。</p>
+</div>
+<div class="qz answered" data-q="48" data-a="3">
+  <p class="q"><em>49</em>以下哪一项是 A14Science在宏观尺度上的应用？ <span class="meta">单选 · 其他杂题 · 第 431 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>设计新的药物小分子</span></div><div class="opt" data-i="1"><span class="k">B</span><span>设计蛋白质大分子</span></div><div class="opt" data-i="2"><span class="k">C</span><span>设计新的材料晶型</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>设计高效的飞行器</span></div></div>
+  <p class="why"><b>答案 D。</b>微观尺度做分子与材料（药物小分子、蛋白质、晶型），宏观尺度做系统级设计——高效飞行器涉及气动、结构、控制多物理场耦合，正是宏观尺度的应用。可信度：中——原卷答案，按尺度划分判。</p>
+</div>
+<div class="qz answered" data-q="49" data-a="0">
+  <p class="q"><em>50</em>以下关于某工程师在使用MindsDK时的操作，描述正确的有哪些选项？（多选） <span class="meta">多选 · 其他杂题 · 第 436 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>通过RAG SDK实现大语言模型知识增强</span></div><div class="opt" data-i="1"><span class="k">B</span><span>通过Index SDK实现搜索推荐应用</span></div><div class="opt" data-i="2"><span class="k">C</span><span>通过Audio SDK实现语音交互应用</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>通过Vision SDK实现图像智能分析</span></div></div>
+  <p class="why"><b>答案 AD。</b>RAG SDK 做大模型知识增强（A）、Vision SDK 做图像智能分析（D）都对；Index SDK 偏索引/检索而非「搜索推荐应用」，Audio SDK 的定位也不在「语音交互应用」这一层，故原卷未选。可信度：存疑——B、C 在字面上讲得通，属 SDK 职责边界争议，考试按 A、D 记。</p>
+</div>
+<div class="qz answered" data-q="50" data-a="0">
+  <p class="q"><em>51</em>AskO3的智能助手中心允许工程师搭建个人专属智能助手。 <span class="meta">判断 · 其他杂题 · 第 444 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>AskO3 的智能助手中心支持工程师按自己的场景搭专属助手（选模型、配知识、定流程），这是它的产品定位。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="51" data-a="0">
+  <p class="q"><em>52</em>人类的知识体系是建立在科学对于宇宙的描述上，其中默知识代表人类只可意会不可言传的知识。 <span class="meta">判断 · 其他杂题 · 第 450 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>默知识（tacit knowledge）指只可意会、难以言传的知识（手感、经验），与可言传的显知识相对，这是知识管理的经典区分。可信度：高——概念定义。</p>
+</div>
+<div class="qz answered" data-q="52" data-a="1">
+  <p class="q"><em>53</em>当朋友发来一个账号信息，需要转账的时候，小艺可以自动完成转账操作。 <span class="meta">判断 · 其他杂题 · 第 453 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>转账是资金操作，必须本人确认、走支付验证；智能助手只做「识别＋提示＋跳转」，不会也不能自动完成转账。可信度：高——安全边界。</p>
+</div>
+<div class="qz answered" data-q="53" data-a="1">
+  <p class="q"><em>54</em>Al计算中如果有流发生延迟，会导致存储和计算资源无法充分利用。 <span class="meta">判断 · 其他杂题 · 第 468 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>按原卷判错：AI 计算里的流（流水线）延迟是常态，靠多级流水与异步掩盖，并不会导致存储与计算资源「无法充分利用」；真正伤害利用率的是数据供给不足与同步等待。可信度：存疑——原卷判错，题干表述含糊，按「错」记即可。</p>
+</div>
+<div class="qz answered" data-q="54" data-a="0">
+  <p class="q"><em>55</em>华为智能无损技术架构包含以下哪些层？（多选） <span class="meta">多选 · 其他杂题 · 第 472 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>流量调度层</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>拥塞控制层</span></div></div>
+  <p class="why"><b>答案 AB。</b>华为智能无损网络的架构核心是流量调度层（全局负载与路径调度）与拥塞控制层（iLossless 算法做无损转发），两层配合实现零丢包低时延。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="55" data-a="0">
+  <p class="q"><em>56</em>小艺支持以下哪些功能？（多选） <span class="meta">多选 · 其他杂题 · 第 473 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>图像识别</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>语音识别</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>自然语言处理</span></div></div>
+  <p class="why"><b>答案 ABC。</b>小艺同时具备图像识别（识屏、识物）、语音识别（听说）、自然语言处理（理解与生成），三项都是它的底层能力。可信度：高——功能范围。</p>
+</div><h3>芯片与算力 <small>6 题</small></h3>
+<div class="qz answered" data-q="56" data-a="1">
+  <p class="q"><em>57</em>以下哪一款是华为自研的AI芯片？ <span class="meta">单选 · 芯片与算力 · 第 402 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>GTX4090</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>昇腾910</span></div><div class="opt" data-i="2"><span class="k">C</span><span>RX9070XT</span></div><div class="opt" data-i="3"><span class="k">D</span><span>H200</span></div></div>
+  <p class="why"><b>答案 B。</b>昇腾 910 是华为自研的 AI 训练芯片（达芬奇架构）；GTX 4090、RX 9070 XT、H200 分别是英伟达、AMD、英伟达的产品。可信度：高——产品归属。</p>
+</div>
+<div class="qz answered" data-q="57" data-a="1">
+  <p class="q"><em>58</em>某工程师在训练模型时，可以通过以下哪个工具管理团队的NPU算力集群？ <span class="meta">单选 · 芯片与算力 · 第 429 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>Mind Edge</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>MindCluster</span></div><div class="opt" data-i="2"><span class="k">C</span><span>MindSpeed</span></div><div class="opt" data-i="3"><span class="k">D</span><span>MindSpore</span></div></div>
+  <p class="why"><b>答案 B。</b>MindCluster 是昇腾的集群管理与调度套件（资源纳管、任务调度、断点续训、故障诊断）；MindSpore 是框架、MindSpeed 是训练加速、Mind Edge 是边缘。可信度：高——组件分工。</p>
+</div>
+<div class="qz answered" data-q="58" data-a="1">
+  <p class="q"><em>59</em>以下哪个选项不属于CANN提供的工具链？ <span class="meta">单选 · 芯片与算力 · 第 430 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>Ascend</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>MindSpore</span></div><div class="opt" data-i="2"><span class="k">C</span><span>GE</span></div><div class="opt" data-i="3"><span class="k">D</span><span>HCCL</span></div></div>
+  <p class="why"><b>答案 B。</b>CANN 的工具链含 AscendCL、GE（图引擎）、HCCL（通信库）、AOL（算子库）、ATC（模型转换）等；MindSpore 是上层 AI 框架，不属于 CANN 工具链。可信度：高——分层归属。</p>
+</div>
+<div class="qz answered" data-q="59" data-a="0">
+  <p class="q"><em>60</em>以下属于CANN功能特性的选项有哪些（多选） <span class="meta">多选 · 芯片与算力 · 第 470 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>推理应用开发</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>算子开发</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>模型训练</span></div></div>
+  <p class="why"><b>答案 ABC。</b>CANN 的能力覆盖推理应用开发（AscendCL）、算子开发（AscendC/TBE）、模型训练（图引擎＋通信库），三项都属其功能特性。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="60" data-a="1">
+  <p class="q"><em>61</em>华为AI基础硬件包含异腾芯片和GPU芯片。 <span class="meta">判断 · 芯片与算力 · 第 476 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>华为 AI 基础硬件是昇腾（Ascend）系列芯片与基于它的 Atlas 产品，另有鲲鹏做通用计算；华为不产 GPU 芯片，「昇腾＋GPU」的说法错。可信度：高——产品事实。</p>
+</div>
+<div class="qz answered" data-q="61" data-a="0">
+  <p class="q"><em>62</em>CANN在异腾算力平台上发挥承上启下的作用，承上是指对接多种AI框架，启下是指对接AI处理器。 <span class="meta">判断 · 芯片与算力 · 第 479 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>承上＝对接 MindSpore/PyTorch/TensorFlow 等框架，启下＝对接昇腾处理器，CANN 就在这中间做编译、算子与运行时。可信度：高——架构定位。</p>
+</div><h3>华为云与生态 <small>4 题</small></h3>
+<div class="qz answered" data-q="62" data-a="0">
+  <p class="q"><em>63</em>当朋友发来一张图片，不知道图片里面是什么物体时，可以使用小艺以下哪个功能？ <span class="meta">单选 · 华为云与生态 · 第 414 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>识屏对话</span></div><div class="opt" data-i="1"><span class="k">B</span><span>自动填表</span></div><div class="opt" data-i="2"><span class="k">C</span><span>AI修图</span></div><div class="opt" data-i="3"><span class="k">D</span><span>小艺通话</span></div></div>
+  <p class="why"><b>答案 A。</b>识屏对话就是「指着屏幕/图片问这是什么」，直接做视觉理解＋多模态问答；自动填表、AI 修图、小艺通话都不做物体识别。可信度：高——功能对应。</p>
+</div>
+<div class="qz answered" data-q="63" data-a="2">
+  <p class="q"><em>64</em>以下不属于华为应用使能套件的是哪个选项？ <span class="meta">单选 · 华为云与生态 · 第 419 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>MindSDK</span></div><div class="opt" data-i="1"><span class="k">B</span><span>ModelZoo</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>CANN</span></div><div class="opt" data-i="3"><span class="k">D</span><span>MindIE</span></div></div>
+  <p class="why"><b>答案 C。</b>应用使能套件是「让应用好落地」的那一层：MindSDK、ModelZoo、MindIE；CANN 是底层的异构计算架构（算子/编译器/运行时），不属于应用使能。可信度：高——分层归属。</p>
+</div>
+<div class="qz answered" data-q="64" data-a="0">
+  <p class="q"><em>65</em>华为AI在以下哪些金融场景中为用户提供了更加个性化和智能化的金融服务？（多选） <span class="meta">多选 · 华为云与生态 · 第 441 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>营销获客</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>风险合规</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>运营服务</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>金融核心业务</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>华为 AI 在金融覆盖营销获客、风险合规、运营服务、核心业务四段，四项都已有落地。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="65" data-a="0">
+  <p class="q"><em>66</em>通过小艺的AI修图功能，可以消除照片中不希望出现的内容。 <span class="meta">判断 · 华为云与生态 · 第 449 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>小艺 AI 修图的消除能力就是「擦掉不想要的内容并用周围像素补全」，即图像修复/内容感知填充。可信度：高——功能对应。</p>
+</div><h3>行业场景 <small>4 题</small></h3>
+<div class="qz answered" data-q="66" data-a="2">
+  <p class="q"><em>67</em>AI助力金融实现智慧运营，以下哪一项不属于智慧运营的能力？ <span class="meta">单选 · 行业场景 · 第 409 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>OCR智能识别</span></div><div class="opt" data-i="1"><span class="k">B</span><span>智能客服助手</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>基于财务信息和历史行为信息的信用评分</span></div><div class="opt" data-i="3"><span class="k">D</span><span>文档助手</span></div></div>
+  <p class="why"><b>答案 C。</b>智慧运营管的是「业务流程智能化」：OCR 识别单据（A）、智能客服（B）、文档助手（D）。信用评分（C）属风控/信贷决策，不在运营范畴。可信度：中——原卷答案，按场景分层判。</p>
+</div>
+<div class="qz answered" data-q="67" data-a="2">
+  <p class="q"><em>68</em>AI助力金融实现智慧运营，以下哪一项不属于智慧运营的能力？ <span class="meta">单选 · 行业场景 · 第 423 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>OCR智能识别</span></div><div class="opt" data-i="1"><span class="k">B</span><span>智能客服助手</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>基于财务信息和历史行为信息的信用评分</span></div><div class="opt" data-i="3"><span class="k">D</span><span>文档助手</span></div></div>
+  <p class="why"><b>答案 C。</b>与 #409 同题：信用评分属风控决策，不是运营能力。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="68" data-a="0">
+  <p class="q"><em>69</em>华为AI 已助力金融行业实现内容生成，其中内容生成有智能摘要和报告写作两类模式，可以提升各类文档、报告撰写效率及质量。 <span class="meta">判断 · 行业场景 · 第 461 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>金融内容生成两大模式：智能摘要（把长文档压成要点）与报告写作（按模板生成研报、尽调），都用大模型提效。可信度：高——场景事实。</p>
+</div>
+<div class="qz answered" data-q="69" data-a="0">
+  <p class="q"><em>70</em>未来AI在农业中可以对作物生长数据进行精准分析，让种植庄稼不再只靠以往的农业经验。 <span class="meta">判断 · 行业场景 · 第 466 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>AI 农业把气象、土壤、长势、产量数据一起建模，给出灌溉、施肥、采收建议，让种植从「凭经验」转向「凭数据」。可信度：高——应用逻辑。</p>
+</div><h3>Agent与智能体 <small>3 题</small></h3>
+<div class="qz answered" data-q="70" data-a="0">
+  <p class="q"><em>71</em>实现具身智能需要以下哪些因素？（多选） <span class="meta">多选 · Agent与智能体 · 第 443 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>智能的本体</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>本体可以和环境交互</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>本体具有学习能力</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>本体可以在环境中学习并成长</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>具身智能四要素：有物理本体（A）、能与环境交互（B）、具备学习能力（C）、能在环境中持续学习成长（D）。可信度：高——定义。</p>
+</div>
+<div class="qz answered" data-q="71" data-a="0">
+  <p class="q"><em>72</em>根据人类语音指令可以自动抓取物品的机器人是一个具身智能的智能体，它可以识别人类语音并理解意图，最终在环境中实现指令。 <span class="meta">判断 · Agent与智能体 · 第 454 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>听懂语音指令→理解意图→在物理环境中执行抓取，正是具身智能体「感知—决策—行动」闭环的典型例子。可信度：高——定义匹配。</p>
+</div>
+<div class="qz answered" data-q="72" data-a="0">
+  <p class="q"><em>73</em>华为AI在未来将在多个领域中持续探索其应用，包括但不限于农业、城市规划、出行等领域。 <span class="meta">判断 · Agent与智能体 · 第 462 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>华为 AI 的落地行业持续扩展，农业、城市规划、出行都在其中。可信度：中——原卷答案。</p>
+</div><h3>开发流程与部署 <small>2 题</small></h3>
+<div class="qz answered" data-q="73" data-a="0">
+  <p class="q"><em>74</em>某工程师想要部署一个大语言模型的应用，可以通过以下哪个选项获取模型？ <span class="meta">单选 · 开发流程与部署 · 第 408 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>ModelZoo</span></div><div class="opt" data-i="1"><span class="k">B</span><span>MindSDK</span></div><div class="opt" data-i="2"><span class="k">C</span><span>MindSpeed-LLM</span></div><div class="opt" data-i="3"><span class="k">D</span><span>ModelArts</span></div></div>
+  <p class="why"><b>答案 A。</b>ModelZoo 是模型仓库，直接下模型或拿参考实现；MindSDK 是行业应用套件、MindSpeed-LLM 是训练加速套件、ModelArts 是开发平台，都不是「取模型」的入口。可信度：高——组件定位。</p>
+</div>
+<div class="qz answered" data-q="74" data-a="1">
+  <p class="q"><em>75</em>在项目交付后的运维阶段，AskO3如何帮助客户理解现场复杂的故障日志？ <span class="meta">单选 · 开发流程与部署 · 第 416 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>通过电话支持</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>通过多模态图文问答</span></div><div class="opt" data-i="2"><span class="k">C</span><span>通过在线论坛</span></div><div class="opt" data-i="3"><span class="k">D</span><span>通过邮件咨询</span></div></div>
+  <p class="why"><b>答案 B。</b>故障日志往往图、文、表混杂，多模态图文问答能把日志片段连同截图一起喂给模型，边问边定位；电话/论坛/邮件都不是 AI 能力。可信度：高——能力匹配。</p>
+</div><h3>模型压缩与优化 <small>2 题</small></h3>
+<div class="qz answered" data-q="75" data-a="0">
+  <p class="q"><em>76</em>MindIE是昇腾针对 AI全场景业务的推理加速套件。 <span class="meta">判断 · 模型压缩与优化 · 第 452 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>MindIE 是昇腾的推理加速套件，含推理引擎、服务化、调度与算子优化，面向全场景推理部署。可信度：高——产品定义。</p>
+</div>
+<div class="qz answered" data-q="76" data-a="0">
+  <p class="q"><em>77</em>MindIE是昇腾针对AI全场景业务的推理加速套件。 <span class="meta">判断 · 模型压缩与优化 · 第 465 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #452 同题：MindIE 是昇腾全场景推理加速套件。可信度：高——产品定义。</p>
+</div><h3>语音与文本 <small>2 题</small></h3>
+<div class="qz answered" data-q="77" data-a="1">
+  <p class="q"><em>78</em>AskO3-X语音助手基于以下哪种技术实现全双工的通信？ <span class="meta">单选 · 语音与文本 · 第 401 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>5G通信技术</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>Al语音架构</span></div><div class="opt" data-i="2"><span class="k">C</span><span>云计算技术</span></div><div class="opt" data-i="3"><span class="k">D</span><span>物联网技术</span></div></div>
+  <p class="why"><b>答案 B。</b>全双工＝边说边听、随时打断，靠的是 AI 语音架构里的 VAD（语音活动检测）＋流式识别＋流式合成这套链路，不是通信制式（5G）、算力来源（云）或组网（物联网）。可信度：高——技术归属。</p>
+</div>
+<div class="qz answered" data-q="78" data-a="1">
+  <p class="q"><em>79</em>AskO3-X语音助手基于以下哪种技术实现全双工的通信？ <span class="meta">单选 · 语音与文本 · 第 411 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>5G通信技术</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>Al语音架构</span></div><div class="opt" data-i="2"><span class="k">C</span><span>云计算技术</span></div><div class="opt" data-i="3"><span class="k">D</span><span>物联网技术</span></div></div>
+  <p class="why"><b>答案 B。</b>与 #401 同题：全双工靠 AI 语音架构（VAD＋流式识别＋流式合成）实现边说边听。可信度：高——技术归属。</p>
+</div><h3>大模型技术 <small>1 题</small></h3>
+<div class="qz answered" data-q="79" data-a="0">
+  <p class="q"><em>80</em>AskO3接入DeepSeek-R1后，产生以下哪些优化？（多选） <span class="meta">多选 · 大模型技术 · 第 438 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>增强深度推理能力</span></div><div class="opt" data-i="1"><span class="k">B</span><span>完全替代人工决策</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>支持多Agent复杂问题推演</span></div><div class="opt" data-i="3"><span class="k">D</span><span>仅用于文本搜索</span></div></div>
+  <p class="why"><b>答案 AC。</b>接 R1 带来的是深度推理增强（A）与多 Agent 复杂问题推演（C）；说「完全替代人工决策」（B）、「仅用于文本搜索」（D）都过头了。可信度：中——原卷答案。</p>
+</div><h3>张量与计算图 <small>1 题</small></h3>
+<div class="qz answered" data-q="80" data-a="0">
+  <p class="q"><em>81</em>在传统产业如制药、材料、台种、航空航天新产品的研发往往需要五到十年的研发周期,A4Science通过对哈默知识的学习和建模，可以在传统产业的设计阶段发挥巨大的价值，不仅可以加速新产品的研发，还可以提升产品设计的成功率，极大的提高生产力。 <span class="meta">判断 · 张量与计算图 · 第 460 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>传统制药、材料、种业、航空的新品研发周期常在五到十年，AI4Science 用对默知识（经验规律）的建模在设计阶段就能筛掉大量无效方案，加速并提高成功率。可信度：中——原卷答案；题干「哈默知识」是「默知识」的录入错字，不影响判断。</p>
+</div><h3>知识图谱与多模态 <small>1 题</small></h3>
+<div class="qz answered" data-q="81" data-a="0">
+  <p class="q"><em>82</em>具身智能的核心是智能，生成式模型等A技术的最新进展，实现了文本、视觉、语言等多种慨念信息的理解和转换，将这些A技术嵌入到物理实体机上，可以显著提升机器人多环境的感知、交互和任务执行能力。 <span class="meta">判断 · 知识图谱与多模态 · 第 480 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>具身智能的核心是「智能」：多模态大模型把文本、视觉、语音的理解与转换能力装进物理本体，机器人于是能感知环境、理解指令、执行任务。可信度：高——定义。</p>
+</div><h3>评估与指标 <small>1 题</small></h3>
+<div class="qz answered" data-q="82" data-a="0">
+  <p class="q"><em>83</em>RoCE协议使用了RDMA技术。 <span class="meta">判断 · 评估与指标 · 第 446 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>RoCE＝RDMA over Converged Ethernet，本质是把 RDMA 的内存直接访问能力搬到以太网上，从而在通用以太网里拿到低时延高带宽。可信度：高——协议定义。</p>
+</div>
+  </div>
+</details>
+<details class="bk" data-key="3+1 RAG 与 DeepSeek RAG与检索 其他杂题 基础概念与生态 大模型技术 智算与算力形态 框架与工具">
+  <summary>
+    <span class="idx">02</span>
+    <span class="tt">3+1 RAG 与 DeepSeek</span>
+    <span class="chbar"><i><b style="width:100%"></b></i><em>66 题</em></span>
+  </summary>
+  <div class="tbody">
+    <p class="hint">检索增强怎么落地：库、切分、检索、生成、部署一条线</p>
+    <h3>RAG与检索 <small>34 题</small></h3>
+<div class="qz answered" data-q="1" data-a="2">
+  <p class="q"><em>02</em>关于RAG技术在课程资源查询中的作用，以下哪一项是正确的？ <span class="meta">单选 · RAG与检索 · 第 335 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>RAG技术只能检索到通用的课程资源</span></div><div class="opt" data-i="1"><span class="k">B</span><span>RAG技术不能标注答案来源</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>RAG技术可精准提取课程特色内容并关联相关案例</span></div><div class="opt" data-i="3"><span class="k">D</span><span>使用RAG技术无法关联课程大纲与实验手册内容</span></div></div>
+  <p class="why"><b>答案 C。</b>RAG 的价值就在「把课程库里真实的特色内容检索出来再交给模型」：它既能精准取到课程特色内容，还能关联到相关案例，这也是课程资源查询要用它的原因。A 说只能检索通用资源、B 说不能标注来源（RAG 恰恰能给出处）、D 说无法关联大纲与实验手册，都反了。可信度：高——与 RAG 定义一致。</p>
+</div>
+<div class="qz answered" data-q="2" data-a="1">
+  <p class="q"><em>03</em>RAG在处理长文本时，通常会使用以下哪一种做法？ <span class="meta">单选 · RAG与检索 · 第 336 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>仅提取长文本标题</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>分割成长度合适的文本块</span></div><div class="opt" data-i="2"><span class="k">C</span><span>忽略长文本内容</span></div><div class="opt" data-i="3"><span class="k">D</span><span>直接输入整个长文本</span></div></div>
+  <p class="why"><b>答案 B。</b>长文本必须切块：受上下文窗口限制，且切块后每块语义集中、嵌入向量更准、检索粒度更细。A 只取标题信息太少、C 忽略内容等于不做、D 整篇塞进去会超窗且检索精度骤降。可信度：高——RAG 标准做法。</p>
+</div>
+<div class="qz answered" data-q="3" data-a="0">
+  <p class="q"><em>04</em>以下哪个选项是数据质量对RAG系统的影响？ <span class="meta">单选 · RAG与检索 · 第 343 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>影响答案的准确性和可靠性</span></div><div class="opt" data-i="1"><span class="k">B</span><span>不影响系统性能</span></div><div class="opt" data-i="2"><span class="k">C</span><span>只影响检索速度</span></div><div class="opt" data-i="3"><span class="k">D</span><span>仅影响用户体验</span></div></div>
+  <p class="why"><b>答案 A。</b>RAG 的答案质量上限由检索到的资料决定：数据脏、过期、切块乱，检索就会取错片段，答案随之失真。说不影响性能（B）、只影响速度（C）、仅影响体验（D）都低估了数据质量的作用。可信度：高——garbage in garbage out。</p>
+</div>
+<div class="qz answered" data-q="4" data-a="3">
+  <p class="q"><em>05</em>以下哪个选项有助于提高RAG系统的检索准确率？ <span class="meta">单选 · RAG与检索 · 第 344 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>增加服务器内存</span></div><div class="opt" data-i="1"><span class="k">B</span><span>扩大用户群体</span></div><div class="opt" data-i="2"><span class="k">C</span><span>更换生成模型</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>优化向量化算法和检索策略</span></div></div>
+  <p class="why"><b>答案 D。</b>检索准不准取决于「向量化质量＋检索策略」：换更好的嵌入模型、调 top-k、加混合检索与重排，都是直接命中检索环节。加内存（A）、扩用户（B）、换生成模型（C）都改不了检索结果。可信度：高——RAG 优化层次。</p>
+</div>
+<div class="qz answered" data-q="5" data-a="1">
+  <p class="q"><em>06</em>在RAG的核心流程中，以下哪项操作不包括索引阶段？ <span class="meta">单选 · RAG与检索 · 第 345 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>将文档进行智能分块</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>对领域知识库进行数据预处理</span></div><div class="opt" data-i="2"><span class="k">C</span><span>使用嵌入模型将文本块转化为向量表示</span></div><div class="opt" data-i="3"><span class="k">D</span><span>对文档进行格式清洗和结构化预处理</span></div></div>
+  <p class="why"><b>答案 B。</b>按本卷口径，索引阶段做的是分块（A）→ 向量化（C）→ 入库，格式清洗与结构化预处理（D）也算索引前的加工；「对领域知识库进行数据预处理」被划在更前一步的数据准备。可信度：存疑——本题与 hcia#325（同问、答案选「格式清洗」）口径相反，属原卷命题歧义，按本卷记 B，遇同类题先看选项差异。</p>
+</div>
+<div class="qz answered" data-q="6" data-a="2">
+  <p class="q"><em>07</em>RAG系统相比传统问答系统，以下哪一项属于其优势？ <span class="meta">单选 · RAG与检索 · 第 348 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>不需要训练</span></div><div class="opt" data-i="1"><span class="k">B</span><span>完全不会出错</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>准确率更高</span></div><div class="opt" data-i="3"><span class="k">D</span><span>部署成本更低</span></div></div>
+  <p class="why"><b>答案 C。</b>RAG 把外部权威资料接进来，答案有据可依，准确率显著高于纯参数记忆的问答系统。A「不需要训练」不严谨（检索器/嵌入模型仍要调），B「完全不会出错」绝对化，D 反而要额外维护向量库与检索服务。可信度：中——原卷答案；A 的表述在「不微调主模型」意义上也成立，属命题不严谨。</p>
+</div>
+<div class="qz answered" data-q="7" data-a="3">
+  <p class="q"><em>08</em>在构建RAG流程中，以下哪一项是对输入问题进行处理后的下一步？ <span class="meta">单选 · RAG与检索 · 第 355 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>直接生成答案</span></div><div class="opt" data-i="1"><span class="k">B</span><span>评估答案质量</span></div><div class="opt" data-i="2"><span class="k">C</span><span>微调语言模型</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>检索相关文档</span></div></div>
+  <p class="why"><b>答案 D。</b>RAG 主链路：输入问题 → 向量化 → 检索相关文档 → 拼 Prompt → 生成 → （可选）评估。问「处理完问题后的下一步」，就是检索。可信度：高——流程顺序。</p>
+</div>
+<div class="qz answered" data-q="8" data-a="1">
+  <p class="q"><em>09</em>以下哪些选项属于RAG技术的实验原理？（多选） <span class="meta">多选 · RAG与检索 · 第 359 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>仅依赖大语言模型预训练知识</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>大语言模型基于检索到的上下文信息生成回答</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>将用户查询与本地文档内容进行向量化匹配</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>通过相似度计算检索相关文本片段。</span></div></div>
+  <p class="why"><b>答案 BCD。</b>RAG 原理三步：查询与本地文档都向量化（C）→ 相似度计算取片段（D）→ 把片段塞进上下文让模型据此作答（B）。A 说只靠预训练知识，那正是 RAG 要解决的问题。可信度：高——RAG 原理。</p>
+</div>
+<div class="qz answered" data-q="9" data-a="0">
+  <p class="q"><em>10</em>在构建RAG应用的Prompt模板设计中，以下哪些措施可以减少幻觉风险？（多选） <span class="meta">多选 · RAG与检索 · 第 365 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>动态插入检索到的相关文档片段</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>直接使用用户提问的问题</span></div><div class="opt" data-i="2"><span class="k">C</span><span>使用随机生成的Prompt</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>明确系统指令，要求模型仅基于提供的资料回答</span></div></div>
+  <p class="why"><b>答案 ABD。</b>降幻觉靠三件事：把检索到的片段动态插进 Prompt（A）、明确要求「只依据给定资料回答」（D）、以用户原问题为锚（B）。随机生成 Prompt（C）只会引入噪声。可信度：中——原卷答案；B 单用作用有限，需与 A、D 配合。</p>
+</div>
+<div class="qz answered" data-q="10" data-a="0">
+  <p class="q"><em>11</em>RAG技术适用于以下哪些场景？（多选） <span class="meta">多选 · RAG与检索 · 第 366 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>学术文献问答</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>智能客服</span></div><div class="opt" data-i="2"><span class="k">C</span><span>股票实时交易决策</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>企业培训知识问答</span></div></div>
+  <p class="why"><b>答案 ABD。</b>RAG 适合「有权威资料可查」的场景：文献问答、智能客服、企业培训。C 股票实时交易决策不行——既要毫秒级实时数据又要强因果判断，检索改写解决不了，风险也不可控。可信度：高——RAG 适用边界。</p>
+</div>
+<div class="qz answered" data-q="11" data-a="0">
+  <p class="q"><em>12</em>以下哪些选项是RAG技术的优势？（多选） <span class="meta">多选 · RAG与检索 · 第 367 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>可灵活更新知识</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>减少大语言模型幻觉问题</span></div><div class="opt" data-i="2"><span class="k">C</span><span>不需要大语言模型</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>能利用最新知识进行回答</span></div></div>
+  <p class="why"><b>答案 ABD。</b>RAG 的优势：知识可灵活更新（A，改库即可）、减少幻觉（B）、能答最新知识（D）；它仍要靠大模型生成，C 说不需要模型是错的。可信度：高——RAG 价值。</p>
+</div>
+<div class="qz answered" data-q="12" data-a="0">
+  <p class="q"><em>13</em>在RAG实验中，以下哪些选项是评估基于RAG的问答系统的指标？（多选） <span class="meta">多选 · RAG与检索 · 第 368 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>准确性</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>响应速度</span></div><div class="opt" data-i="2"><span class="k">C</span><span>召回率</span></div><div class="opt" data-i="3"><span class="k">D</span><span>模型大小</span></div></div>
+  <p class="why"><b>答案 AB。</b>按本卷口径，评问答系统看答案准确性（A）与响应速度（B）。可信度：存疑——召回率（C）本是检索环节的核心指标，本题未选；实际评估应把召回率/命中率一并纳入。备考按 A、B 记，做实验时别只看这两个。</p>
+</div>
+<div class="qz answered" data-q="13" data-a="0">
+  <p class="q"><em>14</em>在向量数据库部署中，以下哪些选项属于ChromaDB的特点？（多选） <span class="meta">多选 · RAG与检索 · 第 370 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>易于部署</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>轻量级</span></div><div class="opt" data-i="2"><span class="k">C</span><span>适用于大规模数据存储</span></div><div class="opt" data-i="3"><span class="k">D</span><span>高性能</span></div></div>
+  <p class="why"><b>答案 AB。</b>ChromaDB 定位是轻量、嵌入式、开箱即用（A、B），适合原型与中小规模；大规模高性能是 Milvus 那类分布式向量库的场，C、D 不是它的特点。可信度：高——组件定位。</p>
+</div>
+<div class="qz answered" data-q="14" data-a="0">
+  <p class="q"><em>15</em>以下哪些选项属于提高RAG系统检索效果的方法？（多选） <span class="meta">多选 · RAG与检索 · 第 375 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>优化向量化算法</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>改进检索策略</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>增加数据量并保证质量</span></div><div class="opt" data-i="3"><span class="k">D</span><span>更换服务器硬件</span></div></div>
+  <p class="why"><b>答案 ABC。</b>提检索效果：优化向量化（A）、改进检索策略如混合检索与重排（B）、增数据并保质（C）。换硬件（D）只影响速度和容量，不改检索质量。可信度：高——优化层次。</p>
+</div>
+<div class="qz answered" data-q="15" data-a="1">
+  <p class="q"><em>16</em>在企业知识库问答中，RAG不支持自然语言检索。 <span class="meta">判断 · RAG与检索 · 第 376 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>企业知识库问答正是 RAG 的主场，用户用自然语言提问、系统检索内部文档作答，这就是自然语言检索。可信度：高——RAG 定义。</p>
+</div>
+<div class="qz answered" data-q="16" data-a="1">
+  <p class="q"><em>17</em>RAG技术不能解决LLM的知识时效性问题。 <span class="meta">判断 · RAG与检索 · 第 377 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>知识时效性恰恰是 RAG 要解决的核心问题之一：知识过期就更新向量库，不必重训模型。可信度：高——RAG 价值。</p>
+</div>
+<div class="qz answered" data-q="17" data-a="1">
+  <p class="q"><em>18</em>在构建基于RAG的问答系统时，不需要进行环境配置。 <span class="meta">判断 · RAG与检索 · 第 378 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>环境配置是必做前置：装 Python 依赖、配向量库、填模型 API key，缺一步就跑不通。可信度：高——工程常识。</p>
+</div>
+<div class="qz answered" data-q="18" data-a="1">
+  <p class="q"><em>19</em>在实验中，评估基于RAG的问答系统时，响应速度不是关键指标。 <span class="meta">判断 · RAG与检索 · 第 379 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>响应速度是问答系统的关键指标之一——检索慢、生成慢，用户直接不用，所以要在评估里量它。可信度：高——体验指标。</p>
+</div>
+<div class="qz answered" data-q="19" data-a="1">
+  <p class="q"><em>20</em>在RAG实验中，大模型初始化时的temperature参数不影响生成回答。 <span class="meta">判断 · RAG与检索 · 第 380 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>temperature 直接决定采样分布，调高答案发散、调低答案稳定，对回答内容影响很大。可信度：高——采样机制。</p>
+</div>
+<div class="qz answered" data-q="20" data-a="1">
+  <p class="q"><em>21</em>在RAG架构中，加载PDF后不需要分割文本。 <span class="meta">判断 · RAG与检索 · 第 382 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>PDF 加载后必须切块：整篇超上下文窗口、语义混杂，不切分既塞不进也检不准。可信度：高——RAG 流程。</p>
+</div>
+<div class="qz answered" data-q="21" data-a="1">
+  <p class="q"><em>22</em>RAG的检索器不支持使用FAISS等向量检索技术。 <span class="meta">判断 · RAG与检索 · 第 383 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>FAISS 是最常用的向量检索库之一，LangChain 的检索器原生支持它（还有 Chroma、Milvus 等）。可信度：高——工具事实。</p>
+</div>
+<div class="qz answered" data-q="22" data-a="1">
+  <p class="q"><em>23</em>RAG技术只能使用文本数据进行检索增强，无法处理图像、音频等非结构化数据。 <span class="meta">判断 · RAG与检索 · 第 385 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>多模态 RAG 已很成熟：图像用视觉嵌入（CLIP 类）、音频用语音嵌入或先转文本，都能进检索链路。可信度：高——多模态检索。</p>
+</div>
+<div class="qz answered" data-q="23" data-a="1">
+  <p class="q"><em>24</em>在RAG系统中，检索模块只能使用基于关键词的检索方式。 <span class="meta">判断 · RAG与检索 · 第 386 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>检索方式有稠密向量检索、稀疏关键词检索（BM25）、混合检索，还能加重排，绝不只关键词一种。可信度：高——检索技术。</p>
+</div>
+<div class="qz answered" data-q="24" data-a="0">
+  <p class="q"><em>25</em>将文本向量化之后，可以计算文本之间的相似度。 <span class="meta">判断 · RAG与检索 · 第 387 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>向量化的目的就是可比：语义相近的文本向量距离近，用余弦相似度或内积就能算相似程度，这是检索的数学基础。可信度：高——嵌入原理。</p>
+</div>
+<div class="qz answered" data-q="25" data-a="1">
+  <p class="q"><em>26</em>在RAG的核心流程中，生成阶段不需要结合检索到的文档。 <span class="meta">判断 · RAG与检索 · 第 388 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>生成阶段的输入就是「问题＋检索到的文档片段」，不结合检索结果，RAG 就退化成裸模型。可信度：高——RAG 流程。</p>
+</div>
+<div class="qz answered" data-q="26" data-a="1">
+  <p class="q"><em>27</em>RAG技术适用于所有类型的问答任务。 <span class="meta">判断 · RAG与检索 · 第 389 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>RAG 不适用于：需要实时计算/交易的、资料本身缺失或质量差的、纯创作类（没有标准答案可检索）。「适用于所有」是绝对化错误。可信度：高——适用边界。</p>
+</div>
+<div class="qz answered" data-q="27" data-a="1">
+  <p class="q"><em>28</em>RAG系统中，检索模块和生成模块之间没有交互关系。 <span class="meta">判断 · RAG与检索 · 第 390 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>两者是紧耦合的：检索质量决定生成质量，生成的问题还会反哺查询改写与二次检索，交互贯穿全程。可信度：高——架构关系。</p>
+</div>
+<div class="qz answered" data-q="28" data-a="1">
+  <p class="q"><em>29</em>在RAG架构中，分割文本块(chunks)不利于信息检索。 <span class="meta">判断 · RAG与检索 · 第 391 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>切块是为了让每块语义集中、向量更准、能精确定位，不切块反而检索不准。可信度：高——切块作用。</p>
+</div>
+<div class="qz answered" data-q="29" data-a="0">
+  <p class="q"><em>30</em>向量数据库是RAG系统中存储和检索数据的重要组件。 <span class="meta">判断 · RAG与检索 · 第 392 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>向量数据库负责存向量、建索引、做近邻检索，是 RAG 的检索底座（Chroma、FAISS、Milvus 都是）。可信度：高——组件定位。</p>
+</div>
+<div class="qz answered" data-q="30" data-a="1">
+  <p class="q"><em>31</em>优化RAG系统时，仅需关注生成模块的性能提升即可。 <span class="meta">判断 · RAG与检索 · 第 393 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>RAG 是全链路工程：数据质量、切块策略、嵌入模型、检索与重排、Prompt、生成，任何一环拉胯都拖垮效果，只盯生成模块不够。可信度：高——优化全景。</p>
+</div>
+<div class="qz answered" data-q="31" data-a="0">
+  <p class="q"><em>32</em>在RAG构建智能助手整体方案中，“分割文本”(Split into chunks)指的是将加载的PDF文档分割成小的文本块(chunks)。 <span class="meta">判断 · RAG与检索 · 第 394 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>Split into chunks 就是把加载进来的长文档切成小块（chunks），再逐块向量化入库。可信度：高——术语定义。</p>
+</div>
+<div class="qz answered" data-q="32" data-a="1">
+  <p class="q"><em>33</em>对文档进行向量化时，不同的向量化算法对RAG系统效果没有差异。 <span class="meta">判断 · RAG与检索 · 第 395 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>向量化算法的差异直接决定检索效果：模型选错，语义相近的取不到、不相近的反倒靠前，效果差一个档。可信度：高——嵌入质量。</p>
+</div>
+<div class="qz answered" data-q="33" data-a="1">
+  <p class="q"><em>34</em>RAG技术在多轮对话场景下，不需要考虑对话历史信息。 <span class="meta">判断 · RAG与检索 · 第 398 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>多轮对话必须带历史：要把「它」「那个方案」这类指代消解成完整查询再检索，否则检索跑偏。可信度：高——多轮 RAG。</p>
+</div>
+<div class="qz answered" data-q="34" data-a="0">
+  <p class="q"><em>35</em>以下哪些选项属于RAG系统的数据来源？（多选） <span class="meta">多选 · RAG与检索 · 第 399 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>学术期刊论文</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>企业内部文档</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>公开网页数据</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>数据库表数据</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>RAG 数据源本就多样：学术论文、企业文档、公开网页、数据库表，四项都能入向量库。可信度：高——数据源范围。</p>
+</div><h3>大模型技术 <small>19 题</small></h3>
+<div class="qz answered" data-q="35" data-a="2">
+  <p class="q"><em>36</em>在DeepSeek-R1强化学习中，以下哪一项是引入Rule-based Verifier的目的？ <span class="meta">单选 · 大模型技术 · 第 339 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>增加模型输出的多样性。</span></div><div class="opt" data-i="1"><span class="k">B</span><span>提高模型训练速度</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>确保模型输出符合特定规则和标准</span></div><div class="opt" data-i="3"><span class="k">D</span><span>降低模型参数数量</span></div></div>
+  <p class="why"><b>答案 C。</b>Rule-based Verifier 用规则/答案比对给推理结果判对错，作为强化学习的奖励信号，保证输出符合既定规则与标准（如数学答案格式、代码能否通过用例）。不负责多样性、速度、参数量。可信度：高——R1 训练机制。</p>
+</div>
+<div class="qz answered" data-q="36" data-a="0">
+  <p class="q"><em>37</em>在自然语言理解、文本生成等通用基准测试中，DeepSeek NSA机制与传统全注意力机制相比，以下哪一项是其优点？ <span class="meta">单选 · 大模型技术 · 第 340 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>首次实现对传统全注意力机制的全面性能反超</span></div><div class="opt" data-i="1"><span class="k">B</span><span>在短序列任务上精度明显下降</span></div><div class="opt" data-i="2"><span class="k">C</span><span>性能不如传统全注意力机制</span></div><div class="opt" data-i="3"><span class="k">D</span><span>模型训练所需显存大幅增加</span></div></div>
+  <p class="why"><b>答案 A。</b>NSA（原生稀疏注意力）的设计目标就是在长文本基准上既省算力又不掉精度，官方结论是相比全注意力实现性能反超，而不是「精度下降」「显存大增」。B、C、D 都是反着说的。可信度：中——原卷答案，与官方宣称一致；「全面反超」属厂商表述，实际效果依任务而定。</p>
+</div>
+<div class="qz answered" data-q="37" data-a="0">
+  <p class="q"><em>38</em>以下哪一项不属于DeepSeek的NSA机制实现突破的关键技术架构？ <span class="meta">单选 · 大模型技术 · 第 341 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>动态路由机制</span></div><div class="opt" data-i="1"><span class="k">B</span><span>原生可训练设计</span></div><div class="opt" data-i="2"><span class="k">C</span><span>静态特征映射</span></div></div>
+  <p class="why"><b>答案 A。</b>NSA 的关键是「原生可训练」（稀疏模式在预训练中端到端学出来）、硬件对齐的块稀疏与层级选择；动态路由是 MoE 那套专家调度，不属于 NSA 的组成。可信度：中——原卷答案，与 NSA 论文要点一致。</p>
+</div>
+<div class="qz answered" data-q="38" data-a="1">
+  <p class="q"><em>39</em>对于Risk(风险特征)，关于DeepSeek的V3模型和R1模型的表述，以下哪一项是正确的？ <span class="meta">单选 · 大模型技术 · 第 342 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>R1模型低风险，稳定可控</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>V3模型追求目标确定性高，结果可预期</span></div><div class="opt" data-i="2"><span class="k">C</span><span>R1模型不适合用于探索性研究</span></div><div class="opt" data-i="3"><span class="k">D</span><span>V3模型高风险，不确定性强</span></div></div>
+  <p class="why"><b>答案 B。</b>V3 是「确定性优先」的通用模型：给明确目标就按规范稳定产出，结果可预期、风险低；R1 是深度思考模型，开放探索、允许发散，风险与不确定性更高。A、D 把两者风险高低说反，C 也说反。可信度：中——原卷答案，按 5R 框架口径。</p>
+</div>
+<div class="qz answered" data-q="39" data-a="2">
+  <p class="q"><em>40</em>DeepSeek-R1模型训练过程中，以下哪一项是监督微调阶段的起点？ <span class="meta">单选 · 大模型技术 · 第 346 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>RL-1模型</span></div><div class="opt" data-i="1"><span class="k">B</span><span>SFT Checkpoint模型</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>DeepSeek-v3-Base模型</span></div><div class="opt" data-i="3"><span class="k">D</span><span>冷启动推理数据</span></div></div>
+  <p class="why"><b>答案 C。</b>R1 的训练链：DeepSeek-V3-Base 为起点 → 冷启动 SFT 得到 SFT Checkpoint → 强化学习 → 拒绝采样再 SFT → 全场景 RL；所以监督微调阶段的起点是 V3-Base。可信度：高——R1 技术报告流程。</p>
+</div>
+<div class="qz answered" data-q="40" data-a="1">
+  <p class="q"><em>41</em>在Result(结果导向)方面，关于DeepSeek的V3模型和R1模型，以下哪一项是错误的？ <span class="meta">单选 · 大模型技术 · 第 347 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>R1模型在创意文案生成中，同一需求可能产生多种风格内容</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>V3模型生成固定格式报告时，输出结构不可控</span></div><div class="opt" data-i="2"><span class="k">C</span><span>V3模型追求目标确定性高，结果可预期</span></div><div class="opt" data-i="3"><span class="k">D</span><span>R1模型允许目标开放，结果多样化</span></div></div>
+  <p class="why"><b>答案 B。</b>B 错：V3 的强项正是按固定格式稳定产出结构化报告，「输出结构不可控」与它相反。A、C、D 都对：R1 允许目标开放、同需求多样风格。可信度：中——原卷答案，与 5R 框架口径一致。</p>
+</div>
+<div class="qz answered" data-q="41" data-a="3">
+  <p class="q"><em>42</em>DeepSeek-R1-Zero模型在强化学习阶段，使用以下哪一项数据进行强化学习？ <span class="meta">单选 · 大模型技术 · 第 350 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>音频数据</span></div><div class="opt" data-i="1"><span class="k">B</span><span>视频数据</span></div><div class="opt" data-i="2"><span class="k">C</span><span>图像数据</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>冷启动推理数据</span></div></div>
+  <p class="why"><b>答案 D。</b>按本卷口径，R1-Zero 的强化学习用「冷启动推理数据」起步。可信度：存疑——原始论文里 R1-Zero 恰恰是不做冷启动 SFT、直接在 V3-Base 上纯 RL；做冷启动的是 R1。本题答案与该事实相反，备考按原卷 D 记，理解上以论文为准。</p>
+</div>
+<div class="qz answered" data-q="42" data-a="1">
+  <p class="q"><em>43</em>在分析DeepSeek的基础模型V3与深度思考模型R1时，以下哪一项不属于使用的5R框架？ <span class="meta">单选 · 大模型技术 · 第 351 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>Regulation(规范性)</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>Review(回顾)</span></div><div class="opt" data-i="2"><span class="k">C</span><span>Result(结果导向)</span></div><div class="opt" data-i="3"><span class="k">D</span><span>Route(路径灵活性)</span></div></div>
+  <p class="why"><b>答案 B。</b>5R 是 Regulation（规范性）、Risk（风险）、Result（结果）、Route（路径）、Responsiveness（响应模式）五个维度；Review（回顾）不在其中。可信度：中——原卷答案，与课程给的 5R 清单一致。</p>
+</div>
+<div class="qz answered" data-q="43" data-a="1">
+  <p class="q"><em>44</em>对于Route(路径灵活性)，关于DeepSeek的V3模型和R1模型的描述，以下哪一项是正确的？ <span class="meta">单选 · 大模型技术 · 第 352 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>R1模型只能采用单一固定路径</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>V3模型采用线性路径，每一步骤环环相扣</span></div><div class="opt" data-i="2"><span class="k">C</span><span>R1模型采用线性路径，流程标准化</span></div><div class="opt" data-i="3"><span class="k">D</span><span>V3模型支持网状路径，多路径可选</span></div></div>
+  <p class="why"><b>答案 B。</b>V3 走线性路径：目标拆成固定步骤、环环相扣、按规范执行；R1 则是网状路径，多路径试探、可回溯。A、C 把「线性」扣给 R1，D 把「网状」扣给 V3，都说反了。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="44" data-a="0">
+  <p class="q"><em>45</em>对于Responsiveness(响应模式)，有关DeepSeek的V3模型和R1模型的表述，以下哪一项是错误的 <span class="meta">单选 · 大模型技术 · 第 353 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>V3模型适用于开放性问题求解场景</span></div><div class="opt" data-i="1"><span class="k">B</span><span>V3模型被动适配，严格按规则执行</span></div><div class="opt" data-i="2"><span class="k">C</span><span>R1模型在缺乏明确规则时，可探索新解决方案</span></div><div class="opt" data-i="3"><span class="k">D</span><span>R1模型主动创新，具备自主决策能力</span></div></div>
+  <p class="why"><b>答案 A。</b>A 错：开放性问题求解是 R1 的场（多路径探索、允许发散），V3 更适合目标明确、规则清楚的任务。B、C、D 都成立。可信度：中——原卷答案，与 5R 框架一致。</p>
+</div>
+<div class="qz answered" data-q="45" data-a="2">
+  <p class="q"><em>46</em>关于DeepSeek的V3模型和R1模型在Regulation(规范性)方面的表述，以下哪一项是正确的？ <span class="meta">单选 · 大模型技术 · 第 354 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>R1模型强调规范约束，操作路径明确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>R1模型采用强规范约束，适合标准化数据处理场景</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>V3模型强调规范约束，操作路径明确</span></div><div class="opt" data-i="3"><span class="k">D</span><span>V3模型采用弱规范约束，操作路径灵活</span></div></div>
+  <p class="why"><b>答案 C。</b>规范性上 V3 强：目标明确、按规范约束执行、操作路径清晰；R1 弱规范，靠探索。A、B 把强规范扣给 R1，D 把弱规范扣给 V3。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="46" data-a="2">
+  <p class="q"><em>47</em>关于DeepSeek长文本处理技术的原生可训练设计，以下哪一项是正确的？ <span class="meta">单选 · 大模型技术 · 第 356 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>不支持端到端梯度传播</span></div><div class="opt" data-i="1"><span class="k">B</span><span>相比后裁剪方法，在SQuAD任务上准确率降低</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>在训练初期就开始学习最优稀疏模式</span></div><div class="opt" data-i="3"><span class="k">D</span><span>采用“先训练后裁剪”的流程</span></div></div>
+  <p class="why"><b>答案 C。</b>原生可训练＝稀疏模式在预训练阶段就跟着梯度一起学，训练初期即开始学最优稀疏结构，而不是「先训稠密再裁剪」。A 说不能端到端传梯度、B 说精度更低、D 说先训后剪，都反了。可信度：高——NSA 设计要点。</p>
+</div>
+<div class="qz answered" data-q="47" data-a="2">
+  <p class="q"><em>48</em>在使用Ollama部署DeepSeek1.5B模型时，以下哪些操作是部署流程的一部分？（多选） <span class="meta">多选 · 大模型技术 · 第 357 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>必须在终端执行“ollama-V”验证版本</span></div><div class="opt" data-i="1"><span class="k">B</span><span>必须安装额外的专用显卡驱动</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>通过“ollama pull deepseek-r1:1.5b” 下载模型</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>从官网获取Ollama安装包并完成安装</span></div></div>
+  <p class="why"><b>答案 CD。</b>Ollama 部署的标准动作：官网下安装包装好（D）→ ollama pull 拉模型（C）→ 跑起来。A 的 ollama -V 只是验版本、不是必须步骤，B 说必须另装专用显卡驱动也不对（Ollama 自带运行时，CPU 也能跑）。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="48" data-a="0">
+  <p class="q"><em>49</em>在DeepSeek长文本处理的稀疏注意力机制NSA的硬件级优化中，以下哪些选项属于采取的措施？（多选） <span class="meta">多选 · 大模型技术 · 第 358 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>设计内存访问优化器降低显存占用</span></div><div class="opt" data-i="1"><span class="k">B</span><span>增加CPU核心数量</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>重构指令流水线提升训练加速</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>采用解码预测器加快解码速度</span></div></div>
+  <p class="why"><b>答案 ACD。</b>NSA 的硬件级优化：内存访问优化降低显存占用（A）、重构指令流水线提升训练加速（C）、解码预测器加快解码（D）；加 CPU 核心（B）与 GPU/NPU 上的注意力优化无关。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="49" data-a="0">
+  <p class="q"><em>50</em>DeepSeek1.5B模型通过Ollama部署后，在优化模型运行效果方面，可调整以下哪些参数？（多选） <span class="meta">多选 · 大模型技术 · 第 363 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>temperature (随机性)</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>num_ctx(上下文长度)</span></div><div class="opt" data-i="2"><span class="k">C</span><span>模型训练轮次</span></div><div class="opt" data-i="3"><span class="k">D</span><span>数据输入格式</span></div></div>
+  <p class="why"><b>答案 AB。</b>部署后能调的运行参数是推理解码侧：temperature 控制随机性（A）、num_ctx 控上下文长度（B），还有 top_p、num_predict 等。训练轮次（C）、数据输入格式（D）属训练与数据侧，Ollama 部署阶段改不了。可信度：高——推理参数范围。</p>
+</div>
+<div class="qz answered" data-q="50" data-a="0">
+  <p class="q"><em>51</em>在DeepSeek模型部署过程中，若Ollama安装DeepSeek失败，以下哪些选项属于其解决方案？（多选） <span class="meta">多选 · 大模型技术 · 第 364 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>重新执行模型下载命令</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>检查网络连接是否稳定</span></div><div class="opt" data-i="2"><span class="k">C</span><span>更换不同版本的Python环境</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>Windows系统下使用Ctrl+C中断当前下载进程后重试</span></div></div>
+  <p class="why"><b>答案 ABD。</b>下载失败的处理：查网络（B）、Ctrl+C 断掉重下（D）、重跑 pull 命令（A）。C 换 Python 环境与 Ollama 无关（它是独立二进制）。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="51" data-a="0">
+  <p class="q"><em>52</em>在DeepSeek模型部署遇到显存不足问题时，以下哪些选项属于解决措施？（多选） <span class="meta">多选 · 大模型技术 · 第 374 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>更换模型版本，如从7B降至1.5B</span></div><div class="opt" data-i="1"><span class="k">B</span><span>增加电脑内存容量</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>启用FP4量化技术减少显存占用</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>关闭其他占用显存的后台程序</span></div></div>
+  <p class="why"><b>答案 ACD。</b>显存不够的解法：换小模型（A）、上低位宽量化如 FP4/INT4（C）、关掉占显存的程序（D）。加主机内存（B）治不了显存瓶颈（除非用 CPU 卸载，那是另一套方案）。可信度：中——原卷答案；FP4 需硬件与推理框架支持，不是所有卡都能开。</p>
+</div>
+<div class="qz answered" data-q="52" data-a="1">
+  <p class="q"><em>53</em>LLM在回答问题时，一定能利用企业内部文档信息。 <span class="meta">判断 · 大模型技术 · 第 381 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>LLM 只见过公开语料，企业文档不在参数里；不给它检索或粘贴，它答不出内部信息，甚至会编。可信度：高——领域知识缺失。</p>
+</div>
+<div class="qz answered" data-q="53" data-a="1">
+  <p class="q"><em>54</em>大模型在回答问题时不存在“幻觉”风险。 <span class="meta">判断 · 大模型技术 · 第 384 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>幻觉是大模型的固有问题：不知道也会顺着语言惯性编，这正是要靠 RAG、引用约束、核验来压的。可信度：高——基本事实。</p>
+</div><h3>基础概念与生态 <small>5 题</small></h3>
+<div class="qz answered" data-q="54" data-a="2">
+  <p class="q"><em>55</em>在使用LangChain的RetrievalQA链简化流程的代码中，以下哪个选项不属于ChatOpenA初始化时的配置？ <span class="meta">单选 · 基础概念与生态 · 第 338 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>temperature</span></div><div class="opt" data-i="1"><span class="k">B</span><span>openai_api_key</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>文档分块大小</span></div><div class="opt" data-i="3"><span class="k">D</span><span>model name</span></div></div>
+  <p class="why"><b>答案 C。</b>ChatOpenAI 初始化只配模型与调用参数：model name、openai_api_key、temperature（还有 base_url、max_tokens 等）。文档分块大小在 Text Splitter 里设，与模型客户端无关。可信度：高——API 事实。</p>
+</div>
+<div class="qz answered" data-q="55" data-a="0">
+  <p class="q"><em>56</em>以下关于开源基座大型语言模型领域知识缺失的描述，哪一项是正确的？ <span class="meta">单选 · 基础概念与生态 · 第 349 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>大语言模型缺乏企业私有数据支持</span></div><div class="opt" data-i="1"><span class="k">B</span><span>大语言模型仅缺乏医学领域知识</span></div><div class="opt" data-i="2"><span class="k">C</span><span>领域知识缺失问题无法解决</span></div><div class="opt" data-i="3"><span class="k">D</span><span>大语言模型的回答都具有很强的针对性</span></div></div>
+  <p class="why"><b>答案 A。</b>开源基座模型的通病是没有企业私有数据：训练语料是公开网页与书籍，问公司内部制度、产品参数就答不上或乱编。B 说只缺医学知识、C 说无法解决（RAG/微调都能补）、D 说回答都很有针对性，都不对。可信度：高——领域知识缺失的成因。</p>
+</div>
+<div class="qz answered" data-q="56" data-a="0">
+  <p class="q"><em>57</em>以下哪些选项属于使用大型语言模型时会遇到的关键问题？（多选） <span class="meta">多选 · 基础概念与生态 · 第 372 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>数据安全风险</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>时效性不足</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>幻觉问题</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>领域知识缺失</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>大模型落地四个坑：数据安全（A）、知识不新（B）、幻觉（C）、缺领域知识（D），四项都得治。可信度：高——工程共识。</p>
+</div>
+<div class="qz answered" data-q="57" data-a="1">
+  <p class="q"><em>58</em>领域特定知识的RAG系统，其训练数据只能来源于该领域的专业文献。 <span class="meta">判断 · 基础概念与生态 · 第 396 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>领域 RAG 的语料来源很广：内部制度、产品手册、工单记录、行业标准、公开论文都能用，不限专业文献。可信度：高——数据来源。</p>
+</div>
+<div class="qz answered" data-q="58" data-a="1">
+  <p class="q"><em>59</em>大型语言模型不会生成缺乏事实依据的内容。 <span class="meta">判断 · 基础概念与生态 · 第 397 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>大模型在不确定时会「一本正经地编」，幻觉是它的固有缺陷，所以才需要 RAG 与事实核验。可信度：高——基本事实。</p>
+</div><h3>其他杂题 <small>3 题</small></h3>
+<div class="qz answered" data-q="59" data-a="0">
+  <p class="q"><em>60</em>以下关于Ollama工具的描述，哪些选项是正确的？（多选） <span class="meta">多选 · 其他杂题 · 第 360 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>底层通过优化模型加载和推理流程，降低资源占用，提高部署效率</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>提供断点续传、日志查看等功能</span></div><div class="opt" data-i="2"><span class="k">C</span><span>只能在Windows系统上使用</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>支持快速下载、加载和运行模型</span></div></div>
+  <p class="why"><b>答案 ABD。</b>Ollama 优化加载与推理流程、降资源占用（A），提供断点续传与日志（B），支持一条命令下载加载运行（D）；它跨平台（Windows/macOS/Linux），C 说只能在 Windows 上跑是错的。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="60" data-a="0">
+  <p class="q"><em>61</em>以下关于Ollama各种命令的描述，哪些选项是正确的？（多选） <span class="meta">多选 · 其他杂题 · 第 361 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>show:显示模型的详细信息</span></div><div class="opt" data-i="1"><span class="k">B</span><span>push:从模型仓库下载模型</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>serve:启动Ollama服务，用于运行模型</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>create:从模型文件创建模型</span></div></div>
+  <p class="why"><b>答案 ACD。</b>show 看模型详情（A）、serve 起服务（C）、create 从 Modelfile 建模型（D）都对；push 是把自己建的模型上传到仓库，下载是 pull，B 说反了。可信度：高——CLI 事实。</p>
+</div>
+<div class="qz answered" data-q="61" data-a="0">
+  <p class="q"><em>62</em>以下关于Ollama命令的描述，哪些选项是正确的？（多选） <span class="meta">多选 · 其他杂题 · 第 362 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>stop:停止正在运行的模型</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>ps:列出正在运行的模型</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>run:运行一个模型</span></div><div class="opt" data-i="3"><span class="k">D</span><span>list:复制模型</span></div></div>
+  <p class="why"><b>答案 ABC。</b>stop 停止运行中的模型（A）、ps 列出运行中的模型（B）、run 运行模型（C）；list 是列出本地已有模型，不是复制，D 错。可信度：中——原卷答案；stop 属较新版本命令，老版本用 kill/直接退出。</p>
+</div><h3>智算与算力形态 <small>3 题</small></h3>
+<div class="qz answered" data-q="62" data-a="0">
+  <p class="q"><em>63</em>以下哪些选项属于Atlas 800系列昇腾服务器？（多选） <span class="meta">多选 · 智算与算力形态 · 第 371 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>Atlas 800I A2推理服务器</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>Atlas-800推理服务器</span></div><div class="opt" data-i="2"><span class="k">C</span><span>Atlas 800TA3推理服务器</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>Atlas 800TA2训练服务器</span></div></div>
+  <p class="why"><b>答案 ABD。</b>Atlas 800 家族：800I A2 推理服务器（A）、Atlas 800 推理服务器（B）、800T A2 训练服务器（D）。C 的「800TA3」型号不存在，是拼出来的干扰项。可信度：高——产品型号。</p>
+</div>
+<div class="qz answered" data-q="63" data-a="0">
+  <p class="q"><em>64</em>以下哪些选项属于昇腾服务器？（多选） <span class="meta">多选 · 智算与算力形态 · 第 373 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>Atlas 500 Pro</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>Atlas 800</span></div><div class="opt" data-i="2"><span class="k">C</span><span>Atlas 700</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>Atlas 900 A2 PoD</span></div></div>
+  <p class="why"><b>答案 ABD。</b>昇腾服务器：Atlas 500 Pro 边缘小站（A）、Atlas 800 训练服务器（B）、Atlas 900 A2 PoD 集群（D）。Atlas 700 不属该家族。可信度：中——原卷答案，与产品线一致。</p>
+</div>
+<div class="qz answered" data-q="64" data-a="0">
+  <p class="q"><em>65</em>某工程师在Atlas系列硬件上训练模型时，想要提升模型的训练速度，可以选择CANN的以下哪些组件？（多选） <span class="meta">多选 · 智算与算力形态 · 第 400 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>GE</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>AOL</span></div><div class="opt" data-i="2"><span class="k">C</span><span>MindSDK</span></div><div class="opt" data-i="3"><span class="k">D</span><span>AscendCL</span></div></div>
+  <p class="why"><b>答案 AB。</b>CANN 里直接提速训练的组件：GE 做整图优化与算子融合（A）、AOL 提供高性能算子库（B）；MindSDK 是行业应用 SDK，AscendCL 是编程接口，都不直接提速。可信度：中——原卷答案，与 hcia#328 同题同解。</p>
+</div><h3>框架与工具 <small>2 题</small></h3>
+<div class="qz answered" data-q="65" data-a="2">
+  <p class="q"><em>66</em>在使用LangChain框架进行知识问答时，以下哪个选项是Unstructured Loader模块的作用？ <span class="meta">单选 · 框架与工具 · 第 337 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>将文本转换为向量表示</span></div><div class="opt" data-i="1"><span class="k">B</span><span>将结构化数据转换为文本</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>将非结构化的文档加载并转换为文本数据</span></div><div class="opt" data-i="3"><span class="k">D</span><span>将文本分割成小片段</span></div></div>
+  <p class="why"><b>答案 C。</b>Unstructured Loader 就是把 PDF/Word/HTML 这类非结构化文档解析成纯文本；转向量是 Embedding 模型、切分是 Text Splitter。可信度：高——LangChain 组件分工。</p>
+</div>
+<div class="qz answered" data-q="66" data-a="1">
+  <p class="q"><em>67</em>在调用大语言模型的API时，“Temperature”参数的作用是什么？（多选） <span class="meta">多选 · 框架与工具 · 第 369 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>设置模型名称</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>控制生成文本的随机性</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>较高值产生更有创意的回答</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>较低值使回答更稳定</span></div></div>
+  <p class="why"><b>答案 BCD。</b>Temperature 采样温度：控随机性（B）、高则更有创意（C）、低则更稳定（D）。模型名称由 model 参数决定，A 张冠李戴。可信度：高——API 事实。</p>
+</div>
+  </div>
+</details>
+<details class="bk" data-key="3+1 AI Agent Agent与智能体 RAG与检索 其他杂题 基础概念与生态 大模型技术">
+  <summary>
+    <span class="idx">03</span>
+    <span class="tt">3+1 AI Agent</span>
+    <span class="chbar"><i><b style="width:100%"></b></i><em>62 题</em></span>
+  </summary>
+  <div class="tbody">
+    <p class="hint">智能体怎么搭：角色、工具调用、规划、编排</p>
+    <h3>Agent与智能体 <small>49 题</small></h3>
+<div class="qz answered" data-q="1" data-a="1">
+  <p class="q"><em>02</em>根据架构的实时性要求，哪类AI Agent强调对环境变化的即时响应，通常不包含复杂的内部状态？ <span class="meta">单选 · Agent与智能体 · 第 483 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>学习型智能体</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>反应式架构Agent</span></div><div class="opt" data-i="2"><span class="k">C</span><span>基于模型的反射型智能体</span></div><div class="opt" data-i="3"><span class="k">D</span><span>慎思式架构Agent</span></div></div>
+  <p class="why"><b>答案 B。</b>反应式 Agent 走「感知→动作」直连，靠条件-动作规则即时响应，不维护世界模型与复杂内部状态；慎思式（D）要规划、基于模型的反射型（C）要维护内部模型，都更重；学习型（A）重在改进策略。可信度：高——Agent 架构分类。</p>
+</div>
+<div class="qz answered" data-q="2" data-a="1">
+  <p class="q"><em>03</em>对&quot;学习型智能体”的描述，下列哪项陈述是错误的？ <span class="meta">单选 · Agent与智能体 · 第 484 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>它是实现通用人工智能的关键路径之一</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>其行为完全由当前感知状态决定</span></div><div class="opt" data-i="2"><span class="k">C</span><span>它具备专门的学习元件(Leaming Element)</span></div><div class="opt" data-i="3"><span class="k">D</span><span>它能够通过与环境的交互获取经验数据来改进决策策略</span></div></div>
+  <p class="why"><b>答案 B。</b>学习型 Agent 的关键是「有学习元件、能靠交互经验改进策略」，行为不只由当前感知决定（那是反应式的特征），所以 B 错；A、C、D 都是它的定义性描述。可信度：高——架构分类。</p>
+</div>
+<div class="qz answered" data-q="3" data-a="1">
+  <p class="q"><em>04</em>当前以大语言模型(LLMs)为核心的AI Agent在迈向AGI的道路上，面临的主要局限不包括哪一项？ <span class="meta">单选 · Agent与智能体 · 第 485 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>逻辑一致性与行为可解释性方面的挑战</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>模型参数量过大</span></div><div class="opt" data-i="2"><span class="k">C</span><span>模型产生的&quot;幻觉&quot;(Ilusion)问题</span></div><div class="opt" data-i="3"><span class="k">D</span><span>有限的上下文处理能力(Context Window Constraints)</span></div></div>
+  <p class="why"><b>答案 B。</b>当前 LLM Agent 的局限在：逻辑一致性与可解释性（A）、幻觉（C）、上下文窗口受限（D）。参数量大（B）是能力来源，不是局限。可信度：高——局限清单。</p>
+</div>
+<div class="qz answered" data-q="4" data-a="1">
+  <p class="q"><em>05</em>Agent的长期记忆通常不包含哪项内容？ <span class="meta">单选 · Agent与智能体 · 第 486 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>关键事实与结论的摘要</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>当前会话的全部对话历史</span></div><div class="opt" data-i="2"><span class="k">C</span><span>稳定用户画像及行为偏好</span></div><div class="opt" data-i="3"><span class="k">D</span><span>被验证有效的成功规划经验</span></div></div>
+  <p class="why"><b>答案 B。</b>长期记忆存的是跨会话沉淀：事实与结论摘要（A）、稳定画像与偏好（C）、成功规划经验（D）；「当前会话的全部对话历史」属短期/工作记忆，会话结束即丢。可信度：高——记忆分层。</p>
+</div>
+<div class="qz answered" data-q="5" data-a="1">
+  <p class="q"><em>06</em>以下哪项任务特性最适合采用 AI Agent 架构来实现？ <span class="meta">单选 · Agent与智能体 · 第 487 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>仅涉及简单的数值计算，无需外部接口</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>需要频繁执行相同或类似的操作序列</span></div><div class="opt" data-i="2"><span class="k">C</span><span>流程固定且决策路径完全可预定义</span></div><div class="opt" data-i="3"><span class="k">D</span><span>完全依赖于人类的即时创意和直觉</span></div></div>
+  <p class="why"><b>答案 B。</b>Agent 适合「流程要反复跑、每步要判断、还要调工具」的任务：频繁执行相似操作序列（B）最贴合。A 无外部接口用不着 Agent、C 路径完全预定义用脚本就行、D 靠人创意不是 Agent 的活。可信度：中——原卷答案；B 的说法稍宽，实务上还要加「步骤有不确定性」这一条才更适合 Agent。</p>
+</div>
+<div class="qz answered" data-q="6" data-a="2">
+  <p class="q"><em>07</em>智能体（Agent）在决定是否调用工具时，最基本的决策依据是以下哪个选项？ <span class="meta">单选 · Agent与智能体 · 第 488 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>当前服务器的负款情况</span></div><div class="opt" data-i="1"><span class="k">B</span><span>工具的注册时间先后顺序</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>模型内能力与工具能力的权测</span></div><div class="opt" data-i="3"><span class="k">D</span><span>用户查词的语句长度</span></div></div>
+  <p class="why"><b>答案 C。</b>调不调工具，本质是「这件事我自己会不会」——模型内部能力与工具能力做权衡；服务器负载、注册顺序、语句长度都不是决策依据。可信度：高——工具调用决策。</p>
+</div>
+<div class="qz answered" data-q="7" data-a="0">
+  <p class="q"><em>08</em>在 AI Agent 工具调用的完整流程中，以下哪项是 “工具注册” 步骤的核心内容？ <span class="meta">单选 · Agent与智能体 · 第 489 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>对工具的元信息进行规范化描述并纳入可调用资源库</span></div><div class="opt" data-i="1"><span class="k">B</span><span>处理参数绑定和格式校验</span></div><div class="opt" data-i="2"><span class="k">C</span><span>执行同步或异步调用模式</span></div><div class="opt" data-i="3"><span class="k">D</span><span>进行错误处理和自动重试</span></div></div>
+  <p class="why"><b>答案 A。</b>工具注册＝把工具的元信息（名称、功能描述、参数 schema、返回格式）规范化写进可调用资源库，供模型检索与填参；B 是参数绑定、C 是执行、D 是容错，都在后续环节。可信度：高——流程分层。</p>
+</div>
+<div class="qz answered" data-q="8" data-a="0">
+  <p class="q"><em>09</em>LangGraph 多Agent 流程框架相较于传统线性有向无环图（DAG）结构的核心优势是以下哪个选项？ <span class="meta">单选 · Agent与智能体 · 第 492 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>对非线性、自适应和迭代式流程的支持能力</span></div><div class="opt" data-i="1"><span class="k">B</span><span>只能支持单个智能体顺序执行</span></div><div class="opt" data-i="2"><span class="k">C</span><span>无需任何状态维护</span></div><div class="opt" data-i="3"><span class="k">D</span><span>计算速度更快</span></div></div>
+  <p class="why"><b>答案 A。</b>LangGraph 是「有状态的循环图」：可回边、可条件跳转、可按状态反复迭代，支持非线性与自适应流程；DAG 只能单向无环。B、C、D 都说反了（它恰恰支持多 Agent、强状态、并行）。可信度：高——框架特性。</p>
+</div>
+<div class="qz answered" data-q="9" data-a="1">
+  <p class="q"><em>10</em>当前以大语言模型(LLMs)为核心的AIAgent在迈向AGI的道路上，面临的主要局限不包括哪一项？ <span class="meta">单选 · Agent与智能体 · 第 493 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>有限的上下文处理能力(Context Window Constraints)</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>模型参数量过大</span></div><div class="opt" data-i="2"><span class="k">C</span><span>模型产生的&quot;幻觉&quot;(1Ilusion)问题</span></div><div class="opt" data-i="3"><span class="k">D</span><span>逻辑一致性与行为可解释性方面的挑战</span></div></div>
+  <p class="why"><b>答案 B。</b>与 #485 同题：参数量大不是局限，反而是能力的来源；局限是幻觉、上下文受限、可解释性差。可信度：高——局限清单。</p>
+</div>
+<div class="qz answered" data-q="10" data-a="2">
+  <p class="q"><em>11</em>LangGraph框架实现多智能体协同时不依赖以下哪项机制？ <span class="meta">单选 · Agent与智能体 · 第 494 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>具备状态维护能力的循环图结构(Stateful Cyclic Graph)</span></div><div class="opt" data-i="1"><span class="k">B</span><span>全局共享状态(Global State Memory)实现信息同步</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>每个节点必须使用相同的大语言模型和工具</span></div><div class="opt" data-i="3"><span class="k">D</span><span>设立监督节点(Supervisor Node)来动态调用专家Agent</span></div></div>
+  <p class="why"><b>答案 C。</b>LangGraph 的多 Agent 协作不要求节点同构——各节点可以挂不同模型、不同工具（这正是「多专家」的意义）；A 状态图、B 全局共享状态、D 监督节点都是它常用的机制。可信度：高——框架特性。</p>
+</div>
+<div class="qz answered" data-q="11" data-a="3">
+  <p class="q"><em>12</em>AI Agent 中函数调用(Function Calling)机制的核心特征是以下哪个选项？ <span class="meta">单选 · Agent与智能体 · 第 495 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>其执行过程与LLM的文本生成流程完全分离</span></div><div class="opt" data-i="1"><span class="k">B</span><span>仅能调用本地预定义的函数，无法接入API</span></div><div class="opt" data-i="2"><span class="k">C</span><span>需要开发者显式编写所有调用逻辑</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>由LLM基于语义理解自主驱动触发和执行</span></div></div>
+  <p class="why"><b>答案 D。</b>Function Calling 的本质：模型读工具描述、按语义判断该不该调、并生成结构化参数，由框架执行后把结果回填上下文，全程由 LLM 语义驱动。可信度：高——机制。</p>
+</div>
+<div class="qz answered" data-q="12" data-a="1">
+  <p class="q"><em>13</em>Agent的长期记忆通常不包含哪项内容？ <span class="meta">单选 · Agent与智能体 · 第 496 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>被验证有效的成功规划经验</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>当前会话的全部对话历史</span></div><div class="opt" data-i="2"><span class="k">C</span><span>稳定用户画像及行为偏好</span></div><div class="opt" data-i="3"><span class="k">D</span><span>关键事实与结论的摘要</span></div></div>
+  <p class="why"><b>答案 B。</b>与 #486 同题：长期记忆不含「当前会话全部对话历史」，那属短期记忆。可信度：高——记忆分层。</p>
+</div>
+<div class="qz answered" data-q="13" data-a="2">
+  <p class="q"><em>14</em>在数据分析场景中，智能体扮演&quot;数据科学家&quot;角色时，其标准化操作序列的第一步通常是以下哪个选项？ <span class="meta">单选 · Agent与智能体 · 第 498 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>利用可视化工具生成图表</span></div><div class="opt" data-i="1"><span class="k">B</span><span>基于分析结果撰写综合性报告</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>通过文件I/O工具读取数据文件</span></div><div class="opt" data-i="3"><span class="k">D</span><span>调用代码执行环境进行统计计算</span></div></div>
+  <p class="why"><b>答案 C。</b>数据科学家的第一步永远是拿数据：用文件 I/O 工具读文件（CSV/Excel/DB）；E 之后才有统计计算、可视化、写报告。可信度：高——分析流程。</p>
+</div>
+<div class="qz answered" data-q="14" data-a="0">
+  <p class="q"><em>15</em>AIAgent在从游戏等封闭环境向现实世界推广时面临哪些主要瓶颈？（多选） <span class="meta">多选 · Agent与智能体 · 第 499 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>安全性与可解释性的要求</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>奖励稀疏问题</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>环境的部分可观测性</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>迁移泛化能力的欠缺</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>从游戏（封闭、规则明确、可反复试错）走向现实世界的四大瓶颈：安全与可解释（A）、奖励稀疏（B）、部分可观测（C）、迁移泛化差（D）。可信度：高——开放环境挑战。</p>
+</div>
+<div class="qz answered" data-q="15" data-a="2">
+  <p class="q"><em>16</em>将大语言模型(LLMs)整合为AIAgent 的&quot;核心大脑”带来了以下哪些好处？（多选） <span class="meta">多选 · Agent与智能体 · 第 500 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>使Agent完全摆脱对环境和工具的依赖</span></div><div class="opt" data-i="1"><span class="k">B</span><span>解决了所有通往AGI的技术挑战</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>实现更流畅、多轮次的人机对话与协作</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>能够将高阶目标分解为结构化子任务序列</span></div></div>
+  <p class="why"><b>答案 CD。</b>LLM 当大脑带来的是对话协作更顺（C）、能把高阶目标拆成子任务（D）；但它仍依赖环境与工具（A 错），也没解决 AGI 的全部问题（B 错）。可信度：高——能力与边界。</p>
+</div>
+<div class="qz answered" data-q="16" data-a="0">
+  <p class="q"><em>17</em>以下哪些是 Agentic AI的核心特征？（多选） <span class="meta">多选 · Agent与智能体 · 第 501 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>多智能体协作</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>动态任务分解</span></div><div class="opt" data-i="2"><span class="k">C</span><span>仅限于单智能体独立运行</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>持久化记忆</span></div></div>
+  <p class="why"><b>答案 ABD。</b>Agentic AI 的特征：多智能体协作（A）、动态任务分解（B）、持久化记忆（D）；「仅限单智能体」与 Agentic 相反，C 错。可信度：高——概念特征。</p>
+</div>
+<div class="qz answered" data-q="17" data-a="0">
+  <p class="q"><em>18</em>ReAct框架的核心思想包含哪些方面的紧密耦合？（多选） <span class="meta">多选 · Agent与智能体 · 第 502 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>行动</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>形成统一的&quot;观察-思考-行动&quot;循环</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>推理</span></div><div class="opt" data-i="3"><span class="k">D</span><span>仅限模型参数微调</span></div></div>
+  <p class="why"><b>答案 ABC。</b>ReAct＝Reasoning＋Acting：把推理（C）与行动（A）耦合进「观察—思考—行动」循环（B）；它不是微调方法，D 错。可信度：高——框架定义。</p>
+</div>
+<div class="qz answered" data-q="18" data-a="0">
+  <p class="q"><em>19</em>将大语言模型(LLMs)整合为AIAgent的&quot;核心大脑”带来了以下哪些好处？（多选） <span class="meta">多选 · Agent与智能体 · 第 505 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>实现更流畅、多轮次的人机对话与协作</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>能够将高阶目标分解为结构化子任务序列</span></div><div class="opt" data-i="2"><span class="k">C</span><span>使Agent完全摆脱对环境和工具的依赖</span></div><div class="opt" data-i="3"><span class="k">D</span><span>解决了所有通往AGI的技术挑战</span></div></div>
+  <p class="why"><b>答案 AB。</b>与 #500 同题：带来对话协作与任务分解两大利好。可信度：高——能力与边界。</p>
+</div>
+<div class="qz answered" data-q="19" data-a="0">
+  <p class="q"><em>20</em>以下哪些是 Agentic AI 的核心特征？（多选） <span class="meta">多选 · Agent与智能体 · 第 506 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>多智能体协作</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>持久化记忆</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>动态任务分解</span></div><div class="opt" data-i="3"><span class="k">D</span><span>仅限于单智能体独立运行</span></div></div>
+  <p class="why"><b>答案 ABC。</b>与 #501 同题：多智能体协作、持久化记忆、动态任务分解；D 与 Agentic 相反。可信度：高——概念特征。</p>
+</div>
+<div class="qz answered" data-q="20" data-a="1">
+  <p class="q"><em>21</em>模型上下文协议(MCP)的典型组成部分包括以下哪些选项？（多选） <span class="meta">多选 · Agent与智能体 · 第 507 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>仅包含一个简单的函数调用列表</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>资源接口</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>工具抽象层</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>上下文管理器</span></div></div>
+  <p class="why"><b>答案 BCD。</b>MCP 的组成：资源接口（Resources，B）、工具抽象层（Tools，C）、上下文管理器/提示模板（D）；它远不止一张函数列表，A 错。可信度：高——协议结构。</p>
+</div>
+<div class="qz answered" data-q="21" data-a="1">
+  <p class="q"><em>22</em>Agentic Agent 的执行完全依赖于预先编排好的、固定不变的流程。 <span class="meta">判断 · Agent与智能体 · 第 509 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>Agentic Agent 的特征恰恰是「不按固定编排走」：它按目标动态拆解、边做边调、失败能反思重来；固定流程那是 Workflow Agent。可信度：高——概念对比。</p>
+</div>
+<div class="qz answered" data-q="22" data-a="1">
+  <p class="q"><em>23</em>AI Agent的环境感知模块输入仅限于文本信息，无法处理视觉或听觉信号。 <span class="meta">判断 · Agent与智能体 · 第 512 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>环境感知是多模态的：视觉（摄像头）、听觉（麦克风）、传感器都能进感知模块，纯文本只是其中一种。可信度：高——多模态感知。</p>
+</div>
+<div class="qz answered" data-q="23" data-a="0">
+  <p class="q"><em>24</em>ReAct架构中的&quot;观察(Observation)&quot;步骤是指接收外部工具返回的结果，并将其纳入上下文环境。 <span class="meta">判断 · Agent与智能体 · 第 515 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>ReAct 的 Observation 就是工具/环境返回的结果被写回上下文，作为下一轮思考的输入依据。可信度：高——循环定义。</p>
+</div>
+<div class="qz answered" data-q="24" data-a="1">
+  <p class="q"><em>25</em>AIAgent的环境感知模块输入仅限于文本信息，无法处理视觉或听觉信号。 <span class="meta">判断 · Agent与智能体 · 第 517 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>与 #512 同题：感知模块可接视觉、听觉等多模态信号。可信度：高——多模态感知。</p>
+</div>
+<div class="qz answered" data-q="25" data-a="1">
+  <p class="q"><em>26</em>在AIAgent工具调用的执行过程中，同步调用模式适用于高延迟或长时间运行的任务，因为它采用非阻塞方式。 <span class="meta">判断 · Agent与智能体 · 第 518 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>同步调用会阻塞等待结果，适合快返回的短任务；高延迟长任务要用异步（非阻塞）模式，题干把两者对调了。可信度：高——调用模式。</p>
+</div>
+<div class="qz answered" data-q="26" data-a="0">
+  <p class="q"><em>27</em>AI Agent的分类维度是相互交织的。一个真实世界的AI科研助手Agent可能同时具备哪些类别属性（多选） <span class="meta">多选 · Agent与智能体 · 第 519 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>多Agent系统的组成单元</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>自主Agent</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>采用混合式架构</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>学习型Agent</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>真实科研助手 Agent 是复合体：既是多 Agent 系统的一环（A），又自主运行（B），架构是混合式（C），还能从经验中学习（D）。可信度：高——分类维度可叠加。</p>
+</div>
+<div class="qz answered" data-q="27" data-a="0">
+  <p class="q"><em>28</em>Agentic Agent通常具备哪些高级能力（多选） <span class="meta">多选 · Agent与智能体 · 第 520 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>动态任务分解</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>反思机制，以实现自我修正</span></div></div>
+  <p class="why"><b>答案 AB。</b>按本题选项范围，Agentic Agent 的高级能力是动态任务分解（A）与反思自我修正（B）。（#537 的同题把长期记忆管理、自主规划与工具迭代也列入，说明题库对「高级能力」边界有宽窄两版。）可信度：中——原卷答案；应试按选项取舍，概念上四项都成立。</p>
+</div>
+<div class="qz answered" data-q="28" data-a="0">
+  <p class="q"><em>29</em>Agent在确定需要调用工具后，通过以下哪些选项选择最优的工具实例（多选） <span class="meta">多选 · Agent与智能体 · 第 521 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>高度依赖于注册阶段提供的结构化功能描述</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>结合上下文信息进行综合排序</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>计算用户意图与各可用工具描述之间的语义相似度</span></div></div>
+  <p class="why"><b>答案 ABC。</b>选工具靠：注册时的结构化功能描述（A）、上下文综合排序（B）、意图与工具描述的语义相似度（C）；随机抽（D，见 #535）显然不对。可信度：高——选择机制。</p>
+</div>
+<div class="qz answered" data-q="29" data-a="0">
+  <p class="q"><em>30</em>慎思式架构“的AIAgent遵循”感知-规划-行动“循环以实施深思熟虑的决策 <span class="meta">判断 · Agent与智能体 · 第 522 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>慎思式架构就是「感知—规划—行动」：先把世界建模、规划好再执行，代价是反应慢。可信度：高——架构定义。</p>
+</div>
+<div class="qz answered" data-q="30" data-a="0">
+  <p class="q"><em>31</em>AIAgent的函数调用机制允许LLM在生成回复的过程中，动态选择并执行预定义的外部函数或工具 <span class="meta">判断 · Agent与智能体 · 第 523 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>函数调用允许模型在生成中动态选择并触发预先注册的外部函数/工具，结果回填后继续生成。可信度：高——机制。</p>
+</div>
+<div class="qz answered" data-q="31" data-a="1">
+  <p class="q"><em>32</em>AIAgent的环境感知模块输出仅限于文本信息，无法处理视觉或听觉信号 <span class="meta">判断 · Agent与智能体 · 第 524 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>题干把「输出」写成「仅限文本」同样不成立：Agent 可以输出图像、语音、动作指令。可信度：高——多模态输出。</p>
+</div>
+<div class="qz answered" data-q="32" data-a="0">
+  <p class="q"><em>33</em>在AI Agent业务流设计中，采用泳道图可以清晰表达不同角色的职责与时序关系 <span class="meta">判断 · Agent与智能体 · 第 526 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>泳道图按角色分列、按时间横向推进，能同时表达「谁负责」与「谁先谁后」，是业务流设计的标准画法。可信度：高——建模方法。</p>
+</div>
+<div class="qz answered" data-q="33" data-a="1">
+  <p class="q"><em>34</em>在AIAgent工具调用的执行过程中，同步调用模式i适用于高延迟或长时间运行的任务，因此它采用非阻塞方式 <span class="meta">判断 · Agent与智能体 · 第 527 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>与 #518 同题：同步是阻塞式，适用于短任务；长任务用异步。可信度：高——调用模式。</p>
+</div>
+<div class="qz answered" data-q="34" data-a="0">
+  <p class="q"><em>35</em>AI Agent的核心特征包括哪些方面？（多选） <span class="meta">多选 · Agent与智能体 · 第 528 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>推理性</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>反应性</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>自治性</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>与环境的持续交互能力</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>Agent 的经典四特征：反应性（B）、自治性（C）、推理性（A）、与环境持续交互（D）。可信度：高——Agent 定义。</p>
+</div>
+<div class="qz answered" data-q="35" data-a="0">
+  <p class="q"><em>36</em>Agentic AI是一种基于多智能体协作架构的范式，强调分工协作与整体涌现性。 <span class="meta">判断 · Agent与智能体 · 第 529 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>Agentic AI 强调多智能体分工协作、整体涌现出超越单体的能力，这是它与单体 Agent 的分野。可信度：高——概念。</p>
+</div>
+<div class="qz answered" data-q="36" data-a="0">
+  <p class="q"><em>37</em>单体智能AIAgent的设计目标通常是专注于相对狭窄且定义明确的问题域。 <span class="meta">判断 · Agent与智能体 · 第 530 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>单体 Agent 的定位就是「窄而深」：把某个明确问题域做透，而不是包打天下。可信度：高——设计定位。</p>
+</div>
+<div class="qz answered" data-q="37" data-a="0">
+  <p class="q"><em>38</em>在Agent工具调用的接口设计中，常见的标准化接口形式包括以下哪些选项？（多选） <span class="meta">多选 · Agent与智能体 · 第 531 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>OpenAPI 规范 (RESTful API)</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>JSON-RPC</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>MCP (Model Context Protocol,模型上下文协议)</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>gRPC</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>工具接口的标准化形式：OpenAPI/RESTful（A）、JSON-RPC（B）、MCP（C）、gRPC（D），四种都在用。可信度：高——接口形态。</p>
+</div>
+<div class="qz answered" data-q="38" data-a="0">
+  <p class="q"><em>39</em>AI Agent中ReAct架构的“思考”(Thought) -行动(Action) -观察(Obser vation)循环流程，整合了以下哪些优势？（多选） <span class="meta">多选 · Agent与智能体 · 第 532 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>“链式思维”(Chain-of-Thought,CoT)的逻辑推演能力</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>&quot;纯动作型”(Action-only)方法的外部工具调用能力</span></div><div class="opt" data-i="2"><span class="k">C</span><span>“全预规划”(Plan-all-at-once)方案的一次性全局规划能力</span></div><div class="opt" data-i="3"><span class="k">D</span><span>“纯静态知识库”检索的离线推理能力</span></div></div>
+  <p class="why"><b>答案 AB。</b>ReAct 整合的是 CoT 的推理链（A）＋ Action-only 的工具调用能力（B）；全预规划（C）恰恰是它反对的（要边做边调），纯静态知识检索（D）也不涉及。可信度：高——框架对比。</p>
+</div>
+<div class="qz answered" data-q="39" data-a="0">
+  <p class="q"><em>40</em>在AIAgent业务流设计中，以下哪项交互细节通常被封装起来，对用户不可见？ <span class="meta">单选 · Agent与智能体 · 第 533 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>Agent后台与各类工具之间的调用协议和异常处理机制</span></div><div class="opt" data-i="1"><span class="k">B</span><span>Agent最终输出给用户的文字回答</span></div><div class="opt" data-i="2"><span class="k">C</span><span>用户输入的原始提问内容</span></div><div class="opt" data-i="3"><span class="k">D</span><span>Agent展示给用户的任务进度摘要</span></div></div>
+  <p class="why"><b>答案 A。</b>对用户隐藏的是后台实现：Agent 与工具之间的调用协议、参数拼装、异常重试与兜底，这些是「水电管道」；B、C、D 都是用户直接看到的内容。可信度：高——封装边界。</p>
+</div>
+<div class="qz answered" data-q="40" data-a="0">
+  <p class="q"><em>41</em>将大语言模型(LLMs)整合为AIAgent 的“核心大脑”带来了以下哪些好处（多选） <span class="meta">多选 · Agent与智能体 · 第 534 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>能够将高阶目标分解为结构化子任务序列</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>实现更流畅、多轮次的人机对话与协作</span></div><div class="opt" data-i="2"><span class="k">C</span><span>具备原生硬件驱动能力，直接控制GPU底层指令</span></div><div class="opt" data-i="3"><span class="k">D</span><span>消除所有工具调用的幻觉与参数错误</span></div></div>
+  <p class="why"><b>答案 AB。</b>同上批同题：任务分解（A）与多轮协作（B）是真好处；「原生硬件驱动直控 GPU」（C）、「消除所有工具调用幻觉」（D）都是夸大。可信度：高——能力边界。</p>
+</div>
+<div class="qz answered" data-q="41" data-a="0">
+  <p class="q"><em>42</em>Agent在确定需要调用工具后，通过以下哪些选项选择最优的工具实例（多选） <span class="meta">多选 · Agent与智能体 · 第 535 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>高度依赖于注册阶段提供的结构化功能描述</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>结合上下文信息进行综合排序</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>计算用户意图与各可用工具描述之间的语义相似度</span></div><div class="opt" data-i="3"><span class="k">D</span><span>随机抽取一个可用工具直接调用</span></div></div>
+  <p class="why"><b>答案 ABC。</b>与 #521 同题，D 的「随机抽一个」是明确错项。可信度：高——选择机制。</p>
+</div>
+<div class="qz answered" data-q="42" data-a="0">
+  <p class="q"><em>43</em>在数据分析场景中，智能体扮演“数据科学家”角色时，其标准化操作序列的第一步通常是 <span class="meta">单选 · Agent与智能体 · 第 536 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>通过文件I/O工具读取数据文件</span></div><div class="opt" data-i="1"><span class="k">B</span><span>直接生成可视化图表</span></div><div class="opt" data-i="2"><span class="k">C</span><span>训练机器学习模型</span></div><div class="opt" data-i="3"><span class="k">D</span><span>输出数据分析结论</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #498 同题：第一步读数据文件；训练模型、可视化、出结论都在其后。可信度：高——分析流程。</p>
+</div>
+<div class="qz answered" data-q="43" data-a="0">
+  <p class="q"><em>44</em>Agentic Agent 通常具备哪些高级能力（多选） <span class="meta">多选 · Agent与智能体 · 第 537 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>动态任务分解</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>反思机制，以实现自我修正</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>长期记忆管理</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>自主规划与工具迭代</span></div></div>
+  <p class="why"><b>答案 ABCD。</b>本题把 Agentic Agent 的高级能力列全：动态任务分解、反思自修正、长期记忆管理、自主规划与工具迭代。可信度：高——概念特征（比 #520 的窄口径更完整）。</p>
+</div>
+<div class="qz answered" data-q="44" data-a="0">
+  <p class="q"><em>45</em>与传统应用开发范式相比，基于大模型的AIAgent 的应用的一个根本性范式转移是以下哪一个选项 <span class="meta">单选 · Agent与智能体 · 第 538 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>业务逻辑从通过硬编码实现转变为由模型动态生成并执行</span></div><div class="opt" data-i="1"><span class="k">B</span><span>全部代码都不再需要部上线</span></div><div class="opt" data-i="2"><span class="k">C</span><span>不再需要做需求分析</span></div><div class="opt" data-i="3"><span class="k">D</span><span>系统运行结果是完全确定、无随机性的</span></div></div>
+  <p class="why"><b>答案 A。</b>范式转移的本质：过去业务逻辑靠人写死（if-else、流程引擎），现在由模型在运行时理解、生成并执行；代码仍要部署上线（B 错）、需求分析照样要做（C 错）、模型输出天然带随机性（D 错）。可信度：高——范式对比。</p>
+</div>
+<div class="qz answered" data-q="45" data-a="0">
+  <p class="q"><em>46</em>Agent的长期记忆不包含哪项内容 <span class="meta">单选 · Agent与智能体 · 第 539 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>当前会话的全部对话历史</span></div><div class="opt" data-i="1"><span class="k">B</span><span>用户偏好、个人档案</span></div><div class="opt" data-i="2"><span class="k">C</span><span>跨会话沉淀的经验知识</span></div><div class="opt" data-i="3"><span class="k">D</span><span>已完成任务的总结记录</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #486、#496 同题：长期记忆是跨会话沉淀（偏好、经验、任务总结），不含当前会话的全部历史。可信度：高——记忆分层。</p>
+</div>
+<div class="qz answered" data-q="46" data-a="0">
+  <p class="q"><em>47</em>当前以大语言模型(LLMs)为核心的AI Agent在迈向AGI 的道路上，面临的主要局限不包括那一项。 <span class="meta">单选 · Agent与智能体 · 第 540 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>模型参数量过大</span></div><div class="opt" data-i="1"><span class="k">B</span><span>容易产生幻觉、事实不可靠</span></div><div class="opt" data-i="2"><span class="k">C</span><span>长时序规划推理能力弱</span></div><div class="opt" data-i="3"><span class="k">D</span><span>缺少真实世界的具身感知</span></div></div>
+  <p class="why"><b>答案 A。</b>按本卷口径，局限是幻觉（B）、长时序规划弱（C）、缺具身感知（D）；参数量过大（A）不算局限。可信度：中——原卷答案；与 #485、#493 相比，本题换掉了「上下文窗口」改成「具身感知」，说明题库按选项给答案，记「参数大不是局限」这条原理即可。</p>
+</div>
+<div class="qz answered" data-q="47" data-a="0">
+  <p class="q"><em>48</em>LangGraph框架实现多智能体协同时不依赖以下哪项机制 <span class="meta">单选 · Agent与智能体 · 第 541 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>每个节点必须使用相同的大语言模型和工具集</span></div><div class="opt" data-i="1"><span class="k">B</span><span>状态在图节点之间传递共享</span></div><div class="opt" data-i="2"><span class="k">C</span><span>条件分支控制流转逻辑</span></div><div class="opt" data-i="3"><span class="k">D</span><span>节点可以独立调用不同工具</span></div></div>
+  <p class="why"><b>答案 A。</b>LangGraph 不要求各节点用同一模型与工具（异构才是常态），它靠状态共享（B）、条件分支（C）、节点独立调工具（D）来协作。可信度：高——框架特性。</p>
+</div>
+<div class="qz answered" data-q="48" data-a="0">
+  <p class="q"><em>49</em>LangGraph多Agent流程框架相较于传统线性有向无环图(DAG)结构的核心优势是以下哪个选项 <span class="meta">单选 · Agent与智能体 · 第 542 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>对非线性、自适应和迭代式流程的支持能力</span></div><div class="opt" data-i="1"><span class="k">B</span><span>只能执行单向一次性任务</span></div><div class="opt" data-i="2"><span class="k">C</span><span>无法进行状态持久化保存</span></div><div class="opt" data-i="3"><span class="k">D</span><span>不支持多节点并行执行</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #492 同题：LangGraph 强在非线性、自适应、可迭代的循环图能力。可信度：高——框架特性。</p>
+</div>
+<div class="qz answered" data-q="49" data-a="0">
+  <p class="q"><em>50</em>以下哪项是AgenticAgent相较于WorkFlow Agent的核心优势 <span class="meta">单选 · Agent与智能体 · 第 543 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>通过自主学习和推理实现任务目标</span></div><div class="opt" data-i="1"><span class="k">B</span><span>严格按照预先编排好的固定步骤执行</span></div><div class="opt" data-i="2"><span class="k">C</span><span>执行路径完全由开发者提前写死</span></div><div class="opt" data-i="3"><span class="k">D</span><span>只适合流程固定、重复性高的任务</span></div></div>
+  <p class="why"><b>答案 A。</b>Agentic Agent 与 Workflow Agent 的分野：前者靠自主推理与学习达到目标（A），后者严格按预编排步骤走（B、C、D 都是 Workflow 的特征）。可信度：高——概念对比。</p>
+</div><h3>大模型技术 <small>7 题</small></h3>
+<div class="qz answered" data-q="50" data-a="2">
+  <p class="q"><em>51</em>在LLM调用外部工具的流程中，哪个核心环节负责从用户输入的非结构化文本中提取出结构化的函数调用参数？ <span class="meta">单选 · 大模型技术 · 第 497 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>工具描述注册(Tool Description Registration)</span></div><div class="opt" data-i="1"><span class="k">B</span><span>动态决定调用(Dynamic Invocation Decision)</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>模型推断意图(Intent Inference by the Model)</span></div><div class="opt" data-i="3"><span class="k">D</span><span>环境配与优化(Environment Adaptation and Optimization)</span></div></div>
+  <p class="why"><b>答案 C。</b>从自然语言里抽出「函数名＋参数」结构化 JSON，是模型的意图推断（语义理解＋结构化生成）；注册提供描述、决策决定调不调、环境适配是运行侧。可信度：高——流程定位。</p>
+</div>
+<div class="qz answered" data-q="51" data-a="0">
+  <p class="q"><em>52</em>基于大模型的AI Agent 推动应用构建模式从 DevOps转向LLMOps，这其中开发活动的主体可能包括以下哪些选项？（多选） <span class="meta">多选 · 大模型技术 · 第 503 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>提示词设计(Prompt Engineering)</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>模型行为对齐</span></div><div class="opt" data-i="2"><span class="k">C</span><span>纯代码编写</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>评估流水线构建</span></div></div>
+  <p class="why"><b>答案 ABD。</b>LLMOps 的开发主体转向：提示词工程（A）、模型行为对齐（B）、评估流水线（D）；纯代码编写（C）不是它的重心，反而是要被替换的部分。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="52" data-a="0">
+  <p class="q"><em>53</em>基于大模型的AI Agent 推动应用构建模式从DevOps 转向LLMOps，这其中开发活动的主体可能包括以下哪些选项？（多选） <span class="meta">多选 · 大模型技术 · 第 508 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>模型行为对齐</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>提示词设计(Prompt Engineering)</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>评估流水线构建</span></div><div class="opt" data-i="3"><span class="k">D</span><span>纯代码编写</span></div></div>
+  <p class="why"><b>答案 ABC。</b>与 #503 同题：对齐、提示词工程、评估流水线属 LLMOps 主体活动。可信度：中——原卷答案。</p>
+</div>
+<div class="qz answered" data-q="53" data-a="1">
+  <p class="q"><em>54</em>LangGraph框架中的节点必须是同构的，即所有节点都使用相同配置的LLM和工具。 <span class="meta">判断 · 大模型技术 · 第 511 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>LangGraph 的节点是异构的：可以各自挂不同模型、不同工具、不同提示，这正是多专家协作的基础。可信度：高——框架特性。</p>
+</div>
+<div class="qz answered" data-q="54" data-a="1">
+  <p class="q"><em>55</em>在LLM调用外部工具时，无论用户查询什么内容，模型都应优先尝试调用外部工具来获取信息。 <span class="meta">判断 · 大模型技术 · 第 513 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>调工具要看必要性：模型内部就会的（常识、算术、改写）不必调；乱调只会增加时延、成本和出错面。可信度：高——工具调用策略。</p>
+</div>
+<div class="qz answered" data-q="55" data-a="0">
+  <p class="q"><em>56</em>对话型个人助手如果具备“长期记忆机制&quot;，则可以维护用户偏好与历史上下文信息。 <span class="meta">判断 · 大模型技术 · 第 514 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>长期记忆的作用就是跨会话保存用户偏好与历史上下文，让助手「记得你」，这是个性化体验的基础。可信度：高——记忆机制。</p>
+</div>
+<div class="qz answered" data-q="56" data-a="1">
+  <p class="q"><em>57</em>单一的大语言模型(LLM)已经具备了实现AGI所需的所有鲁棒性与泛化能力。 <span class="meta">判断 · 大模型技术 · 第 516 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>单一 LLM 不具备 AGI 所需的鲁棒性与泛化：它幻觉、上下文有限、没有具身感知，才需要 Agent 架构（工具、记忆、规划、多体协作）来补。可信度：高——能力边界。</p>
+</div><h3>基础概念与生态 <small>3 题</small></h3>
+<div class="qz answered" data-q="57" data-a="0">
+  <p class="q"><em>58</em>Toolformer 工具赋能模型的核心机制是以下哪个选项？ <span class="meta">单选 · 基础概念与生态 · 第 491 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>通过自监督学习，让模型自主决策在何时调用何种外部工具 API</span></div><div class="opt" data-i="1"><span class="k">B</span><span>专门用于增强模型的图像识别能力</span></div><div class="opt" data-i="2"><span class="k">C</span><span>完全依赖模型内部参数化知识，不调用任何外部工具</span></div><div class="opt" data-i="3"><span class="k">D</span><span>通过人工标注大量数据来训练模型使用工具</span></div></div>
+  <p class="why"><b>答案 A。</b>Toolformer 让模型在自监督语料上自己学「哪里该插 API 调用、调哪个、参数怎么填」，靠的是自监督＋自建监督信号，不用大量人工标注。可信度：高——论文核心。</p>
+</div>
+<div class="qz answered" data-q="58" data-a="1">
+  <p class="q"><em>59</em>Toolformer 模型需要依赖数百万条人力标注的工具使用数据才能进行有效训练。 <span class="meta">判断 · 基础概念与生态 · 第 510 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>Toolformer 靠自监督自动生成工具调用的训练信号，不需要数百万条人工标注；人工标注恰恰是它要避免的成本。可信度：高——论文核心。</p>
+</div>
+<div class="qz answered" data-q="59" data-a="0">
+  <p class="q"><em>60</em>Toolformer工具赋能模型的核心机制是以下哪个选项 <span class="meta">单选 · 基础概念与生态 · 第 544 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>通过自监督学习，让模型自主决策在何时调用何种外部工具API</span></div><div class="opt" data-i="1"><span class="k">B</span><span>人工硬编码规则，固定触发工具调用</span></div><div class="opt" data-i="2"><span class="k">C</span><span>每次必须调用全部注册的工具</span></div><div class="opt" data-i="3"><span class="k">D</span><span>工具调用结果不返回给模型</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #491 同题：Toolformer 靠自监督学「何时调、调哪个、参数怎么填」；人工硬编码（B）、全量调用（C）、不回收结果（D）都不对。可信度：高——论文核心。</p>
+</div><h3>其他杂题 <small>2 题</small></h3>
+<div class="qz answered" data-q="60" data-a="0">
+  <p class="q"><em>61</em>为实现强大的&quot;行动型&quot;交互，对话型个人助手需要整合哪些关键技术组件？（多选） <span class="meta">多选 · 其他杂题 · 第 504 题</span></p>
+  <div class="opts"><div class="opt ok" data-i="0"><span class="k">A</span><span>工具使用能力以访问外部资源</span></div><div class="opt" data-i="1"><span class="k">B</span><span>仅限于单轮的文本生成能力</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>多轮规划-执行循环</span></div><div class="opt ok" data-i="3"><span class="k">D</span><span>长期记忆机制(如通过向量数据库)</span></div></div>
+  <p class="why"><b>答案 ACD。</b>行动型助手需要：工具使用（A）、多轮规划-执行循环（C）、长期记忆如向量库（D）；「仅单轮文本生成」与行动型相反，B 错。可信度：高——能力组件。</p>
+</div>
+<div class="qz answered" data-q="61" data-a="1">
+  <p class="q"><em>62</em>难以穷举与扩展“的特性意味着任务的规则与决策路径可以通过有限的条件分支完全覆盖，因此非常适合用传统的自动化脚本实现 <span class="meta">判断 · 其他杂题 · 第 525 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt ok" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>「难以穷举与扩展」意味着规则写不全、分支覆盖不住，正是不适合脚本自动化、而适合 Agent 的场景；题干因果完全反了。可信度：高——适用边界。</p>
+</div><h3>RAG与检索 <small>1 题</small></h3>
+<div class="qz answered" data-q="62" data-a="2">
+  <p class="q"><em>63</em>在商业智能（BI）自动报表生成场景中，智能体与传统 RAG 系统的主要区别是以下哪个选项？ <span class="meta">单选 · RAG与检索 · 第 490 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>仅能处理非结构化文本数据</span></div><div class="opt" data-i="1"><span class="k">B</span><span>主要侧重于开放域的知识问答</span></div><div class="opt ok" data-i="2"><span class="k">C</span><span>需具备多步操作与复杂决策能力</span></div><div class="opt" data-i="3"><span class="k">D</span><span>完全依赖预先生成的固定报告模板</span></div></div>
+  <p class="why"><b>答案 C。</b>BI 自动报表不是「查一段文字」，而是取数→计算→作图→成文的多步操作与决策，这正是 Agent 相对 RAG 的增量；RAG 只管检索问答。可信度：高——能力边界。</p>
+</div>
+  </div>
+</details>
+
+  <h2>04 自测 20 题 <small>技术链 8 + RAG 6 + Agent 6，选完立刻判，解析跟着出来</small></h2>
+  <div class="prog"><span>答对 <b id="qzOk">0</b>/20</span><button id="qzReset">重做自测</button></div>
+  <div id="quizBox">
+<div class="qz" data-q="0" data-a="0">
+  <p class="q"><em>01</em>根据人类语音指令可以自动抓取物品的机器人是一个具身智能的智能体，它可以识别人类语音并理解意图，最终在环境中实现指令。 <span class="meta">判断 · Agent与智能体 · 第 454 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>听懂语音指令→理解意图→在物理环境中执行抓取，正是具身智能体「感知—决策—行动」闭环的典型例子。可信度：高——定义匹配。</p>
+</div>
+<div class="qz" data-q="1" data-a="1">
+  <p class="q"><em>02</em>Al计算中如果有流发生延迟，会导致存储和计算资源无法充分利用。 <span class="meta">判断 · 其他杂题 · 第 468 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>按原卷判错：AI 计算里的流（流水线）延迟是常态，靠多级流水与异步掩盖，并不会导致存储与计算资源「无法充分利用」；真正伤害利用率的是数据供给不足与同步等待。可信度：存疑——原卷判错，题干表述含糊，按「错」记即可。</p>
+</div>
+<div class="qz" data-q="2" data-a="0">
+  <p class="q"><em>03</em>以下哪个选项是 AI模型训练对存储诸多诉求的最终目的？ <span class="meta">单选 · 基础概念与生态 · 第 420 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>提升GPU/NPU利用率</span></div><div class="opt" data-i="1"><span class="k">B</span><span>提升模型准确率</span></div><div class="opt" data-i="2"><span class="k">C</span><span>减少模型训练对设备数量的要求</span></div><div class="opt" data-i="3"><span class="k">D</span><span>减少模型CKPT文件体积</span></div></div>
+  <p class="why"><b>答案 A。</b>存储的一切优化（高带宽、多协议、缓存分层）最终都指向一件事：别让算力卡等数据，把 GPU/NPU 利用率拉满。准确率靠算法与数据，减卡是手段，CKPT 体积只是其中一个细节。可信度：中——原卷答案，逻辑成立。</p>
+</div>
+<div class="qz" data-q="3" data-a="0">
+  <p class="q"><em>04</em>AscendCL是一套用于在CANN上开发深度神经网络推理应用的C语言AP库，提供模型加载与执行、媒体数据处理、算子加载与执行等APl。 <span class="meta">判断 · 基础概念与生态 · 第 464 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>AscendCL 是 CANN 上的 C 语言 API 库，覆盖模型加载执行、媒体数据处理、算子加载执行、内存与设备管理，是做推理应用的编程接口。可信度：高——官方定义。</p>
+</div>
+<div class="qz" data-q="4" data-a="2">
+  <p class="q"><em>05</em>以下哪个选项不是智算设备大内存(显存)的作用？ <span class="meta">单选 · 智算与算力形态 · 第 403 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>减少模型训练时间</span></div><div class="opt" data-i="1"><span class="k">B</span><span>降低模型对算力卡数量的要求</span></div><div class="opt" data-i="2"><span class="k">C</span><span>提高模型的准确率</span></div><div class="opt" data-i="3"><span class="k">D</span><span>增加模型吞吐量</span></div></div>
+  <p class="why"><b>答案 C。</b>大显存解决的是「装得下、算得快」：减少换入换出与重算（A）、少卡也能放大模型（B）、提高吞吐（D）。它不改变算法与数据质量，因此提不了模型准确率。可信度：高——资源与精度的区别。</p>
+</div>
+<div class="qz" data-q="5" data-a="3">
+  <p class="q"><em>06</em>以下哪个选项不属于AI开发框架？ <span class="meta">单选 · 框架与工具 · 第 407 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>MindSpore</span></div><div class="opt" data-i="1"><span class="k">B</span><span>PyTorch</span></div><div class="opt" data-i="2"><span class="k">C</span><span>TensorFlow</span></div><div class="opt" data-i="3"><span class="k">D</span><span>Python</span></div></div>
+  <p class="why"><b>答案 D。</b>Python 是编程语言，不是 AI 开发框架；MindSpore、PyTorch、TensorFlow 才是。可信度：高——概念区分。</p>
+</div>
+<div class="qz" data-q="6" data-a="0">
+  <p class="q"><em>07</em>CANN是华为针对Alt场景推出的异构计算架构，支持多种Al框架，包括MindSpore、Py Torch、TensorFlow等。 <span class="meta">判断 · 框架与工具 · 第 482 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #447 同题：CANN 面向 AI 场景的异构计算架构，支持 MindSpore、PyTorch、TensorFlow 等多种框架。可信度：高——架构定位。</p>
+</div>
+<div class="qz" data-q="7" data-a="0">
+  <p class="q"><em>08</em>CANN在异腾算力平台上发挥承上启下的作用，承上是指对接多种AI框架，启下是指对接AI处理器。 <span class="meta">判断 · 芯片与算力 · 第 479 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>承上＝对接 MindSpore/PyTorch/TensorFlow 等框架，启下＝对接昇腾处理器，CANN 就在这中间做编译、算子与运行时。可信度：高——架构定位。</p>
+</div>
+<div class="qz" data-q="8" data-a="2">
+  <p class="q"><em>09</em>关于RAG技术在课程资源查询中的作用，以下哪一项是正确的？ <span class="meta">单选 · RAG与检索 · 第 335 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>RAG技术只能检索到通用的课程资源</span></div><div class="opt" data-i="1"><span class="k">B</span><span>RAG技术不能标注答案来源</span></div><div class="opt" data-i="2"><span class="k">C</span><span>RAG技术可精准提取课程特色内容并关联相关案例</span></div><div class="opt" data-i="3"><span class="k">D</span><span>使用RAG技术无法关联课程大纲与实验手册内容</span></div></div>
+  <p class="why"><b>答案 C。</b>RAG 的价值就在「把课程库里真实的特色内容检索出来再交给模型」：它既能精准取到课程特色内容，还能关联到相关案例，这也是课程资源查询要用它的原因。A 说只能检索通用资源、B 说不能标注来源（RAG 恰恰能给出处）、D 说无法关联大纲与实验手册，都反了。可信度：高——与 RAG 定义一致。</p>
+</div>
+<div class="qz" data-q="9" data-a="1">
+  <p class="q"><em>10</em>在企业知识库问答中，RAG不支持自然语言检索。 <span class="meta">判断 · RAG与检索 · 第 376 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>企业知识库问答正是 RAG 的主场，用户用自然语言提问、系统检索内部文档作答，这就是自然语言检索。可信度：高——RAG 定义。</p>
+</div>
+<div class="qz" data-q="10" data-a="1">
+  <p class="q"><em>11</em>在RAG系统中，检索模块只能使用基于关键词的检索方式。 <span class="meta">判断 · RAG与检索 · 第 386 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>检索方式有稠密向量检索、稀疏关键词检索（BM25）、混合检索，还能加重排，绝不只关键词一种。可信度：高——检索技术。</p>
+</div>
+<div class="qz" data-q="11" data-a="1">
+  <p class="q"><em>12</em>优化RAG系统时，仅需关注生成模块的性能提升即可。 <span class="meta">判断 · RAG与检索 · 第 393 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>RAG 是全链路工程：数据质量、切块策略、嵌入模型、检索与重排、Prompt、生成，任何一环拉胯都拖垮效果，只盯生成模块不够。可信度：高——优化全景。</p>
+</div>
+<div class="qz" data-q="12" data-a="2">
+  <p class="q"><em>13</em>在DeepSeek-R1强化学习中，以下哪一项是引入Rule-based Verifier的目的？ <span class="meta">单选 · 大模型技术 · 第 339 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>增加模型输出的多样性。</span></div><div class="opt" data-i="1"><span class="k">B</span><span>提高模型训练速度</span></div><div class="opt" data-i="2"><span class="k">C</span><span>确保模型输出符合特定规则和标准</span></div><div class="opt" data-i="3"><span class="k">D</span><span>降低模型参数数量</span></div></div>
+  <p class="why"><b>答案 C。</b>Rule-based Verifier 用规则/答案比对给推理结果判对错，作为强化学习的奖励信号，保证输出符合既定规则与标准（如数学答案格式、代码能否通过用例）。不负责多样性、速度、参数量。可信度：高——R1 训练机制。</p>
+</div>
+<div class="qz" data-q="13" data-a="1">
+  <p class="q"><em>14</em>在分析DeepSeek的基础模型V3与深度思考模型R1时，以下哪一项不属于使用的5R框架？ <span class="meta">单选 · 大模型技术 · 第 351 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>Regulation(规范性)</span></div><div class="opt" data-i="1"><span class="k">B</span><span>Review(回顾)</span></div><div class="opt" data-i="2"><span class="k">C</span><span>Result(结果导向)</span></div><div class="opt" data-i="3"><span class="k">D</span><span>Route(路径灵活性)</span></div></div>
+  <p class="why"><b>答案 B。</b>5R 是 Regulation（规范性）、Risk（风险）、Result（结果）、Route（路径）、Responsiveness（响应模式）五个维度；Review（回顾）不在其中。可信度：中——原卷答案，与课程给的 5R 清单一致。</p>
+</div>
+<div class="qz" data-q="14" data-a="1">
+  <p class="q"><em>15</em>根据架构的实时性要求，哪类AI Agent强调对环境变化的即时响应，通常不包含复杂的内部状态？ <span class="meta">单选 · Agent与智能体 · 第 483 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>学习型智能体</span></div><div class="opt" data-i="1"><span class="k">B</span><span>反应式架构Agent</span></div><div class="opt" data-i="2"><span class="k">C</span><span>基于模型的反射型智能体</span></div><div class="opt" data-i="3"><span class="k">D</span><span>慎思式架构Agent</span></div></div>
+  <p class="why"><b>答案 B。</b>反应式 Agent 走「感知→动作」直连，靠条件-动作规则即时响应，不维护世界模型与复杂内部状态；慎思式（D）要规划、基于模型的反射型（C）要维护内部模型，都更重；学习型（A）重在改进策略。可信度：高——Agent 架构分类。</p>
+</div>
+<div class="qz" data-q="15" data-a="0">
+  <p class="q"><em>16</em>LangGraph 多Agent 流程框架相较于传统线性有向无环图（DAG）结构的核心优势是以下哪个选项？ <span class="meta">单选 · Agent与智能体 · 第 492 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>对非线性、自适应和迭代式流程的支持能力</span></div><div class="opt" data-i="1"><span class="k">B</span><span>只能支持单个智能体顺序执行</span></div><div class="opt" data-i="2"><span class="k">C</span><span>无需任何状态维护</span></div><div class="opt" data-i="3"><span class="k">D</span><span>计算速度更快</span></div></div>
+  <p class="why"><b>答案 A。</b>LangGraph 是「有状态的循环图」：可回边、可条件跳转、可按状态反复迭代，支持非线性与自适应流程；DAG 只能单向无环。B、C、D 都说反了（它恰恰支持多 Agent、强状态、并行）。可信度：高——框架特性。</p>
+</div>
+<div class="qz" data-q="16" data-a="1">
+  <p class="q"><em>17</em>AI Agent的环境感知模块输入仅限于文本信息，无法处理视觉或听觉信号。 <span class="meta">判断 · Agent与智能体 · 第 512 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 B。</b>环境感知是多模态的：视觉（摄像头）、听觉（麦克风）、传感器都能进感知模块，纯文本只是其中一种。可信度：高——多模态感知。</p>
+</div>
+<div class="qz" data-q="17" data-a="0">
+  <p class="q"><em>18</em>在AI Agent业务流设计中，采用泳道图可以清晰表达不同角色的职责与时序关系 <span class="meta">判断 · Agent与智能体 · 第 526 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>正确</span></div><div class="opt" data-i="1"><span class="k">B</span><span>错误</span></div></div>
+  <p class="why"><b>答案 A。</b>泳道图按角色分列、按时间横向推进，能同时表达「谁负责」与「谁先谁后」，是业务流设计的标准画法。可信度：高——建模方法。</p>
+</div>
+<div class="qz" data-q="18" data-a="0">
+  <p class="q"><em>19</em>Agent的长期记忆不包含哪项内容 <span class="meta">单选 · Agent与智能体 · 第 539 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>当前会话的全部对话历史</span></div><div class="opt" data-i="1"><span class="k">B</span><span>用户偏好、个人档案</span></div><div class="opt" data-i="2"><span class="k">C</span><span>跨会话沉淀的经验知识</span></div><div class="opt" data-i="3"><span class="k">D</span><span>已完成任务的总结记录</span></div></div>
+  <p class="why"><b>答案 A。</b>与 #486、#496 同题：长期记忆是跨会话沉淀（偏好、经验、任务总结），不含当前会话的全部历史。可信度：高——记忆分层。</p>
+</div>
+<div class="qz" data-q="19" data-a="0">
+  <p class="q"><em>20</em>Toolformer 工具赋能模型的核心机制是以下哪个选项？ <span class="meta">单选 · 基础概念与生态 · 第 491 题</span></p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>通过自监督学习，让模型自主决策在何时调用何种外部工具 API</span></div><div class="opt" data-i="1"><span class="k">B</span><span>专门用于增强模型的图像识别能力</span></div><div class="opt" data-i="2"><span class="k">C</span><span>完全依赖模型内部参数化知识，不调用任何外部工具</span></div><div class="opt" data-i="3"><span class="k">D</span><span>通过人工标注大量数据来训练模型使用工具</span></div></div>
+  <p class="why"><b>答案 A。</b>Toolformer 让模型在自监督语料上自己学「哪里该插 API 调用、调哪个、参数怎么填」，靠的是自监督＋自建监督信号，不用大量人工标注。可信度：高——论文核心。</p>
+</div></div>
+
+  <h2>05 还缺什么 <small>写清楚，不冒充有</small></h2>
+  <div class="card"><div class="gap"><span class="tag have">已有</span><span><b>三库题目与解析</b>　210 题原文、选项、答案、逐题手写解析全部在站内，可搜可筛（题库里也能按库抽题）</span><span class="who"></span></div><div class="gap"><span class="tag have">已有</span><span><b>按知识点摊开</b>　16 个知识点，矩阵表能看出哪块题多、哪块只有个位数</span><span class="who"></span></div><div class="gap"><span class="tag miss">待补</span><span><b>3+1 官方课程大纲 / 教材目录</b>　题库里只有题，没有这门课的章节结构和学时；要按章复习得有大纲，你发我就按章重排</span><span class="who">等材料</span></div><div class="gap"><span class="tag miss">待补</span><span><b>3+1 的动手练习</b>　三库偏概念和流程（RAG 怎么串、Agent 怎么编排），没有可判分的虚练关；可做「流程排序 / 配置填空」型关卡，目前没做</span><span class="who">未做</span></div><div class="gap"><span class="tag want">不猜</span><span><b>题目 tier 字段</b>　题里有 tier（g / y / r），来源和含义没核实，页面不展示，不拿它当难度标签</span><span class="who">不猜</span></div></div>
+
+  <div class="foot">
+    <p>灵度工坊 · 3+1 单页｜样式与网络 / Linux / Python 三页共用 <code>assets/course.css</code>｜数据 <code>data/questions.json</code> + <code>data/explain.json</code></p>
+    <p><a href="./">回主站</a> · <a href="./net.html">网络</a> · <a href="./linux.html">Linux</a> · <a href="./python.html">Python</a> · <a href="./ai31.html">3+1</a></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = "ld.ai31.v1";
+  function all() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function st() { var a = all(); if (!a.q || typeof a.q !== "object") a.q = {}; return a; }
+  function put(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  var qzs = [].slice.call(document.querySelectorAll("#quizBox .qz"));
+  function paintQ() {
+    var s = st(), ok = 0;
+    qzs.forEach(function (q, i) {
+      var v = s.q[i], a = parseInt(q.getAttribute("data-a"), 10);
+      [].slice.call(q.querySelectorAll(".opt")).forEach(function (o) {
+        var oi = parseInt(o.getAttribute("data-i"), 10);
+        o.classList.toggle("ok", typeof v === "number" && oi === a);
+        o.classList.toggle("no", typeof v === "number" && oi === v && v !== a);
+      });
+      if (typeof v === "number") { q.classList.add("answered"); if (v === a) ok++; }
+      else q.classList.remove("answered");
+    });
+    var el = document.getElementById("qzOk");
+    if (el) el.textContent = ok;
+  }
+  qzs.forEach(function (q, i) {
+    q.addEventListener("click", function (e) {
+      var o = e.target.closest ? e.target.closest(".opt") : null;
+      if (!o) return;
+      var s = st(); s.q[i] = parseInt(o.getAttribute("data-i"), 10); put(s); paintQ();
+    });
+  });
+  paintQ();
+  var rz = document.getElementById("qzReset");
+  if (rz) rz.addEventListener("click", function () { var s = st(); s.q = {}; put(s); paintQ(); });
+
+  var o1 = document.getElementById("bkOpen"), o2 = document.getElementById("bkShut");
+  if (o1) o1.addEventListener("click", function () {
+    [].slice.call(document.querySelectorAll("details.bk")).forEach(function (d) { d.open = true; });
+  });
+  if (o2) o2.addEventListener("click", function () {
+    [].slice.call(document.querySelectorAll("details.bk")).forEach(function (d) { d.open = false; });
+  });
+
+  /* 搜题干：命中就把该库展开，题目逐条显隐 */
+  var inp = document.getElementById("qs");
+  if (inp) inp.addEventListener("input", function () {
+    var v = inp.value.trim().toLowerCase();
+    [].slice.call(document.querySelectorAll("details.bk")).forEach(function (d) {
+      var any = false;
+      [].slice.call(d.querySelectorAll("#quizBox .qz, .tbody .qz")).forEach(function (q) {
+        if (q.closest("#quizBox")) return;
+        var hit = !v || q.textContent.toLowerCase().indexOf(v) >= 0;
+        q.style.display = hit ? "" : "none";
+        if (hit && v) any = true;
+      });
+      if (v) d.open = any;
+    });
+  });
+})();
+</script>
+</body>
+</html>
