@@ -25,6 +25,11 @@ def ship_css():
     open(dst, "wb").write(data)
     return len(data)
 
+
+def esc(s):
+    """看图题那些手写命令里有 < > & ，统一转义。"""
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
 # 教材目录：2026-12-14 用户拍的四页目录（第 I–VIII 页）逐条录入，页码按书上印的。
 # 只录「章 / 节 / 目」三级标题，不复述正文——正文那本书还在用户手里。
 BOOK = [
@@ -298,6 +303,7 @@ def build():
         "{{MODELS}}": "、".join("%s × %d" % (m, n) for m, n in models[:6]),
         "{{CARDS}}": "".join(cards),
         "{{BOOK}}": book_html(),
+        "{{LOOK}}": look_html(),
     }
     for k, v in reps.items():
         html = html.replace(k, v)
@@ -306,6 +312,176 @@ def build():
     ship_css()
     print("net.html: %d 字节 | 拓扑 %d 组（原始 %d 份）/ 设备 %d / 链路 %d | 题库 %d"
           % (len(html.encode("utf-8")), len(groups), topo["count"], dev_total, link_total, stats["n"]))
+
+
+# ---------------------------------------------------------------- 05b 看图题
+# 四块没有虚练关的实验：给拓扑、给逐台顺序、给判分要点。
+# 命令按 VRP V200R 系列写（客户机 / 服务器两侧都写），不同版本个别关键字有差异，
+# 现场以设备上的 ? 帮助为准——这一条也印在页面上，不装成唯一写法。
+LOOK = [
+    {
+        "no": "A",
+        "title": "STP：谁当根桥，哪条口被堵",
+        "ch": "第 7 章 · 7.2 / 7.7",
+        "meta": "2 台交换机 + 2 台 PC",
+        "key": "stp 生成树 根桥 root primary priority 阻塞 alternate designated",
+        "topo": """        SW1 (优先级 4096，想让它当根)
+        /        \\
+   GE0/0/1      GE0/0/2
+      /            \\
+   SW2 ----------- SW3
+   GE0/0/3        GE0/0/3      <- 这条互连会被堵一头
+     |               |
+    PC1             PC2""",
+        "steps": [
+            ("SW1（系统视图）", "stp mode rstp（或 stp mode stp，按课程要求统一）"),
+            ("SW1", "stp root primary —— 等价于把优先级压到 0；想自己指定就 stp priority 4096"),
+            ("SW2", "stp root secondary —— 备根，优先级 4096"),
+            ("SW3", "什么都不改，让它当普通桥（万一它 MAC 最小，先确认没抢到根）"),
+            ("验证", "display stp brief 看每口角色与状态：ROOT / DES / ALTE，FWD 或 DISCARDING"),
+        ],
+        "judge": [
+            ("根桥是不是 SW1", "display stp 顶部 CIST Root/ID 应该是 SW1 的桥 ID（优先级 + MAC）"),
+            ("堵的是不是该堵的口", "非根桥之间那条互连，靠根桥一侧是 DES/FWD，另一侧是 ALTE/DISCARDING"),
+            ("PC 能不能通", "PC1 ping PC2 通；断掉 SW2 上联，收敛后仍通"),
+        ],
+        "pit": [
+            "只改了 priority 没确认生效：display stp 里根桥 ID 还是别人",
+            "把根桥设在接入层交换机上——拓扑变了以后路径全乱",
+            "看到 ALTE / DISCARDING 就当故障：那正是防环该有的样子",
+            "STP 和 RSTP 混着配：同一广播域里模式不一致会收敛异常，考试统一用一种",
+        ],
+    },
+    {
+        "no": "B",
+        "title": "WLAN 组网：AC 旁挂，AP 上线，STA 拿地址",
+        "ch": "第 8 章 · 8.4.2 二层旁挂 / 8.4.3 三层旁挂",
+        "meta": "1 台 AC + 1 台交换机 + 1 台 AP + 1 台 STA",
+        "key": "wlan ac ap capwap ssid vap security wpa psk 旁挂 二层 三层",
+        "topo": """     AC (旁挂)
+       |  GE0/0/1  trunk: 放通 100 101
+    SW1 GE0/0/1
+       |  GE0/0/2  trunk: pvid 100, 放通 100 101
+      AP
+       ))) 无线
+      STA        <- 业务 VLAN 101，地址由 AC 的 Vlanif101 池发
+管理 VLAN 100；业务 VLAN 101""",
+        "steps": [
+            ("AC：建 VLAN 与地址", "vlan batch 100 101；interface Vlanif100 → ip address 192.168.100.1 24"),
+            ("AC：开 DHCP 发管理地址", "dhcp enable；Vlanif100 下 dhcp select interface（管理段先让 AP 拿到地址）"),
+            ("AC：指定 CAPWAP 源", "capwap source interface Vlanif100 —— 必须是 AP 能到的三层口"),
+            ("AC：建模板", "wlan 视图：security-profile name s1 → security wpa-wpa2 psk pass-phrase *** aes；ssid-profile name p1 → ssid 名字；vap-profile name v1 → service-vlan vlan-id 101 + 绑 s1 / p1"),
+            ("AC：下发到 AP 组", "ap-group name g1 → vap-profile v1 wlan 1 radio all；ap auth-mode no-auth（实验环境免认证）"),
+            ("SW1", "接 AC 的口 trunk allow-pass vlan 100 101；接 AP 的口 trunk pvid vlan 100 + allow-pass vlan 100 101"),
+            ("验证", "display ap all 看 State 是否 nor；STA 连上后能否拿到 101 段地址、ping 通网关"),
+        ],
+        "judge": [
+            ("AP 有没有上线", "display ap all 里 State = nor，不是 flt / cfg"),
+            ("CAPWAP 通不通", "AC 能 ping 到 AP 的管理地址；源接口选错就永远不上线"),
+            ("业务 VLAN 通不通", "SW1 两个 trunk 都放通了 100 和 101；只放 100 时 STA 拿不到业务地址"),
+            ("SSID 能不能搜到", "ssid-profile 绑进了 vap-profile，vap-profile 又下发到 ap-group；漏一环就搜不到"),
+        ],
+        "pit": [
+            "capwap source interface 用了业务网段的三层口，AP 找不到 AC",
+            "接 AP 的口漏了 trunk pvid vlan 100，AP 管理报文打不上 VLAN 标签",
+            "security-profile 建了但没被 vap-profile 引用，等于没配",
+            "三层旁挂时 AC 与 AP 不同网段：要确认 AC 有回程路由，且中间设备放通 CAPWAP（UDP 5246/5247）",
+        ],
+    },
+    {
+        "no": "C",
+        "title": "PPPoE：服务器拨号池 + 客户端拨上去",
+        "ch": "第 9 章 · 9.2 / 9.5",
+        "meta": "1 台 PPPoE Server（AR）+ 1 台客户端（AR）",
+        "key": "pppoe ppp chap pap dialer virtual-template 拨号 地址池",
+        "topo": """  AR1 (Server)  GE0/0/0 --------- GE0/0/0  AR2 (Client)
+   10.10.10.1/24                         Dialer1: ip address ppp-negotiate
+   地址池 10.10.10.10-10.10.10.20""",
+        "steps": [
+            ("Server：账号", "aaa → local-user pppoe password cipher *** → local-user pppoe service-type ppp"),
+            ("Server：地址池", "ip pool p1 → network 10.10.10.0 mask 255.255.255.0"),
+            ("Server：虚拟模板", "interface Virtual-Template1 → ppp authentication-mode chap → ip address 10.10.10.1 24 → remote address pool p1"),
+            ("Server：绑到物理口", "interface GigabitEthernet0/0/0 → pppoe-server bind Virtual-Template 1"),
+            ("Client：拨号口", "interface Dialer1 → link-protocol ppp → ppp chap user pppoe / ppp chap password cipher *** → ip address ppp-negotiate → dialer bundle 1"),
+            ("Client：物理口触发", "interface GigabitEthernet0/0/0 → pppoe-client dial-bundle-number 1"),
+            ("Client：默认路由", "ip route-static 0.0.0.0 0.0.0.0 Dialer1"),
+            ("验证", "Server：display pppoe-server session all；Client：display interface Dialer1 看是不是 up、地址是不是池里发的"),
+        ],
+        "judge": [
+            ("会话建没建起来", "display pppoe-server session all 有一行，State 是 Up"),
+            ("地址发没发出去", "客户端 Dialer1 的 IP 落在 10.10.10.10–20 之间"),
+            ("认证方式对不对", "两边 chap / pap 要一致；服务器 chap、客户端 pap 会一直认证失败"),
+            ("能不能出去", "客户端 ping 10.10.10.1 通；有默认路由指向 Dialer1"),
+        ],
+        "pit": [
+            "Virtual-Template 建了但没 bind 到物理口，客户端一直停在 PADI 阶段",
+            "客户端忘写 dialer bundle，Dialer 口不拨",
+            "ip address 写死成和服务器同段，冲突；客户端要用 ppp-negotiate",
+            "aaa 里只建了用户没写 service-type ppp，认证直接失败",
+        ],
+    },
+    {
+        "no": "D",
+        "title": "IPSec VPN：两条内网走公网互通",
+        "ch": "第 12 章 · 12.3",
+        "meta": "2 台 AR 对等体 + 两侧内网",
+        "key": "ipsec ike proposal pre-share acl 3000 policy isakmp esp ah 隧道",
+        "topo": """ 内网 192.168.10.0/24 --- AR1 ====公网 202.1.1.0/24==== AR2 --- 内网 192.168.20.0/24
+                          202.1.1.1                202.1.1.2
+AR1：acl 3000 放 10 段 → 20 段；公网口应用 ipsec policy
+AR2：acl 3000 放 20 段 → 10 段（镜像）""",
+        "steps": [
+            ("两侧：定义感兴趣流", "acl 3000 → rule permit ip source 192.168.10.0 0.0.0.255 destination 192.168.20.0 0.0.0.255（AR2 写反过来的）"),
+            ("两侧：IKE 提议", "ike proposal 1 → authentication-method pre-share → encryption-algorithm aes-cbc-128 → dh group2 → authentication-algorithm sha1"),
+            ("两侧：对等体", "ike peer ar2 v1 → pre-shared-key cipher *** → remote-address 202.1.1.2（AR2 指 202.1.1.1）"),
+            ("两侧：IPSec 提议", "ipsec proposal p1 → esp authentication-algorithm sha1 → esp encryption-algorithm aes"),
+            ("两侧：策略", "ipsec policy pol1 10 isakmp → security acl 3000 → ike-peer ar2 → proposal p1"),
+            ("两侧：应用到公网口", "interface GigabitEthernet0/0/1 → ipsec policy pol1"),
+            ("两侧：去内网的路由", "各自写一条到对端内网的静态路由，下一跳指公网对端"),
+            ("验证", "display ike sa 看 Phase 1/2 是否 Established；display ipsec sa 看有没有 SA；内网互 ping"),
+        ],
+        "judge": [
+            ("IKE 通没通", "display ike sa 里两个阶段都是 Established；卡在 phase1 多半是 pre-shared-key 或 proposal 不一致"),
+            ("SA 有没有建", "display ipsec sa 有 inbound / outbound 两条，spi 对得上"),
+            ("感兴趣流对不对", "两侧 acl 必须镜像；一边放 10→20、一边放 20→10，少一边就只通单向"),
+            ("业务通不通", "192.168.10.x ping 192.168.20.x 通；tracert 看不到公网中间跳（被隧道吞了）"),
+        ],
+        "pit": [
+            "acl 只在一边写了，另一边用 any：能建 SA 但流量匹配不上",
+            "proposal 参数不一致（aes vs 3des、sha1 vs sha2），IKE 一直协商失败",
+            "policy 建了没应用到接口，等于没配",
+            "NAT 和 IPSec 同时存在时，NAT 把流量先转了，要在 NAT 的 acl 里 deny 掉去对端内网的流量",
+        ],
+    },
+]
+
+
+def look_html():
+    out = []
+    for it in LOOK:
+        steps = "".join("<li><b>%s</b>　<code>%s</code></li>" % (esc(a), esc(b)) for a, b in it["steps"])
+        judge = "".join("<tr><td>%s</td><td>%s</td></tr>" % (esc(a), esc(b)) for a, b in it["judge"])
+        pit = "".join("<li>%s</li>" % esc(x) for x in it["pit"])
+        out.append("""
+<details class="topo" data-key="%s %s">
+  <summary>
+    <span class="idx">%s</span>
+    <span class="tt">%s</span>
+    <span class="meta">%s · %s</span>
+  </summary>
+  <div class="tbody">
+    <div class="svgwrap" style="padding:12px 14px"><pre style="margin:0;background:none;color:var(--ink);font-size:12px;line-height:1.55">%s</pre></div>
+    <b class="lb">逐台配置顺序</b>
+    <ol class="levels">%s</ol>
+    <b class="lb">判分要点</b>
+    <table><thead><tr><th style="width:34%%">看什么</th><th>合格长什么样</th></tr></thead><tbody>%s</tbody></table>
+    <b class="lb">常见的四个错</b>
+    <ul class="pits">%s</ul>
+    <p class="hint">命令按 VRP V200R 系列写；不同版本个别关键字有差异（比如 ike peer 后面的 v1），现场以设备上的 <code>?</code> 帮助为准。</p>
+  </div>
+</details>""" % (it["title"], it["key"], it["no"], it["title"], it["ch"], it["meta"],
+                  esc(it["topo"]), steps, judge, pit))
+    return "".join(out)
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -334,7 +510,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
 
   <h1>网络：这场期末要配的、要背的、要排错的</h1>
-  <p class="lead">这一页只服务网络一门。上面是老师更正的硬口径，中间是命令速查，接着是教材 13 章的目录（节 / 目 / 页码），下面是把 25 份 eNSP 作业拓扑拆开后的设备表、链路表、题面原文和地址标注——不装 eNSP 也能看清每次作业要求你配成什么样。最后是 16 关 VRP 虚练台入口和缺口清单。</p>
+  <p class="lead">这一页只服务网络一门。上面是老师更正的硬口径，中间是命令速查，接着是教材 13 章的目录（节 / 目 / 页码），下面是把 25 份 eNSP 作业拓扑拆开后的设备表、链路表、题面原文和地址标注——不装 eNSP 也能看清每次作业要求你配成什么样。最后是 16 关 VRP 虚练台、四块多设备看图题（STP / WLAN / PPPoE / IPSec）和缺口清单。</p>
 
   <div class="count">
     <div class="pill"><b>{{TOPO}}</b>份作业拓扑<i>原始 {{TOPO_RAW}} 份，同结构合并</i></div>
@@ -497,14 +673,18 @@ display ap all</pre>
     </div>
   </div>
 
-  <h2>06 题库分布 <small>1507 题，按题型和知识点分</small></h2>
+  <h2>06 看图题：STP / WLAN / PPPoE / IPSec <small>这四块要多台设备对着配，做不成单机虚练关；给拓扑、逐台顺序、判分要点</small></h2>
+  <div class="note">这四章的共同点：一台设备配不出一半，两边得对着配，参数还得镜像。所以没放进虚练台（单机判不了），做成能对着查的图：拓扑 → 逐台顺序 → 判分看什么 → 常见错。<b>命令按 VRP 写，不是这门教材上的原文</b>；版本差异以设备上的 <code>?</code> 为准。</div>
+  {{LOOK}}
+
+  <h2>07 题库分布 <small>1507 题，按题型和知识点分</small></h2>
   <div class="card">
     <p class="mono" style="font-size:13px">单选 {{S}} · 多选 {{M}} · 判断 {{J}} · 填空 {{F}}　｜　{{MODELS}}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">{{TOPICS}}</div>
     <p style="margin-top:12px"><a href="./#bank">去题库做网络赛道 →</a></p>
   </div>
 
-  <h2>07 缺口清单 <small>哪些已经有了，哪些还缺</small></h2>
+  <h2>08 缺口清单 <small>哪些已经有了，哪些还缺</small></h2>
   <div class="card">
     <div class="gap"><span>作业拓扑（设备 / 链路 / 题面 / 地址标注）</span><span>25 份 eNSP 工程已解析进本页</span><span class="tag have">已有</span></div>
     <div class="gap"><span>命令口径（VLAN/Trunk/单臂/OSPF/DHCP/NAT）</span><span>按老师更正 + 第八次作业真实配置整理</span><span class="tag have">已有</span></div>
@@ -513,7 +693,8 @@ display ap all</pre>
     <div class="gap"><span>教材目录（13 章 / 节 / 目 + 页码）</span><span>你拍的四页目录已逐条录入，见上面 04</span><span class="tag have">已有</span></div>
     <div class="gap"><span>老师 25 台设备方案正文</span><span>只拿到骨架（角色、连线表、地址规划、命令口径、验证清单），正文 .md 不在本机</span><span class="tag miss">待补</span></div>
     <div class="gap"><span>13 章讲义正文 + E1–E16 实验详解</span><span>目录有了，正文（每个实验的步骤/截图/排错）还没有，现在只到节标题这一级</span><span class="tag miss">待补</span></div>
-    <div class="gap"><span>虚练台未覆盖的四块</span><span>STP / WLAN（AC+AP）/ PPPoE / IPSec VPN：只有题库选择判断，没有配置关</span><span class="tag want">下一步</span></div>
+    <div class="gap"><span>四块看图题（STP / WLAN / PPPoE / IPSec）</span><span>拓扑 + 逐台顺序 + 判分要点 + 常见错，见上面 06；命令按 VRP 写，版本差异标注了</span><span class="tag have">已有</span></div>
+    <div class="gap"><span>这四块的可判分虚练关</span><span>单机模拟判不了「AP 上线」「IKE 协商」这种跨设备状态；要做得先扩成双设备模拟器，成本高于收益</span><span class="tag want">暂不做</span></div>
     <div class="gap"><span>现场三项</span><span>路由器物理口编号对应、两台 AP 的 SN、Server2 内网地址</span><span class="tag want">现场核</span></div>
   </div>
   <div class="note">把上面两份正文（.md / .docx）发我，这一页就按节拆开补齐：方案按「设备角色 → 连线 → 地址 → 每台命令 → 验证」排，讲义按「章 → 考点 → 实验」排，都不再另开新页。</div>

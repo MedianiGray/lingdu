@@ -130,3 +130,8 @@ details.bk .tt{flex:1 1 auto;min-width:0;font-size:14px}
 
 .gap .who:empty{display:none}
 
+
+.lb{display:block;font-size:12px;color:var(--sub);margin:14px 0 4px}
+ul.pits{margin:4px 0 0 20px;padding:0;font-size:13px}
+ul.pits li{margin:5px 0;color:var(--sub)}
+
