@@ -341,7 +341,7 @@ def main():
 
   <div class="foot">
     <p>灵度工坊 · 资料台账｜数字来自 <code>data/wps/coverage.json</code>、<code>data/wps/text-index.json</code>、<code>data/questions.json</code>、<code>data/explain.json</code></p>
-    <p><a href="./">回主站</a> · <a href="./net.html">网络</a> · <a href="./linux.html">Linux</a> · <a href="./python.html">Python</a> · <a href="./ai31.html">3+1</a></p>
+    <p><a href="./">回主站</a> · <a href="./net.html">网络</a> · <a href="./linux.html">Linux</a> · <a href="./python.html">Python</a> · <a href="./ai31.html">3+1</a> · <a href="./deps.html">依赖表</a></p>
   </div>
 </div>
 

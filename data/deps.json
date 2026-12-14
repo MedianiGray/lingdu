@@ -1,0 +1,473 @@
+{
+ "template": {
+  "lines": 690,
+  "sections": [
+   "caseResPanel",
+   "caseStatPanel"
+  ],
+  "views": [
+   "plat"
+  ],
+  "inline_scripts": 2,
+  "srcs": [
+   "data/bank.js?v=__DATA_V__",
+   "assets/app.js?v=__APP_V__"
+  ],
+  "mods": [
+   "plat",
+   "final",
+   "syllabus",
+   "bank",
+   "lab",
+   "notes",
+   "resources",
+   "wps",
+   "method",
+   "volumes",
+   "import",
+   "legal"
+  ],
+  "ids": 177
+ },
+ "app": {
+  "lines": 6281,
+  "keys": [
+   [
+    "ld.labmode",
+    "vrp.js",
+    [
+     1647,
+     1673
+    ],
+    2
+   ],
+   [
+    "ld.py.v1",
+    "vrp.js",
+    [
+     1610
+    ],
+    1
+   ],
+   [
+    "ld.vrp.v2",
+    "vrp.js",
+    [
+     11
+    ],
+    1
+   ],
+   [
+    "ld.wps2d.v1",
+    "app.js",
+    [
+     5792
+    ],
+    1
+   ],
+   [
+    "tikuHub.cloud.v1",
+    "app.js",
+    [
+     591,
+     3747,
+     3759,
+     3860,
+     3928
+    ],
+    5
+   ],
+   [
+    "tikuHub.extra.v1",
+    "app.js",
+    [
+     1625,
+     1633
+    ],
+    2
+   ],
+   [
+    "tikuHub.hd.v1",
+    "app.js",
+    [
+     1588
+    ],
+    1
+   ],
+   [
+    "tikuHub.lab.v1",
+    "vrp.js",
+    [
+     1593
+    ],
+    1
+   ],
+   [
+    "tikuHub.mock.v1",
+    "app.js",
+    [
+     4838
+    ],
+    1
+   ],
+   [
+    "tikuHub.platform.v1",
+    "app.js",
+    [
+     508
+    ],
+    1
+   ],
+   [
+    "tikuHub.set.v1",
+    "app.js",
+    [
+     3747,
+     3862,
+     3930
+    ],
+    3
+   ],
+   [
+    "tikuHub.set.v2",
+    "app.js",
+    [
+     34
+    ],
+    1
+   ],
+   [
+    "tikuHub.sync.v1",
+    "app.js",
+    [
+     3713
+    ],
+    1
+   ],
+   [
+    "tikuHub.v2",
+    "app.js",
+    [
+     33,
+     3747,
+     3858,
+     3926
+    ],
+    4
+   ],
+   [
+    "tikuHub.vol.v1",
+    "app.js",
+    [
+     3471,
+     3747,
+     3859,
+     3927
+    ],
+    4
+   ],
+   [
+    "tikuHub.volLocal.v1",
+    "app.js",
+    [
+     3509,
+     3747,
+     3861,
+     3929
+    ],
+    4
+   ]
+  ],
+  "dupes": [
+   [
+    "esc",
+    2
+   ],
+   [
+    "paint",
+    2
+   ]
+  ],
+  "binds": 62,
+  "ids": 201,
+  "unbound": [
+   "aiDot",
+   "aiGen",
+   "aiText",
+   "ansPeek",
+   "ansPeekBox",
+   "autoNextBtn",
+   "bankBar",
+   "bankData",
+   "bankRows",
+   "caseEntries",
+   "caseResPanel",
+   "caseStatPanel",
+   "clChapters",
+   "clExam",
+   "clLead",
+   "clProg",
+   "clSpace",
+   "clSprint",
+   "clStats",
+   "cloudMapEntry",
+   "cloudQuickRow",
+   "cloudStage",
+   "collectStat",
+   "dashExport",
+   "dropZone",
+   "examCard",
+   "extraBtn",
+   "fb",
+   "fbNext",
+   "fbNextRecite",
+   "fbPaper",
+   "fileInput",
+   "fillIn",
+   "hdFold",
+   "hdNow",
+   "histList",
+   "histOv",
+   "histQid",
+   "homeDash",
+   "homeExtra",
+   "judgeBox",
+   "jumpNo",
+   "ldUrl",
+   "mCaseA",
+   "mCaseB",
+   "mCaseC",
+   "mCaseD",
+   "memBody",
+   "memCard",
+   "memMeta",
+   "memOpen",
+   "memOv",
+   "mindBack",
+   "mindBtn",
+   "mindCanvas",
+   "mindPngBtn",
+   "mindStage",
+   "mindStat",
+   "mindSvgBtn",
+   "mindTitle",
+   "mkBody",
+   "mkClock",
+   "mkProg",
+   "mkTitle",
+   "mockEntry",
+   "mockStage",
+   "mrExport",
+   "mrFile",
+   "mrHist",
+   "mrImport",
+   "mrReset",
+   "myRec",
+   "nChips",
+   "nCnt",
+   "nGrid",
+   "nMore",
+   "nMoreWrap",
+   "nQ",
+   "navTip",
+   "notes",
+   "opts",
+   "pDue",
+   "pMast",
+   "pNew",
+   "pNote",
+   "pReview",
+   "paperOv",
+   "parseMsg",
+   "ppBody",
+   "ppHint",
+   "ppMeta",
+   "ppTitle",
+   "pvWrap",
+   "qkCount",
+   "qkMsg",
+   "qkStem",
+   "qkType",
+   "qmeta",
+   "quickStage",
+   "rChips",
+   "rGrid",
+   "rMoreWrap",
+   "rawText",
+   "rpKv",
+   "rpNext",
+   "rpTier",
+   "rpTitle",
+   "rpTopic",
+   "rpType",
+   "rvBody",
+   "rvMeta",
+   "rvQuick",
+   "rvTitle",
+   "sInput",
+   "sList",
+   "sMeta",
+   "sScope",
+   "sType",
+   "selfNo",
+   "selfOk",
+   "setColorDot",
+   "setOv",
+   "sheet",
+   "sheetStat",
+   "sheetToggle",
+   "stLM",
+   "stLS",
+   "stOCR",
+   "stage",
+   "stageBank",
+   "stageProg",
+   "stem",
+   "syncBox",
+   "syncGist",
+   "syncGistRow",
+   "syncHttpRow",
+   "syncKey",
+   "syncKeyRow",
+   "syncKind",
+   "syncMsg",
+   "syncOpen",
+   "syncToken",
+   "syncTokenLab",
+   "syncUrl",
+   "toolsOv",
+   "typeBar",
+   "verLine",
+   "verifyBtn",
+   "verifyPanel",
+   "volFoot",
+   "volJudgeRow",
+   "volList",
+   "volMain",
+   "volModes",
+   "volName",
+   "volNew",
+   "volNewBody",
+   "volNewBtn",
+   "volNewKind",
+   "volNewMsg",
+   "volNewTitle",
+   "volProg",
+   "volSide",
+   "volStage",
+   "vpBad",
+   "vpDoubtOnly",
+   "vpExit",
+   "vpOk",
+   "vpOpenSpace",
+   "w2Drill",
+   "wps2",
+   "wpsBrief",
+   "wpsChips",
+   "wpsCount",
+   "wpsCover",
+   "wpsList",
+   "wpsMore",
+   "wpsN",
+   "wpsQ",
+   "wpsRoot",
+   "wpsSum",
+   "wpsTopics"
+  ]
+ },
+ "vrp": {
+  "lines": 1692,
+  "keys": [
+   "ld.labmode",
+   "ld.py.v1",
+   "ld.vrp.v2",
+   "tikuHub.lab.v1"
+  ]
+ },
+ "mods": [
+  {
+   "id": "bank",
+   "section": "bank",
+   "title": "四个例子：HCIA-AI、云赛道、基础软件、网络赛道",
+   "ids": 18,
+   "lines": 41
+  },
+  {
+   "id": "final",
+   "section": "final",
+   "title": "先把要考的拿下：Linux、Python、华为路由与交换",
+   "ids": 3,
+   "lines": 14
+  },
+  {
+   "id": "import",
+   "section": "import",
+   "title": "把别人的题库，变成你的背题界面",
+   "ids": 17,
+   "lines": 44
+  },
+  {
+   "id": "lab",
+   "section": "lab",
+   "title": "题目背会了，手还得会动",
+   "ids": 16,
+   "lines": 51
+  },
+  {
+   "id": "legal",
+   "section": "legal",
+   "title": "收录边界与免责",
+   "ids": 1,
+   "lines": 31
+  },
+  {
+   "id": "method",
+   "section": "method",
+   "title": "四步背题法：视线先落地，错题才扎根",
+   "ids": 7,
+   "lines": 54
+  },
+  {
+   "id": "notes",
+   "section": "notes",
+   "title": "你做了多少题、错在哪，和散在对话里的实操条目",
+   "ids": 9,
+   "lines": 28
+  },
+  {
+   "id": "plat",
+   "section": "plat",
+   "title": "一个平台：期末先保三科，题库当主驾",
+   "ids": 2,
+   "lines": 20
+  },
+  {
+   "id": "resources",
+   "section": "resources",
+   "title": "不只是题库，是一个备赛资源平台",
+   "ids": 6,
+   "lines": 21
+  },
+  {
+   "id": "syllabus",
+   "section": "syllabus",
+   "title": "官方考纲拆到知识点，不是转述",
+   "ids": 5,
+   "lines": 16
+  },
+  {
+   "id": "volumes",
+   "section": "volumes",
+   "title": "题目之外：知识卷按结构分型收纳",
+   "ids": 5,
+   "lines": 14
+  },
+  {
+   "id": "wps",
+   "section": "wps",
+   "title": "云库里的学习资料，也进同一个搜索框",
+   "ids": 13,
+   "lines": 36
+  }
+ ]
+}

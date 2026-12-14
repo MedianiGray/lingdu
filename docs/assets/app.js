@@ -993,7 +993,7 @@ window.__BOOT_PLATFORM = function (ctx) {
   var store = load();
   if (store._pruned) { delete store._pruned; persist(); }
   function load() {
-    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {}, log: {}, hist: [], histUndo: null };
+    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {}, log: {}, hist: [], histUndo: null, tries: {} };
     try {
       var raw = JSON.parse(localStorage.getItem(LS) || "{}");
       if (raw && typeof raw === "object") {
@@ -1007,6 +1007,7 @@ window.__BOOT_PLATFORM = function (ctx) {
         base.log = raw.log || {};
         base.hist = raw.hist || [];
         base.histUndo = raw.histUndo || null;
+        base.tries = raw.tries || {};
         /* 老数据里「点进入就落一条」的空场次（done:0 且没结束）会占满 80 条上限，
            真实练习记录被挤掉。载入时只留最近一条空场次，其余丢掉——它们没有作答内容。 */
         var keepEmpty = false, before = base.hist.length;
@@ -1217,7 +1218,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (b3) b3.onclick = function () {
       if (!confirm("清空本机所有作答、错题、场次、排期？只清这台设备，题库不动。")) return;
       store.wrong = []; store.mark = []; store.ans = {}; store.sched = {};
-      store.log = {}; store.hist = []; store.histUndo = null;
+      store.log = {}; store.hist = []; store.histUndo = null; store.tries = {};
       persist(); renderAll(); renderHist(); renderMyRec();
       flashNavSafe("本机记录已清空");
     };
@@ -1233,7 +1234,8 @@ window.__BOOT_PLATFORM = function (ctx) {
       sched: store.sched || {},
       wrongAt: store.wrongAt || {},
       log: store.log || {},
-      hist: store.hist || []
+      hist: store.hist || [],
+      tries: store.tries || {}
     };
     var blob = new Blob([JSON.stringify(pack, null, 2)], { type: "application/json" });
     var a = document.createElement("a");
@@ -1263,6 +1265,11 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (p.log) Object.keys(p.log).forEach(function (k) {
       var a = store.log[k] || { n: 0, ok: 0 }, b = p.log[k] || { n: 0, ok: 0 };
       store.log[k] = { n: Math.max(a.n || 0, b.n || 0), ok: Math.max(a.ok || 0, b.ok || 0) };
+    });
+    if (p.tries) Object.keys(p.tries).forEach(function (k) {
+      var a = store.tries[k] || { n: 0, ok: 0, at: 0 }, b = p.tries[k] || { n: 0, ok: 0, at: 0 };
+      store.tries[k] = { n: Math.max(a.n || 0, b.n || 0), ok: Math.max(a.ok || 0, b.ok || 0),
+        at: Math.max(a.at || 0, b.at || 0) };
     });
     var have = {};
     (store.hist || []).forEach(function (r) { have[r.id] = 1; });
@@ -3121,6 +3128,17 @@ window.__BOOT_PLATFORM = function (ctx) {
     store.log[k] = o;
   }
 
+  /* ---------- 每题累计：做过几次、对过几次 ----------
+     同一题重做一遍，ans 会被新判定覆盖，次数就丢了——这就是「重复练习留不下数据」的根。
+     tries 单独记，不随「重做本组」「切题库」清，只有「清空本机记录」才清。 */
+  function triesTouch(q, rec) {
+    if (!store.tries) store.tries = {};
+    var t = store.tries[q.id] || { n: 0, ok: 0, at: 0 };
+    t.n++; if (rec && rec.ok) t.ok++;
+    t.at = Date.now();
+    store.tries[q.id] = t;
+  }
+
   /* ---------- 答完自动切下一题 ----------
     平台式连贯做题：判定落记录后按设定节奏往前推一格，不再要求手点「下一题」。
     设成 0 就退回手动；题目已手动切走、面板被遮挡时定时器会自动作废，不会抢跳。 */
@@ -3206,6 +3224,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     store.ans[q.id] = rec;
     applySched(q, rec);
     logDay(rec);
+    triesTouch(q, rec);
     histTouch(!!rec.ok);
     persist();
     renderQ(); renderSheet(); renderProgress(); renderPlan(); renderMyRec();
@@ -3263,7 +3282,10 @@ window.__BOOT_PLATFORM = function (ctx) {
   }
 
   function sheetJumpCell(i) {
-    return '<button class="' + sheetCellClass(S.items[i], i) + '" data-jump="' + i + '">' + (i + 1) + '</button>';
+    var q = S.items[i], t = (store.tries || {})[q.id];
+    var badge = t && t.n > 1 ? '<i class="tn">' + t.n + '</i>' : '';
+    var tip = t && t.n ? ("做过 " + t.n + " 次，对 " + t.ok + " 次") : "还没做过";
+    return '<button class="' + sheetCellClass(q, i) + '" data-jump="' + i + '" title="' + tip + '">' + (i + 1) + badge + '</button>';
   }
 
   function sheetFillRest(sheet, key) {
@@ -3316,6 +3338,21 @@ window.__BOOT_PLATFORM = function (ctx) {
     for (var i = 0; i < n; i++) {
       var cls = sheetCellClass(S.items[i], i);
       if (SHEET_CELLS[i].className !== cls) SHEET_CELLS[i].className = cls;
+      /* 累计次数角标：只在重做后出现，所以不能只靠首次渲染，每次刷新都对齐一遍 */
+      var t = (store.tries || {})[S.items[i].id];
+      var want = t && t.n > 1 ? String(t.n) : "";
+      var mark = SHEET_CELLS[i].querySelector(".tn");
+      if (want) {
+        if (!mark) {
+          mark = document.createElement("i");
+          mark.className = "tn";
+          SHEET_CELLS[i].appendChild(mark);
+        }
+        if (mark.textContent !== want) mark.textContent = want;
+        SHEET_CELLS[i].title = "做过 " + t.n + " 次，对 " + t.ok + " 次";
+      } else if (mark) {
+        mark.parentNode.removeChild(mark);
+      }
     }
     if (SHEET_CELLS.length < S.items.length) sheetFillRest(sheet, key);
     keepSheetCur(sheet);
@@ -5466,6 +5503,23 @@ window.__BOOT_PLATFORM = function (ctx) {
   on("closeStage", "click", closeDrill);
   on("prevBtn", "click", function () { go(-1); });
   on("nextBtn", "click", function () { go(1); });
+  /* 重做本组：把这一组题的「本轮作答」清掉，从头再来一遍；
+     tries 不清，答题卡右上的小角标还记着这题做过几次、对过几次。 */
+  on("retryBtn", "click", function () {
+    var n = 0;
+    (S.items || []).forEach(function (q) {
+      if (store.ans[q.id]) n++;
+      delete store.ans[q.id];
+      delete store.sched[q.id];
+      delete S.draft[q.id];
+      var wi = store.wrong.indexOf(q.id);
+      if (wi > -1) store.wrong.splice(wi, 1);
+      if (store.wrongAt) delete store.wrongAt[q.id];
+    });
+    S.i = 0; S.ghosted = false; S.selfJudge = null;
+    persist(); renderQ(); renderSheet(); renderProgress(); renderPlan(); renderMyRec();
+    flashNav(n ? ("本组已清空 " + n + " 题，从头再做；累计次数看答题卡角标") : "本组还没作答，直接开始");
+  });
   on("submitBtn", "click", submit);
   on("ghostBtn", "click", function () {
     S.ghosted = !S.ghosted;

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>依赖表｜灵度工坊</title>
+<meta name="description" content="灵度工坊的静态依赖表：视图、模块、函数、存储键、事件绑定各在哪，改了影响谁。">
+<meta name="theme-color" content="#0E5A46">
+<link rel="stylesheet" href="./assets/course.css">
+<style>
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--sub,#555)}
+  .card table.fix td{vertical-align:top}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="brand">灵度工坊</span>
+    <a href="./">← 回主站</a>
+    <a href="./ledger.html">资料台账</a>
+    <a href="./ai31.html">3+1</a>
+    <a href="./net.html">网络</a>
+    <span>依赖表</span>
+  </div>
+  <h1>依赖表：这件事在哪，改了影响谁</h1>
+  <p class="lead">全部由 <code>tools/dep_scan.py</code> 静态扫描生成：模板里数 section 与脚本块，脚本里抓函数定义、存储键、事件绑定与 DOM 引用，样式只量体积。没有手写数字，代码一改重跑就更新。</p>
+
+  <h2>01 一眼账 <small>脚本与样式先量清楚，再谈拆不拆</small></h2>
+  <div class="count">
+    <div class="pill"><b>6281</b>行 app.js<i>298531 字节</i></div>
+    <div class="pill"><b>690</b>行模板<i>index.template.html</i></div>
+    <div class="pill"><b>12</b>个模块<i>site/mods 独立文件</i></div>
+    <div class="pill"><b>16</b>个存储键<i>app.js + vrp.js 字面量</i></div>
+    <div class="pill"><b>2</b>处同名重复<i>函数名撞车</i></div>
+  </div>
+  <div class="card"><table class="fix"><thead><tr><th>文件</th><th style="text-align:right">字节</th>
+  <th style="text-align:right">行</th><th>说明</th></tr></thead><tbody>
+    <tr><td><code>site/app.js</code></td><td style="text-align:right">298531</td><td style="text-align:right">6281</td>
+    <td>主脚本；函数 318 个，事件绑定 62 处，引用 DOM id 201 个</td></tr>
+    <tr><td><code>site/index.template.html</code></td><td style="text-align:right">34393</td><td style="text-align:right">690</td>
+    <td>模板；section 2 个、内联脚本 2 块、外链脚本 2 个、模块占位 12 个</td></tr>
+    <tr><td><code>site/app.css</code></td><td style="text-align:right">125883</td><td style="text-align:right">1788</td>
+    <td>单份样式，内部按模块分段注释</td></tr>
+    <tr><td><code>site/vrp.js</code></td><td style="text-align:right">83941</td><td style="text-align:right">1692</td>
+    <td>虚练台；函数 69 个、存储键 4 个</td></tr>
+  </tbody></table></div>
+
+  <h2>02 视图 → 模块文件 <small>12 个模块各管一个 section，改哪一块就只开哪一个文件</small></h2>
+  <div class="card"><table class="fix"><thead><tr><th>文件</th><th>section id</th>
+  <th>标题</th><th style="text-align:right">内部 id 数</th><th style="text-align:right">行数</th>
+  </tr></thead><tbody><tr><td><code>bank.html</code></td><td>bank</td><td>四个例子：HCIA-AI、云赛道、基础软件、网络赛道</td><td style="text-align:right">18</td><td style="text-align:right">41</td></tr><tr><td><code>final.html</code></td><td>final</td><td>先把要考的拿下：Linux、Python、华为路由与交换</td><td style="text-align:right">3</td><td style="text-align:right">14</td></tr><tr><td><code>import.html</code></td><td>import</td><td>把别人的题库，变成你的背题界面</td><td style="text-align:right">17</td><td style="text-align:right">44</td></tr><tr><td><code>lab.html</code></td><td>lab</td><td>题目背会了，手还得会动</td><td style="text-align:right">16</td><td style="text-align:right">51</td></tr><tr><td><code>legal.html</code></td><td>legal</td><td>收录边界与免责</td><td style="text-align:right">1</td><td style="text-align:right">31</td></tr><tr><td><code>method.html</code></td><td>method</td><td>四步背题法：视线先落地，错题才扎根</td><td style="text-align:right">7</td><td style="text-align:right">54</td></tr><tr><td><code>notes.html</code></td><td>notes</td><td>你做了多少题、错在哪，和散在对话里的实操条目</td><td style="text-align:right">9</td><td style="text-align:right">28</td></tr><tr><td><code>plat.html</code></td><td>plat</td><td>一个平台：期末先保三科，题库当主驾</td><td style="text-align:right">2</td><td style="text-align:right">20</td></tr><tr><td><code>resources.html</code></td><td>resources</td><td>不只是题库，是一个备赛资源平台</td><td style="text-align:right">6</td><td style="text-align:right">21</td></tr><tr><td><code>syllabus.html</code></td><td>syllabus</td><td>官方考纲拆到知识点，不是转述</td><td style="text-align:right">5</td><td style="text-align:right">16</td></tr><tr><td><code>volumes.html</code></td><td>volumes</td><td>题目之外：知识卷按结构分型收纳</td><td style="text-align:right">5</td><td style="text-align:right">14</td></tr><tr><td><code>wps.html</code></td><td>wps</td><td>云库里的学习资料，也进同一个搜索框</td><td style="text-align:right">13</td><td style="text-align:right">36</td></tr></tbody></table>
+  <div class="tip">模板里只剩 <code>&lt;!--@mod:xxx--&gt;</code> 占位，构建时替换成 mods 目录里的正文；
+  所以「首页太长、模块堆在一起」这件事，在文件层面已经拆开了。</div></div>
+
+  <h2>03 存储键 → 谁在用 <small>键名就是状态边界；一个键只该属于一件事</small></h2>
+  <div class="card"><table class="fix"><thead><tr><th>键</th><th>文件</th>
+  <th style="text-align:right">引用</th><th>行号（前 6 处）</th></tr></thead><tbody><tr><td><code>ld.labmode</code></td><td>vrp.js</td><td style="text-align:right">2</td><td class="mono">1647, 1673</td></tr><tr><td><code>ld.py.v1</code></td><td>vrp.js</td><td style="text-align:right">1</td><td class="mono">1610</td></tr><tr><td><code>ld.vrp.v2</code></td><td>vrp.js</td><td style="text-align:right">1</td><td class="mono">11</td></tr><tr><td><code>ld.wps2d.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">5792</td></tr><tr><td><code>tikuHub.cloud.v1</code></td><td>app.js</td><td style="text-align:right">5</td><td class="mono">591, 3747, 3759, 3860, 3928</td></tr><tr><td><code>tikuHub.extra.v1</code></td><td>app.js</td><td style="text-align:right">2</td><td class="mono">1625, 1633</td></tr><tr><td><code>tikuHub.hd.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">1588</td></tr><tr><td><code>tikuHub.lab.v1</code></td><td>vrp.js</td><td style="text-align:right">1</td><td class="mono">1593</td></tr><tr><td><code>tikuHub.mock.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">4838</td></tr><tr><td><code>tikuHub.platform.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">508</td></tr><tr><td><code>tikuHub.set.v1</code></td><td>app.js</td><td style="text-align:right">3</td><td class="mono">3747, 3862, 3930</td></tr><tr><td><code>tikuHub.set.v2</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">34</td></tr><tr><td><code>tikuHub.sync.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">3713</td></tr><tr><td><code>tikuHub.v2</code></td><td>app.js</td><td style="text-align:right">4</td><td class="mono">33, 3747, 3858, 3926</td></tr><tr><td><code>tikuHub.vol.v1</code></td><td>app.js</td><td style="text-align:right">4</td><td class="mono">3471, 3747, 3859, 3927</td></tr><tr><td><code>tikuHub.volLocal.v1</code></td><td>app.js</td><td style="text-align:right">4</td><td class="mono">3509, 3747, 3861, 3929</td></tr></tbody></table>
+  <div class="tip">这张表是把 <code>localStorage</code> 的键名从代码里抓出来对行号，不是靠回忆。
+  动态拼出来的键（下面这几个前缀 + 后缀）扫不到字面量，单独列出，改的时候要连拼接处一起改。</div>
+  <p class="mono" style="margin:4px 0">ld.wps2d.…</p></div>
+
+  <h2>04 同名函数 <small>包在 IIFE 里所以不报错，但同一件事被写了两遍</small></h2>
+  <div class="card"><table class="fix"><thead><tr><th>函数</th>
+  <th style="text-align:right">定义次数</th><th>影响</th></tr></thead><tbody><tr><td><code>esc()</code></td><td style="text-align:right">2</td><td>两处实现，改一处忘一处就是「某页闪白」的来源</td></tr><tr><td><code>paint()</code></td><td style="text-align:right">2</td><td>两处实现，改一处忘一处就是「某页闪白」的来源</td></tr></tbody></table>
+  <div class="tip">扫描口径：<code>function 名字(</code> 在 app.js 里出现几次。
+  只在同一文件内重复，没有全局冲突——问题不是命名，是「同一件事有两个实现」。</div></div>
+
+  <h2>05 事件绑定 <small>62 个 id 上有绑定；没绑定的 id 是纯展示或由别处驱动</small></h2>
+  <div class="card"><p class="lead" style="margin:0 0 8px">绑定入口是 <code>on("id", "click", fn)</code>。
+  改一个按钮的行为，改的是它对应的那一行；改它的样式，改的是 app.css 里同名类。两者不交叉，这就是「改了影响谁」的最小答案。</p>
+  <div class="tip">未被 <code>on()</code> 绑定的 id 共 182 个：aiDot、aiGen、aiText、ansPeek、ansPeekBox、autoNextBtn、bankBar、bankData、bankRows、caseEntries、caseResPanel、caseStatPanel、clChapters、clExam、clLead、clProg、clSpace、clSprint、clStats、cloudMapEntry、cloudQuickRow、cloudStage、collectStat、dashExport、dropZone、examCard、extraBtn、fb、fbNext、fbNextRecite、fbPaper、fileInput、fillIn、hdFold、hdNow、histList、histOv、histQid、homeDash、homeExtra…</div></div>
+
+  <h2>06 三问 <small>这件事在哪 / 改了影响谁 / 出错了怎么退</small></h2>
+  <div class="card"><table class="fix"><thead><tr><th style="width:150px">问题</th><th>这张表给的答案</th></tr></thead><tbody>
+    <tr><td><b>这件事在哪</b></td><td>模板第 02 节（section → 文件），脚本第 04 节（函数重名），样式按 app.css 里的分段注释</td></tr>
+    <tr><td><b>改了影响谁</b></td><td>存储第 03 节（键 → 引用行号），事件第 05 节（id → 绑定）；键只有一个写入点=边界清楚，多个写入点=要一起改</td></tr>
+    <tr><td><b>出错了怎么退</b></td><td>状态分三类：身份（偏好几项）、外观（底色/字号/密度）、数据（作答、台账、归档）。
+    清「数据」不动「外观」，出现显示问题时先清外观那几项，答题记录不受影响</td></tr>
+  </tbody></table>
+  <div class="tip">这张表是静态扫描出来的，没有手写数字；文件一改，重跑 <code>tools/dep_scan.py</code> 就更新。</div></div>
+
+  <div class="foot">
+    <p>灵度工坊 · 依赖表｜扫的是 <code>site/index.template.html</code>、<code>site/app.js</code>、<code>site/vrp.js</code>、<code>site/app.css</code>、<code>site/mods/*.html</code></p>
+    <p><a href="./">回主站</a> · <a href="./ledger.html">资料台账</a> · <a href="./ai31.html">3+1</a></p>
+  </div>
+</div>
+</body>
+</html>
