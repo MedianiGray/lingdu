@@ -20,7 +20,7 @@ window.__BOOT_PLATFORM = function (ctx) {
   /* VRP 那一套存自己的 key，这里只读，不依赖 vrp.js 先加载 */
   function vrpDoneCount() {
     try {
-      var j = JSON.parse(localStorage.getItem("ld.vrp.v1") || "{}");
+      var j = JSON.parse(localStorage.getItem("ld.vrp.v2") || "{}");
       var d = j.done || {}, n = 0;
       Object.keys(d).forEach(function (k) { if (d[k]) n++; });
       return n;
@@ -34,7 +34,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     var resN = ((DATA.resources || {}).items || []).length;
     var wpsN = (DATA.wps && DATA.wps.items) ? DATA.wps.items.length : 0;
     var noteN = (DATA.notes && DATA.notes.items) ? DATA.notes.items.length : 0;
-    var labN = LAB_TASKS.length + 8, labDone = labDoneCount() + vrpDoneCount();
+    var labN = LAB_TASKS.length + 16, labDone = labDoneCount() + vrpDoneCount();
     var finSub = (DATA.final && DATA.final.subjects) || [];
     var finPts = 0, finQ = 0, finGot = 0, finRight = 0;
     finSub.forEach(function (s) {
