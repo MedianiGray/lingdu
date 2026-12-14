@@ -12,6 +12,9 @@ if os.path.exists(plat_path):
 vrp_path = os.path.join(ROOT, "site", "vrp.js")
 if os.path.exists(vrp_path):
     app = app + "\n" + open(vrp_path, encoding="utf-8").read()
+py_path = os.path.join(ROOT, "site", "pylab.js")
+if os.path.exists(py_path):
+    app = app + "\n" + open(py_path, encoding="utf-8").read()
 route_path = os.path.join(ROOT, "site", "router.js")
 if os.path.exists(route_path):
     app = app + "\n" + open(route_path, encoding="utf-8").read()

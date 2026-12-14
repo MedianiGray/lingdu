@@ -127,3 +127,6 @@ details.bk .tt{flex:1 1 auto;min-width:0;font-size:14px}
 .qz .why{display:none;margin:9px 0 0;font-size:12.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px}
 .qz.answered .why{display:block}
 .qz .why b{color:var(--brand)}
+
+.gap .who:empty{display:none}
+

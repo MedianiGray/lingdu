@@ -29,7 +29,7 @@
     <div class="pill"><b>9</b>章<i>按章节走，不按页数</i></div>
     <div class="pill"><b>26</b>道自测<i>20 道与主站共用 + 6 道本页补</i></div>
     <div class="pill"><b>45</b>条速查<i>命令 / 写法 + 说明</i></div>
-    <div class="pill"><b>0</b>关虚练<i>还没开，计划 8 关</i></div>
+    <div class="pill"><b>8</b>关虚练<i>假终端，按输出判分</i></div>
   </div>
 
   <h2>01 这些考点从哪来 <small>先说清楚，哪些能核、哪些是我拟的</small></h2>
@@ -292,16 +292,16 @@
   <p class="why"><b>答案 B。</b>finally 无论正常返回、异常还是 break 都会执行，常用来关文件、放锁。</p>
 </div>
 
-  <h2>05 虚练台：Python（待开） <small>先看计划，没上线的不装成有</small></h2>
-  <div class="card"><p><b>Python 虚练台还没开。</b>打算做成「给一段代码 → 判输出 / 挑错」的关卡，
-一行命令一个结果，比 Linux 假终端还简单；现在这页只有考点和自测。</p>
-<p class="hint">下面这是计划，不是已上线的东西：</p>
-<ol class="levels"><li>打印与类型：给表达式判输出</li><li>切片与字符串：判返回的串</li>
-<li>range 与循环：判累加结果</li><li>列表 / 字典操作：判最终容器</li><li>函数与默认参数：挑出会变的那个</li>
-<li>异常：判走 except 还是 else</li><li>类与继承：判打印结果</li><li>综合：读一段代码补一行</li></ol></div>
+  <h2>05 虚练台：Python 8 关 <small>本机跑，不连真机</small></h2>
+  <div class="card">
+<p>8 关「读代码 → 写输出」，判分把你写的和标准答案归一化后比对：不做真解释器，考的是语义细节。</p>
+<ol class="levels"><li>print(3/2) 输出什么 <code>1.5</code></li><li>print(&quot;lingdu&quot;[1:4]) 输出什么 <code>ing</code></li><li>print(sum(range(1, 5))) 输出什么 <code>10</code></li><li>列表推导输出什么 <code>[1, 9]</code></li><li>字典 get 的默认值 <code>无</code></li><li>默认参数是可变对象 <code>[1] [1, 2]</code></li><li>try / except 走到哪一支 <code>err</code></li><li>类定义了 __str__ 之后 <code>A</code></li></ol>
+<p style="margin-top:14px"><a class="bk-go" href="./index.html?lab=py#lab">进虚练台开练（Python 8 关）</a></p>
+<p class="hint">后面那个值是该关的标准输出（也是提示，先自己写再看）。进度存在本机。</p>
+</div>
 
   <h2>06 还缺什么 <small>写清楚，不冒充有</small></h2>
-  <div class="card"><div class="gap"><span class="tag want">等材料</span><span>学校大纲 / 往年卷</span><span class="who">同上：考点自拟，等真材料替换</span></div><div class="gap"><span class="tag miss">待补</span><span>虚练台没有 Python 关</span><span class="who">打算做成「给一段代码 → 判输出 / 挑错」，比配命令简单，下一步接</span></div><div class="gap"><span class="tag miss">待补</span><span>题库里没有 Python 题</span><span class="who">同 Linux，3060 题里没有这门</span></div><div class="gap"><span class="tag miss">待补</span><span>编程题没有判分</span><span class="who">现在只有选择题自测，手写代码题得自己对照答案；可以后续加「按用例判」的轻判分</span></div></div>
+  <div class="card"><div class="gap"><span class="tag want">等材料</span><span><b>学校大纲 / 往年卷</b>　同上：考点自拟，等真材料替换</span><span class="who"></span></div><div class="gap"><span class="tag miss">待补</span><span><b>虚练台只有 8 关判输出</b>　覆盖切片、range、推导式、get、默认参数、异常、__str__；没覆盖文件读写、模块与包、递归与排序（这几块要多行代码，判输出容易歧义，打算做成「按用例判」）</span><span class="who"></span></div><div class="gap"><span class="tag miss">待补</span><span><b>题库里没有 Python 题</b>　同 Linux，3060 题里没有这门</span><span class="who"></span></div><div class="gap"><span class="tag miss">待补</span><span><b>编程题没有判分</b>　现在只有选择题自测 + 8 关判输出，手写代码题得自己对照答案</span><span class="who"></span></div></div>
 
   <div class="foot">
     <p>灵度工坊 · Python 程序设计 单页｜样式与网络页共用一份 <code>assets/course.css</code>｜数据 <code>data/final.json</code></p>

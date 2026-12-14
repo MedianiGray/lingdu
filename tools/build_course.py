@@ -188,6 +188,7 @@ TIP = {
 }
 
 # 虚练台：Linux 8 关（与主站 platform.js 的 LAB_TASKS 同名）
+# Python 8 关（与 site/pylab.js 的 TASKS 同名，判输出）
 LABS = {
     "linux": [
         ("找出系统里 uid=0 的账号", "grep ':0:' /etc/passwd"),
@@ -199,7 +200,16 @@ LABS = {
         ("把 lab 目录打成一个包", "tar czf ~/lab.tgz ~/lab"),
         ("查有没有来路不明的定时任务", "crontab -l"),
     ],
-    "python": [],
+    "python": [
+        ("print(3/2) 输出什么", "1.5"),
+        ('print("lingdu"[1:4]) 输出什么', "ing"),
+        ("print(sum(range(1, 5))) 输出什么", "10"),
+        ("列表推导输出什么", "[1, 9]"),
+        ("字典 get 的默认值", "无"),
+        ("默认参数是可变对象", "[1] [1, 2]"),
+        ("try / except 走到哪一支", "err"),
+        ("类定义了 __str__ 之后", "A"),
+    ],
 }
 
 # 自测补充题：本页自拟，不是原卷；只用于查漏
@@ -255,9 +265,9 @@ GAPS = {
     ],
     "python": [
         ("学校大纲 / 往年卷", "want", "同上：考点自拟，等真材料替换"),
-        ("虚练台没有 Python 关", "miss", "打算做成「给一段代码 → 判输出 / 挑错」，比配命令简单，下一步接"),
+        ("虚练台只有 8 关判输出", "miss", "覆盖切片、range、推导式、get、默认参数、异常、__str__；没覆盖文件读写、模块与包、递归与排序（这几块要多行代码，判输出容易歧义，打算做成「按用例判」）"),
         ("题库里没有 Python 题", "miss", "同 Linux，3060 题里没有这门"),
-        ("编程题没有判分", "miss", "现在只有选择题自测，手写代码题得自己对照答案；可以后续加「按用例判」的轻判分"),
+        ("编程题没有判分", "miss", "现在只有选择题自测 + 8 关判输出，手写代码题得自己对照答案"),
     ],
 }
 
@@ -341,19 +351,22 @@ def speed_html(key):
 def lab_html(key):
     labs = LABS.get(key, [])
     if not labs:
-        return ("""<div class="card"><p><b>Python 虚练台还没开。</b>打算做成「给一段代码 → 判输出 / 挑错」的关卡，
-一行命令一个结果，比 Linux 假终端还简单；现在这页只有考点和自测。</p>
-<p class="hint">下面这是计划，不是已上线的东西：</p>
-<ol class="levels"><li>打印与类型：给表达式判输出</li><li>切片与字符串：判返回的串</li>
-<li>range 与循环：判累加结果</li><li>列表 / 字典操作：判最终容器</li><li>函数与默认参数：挑出会变的那个</li>
-<li>异常：判走 except 还是 else</li><li>类与继承：判打印结果</li><li>综合：读一段代码补一行</li></ol></div>""")
+        return "<p>还没开。</p>"
     lis = "".join("<li>%s <code>%s</code></li>" % (esc(a), esc(b)) for a, b in labs)
+    if key == "linux":
+        intro = "8 关，全部在本机假终端里跑，判分看命令输出：不连真机、不发请求。"
+        btn = "进虚练台开练（Linux 8 关）"
+        hint = "进度存在本机浏览器，和主站期末冲刺用的是同一条记录。"
+    else:
+        intro = "8 关「读代码 → 写输出」，判分把你写的和标准答案归一化后比对：不做真解释器，考的是语义细节。"
+        btn = "进虚练台开练（Python 8 关）"
+        hint = "后面那个值是该关的标准输出（也是提示，先自己写再看）。进度存在本机。"
     return """<div class="card">
-<p>8 关，全部在本机假终端里跑，判分看命令输出：不连真机、不发请求。</p>
+<p>%s</p>
 <ol class="levels">%s</ol>
-<p style="margin-top:14px"><a class="bk-go" href="./index.html?lab=linux#lab">进虚练台开练（Linux 8 关）</a></p>
-<p class="hint">进度存在本机浏览器，和主站期末冲刺用的是同一条记录。</p>
-</div>""" % lis
+<p style="margin-top:14px"><a class="bk-go" href="./index.html?lab=%s#lab">%s</a></p>
+<p class="hint">%s</p>
+</div>""" % (intro, lis, "linux" if key == "linux" else "py", btn, hint)
 
 
 def build_one(key):
@@ -368,10 +381,11 @@ def build_one(key):
     nav = "".join('<a href="%s"%s>%s</a>' % (href, ' class="on"' if k == key else "", esc(t))
                   for t, href, k in NAV)
 
-    gap_rows = "".join('<div class="gap"><span class="tag %s">%s</span><span>%s</span>'
+    gap_rows = "".join('<div class="gap"><span class="tag %s">%s</span>'
+                       '<span><b>%s</b>　%s</span>'
                        '<span class="who">%s</span></div>'
                        % (st, "已有" if st == "have" else ("待补" if st == "miss" else "等材料"),
-                          esc(t), esc(d)) for t, st, d in GAPS[key])
+                          esc(t), esc(d), "") for t, st, d in GAPS[key])
 
     if key == "linux":
         h1 = "Linux：这台期末要考的机器，命令得能默出来"
@@ -384,7 +398,7 @@ def build_one(key):
         lead = ("这门课考两样：选择题抠语义细节（可变不可变、range 边界、作用域），编程题要能从头写完整。"
                 "这一页把语法速查、九章考点、自测摆在一起，编程题暂时只能自己对答案——虚练关在计划里。")
         speed_lead = "按写代码的顺序排：类型 → 运算 → 流程 → 函数 → 容器 → 文件/异常 → 类 → 模块 → 算法。"
-        lab_title = "05 虚练台：Python（待开）"
+        lab_title = "05 虚练台：Python 8 关"
 
     tpl = """<!DOCTYPE html>
 <html lang="zh-CN">
@@ -578,7 +592,7 @@ def build_one(key):
             .replace("__CHAPS__", chap_html(sub, key))
             .replace("__QUIZ__", quiz_body)
             .replace("__LAB_TITLE__", lab_title)
-            .replace("__LABSUB__", "本机跑，不连真机" if lab_n else "先看计划，没上线的不装成有")
+            .replace("__LABSUB__", "本机跑，不连真机" if lab_n else "还没开")
             .replace("__LAB__", lab_html(key)).replace("__GAPS__", gap_rows)
             .replace("__KEY__", key))
     out = os.path.join(ROOT, "docs", key + ".html")

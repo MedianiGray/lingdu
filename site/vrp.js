@@ -1316,13 +1316,19 @@
     renderList(); renderBrief();
   }
 
-  /* 模式切换：Linux / VRP */
+  /* 模式切换：Linux / VRP / Python */
   function switchMode(mode) {
     var lin = document.getElementById("labLinux");
     var vrp = document.getElementById("labVrp");
+    var py = document.getElementById("labPy");
     if (!lin || !vrp) return;
-    if (mode === "vrp") { mount(); lin.hidden = true; vrp.hidden = false; }
-    else { lin.hidden = false; vrp.hidden = true; }
+    lin.hidden = true; vrp.hidden = true;
+    if (py) py.hidden = true;
+    if (mode === "vrp") { mount(); vrp.hidden = false; }
+    else if (mode === "py") {
+      if (py) py.hidden = false;
+      if (window.__LD_PY) window.__LD_PY.mount();
+    } else { lin.hidden = false; }
     document.querySelectorAll("#labModes button").forEach(function (b) {
       b.classList.toggle("on", b.getAttribute("data-lm") === mode);
     });
@@ -1355,7 +1361,7 @@
     /* 外部页直达：index.html?lab=vrp#lab（网络单页里的入口用这条） */
     var q = "";
     try { q = (new URLSearchParams(location.search).get("lab") || "").toLowerCase(); } catch (e2) {}
-    if (q === "vrp" || q === "linux" || q === "wps") last = q === "wps" ? "linux" : q;
+    if (q === "vrp" || q === "linux" || q === "py" || q === "wps") last = q === "wps" ? "linux" : q;
     switchMode(last);
   }
 
