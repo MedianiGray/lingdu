@@ -336,6 +336,10 @@
       <label class="switch"><input type="checkbox" id="setLean"> 题目卡只留题型、题号、题干、选项</label>
       <span class="cap">来源、套、精讲、重复这些标签收进「⋯」，点一下再展开</span>
     </div>
+    <div class="set-row"><span class="lab">选项乱序</span>
+      <label class="switch"><input type="checkbox" id="setOptShuffle"> 四个选项的位置每次进来重新排</label>
+      <span class="cap">只换位置，字母仍是原卷字母：正确答案、答题卡、解析里的引文全都对得上。选项少于三个、判断题、填空题不受影响。</span>
+    </div>
     <div class="rv-sec">阅读模式</div>
     <div class="mode-cards">
       <button class="mode-card" data-set-read="lean"><b>极简模式（默认）</b><span>只给答案：答对 / 答错 + 正确答案，随后自动切下一题。解析、可信度、知识点一概不显示。</span></button>
@@ -522,6 +526,7 @@
           <button class="linkbtn" id="prevBtn">← 上一题</button>
           <button class="linkbtn" id="nextBtn">下一题 →</button>
           <button class="linkbtn" id="retryBtn">重做本组</button>
+          <button class="linkbtn" id="shufBtn" title="把本组题目的先后次序重新打乱一遍，已作答的记录按题跟着走">再乱一次</button>
           <span class="sp" id="navTip"></span>
         </div>
       </div>

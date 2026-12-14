@@ -942,7 +942,7 @@ window.__BOOT_PLATFORM = function (ctx) {
   var SET_KEY = "tikuHub.set.v2";
   var SET = loadSet();
   function loadSet() {
-    var base = { read: "lean", size: "m", density: "compact", accent: "green", tags: true, q: "plain", right: "full", ans: "solid", exp: "normal", custom: "#0E5A46", autoNext: "1.5", quickPick: true, ansMode: "doc", lean: true };
+    var base = { read: "lean", size: "m", density: "compact", accent: "green", tags: true, q: "plain", right: "full", ans: "solid", exp: "normal", custom: "#0E5A46", autoNext: "1.5", quickPick: true, ansMode: "doc", lean: true, optShuffle: false };
     try {
       var raw = JSON.parse(localStorage.getItem(SET_KEY) || "{}");
       if (raw && typeof raw === "object") {
@@ -963,6 +963,8 @@ window.__BOOT_PLATFORM = function (ctx) {
         if (raw.ansMode === "doc" || raw.ansMode === "site") base.ansMode = raw.ansMode;
         /* 简洁：题目卡只留题干与选项，杂项标签收进「⋯」 */
         if (typeof raw.lean === "boolean") base.lean = raw.lean;
+        /* 选项乱序：只换显示次序，字母不动 */
+        if (typeof raw.optShuffle === "boolean") base.optShuffle = raw.optShuffle;
       }
     } catch (e) {}
     return base;
@@ -1830,7 +1832,9 @@ window.__BOOT_PLATFORM = function (ctx) {
   function tierTxt() { return ""; }
 
   /* ---------- 做题台 ---------- */
-  var S = { items: [], i: 0, bank: "hcia", sub: "all", mode: "seq", ghosted: false, filter: "all", type: "all", recite: false, qa: false, draft: {}, selfJudge: null, verifyMode: false, metaOpen: false, histId: null };
+  /* salt：乱序的种子。每进一次练习 / 点一次「再乱一次」就加一，
+     于是同一套题每次进都是新顺序，而页面重绘（切题、答题卡、改设置）不会乱跳。 */
+  var S = { items: [], i: 0, bank: "hcia", sub: "all", mode: "seq", ghosted: false, filter: "all", type: "all", recite: false, qa: false, draft: {}, selfJudge: null, verifyMode: false, metaOpen: false, histId: null, salt: 1, optPerm: {} };
 
   function byId(id) { return Q.filter(function (q) { return q.id === id; })[0]; }
 
@@ -1839,6 +1843,57 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (l && l.name) return l.name;
     var hit = Q.filter(function (q) { return q.b === key; })[0];
     return (hit && hit.bn) || key;
+  }
+
+  /* ---------- 乱序：可复现的洗牌 ----------
+     用种子算顺序，而不是每次 Math.random：页面一重绘（判分、开答题卡、改设置）
+     顺序不能变，否则「第 3 题」会突然换成另一道；换种子的时机只有两个——
+     进一次练习、点一次「再乱一次」。 */
+  function seedOf(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul ? Math.imul(h, 16777619) : ((h << 5) - h + str.charCodeAt(i)) | 0;
+    }
+    return h >>> 0;
+  }
+  function rngOf(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul ? Math.imul(t ^ (t >>> 15), 1 | t) : ((t ^ (t >>> 15)) * (1 | t)) >>> 0;
+      t = (t + (Math.imul ? Math.imul(t ^ (t >>> 7), 61 | t) : t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffleBy(arr, seedStr) {
+    var a = arr.slice(), r = rngOf(seedOf(seedStr));
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(r() * (i + 1)), t = a[i];
+      a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* 四种模式筛选，题库与例共用一套：以前例里走 buildCaseItems，错题/到期/易错/随机
+     这四种在例里被整段跳过，点了没反应就是这个原因。 */
+  function filterByMode(list, mode) {
+    if (mode === "wrong") {
+      var ids = store.wrong.slice();
+      return list.filter(function (q) { return ids.indexOf(q.id) > -1; });
+    }
+    if (mode === "hard") {
+      return list.filter(function (q) { return q.tier === "y" || q.tier === "r"; });
+    }
+    if (mode === "due") {
+      var now = Date.now();
+      return list.filter(function (q) {
+        var sc = store.sched[q.id];
+        return sc && sc.s > 0 && sc.s < 4 && sc.next <= now;
+      });
+    }
+    return list;
   }
 
   function buildItems(bank, mode, ignoreType) {
@@ -1852,29 +1907,11 @@ window.__BOOT_PLATFORM = function (ctx) {
       var custom = store.custom.filter(function (c) { return c.key === bank; })[0];
       all = custom ? custom.questions.slice() : Q.filter(function (q) { return q.b === bank; });
     }
-    if (mode === "wrong") {
-      var ids = store.wrong.slice();
-      all = all.filter(function (q) { return ids.indexOf(q.id) > -1; });
-    }
-    if (mode === "hard") {
-      all = all.filter(function (q) { return q.tier === "y" || q.tier === "r"; });
-    }
-    if (mode === "due") {
-      var now = Date.now();
-      all = all.filter(function (q) {
-        var sc = store.sched[q.id];
-        return sc && sc.s > 0 && sc.s < 4 && sc.next <= now;
-      });
-    }
     if (!ignoreType && S.type && S.type !== "all") {
       all = all.filter(function (q) { return q.t === S.type; });
     }
-    if (mode === "rand") {
-      for (var i = all.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = all[i]; all[i] = all[j]; all[j] = t;
-      }
-    }
+    all = filterByMode(all, mode);
+    if (mode === "rand") all = shuffleBy(all, "bank:" + bank + ":" + S.sub + ":" + S.salt);
     return all;
   }
 
@@ -1988,10 +2025,14 @@ window.__BOOT_PLATFORM = function (ctx) {
   var TYPE_ORDER = ["s", "m", "j", "f"];
   function typeScopeItems(raw) {
     if ((S.bank || "").indexOf("case:") === 0) {
-      var arr = buildCaseItems(S.bank.slice(5), S.sub);
+      var ck = S.bank.slice(5);
+      var arr = buildCaseItems(ck, S.sub);
       if (!raw && S.type && S.type !== "all") {
         arr = arr.filter(function (q) { return q.t === S.type; });
       }
+      /* 例里也要吃这四种模式，否则「随机 / 错题 / 到期复测 / 细节易错」点了等于没点 */
+      arr = filterByMode(arr, S.mode);
+      if (S.mode === "rand") arr = shuffleBy(arr, "case:" + ck + ":" + S.sub + ":" + S.salt);
       return arr;
     }
     return buildItems(S.bank, S.mode, raw);
@@ -2048,6 +2089,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     var st = document.getElementById("stage");
     if (!st || !CASES[ck]) return;
     S.bank = "case:" + ck; S.sub = "all"; S.mode = "seq"; S.i = 0; S.ghosted = false;
+    S.salt = (S.salt || 1) + 1; S.optPerm = {};
     S.recite = false; S.qa = false; S.selfJudge = null;
     S.type = (type && TYPE[type]) ? type : "all"; markTypes(); clearNextTimer();
     S.items = typeScopeItems();
@@ -2452,6 +2494,8 @@ window.__BOOT_PLATFORM = function (ctx) {
     var st = document.getElementById("stage");
     if (!st) return;
     S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false; S.selfJudge = null;
+    /* 每进一次练习换一次乱序种子：随机档每次进来都是新顺序 */
+    S.salt = (S.salt || 1) + 1; S.optPerm = {};
     S.type = (type && TYPE[type]) ? type : "all"; markTypes(); clearNextTimer();
     S.items = items || typeScopeItems();
     switchCaseTab("drill");
@@ -2459,8 +2503,13 @@ window.__BOOT_PLATFORM = function (ctx) {
     document.body.style.overflow = "hidden";
     renderBankBar(bank.indexOf("case:") === 0 ? bank.slice(5) : null);
     renderTypeBar();
-    var ttl = (title ||
-      (bank === "all" ? "全部题库" : (bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库")) +
+    /* 例里的库名是 "case:A"，bankList 里查不到，得回 CASES 取，
+       否则点一次「随机」标题就从「第一例 · HCIA-AI」变成「题库」 */
+    var baseTtl = bank === "all" ? "全部题库"
+      : (bank.indexOf("case:") === 0
+        ? ((CASES[bank.slice(5)] || {}).name || "题库")
+        : ((bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库"));
+    var ttl = (title || baseTtl) +
       (S.type === "all" ? "" : " · " + TYPE[S.type] + "专练");
     document.getElementById("stageBank").textContent = ttl;
     S.histId = pushHist({ bank: bank, mode: mode, type: S.type, title: ttl, total: S.items.length });
@@ -2649,6 +2698,19 @@ window.__BOOT_PLATFORM = function (ctx) {
     });
   }
 
+  /* 选项乱序：只换显示次序，字母仍是原卷字母。
+     这样「正确答案 B」、答题卡里的「你的答案」、解析里的引文全都对得上，
+     不会出现「屏幕上标着 B 的那一行其实不是原卷 B」。 */
+  function optOrder(q) {
+    if (!q || !q.o) return [];
+    var idx = q.o.map(function (_, i) { return i; });
+    if (!SET.optShuffle || q.o.length < 3) return idx;
+    var key = q.id + ":" + S.salt;
+    if (!S.optPerm) S.optPerm = {};
+    if (!S.optPerm[key]) S.optPerm[key] = shuffleBy(idx, "opt:" + key);
+    return S.optPerm[key];
+  }
+
   function renderQ() {
     var q = S.items[S.i];
     var stem = document.getElementById("stem"), opts = document.getElementById("opts"),
@@ -2712,7 +2774,9 @@ window.__BOOT_PLATFORM = function (ctx) {
         (showRec ? '<div class="fillans"><span class="lab">参考答案</span><b>' + esc(q.af || "原卷没写") + '</b></div>' : '') +
         '</div>';
     } else {
-      opts.innerHTML = q.o.map(function (txt, i) {
+      var ord = optOrder(q);
+      opts.innerHTML = ord.map(function (i) {
+        var txt = q.o[i];
         var sel = picks.indexOf(LETTERS[i]) > -1;
         var cls = "opt" + (sel ? " sel" : "");
         if (showRec && !noKey(q)) {
@@ -2721,7 +2785,9 @@ window.__BOOT_PLATFORM = function (ctx) {
           else if (sel) cls += " wrong";
         }
         return '<button class="' + cls + '" data-opt="' + i + '"><span class="l">' + LETTERS[i] + '</span><span>' + fmtOpt(txt) + '</span></button>';
-      }).join("");
+      }).join("") +
+        (SET.optShuffle && q.o.length > 2
+          ? '<div class="optnote">选项已乱序 · 字母仍是原卷字母，答案与答题卡照旧对得上</div>' : "");
       Array.prototype.forEach.call(opts.querySelectorAll(".opt"), function (b) {
         b.addEventListener("click", function () { pick(parseInt(b.getAttribute("data-opt"), 10)); });
       });
@@ -5333,6 +5399,8 @@ window.__BOOT_PLATFORM = function (ctx) {
     });
     var lean = document.getElementById("setLean");
     if (lean) lean.checked = !!SET.lean;
+    var osh = document.getElementById("setOptShuffle");
+    if (osh) osh.checked = !!SET.optShuffle;
   }
   function refreshReading() {
     if (!document.getElementById("stage").hidden && S.items.length) {
@@ -5383,11 +5451,18 @@ window.__BOOT_PLATFORM = function (ctx) {
     refreshReading();
     flashNav(SET.lean ? "简洁界面已开：标签收进「⋯」" : "简洁界面已关：标签全部展开");
   });
+  on("setOptShuffle", "change", function () {
+    SET.optShuffle = document.getElementById("setOptShuffle").checked;
+    S.optPerm = {};
+    saveSet();
+    refreshReading();
+    flashNav(SET.optShuffle ? "选项乱序已开：选项位置每次进来重排，字母仍是原卷字母" : "选项乱序已关：选项回到原卷顺序");
+  });
   on("setReset", "click", function () {
     SET.read = "lean"; SET.size = "m"; SET.density = "md"; SET.accent = "green"; SET.tags = true;
     SET.q = "plain"; SET.right = "full"; SET.ans = "solid"; SET.exp = "normal"; SET.custom = "#0E5A46";
     SET.autoNext = "1.5"; SET.quickPick = true;
-    SET.ansMode = "doc"; SET.lean = true;
+    SET.ansMode = "doc"; SET.lean = true; SET.optShuffle = false;
     applyAnsMode();
     saveSet();
     renderSettings();
@@ -5517,8 +5592,23 @@ window.__BOOT_PLATFORM = function (ctx) {
       if (store.wrongAt) delete store.wrongAt[q.id];
     });
     S.i = 0; S.ghosted = false; S.selfJudge = null;
+    /* 随机档「重做本组」要连顺序一起换：不然清空答案后还是刚才那个次序，等于没重来 */
+    if (S.mode === "rand") { S.salt = (S.salt || 1) + 1; S.optPerm = {}; S.items = typeScopeItems(); }
     persist(); renderQ(); renderSheet(); renderProgress(); renderPlan(); renderMyRec();
     flashNav(n ? ("本组已清空 " + n + " 题，从头再做；累计次数看答题卡角标") : "本组还没作答，直接开始");
+  });
+  /* 再乱一次：只重排先后，不动作答记录（记录挂在题目 id 上，跟着题走） */
+  on("shufBtn", "click", function () {
+    if (!S.items || !S.items.length) { flashNav("还没有题目可乱"); return; }
+    var wasRand = S.mode === "rand";
+    S.salt = (S.salt || 1) + 1; S.optPerm = {};
+    S.items = typeScopeItems();
+    /* 随机档是「全量洗牌」，其余档只换这一段已有题目的先后，筛选口径不变 */
+    if (!wasRand) S.items = shuffleBy(S.items, "shuf:" + S.bank + ":" + S.sub + ":" + S.salt);
+    S.i = 0; S.ghosted = false; S.selfJudge = null;
+    renderAll();
+    var qm = document.querySelector(".qmain"); if (qm) qm.scrollTop = 0;
+    flashNav("已重排 " + S.items.length + " 题；作答记录按题跟着走，不丢" + (SET.optShuffle ? "；选项位置也一起重排" : ""));
   });
   on("submitBtn", "click", submit);
   on("ghostBtn", "click", function () {
