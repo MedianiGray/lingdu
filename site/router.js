@@ -39,6 +39,10 @@
     var sts = document.querySelectorAll(".stage");
     for (i = 0; i < sts.length; i++) if (!sts[i].hidden) sts[i].hidden = true;
     if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+    /* 记录页的数据是本机实时算的：每次进这个模块重算一遍，别显示上次的旧数 */
+    if (v === "notes" && window.__LD_REC) {
+      try { window.__LD_REC(); } catch (e) {}
+    }
   }
 
   function route() {

@@ -60,8 +60,8 @@ window.__BOOT_PLATFORM = function (ctx) {
         desc: "资源索引与云库学习资料合在一条搜索里：外链新窗口打开，本地大文件只登记不下载。",
         num: resN + wpsN, unit: "项", go: "#resources", goT: "翻资料" },
       { cls: "sub", name: "记录", tag: "副驾",
-        desc: "散在对话里的实操收成能查能抄的条目；做过的场次、单题记录都能精确删。",
-        num: noteN, unit: "条", go: "#notes", goT: "看记录" }
+        desc: "首屏就是我的做题记录：今天做了多少、近 7 日正确率、场次能删能导出能导入；下面是能查能抄的实操条目。",
+        num: noteN, unit: "条笔记", go: "#notes", goT: "看记录" }
     ];
 
     host.innerHTML = mods.map(function (m) {
@@ -983,6 +983,7 @@ window.__BOOT_PLATFORM = function (ctx) {
   var DAY = 86400000;
   applyAnsMode();
   var store = load();
+  if (store._pruned) { delete store._pruned; persist(); }
   function load() {
     var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {}, log: {}, hist: [], histUndo: null };
     try {
@@ -998,6 +999,18 @@ window.__BOOT_PLATFORM = function (ctx) {
         base.log = raw.log || {};
         base.hist = raw.hist || [];
         base.histUndo = raw.histUndo || null;
+        /* 老数据里「点进入就落一条」的空场次（done:0 且没结束）会占满 80 条上限，
+           真实练习记录被挤掉。载入时只留最近一条空场次，其余丢掉——它们没有作答内容。 */
+        var keepEmpty = false, before = base.hist.length;
+        base.hist = base.hist.filter(function (r) {
+          if (!r) return false;
+          if (!(r.done > 0) && !r.t1) {
+            if (keepEmpty) return false;
+            keepEmpty = true;
+          }
+          return true;
+        });
+        if (base.hist.length !== before) base._pruned = true;
         Object.keys(base.ans).forEach(function (id) {
           if (base.sched[id]) return;
           var rec = base.ans[id];
@@ -1009,11 +1022,32 @@ window.__BOOT_PLATFORM = function (ctx) {
     return base;
   }
   function persist() {
-    try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {}
+    try {
+      localStorage.setItem(LS, JSON.stringify(store));
+      SAVE_ERR = "";
+    } catch (e) {
+      /* 以前这里一吞了之：配额满或私密窗口下，做题判分照跑，关页全丢，用户只看到
+         「记录记不下来」。现在把原因留下来，记录页顶上直接说明。 */
+      SAVE_ERR = (e && e.name ? e.name + " " : "") + (e && e.message ? e.message : "写入被浏览器拒绝");
+      if (window.console && console.warn) console.warn("lingdu persist failed:", SAVE_ERR);
+      try { renderMyRec(); } catch (e2) {
+        if (window.console && console.warn) console.warn("myRec render failed:", e2);
+      }
+    }
   }
 
   /* ---------- 做过的场次：一条条记，能精确删 ---------- */
   function pushHist(o) {
+    /* 上限 80 条，而「点进入」就会落一条。以前进进出出几十次，真练过的场次会被
+       一串 done:0 挤掉——这正是「记录留不住」的一半原因。空的复用，不新开。 */
+    var last = store.hist[0];
+    if (last && !(last.done > 0) && last.bank === o.bank && last.mode === o.mode &&
+        last.type === o.type && Date.now() - last.t0 < 6 * 3600 * 1000) {
+      last.t0 = Date.now(); last.t1 = 0; last.total = o.total || last.total || 0;
+      last.title = o.title || last.title;
+      persist();
+      return last.id;
+    }
     var rec = {
       id: "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       t0: Date.now(), t1: 0, bank: o.bank, mode: o.mode, type: o.type,
@@ -1070,9 +1104,185 @@ window.__BOOT_PLATFORM = function (ctx) {
     }).join("");
   }
 
+  /* ---------- 我的做题记录（记录页首屏）----------
+     本机记录一直存在 store 里（ans / log / hist / sched），却只在做题全屏层的侧栏露一条
+     「做过的场次」，等于记了也看不见。这里把同一份数据摊开来：累计与今日、近 7 日、
+     待复测、错题、最近场次，外加导出与占用体积——记录写不进去时也在这里说明白。 */
+  var SAVE_ERR = "";
+  function dayKey(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  function renderMyRec() {
+    var box = document.getElementById("myRec");
+    if (!box) return;
+    var ansN = Object.keys(store.ans || {}).length;
+    var wrongN = (store.wrong || []).length;
+    var sched = store.sched || {};
+    var due = 0, ok0 = 0;
+    Object.keys(sched).forEach(function (k) {
+      var s = sched[k] && sched[k].s;
+      if (s > 0 && s < 4) due++;
+      else if (s === 0) ok0++;
+    });
+    var log = store.log || {};
+    var today = new Date();
+    var tk = dayKey(today);
+    var tn = (log[tk] && log[tk].n) || 0, tok = (log[tk] && log[tk].ok) || 0;
+    /* 近 7 日 */
+    var bars = [], maxN = 1, allN = 0, allOk = 0;
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(today.getTime() - i * 86400000);
+      var k = dayKey(d), o = log[k] || { n: 0, ok: 0 };
+      bars.push({ k: k, d: d.getDate(), n: o.n || 0, ok: o.ok || 0 });
+      if ((o.n || 0) > maxN) maxN = o.n || 0;
+      allN += o.n || 0; allOk += o.ok || 0;
+    }
+    /* 连续天数：从今天往前数，哪天没做就断 */
+    var streak = 0, cur = today;
+    while (true) {
+      var o2 = log[dayKey(cur)];
+      if (o2 && o2.n > 0) { streak++; cur = new Date(cur.getTime() - 86400000); }
+      else if (streak === 0 && dayKey(cur) === tk) { cur = new Date(cur.getTime() - 86400000); }
+      else break;
+    }
+    var acc = allN ? Math.round(allOk / allN * 100) + "%" : "—";
+    var kb = Math.round((JSON.stringify(store).length / 1024) * 10) / 10;
+
+    function kpi(v, t, s) {
+      return '<div class="mr-k"><b>' + v + "</b><span>" + t + "</span>" +
+        (s ? '<i class="mr-s">' + s + "</i>" : "") + "</div>";
+    }
+    var html = "";
+    if (SAVE_ERR) {
+      html += '<div class="mr-err"><b>记录没写进本机</b>：' + esc(SAVE_ERR) +
+        "。做题照旧能判，但关掉页面就没了——先导出备份，再清一点浏览器存储。</div>";
+    }
+    html += '<div class="mr-kpi">' +
+      kpi(ansN, "累计做过", ansN ? "待复测 " + due : "从题库开始") +
+      kpi(tn, "今天做了", tn ? "对 " + tok : "还没开始") +
+      kpi(acc, "近 7 日正确率", allN ? "共 " + allN + " 题" : "暂无") +
+      kpi(wrongN, "错题本", due ? "待复测 " + due : "已清") +
+      kpi(streak + " 天", "连续做题", streak ? "别断" : "今天开始") +
+      kpi(ok0, "已稳定", "绿档") +
+      "</div>";
+
+    /* 近 7 日柱状：纯 CSS 高度，不引图上库 */
+    html += '<div class="mr-bars">' + bars.map(function (b) {
+      var h = Math.max(4, Math.round((b.n / maxN) * 56));
+      var cls = b.k === tk ? " mr-bar-on" : "";
+      return '<div class="mr-bar' + cls + '" title="' + b.k + " · 做 " + b.n + " 对 " + b.ok + '">' +
+        '<i style="height:' + h + 'px"></i><span>' + b.d + "</span></div>";
+    }).join("") + "</div>";
+
+    /* 最近场次：只列真做了题的，避免点进点出刷屏 */
+    var hs = (store.hist || []).filter(function (r) { return (r.done || 0) > 0; }).slice(0, 4);
+    html += '<div class="mr-h"><span>最近场次</span><span class="mr-h2">' +
+      (ansN ? "本机共 " + kb + " KB" : "本机还没有作答") + "</span></div>";
+    if (!hs.length) {
+      html += '<div class="mr-empty">还没有做完的场次。进任意一套题做几道，这里会按套记下来。</div>';
+    } else {
+      html += hs.map(function (r) {
+        var d = new Date(r.t0);
+        var a = r.done ? Math.round(r.ok / r.done * 100) + "%" : "—";
+        return '<div class="mr-row"><b>' + esc(r.title || "题库") + "</b>" +
+          '<span class="mono">' + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) +
+          " · " + esc(TYPE[r.type] || "全部") + "</span>" +
+          '<span class="mr-n">做 ' + r.done + " · 对 " + r.ok + " · " + a + "</span></div>";
+      }).join("");
+    }
+    html += '<div class="mr-acts">' +
+      '<button class="btn-line" id="mrHist">做过的场次（含删）</button>' +
+      '<button class="btn-line" id="mrExport">导出记录 JSON</button>' +
+      '<button class="btn-line" id="mrImport">导入记录 JSON</button>' +
+      '<button class="btn-line" id="mrReset">清空本机记录</button>' +
+      "</div>";
+    box.innerHTML = html;
+    var b1 = document.getElementById("mrHist");
+    if (b1) b1.onclick = function () { renderHist(); openOverlay("histOv"); };
+    var b2 = document.getElementById("mrExport");
+    if (b2) b2.onclick = function () { exportAll(); };
+    var b4 = document.getElementById("mrImport");
+    if (b4) b4.onclick = function () { pickImport(); };
+    var b3 = document.getElementById("mrReset");
+    if (b3) b3.onclick = function () {
+      if (!confirm("清空本机所有作答、错题、场次、排期？只清这台设备，题库不动。")) return;
+      store.wrong = []; store.mark = []; store.ans = {}; store.sched = {};
+      store.log = {}; store.hist = []; store.histUndo = null;
+      persist(); renderAll(); renderHist(); renderMyRec();
+      flashNavSafe("本机记录已清空");
+    };
+  }
+  /* 整份记录导出：换设备、清缓存前先存一份，回来能对上 */
+  function exportAll() {
+    var pack = {
+      site: "lingdu",
+      at: new Date().toISOString(),
+      answers: store.ans || {},
+      wrong: store.wrong || [],
+      mark: store.mark || [],
+      sched: store.sched || {},
+      wrongAt: store.wrongAt || {},
+      log: store.log || {},
+      hist: store.hist || []
+    };
+    var blob = new Blob([JSON.stringify(pack, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "lingdu-records-" + dayKey(new Date()) + ".json";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  /* 导入：只并、不覆盖。同号取本地已有，日志按天取较大值，场次按 id 去重 */
+  function mergeAll(text) {
+    var p;
+    try { p = JSON.parse(text); } catch (e) { flashNavSafe("这个文件不是记录 JSON"); return; }
+    if (!p || typeof p !== "object") { flashNavSafe("这个文件不是记录 JSON"); return; }
+    var n = 0;
+    if (p.answers) Object.keys(p.answers).forEach(function (k) {
+      if (!store.ans[k]) { store.ans[k] = p.answers[k]; n++; }
+    });
+    (p.wrong || []).forEach(function (id) { if (store.wrong.indexOf(id) < 0) store.wrong.push(id); });
+    (p.mark || []).forEach(function (id) { if (store.mark.indexOf(id) < 0) store.mark.push(id); });
+    if (p.sched) Object.keys(p.sched).forEach(function (k) {
+      if (!store.sched[k]) store.sched[k] = p.sched[k];
+    });
+    if (p.wrongAt) Object.keys(p.wrongAt).forEach(function (k) {
+      if (!store.wrongAt[k]) store.wrongAt[k] = p.wrongAt[k];
+    });
+    if (p.log) Object.keys(p.log).forEach(function (k) {
+      var a = store.log[k] || { n: 0, ok: 0 }, b = p.log[k] || { n: 0, ok: 0 };
+      store.log[k] = { n: Math.max(a.n || 0, b.n || 0), ok: Math.max(a.ok || 0, b.ok || 0) };
+    });
+    var have = {};
+    (store.hist || []).forEach(function (r) { have[r.id] = 1; });
+    (p.hist || []).forEach(function (r) { if (r && r.id && !have[r.id]) store.hist.push(r); });
+    store.hist.sort(function (x, y) { return (y.t0 || 0) - (x.t0 || 0); });
+    if (store.hist.length > 80) store.hist.length = 80;
+    persist(); renderAll(); renderHist(); renderMyRec();
+    flashNavSafe("已并入 " + n + " 道题的记录");
+  }
+  function pickImport() {
+    var inp = document.getElementById("mrFile");
+    if (!inp) {
+      inp = document.createElement("input");
+      inp.type = "file"; inp.accept = ".json,application/json"; inp.id = "mrFile";
+      inp.style.display = "none";
+      document.body.appendChild(inp);
+      inp.addEventListener("change", function () {
+        var f = inp.files && inp.files[0];
+        if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function () { mergeAll(String(rd.result || "")); inp.value = ""; };
+        rd.readAsText(f);
+      });
+    }
+    inp.click();
+  }
+
   var TYPE = { s: "单选", m: "多选", j: "判断", f: "填空" };
-  var TIER = {
-    g: { t: "综合常规", d: "g", n: "死磕" },
+  var TIER = {    g: { t: "综合常规", d: "g", n: "死磕" },
     y: { t: "细节易错", d: "y", n: "对比记" },
     r: { t: "低频可跳", d: "r", n: "最后扫" }
   };
@@ -2989,7 +3199,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     logDay(rec);
     histTouch(!!rec.ok);
     persist();
-    renderQ(); renderSheet(); renderProgress(); renderPlan();
+    renderQ(); renderSheet(); renderProgress(); renderPlan(); renderMyRec();
     queueNext(q.id, rec);
   }
 
@@ -5153,19 +5363,19 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (idx < 0) return;
     store.histUndo = store.hist.splice(idx, 1)[0];
     persist();
-    renderHist();
+    renderHist(); renderMyRec();
     flashNav("删掉 1 场，点「撤回刚才删掉的一条」可以找回");
   });
   on("histUndo", "click", function () {
     if (!store.histUndo) return;
     store.hist.unshift(store.histUndo);
     store.histUndo = null;
-    persist(); renderHist();
+    persist(); renderHist(); renderMyRec();
     flashNav("已撤回，那场记录回来了");
   });
   on("histClear", "click", function () {
     store.hist = []; store.histUndo = null;
-    persist(); renderHist();
+    persist(); renderHist(); renderMyRec();
     flashNav("场次记录已清空；答题、错题、排期都没动");
   });
   on("histQdel", "click", function () {
@@ -6742,6 +6952,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     }
   }
   window.__LD_GOTO_SET = gotoSet;
+  window.__LD_REC = renderMyRec;
 
   function renderWpsSum() {
     var host = document.getElementById("wpsSum");
@@ -6901,6 +7112,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     try { P = new URLSearchParams(location.search); } catch (e) { P = { get: function () { return null; } }; }
     if (P.get("doc")) setTimeout(function () { openDoc(P.get("doc"), P.get("q") || ""); }, 260);
     else if (P.get("set")) setTimeout(function () { gotoSet(P.get("set")); }, 420);
+    renderMyRec();
   })();
 
   /* 平台层 + 虚练台（代码在 site/platform.js，构建时拼在前面） */
@@ -7851,6 +8063,10 @@ window.__BOOT_PLATFORM = function (ctx) {
     var sts = document.querySelectorAll(".stage");
     for (i = 0; i < sts.length; i++) if (!sts[i].hidden) sts[i].hidden = true;
     if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+    /* 记录页的数据是本机实时算的：每次进这个模块重算一遍，别显示上次的旧数 */
+    if (v === "notes" && window.__LD_REC) {
+      try { window.__LD_REC(); } catch (e) {}
+    }
   }
 
   function route() {

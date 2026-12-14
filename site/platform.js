@@ -60,8 +60,8 @@ window.__BOOT_PLATFORM = function (ctx) {
         desc: "资源索引与云库学习资料合在一条搜索里：外链新窗口打开，本地大文件只登记不下载。",
         num: resN + wpsN, unit: "项", go: "#resources", goT: "翻资料" },
       { cls: "sub", name: "记录", tag: "副驾",
-        desc: "散在对话里的实操收成能查能抄的条目；做过的场次、单题记录都能精确删。",
-        num: noteN, unit: "条", go: "#notes", goT: "看记录" }
+        desc: "首屏就是我的做题记录：今天做了多少、近 7 日正确率、场次能删能导出能导入；下面是能查能抄的实操条目。",
+        num: noteN, unit: "条笔记", go: "#notes", goT: "看记录" }
     ];
 
     host.innerHTML = mods.map(function (m) {
