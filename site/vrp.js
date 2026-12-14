@@ -1269,6 +1269,21 @@
     });
   }
 
+  /* 每敲一条命令就刷一次分：国家平台那种“边做边看达成度”，不用等过关 */
+  function paintScore() {
+    var tk = TASKS[cur];
+    if (!tk) return;
+    var sc = scoreOf(tk);
+    var el = document.querySelector("#vrBrief .lb-score");
+    if (el) el.textContent = sc.got + " / " + sc.tot + " 分";
+    var tb = document.querySelector("#vrBrief .lb-pts tbody");
+    if (tb) tb.innerHTML = sc.rows.map(function (r) {
+      return '<tr class="' + (r.ok ? "ok" : "") + '"><td>' + (r.ok ? "✓" : "○") + "</td><td>" + escF(r.n) +
+        '</td><td style="text-align:right">' + (r.ok ? r.w : 0) + " / " + r.w + "</td></tr>";
+    }).join("");
+    try { paintMap(); } catch (e) {}
+  }
+
   /* 迁移到真 eNSP：把这一关的脚本、设备型号、连线关系一次给全，粘过去就能真配 */
   var TOPO_HINT = "拓扑：一台 S5700（或 S3700）当主设备；GE0/0/1、GE0/0/2 各接一台 PC；GE0/0/3 接上级交换机做 trunk；GE0/0/4 接出口 / PC（按本关要求）。";
   function showEnsp(tk) {
@@ -1538,7 +1553,7 @@
       e.preventDefault();
       var v = inp.value;
       inp.value = "";
-      if (v.trim()) run(v);
+      if (v.trim()) { run(v); paintScore(); }
       inp.focus();
     });
     inp.addEventListener("keydown", function (e) {
