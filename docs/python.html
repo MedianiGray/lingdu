@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 程序设计｜灵度工坊</title>
+<meta name="description" content="Python 程序设计 期末单页：命令/语法速查、9 章 36 条考点（可勾，与主站同一份进度）、26 道自测、虚练台入口与缺口清单。">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><path d="M8 22h16M11 16h10M14 10h4" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/></svg>'>
+<link rel="stylesheet" href="./assets/course.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <span class="brand">灵度工坊</span>
+    <a href="./">← 回主站</a>
+    <a href="./#bank">题库</a>
+    <a href="./#lab">虚练台</a>
+    <a href="./net.html">网络 · 路由与交换</a><a href="./linux.html">Linux</a><a href="./python.html" class="on">Python</a>
+    <span>Python 程序设计 · 单页</span>
+  </div>
+
+  <h1>Python：笔试题靠语义清楚，编程题靠手不生</h1>
+  <p class="lead">这门课考两样：选择题抠语义细节（可变不可变、range 边界、作用域），编程题要能从头写完整。这一页把语法速查、九章考点、自测摆在一起，编程题暂时只能自己对答案——虚练关在计划里。</p>
+
+  <div class="count">
+    <div class="pill"><b>36</b>条考点<i>9 章，逐条可勾</i></div>
+    <div class="pill"><b>9</b>章<i>按章节走，不按页数</i></div>
+    <div class="pill"><b>26</b>道自测<i>20 道与主站共用 + 6 道本页补</i></div>
+    <div class="pill"><b>45</b>条速查<i>命令 / 写法 + 说明</i></div>
+    <div class="pill"><b>0</b>关虚练<i>还没开，计划 8 关</i></div>
+  </div>
+
+  <h2>01 这些考点从哪来 <small>先说清楚，哪些能核、哪些是我拟的</small></h2>
+  <div class="card">
+    <table class="fix">
+      <thead><tr><th style="width:96px">档</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td class="ok">可核</td><td>章名与每条考点的原文（存在站点数据里，勾选进度也在）、速查表里的命令与语义、题库统计数字、Linux 8 关的关卡名与判分条件</td></tr>
+        <tr><td>我的建议</td><td>每章后面那句「先背什么」、把考点排成这个顺序练——标了建议，不是教材原文</td></tr>
+        <tr><td>待补</td><td>学校发的考试大纲、往年真题。现在这套是按课程通用范围拟的，你发我大纲或真题，我逐条替换，勾到哪儿不受影响</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">这门课的考点和主站「期末冲刺」是同一份数据：这里勾，主站那边进度跟着变；主站勾了，这边也同步。刷新不丢。</div>
+  </div>
+
+  <h2>02 速查 <small>按写代码的顺序排：类型 → 运算 → 流程 → 函数 → 容器 → 文件/异常 → 类 → 模块 → 算法。</small></h2>
+  <div class="grid2" style="align-items:start"><h3>基础与类型</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">缩进即语法</td><td>同一块缩进必须一致，Tab 与空格别混</td></tr><tr><td class="mono" style="white-space:nowrap">type(x) / isinstance(x, int)</td><td>看类型 / 判断类型（子类也算）</td></tr><tr><td class="mono" style="white-space:nowrap">int float bool str None</td><td>bool 是 int 的子类；None 只有一个</td></tr><tr><td class="mono" style="white-space:nowrap">list 有序可变 / tuple 不可变 / dict 键值 / set 去重</td><td>选容器先问要不要改、要不要顺序、要不要去重</td></tr><tr><td class="mono" style="white-space:nowrap">input()</td><td>永远返回 str，要数就 int() 转</td></tr></tbody></table><h3>运算符与字符串</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">/ 真除 // 整除 % 取余 ** 幂</td><td>7/2=3.5，7//2=3，-7//2=-4（向下取整）</td></tr><tr><td class="mono" style="white-space:nowrap">== 比内容，is 比是不是同一个对象</td><td>小整数与字符串驻留会骗人，比较值一律用 ==</td></tr><tr><td class="mono" style="white-space:nowrap">in / not in</td><td>成员判断，字符串、列表、字典键都能用</td></tr><tr><td class="mono" style="white-space:nowrap">f&quot;{name} {score:.1f}&quot;</td><td>格式化与小数位</td></tr><tr><td class="mono" style="white-space:nowrap">split / join / strip / replace / find / startswith</td><td>字符串六件套</td></tr><tr><td class="mono" style="white-space:nowrap">s[a:b:c]</td><td>切片含头不含尾，负索引从尾部算</td></tr></tbody></table><h3>流程控制</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">if / elif / else</td><td>条件里 0、''、[]、{}、None 都为假</td></tr><tr><td class="mono" style="white-space:nowrap">for x in 可迭代</td><td>range(start, stop, step) 不含 stop</td></tr><tr><td class="mono" style="white-space:nowrap">while 条件</td><td>记得让条件会变，否则死循环</td></tr><tr><td class="mono" style="white-space:nowrap">break / continue</td><td>跳出整个循环 / 跳过本轮</td></tr><tr><td class="mono" style="white-space:nowrap">for ... else</td><td>没被 break 才执行 else</td></tr></tbody></table><h3>函数</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">def f(a, b=1, *args, **kwargs)</td><td>位置、默认、可变位置、可变关键字</td></tr><tr><td class="mono" style="white-space:nowrap">默认参数别用 [] / {}</td><td>默认值只算一次，会在调用间共享</td></tr><tr><td class="mono" style="white-space:nowrap">return 多值</td><td>实际返回元组，可解包</td></tr><tr><td class="mono" style="white-space:nowrap">lambda x: x*2</td><td>配合 sorted(key=) / map / filter</td></tr><tr><td class="mono" style="white-space:nowrap">global</td><td>函数里改全局变量要先声明</td></tr></tbody></table><h3>容器进阶</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">[x*2 for x in range(5) if x%2==0]</td><td>列表推导；字典、集合同理</td></tr><tr><td class="mono" style="white-space:nowrap">sorted(seq, key=len, reverse=True)</td><td>返回新列表；list.sort 才是原地</td></tr><tr><td class="mono" style="white-space:nowrap">copy.copy / copy.deepcopy</td><td>浅拷贝只复制第一层</td></tr><tr><td class="mono" style="white-space:nowrap">enumerate / zip</td><td>同时拿下标与值 / 并行遍历</td></tr><tr><td class="mono" style="white-space:nowrap">dict.get(k, 0) / Counter</td><td>统计频次的两条路</td></tr></tbody></table><h3>文件与异常</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">with open(p, encoding='utf-8') as f</td><td>自动关闭；模式 r/w/a/rb</td></tr><tr><td class="mono" style="white-space:nowrap">read / readline / readlines</td><td>整读 / 一行 / 全部行成列表</td></tr><tr><td class="mono" style="white-space:nowrap">try / except / else / finally</td><td>else 是没异常时走，finally 一定走</td></tr><tr><td class="mono" style="white-space:nowrap">except ValueError as e</td><td>捕具体异常，别裸 except</td></tr><tr><td class="mono" style="white-space:nowrap">raise</td><td>主动抛；自定义异常继承 Exception</td></tr></tbody></table><h3>面向对象</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">class A: def __init__(self, x)</td><td>self 必须写在参数首位</td></tr><tr><td class="mono" style="white-space:nowrap">类属性 vs 实例属性</td><td>类属性共享，改它影响所有实例</td></tr><tr><td class="mono" style="white-space:nowrap">class B(A): super().__init__()</td><td>继承与父类初始化</td></tr><tr><td class="mono" style="white-space:nowrap">@classmethod / @staticmethod</td><td>类方法收 cls，静态方法什么都不收</td></tr><tr><td class="mono" style="white-space:nowrap">__str__ / __len__ / __eq__</td><td>决定打印、长度、比较行为</td></tr></tbody></table><h3>模块与标准库</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">import m / from m import f / import m as n</td><td>三种导入</td></tr><tr><td class="mono" style="white-space:nowrap">if __name__ == '__main__':</td><td>只在直接运行时执行</td></tr><tr><td class="mono" style="white-space:nowrap">os / sys / json / datetime / random / re</td><td>常用六件</td></tr><tr><td class="mono" style="white-space:nowrap">json.dumps(obj, ensure_ascii=False)</td><td>中文不转义</td></tr><tr><td class="mono" style="white-space:nowrap">venv + pip</td><td>虚拟环境隔离依赖</td></tr></tbody></table><h3>常见算法</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">冒泡 / 选择排序</td><td>双层循环，O(n²)</td></tr><tr><td class="mono" style="white-space:nowrap">二分查找</td><td>前提有序，每次砍一半，O(log n)</td></tr><tr><td class="mono" style="white-space:nowrap">递归</td><td>必须有出口，斐波那契、阶乘是典型</td></tr><tr><td class="mono" style="white-space:nowrap">频次统计</td><td>dict.get(k,0)+1 或 Counter</td></tr></tbody></table></div>
+
+  <h2>03 考点清单 <small>9 章 36 条；点一行就勾上，写进本机记录</small></h2>
+  <div class="prog">
+    <span>已掌握 <b id="pgDone">0</b>/36</span>
+    <span class="bar"><i id="pgBar" style="width:0%"></i></span>
+    <button id="pgOpen">全展开</button>
+    <button id="pgShut">全收起</button>
+    <button id="pgReset">清空本科</button>
+  </div>
+  <div class="find"><input id="q" placeholder="搜考点：切片 / 异常 / range / 继承"></div>
+  
+<details class="bk" data-key="一、基础语法与数据类型 缩进即语法；单双引号等价，三引号保留换行（文档字符串） int / float / bool / str / None；type() 与 isinstance() list 有序可变、tuple 有序不可变、dict 键值、set 去重无序 可变对象赋值是引用：b = a 后改 b，a 跟着变；要独立用 copy / 切片 / list() 切片 [start:stop:step]：含头不含尾，负索引从尾部算">
+  <summary>
+    <span class="idx">01</span>
+    <span class="tt">一、基础语法与数据类型</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/5</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="一、基础语法与数据类型#0"><input type="checkbox" id="p0_0" data-k="一、基础语法与数据类型#0"><label for="p0_0">缩进即语法；单双引号等价，三引号保留换行（文档字符串）</label></div><div class="pt" data-k="一、基础语法与数据类型#1"><input type="checkbox" id="p0_1" data-k="一、基础语法与数据类型#1"><label for="p0_1">int / float / bool / str / None；type() 与 isinstance()</label></div><div class="pt" data-k="一、基础语法与数据类型#2"><input type="checkbox" id="p0_2" data-k="一、基础语法与数据类型#2"><label for="p0_2">list 有序可变、tuple 有序不可变、dict 键值、set 去重无序</label></div><div class="pt" data-k="一、基础语法与数据类型#3"><input type="checkbox" id="p0_3" data-k="一、基础语法与数据类型#3"><label for="p0_3">可变对象赋值是引用：b = a 后改 b，a 跟着变；要独立用 copy / 切片 / list()</label></div><div class="pt" data-k="一、基础语法与数据类型#4"><input type="checkbox" id="p0_4" data-k="一、基础语法与数据类型#4"><label for="p0_4">切片 [start:stop:step]：含头不含尾，负索引从尾部算</label></div></div>
+    <p class="hint">可变与不可变是后面所有坑的根，先分清 list / tuple / dict / set。</p>
+  </div>
+</details>
+<details class="bk" data-key="二、运算符与字符串 / 真除法得浮点、// 整除向下取整、% 取余、** 幂 字符串方法：split / join / strip / replace / find / startswith / upper f&quot;{name} 得了 {score:.1f} 分&quot; —— 格式化与精度控制 in 判断成员；+ 拼接、* 重复；字符串不可原地修改">
+  <summary>
+    <span class="idx">02</span>
+    <span class="tt">二、运算符与字符串</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="二、运算符与字符串#0"><input type="checkbox" id="p1_0" data-k="二、运算符与字符串#0"><label for="p1_0">/ 真除法得浮点、// 整除向下取整、% 取余、** 幂</label></div><div class="pt" data-k="二、运算符与字符串#1"><input type="checkbox" id="p1_1" data-k="二、运算符与字符串#1"><label for="p1_1">字符串方法：split / join / strip / replace / find / startswith / upper</label></div><div class="pt" data-k="二、运算符与字符串#2"><input type="checkbox" id="p1_2" data-k="二、运算符与字符串#2"><label for="p1_2">f&quot;{name} 得了 {score:.1f} 分&quot; —— 格式化与精度控制</label></div><div class="pt" data-k="二、运算符与字符串#3"><input type="checkbox" id="p1_3" data-k="二、运算符与字符串#3"><label for="p1_3">in 判断成员；+ 拼接、* 重复；字符串不可原地修改</label></div></div>
+    <p class="hint">// 的向下取整和切片含头不含尾，是选择题高频。</p>
+  </div>
+</details>
+<details class="bk" data-key="三、控制流 if / elif / else 逐级判断；条件里 0、''、[]、None 都为假 for 遍历可迭代对象；range(start, stop, step) 不含 stop while 条件循环；break 跳出、continue 跳过本轮；循环的 else 在未 break 时执行">
+  <summary>
+    <span class="idx">03</span>
+    <span class="tt">三、控制流</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/3</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="三、控制流#0"><input type="checkbox" id="p2_0" data-k="三、控制流#0"><label for="p2_0">if / elif / else 逐级判断；条件里 0、''、[]、None 都为假</label></div><div class="pt" data-k="三、控制流#1"><input type="checkbox" id="p2_1" data-k="三、控制流#1"><label for="p2_1">for 遍历可迭代对象；range(start, stop, step) 不含 stop</label></div><div class="pt" data-k="三、控制流#2"><input type="checkbox" id="p2_2" data-k="三、控制流#2"><label for="p2_2">while 条件循环；break 跳出、continue 跳过本轮；循环的 else 在未 break 时执行</label></div></div>
+    <p class="hint">range 不含尾、for-else 的语义，两处最容易错。</p>
+  </div>
+</details>
+<details class="bk" data-key="四、函数 def 定义；无 return 时返回 None；return 可返回多个值（元组） 位置参数、关键字参数、默认值（默认值不要用可变对象）、*args、**kwargs 局部变量 vs 全局变量；改全局要 global；嵌套函数与闭包 lambda 匿名函数；map / filter / sorted(key=...) 常配合使用">
+  <summary>
+    <span class="idx">04</span>
+    <span class="tt">四、函数</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="四、函数#0"><input type="checkbox" id="p3_0" data-k="四、函数#0"><label for="p3_0">def 定义；无 return 时返回 None；return 可返回多个值（元组）</label></div><div class="pt" data-k="四、函数#1"><input type="checkbox" id="p3_1" data-k="四、函数#1"><label for="p3_1">位置参数、关键字参数、默认值（默认值不要用可变对象）、*args、**kwargs</label></div><div class="pt" data-k="四、函数#2"><input type="checkbox" id="p3_2" data-k="四、函数#2"><label for="p3_2">局部变量 vs 全局变量；改全局要 global；嵌套函数与闭包</label></div><div class="pt" data-k="四、函数#3"><input type="checkbox" id="p3_3" data-k="四、函数#3"><label for="p3_3">lambda 匿名函数；map / filter / sorted(key=...) 常配合使用</label></div></div>
+    <p class="hint">默认参数用可变对象这个坑，几乎年年考。</p>
+  </div>
+</details>
+<details class="bk" data-key="五、容器进阶 列表推导式 [x*2 for x in range(5) if x % 2 == 0]；字典/集合推导式同理 浅拷贝 copy.copy 只复制第一层，深拷贝 copy.deepcopy 递归复制 排序 sorted 返回新列表、list.sort 原地；key 指定排序依据 enumerate 同时取下标与值；zip 并行遍历">
+  <summary>
+    <span class="idx">05</span>
+    <span class="tt">五、容器进阶</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="五、容器进阶#0"><input type="checkbox" id="p4_0" data-k="五、容器进阶#0"><label for="p4_0">列表推导式 [x*2 for x in range(5) if x % 2 == 0]；字典/集合推导式同理</label></div><div class="pt" data-k="五、容器进阶#1"><input type="checkbox" id="p4_1" data-k="五、容器进阶#1"><label for="p4_1">浅拷贝 copy.copy 只复制第一层，深拷贝 copy.deepcopy 递归复制</label></div><div class="pt" data-k="五、容器进阶#2"><input type="checkbox" id="p4_2" data-k="五、容器进阶#2"><label for="p4_2">排序 sorted 返回新列表、list.sort 原地；key 指定排序依据</label></div><div class="pt" data-k="五、容器进阶#3"><input type="checkbox" id="p4_3" data-k="五、容器进阶#3"><label for="p4_3">enumerate 同时取下标与值；zip 并行遍历</label></div></div>
+    <p class="hint">sorted 与 sort 的区别、深浅拷贝，理解了就不需要背。</p>
+  </div>
+</details>
+<details class="bk" data-key="六、文件与异常 open(path, 'r'/'w'/'a'/'rb')，encoding='utf-8'；with 自动关闭 read / readline / readlines；写入要 write 后 flush 或关闭 try / except / else / finally；捕获具体异常，别裸 except raise 主动抛异常；自定义异常继承 Exception">
+  <summary>
+    <span class="idx">06</span>
+    <span class="tt">六、文件与异常</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="六、文件与异常#0"><input type="checkbox" id="p5_0" data-k="六、文件与异常#0"><label for="p5_0">open(path, 'r'/'w'/'a'/'rb')，encoding='utf-8'；with 自动关闭</label></div><div class="pt" data-k="六、文件与异常#1"><input type="checkbox" id="p5_1" data-k="六、文件与异常#1"><label for="p5_1">read / readline / readlines；写入要 write 后 flush 或关闭</label></div><div class="pt" data-k="六、文件与异常#2"><input type="checkbox" id="p5_2" data-k="六、文件与异常#2"><label for="p5_2">try / except / else / finally；捕获具体异常，别裸 except</label></div><div class="pt" data-k="六、文件与异常#3"><input type="checkbox" id="p5_3" data-k="六、文件与异常#3"><label for="p5_3">raise 主动抛异常；自定义异常继承 Exception</label></div></div>
+    <p class="hint">with 与 finally 各管什么，写代码题会直接用到。</p>
+  </div>
+</details>
+<details class="bk" data-key="七、面向对象 class 定义类；__init__ 初始化；self 指实例本身，必须写在参数首位 实例属性与类属性区别；方法、类方法 @classmethod、静态方法 @staticmethod 继承 class Dog(Animal)；super().__init__()；方法重写 特殊方法 __str__ / __len__ / __eq__ 决定打印与比较行为">
+  <summary>
+    <span class="idx">07</span>
+    <span class="tt">七、面向对象</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="七、面向对象#0"><input type="checkbox" id="p6_0" data-k="七、面向对象#0"><label for="p6_0">class 定义类；__init__ 初始化；self 指实例本身，必须写在参数首位</label></div><div class="pt" data-k="七、面向对象#1"><input type="checkbox" id="p6_1" data-k="七、面向对象#1"><label for="p6_1">实例属性与类属性区别；方法、类方法 @classmethod、静态方法 @staticmethod</label></div><div class="pt" data-k="七、面向对象#2"><input type="checkbox" id="p6_2" data-k="七、面向对象#2"><label for="p6_2">继承 class Dog(Animal)；super().__init__()；方法重写</label></div><div class="pt" data-k="七、面向对象#3"><input type="checkbox" id="p6_3" data-k="七、面向对象#3"><label for="p6_3">特殊方法 __str__ / __len__ / __eq__ 决定打印与比较行为</label></div></div>
+    <p class="hint">self、super、类属性与实例属性三件事。</p>
+  </div>
+</details>
+<details class="bk" data-key="八、模块与标准库 import module / from module import func / import as 起别名 if __name__ == '__main__': 只在直接运行时执行 常用库：os、sys、datetime、json、random、re、math、collections pip 安装第三方包；虚拟环境 venv 隔离依赖">
+  <summary>
+    <span class="idx">08</span>
+    <span class="tt">八、模块与标准库</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="八、模块与标准库#0"><input type="checkbox" id="p7_0" data-k="八、模块与标准库#0"><label for="p7_0">import module / from module import func / import as 起别名</label></div><div class="pt" data-k="八、模块与标准库#1"><input type="checkbox" id="p7_1" data-k="八、模块与标准库#1"><label for="p7_1">if __name__ == '__main__': 只在直接运行时执行</label></div><div class="pt" data-k="八、模块与标准库#2"><input type="checkbox" id="p7_2" data-k="八、模块与标准库#2"><label for="p7_2">常用库：os、sys、datetime、json、random、re、math、collections</label></div><div class="pt" data-k="八、模块与标准库#3"><input type="checkbox" id="p7_3" data-k="八、模块与标准库#3"><label for="p7_3">pip 安装第三方包；虚拟环境 venv 隔离依赖</label></div></div>
+    <p class="hint">__main__ 判断和常用库的 import 写法。</p>
+  </div>
+</details>
+<details class="bk" data-key="九、常见算法 冒泡排序、选择排序：双层循环，时间复杂度 O(n²) 二分查找：前提是序列有序，每次砍一半，O(log n) 递归必须有出口；斐波那契、阶乘是典型例子 遍历字典用 items()；统计频次用 dict.get(k, 0) 或 Counter">
+  <summary>
+    <span class="idx">09</span>
+    <span class="tt">九、常见算法</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="九、常见算法#0"><input type="checkbox" id="p8_0" data-k="九、常见算法#0"><label for="p8_0">冒泡排序、选择排序：双层循环，时间复杂度 O(n²)</label></div><div class="pt" data-k="九、常见算法#1"><input type="checkbox" id="p8_1" data-k="九、常见算法#1"><label for="p8_1">二分查找：前提是序列有序，每次砍一半，O(log n)</label></div><div class="pt" data-k="九、常见算法#2"><input type="checkbox" id="p8_2" data-k="九、常见算法#2"><label for="p8_2">递归必须有出口；斐波那契、阶乘是典型例子</label></div><div class="pt" data-k="九、常见算法#3"><input type="checkbox" id="p8_3" data-k="九、常见算法#3"><label for="p8_3">遍历字典用 items()；统计频次用 dict.get(k, 0) 或 Counter</label></div></div>
+    <p class="hint">二分的前提是有序，递归要写出口，复杂度会问。</p>
+  </div>
+</details>
+
+  <h2>04 自测 26 题 <small>选完立刻判，答案带理由；前 20 题与主站同一份题、同一份记录，后 6 题只在这页</small></h2>
+  <div class="prog"><span>答对 <b id="qzOk">0</b>/26</span><button id="qzReset">重做自测</button></div>
+  
+<div class="qz" data-q="0" data-a="1">
+  <p class="q"><em>01</em>print(type(3/2)) 输出什么？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>&lt;class 'int'&gt;</span></div><div class="opt" data-i="1"><span class="k">B</span><span>&lt;class 'float'&gt;</span></div><div class="opt" data-i="2"><span class="k">C</span><span>&lt;class 'str'&gt;</span></div><div class="opt" data-i="3"><span class="k">D</span><span>报错</span></div></div>
+  <p class="why"><b>答案 B。</b>Python 3 的 / 一律返回 float，3/2 是 1.5；要整除用 //。</p>
+</div>
+<div class="qz" data-q="1" data-a="1">
+  <p class="q"><em>02</em>[x*2 for x in range(3)] 的结果是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>[2, 4, 6]</span></div><div class="opt" data-i="1"><span class="k">B</span><span>[0, 2, 4]</span></div><div class="opt" data-i="2"><span class="k">C</span><span>[0, 1, 2]</span></div><div class="opt" data-i="3"><span class="k">D</span><span>[1, 2, 3]</span></div></div>
+  <p class="why"><b>答案 B。</b>range(3) 给 0、1、2，各乘 2。</p>
+</div>
+<div class="qz" data-q="2" data-a="1">
+  <p class="q"><em>03</em>len(range(1, 10, 2)) 等于？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>4</span></div><div class="opt" data-i="1"><span class="k">B</span><span>5</span></div><div class="opt" data-i="2"><span class="k">C</span><span>9</span></div><div class="opt" data-i="3"><span class="k">D</span><span>10</span></div></div>
+  <p class="why"><b>答案 B。</b>取到 1、3、5、7、9 共 5 个；range 含头不含尾。</p>
+</div>
+<div class="qz" data-q="3" data-a="2">
+  <p class="q"><em>04</em>d = {'a': 1}，执行 d.get('b', 0) 得到？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>None</span></div><div class="opt" data-i="1"><span class="k">B</span><span>抛 KeyError</span></div><div class="opt" data-i="2"><span class="k">C</span><span>0</span></div><div class="opt" data-i="3"><span class="k">D</span><span>'b'</span></div></div>
+  <p class="why"><b>答案 C。</b>get 取不到返回第二个参数；直接写 d['b'] 才抛 KeyError。</p>
+</div>
+<div class="qz" data-q="4" data-a="1">
+  <p class="q"><em>05</em>t = (1, 2)，执行 t[0] = 9 会怎样？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>t 变成 (9, 2)</span></div><div class="opt" data-i="1"><span class="k">B</span><span>抛 TypeError</span></div><div class="opt" data-i="2"><span class="k">C</span><span>t 变成 [9, 2]</span></div><div class="opt" data-i="3"><span class="k">D</span><span>静默失败</span></div></div>
+  <p class="why"><b>答案 B。</b>元组不可变，给元素赋值直接抛 TypeError。</p>
+</div>
+<div class="qz" data-q="5" data-a="1">
+  <p class="q"><em>06</em>a = [1, 2]；a.append([3, 4]) 之后 a 是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>[1, 2, 3, 4]</span></div><div class="opt" data-i="1"><span class="k">B</span><span>[1, 2, [3, 4]]</span></div><div class="opt" data-i="2"><span class="k">C</span><span>[[3, 4], 1, 2]</span></div><div class="opt" data-i="3"><span class="k">D</span><span>报错</span></div></div>
+  <p class="why"><b>答案 B。</b>append 把整个对象当一个元素加进去；想摊平用 extend。</p>
+</div>
+<div class="qz" data-q="6" data-a="1">
+  <p class="q"><em>07</em>a = [1, 2, 3]，a[1:3] 得到？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>[1, 2]</span></div><div class="opt" data-i="1"><span class="k">B</span><span>[2, 3]</span></div><div class="opt" data-i="2"><span class="k">C</span><span>[2]</span></div><div class="opt" data-i="3"><span class="k">D</span><span>[1, 2, 3]</span></div></div>
+  <p class="why"><b>答案 B。</b>切片含头不含尾，取下标 1 和 2。</p>
+</div>
+<div class="qz" data-q="7" data-a="1">
+  <p class="q"><em>08</em>判断变量 x 是不是 None，规范写法是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>x == None</span></div><div class="opt" data-i="1"><span class="k">B</span><span>x is None</span></div><div class="opt" data-i="2"><span class="k">C</span><span>not x</span></div><div class="opt" data-i="3"><span class="k">D</span><span>x == 'None'</span></div></div>
+  <p class="why"><b>答案 B。</b>None 是单例，用 is 比身份；== 可能被自定义的 __eq__ 影响。</p>
+</div>
+<div class="qz" data-q="8" data-a="1">
+  <p class="q"><em>09</em>try 块里抛了异常，finally 里的语句会执行吗？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>不会</span></div><div class="opt" data-i="1"><span class="k">B</span><span>会，不管有没有异常</span></div><div class="opt" data-i="2"><span class="k">C</span><span>只有没异常才执行</span></div><div class="opt" data-i="3"><span class="k">D</span><span>只有 except 里有 return 才执行</span></div></div>
+  <p class="why"><b>答案 B。</b>finally 一定执行，所以常用来关文件、放锁、清资源。</p>
+</div>
+<div class="qz" data-q="9" data-a="1">
+  <p class="q"><em>10</em>用 with open(...) as f 的主要好处是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>读写速度更快</span></div><div class="opt" data-i="1"><span class="k">B</span><span>离开代码块自动关闭文件</span></div><div class="opt" data-i="2"><span class="k">C</span><span>能打开二进制文件</span></div><div class="opt" data-i="3"><span class="k">D</span><span>自动转成 GBK</span></div></div>
+  <p class="why"><b>答案 B。</b>上下文管理器保证中途抛异常也会关闭文件。</p>
+</div>
+<div class="qz" data-q="10" data-a="0">
+  <p class="q"><em>11</em>子类要调用父类的构造方法，规范写法是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>super().__init__()</span></div><div class="opt" data-i="1"><span class="k">B</span><span>parent.__init__()</span></div><div class="opt" data-i="2"><span class="k">C</span><span>self.__init__()</span></div><div class="opt" data-i="3"><span class="k">D</span><span>base()</span></div></div>
+  <p class="why"><b>答案 A。</b>super() 按 MRO 找父类；写 self.__init__() 会自我递归。</p>
+</div>
+<div class="qz" data-q="11" data-a="1">
+  <p class="q"><em>12</em>def f(a, b=1) 里，调用 f(2) 时 b 的值是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>报错，b 必须传</span></div><div class="opt" data-i="1"><span class="k">B</span><span>1</span></div><div class="opt" data-i="2"><span class="k">C</span><span>None</span></div><div class="opt" data-i="3"><span class="k">D</span><span>0</span></div></div>
+  <p class="why"><b>答案 B。</b>没传就用定义里的默认值。</p>
+</div>
+<div class="qz" data-q="12" data-a="0">
+  <p class="q"><em>13</em>sorted(['bb', 'a', 'ccc'], key=len) 的结果是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>['a', 'bb', 'ccc']</span></div><div class="opt" data-i="1"><span class="k">B</span><span>['ccc', 'bb', 'a']</span></div><div class="opt" data-i="2"><span class="k">C</span><span>['a', 'ccc', 'bb']</span></div><div class="opt" data-i="3"><span class="k">D</span><span>按字母表排成 ['a', 'bb', 'ccc'] 之外的顺序</span></div></div>
+  <p class="why"><b>答案 A。</b>key=len 按字符串长度排，长度相同保持原顺序。</p>
+</div>
+<div class="qz" data-q="13" data-a="1">
+  <p class="q"><em>14</em>集合 {1, 1, 2} 里实际有几个元素？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>3</span></div><div class="opt" data-i="1"><span class="k">B</span><span>2</span></div><div class="opt" data-i="2"><span class="k">C</span><span>1</span></div><div class="opt" data-i="3"><span class="k">D</span><span>报错</span></div></div>
+  <p class="why"><b>答案 B。</b>集合自动去重，结果是 {1, 2}。</p>
+</div>
+<div class="qz" data-q="14" data-a="0">
+  <p class="q"><em>15</em>7 // 2 和 7 % 2 分别是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>3 和 1</span></div><div class="opt" data-i="1"><span class="k">B</span><span>3.5 和 0</span></div><div class="opt" data-i="2"><span class="k">C</span><span>2 和 3</span></div><div class="opt" data-i="3"><span class="k">D</span><span>3 和 0</span></div></div>
+  <p class="why"><b>答案 A。</b>// 取整除得 3，% 取余得 1。</p>
+</div>
+<div class="qz" data-q="15" data-a="1">
+  <p class="q"><em>16</em>只把 math 里的 sqrt 引进来，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>import math.sqrt</span></div><div class="opt" data-i="1"><span class="k">B</span><span>from math import sqrt</span></div><div class="opt" data-i="2"><span class="k">C</span><span>include math.sqrt</span></div><div class="opt" data-i="3"><span class="k">D</span><span>math.sqrt import</span></div></div>
+  <p class="why"><b>答案 B。</b>from 模块 import 名字；import math.sqrt 语法不成立。</p>
+</div>
+<div class="qz" data-q="16" data-a="1">
+  <p class="q"><em>17</em>print('a', 'b', sep='-') 输出？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>a b</span></div><div class="opt" data-i="1"><span class="k">B</span><span>a-b</span></div><div class="opt" data-i="2"><span class="k">C</span><span>a,b</span></div><div class="opt" data-i="3"><span class="k">D</span><span>ab</span></div></div>
+  <p class="why"><b>答案 B。</b>sep 决定多个参数之间的分隔符，默认是空格。</p>
+</div>
+<div class="qz" data-q="17" data-a="1">
+  <p class="q"><em>18</em>循环里要跳过本轮剩下语句、直接进下一轮，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>break</span></div><div class="opt" data-i="1"><span class="k">B</span><span>continue</span></div><div class="opt" data-i="2"><span class="k">C</span><span>pass</span></div><div class="opt" data-i="3"><span class="k">D</span><span>return</span></div></div>
+  <p class="why"><b>答案 B。</b>continue 跳本轮；break 结束整个循环；pass 只是占位。</p>
+</div>
+<div class="qz" data-q="18" data-a="0">
+  <p class="q"><em>19</em>以 UTF-8 读文本文件，写法正确的是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>open('a.txt', 'r', encoding='utf-8')</span></div><div class="opt" data-i="1"><span class="k">B</span><span>open('a.txt', 'utf-8')</span></div><div class="opt" data-i="2"><span class="k">C</span><span>open('a.txt', 'r').encode('utf-8')</span></div><div class="opt" data-i="3"><span class="k">D</span><span>open('a.txt', 'rb', encoding='utf-8')</span></div></div>
+  <p class="why"><b>答案 A。</b>encoding 是关键字参数；二进制模式 rb 不允许再给 encoding。</p>
+</div>
+<div class="qz" data-q="19" data-a="0">
+  <p class="q"><em>20</em>列表推导里只留偶数，写法是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>[x for x in a if x % 2 == 0]</span></div><div class="opt" data-i="1"><span class="k">B</span><span>[x if x % 2 == 0 for x in a]</span></div><div class="opt" data-i="2"><span class="k">C</span><span>[for x in a if x % 2]</span></div><div class="opt" data-i="3"><span class="k">D</span><span>[x for if x % 2 == 0 in a]</span></div></div>
+  <p class="why"><b>答案 A。</b>筛选条件写在 for 之后；if 写在 for 前面是三元表达式的位置。</p>
+</div>
+<div class="qz" data-q="20" data-a="1">
+  <p class="q"><em>21</em>len(&quot;你好&quot;) 的结果是：</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>4</span></div><div class="opt" data-i="1"><span class="k">B</span><span>2</span></div><div class="opt" data-i="2"><span class="k">C</span><span>1</span></div><div class="opt" data-i="3"><span class="k">D</span><span>报错</span></div></div>
+  <p class="why"><b>答案 B。</b>Python 3 的 str 按字符计，不是字节；两个汉字长度就是 2。</p>
+</div>
+<div class="qz" data-q="21" data-a="1">
+  <p class="q"><em>22</em>d = {&quot;a&quot;: 1}；执行 d.get(&quot;b&quot;) 的结果是：</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>报 KeyError</span></div><div class="opt" data-i="1"><span class="k">B</span><span>None</span></div><div class="opt" data-i="2"><span class="k">C</span><span>0</span></div><div class="opt" data-i="3"><span class="k">D</span><span>''</span></div></div>
+  <p class="why"><b>答案 B。</b>get 取不到返回 None（可给第二个参数当默认值），d[&quot;b&quot;] 才会抛 KeyError。</p>
+</div>
+<div class="qz" data-q="22" data-a="1">
+  <p class="q"><em>23</em>[i for i in range(5) if i % 2] 的结果是：</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>[0, 2, 4]</span></div><div class="opt" data-i="1"><span class="k">B</span><span>[1, 3]</span></div><div class="opt" data-i="2"><span class="k">C</span><span>[0, 1, 2, 3, 4]</span></div><div class="opt" data-i="3"><span class="k">D</span><span>[1, 3, 5]</span></div></div>
+  <p class="why"><b>答案 B。</b>range(5) 是 0–4，i % 2 为真即奇数，得 1、3。</p>
+</div>
+<div class="qz" data-q="23" data-a="1">
+  <p class="q"><em>24</em>def f(a, l=[]) 里把 l 当累加列表，连续调用两次 f(1) 会怎样？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>每次都是空列表，互不影响</span></div><div class="opt" data-i="1"><span class="k">B</span><span>第二次会带上第一次的结果</span></div><div class="opt" data-i="2"><span class="k">C</span><span>报语法错误</span></div><div class="opt" data-i="3"><span class="k">D</span><span>每次都报错</span></div></div>
+  <p class="why"><b>答案 B。</b>默认值只在定义时求值一次，[] 被所有调用共享，于是越攒越多；要每次新列表就写 l=None 再判断。</p>
+</div>
+<div class="qz" data-q="24" data-a="1">
+  <p class="q"><em>25</em>sorted(a) 与 a.sort() 的区别是：</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>完全一样</span></div><div class="opt" data-i="1"><span class="k">B</span><span>sorted 返回新列表，sort 原地改</span></div><div class="opt" data-i="2"><span class="k">C</span><span>sort 返回新列表</span></div><div class="opt" data-i="3"><span class="k">D</span><span>sorted 只能排数字</span></div></div>
+  <p class="why"><b>答案 B。</b>sorted 不改原序列、返回新列表；list.sort 原地排、返回 None，写成 a = a.sort() 会得到 None。</p>
+</div>
+<div class="qz" data-q="25" data-a="1">
+  <p class="q"><em>26</em>try 块里 return 之后，finally 还会执行吗？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>不会</span></div><div class="opt" data-i="1"><span class="k">B</span><span>会，一定执行</span></div><div class="opt" data-i="2"><span class="k">C</span><span>只有没异常才执行</span></div><div class="opt" data-i="3"><span class="k">D</span><span>只有异常时才执行</span></div></div>
+  <p class="why"><b>答案 B。</b>finally 无论正常返回、异常还是 break 都会执行，常用来关文件、放锁。</p>
+</div>
+
+  <h2>05 虚练台：Python（待开） <small>先看计划，没上线的不装成有</small></h2>
+  <div class="card"><p><b>Python 虚练台还没开。</b>打算做成「给一段代码 → 判输出 / 挑错」的关卡，
+一行命令一个结果，比 Linux 假终端还简单；现在这页只有考点和自测。</p>
+<p class="hint">下面这是计划，不是已上线的东西：</p>
+<ol class="levels"><li>打印与类型：给表达式判输出</li><li>切片与字符串：判返回的串</li>
+<li>range 与循环：判累加结果</li><li>列表 / 字典操作：判最终容器</li><li>函数与默认参数：挑出会变的那个</li>
+<li>异常：判走 except 还是 else</li><li>类与继承：判打印结果</li><li>综合：读一段代码补一行</li></ol></div>
+
+  <h2>06 还缺什么 <small>写清楚，不冒充有</small></h2>
+  <div class="card"><div class="gap"><span class="tag want">等材料</span><span>学校大纲 / 往年卷</span><span class="who">同上：考点自拟，等真材料替换</span></div><div class="gap"><span class="tag miss">待补</span><span>虚练台没有 Python 关</span><span class="who">打算做成「给一段代码 → 判输出 / 挑错」，比配命令简单，下一步接</span></div><div class="gap"><span class="tag miss">待补</span><span>题库里没有 Python 题</span><span class="who">同 Linux，3060 题里没有这门</span></div><div class="gap"><span class="tag miss">待补</span><span>编程题没有判分</span><span class="who">现在只有选择题自测，手写代码题得自己对照答案；可以后续加「按用例判」的轻判分</span></div></div>
+
+  <div class="foot">
+    <p>灵度工坊 · Python 程序设计 单页｜样式与网络页共用一份 <code>assets/course.css</code>｜数据 <code>data/final.json</code></p>
+    <p><a href="./">回主站</a> · <a href="./net.html">网络</a> · <a href="./linux.html">Linux</a> · <a href="./python.html">Python</a></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = "ld.final.v1", SUB = "python";
+  function all() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function st() {
+    var a = all(), o = a[SUB];
+    if (!o || typeof o !== "object") o = {};
+    if (!o.p || typeof o.p !== "object") o.p = {};
+    if (!o.q || typeof o.q !== "object") o.q = {};
+    return o;
+  }
+  function put(o) { var a = all(); a[SUB] = o; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+
+  var pts = [].slice.call(document.querySelectorAll(".pt"));
+  function paint() {
+    var s = st(), done = 0;
+    pts.forEach(function (p) {
+      var on = !!s.p[p.getAttribute("data-k")];
+      p.classList.toggle("on", on);
+      var cb = p.querySelector("input");
+      if (cb) cb.checked = on;
+      if (on) done++;
+    });
+    document.getElementById("pgDone").textContent = done;
+    document.getElementById("pgBar").style.width = (pts.length ? done / pts.length * 100 : 0) + "%";
+    [].slice.call(document.querySelectorAll("details.bk")).forEach(function (d) {
+      var all2 = [].slice.call(d.querySelectorAll(".pt")), on2 = all2.filter(function (p) { return p.classList.contains("on"); }).length;
+      var bar = d.querySelector(".chbar b"), em = d.querySelector(".chbar em");
+      if (bar) bar.style.width = (all2.length ? on2 / all2.length * 100 : 0) + "%";
+      if (em) em.textContent = on2 + "/" + all2.length;
+    });
+  }
+  document.addEventListener("change", function (e) {
+    var cb = e.target;
+    if (!cb || cb.type !== "checkbox") return;
+    var s = st(), k = cb.getAttribute("data-k");
+    if (cb.checked) s.p[k] = true; else delete s.p[k];
+    put(s); paint();
+  });
+  paint();
+
+  /* 自测 */
+  var qzs = [].slice.call(document.querySelectorAll(".qz"));
+  function paintQ() {
+    var s = st(), ok = 0;
+    qzs.forEach(function (q, i) {
+      var v = s.q[i], a = parseInt(q.getAttribute("data-a"), 10);
+      [].slice.call(q.querySelectorAll(".opt")).forEach(function (o) {
+        var oi = parseInt(o.getAttribute("data-i"), 10);
+        o.classList.toggle("ok", typeof v === "number" && oi === a);
+        o.classList.toggle("no", typeof v === "number" && oi === v && v !== a);
+      });
+      if (typeof v === "number") {
+        q.classList.add("answered");
+        if (v === a) ok++;
+      } else q.classList.remove("answered");
+      /* 进度角标 */
+      var k = q.querySelector(".q em");
+      if (k) k.textContent = (i + 1) + (v === a ? " ✓" : "");
+    });
+    document.getElementById("qzOk").textContent = ok;
+  }
+  qzs.forEach(function (q, i) {
+    q.addEventListener("click", function (e) {
+      var o = e.target.closest ? e.target.closest(".opt") : null;
+      if (!o) return;
+      var s = st();
+      s.q[i] = parseInt(o.getAttribute("data-i"), 10);
+      put(s); paintQ();
+    });
+  });
+  paintQ();
+
+  document.getElementById("pgReset").addEventListener("click", function () {
+    var s = st(); s.p = {}; put(s); paint();
+  });
+  document.getElementById("qzReset").addEventListener("click", function () {
+    var s = st(); s.q = {}; put(s); paintQ();
+  });
+  document.getElementById("pgOpen").addEventListener("click", function () {
+    [].slice.call(document.querySelectorAll("details.bk")).forEach(function (d) { d.open = true; });
+  });
+  document.getElementById("pgShut").addEventListener("click", function () {
+    [].slice.call(document.querySelectorAll("details.bk")).forEach(function (d) { d.open = false; });
+  });
+
+  /* 搜索 */
+  var q = document.getElementById("q");
+  var cards = [].slice.call(document.querySelectorAll("details.bk"));
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    cards.forEach(function (c) {
+      var k = (c.getAttribute("data-key") || "").toLowerCase();
+      var hit = !v || k.indexOf(v) >= 0;
+      c.style.display = hit ? "" : "none";
+      if (hit && v) c.open = true;
+    });
+  });
+})();
+</script>
+</body>
+</html>

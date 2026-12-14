@@ -7,103 +7,7 @@
 <meta name="description" content="网络（路由与交换）期末单页：老师三点更正、命令速查、25 份 eNSP 作业拓扑（设备/链路/题面/地址标注）、虚练台关卡、题库分布与待补清单。">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><path d="M8 22h16M11 16h10M14 10h4" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/></svg>'>
-<style>
-  :root{--bg:#F7F7F4;--card:#FFF;--ink:#15191C;--sub:#5B6166;--mute:#8B9096;--line:#E3E4E0;
-    --brand:#0E5A46;--soft:#EDF6F2;--warn:#8A312C;--warnbg:#FBF0EF;--amber:#6D5410;--amberbg:#FDF7E8}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-  .wrap{max-width:1000px;margin:0 auto;padding:26px 20px 80px}
-  a{color:var(--brand)}
-  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-bottom:20px}
-  .top a{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;text-decoration:none;color:var(--sub)}
-  .top a:hover{border-color:var(--brand);color:var(--brand)}
-  .top .brand{font-weight:700;color:var(--brand);font-size:13.5px;margin-right:4px}
-  h1{font-size:30px;line-height:1.3;margin:0 0 8px;letter-spacing:-.5px}
-  .lead{color:var(--sub);font-size:14px;max-width:64ch}
-  .count{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 8px}
-  .pill{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 13px;font-size:12px;color:var(--sub)}
-  .pill b{display:block;font-size:23px;line-height:1.2;color:var(--brand);font-family:ui-monospace,Menlo,monospace}
-  .pill i{font-style:normal;display:block;font-size:11px;color:var(--mute)}
-  h2{font-size:18px;margin:38px 0 12px;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
-  h2 small{font-size:11.5px;color:var(--mute);font-weight:400}
-  h3{font-size:14.5px;margin:20px 0 8px}
-  p{margin:8px 0}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
-  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{background:#FBFBF9;font-size:12px;color:var(--sub);font-weight:600}
-  tr:last-child td{border-bottom:0}
-  .mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
-  code{background:#F1F3F1;border-radius:4px;padding:1px 5px}
-  pre{background:#12211C;color:#D7E6DF;border-radius:9px;padding:13px 15px;overflow:auto;font-size:12.5px;line-height:1.7;margin:8px 0}
-  pre b{color:#8FD8BB;font-weight:600}
-  .fix{display:grid;grid-template-columns:1fr;gap:0}
-  .fix td.ok{color:var(--brand);font-weight:600}
-  .fix td.bad{color:var(--warn);text-decoration:line-through;text-decoration-color:#D9A6A2}
-  .note{border-left:3px solid var(--amber);background:var(--amberbg);padding:10px 14px;font-size:13px;color:var(--amber);border-radius:0 8px 8px 0;margin:12px 0}
-  .warn{border-left:3px solid var(--warn);background:var(--warnbg);padding:10px 14px;font-size:13px;color:var(--warn);border-radius:0 8px 8px 0;margin:12px 0}
-  .tip{border-left:3px solid var(--brand);background:var(--soft);padding:10px 14px;font-size:13px;color:#0F5443;border-radius:0 8px 8px 0;margin:12px 0}
-  .find{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);backdrop-filter:blur(6px);padding:10px 0;margin:6px 0 12px;border-bottom:1px solid var(--line)}
-  .find input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font:14px/1.5 inherit;background:#fff}
-  .find input:focus{outline:none;border-color:var(--brand)}
-  details.topo{background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:9px;overflow:hidden}
-  details.topo[open]{box-shadow:0 1px 0 rgba(0,0,0,.02)}
-  details.topo summary{display:flex;align-items:center;gap:11px;padding:11px 14px;cursor:pointer;list-style:none}
-  details.topo summary::-webkit-details-marker{display:none}
-  .idx{font:600 11.5px/1 ui-monospace,Menlo,monospace;color:#fff;background:var(--brand);border-radius:5px;padding:5px 7px;flex:none}
-  .tt{font-weight:600;font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .meta{font-size:11.5px;color:var(--mute);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
-  .dupe{font-size:11px;color:var(--amber);background:var(--amberbg);border:1px solid #EFDFB8;border-radius:999px;padding:1px 8px;white-space:nowrap}
-  .tbody{padding:0 14px 15px;border-top:1px solid var(--line)}
-  .task b,.ips b{display:block;font-size:12px;color:var(--sub);margin:12px 0 3px}
-  .task p{background:#FBFBF9;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;margin:0}
-  .ips code{display:inline-block;margin:0 5px 5px 0}
-  .svgwrap{border:1px solid var(--line);border-radius:9px;margin:12px 0;overflow:hidden;background:#FCFCFA}
-  .two{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
-  .two table{border:1px solid var(--line);border-radius:8px;overflow:hidden}
-  .hint{font-size:11.5px;color:var(--mute);margin:10px 0 0}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  ol.levels{margin:8px 0 0 20px;padding:0;font-size:13.5px}
-  ol.levels li{margin:6px 0}
-  ol.levels code{font-size:12px}
-  .gap{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:9px 0;font-size:13.5px}
-  .gap:last-child{border-bottom:0}
-  .gap .who{font-size:11.5px;color:var(--mute);font-family:ui-monospace,Menlo,monospace}
-  .tag{font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid}
-  .tag.have{color:var(--brand);border-color:#CFE3DA;background:var(--soft)}
-  .tag.miss{color:var(--amber);border-color:#EFDFB8;background:var(--amberbg)}
-  .tag.want{color:var(--warn);border-color:#F0CFCC;background:var(--warnbg)}
-  .foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
-  .foot a{color:var(--sub)}
-  @media (max-width:820px){
-    .wrap{padding:20px 14px 64px}
-    h1{font-size:24px}
-    .count{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .pill b{font-size:20px}
-    .grid2,.two{grid-template-columns:1fr}
-    .tt{white-space:normal}
-    details.topo summary{flex-wrap:wrap;gap:6px 10px}
-    .meta{order:3}
-    table{font-size:12px}
-    th,td{padding:7px 6px}
-  }
-  /* 教材目录：一章一卡，节 / 目两级缩进 */
-  details.bk{background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:9px;overflow:hidden}
-  details.bk summary{display:flex;align-items:center;gap:11px;padding:10px 13px;cursor:pointer;list-style:none}
-  details.bk summary::-webkit-details-marker{display:none}
-  details.bk[open] summary{border-bottom:1px solid var(--line);background:#FCFCFA}
-  details.bk .tt{flex:1 1 auto;min-width:0;font-size:14px}
-  .bk-list{margin:0;padding:10px 14px 4px 14px;list-style:none;columns:2;column-gap:26px}
-  .bk-li{display:flex;gap:9px;padding:4px 0;font-size:13px;break-inside:avoid}
-  .bk-n{flex:none;width:46px;color:var(--mute);font-family:var(--mono);font-size:11.5px;padding-top:2px}
-  .bk-t{color:var(--ink)}
-  .bk-sub{padding-left:14px}
-  .bk-sub .bk-t{color:var(--sub);font-size:12.5px}
-  .bk-ex .bk-t{color:var(--mute);font-size:12.5px}
-  .bk-go{display:inline-block;padding:8px 14px;border-radius:9px;background:var(--brand);color:#fff;text-decoration:none;font-size:13.5px}
-  @media (max-width:820px){.bk-list{columns:1}}
-</style>
+<link rel="stylesheet" href="./assets/course.css">
 </head>
 <body>
 <div class="wrap">
@@ -113,6 +17,9 @@
     <a href="./">← 回主站</a>
     <a href="./#bank">题库</a>
     <a href="./#lab">虚练台</a>
+    <a href="./net.html" class="on">网络</a>
+    <a href="./linux.html">Linux</a>
+    <a href="./python.html">Python</a>
     <span>网络 · 路由与交换 · 单页</span>
   </div>
 

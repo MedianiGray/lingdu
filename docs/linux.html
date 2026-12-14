@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux 系统管理｜灵度工坊</title>
+<meta name="description" content="Linux 系统管理 期末单页：命令/语法速查、6 章 26 条考点（可勾，与主站同一份进度）、26 道自测、虚练台入口与缺口清单。">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><path d="M8 22h16M11 16h10M14 10h4" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/></svg>'>
+<link rel="stylesheet" href="./assets/course.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <span class="brand">灵度工坊</span>
+    <a href="./">← 回主站</a>
+    <a href="./#bank">题库</a>
+    <a href="./#lab">虚练台</a>
+    <a href="./net.html">网络 · 路由与交换</a><a href="./linux.html" class="on">Linux</a><a href="./python.html">Python</a>
+    <span>Linux 系统管理 · 单页</span>
+  </div>
+
+  <h1>Linux：这台期末要考的机器，命令得能默出来</h1>
+  <p class="lead">这门课考的是「给你一台机器，出了问题你怎么查」。这一页按答题顺序排：先速查命令，再逐章勾考点，最后 8 关假终端里把查账号、翻日志、改权限、打包、定时任务真敲一遍。</p>
+
+  <div class="count">
+    <div class="pill"><b>26</b>条考点<i>6 章，逐条可勾</i></div>
+    <div class="pill"><b>6</b>章<i>按章节走，不按页数</i></div>
+    <div class="pill"><b>26</b>道自测<i>20 道与主站共用 + 6 道本页补</i></div>
+    <div class="pill"><b>49</b>条速查<i>命令 / 写法 + 说明</i></div>
+    <div class="pill"><b>8</b>关虚练<i>假终端，按输出判分</i></div>
+  </div>
+
+  <h2>01 这些考点从哪来 <small>先说清楚，哪些能核、哪些是我拟的</small></h2>
+  <div class="card">
+    <table class="fix">
+      <thead><tr><th style="width:96px">档</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td class="ok">可核</td><td>章名与每条考点的原文（存在站点数据里，勾选进度也在）、速查表里的命令与语义、题库统计数字、Linux 8 关的关卡名与判分条件</td></tr>
+        <tr><td>我的建议</td><td>每章后面那句「先背什么」、把考点排成这个顺序练——标了建议，不是教材原文</td></tr>
+        <tr><td>待补</td><td>学校发的考试大纲、往年真题。现在这套是按课程通用范围拟的，你发我大纲或真题，我逐条替换，勾到哪儿不受影响</td></tr>
+      </tbody>
+    </table>
+    <div class="tip">这门课的考点和主站「期末冲刺」是同一份数据：这里勾，主站那边进度跟着变；主站勾了，这边也同步。刷新不丢。</div>
+  </div>
+
+  <h2>02 速查 <small>按答题顺序排：文件 → 权限 → 用户 → 进程 → 磁盘 → 网络 → 打包/定时。不会的命令直接在这张表里找。</small></h2>
+  <div class="grid2" style="align-items:start"><h3>文件与目录</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">pwd</td><td>当前在哪个目录</td></tr><tr><td class="mono" style="white-space:nowrap">ls -l / -a / -h</td><td>详细列表 / 含隐藏文件 / 人类可读大小</td></tr><tr><td class="mono" style="white-space:nowrap">cd ~ / cd .. / cd -</td><td>回家目录 / 上一级 / 回上一个所在目录</td></tr><tr><td class="mono" style="white-space:nowrap">cp -r 源 目标</td><td>复制目录要 -r</td></tr><tr><td class="mono" style="white-space:nowrap">mv 源 目标</td><td>移动；同目录内就是改名</td></tr><tr><td class="mono" style="white-space:nowrap">rm -rf 目录</td><td>删目录；不带回收站，手别抖</td></tr><tr><td class="mono" style="white-space:nowrap">mkdir -p a/b/c</td><td>一次建多层</td></tr><tr><td class="mono" style="white-space:nowrap">ln -s 目标 链接名</td><td>软链接；硬链接用 ln，不能跨分区</td></tr><tr><td class="mono" style="white-space:nowrap">find / -name '*.conf'</td><td>按名字全盘找</td></tr></tbody></table><h3>看内容与搜文本</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">cat / less 文件</td><td>短文件直接 cat，长文件 less 翻页</td></tr><tr><td class="mono" style="white-space:nowrap">head -n 20 文件 / tail -n 20 文件</td><td>前 / 后 20 行</td></tr><tr><td class="mono" style="white-space:nowrap">tail -f 日志</td><td>盯日志实时追加（排错最常用）</td></tr><tr><td class="mono" style="white-space:nowrap">grep -n 关键词 文件</td><td>带行号筛；-i 忽略大小写，-v 反选，-r 递归</td></tr><tr><td class="mono" style="white-space:nowrap">grep -c 关键词 文件</td><td>只数有多少行命中</td></tr><tr><td class="mono" style="white-space:nowrap">wc -l 文件</td><td>数行数</td></tr></tbody></table><h3>权限</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">ls -l</td><td>七列：类型权限 硬链接 属主 属组 大小 时间 名字</td></tr><tr><td class="mono" style="white-space:nowrap">chmod 640 文件</td><td>属主 rw-、同组 r--、其他 ---</td></tr><tr><td class="mono" style="white-space:nowrap">chmod u+x 脚本</td><td>符号法：u/g/o + r/w/x，-=去掉</td></tr><tr><td class="mono" style="white-space:nowrap">chown 用户:组 文件</td><td>改属主与属组；-R 递归</td></tr><tr><td class="mono" style="white-space:nowrap">umask</td><td>新建文件的默认权限掩码，常见 022</td></tr></tbody></table><h3>用户与组</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">id 用户名</td><td>看 uid / gid / 所属组</td></tr><tr><td class="mono" style="white-space:nowrap">useradd -m -s /bin/bash 名字</td><td>建用户并给家目录与 shell</td></tr><tr><td class="mono" style="white-space:nowrap">passwd 名字</td><td>设密码</td></tr><tr><td class="mono" style="white-space:nowrap">usermod -aG 组 用户</td><td>加进附加组；漏 -a 会把原有组冲掉</td></tr><tr><td class="mono" style="white-space:nowrap">/etc/passwd</td><td>七段：名字:x:UID:GID:描述:家目录:登录shell</td></tr><tr><td class="mono" style="white-space:nowrap">su - 用户 / sudo 命令</td><td>切身份 / 借权执行</td></tr></tbody></table><h3>进程与服务</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">ps aux | grep 名字</td><td>找进程；看 PID 与 CPU/内存</td></tr><tr><td class="mono" style="white-space:nowrap">top / htop</td><td>实时看负载</td></tr><tr><td class="mono" style="white-space:nowrap">kill -9 PID</td><td>强杀；先试 kill -15</td></tr><tr><td class="mono" style="white-space:nowrap">systemctl status 服务</td><td>看是否 active (running)</td></tr><tr><td class="mono" style="white-space:nowrap">systemctl start / restart / enable 服务</td><td>起 / 重启 / 开机自启（enable 不等于现在启动）</td></tr><tr><td class="mono" style="white-space:nowrap">journalctl -u 服务 -n 50</td><td>看这个服务最近 50 行日志</td></tr><tr><td class="mono" style="white-space:nowrap">ss -lntp</td><td>谁在监听哪个端口，带进程名</td></tr></tbody></table><h3>磁盘与挂载</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">df -h</td><td>各分区用了多少（看容量）</td></tr><tr><td class="mono" style="white-space:nowrap">du -sh 目录</td><td>这个目录占多大（找谁吃满）</td></tr><tr><td class="mono" style="white-space:nowrap">lsblk</td><td>块设备树：盘和分区</td></tr><tr><td class="mono" style="white-space:nowrap">mount / umount</td><td>挂上 / 卸下</td></tr><tr><td class="mono" style="white-space:nowrap">/etc/fstab</td><td>开机自动挂载写这里，写完 mount -a 验</td></tr></tbody></table><h3>网络</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">ip addr / ip route</td><td>地址与路由（老命令 ifconfig / route）</td></tr><tr><td class="mono" style="white-space:nowrap">ping -c 4 目标</td><td>通不通</td></tr><tr><td class="mono" style="white-space:nowrap">ss -lntp</td><td>本机监听端口</td></tr><tr><td class="mono" style="white-space:nowrap">nmcli connection show</td><td>看连接配置（CentOS 系）</td></tr><tr><td class="mono" style="white-space:nowrap">/etc/resolv.conf</td><td>DNS 服务器写在 nameserver 行</td></tr><tr><td class="mono" style="white-space:nowrap">hostnamectl set-hostname 名字</td><td>改主机名</td></tr></tbody></table><h3>打包、定时、日志</h3><table><thead><tr><th style="width:44%">命令 / 写法</th><th>说明</th></tr></thead><tbody><tr><td class="mono" style="white-space:nowrap">tar czf lab.tgz 目录</td><td>打包并 gzip 压缩</td></tr><tr><td class="mono" style="white-space:nowrap">tar xzf lab.tgz</td><td>解开</td></tr><tr><td class="mono" style="white-space:nowrap">crontab -e / -l</td><td>编辑 / 列出定时任务</td></tr><tr><td class="mono" style="white-space:nowrap">分 时 日 月 周 命令</td><td>五段：0 3 * * * 是每天 03:00</td></tr><tr><td class="mono" style="white-space:nowrap">/var/log/</td><td>messages、auth.log、secure 都在这层</td></tr></tbody></table></div>
+
+  <h2>03 考点清单 <small>6 章 26 条；点一行就勾上，写进本机记录</small></h2>
+  <div class="prog">
+    <span>已掌握 <b id="pgDone">0</b>/26</span>
+    <span class="bar"><i id="pgBar" style="width:0%"></i></span>
+    <button id="pgOpen">全展开</button>
+    <button id="pgShut">全收起</button>
+    <button id="pgReset">清空本科</button>
+  </div>
+  <div class="find"><input id="q" placeholder="搜考点：权限 / cron / 日志 / 打包"></div>
+  
+<details class="bk" data-key="一、文件与目录 ls -l 七列：权限、硬链接数、属主、属组、大小、修改时间、文件名 绝对路径与相对路径；. 当前目录、.. 上级目录、~ 家目录 cp -r 递归、mv 改名或移动、rm -rf 慎用；* ? [] 通配符 硬链接 ln 与软链接 ln -s：硬链接同 inode、不能跨分区；软链接可跨、可指向目录">
+  <summary>
+    <span class="idx">01</span>
+    <span class="tt">一、文件与目录</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="一、文件与目录#0"><input type="checkbox" id="p0_0" data-k="一、文件与目录#0"><label for="p0_0">ls -l 七列：权限、硬链接数、属主、属组、大小、修改时间、文件名</label></div><div class="pt" data-k="一、文件与目录#1"><input type="checkbox" id="p0_1" data-k="一、文件与目录#1"><label for="p0_1">绝对路径与相对路径；. 当前目录、.. 上级目录、~ 家目录</label></div><div class="pt" data-k="一、文件与目录#2"><input type="checkbox" id="p0_2" data-k="一、文件与目录#2"><label for="p0_2">cp -r 递归、mv 改名或移动、rm -rf 慎用；* ? [] 通配符</label></div><div class="pt" data-k="一、文件与目录#3"><input type="checkbox" id="p0_3" data-k="一、文件与目录#3"><label for="p0_3">硬链接 ln 与软链接 ln -s：硬链接同 inode、不能跨分区；软链接可跨、可指向目录</label></div></div>
+    <p class="hint">先把 cp -r、mv、ln -s 的差别背死，考试最爱在这里埋坑。</p>
+  </div>
+</details>
+<details class="bk" data-key="二、权限与用户 rwx 对目录的 x = 能否进入、能否访问其下文件 数字法 chmod 755 / 644；符号法 u+x、g-w、o=r umask 022：新建目录 755、新建文件 644（目录 777-umask，文件 666-umask） /etc/passwd 七字段：用户名:密码占位:UID:GID:描述:家目录:登录 Shell /etc/shadow 存密码哈希；/etc/group 存组；useradd、usermod、userdel、groupadd、id">
+  <summary>
+    <span class="idx">02</span>
+    <span class="tt">二、权限与用户</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/5</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="二、权限与用户#0"><input type="checkbox" id="p1_0" data-k="二、权限与用户#0"><label for="p1_0">rwx 对目录的 x = 能否进入、能否访问其下文件</label></div><div class="pt" data-k="二、权限与用户#1"><input type="checkbox" id="p1_1" data-k="二、权限与用户#1"><label for="p1_1">数字法 chmod 755 / 644；符号法 u+x、g-w、o=r</label></div><div class="pt" data-k="二、权限与用户#2"><input type="checkbox" id="p1_2" data-k="二、权限与用户#2"><label for="p1_2">umask 022：新建目录 755、新建文件 644（目录 777-umask，文件 666-umask）</label></div><div class="pt" data-k="二、权限与用户#3"><input type="checkbox" id="p1_3" data-k="二、权限与用户#3"><label for="p1_3">/etc/passwd 七字段：用户名:密码占位:UID:GID:描述:家目录:登录 Shell</label></div><div class="pt" data-k="二、权限与用户#4"><input type="checkbox" id="p1_4" data-k="二、权限与用户#4"><label for="p1_4">/etc/shadow 存密码哈希；/etc/group 存组；useradd、usermod、userdel、groupadd、id</label></div></div>
+    <p class="hint">ls -l 七列 + chmod 数字法 + /etc/passwd 七段，这三样撑起权限与账号题。</p>
+  </div>
+</details>
+<details class="bk" data-key="三、进程与服务 ps aux 与 ps -ef；STAT 里 R 运行、S 睡眠、D 不可中断、Z 僵尸 top 看 load average、%CPU、%MEM；kill -15 请求退出、kill -9 强制 前台后台：命令 &amp; 、Ctrl+Z 挂起、jobs、bg、fg systemctl start 立即启动、enable 开机自启、status 查状态、restart 重启">
+  <summary>
+    <span class="idx">03</span>
+    <span class="tt">三、进程与服务</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="三、进程与服务#0"><input type="checkbox" id="p2_0" data-k="三、进程与服务#0"><label for="p2_0">ps aux 与 ps -ef；STAT 里 R 运行、S 睡眠、D 不可中断、Z 僵尸</label></div><div class="pt" data-k="三、进程与服务#1"><input type="checkbox" id="p2_1" data-k="三、进程与服务#1"><label for="p2_1">top 看 load average、%CPU、%MEM；kill -15 请求退出、kill -9 强制</label></div><div class="pt" data-k="三、进程与服务#2"><input type="checkbox" id="p2_2" data-k="三、进程与服务#2"><label for="p2_2">前台后台：命令 &amp; 、Ctrl+Z 挂起、jobs、bg、fg</label></div><div class="pt" data-k="三、进程与服务#3"><input type="checkbox" id="p2_3" data-k="三、进程与服务#3"><label for="p2_3">systemctl start 立即启动、enable 开机自启、status 查状态、restart 重启</label></div></div>
+    <p class="hint">systemctl 四件套（start / enable / status / restart）要能分清 enable 不等于现在起。</p>
+  </div>
+</details>
+<details class="bk" data-key="四、磁盘与文件系统 df -h 看文件系统整体占用；du -sh 看目录/文件实际占用 mount / umount 挂载卸载；/etc/fstab 开机自动挂载 fdisk 分区、mkfs 格式化、blkid 看 UUID LVM 三层 PV → VG → LV；扩容顺序 lvextend 后 resize2fs / xfs_growfs">
+  <summary>
+    <span class="idx">04</span>
+    <span class="tt">四、磁盘与文件系统</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="四、磁盘与文件系统#0"><input type="checkbox" id="p3_0" data-k="四、磁盘与文件系统#0"><label for="p3_0">df -h 看文件系统整体占用；du -sh 看目录/文件实际占用</label></div><div class="pt" data-k="四、磁盘与文件系统#1"><input type="checkbox" id="p3_1" data-k="四、磁盘与文件系统#1"><label for="p3_1">mount / umount 挂载卸载；/etc/fstab 开机自动挂载</label></div><div class="pt" data-k="四、磁盘与文件系统#2"><input type="checkbox" id="p3_2" data-k="四、磁盘与文件系统#2"><label for="p3_2">fdisk 分区、mkfs 格式化、blkid 看 UUID</label></div><div class="pt" data-k="四、磁盘与文件系统#3"><input type="checkbox" id="p3_3" data-k="四、磁盘与文件系统#3"><label for="p3_3">LVM 三层 PV → VG → LV；扩容顺序 lvextend 后 resize2fs / xfs_growfs</label></div></div>
+    <p class="hint">df 看分区容量、du 看目录占多大，两个别混；fstab 写完先 mount -a 验。</p>
+  </div>
+</details>
+<details class="bk" data-key="五、网络与远程 ip addr 看地址、ip route 看路由；旧命令 ifconfig / route ss -lntp 看监听端口与进程；netstat -lntp 等价用法 ssh 远程登录、scp 传文件、ssh-keygen 免密 firewalld：firewall-cmd --add-port=80/tcp --permanent 后 reload">
+  <summary>
+    <span class="idx">05</span>
+    <span class="tt">五、网络与远程</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/4</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="五、网络与远程#0"><input type="checkbox" id="p4_0" data-k="五、网络与远程#0"><label for="p4_0">ip addr 看地址、ip route 看路由；旧命令 ifconfig / route</label></div><div class="pt" data-k="五、网络与远程#1"><input type="checkbox" id="p4_1" data-k="五、网络与远程#1"><label for="p4_1">ss -lntp 看监听端口与进程；netstat -lntp 等价用法</label></div><div class="pt" data-k="五、网络与远程#2"><input type="checkbox" id="p4_2" data-k="五、网络与远程#2"><label for="p4_2">ssh 远程登录、scp 传文件、ssh-keygen 免密</label></div><div class="pt" data-k="五、网络与远程#3"><input type="checkbox" id="p4_3" data-k="五、网络与远程#3"><label for="p4_3">firewalld：firewall-cmd --add-port=80/tcp --permanent 后 reload</label></div></div>
+    <p class="hint">ip addr / ip route / ss -lntp 三条能定位九成网络题；ssh 端口与 root 直登是常考点。</p>
+  </div>
+</details>
+<details class="bk" data-key="六、文本处理与脚本 重定向 &gt; 覆盖、&gt;&gt; 追加、2&gt; 错误；管道 | 把前一条输出交给后一条 grep 按行筛、sed 替换、awk 按列取；三件套组合是排障主力 vim 三模式：命令模式（默认）、插入模式（i/a/o）、末行模式（:wq :q!） Shell 脚本：#! /bin/bash、$0 $1 $# $?、if [ ]; then、for i in、while read crontab 五段：分 时 日 月 周，例 0 3 * * * 每天 3 点">
+  <summary>
+    <span class="idx">06</span>
+    <span class="tt">六、文本处理与脚本</span>
+    <span class="chbar"><i><b style="width:0%"></b></i><em>0/5</em></span>
+  </summary>
+  <div class="tbody">
+    <div class="pts"><div class="pt" data-k="六、文本处理与脚本#0"><input type="checkbox" id="p5_0" data-k="六、文本处理与脚本#0"><label for="p5_0">重定向 &gt; 覆盖、&gt;&gt; 追加、2&gt; 错误；管道 | 把前一条输出交给后一条</label></div><div class="pt" data-k="六、文本处理与脚本#1"><input type="checkbox" id="p5_1" data-k="六、文本处理与脚本#1"><label for="p5_1">grep 按行筛、sed 替换、awk 按列取；三件套组合是排障主力</label></div><div class="pt" data-k="六、文本处理与脚本#2"><input type="checkbox" id="p5_2" data-k="六、文本处理与脚本#2"><label for="p5_2">vim 三模式：命令模式（默认）、插入模式（i/a/o）、末行模式（:wq :q!）</label></div><div class="pt" data-k="六、文本处理与脚本#3"><input type="checkbox" id="p5_3" data-k="六、文本处理与脚本#3"><label for="p5_3">Shell 脚本：#! /bin/bash、$0 $1 $# $?、if [ ]; then、for i in、while read</label></div><div class="pt" data-k="六、文本处理与脚本#4"><input type="checkbox" id="p5_4" data-k="六、文本处理与脚本#4"><label for="p5_4">crontab 五段：分 时 日 月 周，例 0 3 * * * 每天 3 点</label></div></div>
+    <p class="hint">grep / tail -f / crontab 五段，加一个 tar 打包，脚本题基本就这些。</p>
+  </div>
+</details>
+
+  <h2>04 自测 26 题 <small>选完立刻判，答案带理由；前 20 题与主站同一份题、同一份记录，后 6 题只在这页</small></h2>
+  <div class="prog"><span>答对 <b id="qzOk">0</b>/26</span><button id="qzReset">重做自测</button></div>
+  
+<div class="qz" data-q="0" data-a="1">
+  <p class="q"><em>01</em>在当前目录下列出全部文件（含以点开头的隐藏文件），用哪条命令？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>ls -l</span></div><div class="opt" data-i="1"><span class="k">B</span><span>ls -a</span></div><div class="opt" data-i="2"><span class="k">C</span><span>ls -R</span></div><div class="opt" data-i="3"><span class="k">D</span><span>ls -t</span></div></div>
+  <p class="why"><b>答案 B。</b>-a 显示隐藏文件；-l 长格式、-R 递归、-t 按修改时间排序。</p>
+</div>
+<div class="qz" data-q="1" data-a="1">
+  <p class="q"><em>02</em>把 /data/app.log 的属主改成 www、属组改成 web，正确的是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>chmod www:web /data/app.log</span></div><div class="opt" data-i="1"><span class="k">B</span><span>chown www:web /data/app.log</span></div><div class="opt" data-i="2"><span class="k">C</span><span>chgrp www:web /data/app.log</span></div><div class="opt" data-i="3"><span class="k">D</span><span>usermod www:web /data/app.log</span></div></div>
+  <p class="why"><b>答案 B。</b>chown 用户:组 同时改属主与属组；chmod 改权限位，chgrp 只改组。</p>
+</div>
+<div class="qz" data-q="2" data-a="1">
+  <p class="q"><em>03</em>目录权限 drwxr-xr-x 中，属组用户实际能做什么？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>读写执行全有</span></div><div class="opt" data-i="1"><span class="k">B</span><span>能列出、能进入、能访问其下文件，但不能新建或删除</span></div><div class="opt" data-i="2"><span class="k">C</span><span>只能进入，不能列出</span></div><div class="opt" data-i="3"><span class="k">D</span><span>什么都不能做</span></div></div>
+  <p class="why"><b>答案 B。</b>r-x：r 可列目录、x 可进入并访问其下文件；没有 w 就不能在目录内增删改名。</p>
+</div>
+<div class="qz" data-q="3" data-a="1">
+  <p class="q"><em>04</em>给 /opt/app 建一个软链接到 /usr/local/app，命令是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>ln /opt/app /usr/local/app</span></div><div class="opt" data-i="1"><span class="k">B</span><span>ln -s /opt/app /usr/local/app</span></div><div class="opt" data-i="2"><span class="k">C</span><span>cp -s /opt/app /usr/local/app</span></div><div class="opt" data-i="3"><span class="k">D</span><span>mv /opt/app /usr/local/app</span></div></div>
+  <p class="why"><b>答案 B。</b>-s 才是软链接；不带 -s 是硬链接，不能指向目录、不能跨分区。</p>
+</div>
+<div class="qz" data-q="4" data-a="1">
+  <p class="q"><em>05</em>让 sshd 现在就启动、并且开机自启，正确的是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>systemctl start sshd 就够了</span></div><div class="opt" data-i="1"><span class="k">B</span><span>systemctl enable --now sshd</span></div><div class="opt" data-i="2"><span class="k">C</span><span>systemctl status sshd</span></div><div class="opt" data-i="3"><span class="k">D</span><span>service sshd enable</span></div></div>
+  <p class="why"><b>答案 B。</b>start 管当前、enable 管开机，enable --now 一步做完；status 只是查状态。</p>
+</div>
+<div class="qz" data-q="5" data-a="0">
+  <p class="q"><em>06</em>在 /etc 下按文件名查找所有含 pass 的文件，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>find /etc -name '*pass*'</span></div><div class="opt" data-i="1"><span class="k">B</span><span>grep pass /etc</span></div><div class="opt" data-i="2"><span class="k">C</span><span>ls /etc | pass</span></div><div class="opt" data-i="3"><span class="k">D</span><span>locate /etc pass</span></div></div>
+  <p class="why"><b>答案 A。</b>find 按路径和文件名匹配；grep 搜的是文件内容。</p>
+</div>
+<div class="qz" data-q="6" data-a="1">
+  <p class="q"><em>07</em>实时跟踪 /var/log/messages 新增的内容，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>cat /var/log/messages</span></div><div class="opt" data-i="1"><span class="k">B</span><span>tail -f /var/log/messages</span></div><div class="opt" data-i="2"><span class="k">C</span><span>head /var/log/messages</span></div><div class="opt" data-i="3"><span class="k">D</span><span>less /var/log/messages</span></div></div>
+  <p class="why"><b>答案 B。</b>-f 跟随文件增长；cat/head 只打印一次，less 要手动刷新。</p>
+</div>
+<div class="qz" data-q="7" data-a="1">
+  <p class="q"><em>08</em>某进程收到 kill 15 后仍不退出，要强制结束 PID 1234，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>kill 1234</span></div><div class="opt" data-i="1"><span class="k">B</span><span>kill -9 1234</span></div><div class="opt" data-i="2"><span class="k">C</span><span>kill -1 1234</span></div><div class="opt" data-i="3"><span class="k">D</span><span>killall 1234</span></div></div>
+  <p class="why"><b>答案 B。</b>-9 是 SIGKILL，不可被程序捕获；默认 15 是 SIGTERM，程序可以忽略。</p>
+</div>
+<div class="qz" data-q="8" data-a="0">
+  <p class="q"><em>09</em>查看本机所有处于监听状态的 TCP 端口及对应进程，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>ss -lntp</span></div><div class="opt" data-i="1"><span class="k">B</span><span>ss -a</span></div><div class="opt" data-i="2"><span class="k">C</span><span>netstat -r</span></div><div class="opt" data-i="3"><span class="k">D</span><span>ip addr</span></div></div>
+  <p class="why"><b>答案 A。</b>-l 监听、-n 数字端口、-t TCP、-p 进程，四个凑齐才看得到端口和进程。</p>
+</div>
+<div class="qz" data-q="9" data-a="1">
+  <p class="q"><em>10</em>把 /dev/sdb1 挂载到 /data，正确的是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>mount /data /dev/sdb1</span></div><div class="opt" data-i="1"><span class="k">B</span><span>mount /dev/sdb1 /data</span></div><div class="opt" data-i="2"><span class="k">C</span><span>mkfs /dev/sdb1 /data</span></div><div class="opt" data-i="3"><span class="k">D</span><span>df /dev/sdb1 /data</span></div></div>
+  <p class="why"><b>答案 B。</b>mount 设备 挂载点；参数顺序反了会报错。</p>
+</div>
+<div class="qz" data-q="10" data-a="1">
+  <p class="q"><em>11</em>看各文件系统还剩多少空间，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>du -sh</span></div><div class="opt" data-i="1"><span class="k">B</span><span>df -h</span></div><div class="opt" data-i="2"><span class="k">C</span><span>free -h</span></div><div class="opt" data-i="3"><span class="k">D</span><span>lsblk -f</span></div></div>
+  <p class="why"><b>答案 B。</b>df 看文件系统层面；du 看目录/文件实际占用；free 看内存。</p>
+</div>
+<div class="qz" data-q="11" data-a="1">
+  <p class="q"><em>12</em>把文件权限设成属主读写、属组只读、其他无权限，八进制是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>644</span></div><div class="opt" data-i="1"><span class="k">B</span><span>640</span></div><div class="opt" data-i="2"><span class="k">C</span><span>660</span></div><div class="opt" data-i="3"><span class="k">D</span><span>604</span></div></div>
+  <p class="why"><b>答案 B。</b>rw- r-- --- 对应 6 4 0。</p>
+</div>
+<div class="qz" data-q="12" data-a="1">
+  <p class="q"><em>13</em>umask 为 022 时，新建普通文件的默认权限是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>755</span></div><div class="opt" data-i="1"><span class="k">B</span><span>644</span></div><div class="opt" data-i="2"><span class="k">C</span><span>666</span></div><div class="opt" data-i="3"><span class="k">D</span><span>700</span></div></div>
+  <p class="why"><b>答案 B。</b>文件基数 666-022=644；目录基数 777-022=755。</p>
+</div>
+<div class="qz" data-q="13" data-a="0">
+  <p class="q"><em>14</em>配置 SSH 免密登录，第一步生成密钥对用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>ssh-keygen -t rsa</span></div><div class="opt" data-i="1"><span class="k">B</span><span>ssh-copy-id</span></div><div class="opt" data-i="2"><span class="k">C</span><span>openssl req</span></div><div class="opt" data-i="3"><span class="k">D</span><span>ssh-add -l</span></div></div>
+  <p class="why"><b>答案 A。</b>先 ssh-keygen 生成密钥对，再用 ssh-copy-id 把公钥送到对端。</p>
+</div>
+<div class="qz" data-q="14" data-a="1">
+  <p class="q"><em>15</em>把 /opt/app 整个目录打成 app.tar.gz，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>tar -xzf app.tar.gz /opt/app</span></div><div class="opt" data-i="1"><span class="k">B</span><span>tar -czf app.tar.gz /opt/app</span></div><div class="opt" data-i="2"><span class="k">C</span><span>tar -tzf app.tar.gz</span></div><div class="opt" data-i="3"><span class="k">D</span><span>gzip /opt/app</span></div></div>
+  <p class="why"><b>答案 B。</b>-c 创建、-z 用 gzip、-f 指定文件名；-x 是解开、-t 是列出。</p>
+</div>
+<div class="qz" data-q="15" data-a="1">
+  <p class="q"><em>16</em>想让别名和环境变量每次登录都生效，一般写进哪个文件？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>/etc/passwd</span></div><div class="opt" data-i="1"><span class="k">B</span><span>~/.bashrc</span></div><div class="opt" data-i="2"><span class="k">C</span><span>/etc/fstab</span></div><div class="opt" data-i="3"><span class="k">D</span><span>~/.ssh/authorized_keys</span></div></div>
+  <p class="why"><b>答案 B。</b>~/.bashrc 对当前用户每次开交互式 shell 生效；要全局改 /etc/profile。</p>
+</div>
+<div class="qz" data-q="16" data-a="0">
+  <p class="q"><em>17</em>查看内存和交换分区的使用情况，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>free -h</span></div><div class="opt" data-i="1"><span class="k">B</span><span>df -h</span></div><div class="opt" data-i="2"><span class="k">C</span><span>lsblk</span></div><div class="opt" data-i="3"><span class="k">D</span><span>du -h</span></div></div>
+  <p class="why"><b>答案 A。</b>free 专看内存；df、du 都是磁盘；lsblk 看块设备。</p>
+</div>
+<div class="qz" data-q="17" data-a="1">
+  <p class="q"><em>18</em>把 /home/tom 及其内部所有文件的属主改成 jerry，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>chown jerry /home/tom</span></div><div class="opt" data-i="1"><span class="k">B</span><span>chown -R jerry /home/tom</span></div><div class="opt" data-i="2"><span class="k">C</span><span>chmod -R jerry /home/tom</span></div><div class="opt" data-i="3"><span class="k">D</span><span>chgrp -R jerry /home/tom</span></div></div>
+  <p class="why"><b>答案 B。</b>-R 递归；chmod 后面跟的是权限不是用户名。</p>
+</div>
+<div class="qz" data-q="18" data-a="0">
+  <p class="q"><em>19</em>想知道某进程的父进程是谁，最直接的是？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>ps -ef 看 PPID 列</span></div><div class="opt" data-i="1"><span class="k">B</span><span>who</span></div><div class="opt" data-i="2"><span class="k">C</span><span>id</span></div><div class="opt" data-i="3"><span class="k">D</span><span>uptime</span></div></div>
+  <p class="why"><b>答案 A。</b>ps -ef 第二列是 PPID；pstree 也能看树形父子关系。</p>
+</div>
+<div class="qz" data-q="19" data-a="1">
+  <p class="q"><em>20</em>只想看日志里含 error（不分大小写）的行，用？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>grep error app.log</span></div><div class="opt" data-i="1"><span class="k">B</span><span>grep -i error app.log</span></div><div class="opt" data-i="2"><span class="k">C</span><span>grep -v error app.log</span></div><div class="opt" data-i="3"><span class="k">D</span><span>grep -c error app.log</span></div></div>
+  <p class="why"><b>答案 B。</b>-i 忽略大小写；-v 是排除，-c 只统计行数。</p>
+</div>
+<div class="qz" data-q="20" data-a="1">
+  <p class="q"><em>21</em>chmod 750 之后，同组用户对这个文件的权限是：</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>rwx</span></div><div class="opt" data-i="1"><span class="k">B</span><span>r-x</span></div><div class="opt" data-i="2"><span class="k">C</span><span>rw-</span></div><div class="opt" data-i="3"><span class="k">D</span><span>---</span></div></div>
+  <p class="why"><b>答案 B。</b>三位分别对应属主、同组、其他：7=rwx、5=r-x、0=---。同组能读能执行，不能写。</p>
+</div>
+<div class="qz" data-q="21" data-a="1">
+  <p class="q"><em>22</em>/etc/passwd 一行里第三个字段是什么？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>用户名</span></div><div class="opt" data-i="1"><span class="k">B</span><span>UID</span></div><div class="opt" data-i="2"><span class="k">C</span><span>GID</span></div><div class="opt" data-i="3"><span class="k">D</span><span>登录 shell</span></div></div>
+  <p class="why"><b>答案 B。</b>五段顺序是 名字:x:UID:GID:描述:家目录:shell，第三个字段是 UID，0 就是 root 级别。</p>
+</div>
+<div class="qz" data-q="22" data-a="1">
+  <p class="q"><em>23</em>systemctl enable nginx 的作用是：</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>现在启动 nginx</span></div><div class="opt" data-i="1"><span class="k">B</span><span>设置开机自启，不立即启动</span></div><div class="opt" data-i="2"><span class="k">C</span><span>重启 nginx</span></div><div class="opt" data-i="3"><span class="k">D</span><span>查看状态</span></div></div>
+  <p class="why"><b>答案 B。</b>enable 只建开机自启的链接；要现在跑起来还得 start（或 enable --now）。</p>
+</div>
+<div class="qz" data-q="23" data-a="1">
+  <p class="q"><em>24</em>要查「哪个目录把磁盘吃满了」，先看哪个命令的结果？</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>df -h</span></div><div class="opt" data-i="1"><span class="k">B</span><span>du -sh *</span></div><div class="opt" data-i="2"><span class="k">C</span><span>lsblk</span></div><div class="opt" data-i="3"><span class="k">D</span><span>free -m</span></div></div>
+  <p class="why"><b>答案 B。</b>df 告诉你哪个分区满了，du -sh * 才能定位到具体目录；lsblk 看设备树，free 看内存。</p>
+</div>
+<div class="qz" data-q="24" data-a="1">
+  <p class="q"><em>25</em>crontab 里 0 3 * * * 表示：</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>每 3 分钟一次</span></div><div class="opt" data-i="1"><span class="k">B</span><span>每天 03:00 一次</span></div><div class="opt" data-i="2"><span class="k">C</span><span>每 3 小时一次</span></div><div class="opt" data-i="3"><span class="k">D</span><span>每月 3 号一次</span></div></div>
+  <p class="why"><b>答案 B。</b>五段是 分 时 日 月 周：0 分、3 时、日和周都是 *，即每天 03:00。</p>
+</div>
+<div class="qz" data-q="25" data-a="1">
+  <p class="q"><em>26</em>关于软链接和硬链接，说法正确的是：</p>
+  <div class="opts"><div class="opt" data-i="0"><span class="k">A</span><span>硬链接可以跨分区</span></div><div class="opt" data-i="1"><span class="k">B</span><span>软链接可以指向目录</span></div><div class="opt" data-i="2"><span class="k">C</span><span>两者都复制了文件内容</span></div><div class="opt" data-i="3"><span class="k">D</span><span>删除源文件后硬链接立刻失效</span></div></div>
+  <p class="why"><b>答案 B。</b>硬链接共享同一个 inode，不能跨分区、不能指向目录；软链接是一个存路径的小文件，能跨分区、能指目录，删源就断。</p>
+</div>
+
+  <h2>05 虚练台：Linux 8 关 <small>本机跑，不连真机</small></h2>
+  <div class="card">
+<p>8 关，全部在本机假终端里跑，判分看命令输出：不连真机、不发请求。</p>
+<ol class="levels"><li>找出系统里 uid=0 的账号 <code>grep ':0:' /etc/passwd</code></li><li>确认 SSH 还允不允许 root 直登 <code>grep PermitRootLogin /etc/ssh/sshd_config</code></li><li>从 auth.log 找出爆破来源 IP <code>grep 'Failed password' /var/log/auth.log</code></li><li>看谁占着 8080 <code>ss -lntp</code></li><li>确认 nginx 是不是活着 <code>systemctl status nginx</code></li><li>把 notes.txt 收紧到 640 <code>chmod 640 /home/student/notes.txt</code></li><li>把 lab 目录打成一个包 <code>tar czf ~/lab.tgz ~/lab</code></li><li>查有没有来路不明的定时任务 <code>crontab -l</code></li></ol>
+<p style="margin-top:14px"><a class="bk-go" href="./index.html?lab=linux#lab">进虚练台开练（Linux 8 关）</a></p>
+<p class="hint">进度存在本机浏览器，和主站期末冲刺用的是同一条记录。</p>
+</div>
+
+  <h2>06 还缺什么 <small>写清楚，不冒充有</small></h2>
+  <div class="card"><div class="gap"><span class="tag want">等材料</span><span>学校大纲 / 往年卷</span><span class="who">现在考点是按课程通用范围自拟的，拿到大纲或真题我逐条替换，勾选进度不受影响</span></div><div class="gap"><span class="tag miss">待补</span><span>虚练台只有 8 关</span><span class="who">覆盖账号、日志、端口、服务、权限、打包、cron；没覆盖磁盘挂载、网络配置、软件包</span></div><div class="gap"><span class="tag miss">待补</span><span>题库里没有 Linux 题</span><span class="who">现有 3060 题全是华为 ICT / 云方向，这门只能靠考点清单 + 自测</span></div><div class="gap"><span class="tag want">等材料</span><span>实操环境</span><span class="who">本机要练真命令得开 WSL 或虚拟机；页面里的假终端只认 8 关那几条命令</span></div></div>
+
+  <div class="foot">
+    <p>灵度工坊 · Linux 系统管理 单页｜样式与网络页共用一份 <code>assets/course.css</code>｜数据 <code>data/final.json</code></p>
+    <p><a href="./">回主站</a> · <a href="./net.html">网络</a> · <a href="./linux.html">Linux</a> · <a href="./python.html">Python</a></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = "ld.final.v1", SUB = "linux";
+  function all() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function st() {
+    var a = all(), o = a[SUB];
+    if (!o || typeof o !== "object") o = {};
+    if (!o.p || typeof o.p !== "object") o.p = {};
+    if (!o.q || typeof o.q !== "object") o.q = {};
+    return o;
+  }
+  function put(o) { var a = all(); a[SUB] = o; try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+
+  var pts = [].slice.call(document.querySelectorAll(".pt"));
+  function paint() {
+    var s = st(), done = 0;
+    pts.forEach(function (p) {
+      var on = !!s.p[p.getAttribute("data-k")];
+      p.classList.toggle("on", on);
+      var cb = p.querySelector("input");
+      if (cb) cb.checked = on;
+      if (on) done++;
+    });
+    document.getElementById("pgDone").textContent = done;
+    document.getElementById("pgBar").style.width = (pts.length ? done / pts.length * 100 : 0) + "%";
+    [].slice.call(document.querySelectorAll("details.bk")).forEach(function (d) {
+      var all2 = [].slice.call(d.querySelectorAll(".pt")), on2 = all2.filter(function (p) { return p.classList.contains("on"); }).length;
+      var bar = d.querySelector(".chbar b"), em = d.querySelector(".chbar em");
+      if (bar) bar.style.width = (all2.length ? on2 / all2.length * 100 : 0) + "%";
+      if (em) em.textContent = on2 + "/" + all2.length;
+    });
+  }
+  document.addEventListener("change", function (e) {
+    var cb = e.target;
+    if (!cb || cb.type !== "checkbox") return;
+    var s = st(), k = cb.getAttribute("data-k");
+    if (cb.checked) s.p[k] = true; else delete s.p[k];
+    put(s); paint();
+  });
+  paint();
+
+  /* 自测 */
+  var qzs = [].slice.call(document.querySelectorAll(".qz"));
+  function paintQ() {
+    var s = st(), ok = 0;
+    qzs.forEach(function (q, i) {
+      var v = s.q[i], a = parseInt(q.getAttribute("data-a"), 10);
+      [].slice.call(q.querySelectorAll(".opt")).forEach(function (o) {
+        var oi = parseInt(o.getAttribute("data-i"), 10);
+        o.classList.toggle("ok", typeof v === "number" && oi === a);
+        o.classList.toggle("no", typeof v === "number" && oi === v && v !== a);
+      });
+      if (typeof v === "number") {
+        q.classList.add("answered");
+        if (v === a) ok++;
+      } else q.classList.remove("answered");
+      /* 进度角标 */
+      var k = q.querySelector(".q em");
+      if (k) k.textContent = (i + 1) + (v === a ? " ✓" : "");
+    });
+    document.getElementById("qzOk").textContent = ok;
+  }
+  qzs.forEach(function (q, i) {
+    q.addEventListener("click", function (e) {
+      var o = e.target.closest ? e.target.closest(".opt") : null;
+      if (!o) return;
+      var s = st();
+      s.q[i] = parseInt(o.getAttribute("data-i"), 10);
+      put(s); paintQ();
+    });
+  });
+  paintQ();
+
+  document.getElementById("pgReset").addEventListener("click", function () {
+    var s = st(); s.p = {}; put(s); paint();
+  });
+  document.getElementById("qzReset").addEventListener("click", function () {
+    var s = st(); s.q = {}; put(s); paintQ();
+  });
+  document.getElementById("pgOpen").addEventListener("click", function () {
+    [].slice.call(document.querySelectorAll("details.bk")).forEach(function (d) { d.open = true; });
+  });
+  document.getElementById("pgShut").addEventListener("click", function () {
+    [].slice.call(document.querySelectorAll("details.bk")).forEach(function (d) { d.open = false; });
+  });
+
+  /* 搜索 */
+  var q = document.getElementById("q");
+  var cards = [].slice.call(document.querySelectorAll("details.bk"));
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    cards.forEach(function (c) {
+      var k = (c.getAttribute("data-key") || "").toLowerCase();
+      var hit = !v || k.indexOf(v) >= 0;
+      c.style.display = hit ? "" : "none";
+      if (hit && v) c.open = true;
+    });
+  });
+})();
+</script>
+</body>
+</html>
