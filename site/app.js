@@ -42,8 +42,8 @@
         if (raw.ans === "solid" || raw.ans === "outline") base.ans = raw.ans;
         if (raw.exp === "normal" || raw.exp === "large") base.exp = raw.exp;
         if (typeof raw.custom === "string" && /^#[0-9a-f]{6}$/i.test(raw.custom)) base.custom = raw.custom;
-        /* 做题节奏：autoNext 是判定后等待的秒数，"0" 表示答完停在本题 */
-        if (raw.autoNext === "0" || raw.autoNext === "1.5" || raw.autoNext === "3.5") base.autoNext = raw.autoNext;
+        /* 做题节奏：autoNext 是判定后等待的秒数，"now" 表示 0 秒立即切题，"0" 表示答完停在本题 */
+        if (raw.autoNext === "0" || raw.autoNext === "now" || raw.autoNext === "1.5" || raw.autoNext === "3.5") base.autoNext = raw.autoNext;
         if (typeof raw.quickPick === "boolean") base.quickPick = raw.quickPick;
         /* 判分口径：doc=按用户给的文档答案判，site=按站内复核后的答案判 */
         if (raw.ansMode === "doc" || raw.ansMode === "site") base.ansMode = raw.ansMode;
@@ -2006,6 +2006,7 @@
   }
   function nextStepLabel(v) {
     v = String(v == null ? SET.autoNext : v);
+    if (v === "now") return "立即";
     return v === "0" ? "关" : v + " 秒";
   }
   function renderAutoNextBtn() {
@@ -2015,16 +2016,20 @@
     b.textContent = "自动跳题 · " + nextStepLabel();
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
-    b.title = on ? "判定后 " + SET.autoNext + " 秒自动切下一题，点一下换档（A）" : "当前答完停在本题，点一下开启自动切题（A）";
+    b.title = !on ? "当前答完停在本题，点一下开启自动切题（A）"
+      : (String(SET.autoNext) === "now"
+        ? "判定一落屏就切下一题（0 秒档），点一下换档（A）"
+        : "判定后 " + SET.autoNext + " 秒自动切下一题，点一下换档（A）");
   }
   function cycleAutoNext() {
-    var steps = ["1.5", "3.5", "0"];
+    var steps = ["now", "1.5", "3.5", "0"];
     var at = steps.indexOf(String(SET.autoNext));
     SET.autoNext = steps[(at + 1) % steps.length];
     saveSet();
     renderAutoNextBtn();
     renderSettings();
-    flashNav(SET.autoNext === "0" ? "自动跳题已关：答完停在本题看解析" : "自动跳题：" + SET.autoNext + " 秒后切下一题");
+    flashNav(SET.autoNext === "0" ? "自动跳题已关：答完停在本题看解析"
+      : (SET.autoNext === "now" ? "自动跳题：0 秒档，判定即切下一题" : "自动跳题：" + SET.autoNext + " 秒后切下一题"));
   }
   function advanceNext() {
     if (!S.items.length) return false;
@@ -2046,11 +2051,14 @@
     var sc = store.sched[q.id];
     return !(sc && sc.s > 0 && sc.s < 4);
   }
-  function queueNext(qid) {
+  function queueNext(qid, rec) {
     clearNextTimer();
-    var sec = parseFloat(SET.autoNext);
-    if (!sec) return;
+    var isNow = String(SET.autoNext) === "now";
+    var sec = isNow ? 0 : parseFloat(SET.autoNext);
+    if (!isNow && !sec) return;
     NEXT_FOR = qid;
+    /* 0 秒档不真的是 0 毫秒：留一帧（约 80 毫秒）让对错配色先落屏，眼睛能接到，
+       接着立刻切题，不做任何等待。 */
     NEXT_T = setTimeout(function () {
       NEXT_T = null;
       if (NEXT_FOR !== qid) return;
@@ -2063,8 +2071,9 @@
       if (setOv && !setOv.hidden) return;
       var memOv = document.getElementById("memOv");
       if (memOv && !memOv.hidden) return;
+      if (isNow && rec) flashNav((rec.ok ? "对" : "错") + " · 0 秒切下一题");
       advanceNext();
-    }, sec * 1000);
+    }, isNow ? 80 : sec * 1000);
   }
 
   function finalize(q, rec) {
@@ -2075,7 +2084,7 @@
     histTouch(!!rec.ok);
     persist();
     renderQ(); renderSheet(); renderProgress(); renderPlan();
-    queueNext(q.id);
+    queueNext(q.id, rec);
   }
 
   function judgeSelf(ok) {
