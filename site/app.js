@@ -296,7 +296,8 @@
       '<button class="btn-line" id="mrExport">导出记录 JSON</button>' +
       '<button class="btn-line" id="mrImport">导入记录 JSON</button>' +
       '<button class="btn-line" id="mrReset">清空本机记录</button>' +
-      "</div>";
+      "</div>" +
+      '<p class="mr-tip">记录只写在这台设备的浏览器里：换设备、清缓存、或开无痕窗口都不会带过来。要跨设备就先用「导出记录 JSON」存一份；已配云同步的，在「知识卷」页脚的云同步里上传 / 恢复。</p>';
     box.innerHTML = html;
     var b1 = document.getElementById("mrHist");
     if (b1) b1.onclick = function () { renderHist(); openOverlay("histOv"); };
