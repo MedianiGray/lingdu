@@ -1,11 +1,174 @@
 {
  "meta": {
-  "set": "swtask3",
+  "set": "swfinal",
   "bank": "basesw",
-  "matched": 141,
-  "total": 145,
-  "conflict": 0,
+  "matched": 27,
+  "total": 35,
+  "conflict": 2,
   "unmatched": 4
  },
- "q": {}
+ "q": {
+  "swfinal:2": {
+   "bank": "basesw",
+   "no": 32,
+   "r": "1.00",
+   "state": "一致"
+  },
+  "swfinal:4": {
+   "bank": "basesw",
+   "no": 29,
+   "r": "0.90",
+   "state": "互补"
+  },
+  "swfinal:6": {
+   "bank": "basesw",
+   "no": 116,
+   "r": "0.98",
+   "state": "一致"
+  },
+  "swfinal:7": {
+   "bank": "basesw",
+   "no": 30,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:9": {
+   "bank": "basesw",
+   "no": 115,
+   "r": "0.98",
+   "state": "一致"
+  },
+  "swfinal:10": {
+   "bank": "basesw",
+   "no": 88,
+   "r": "0.97",
+   "state": "一致"
+  },
+  "swfinal:11": {
+   "bank": "basesw",
+   "no": 99,
+   "r": "0.97",
+   "state": "一致"
+  },
+  "swfinal:12": {
+   "bank": "basesw",
+   "no": 32,
+   "r": "0.92",
+   "state": "一致"
+  },
+  "swfinal:14": {
+   "bank": "basesw",
+   "no": 82,
+   "r": "0.95",
+   "state": "一致"
+  },
+  "swfinal:15": {
+   "bank": "basesw",
+   "no": 114,
+   "r": "0.95",
+   "state": "一致"
+  },
+  "swfinal:16": {
+   "bank": "basesw",
+   "no": 140,
+   "r": "0.90",
+   "state": "反义"
+  },
+  "swfinal:17": {
+   "bank": "basesw",
+   "no": 123,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:18": {
+   "bank": "basesw",
+   "no": 62,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:19": {
+   "bank": "basesw",
+   "no": 43,
+   "r": "0.90",
+   "state": "反义"
+  },
+  "swfinal:20": {
+   "bank": "basesw",
+   "no": 48,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:21": {
+   "bank": "basesw",
+   "no": 54,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:22": {
+   "bank": "basesw",
+   "no": 56,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:23": {
+   "bank": "basesw",
+   "no": 67,
+   "r": "0.90",
+   "state": "反义"
+  },
+  "swfinal:25": {
+   "bank": "basesw",
+   "no": 90,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:26": {
+   "bank": "basesw",
+   "no": 94,
+   "r": "0.96",
+   "state": "冲突"
+  },
+  "swfinal:27": {
+   "bank": "basesw",
+   "no": 98,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:28": {
+   "bank": "basesw",
+   "no": 100,
+   "r": "0.96",
+   "state": "冲突"
+  },
+  "swfinal:29": {
+   "bank": "basesw",
+   "no": 101,
+   "r": "0.90",
+   "state": "反义"
+  },
+  "swfinal:30": {
+   "bank": "basesw",
+   "no": 106,
+   "r": "0.90",
+   "state": "反义"
+  },
+  "swfinal:32": {
+   "bank": "basesw",
+   "no": 131,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:34": {
+   "bank": "basesw",
+   "no": 141,
+   "r": "0.96",
+   "state": "一致"
+  },
+  "swfinal:35": {
+   "bank": "basesw",
+   "no": 146,
+   "r": "0.96",
+   "state": "一致"
+  }
+ }
 }

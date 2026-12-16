@@ -15,6 +15,21 @@
     "withAnswer": 145,
     "dropped": 0
    }
+  },
+  {
+   "key": "swfinal",
+   "name": "基础软件期末卷（openEuler / openGauss）",
+   "source": "考场卷子照片两张（15 选择 + 20 判断）",
+   "uploaded": "2026-12-16",
+   "stats": {
+    "n": 35,
+    "s": 7,
+    "m": 8,
+    "j": 20,
+    "f": 0,
+    "withAnswer": 35,
+    "dropped": 0
+   }
   }
  ]
 }
