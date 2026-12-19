@@ -4399,7 +4399,7 @@ window.__BOOT_PLATFORM = function (ctx) {
      一次只读一道题，读完按设定的间隔接下一题，随时能停。
      播报本身不写作答记录——听一遍不等于做过，正确率不被污染。 */
   var TTS = {
-    items: [], i: 0, on: false, paused: false, pendingNext: false, gen: 0, timer: null,
+    items: [], i: 0, on: false, paused: false, pendingNext: false, gen: 0, timer: null, rep: 0,
     chunks: [], ci: 0, voice: null, voices: [],
     opt: { body: "qa", rate: 1, gap: 700, repeat: 1, order: "seq", veil: false, scope: "cur", voiceURI: "" }
   };
@@ -4692,7 +4692,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (!q) { ttsStop(); return; }
     var g = ++TTS.gen;
     TTS.chunks = ttsChunks(ttsText(q));
-    TTS.ci = 0;
+    TTS.ci = 0; TTS.rep = 0;
     TTS.on = true; TTS.paused = false; TTS.pendingNext = false;
     renderTts();
     var pk = vpPackOf(q);
@@ -4711,7 +4711,17 @@ window.__BOOT_PLATFORM = function (ctx) {
       a.src = "audio/" + setKey + "/" + it.file;
       a.preload = "auto";
       a.playbackRate = Math.max(0.5, Math.min(2, Number(TTS.opt.rate) || 1));
-      a.onended = function () { if (g !== TTS.gen || !TTS.on) return; ttsAfterRead(g); };
+      a.onended = function () {
+        if (g !== TTS.gen || !TTS.on) return;
+        /* 念几遍：语音包也照做，同一条再放一次 */
+        if ((Number(TTS.opt.repeat) || 1) > 1 && TTS.rep < (Number(TTS.opt.repeat) || 1) - 1) {
+          TTS.rep++;
+          try { a.currentTime = 0; var p2 = a.play(); if (p2 && p2.catch) p2.catch(function () { }); } catch (e) { }
+          return;
+        }
+        TTS.rep = 0;
+        ttsAfterRead(g);
+      };
       a.onerror = function () { if (g !== TTS.gen || !TTS.on) return; TTS.ci = 0; ttsSpeakChunk(g); };
       a.ontimeupdate = function () { ttsPackProgress(g, a); };
       var pr = a.play();
