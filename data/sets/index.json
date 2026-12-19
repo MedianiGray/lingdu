@@ -5,6 +5,7 @@
    "key": "swtask3",
    "name": "任务三：习题集（openEuler + PostgreSQL）",
    "source": "任务三：习题集.docx",
+   "case": "C",
    "uploaded": "2026-12-07",
    "stats": {
     "n": 145,
@@ -20,6 +21,7 @@
    "key": "swfinal",
    "name": "基础软件期末卷（openEuler / openGauss）",
    "source": "考场卷子照片两张（15 选择 + 20 判断）",
+   "case": "C",
    "uploaded": "2026-12-16",
    "stats": {
     "n": 35,

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
-<link rel="stylesheet" href="assets/app.css?v=c1dda58e60">
+<link rel="stylesheet" href="assets/app.css?v=8be75e1135">
 </head>
 <body data-view="plat">
 
@@ -76,7 +76,7 @@
         <span class="ver" id="verLine">四例：第一例 HCIA-AI · 第二例 云赛道 · 第三例 基础软件 · 第四例 网络赛道</span>
         <h1>把题收进来，<br>用眼睛记住它。</h1>
         <p>灵度工坊。题库是主驾，也是第 1 卖点；资料库、记录、虚练台是副驾。这学期先把期末保住——Linux、Python、华为路由与交换三科，考点与自测已经摆上桌。</p>
-        <p class="byline">覃祖悦（MedianiGray）维护 · 最近更新 <span class="mono">2026-12-16</span> · <a href="https://github.com/MedianiGray/lingdu" target="_blank" rel="noopener">采集与修复记录在仓库</a></p>
+        <p class="byline">覃祖悦（MedianiGray）维护 · 最近更新 <span class="mono">2026-12-19</span> · <a href="https://github.com/MedianiGray/lingdu" target="_blank" rel="noopener">采集与修复记录在仓库</a></p>
       </div>
       <ul class="meta">
         <li><span>平台模块</span><b>5 · 题库为主驾</b></li>
@@ -611,6 +611,7 @@
       <button class="tool" data-tool="settings"><b>显示设置</b></button>
       <button class="tool" data-tool="paper"><b>整卷总览</b></button>
       <button class="tool" data-tool="mem"><b>背题模式</b></button>
+      <button class="tool" data-tool="tts"><b>听题播报</b></button>
       <button class="tool" data-tool="recite"><b>速记扫读</b></button>
       <button class="tool" data-tool="search"><b>全库检索</b></button>
       <button class="tool" data-tool="review"><b>生成复习单</b></button>
@@ -631,6 +632,73 @@
       <button class="btn-line" id="memPrev">上一题</button>
       <button class="btn-line" id="memVeil">遮住答案</button>
       <button class="btn-line" id="memNext">下一题</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ttsOv" hidden>
+  <div class="ovcard tts">
+    <div class="ov-h"><h3>听题播报</h3><button class="ov-x" data-close="ttsOv" aria-label="关闭">×</button></div>
+    <div class="cap" id="ttsMeta">选好范围，点开始就一直念下去。</div>
+    <div class="tts-bar">
+      <label class="tts-field"><span>范围</span><select id="ttsScope"></select></label>
+      <label class="tts-field"><span>念什么</span>
+        <span class="seg seg-wrap">
+          <button data-tts-body="q">题干 + 选项</button>
+          <button data-tts-body="qa" class="on">加答案</button>
+          <button data-tts-body="qas">加解析</button>
+          <button data-tts-body="ans">只念答案</button>
+        </span>
+      </label>
+      <label class="tts-field"><span>语速</span>
+        <span class="seg seg-wrap">
+          <button data-tts-rate="0.8">慢</button>
+          <button data-tts-rate="1" class="on">标准</button>
+          <button data-tts-rate="1.2">快</button>
+          <button data-tts-rate="1.5">很快</button>
+        </span>
+      </label>
+      <label class="tts-field"><span>题间停</span>
+        <select id="ttsGap">
+          <option value="0">不停</option>
+          <option value="700" selected>0.7 秒</option>
+          <option value="1500">1.5 秒</option>
+          <option value="3000">3 秒</option>
+          <option value="5000">5 秒（想一下）</option>
+        </select>
+      </label>
+      <label class="tts-field"><span>念几遍</span>
+        <select id="ttsRepeat">
+          <option value="1" selected>一遍</option>
+          <option value="2">两遍</option>
+        </select>
+      </label>
+      <label class="tts-field"><span>顺序</span>
+        <select id="ttsOrder">
+          <option value="seq" selected>按题号</option>
+          <option value="wrong">错题优先</option>
+          <option value="rand">随机</option>
+        </select>
+      </label>
+      <label class="tts-field"><span>声音</span><select id="ttsVoice"></select></label>
+      <label class="tts-field"><span>只听不看</span>
+        <label class="switch"><input type="checkbox" id="ttsVeil"> 遮住题面，只留进度</label>
+      </label>
+    </div>
+    <div class="tts-stage" id="ttsStage">
+      <div class="tts-now" id="ttsNow">第 1 题</div>
+      <div class="tts-big" id="ttsBig">1</div>
+      <div class="tts-text" id="ttsText"></div>
+    </div>
+    <div class="tts-prog"><i id="ttsProgFill"></i></div>
+    <div class="tts-foot">
+      <button class="btn-line" id="ttsPrev">上一题</button>
+      <button class="btn-main" id="ttsPlay">开始播报</button>
+      <button class="btn-line" id="ttsStop">停</button>
+      <button class="btn-line" id="ttsNext">下一题</button>
+      <button class="linkbtn" id="ttsMark">标记本题</button>
+      <button class="linkbtn" id="ttsJump">跳回原题</button>
+      <span class="cap">空格暂停/继续；播报不记作答，正确率不会被听题带偏。</span>
     </div>
   </div>
 </div>
@@ -903,6 +971,7 @@
         <button class="linkbtn" id="mindBtn">知识脑图</button>
         <button class="linkbtn" id="reciteBtn">速记扫读</button>
         <button class="linkbtn" id="memBtn">背题模式</button>
+        <button class="linkbtn" id="ttsBtn">听题播报</button>
         <button class="linkbtn" id="verifyBtn">平台验证</button>
         <button class="linkbtn" id="paperBtn">整卷总览</button>
         <button class="linkbtn" id="reviewBtn">复习单</button>
@@ -954,8 +1023,8 @@
   </div>
 </div>
 
-<script src="data/bank.js?v=ecd7e4527d"></script>
-<script src="assets/app.js?v=ef636e94d4"></script>
+<script src="data/bank.js?v=129e106952"></script>
+<script src="assets/app.js?v=56bfd77c3a"></script>
 </main>
 
 <footer>

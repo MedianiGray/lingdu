@@ -152,7 +152,7 @@ def main():
     idx = json.load(open(idx_p, encoding="utf-8")) if os.path.exists(idx_p) else {"schema": "tkc.sets/1", "sets": []}
     idx["sets"] = [x for x in idx.get("sets", []) if x["key"] != "swfinal"]
     idx["sets"].append({"key": "swfinal", "name": meta["name"], "source": meta["source"],
-                        "uploaded": meta["uploaded"], "stats": stats})
+                        "case": "C", "uploaded": meta["uploaded"], "stats": stats})
     with open(idx_p, "w", encoding="utf-8", newline="\n") as f:
         json.dump(idx, f, ensure_ascii=False, indent=1)
 

@@ -223,6 +223,7 @@ if os.path.isdir(sets_dir):
             payload["count"] = len(payload["questions"])
             sets_meta.append({"key": s["key"], "name": sd["meta"]["name"],
                               "source": sd["meta"]["source"], "uploaded": sd["meta"]["uploaded"],
+                              "case": s.get("case") or sd["meta"].get("case") or "",
                               "stats": st})
             print("set " + s["key"] + ":", len(got), "题（", sd["meta"]["uploaded"], "）")
         payload["sets"] = sets_meta

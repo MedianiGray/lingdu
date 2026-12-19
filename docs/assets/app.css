@@ -1787,3 +1787,57 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 .lb-code{margin:8px 0 0;padding:10px 12px;background:#0d1418;color:#cfe3dc;border-radius:8px;font-size:12px;line-height:1.6;white-space:pre-wrap;max-height:260px;overflow:auto}
 .lb-ensp{font-size:12.5px;line-height:1.9;color:var(--sub);margin-top:6px}
 
+
+/* ===== 单套看板 + 听题播报 ===== */
+.case-card .cc-banks .ccbk{border:1px solid var(--line-2);background:var(--bg);cursor:pointer;font-family:inherit}
+.case-card .cc-banks .ccbk:hover{border-color:var(--acc);color:var(--fg)}
+.cstat-scope-lab{margin-left:10px;font-size:12px;color:var(--mute);font-weight:500;letter-spacing:0}
+.cstat-scope{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.cstat-scope .chip b{margin-left:5px;font-family:var(--mono);font-weight:600;opacity:.72}
+.cstat-scope .chip .bkex{margin-left:4px;font-style:normal;font-size:10px;color:var(--acc);opacity:.85}
+.cstat-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.cstat-acts .cap{margin-left:auto}
+.cstat-libs{padding-bottom:6px}
+.cc-libtab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.cc-libtab th{text-align:left;font-weight:500;color:var(--mute);font-size:11.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.cc-libtab td{padding:7px 8px;border-bottom:1px solid #F1F4F2;color:var(--sub)}
+.cc-libtab td.n{font-family:var(--mono);color:var(--ink)}
+.cc-libtab tbody tr{cursor:pointer}
+.cc-libtab tbody tr:hover td{background:#F7FAF8}
+.cc-libtab tr.on td{background:#F1F8F3;color:var(--fg)}
+.cc-libtab tr.on td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.cc-libtab .linkbtn{padding:0}
+.cstat-xv{flex-wrap:wrap;gap:10px;margin-top:6px}
+.cstat-xvlist{font-size:12.5px;color:var(--sub);margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cstat-xvlist .linkbtn{padding:2px 8px;border:1px solid #E4C9C2;border-radius:6px;color:#8C3428;background:#FDF3F1}
+
+/* 播报面板 */
+.ovcard.tts{max-width:820px}
+.tts-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 14px;margin:14px 0 4px}
+.tts-field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--mute);letter-spacing:.03em}
+.tts-field select{font:inherit;font-size:12.5px;color:var(--fg);background:#fff;border:1px solid var(--line-2);border-radius:7px;padding:7px 9px;letter-spacing:0}
+.tts-field .seg{display:flex;flex-wrap:wrap;gap:4px}
+.tts-field .seg button{font:inherit;font-size:11.5px;letter-spacing:0;padding:5px 9px;border:1px solid var(--line-2);background:#fff;border-radius:6px;color:var(--sub);cursor:pointer}
+.tts-field .seg button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.tts-stage{border:1px solid var(--line);border-radius:12px;background:#FBFCFB;padding:14px 16px;margin:14px 0 10px;min-height:170px;position:relative}
+.tts-now{font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+.tts-text{margin-top:10px;max-height:36vh;overflow:auto}
+.tts-stem{font-size:15.5px;font-weight:600;line-height:1.75;color:var(--fg)}
+.tts-opts{margin-top:10px;display:grid;gap:5px;font-size:13.5px;color:var(--sub);line-height:1.6}
+.tts-opts b{font-family:var(--mono);color:var(--mute);font-weight:500;margin-right:7px}
+.tts-ansline{margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--solid);color:#fff;font-size:14px;font-weight:600;line-height:1.6}
+.tts-expl{margin-top:10px;font-size:12.5px;color:var(--sub);line-height:1.8;border-top:1px dashed var(--line);padding-top:10px}
+.tts-big{display:none;font-size:46px;font-weight:700;color:var(--acc);text-align:center;padding:30px 0;font-family:var(--mono);letter-spacing:.02em}
+.tts-stage.veil .tts-text{display:none}
+.tts-stage.veil .tts-big{display:block}
+.tts-prog{height:4px;border-radius:3px;background:#EDF1EE;overflow:hidden;margin:0 0 12px}
+.tts-prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.tts-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tts-foot .cap{margin-left:auto;max-width:100%}
+@media (max-width:640px){
+  .tts-bar{grid-template-columns:1fr 1fr}
+  .tts-big{font-size:34px;padding:22px 0}
+  .cc-libtab{font-size:11.5px}
+  .cc-libtab th,.cc-libtab td{padding:6px 5px}
+  .cstat-acts .cap{margin-left:0}
+}
