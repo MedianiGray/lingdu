@@ -4405,6 +4405,54 @@ window.__BOOT_PLATFORM = function (ctx) {
   };
   var TTS_KEY = "ld.tts.v1";
 
+  /* 本站自带的预生成语音包：真人感朗读，离线可用，不走任何第三方服务。
+     每套一个目录 audio/<set>/，index.json 里是题号 -> 文件 + 时长。 */
+  var VOICE_PACKS = [
+    {set: "swfinal", name: "温柔女声 · 基础软件期末卷", count: 35, min: 9.6}
+  ];
+  var VP = { packs: {}, loading: {}, audio: null };
+
+  function vpEnsure(setKey) {
+    if (!setKey) return Promise.resolve(null);
+    if (VP.packs[setKey] !== undefined) return Promise.resolve(VP.packs[setKey]);
+    if (VP.loading[setKey]) return VP.loading[setKey];
+    var url = "audio/" + setKey + "/index.json";
+    var p = fetch(url, { cache: "force-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("pack " + setKey + " " + r.status); return r.json(); })
+      .then(function (j) {
+        var map = {};
+        (j.items || []).forEach(function (it) { map[Number(it.no)] = it; });
+        j.map = map;
+        VP.packs[setKey] = j;
+        return j;
+      })
+      .catch(function () { VP.packs[setKey] = null; return null; });
+    VP.loading[setKey] = p;
+    return p;
+  }
+
+  function vpPackOf(q) {
+    var uri = String(TTS.opt.voiceURI || "");
+    if (uri.indexOf("pack:") !== 0) return null;
+    var key = uri.slice(5);
+    if (!q || q.b !== key) return null;
+    return key;
+  }
+
+  function vpStop() {
+    var a = VP.audio;
+    if (!a) return;
+    try { a.onended = null; a.onerror = null; a.ontimeupdate = null; a.pause(); } catch (e) { }
+  }
+
+  /* 语音包模式下，「念什么」那组按钮只是灰掉，不参与朗读 */
+  function ttsPackUI() {
+    var ov = document.getElementById("ttsOv");
+    if (!ov) return;
+    var on = String(TTS.opt.voiceURI || "").indexOf("pack:") === 0;
+    ov.setAttribute("data-pack", on ? "1" : "0");
+  }
+
   function ttsLoad() {
     try {
       var raw = localStorage.getItem(TTS_KEY);
@@ -4477,10 +4525,17 @@ window.__BOOT_PLATFORM = function (ctx) {
   }
 
   function ttsScopeItems(scope) {
+    scope = String(scope || "");
     var ck = (S.bank || "").indexOf("case:") === 0 ? S.bank.slice(5) : null;
     var base = (S.items && S.items.length) ? S.items.slice() : allItems().slice();
     var arr;
-    if (scope === "set") arr = ck ? buildCaseItems(ck, S.sub === "all" ? null : S.sub) : base;
+    if (scope.indexOf("set:") === 0) {
+      /* 语音包对应的那一套：按 bank key 直接取，不受当前做题范围影响 */
+      var sk = scope.slice(4);
+      var cus = store.custom.filter(function (c) { return c.key === sk; })[0];
+      arr = cus ? cus.questions.slice() : Q.filter(function (q) { return q.b === sk; });
+    }
+    else if (scope === "set") arr = ck ? buildCaseItems(ck, S.sub === "all" ? null : S.sub) : base;
     else if (scope === "case") arr = ck ? buildCaseItems(ck) : base;
     else if (scope === "wrong") arr = base.filter(isWrongNow);
     else if (scope === "undo") arr = base.filter(function (q) { return !store.ans[q.id]; });
@@ -4496,6 +4551,12 @@ window.__BOOT_PLATFORM = function (ctx) {
   }
 
   function ttsScopeLabel(scope) {
+    scope = String(scope || "");
+    if (scope.indexOf("set:") === 0) {
+      var sk = scope.slice(4);
+      var pk = VOICE_PACKS.filter(function (p) { return p.set === sk; })[0];
+      return pk ? ("语音包 · " + pk.name) : shortBankName(sk);
+    }
     var ck = (S.bank || "").indexOf("case:") === 0 ? S.bank.slice(5) : null;
     var nm = ck ? (CASES[ck].name + (S.sub && S.sub !== "all" ? " · " + shortBankName(S.sub) : "")) : "全部题库";
     if (scope === "set") return ck ? (CASES[ck].name + " · " + (S.sub === "all" ? "整例" : shortBankName(S.sub))) : nm;
@@ -4509,6 +4570,14 @@ window.__BOOT_PLATFORM = function (ctx) {
   function openTts(scope) {
     if (!("speechSynthesis" in window)) { flashNav("这个浏览器没有语音合成，换 Chrome / Edge 试试"); return; }
     if (scope) TTS.opt.scope = scope;
+    /* 语音包按需拉一次清单；没网或没这个包就自动退回系统合成 */
+    VOICE_PACKS.forEach(function (p) { vpEnsure(p.set); });
+    var uri = String(TTS.opt.voiceURI || "");
+    if (uri.indexOf("pack:") === 0) {
+      var sk = uri.slice(5);
+      /* 语音包只覆盖一套题：默认范围落在这一套，别一打开就是 3000 题混系统音 */
+      if (TTS.opt.scope === "cur" || TTS.opt.scope === "all") TTS.opt.scope = "set:" + sk;
+    }
     ttsStop();
     TTS.items = ttsScopeItems(TTS.opt.scope);
     TTS.i = 0;
@@ -4533,6 +4602,11 @@ window.__BOOT_PLATFORM = function (ctx) {
       ["undo", "当前范围未做（" + ((S.items || []).length ? S.items : allItems()).filter(function (q) { return !store.ans[q.id]; }).length + " 题）"],
       ["all", "全部题库（" + allItems().length + " 题）"]
     ];
+    var uri = String(TTS.opt.voiceURI || "");
+    if (uri.indexOf("pack:") === 0) {
+      var pk = VOICE_PACKS.filter(function (p) { return p.set === uri.slice(5); })[0];
+      if (pk) rows.unshift(["set:" + pk.set, pk.name + "（" + pk.count + " 题 · 语音包）"]);
+    }
     sel.innerHTML = rows.map(function (r) {
       return '<option value="' + r[0] + '"' + (TTS.opt.scope === r[0] ? " selected" : "") + ">" + esc(r[1]) + "</option>";
     }).join("");
@@ -4543,21 +4617,32 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (!sel) return;
     var vs = (speechSynthesis.getVoices() || []).slice();
     TTS.voices = vs;
-    if (!vs.length) {
-      sel.innerHTML = '<option value="">本机还没报可用语音</option>';
-      return;
-    }
     var zh = vs.filter(function (v) { return /^zh/i.test(v.lang || ""); });
     var list = zh.length ? zh : vs;
-    sel.innerHTML = (zh.length ? "" : '<option value="">（没有中文语音，先用系统默认）</option>') +
-      list.map(function (v) {
-        return '<option value="' + esc(v.voiceURI) + '"' + (TTS.opt.voiceURI === v.voiceURI ? " selected" : "") + ">" +
-          esc(v.name + " · " + v.lang) + "</option>";
-      }).join("");
+    var packHtml = VOICE_PACKS.map(function (p) {
+      return '<option value="pack:' + esc(p.set) + '">' +
+        esc(p.name + "（" + p.count + " 题 · 约 " + p.min + " 分钟）") + "</option>";
+    }).join("");
+    var sysHtml = list.map(function (v) {
+      return '<option value="' + esc(v.voiceURI) + '">' + esc(v.name + " · " + v.lang) + "</option>";
+    }).join("");
+    sel.innerHTML =
+      '<optgroup label="本站语音包（离线预生成）">' + packHtml + "</optgroup>" +
+      '<optgroup label="本机语音（系统合成）">' +
+      (list.length ? sysHtml : '<option value="">本机还没有可用语音</option>') +
+      "</optgroup>";
+    var want = TTS.opt.voiceURI;
+    if (!want && VOICE_PACKS.length) want = "pack:" + VOICE_PACKS[0].set;
+    var opts = Array.prototype.slice.call(sel.options);
+    var hit = opts.filter(function (o) { return o.value === want; })[0];
+    if (!hit) hit = opts.filter(function (o) { return o.value; })[0] || null;
+    opts.forEach(function (o) { o.selected = (o === hit); });
+    if (hit) TTS.opt.voiceURI = hit.value;
     if (!TTS.voice) {
-      var pick = list.filter(function (v) { return TTS.opt.voiceURI && v.voiceURI === TTS.opt.voiceURI; })[0];
+      var pick = list.filter(function (v) { return v.voiceURI === TTS.opt.voiceURI; })[0];
       TTS.voice = pick || list[0] || null;
     }
+    ttsPackUI();
   }
 
   function renderTts() {
@@ -4571,8 +4656,10 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (play) play.textContent = TTS.on ? (TTS.paused ? "继续" : "暂停") : "开始播报";
     var meta = document.getElementById("ttsMeta");
     if (meta) {
+      var isPack = String(TTS.opt.voiceURI || "").indexOf("pack:") === 0;
       meta.textContent = ttsScopeLabel(TTS.opt.scope) + " · 共 " + TTS.items.length + " 题" +
-        (TTS.opt.order === "rand" ? " · 随机" : (TTS.opt.order === "wrong" ? " · 错题优先" : " · 顺序"));
+        (TTS.opt.order === "rand" ? " · 随机" : (TTS.opt.order === "wrong" ? " · 错题优先" : " · 顺序")) +
+        (isPack ? " · 语音包整题朗读" : "");
     }
     if (!q) {
       if (now) now.textContent = "没有可播的题";
@@ -4608,7 +4695,44 @@ window.__BOOT_PLATFORM = function (ctx) {
     TTS.ci = 0;
     TTS.on = true; TTS.paused = false; TTS.pendingNext = false;
     renderTts();
+    var pk = vpPackOf(q);
+    if (pk) { ttsPlayPack(g, pk, q); return; }
     ttsSpeakChunk(g);
+  }
+
+  /* 语音包模式：直接放这一题的 mp3；播完再按题间停接下一题 */
+  function ttsPlayPack(g, setKey, q) {
+    vpEnsure(setKey).then(function (pack) {
+      if (g !== TTS.gen || !TTS.on) return;
+      var it = pack && pack.map ? pack.map[Number(q.no)] : null;
+      if (!it) { ttsSpeakChunk(g); return; }
+      var a = VP.audio || (VP.audio = new Audio());
+      try { a.pause(); } catch (e) { }
+      a.src = "audio/" + setKey + "/" + it.file;
+      a.preload = "auto";
+      a.playbackRate = Math.max(0.5, Math.min(2, Number(TTS.opt.rate) || 1));
+      a.onended = function () { if (g !== TTS.gen || !TTS.on) return; ttsAfterRead(g); };
+      a.onerror = function () { if (g !== TTS.gen || !TTS.on) return; TTS.ci = 0; ttsSpeakChunk(g); };
+      a.ontimeupdate = function () { ttsPackProgress(g, a); };
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () {
+        /* 浏览器拦了自动播放：停在这一题，等用户点一下继续 */
+        if (g !== TTS.gen) return;
+        TTS.paused = true;
+        renderTts();
+        flashNav("浏览器拦了自动播放，点一下「继续」");
+      });
+    });
+  }
+
+  function ttsPackProgress(g, a) {
+    if (g !== TTS.gen || !TTS.on) return;
+    var bar = document.getElementById("ttsProgFill");
+    if (!bar) return;
+    var n = TTS.items.length || 1;
+    var d = a.duration || 0;
+    var frac = d ? Math.min(1, a.currentTime / d) : 0;
+    bar.style.width = (((TTS.i + frac) / n) * 100).toFixed(1) + "%";
   }
 
   function ttsSpeakChunk(g) {
@@ -4653,12 +4777,16 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (TTS.paused) {
       TTS.paused = false;
       try { speechSynthesis.resume(); } catch (e) { }
+      if (VP.audio && VP.audio.src) {
+        try { var pp = VP.audio.play(); if (pp && pp.catch) pp.catch(function () { }); } catch (e) { }
+      }
       renderTts();
       if (TTS.pendingNext) { TTS.pendingNext = false; ttsAdvance(TTS.gen); }
     } else {
       TTS.paused = true;
       if (TTS.timer) { clearTimeout(TTS.timer); TTS.timer = null; TTS.pendingNext = true; }
       try { speechSynthesis.pause(); } catch (e) { }
+      if (VP.audio && !VP.audio.paused) { try { VP.audio.pause(); } catch (e) { } }
       renderTts();
     }
   }
@@ -4667,6 +4795,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     TTS.on = false; TTS.paused = false; TTS.pendingNext = false; TTS.gen++;
     if (TTS.timer) { clearTimeout(TTS.timer); TTS.timer = null; }
     try { speechSynthesis.cancel(); } catch (e) { }
+    vpStop();
     renderTts();
   }
 
@@ -4694,6 +4823,10 @@ window.__BOOT_PLATFORM = function (ctx) {
     });
     Array.prototype.forEach.call(ov.querySelectorAll("[data-tts-body]"), function (b) {
       b.addEventListener("click", function () {
+        if (String(TTS.opt.voiceURI || "").indexOf("pack:") === 0) {
+          flashNav("语音包按整题朗读（题干·选项·答案），这几项只对本机合成生效");
+          return;
+        }
         TTS.opt.body = b.getAttribute("data-tts-body");
         ov.querySelectorAll("[data-tts-body]").forEach(function (x) { x.classList.toggle("on", x === b); });
         ttsSave(); renderTts();
@@ -4703,6 +4836,9 @@ window.__BOOT_PLATFORM = function (ctx) {
       b.addEventListener("click", function () {
         TTS.opt.rate = Number(b.getAttribute("data-tts-rate")) || 1;
         ov.querySelectorAll("[data-tts-rate]").forEach(function (x) { x.classList.toggle("on", x === b); });
+        if (VP.audio) {
+          try { VP.audio.playbackRate = Math.max(0.5, Math.min(2, TTS.opt.rate)); } catch (e) { }
+        }
         ttsSave();
       });
     });
@@ -4723,8 +4859,19 @@ window.__BOOT_PLATFORM = function (ctx) {
     var vc = document.getElementById("ttsVoice");
     if (vc) vc.addEventListener("change", function () {
       TTS.opt.voiceURI = vc.value;
+      if (vc.value.indexOf("pack:") === 0) {
+        var sk = vc.value.slice(5);
+        vpEnsure(sk);
+        TTS.opt.scope = "set:" + sk;
+      }
       TTS.voice = TTS.voices.filter(function (v) { return v.voiceURI === vc.value; })[0] || TTS.voice;
       ttsSave();
+      ttsStop();
+      TTS.items = ttsScopeItems(TTS.opt.scope);
+      TTS.i = 0;
+      ttsFillScopes();
+      ttsPackUI();
+      renderTts();
     });
     var on = function (id, fn) { var el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
     on("ttsPlay", ttsToggle);
@@ -4766,6 +4913,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     /* 关面板即停：别让声音跟着跑到别的页面 */
     var x = ov.querySelector('[data-close="ttsOv"]');
     if (x) x.addEventListener("click", ttsStop);
+    ttsPackUI();
   }
   ttsBind();
 

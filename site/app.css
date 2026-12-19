@@ -1813,6 +1813,10 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 
 /* 播报面板 */
 .ovcard.tts{max-width:820px}
+/* 语音包（预生成朗读）：选中后「念什么」不参与，按钮灰掉但可点给提示 */
+#ttsOv[data-pack="1"] .tts-field .seg [data-tts-body]{opacity:.34}
+#ttsOv[data-pack="1"] .tts-field .seg [data-tts-body].on{opacity:.55}
+#ttsVoice optgroup{font-size:12px;color:var(--mute)}
 .tts-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 14px;margin:14px 0 4px}
 .tts-field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--mute);letter-spacing:.03em}
 .tts-field select{font:inherit;font-size:12.5px;color:var(--fg);background:#fff;border:1px solid var(--line-2);border-radius:7px;padding:7px 9px;letter-spacing:0}
