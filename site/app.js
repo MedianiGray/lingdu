@@ -3728,12 +3728,26 @@
   function ttsLocalBoot() {
     if (!window.TTSLocal) return;
     var el = document.getElementById("ttsRateEta");
-    TTSLocal.boot(function (f) {
+    if (TTSLocal.ready()) { if (el) ttsRateLabel(TTS.opt.rate); return; }
+    var t0 = Date.now(), pct = 0;
+    TTSLocal.boot(function (f) { pct = Math.max(pct, Math.round((f || 0) * 100)); });
+    if (TTS._bt) clearInterval(TTS._bt);
+    TTS._bt = setInterval(function () {
       if (!el) return;
-      el.textContent = "正在把语音引擎装进本站 " + Math.round((f || 0) * 100) + "%（只装一次）";
-    }).then(function () {
+      if (TTSLocal.ready()) {
+        clearInterval(TTS._bt); TTS._bt = null;
+        ttsRateLabel(TTS.opt.rate);
+        return;
+      }
+      var sec = Math.round((Date.now() - t0) / 1000);
+      el.textContent = "正在把语音引擎装进本站" + (pct ? " " + pct + "%" : "") +
+        "（模型约 60MB，第一次要等一会儿，已 " + sec + " 秒；装完以后秒开）";
+    }, 1000);
+    TTSLocal.boot().then(function () {
+      if (TTS._bt) { clearInterval(TTS._bt); TTS._bt = null; }
       if (el) ttsRateLabel(TTS.opt.rate);
     }).catch(function (e) {
+      if (TTS._bt) { clearInterval(TTS._bt); TTS._bt = null; }
       if (el) el.textContent = "本站引擎没装起来：" + ((e && e.message) || e) + "；可临时改用系统语音";
     });
   }
