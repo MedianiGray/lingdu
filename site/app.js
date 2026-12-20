@@ -3865,7 +3865,7 @@
       try { a.pause(); } catch (e) { }
       a.src = "audio/" + setKey + "/" + it.file;
       a.preload = "auto";
-      a.playbackRate = Math.max(0.5, Math.min(2, Number(TTS.opt.rate) || 1));
+      a.playbackRate = Math.max(0.5, Math.min(4, Number(TTS.opt.rate) || 1));
       a.onended = function () {
         if (g !== TTS.gen || !TTS.on) return;
         /* 念几遍：语音包也照做，同一条再放一次 */
@@ -4027,7 +4027,7 @@
         TTS.opt.rate = Number(b.getAttribute("data-tts-rate")) || 1;
         ov.querySelectorAll("[data-tts-rate]").forEach(function (x) { x.classList.toggle("on", x === b); });
         if (VP.audio) {
-          try { VP.audio.playbackRate = Math.max(0.5, Math.min(2, TTS.opt.rate)); } catch (e) { }
+          try { VP.audio.playbackRate = Math.max(0.5, Math.min(4, TTS.opt.rate)); } catch (e) { }
         }
         ttsSave();
       });
@@ -4038,10 +4038,10 @@
       rt.value = String(TTS.opt.rate || 1);
       ttsRateLabel(rt.value);
       var applyRate = function () {
-        TTS.opt.rate = Math.max(0.5, Math.min(2, Number(rt.value) || 1));
+        TTS.opt.rate = Math.max(0.5, Math.min(6, Number(rt.value) || 1));
         ttsRateLabel(TTS.opt.rate);
         if (VP.audio) {
-          try { VP.audio.playbackRate = TTS.opt.rate; } catch (e) { }
+          try { VP.audio.playbackRate = Math.max(0.5, Math.min(4, TTS.opt.rate)); } catch (e) { }
         }
         ttsSave();
       };
