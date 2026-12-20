@@ -1,0 +1,229 @@
+{
+ "schema": "tkc.voice/1",
+ "mode": "blocks",
+ "set": "basesw",
+ "name": "基础软件赛道 · 省赛题库（145 题）",
+ "voice": "温柔女声 · 整块朗读（一块 3-6 题）",
+ "built": "2026-12-20",
+ "count": 27,
+ "questions": 147,
+ "seconds": 2549.8,
+ "blocks": [
+  {
+   "group": 1,
+   "from": 1,
+   "to": 3,
+   "file": "b01.mp3",
+   "sec": 76.31,
+   "bytes": 458445
+  },
+  {
+   "group": 2,
+   "from": 4,
+   "to": 9,
+   "file": "b02.mp3",
+   "sec": 94.63,
+   "bytes": 568317
+  },
+  {
+   "group": 3,
+   "from": 10,
+   "to": 14,
+   "file": "b03.mp3",
+   "sec": 86.03,
+   "bytes": 516765
+  },
+  {
+   "group": 4,
+   "from": 15,
+   "to": 18,
+   "file": "b04.mp3",
+   "sec": 105.41,
+   "bytes": 632973
+  },
+  {
+   "group": 5,
+   "from": 19,
+   "to": 22,
+   "file": "b05.mp3",
+   "sec": 63.8,
+   "bytes": 383421
+  },
+  {
+   "group": 6,
+   "from": 23,
+   "to": 25,
+   "file": "b06.mp3",
+   "sec": 119.97,
+   "bytes": 720381
+  },
+  {
+   "group": 7,
+   "from": 26,
+   "to": 30,
+   "file": "b07.mp3",
+   "sec": 97.95,
+   "bytes": 588333
+  },
+  {
+   "group": 8,
+   "from": 31,
+   "to": 33,
+   "file": "b08.mp3",
+   "sec": 70.4,
+   "bytes": 423021
+  },
+  {
+   "group": 9,
+   "from": 34,
+   "to": 36,
+   "file": "b09.mp3",
+   "sec": 81.28,
+   "bytes": 488253
+  },
+  {
+   "group": 10,
+   "from": 37,
+   "to": 40,
+   "file": "b10.mp3",
+   "sec": 103.47,
+   "bytes": 621453
+  },
+  {
+   "group": 11,
+   "from": 41,
+   "to": 47,
+   "file": "b11.mp3",
+   "sec": 102.0,
+   "bytes": 612669
+  },
+  {
+   "group": 12,
+   "from": 48,
+   "to": 49,
+   "file": "b12.mp3",
+   "sec": 58.92,
+   "bytes": 354045
+  },
+  {
+   "group": 13,
+   "from": 50,
+   "to": 51,
+   "file": "b13.mp3",
+   "sec": 36.57,
+   "bytes": 219981
+  },
+  {
+   "group": 14,
+   "from": 52,
+   "to": 56,
+   "file": "b14.mp3",
+   "sec": 97.33,
+   "bytes": 584589
+  },
+  {
+   "group": 15,
+   "from": 57,
+   "to": 61,
+   "file": "b15.mp3",
+   "sec": 104.47,
+   "bytes": 627357
+  },
+  {
+   "group": 16,
+   "from": 62,
+   "to": 70,
+   "file": "b16.mp3",
+   "sec": 120.59,
+   "bytes": 724125
+  },
+  {
+   "group": 17,
+   "from": 71,
+   "to": 77,
+   "file": "b17.mp3",
+   "sec": 109.17,
+   "bytes": 655581
+  },
+  {
+   "group": 18,
+   "from": 78,
+   "to": 82,
+   "file": "b18.mp3",
+   "sec": 94.11,
+   "bytes": 565293
+  },
+  {
+   "group": 19,
+   "from": 83,
+   "to": 86,
+   "file": "b19.mp3",
+   "sec": 108.8,
+   "bytes": 653421
+  },
+  {
+   "group": 20,
+   "from": 87,
+   "to": 96,
+   "file": "b20.mp3",
+   "sec": 115.78,
+   "bytes": 695325
+  },
+  {
+   "group": 21,
+   "from": 97,
+   "to": 105,
+   "file": "b21.mp3",
+   "sec": 112.85,
+   "bytes": 677757
+  },
+  {
+   "group": 22,
+   "from": 106,
+   "to": 111,
+   "file": "b22.mp3",
+   "sec": 86.0,
+   "bytes": 516621
+  },
+  {
+   "group": 23,
+   "from": 112,
+   "to": 117,
+   "file": "b23.mp3",
+   "sec": 93.95,
+   "bytes": 564285
+  },
+  {
+   "group": 24,
+   "from": 118,
+   "to": 120,
+   "file": "b24.mp3",
+   "sec": 92.9,
+   "bytes": 557949
+  },
+  {
+   "group": 25,
+   "from": 122,
+   "to": 130,
+   "file": "b25.mp3",
+   "sec": 105.79,
+   "bytes": 635277
+  },
+  {
+   "group": 26,
+   "from": 131,
+   "to": 141,
+   "file": "b26.mp3",
+   "sec": 128.23,
+   "bytes": 769917
+  },
+  {
+   "group": 27,
+   "from": 142,
+   "to": 148,
+   "file": "b27.mp3",
+   "sec": 83.04,
+   "bytes": 498765
+  }
+ ]
+}

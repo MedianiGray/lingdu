@@ -1830,6 +1830,7 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 .tts-opts{margin-top:10px;display:grid;gap:5px;font-size:13.5px;color:var(--sub);line-height:1.6}
 .tts-opts b{font-family:var(--mono);color:var(--mute);font-weight:500;margin-right:7px}
 .tts-ansline{margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--solid);color:#fff;font-size:14px;font-weight:600;line-height:1.6}
+.tts-blk{margin-bottom:10px;padding:6px 10px;border-radius:8px;background:#F1EFE9;color:var(--mute);font-size:12px;letter-spacing:.02em}
 .tts-expl{margin-top:10px;font-size:12.5px;color:var(--sub);line-height:1.8;border-top:1px dashed var(--line);padding-top:10px}
 .tts-big{display:none;font-size:46px;font-weight:700;color:var(--acc);text-align:center;padding:30px 0;font-family:var(--mono);letter-spacing:.02em}
 .tts-stage.veil .tts-text{display:none}

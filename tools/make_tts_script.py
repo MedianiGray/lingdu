@@ -52,6 +52,12 @@ def speak(s: str) -> str:
     s = s.replace("?", "？").replace("!", "！")
     s = s.replace("…", "。").replace("——", "，").replace("--", "，")
     s = re.sub(r"\s*\n+\s*", "。", s)
+    # 代码里的括号前后不要留句号，避免念成“括号句号”
+    s = s.replace("(。", "(").replace("。)", ")")
+    s = s.replace("（。", "（").replace("。）", "）")
+    s = re.sub(r"[。，；、]{2,}", "。", s)
+    # 代码行之间的句号改成逗号，别念成一串断句
+    s = re.sub(r"(?<=[A-Za-z0-9_)）])\。(?=[A-Za-z0-9_(（])", "，", s)
     return s
 
 
