@@ -3958,7 +3958,12 @@
       var pick = list.filter(function (v) { return v.voiceURI === TTS.opt.voiceURI; })[0];
       TTS.voice = pick || list[0] || null;
     }
-    if (isLocalVoice()) ttsLocalBoot();
+    /* 只在以前装过（缓存里有模型）的时候偷偷预热；第一次不许进面板就吃 60MB，等点了开始播报再装 */
+    if (isLocalVoice() && window.TTSLocal) {
+      try {
+        if (window.caches && caches.has) caches.has("ld-tts-v2").then(function (has) { if (has) ttsLocalBoot(); });
+      } catch (e) { }
+    }
     ttsPackUI();
   }
 
@@ -3973,8 +3978,10 @@
     var secQ = Math.max(1.1, perQ / x);
     var m = secQ * 1.0;
     var s = (Math.round(m * 100) / 10) + " 分钟";
+    var ready = !!(window.TTSLocal && TTSLocal.ready && TTSLocal.ready());
     var tail = isLocalVoice()
-      ? "　本站合成边念边算下一题，实测每道约 " + (Math.round(secQ * 10) / 10) + " 秒"
+      ? (ready ? "　本站合成边念边算下一题，实测每道约 " + (Math.round(secQ * 10) / 10) + " 秒"
+        : "　本站引擎首次要装约 60MB，点开始播报时装，装一次以后秒开")
       : "　系统语音档";
     eta.textContent = "这个速度念 100 题约 " + s +
       (TTS.opt.body === "ans" ? "（只念题干和正确选项）" : "") + tail;
