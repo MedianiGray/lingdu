@@ -10,6 +10,7 @@ function url(name) {
   return STATE.base + name;
 }
 
+/* 模型下载：先试 Range 分片并行（单连接常被限速），不支持就整包下 */
 async function fetchModel(u) {
   var cache = null;
   try { cache = await caches.open(CACHE); } catch (e) { cache = null; }
@@ -23,26 +24,59 @@ async function fetchModel(u) {
       }
     } catch (e) { }
   }
-  var res = await fetch(u);
-  if (!res.ok) throw new Error('模型下载失败 HTTP ' + res.status);
-  var total = +(res.headers.get('content-length') || 0);
-  var ab;
-  if (!res.body || total < 1000000) {
-    ab = await res.arrayBuffer();
-  } else {
-    var reader = res.body.getReader(), chunks = [], got = 0, last = 0;
-    for (;;) {
-      var r = await reader.read();
-      if (r.done) break;
-      chunks.push(r.value); got += r.value.length;
-      if (got - last > 1024 * 1024) {
-        last = got;
-        self.postMessage({ type: 'progress', got: got, total: total });
-      }
+
+  var ab = null, total = 0;
+  var seg = 8 * 1024 * 1024;
+  try {
+    var probe = await fetch(u, { headers: { Range: 'bytes=0-' + (seg - 1) } });
+    var cr = probe.headers.get('content-range') || '';
+    var m = cr.match(/\/(\d+)/);
+    if (probe.status === 206 && m) total = +m[1];
+    else if (probe.ok) {
+      ab = await probe.arrayBuffer();
+      total = 0;
     }
-    var out = new Uint8Array(got), off = 0;
-    for (var i = 0; i < chunks.length; i++) { out.set(chunks[i], off); off += chunks[i].length; }
+  } catch (e) { }
+
+  if (!ab && total > seg) {
+    var n = Math.ceil(total / seg);
+    var got = new Array(n), done = 0, arrived = 0;
+    var jobs = [];
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        var a = i * seg, b = Math.min(total, a + seg) - 1;
+        jobs.push(fetch(u, { headers: { Range: 'bytes=' + a + '-' + b } }).then(function (r) {
+          if (!r.ok && r.status !== 206) throw new Error('分片下载失败 ' + r.status);
+          return r.arrayBuffer().then(function (buf) {
+            got[i] = new Uint8Array(buf);
+            done++; arrived += got[i].length;
+            self.postMessage({ type: 'progress', got: arrived, total: total });
+          });
+        }));
+      })(i);
+    }
+    await Promise.all(jobs);
+    var out = new Uint8Array(total), off = 0;
+    for (var k = 0; k < n; k++) { out.set(got[k], off); off += got[k].length; }
     ab = out.buffer;
+  } else if (!ab) {
+    var res = await fetch(u);
+    if (!res.ok) throw new Error('模型下载失败 HTTP ' + res.status);
+    total = +(res.headers.get('content-length') || 0);
+    if (!res.body || total < 1000000) {
+      ab = await res.arrayBuffer();
+    } else {
+      var reader = res.body.getReader(), chunks = [], g = 0, last = 0;
+      for (;;) {
+        var rr = await reader.read();
+        if (rr.done) break;
+        chunks.push(rr.value); g += rr.value.length;
+        if (g - last > 1024 * 1024) { last = g; self.postMessage({ type: 'progress', got: g, total: total }); }
+      }
+      var o2 = new Uint8Array(g), p2 = 0;
+      for (var j = 0; j < chunks.length; j++) { o2.set(chunks[j], p2); p2 += chunks[j].length; }
+      ab = o2.buffer;
+    }
   }
   if (cache) { try { await cache.put(u, new Response(ab.slice(0), { headers: { 'content-type': 'application/octet-stream' } })); } catch (e) { } }
   return ab;
