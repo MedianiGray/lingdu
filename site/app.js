@@ -3641,12 +3641,9 @@
   };
   var TTS_KEY = "ld.tts.v1";
 
-  /* 本站自带的预生成语音包：真人感朗读，离线可用，不走任何第三方服务。
-     每套一个目录 audio/<set>/，index.json 里是题号 -> 文件 + 时长。 */
-  var VOICE_PACKS = [
-    {set: "basesw", name: "温柔女声 · 基础软件省赛 145 题", count: 145, min: 43, mode: "blocks", bunch: "一块 3-6 题"},
-    {set: "swfinal", name: "温柔女声 · 基础软件期末卷", count: 35, min: 9.6}
-  ];
+  /* 预生成语音包已下线：全站统一走站内合成引擎（覆盖 3095 题），
+     原来 35 题 + 145 题的 mp3（约 18MB）不再随仓库走，机制留着以后要加包再用。 */
+  var VOICE_PACKS = [];
   var VP = { packs: {}, loading: {}, audio: null };
 
   function vpEnsure(setKey) {
