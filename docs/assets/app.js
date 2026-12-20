@@ -4636,23 +4636,26 @@ window.__BOOT_PLATFORM = function (ctx) {
     TTS.voices = vs;
     var zh = vs.filter(function (v) { return /^zh/i.test(v.lang || ""); });
     var list = zh.length ? zh : vs;
-    var packHtml = VOICE_PACKS.map(function (p) {
-      return '<option value="pack:' + esc(p.set) + '">' +
-        esc(p.name + "（" + p.count + " 题 · 约 " + p.min + " 分钟）") + "</option>";
-    }).join("");
+    /* 浏览器自带合成是主路径：覆盖全部题库，任何一套都能念 */
     var sysHtml = list.map(function (v) {
       return '<option value="' + esc(v.voiceURI) + '">' + esc(v.name + " · " + v.lang) + "</option>";
     }).join("");
+    /* 预录音频只是备选：只有做过的套才有，不能覆盖整个题库 */
+    var packHtml = VOICE_PACKS.map(function (p) {
+      return '<option value="pack:' + esc(p.set) + '">' +
+        esc(p.name + "（预录 " + p.count + " 题 · 约 " + p.min + " 分钟）") + "</option>";
+    }).join("");
     sel.innerHTML =
-      '<optgroup label="本站语音包（离线预生成）">' + packHtml + "</optgroup>" +
-      '<optgroup label="本机语音（系统合成）">' +
-      (list.length ? sysHtml : '<option value="">本机还没有可用语音</option>') +
-      "</optgroup>";
+      '<optgroup label="浏览器自带合成（全题库通用）">' +
+      (list.length ? sysHtml : '<option value="">这台机器还没有中文语音</option>') +
+      "</optgroup>" +
+      '<optgroup label="预录音频（只覆盖做过的套）">' + packHtml + "</optgroup>";
     var want = TTS.opt.voiceURI;
-    if (!want && VOICE_PACKS.length) {
+    if (want && want.indexOf("pack:") === 0) want = "";  /* 旧设置里的语音包不再默认 */
+    if (!want) {
       var cur = curSetKey();
-      var near = VOICE_PACKS.filter(function (p) { return p.set === cur; })[0];
-      want = "pack:" + (near || VOICE_PACKS[0]).set;
+      var sys = list.filter(function (v) { return v.voiceURI === want; })[0];
+      want = (sys || list[0] || {}).voiceURI || "";
     }
     var opts = Array.prototype.slice.call(sel.options);
     var hit = opts.filter(function (o) { return o.value === want; })[0];
@@ -4664,6 +4667,11 @@ window.__BOOT_PLATFORM = function (ctx) {
       TTS.voice = pick || list[0] || null;
     }
     ttsPackUI();
+  }
+
+  function ttsRateLabel(v) {
+    var el = document.getElementById("ttsRateVal");
+    if (el) el.textContent = (Number(v) || 1).toFixed(2) + "×";
   }
 
   function renderTts() {
@@ -4706,8 +4714,10 @@ window.__BOOT_PLATFORM = function (ctx) {
       }
       html += '<div class="tts-stem">' + esc(ttsClean(q.q)) + '</div>';
       if (q.t !== "j" && q.o && q.o.length) {
+        var ansSet = (q.a || []).slice();
         html += '<div class="tts-opts">' + q.o.map(function (x, i) {
-          return '<div><b>' + LETTERS[i] + '</b>' + esc(ttsClean(x)) + '</div>';
+          var ok = TTS.opt.body === "ans" && ansSet.indexOf(LETTERS[i]) > -1;
+          return '<div' + (ok ? ' class="ok"' : '') + '><b>' + LETTERS[i] + '</b>' + esc(ttsClean(x)) + '</div>';
         }).join("") + '</div>';
       }
       if (TTS.opt.body === "qa" || TTS.opt.body === "qas" || TTS.opt.body === "ans") {
@@ -4930,6 +4940,29 @@ window.__BOOT_PLATFORM = function (ctx) {
         ttsSave();
       });
     });
+    /* 语速滑杆：0.5–2.0 连续可调，拖动即生效 */
+    var rt = document.getElementById("ttsRate");
+    if (rt) {
+      rt.value = String(TTS.opt.rate || 1);
+      ttsRateLabel(rt.value);
+      var applyRate = function () {
+        TTS.opt.rate = Math.max(0.5, Math.min(2, Number(rt.value) || 1));
+        ttsRateLabel(TTS.opt.rate);
+        if (VP.audio) {
+          try { VP.audio.playbackRate = TTS.opt.rate; } catch (e) { }
+        }
+        ttsSave();
+      };
+      rt.addEventListener("input", applyRate);
+      /* 松手才重读：拖动的每一格都重读会吵，松手时从当前题重新念 */
+      rt.addEventListener("change", function () {
+        applyRate();
+        if (TTS.on && !TTS.paused) {
+          var q = TTS.items[TTS.i];
+          if (q && !vpPackOf(q)) { ttsSpeakCurrent(); }
+        }
+      });
+    }
     var gp = document.getElementById("ttsGap");
     if (gp) gp.addEventListener("change", function () { TTS.opt.gap = Number(gp.value) || 0; ttsSave(); });
     var rp = document.getElementById("ttsRepeat");

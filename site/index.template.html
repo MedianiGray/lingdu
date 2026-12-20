@@ -293,7 +293,7 @@
 <div class="overlay" id="ttsOv" hidden>
   <div class="ovcard tts">
     <div class="ov-h"><h3>听题播报</h3><button class="ov-x" data-close="ttsOv" aria-label="关闭">×</button></div>
-    <div class="cap" id="ttsMeta">选好范围，点开始就一直念下去。</div>
+    <div class="cap" id="ttsMeta">默认用浏览器自带合成，全部题库都能念；选好范围点开始就一直念下去。</div>
     <div class="tts-bar">
       <label class="tts-field"><span>范围</span><select id="ttsScope"></select></label>
       <label class="tts-field"><span>念什么</span>
@@ -301,16 +301,11 @@
           <button data-tts-body="q">题干 + 选项</button>
           <button data-tts-body="qa" class="on">加答案</button>
           <button data-tts-body="qas">加解析</button>
-          <button data-tts-body="ans">只念答案</button>
+          <button data-tts-body="ans">题干 + 正确选项</button>
         </span>
       </label>
-      <label class="tts-field"><span>语速</span>
-        <span class="seg seg-wrap">
-          <button data-tts-rate="0.8">慢</button>
-          <button data-tts-rate="1" class="on">标准</button>
-          <button data-tts-rate="1.2">快</button>
-          <button data-tts-rate="1.5">很快</button>
-        </span>
+      <label class="tts-field"><span>语速 <b id="ttsRateVal">1.00×</b></span>
+        <input type="range" id="ttsRate" min="0.5" max="2" step="0.05" value="1" class="tts-range">
       </label>
       <label class="tts-field"><span>题间停</span>
         <select id="ttsGap">
