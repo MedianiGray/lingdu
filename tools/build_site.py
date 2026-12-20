@@ -423,15 +423,79 @@ os.makedirs(assets, exist_ok=True)
 css = open(os.path.join(ROOT, "site", "app.css"), encoding="utf-8").read()
 open(os.path.join(assets, "app.css"), "w", encoding="utf-8", newline="\n").write(css)
 open(os.path.join(assets, "app.js"), "w", encoding="utf-8", newline="\n").write(app)
-bank_js = "window.__BANK_DATA__=" + data + ";\n"
+
+# ---- 首屏只留目录，题库按库切分（2026-12-20）----
+# 原来 data/bank.js 把 3095 道题连同全部元信息一次塞给首屏（3.1MB / gzip 673KB），
+# 而首页真正要用的只有各库题数与统计。现在首屏只带 meta + 统计，
+# 进哪一库、点哪套题时再按库取 data/q/<库>.js。
+allq = payload["questions"]
+site_sets = {s["key"]: s for s in (payload.get("sets") or [])}
+
+
+def bank_case(k):
+    s = site_sets.get(k)
+    if s and s.get("case"):
+        return s["case"]
+    if k == "netbank":
+        return "D"
+    if k == "basesw":
+        return "C"
+    if k == "cloud" or str(k).startswith("cloud"):
+        return "B"
+    if s:
+        return "E"
+    return "A"
+
+
+bybank = {}
+for q in allq:
+    bybank.setdefault(q["b"], []).append(q)
+
+for k, b in (payload.get("banks") or {}).items():
+    arr = bybank.get(k) or []
+    b["name"] = (arr[0].get("bn") if arr else "") or (site_sets.get(k, {}).get("name") or k)
+    b["case"] = bank_case(k)
+
+stats = {
+    "total": len(allq),
+    "fill": sum(1 for q in allq if q.get("t") == "f"),
+    "noKey": sum(1 for q in allq if not (q.get("a") or [])),
+    "ex": sum(1 for q in allq if isinstance(q.get("ex"), dict) and q["ex"].get("w")),
+    "cases": {},
+}
+for k, arr in bybank.items():
+    c = bank_case(k)
+    stats["cases"][c] = stats["cases"].get(c, 0) + len(arr)
+payload["stats"] = stats
+
+idr = []
+for k, arr in bybank.items():
+    ids = [int(q["id"]) for q in arr if str(q.get("id", "")).isdigit()]
+    if ids:
+        idr.append([k, min(ids), max(ids)])
+payload["idr"] = sorted(idr, key=lambda r: r[1])
+
+qdir = os.path.join(ROOT, "docs", "data", "q")
+if os.path.isdir(qdir):
+    shutil.rmtree(qdir)
+os.makedirs(qdir)
+for k, arr in bybank.items():
+    js = 'window.__BANK_PARTS__=window.__BANK_PARTS__||{};window.__BANK_PARTS__[%s]=%s;\n' % (
+        json.dumps(k, ensure_ascii=False), json.dumps(arr, ensure_ascii=False, separators=(",", ":")))
+    open(os.path.join(qdir, k + ".js"), "w", encoding="utf-8", newline="\n").write(js)
+
+slim = dict(payload)
+slim["questions"] = []
+slim_data = json.dumps(slim, ensure_ascii=False, separators=(",", ":"))
+bank_js = "window.__BANK_DATA__=" + slim_data + ";\n"
 open(os.path.join(ROOT, "docs", "data", "bank.js"), "w", encoding="utf-8", newline="\n").write(bank_js)
 
 html = (html.replace("__CSS_V__", v_of(css))
             .replace("__APP_V__", v_of(app))
-            .replace("__DATA_V__", v_of(data)))
+            .replace("__DATA_V__", v_of(slim_data)))
 open(out, "w", encoding="utf-8", newline="\n").write(html)
-print("index.html: %d 字节 | assets/app.css %d | assets/app.js %d | data/bank.js %d"
-      % (os.path.getsize(out), os.path.getsize(os.path.join(assets, "app.css")),
-         os.path.getsize(os.path.join(assets, "app.js")),
-         os.path.getsize(os.path.join(ROOT, "docs", "data", "bank.js"))))
-print("bytes:", os.path.getsize(out), "questions:", len(json.loads(data)["questions"]))
+print("index.html: %d 字节 | assets/app.js %d | data/bank.js %d | 题库分片 %d 个"
+      % (os.path.getsize(out), os.path.getsize(os.path.join(assets, "app.js")),
+         os.path.getsize(os.path.join(ROOT, "docs", "data", "bank.js")), len(bybank)))
+print("bytes:", os.path.getsize(out), "questions:", len(allq), "| 首屏 data/bank.js 省掉",
+      round((len(data) - len(slim_data)) / 1048576.0, 2), "MB")

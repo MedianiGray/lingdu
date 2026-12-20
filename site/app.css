@@ -1853,3 +1853,15 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
   .cc-libtab th,.cc-libtab td{padding:6px 5px}
   .cstat-acts .cap{margin-left:0}
 }
+
+/* 取题库时的浮层（2026-12-20 题库按库取） */
+.bank-wait{position:fixed;left:50%;top:20%;transform:translateX(-50%);z-index:9998;
+  background:rgba(14,38,32,.95);color:#eaf6f1;padding:13px 20px;border-radius:14px;
+  font-size:13px;line-height:1.55;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.3);
+  max-width:min(78vw,420px);pointer-events:none}
+.bank-wait b{display:block;font-size:14.5px;font-weight:700;margin-bottom:3px;letter-spacing:.3px}
+.bank-wait span{opacity:.78;font-size:12px}
+
+.tts-turbo{margin-top:8px;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,214,102,.55);background:linear-gradient(180deg,rgba(255,214,102,.2),rgba(255,214,102,.05));color:#f6d98a;font-size:13px;cursor:pointer;white-space:nowrap}
+.tts-turbo:hover{border-color:rgba(255,214,102,.9);color:#ffe9ae}
+.tts-turbo.on{background:rgba(255,214,102,.35);color:#1b1b1b}
