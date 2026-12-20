@@ -293,7 +293,7 @@
 <div class="overlay" id="ttsOv" hidden>
   <div class="ovcard tts">
     <div class="ov-h"><h3>听题播报</h3><button class="ov-x" data-close="ttsOv" aria-label="关闭">×</button></div>
-    <div class="cap" id="ttsMeta">默认用浏览器自带合成，全部题库都能念；选好范围点开始就一直念下去。</div>
+    <div class="cap" id="ttsMeta">默认用本站自带的华言女声（模型随站点走，不用系统语音、断网也能念）。第一次要点时间装引擎，装好后本机缓存。</div>
     <div class="tts-bar">
       <label class="tts-field"><span>范围</span><select id="ttsScope"></select></label>
       <label class="tts-field"><span>念什么</span>
@@ -305,8 +305,11 @@
         </span>
       </label>
       <label class="tts-field"><span>语速 <b id="ttsRateVal">1.00×</b></span>
-        <input type="range" id="ttsRate" min="0.5" max="6" step="0.1" value="1" class="tts-range">
-        <span class="tts-ratehint" id="ttsRateEta">刷题档：3× 以上配「题干 + 正确选项」，100 道约 3–5 分钟</span>
+        <input type="range" id="ttsRate" min="0.5" max="8" step="0.1" value="1" class="tts-range">
+        <span class="tts-rate-row">
+          <input type="number" id="ttsRateNum" min="0.25" max="8" step="0.05" value="1" class="tts-ratenum" inputmode="decimal">
+          <span class="tts-ratehint" id="ttsRateEta">也可直接填数字，0.25–8 倍</span>
+        </span>
       </label>
       <label class="tts-field"><span>题间停</span>
         <select id="ttsGap">
@@ -674,6 +677,7 @@
 </div>
 
 <script src="data/bank.js?v=__DATA_V__"></script>
+<script src="tts/tts-local.js?v=__APP_V__"></script>
 <script src="assets/app.js?v=__APP_V__"></script>
 </main>
 

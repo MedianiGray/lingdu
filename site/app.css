@@ -1832,6 +1832,8 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 .tts-ansline{margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--solid);color:#fff;font-size:14px;font-weight:600;line-height:1.6}
 .tts-blk{margin-bottom:10px;padding:6px 10px;border-radius:8px;background:#F1EFE9;color:var(--mute);font-size:12px;letter-spacing:.02em}
 .tts-range{width:100%;accent-color:var(--acc)}
+.tts-rate-row{display:flex;align-items:center;gap:8px}
+.tts-ratenum{width:74px;font:inherit;font-family:var(--mono);font-size:12px;padding:4px 6px;border:1px solid var(--line-2);border-radius:6px;background:#fff;color:var(--fg)}
 .tts-ratehint{font-size:10.5px;color:var(--mute);letter-spacing:0;line-height:1.4;opacity:.85}
 #ttsRateVal{font-family:var(--mono);font-weight:600;color:var(--fg);letter-spacing:0}
 .tts-opts .ok{color:#116B4C;font-weight:600}

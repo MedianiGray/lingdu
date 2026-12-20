@@ -3721,6 +3721,23 @@
     return it ? (it.b || "") : "";
   }
 
+  var LOCAL_VOICE = "local:huayan";
+  function isLocalVoice() { return String(TTS.opt.voiceURI || "") === LOCAL_VOICE; }
+
+  /* 本站自带引擎：首次要下载模型（落进浏览器缓存，之后秒开） */
+  function ttsLocalBoot() {
+    if (!window.TTSLocal) return;
+    var el = document.getElementById("ttsRateEta");
+    TTSLocal.boot(function (f) {
+      if (!el) return;
+      el.textContent = "正在把语音引擎装进本站 " + Math.round((f || 0) * 100) + "%（只装一次）";
+    }).then(function () {
+      if (el) ttsRateLabel(TTS.opt.rate);
+    }).catch(function (e) {
+      if (el) el.textContent = "本站引擎没装起来：" + ((e && e.message) || e) + "；可临时改用系统语音";
+    });
+  }
+
   function ttsFillVoices() {
     var sel = document.getElementById("ttsVoice");
     if (!sel) return;
@@ -3728,27 +3745,22 @@
     TTS.voices = vs;
     var zh = vs.filter(function (v) { return /^zh/i.test(v.lang || ""); });
     var list = zh.length ? zh : vs;
-    /* 浏览器自带合成是主路径：覆盖全部题库，任何一套都能念 */
     var sysHtml = list.map(function (v) {
       return '<option value="' + esc(v.voiceURI) + '">' + esc(v.name + " · " + v.lang) + "</option>";
     }).join("");
-    /* 预录音频只是备选：只有做过的套才有，不能覆盖整个题库 */
     var packHtml = VOICE_PACKS.map(function (p) {
       return '<option value="pack:' + esc(p.set) + '">' +
         esc(p.name + "（预录 " + p.count + " 题 · 约 " + p.min + " 分钟）") + "</option>";
     }).join("");
+    /* 主路径：本站自己带引擎，不靠系统语音，全库 3000+ 题都能念 */
     sel.innerHTML =
-      '<optgroup label="浏览器自带合成（全题库通用）">' +
-      (list.length ? sysHtml : '<option value="">这台机器还没有中文语音</option>') +
+      '<optgroup label="本站自带合成（全题库通用 · 不用系统语音）">' +
+      '<option value="' + LOCAL_VOICE + '">华言女声 · 本站合成（断网也能念）</option>' +
       "</optgroup>" +
+      (list.length ? '<optgroup label="这台电脑的系统语音">' + sysHtml + "</optgroup>" : "") +
       '<optgroup label="预录音频（只覆盖做过的套）">' + packHtml + "</optgroup>";
-    var want = TTS.opt.voiceURI;
-    if (want && want.indexOf("pack:") === 0) want = "";  /* 旧设置里的语音包不再默认 */
-    if (!want) {
-      var cur = curSetKey();
-      var sys = list.filter(function (v) { return v.voiceURI === want; })[0];
-      want = (sys || list[0] || {}).voiceURI || "";
-    }
+    var want = String(TTS.opt.voiceURI || "");
+    if (!want || want.indexOf("pack:") === 0) want = LOCAL_VOICE;
     var opts = Array.prototype.slice.call(sel.options);
     var hit = opts.filter(function (o) { return o.value === want; })[0];
     if (!hit) hit = opts.filter(function (o) { return o.value; })[0] || null;
@@ -3758,19 +3770,29 @@
       var pick = list.filter(function (v) { return v.voiceURI === TTS.opt.voiceURI; })[0];
       TTS.voice = pick || list[0] || null;
     }
+    if (isLocalVoice()) ttsLocalBoot();
     ttsPackUI();
   }
 
   function ttsRateLabel(v) {
     var el = document.getElementById("ttsRateVal");
-    if (el) el.textContent = (Number(v) || 1).toFixed(2) + "×";
+    var x = Number(v) || 1;
+    if (el) el.textContent = x.toFixed(2) + "×";
     var eta = document.getElementById("ttsRateEta");
     if (!eta) return;
-    /* 100 题大概多久：按现有四种念法在 1× 下的实测基数折算 */
+    /* 100 题大概多久：本站引擎受合成算力限制，系统语音受播放倍速限制 */
     var base = TTS.opt.body === "ans" ? 6 : (TTS.opt.body === "q" ? 8 : (TTS.opt.body === "qa" ? 11 : 14));
-    var m = base / (Number(v) || 1);
+    var m, tail = "";
+    if (isLocalVoice()) {
+      /* 本站引擎实际节奏：一句合成比播放慢，实测约 7 秒/题（ans 模式） */
+      m = Math.max(base * 1.85, base / Math.min(4, x));
+      tail = "　本站合成受本机算力限制，想更快可在声音里切系统语音";
+    } else {
+      m = base / x;
+    }
     var s = m < 1 ? Math.max(10, Math.round(m * 60)) + " 秒" : (Math.round(m * 10) / 10) + " 分钟";
-    eta.textContent = "这个速度念 100 题约 " + s + (TTS.opt.body === "ans" ? "（只念题干和正确选项）" : "");
+    eta.textContent = "这个速度念 100 题约 " + s +
+      (TTS.opt.body === "ans" ? "（只念题干和正确选项）" : "") + tail;
   }
 
   function renderTts() {
@@ -3839,7 +3861,32 @@
     var pk = vpPackOf(q);
     if (pk) { ttsPlayPack(g, pk, q); return; }
     TTS.blk = null;
+    if (isLocalVoice() && window.TTSLocal) { ttsPlayLocal(g, q); return; }
     ttsSpeakChunk(g);
+  }
+
+  /* 本站自带引擎：整题一次合成，边播边把下一题先算好，听感上是连贯的 */
+  function ttsPlayLocal(g, q) {
+    if (!window.TTSLocal) { ttsSpeakChunk(g); return; }
+    var rate = Math.max(0.25, Math.min(8, Number(TTS.opt.rate) || 1));
+    /* 先排当前题，再把后两题塞进队尾：FIFO 保证下一题先合成出来 */
+    var pr = TTSLocal.speak(ttsText(q), { rate: rate });
+    /* 只预排下一题：合成比播放慢，排太多只会让当前这句等更久 */
+    var nx = TTS.items[TTS.i + 1];
+    if (nx && !vpPackOf(nx)) TTSLocal.prefetch(ttsText(nx), rate);
+    pr.then(function () {
+      if (g !== TTS.gen || !TTS.on) return;
+      var rep = Number(TTS.opt.repeat) || 1;
+      if (rep > 1 && TTS.rep < rep - 1) { TTS.rep++; ttsPlayLocal(g, q); return; }
+      TTS.rep = 0;
+      ttsAfterRead(g);
+    }).catch(function (e) {
+      if (g !== TTS.gen || !TTS.on) return;
+      if (e && e.interrupted) return;
+      /* 本站引擎这一句失败：退回系统语音接着念，不把播报卡死 */
+      flashNav("这一句本站合成失败，先用系统语音接上");
+      ttsSpeakChunk(g);
+    });
   }
 
   /* 一道题落在块包的哪一块，在题单里的首尾下标是多少 */
@@ -3955,10 +4002,27 @@
 
   function ttsToggle() {
     if (!TTS.items.length) { flashNav("没有可播的题"); return; }
-    if (!TTS.on) { ttsSpeakCurrent(); return; }
+    if (!TTS.on) {
+      /* 本站引擎还没装好：先把模型装进来，装好自动开口 */
+      if (isLocalVoice() && window.TTSLocal && !TTSLocal.ready()) {
+        flashNav("正在装本站语音引擎，装好就开口念");
+        ttsLocalBoot();
+        TTSLocal.boot().then(function () {
+          if (!TTS.on && TTS.items.length) ttsSpeakCurrent();
+        }).catch(function () {
+          flashNav("本站引擎没装起来，改用系统语音");
+          TTS.opt.voiceURI = "";
+          ttsSpeakCurrent();
+        });
+        return;
+      }
+      ttsSpeakCurrent();
+      return;
+    }
     if (TTS.paused) {
       TTS.paused = false;
       try { speechSynthesis.resume(); } catch (e) { }
+      if (window.TTSLocal) { try { TTSLocal.resume(); } catch (e) { } }
       if (VP.audio && VP.audio.src) {
         try { var pp = VP.audio.play(); if (pp && pp.catch) pp.catch(function () { }); } catch (e) { }
       }
@@ -3968,6 +4032,7 @@
       TTS.paused = true;
       if (TTS.timer) { clearTimeout(TTS.timer); TTS.timer = null; TTS.pendingNext = true; }
       try { speechSynthesis.pause(); } catch (e) { }
+      if (window.TTSLocal) { try { TTSLocal.pause(); } catch (e) { } }
       if (VP.audio && !VP.audio.paused) { try { VP.audio.pause(); } catch (e) { } }
       renderTts();
     }
@@ -3978,6 +4043,7 @@
     TTS.blk = null;
     if (TTS.timer) { clearTimeout(TTS.timer); TTS.timer = null; }
     try { speechSynthesis.cancel(); } catch (e) { }
+    if (window.TTSLocal) { try { TTSLocal.stop(); } catch (e) { } }
     vpStop();
     renderTts();
   }
@@ -4039,28 +4105,44 @@
         ttsSave();
       });
     });
-    /* 语速滑杆：0.5–2.0 连续可调，拖动即生效 */
+    /* 语速滑杆：0.5–6.0 连续可调，拖动即生效；旁边数字框能直接填到 8 倍 */
     var rt = document.getElementById("ttsRate");
+    var rn = document.getElementById("ttsRateNum");
+    var setRate = function (v, from) {
+      var x = Math.max(0.25, Math.min(8, Number(v) || 1));
+      TTS.opt.rate = x;
+      ttsRateLabel(x);
+      if (rt && from !== "range") rt.value = String(Math.min(8, Math.max(0.5, x)));
+      if (rn && from !== "num") rn.value = String(x);
+      if (VP.audio) {
+        try { VP.audio.playbackRate = Math.max(0.5, Math.min(4, x)); } catch (e) { }
+      }
+      ttsSave();
+    };
     if (rt) {
-      rt.value = String(TTS.opt.rate || 1);
+      rt.value = String(Math.min(8, Math.max(0.5, TTS.opt.rate || 1)));
       ttsRateLabel(rt.value);
-      var applyRate = function () {
-        TTS.opt.rate = Math.max(0.5, Math.min(6, Number(rt.value) || 1));
-        ttsRateLabel(TTS.opt.rate);
-        if (VP.audio) {
-          try { VP.audio.playbackRate = Math.max(0.5, Math.min(4, TTS.opt.rate)); } catch (e) { }
-        }
-        ttsSave();
-      };
-      rt.addEventListener("input", applyRate);
+      rt.addEventListener("input", function () { setRate(rt.value, "range"); });
       /* 松手才重读：拖动的每一格都重读会吵，松手时从当前题重新念 */
       rt.addEventListener("change", function () {
-        applyRate();
+        setRate(rt.value, "range");
         if (TTS.on && !TTS.paused) {
-          var q = TTS.items[TTS.i];
-          if (q && !vpPackOf(q)) { ttsSpeakCurrent(); }
+          var q0 = TTS.items[TTS.i];
+          if (q0 && !vpPackOf(q0)) { ttsSpeakCurrent(); }
         }
       });
+    }
+    if (rn) {
+      rn.value = String(TTS.opt.rate || 1);
+      var commitNum = function () {
+        setRate(rn.value, "num");
+        if (TTS.on && !TTS.paused) {
+          var q1 = TTS.items[TTS.i];
+          if (q1 && !vpPackOf(q1)) { ttsSpeakCurrent(); }
+        }
+      };
+      rn.addEventListener("change", commitNum);
+      rn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); commitNum(); } });
     }
     var gp = document.getElementById("ttsGap");
     if (gp) gp.addEventListener("change", function () { TTS.opt.gap = Number(gp.value) || 0; ttsSave(); });
@@ -4084,9 +4166,11 @@
         vpEnsure(sk);
         TTS.opt.scope = "set:" + sk;
       }
+      if (vc.value === LOCAL_VOICE) ttsLocalBoot();
       TTS.voice = TTS.voices.filter(function (v) { return v.voiceURI === vc.value; })[0] || TTS.voice;
       ttsSave();
       ttsStop();
+      ttsRateLabel(TTS.opt.rate);
       TTS.items = ttsScopeItems(TTS.opt.scope);
       TTS.i = 0;
       ttsFillScopes();

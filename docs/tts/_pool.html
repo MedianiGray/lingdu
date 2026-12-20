@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>站点自带合成 · 并发池试验</title>
+<style>body{font:14px/1.6 system-ui,sans-serif;padding:20px;max-width:820px}
+#log{background:#f7f7f7;border:1px solid #ddd;padding:10px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:12px;max-height:400px;overflow:auto}
+button{padding:6px 14px;font:inherit;margin-right:8px}</style></head>
+<body>
+<h3>站点自带合成 · 两线程池</h3>
+<p><button id="boot">装引擎</button><button id="one">念一句</button><button id="three">连念三句（测并发）</button></p>
+<div id="log"></div>
+<script src="tts-local.js"></script>
+<script>
+var L = function (s) { var e = document.getElementById('log'); e.textContent += s + '\n'; e.scrollTop = 1e9; };
+var TXT = [
+  '第一题，单选题。在 OSPF 中，用来描述接口开销的默认参考带宽是多少？正确答案是，一百兆比特每秒。',
+  '第二题，多选题。下列哪些属于生成树协议的端口状态？正确答案是，阻塞、监听、学习、转发。',
+  '第三题，判断题。VRP 中 undo 命令用来删除配置。正确答案是，正确。'
+];
+document.getElementById('boot').onclick = function () {
+  var t0 = performance.now();
+  TTSLocal.boot(function (f) {
+    var pct = Math.round(f * 100);
+    if (pct % 20 < 3) L('模型下载 ' + pct + '%');
+  }).then(function () {
+    L('引擎就绪 ' + ((performance.now() - t0) / 1000).toFixed(1) + 's  ' + JSON.stringify(TTSLocal.state()));
+  }).catch(function (e) { L('FAIL ' + e.message); });
+};
+document.getElementById('one').onclick = function () {
+  var t0 = performance.now();
+  TTSLocal.speak(TXT[0], 1).then(function () {
+    L('一句完成 ' + ((performance.now() - t0) / 1000).toFixed(2) + 's');
+  }).catch(function (e) { L('FAIL ' + (e.message || e)); });
+};
+document.getElementById('three').onclick = function () {
+  var t0 = performance.now(), n = 0;
+  TXT.forEach(function (t, i) {
+    var s = performance.now();
+    TTSLocal.synth(t, 1).then(function () {
+      n++;
+      L('第' + (i + 1) + '句合成完 ' + ((performance.now() - s) / 1000).toFixed(2) + 's');
+      if (n === TXT.length) L('三句总计 ' + ((performance.now() - t0) / 1000).toFixed(2) + 's');
+    }).catch(function (e) { L('FAIL ' + (e.message || e)); });
+  });
+};
+</script></body></html>
