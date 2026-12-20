@@ -4888,8 +4888,8 @@ window.__BOOT_PLATFORM = function (ctx) {
     /* 100 题大概多久：本站引擎与系统语音都按“每题基准秒数 ÷ 倍速”估，ans 档实测 2.2× 约 2.5 秒/题 */
     var perQ = TTS.opt.body === "ans" ? 5.5 : (TTS.opt.body === "q" ? 6.5 : (TTS.opt.body === "qa" ? 9 : 11));
     var secQ = Math.max(1.1, perQ / x);
-    var m = secQ * 1.0;
-    var s = (Math.round(m * 100) / 10) + " 分钟";
+    var totalSec = secQ * 100;
+    var s = totalSec < 60 ? Math.round(totalSec) + " 秒" : (Math.round(totalSec / 6) / 10) + " 分钟";
     var ready = !!(window.TTSLocal && TTSLocal.ready && TTSLocal.ready());
     var tail = isLocalVoice()
       ? (ready ? "　本站合成边念边算下一题，实测每道约 " + (Math.round(secQ * 10) / 10) + " 秒"
