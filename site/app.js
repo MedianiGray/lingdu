@@ -3958,10 +3958,14 @@
       var pick = list.filter(function (v) { return v.voiceURI === TTS.opt.voiceURI; })[0];
       TTS.voice = pick || list[0] || null;
     }
-    /* 只在以前装过（缓存里有模型）的时候偷偷预热；第一次不许进面板就吃 60MB，等点了开始播报再装 */
+    /* 只有缓存里模型分片已经齐了（上次真装完过）才偷偷预热；半截缓存或没装都不许进面板就下载 */
     if (isLocalVoice() && window.TTSLocal) {
       try {
-        if (window.caches && caches.has) caches.has("ld-tts-v2").then(function (has) { if (has) ttsLocalBoot(); });
+        if (window.caches && caches.open) {
+          caches.open("ld-tts-v2").then(function (c) { return c.keys(); }).then(function (ks) {
+            if (ks && ks.length >= 6) ttsLocalBoot();
+          }).catch(function () { });
+        }
       } catch (e) { }
     }
     ttsPackUI();
@@ -4060,6 +4064,8 @@
   /* 本站自带引擎：整题一次合成，边播边把下一题先算好，听感上是连贯的 */
   function ttsPlayLocal(g, q) {
     if (!window.TTSLocal) { ttsSpeakChunk(g); return; }
+    /* 引擎还没装好就先降级用系统语音，不让人盯着“正在装”干等 */
+    if (!TTSLocal.ready()) { TTS.wantLocal = true; ttsLocalBoot(); ttsSpeakChunk(g); return; }
     var rate = Math.max(0.25, Math.min(8, Number(TTS.opt.rate) || 1));
     /* 先排当前题，再把后两题塞进队尾：FIFO 保证下一题先合成出来 */
     var pr = TTSLocal.speak(ttsText(q), { rate: rate });
@@ -4164,6 +4170,15 @@
     u.rate = TTS.opt.rate;
     u.pitch = 1;
     if (TTS.voice) u.voice = TTS.voice;
+    else if (window.speechSynthesis) {
+      /* 没挑过系统音色（比如本站引擎还在装、临时降级）时，自己找一个中文声，别用默认英文声念中文 */
+      var vs = speechSynthesis.getVoices() || [], zh = null;
+      for (var i = 0; i < vs.length; i++) {
+        var nm = (vs[i].name || "") + " " + (vs[i].lang || "");
+        if (/zh[-_]?(CN|Hans)|Chinese|中文|普通话/i.test(nm)) { zh = vs[i]; if (/Xiaoxiao|Huihui|Yaoyao|Kangkang|女|female|Natural/i.test(vs[i].name || "")) break; }
+      }
+      if (zh) u.voice = zh;
+    }
     u.onend = function () { ttsSpeakChunk(g); };
     u.onerror = function () { ttsSpeakChunk(g); };
     try { speechSynthesis.speak(u); } catch (e) { ttsStop(); }
@@ -4195,17 +4210,12 @@
   function ttsToggle() {
     if (!TTS.items.length) { flashNav("没有可播的题"); return; }
     if (!TTS.on) {
-      /* 本站引擎还没装好：先把模型装进来，装好自动开口 */
+      /* 本站引擎第一次要下 60MB，别让人干等：先用系统语音开口，引擎在后台装，装好下一题自动换成本站音色 */
       if (isLocalVoice() && window.TTSLocal && !TTSLocal.ready()) {
-        flashNav("正在装本站语音引擎，装好就开口念");
+        TTS.wantLocal = true;
+        flashNav("本站引擎在后台装（约 60MB，装一次以后秒开），先用系统语音念");
         ttsLocalBoot();
-        TTSLocal.boot().then(function () {
-          if (!TTS.on && TTS.items.length) ttsSpeakCurrent();
-        }).catch(function () {
-          flashNav("本站引擎没装起来，改用系统语音");
-          TTS.opt.voiceURI = "";
-          ttsSpeakCurrent();
-        });
+        ttsSpeakCurrent();
         return;
       }
       ttsSpeakCurrent();
