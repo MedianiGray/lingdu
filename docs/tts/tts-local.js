@@ -8,6 +8,8 @@
   var SCRIPT = (document.currentScript && document.currentScript.src) || (location.href);
   var BASE = new URL('.', SCRIPT).href;
   var ORT = BASE + 'ort/';
+  /* worker 脚本带上主脚本的版本号，避免浏览器用缓存的旧引擎代码 */
+  var QS = SCRIPT.indexOf('?') >= 0 ? SCRIPT.slice(SCRIPT.indexOf('?')) : '';
 
   var S = {
     pool: [], size: 0, ready: 0, model: 'medium', err: '',
@@ -16,7 +18,7 @@
   };
 
   function makeWorker() {
-    var w = new Worker(BASE + 'engine-worker.js');
+    var w = new Worker(BASE + 'engine-worker.js' + QS);
     var slot = { w: w, busy: false, ready: false, id: S.pool.length };
     w.onmessage = function (e) {
       var m = e.data || {};
