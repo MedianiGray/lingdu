@@ -133,7 +133,10 @@
   function plan(rate) {
     var r = Math.max(0.25, Math.min(8, Number(rate) || 1));
     if (r < 1) return { ls: 1 / r, play: 1 };
-    return { ls: 1, play: Math.min(4, r) };
+    /* 4× 以内全靠播放端变速；再快就让合成端一起压缩时长，
+       这样 5–8× 也是真快，且音频短一半、CPU 更省，不会卡在合成上 */
+    if (r <= 4) return { ls: 1, play: r };
+    return { ls: 4 / r, play: 4 };
   }
 
   function synth(text, rate) {

@@ -4885,14 +4885,19 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (el) el.textContent = x.toFixed(2) + "×";
     var eta = document.getElementById("ttsRateEta");
     if (!eta) return;
-    /* 100 题大概多久：本站引擎与系统语音都按“每题基准秒数 ÷ 倍速”估，ans 档实测 2.2× 约 2.5 秒/题 */
-    var perQ = TTS.opt.body === "ans" ? 5.5 : (TTS.opt.body === "q" ? 6.5 : (TTS.opt.body === "qa" ? 9 : 11));
-    var secQ = Math.max(1.1, perQ / x);
+    /* 100 题大概多久：拿当前范围前 40 题的真实字数估——本站引擎按 1× 约 3.6 字/秒念，再除以倍速 */
+    var chars = 0, n = 0;
+    for (var i = 0; i < TTS.items.length && n < 40; i++) {
+      var tx = ttsText(TTS.items[i]);
+      if (tx) { chars += tx.length; n++; }
+    }
+    var perQ = n ? chars / n / 3.6 : (TTS.opt.body === "ans" ? 16 : 26);
+    var secQ = Math.max(0.6, perQ / x);
     var totalSec = secQ * 100;
     var s = totalSec < 60 ? Math.round(totalSec) + " 秒" : (Math.round(totalSec / 6) / 10) + " 分钟";
     var ready = !!(window.TTSLocal && TTSLocal.ready && TTSLocal.ready());
     var tail = isLocalVoice()
-      ? (ready ? "　本站合成边念边算下一题，实测每道约 " + (Math.round(secQ * 10) / 10) + " 秒"
+      ? (ready ? "　按本范围题面字数估，每道约 " + (Math.round(secQ * 10) / 10) + " 秒"
         : "　本站引擎首次要装约 90MB（国内直连，一两分钟），点开始播报时装，装一次以后秒开")
       : "　系统语音档";
     eta.textContent = "这个速度念 100 题约 " + s +
@@ -5256,21 +5261,21 @@ window.__BOOT_PLATFORM = function (ctx) {
     }
     var gp = document.getElementById("ttsGap");
     if (gp) gp.addEventListener("change", function () { TTS.opt.gap = Number(gp.value) || 0; ttsSave(); });
-    /* 极速背题：只念题干和正确选项，2.2 倍、题间不停，一键把三个开关一起拨到位 */
+    /* 极速背题：只念题干和正确选项，5 倍速、题间不停，一键把几个开关一起拨到位（嫌快就把倍率往下拉） */
     var tb = document.getElementById("ttsTurbo");
     if (tb) tb.addEventListener("click", function () {
       TTS.opt.body = "ans";
-      TTS.opt.rate = 2.2;
+      TTS.opt.rate = 5;
       TTS.opt.gap = 0;
       TTS.opt.repeat = 1;
       ov.querySelectorAll("[data-tts-body]").forEach(function (x) {
         x.classList.toggle("on", x.getAttribute("data-tts-body") === "ans");
       });
-      if (rt) rt.value = "2.2";
-      if (rn) rn.value = "2.2";
+      if (rt) rt.value = "5";
+      if (rn) rn.value = "5";
       if (gp) gp.value = "0";
       if (rp) rp.value = "1";
-      setRate(2.2);
+      setRate(5);
       tb.classList.add("on");
       setTimeout(function () { tb.classList.remove("on"); }, 600);
       if (TTS.on && !TTS.paused) {
