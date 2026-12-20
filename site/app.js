@@ -1123,6 +1123,8 @@
         banks: ["basesw"], tracks: ["general"]},
     D: {name: "第四例 · 网络赛道", sub: "数通 DCN · 安全方向",
         banks: ["netbank"], tracks: ["net", "general"]},
+    F: {name: "第五例 · 入党积极分子", sub: "党章党规 · 党史 · 指导思想 · 纪律与作风",
+        banks: ["rcd"], tracks: ["general"]},
   };
 
   /* 上传套：每一次上传的习题集单列一套、单列一库，可单独搜、单独练。
@@ -1339,7 +1341,7 @@
     }
   }
 
-  var CASE_ORDER = {A: 1, B: 2, C: 3, D: 4, E: 5};
+  var CASE_ORDER = {A: 1, B: 2, C: 3, D: 4, E: 5, F: 6};
   function renderCaseEntries() {
     var el = document.getElementById("caseEntries");
     if (!el) return;
@@ -2370,7 +2372,7 @@
     var picks = draft || (rec ? rec.p : []);
     if (isFill(q)) {
       opts.innerHTML = '<div class="fillbox">' +
-        '<div class="fill-hint">填空题：先自己写，提交后对照参考答案判对错</div>' +
+        (q.tip ? "" : '<div class="fill-hint">填空题：先自己写，提交后对照参考答案判对错</div>') +
         '<input class="fillin" id="fillIn" type="text" autocomplete="off" ' +
         'placeholder="在这里写你的答案" value="' + esc(showRec && rec ? rec.txt || "" : "") + '"' +
         (showRec ? ' disabled' : '') + '>' +

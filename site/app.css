@@ -1892,6 +1892,9 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 .segbar .sb-stat b.mid{color:#B7791F}
 .segbar .sb-stat b.bad{color:#C0392B}
 .segbar.done{border-color:#0E7A4F55;background:#0E7A4F0d}
+/* display:flex 会盖掉 [hidden] 的 UA 样式；不写这两条，没开段时段条会赖在顶上 */
+.segbar[hidden]{display:none}
+.stage-title .dash[hidden]{display:none}
 
 /* 分段面板 */
 .ovcard.segc{max-width:660px}
