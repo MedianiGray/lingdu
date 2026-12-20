@@ -4672,6 +4672,13 @@ window.__BOOT_PLATFORM = function (ctx) {
   function ttsRateLabel(v) {
     var el = document.getElementById("ttsRateVal");
     if (el) el.textContent = (Number(v) || 1).toFixed(2) + "×";
+    var eta = document.getElementById("ttsRateEta");
+    if (!eta) return;
+    /* 100 题大概多久：按现有四种念法在 1× 下的实测基数折算 */
+    var base = TTS.opt.body === "ans" ? 6 : (TTS.opt.body === "q" ? 8 : (TTS.opt.body === "qa" ? 11 : 14));
+    var m = base / (Number(v) || 1);
+    var s = m < 1 ? Math.max(10, Math.round(m * 60)) + " 秒" : (Math.round(m * 10) / 10) + " 分钟";
+    eta.textContent = "这个速度念 100 题约 " + s + (TTS.opt.body === "ans" ? "（只念题干和正确选项）" : "");
   }
 
   function renderTts() {
@@ -4927,7 +4934,7 @@ window.__BOOT_PLATFORM = function (ctx) {
         }
         TTS.opt.body = b.getAttribute("data-tts-body");
         ov.querySelectorAll("[data-tts-body]").forEach(function (x) { x.classList.toggle("on", x === b); });
-        ttsSave(); renderTts();
+        ttsSave(); ttsRateLabel(TTS.opt.rate); renderTts();
       });
     });
     Array.prototype.forEach.call(ov.querySelectorAll("[data-tts-rate]"), function (b) {
