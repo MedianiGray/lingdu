@@ -28,7 +28,11 @@ async function fetchModel(u) {
   var ab = null, total = 0;
   var seg = 8 * 1024 * 1024;
   try {
-    var probe = await fetch(u, { headers: { Range: 'bytes=0-' + (seg - 1) } });
+    /* Range 要预检，有的 CDN 不放行；8 秒拿不到就退回整包下载 */
+    var ac = new AbortController();
+    var tm = setTimeout(function () { ac.abort(); }, 8000);
+    var probe = await fetch(u, { headers: { Range: 'bytes=0-' + (seg - 1) }, signal: ac.signal });
+    clearTimeout(tm);
     var cr = probe.headers.get('content-range') || '';
     var m = cr.match(/\/(\d+)/);
     if (probe.status === 206 && m) total = +m[1];
@@ -36,7 +40,9 @@ async function fetchModel(u) {
       ab = await probe.arrayBuffer();
       total = 0;
     }
-  } catch (e) { }
+  } catch (e) {
+    total = 0;
+  }
 
   if (!ab && total > seg) {
     var n = Math.ceil(total / seg);
