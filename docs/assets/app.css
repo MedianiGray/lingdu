@@ -1,4 +1,4 @@
-  :root{
+﻿  :root{
     --bg:#F7F7F4; --card:#FFFFFF; --ink:#15191C; --sub:#5C645E; --mute:#8A928B;
     --line:#E2E5DF; --line-2:#EDEFEA; --brand:#0E5A46; --brand-soft:#ECF3EF;
     --g:#0E5A46; --y:#A9761F; --r:#A33B2E;
@@ -1865,3 +1865,75 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 .tts-turbo{margin-top:8px;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,214,102,.55);background:linear-gradient(180deg,rgba(255,214,102,.2),rgba(255,214,102,.05));color:#f6d98a;font-size:13px;cursor:pointer;white-space:nowrap}
 .tts-turbo:hover{border-color:rgba(255,214,102,.9);color:#ffe9ae}
 .tts-turbo.on{background:rgba(255,214,102,.35);color:#1b1b1b}
+
+/* ===== 简洁成绩条 + 分段刷题（2026-12-20） =====
+   顶栏只摆三个数字：对 / 错 / 正确率，等宽数字、绿红分明，扫一眼就有数。 */
+.stage-title .dash{display:inline-flex;align-items:center;gap:3px;margin-left:10px;
+  padding:2px 9px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line,#dcdcdc);
+  font-variant-numeric:tabular-nums;font-size:12px;line-height:1.5;white-space:nowrap}
+.stage-title .dash em{font-style:normal;font-weight:700;font-size:13px;color:#0E7A4F}
+.stage-title .dash em#dBad{color:#C0392B}
+.stage-title .dash i{font-style:normal;opacity:.55;font-size:11px;margin-right:4px}
+.stage-title .dash b{font-size:13px;font-weight:800;margin-left:2px;color:#333}
+.stage-title .dash b.great{color:#0E7A4F}
+.stage-title .dash b.mid{color:#B7791F}
+.stage-title .dash b.bad{color:#C0392B}
+
+/* 段进度细条：做题时贴在题型条下面，说清这一段打到哪了 */
+.segbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 0;padding:6px 12px;
+  border-radius:10px;border:1px solid var(--line,#dcdcdc);background:var(--card,#fff);font-size:12.5px}
+.segbar b{font-weight:700}
+.segbar .sb-rng{opacity:.6;font-size:11.5px}
+.segbar .sb-stat{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.segbar .sb-stat em{font-style:normal;font-weight:700;color:#0E7A4F}
+.segbar .sb-stat em#sbBad{color:#C0392B}
+.segbar .sb-stat b{font-size:13.5px;margin-left:4px}
+.segbar .sb-stat b.great{color:#0E7A4F}
+.segbar .sb-stat b.mid{color:#B7791F}
+.segbar .sb-stat b.bad{color:#C0392B}
+.segbar.done{border-color:#0E7A4F55;background:#0E7A4F0d}
+
+/* 分段面板 */
+.ovcard.segc{max-width:660px}
+.seg-ctl{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 6px}
+.seg-ctl .seg-lab{font-size:12.5px;opacity:.7}
+.segw{display:inline-flex;gap:5px}
+.segw .chip{padding:3px 10px;font-size:12.5px}
+#segN{width:64px;padding:4px 7px;border-radius:8px;border:1px solid var(--line,#dcdcdc);
+  background:var(--card,#fff);font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
+.seg-shuf{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;opacity:.8;cursor:pointer}
+.seg-sum{margin:6px 0 10px;font-size:12.5px;opacity:.75;font-variant-numeric:tabular-nums}
+.seg-sum b{font-weight:700;opacity:1}
+.seg-list{display:flex;flex-direction:column;gap:5px;max-height:min(52vh,440px);overflow:auto;padding-right:2px}
+.seg-empty{padding:16px;text-align:center;opacity:.6;font-size:13px}
+.seg-row{display:grid;grid-template-columns:34px 64px 52px 1fr auto auto;align-items:center;gap:8px;
+  padding:7px 9px;border-radius:9px;border:1px solid var(--line,#e3e3e3);background:var(--card,#fff);
+  font-size:12.5px;font-variant-numeric:tabular-nums}
+.seg-row.has-wrong{border-left:3px solid #C0392B}
+.seg-row .sr-i{opacity:.45;font-weight:700;font-size:11.5px}
+.seg-row .sr-rng{opacity:.7;font-size:11.5px}
+.seg-row .sr-rate{font-weight:800;font-size:13px}
+.seg-row .sr-rate.none{opacity:.45;font-weight:600;font-size:11.5px}
+.seg-row .sr-rate.great{color:#0E7A4F}
+.seg-row .sr-rate.mid{color:#B7791F}
+.seg-row .sr-rate.bad{color:#C0392B}
+.seg-row .sr-sub{opacity:.7;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg-row .sr-w{font-size:11.5px;color:#C0392B;white-space:nowrap}
+.seg-row .sr-go{padding:3px 11px;font-size:12.5px;white-space:nowrap}
+.modes .chip.seg-open{border-style:dashed}
+/* 收起顶栏（hd-min）那一行里，成绩排最前：库名可以裁，对错和正确率不能被裁 */
+#stage.hd-min .stage-title{display:flex;flex:0 0 auto;align-items:baseline;gap:6px;white-space:nowrap;overflow:visible}
+#stage.hd-min .stage-title b,
+#stage.hd-min .stage-title .mono,
+#stage.hd-min #hdNow{display:none}
+#stage.hd-min .stage-title .dash{order:-1;flex:none;margin-left:0;padding:0 6px;font-size:10.5px;gap:2px}
+#stage.hd-min .stage-title .dash em,
+#stage.hd-min .stage-title .dash b{font-size:11px}
+#stage.hd-min .stage-title .dash i{font-size:10px;margin-right:2px}
+@media (max-width:680px){
+  .seg-row{grid-template-columns:24px 1fr 44px auto}
+  .seg-row .sr-sub,.seg-row .sr-w{display:none}
+  .stage-title .dash{margin-left:6px;padding:1px 7px;font-size:11px}
+  .stage-title .dash em,.stage-title .dash b{font-size:12px}
+  .seg-ctl{gap:6px}
+}

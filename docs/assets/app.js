@@ -906,7 +906,7 @@ window.__BOOT_PLATFORM = function (ctx) {
   renderUplNote();
   window.__LD_PLAT_REFRESH = function () { renderPlat(); };
 };
-(function () {
+﻿(function () {
   "use strict";
 
   var DATA = { questions: [], banks: {}, count: 0 };
@@ -1087,7 +1087,7 @@ window.__BOOT_PLATFORM = function (ctx) {
   var store = load();
   if (store._pruned) { delete store._pruned; persist(); }
   function load() {
-    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {}, log: {}, hist: [], histUndo: null, tries: {} };
+    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {}, log: {}, hist: [], histUndo: null, tries: {}, seg: {} };
     try {
       var raw = JSON.parse(localStorage.getItem(LS) || "{}");
       if (raw && typeof raw === "object") {
@@ -1102,6 +1102,7 @@ window.__BOOT_PLATFORM = function (ctx) {
         base.hist = raw.hist || [];
         base.histUndo = raw.histUndo || null;
         base.tries = raw.tries || {};
+        base.seg = raw.seg || {};
         /* 老数据里「点进入就落一条」的空场次（done:0 且没结束）会占满 80 条上限，
            真实练习记录被挤掉。载入时只留最近一条空场次，其余丢掉——它们没有作答内容。 */
         var keepEmpty = false, before = base.hist.length;
@@ -2735,6 +2736,14 @@ window.__BOOT_PLATFORM = function (ctx) {
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
 
+  /* 库/例/全部题库 的显示名，标题、分段面板、听题面板都用它 */
+  function bankTitle(bank) {
+    if (!bank || bank === "all") return "全部题库";
+    if (bank.indexOf("case:") === 0) return ((CASES[bank.slice(5)] || {}).name || "题库");
+    var b = bankList().filter(function (x) { return x.key === bank; })[0];
+    return (b && b.name) || "题库";
+  }
+
   function openDrill(bank, mode, items, title, type) {
     /* 题目按库取：这一库还没到手就先去取，取完再开；已到手则直接开，零等待 */
     withBanks(bank, (bank === "all" ? "全部题库" : "这一库的题"), function () {
@@ -2745,6 +2754,8 @@ window.__BOOT_PLATFORM = function (ctx) {
     var st = document.getElementById("stage");
     if (!st) return;
     S.bank = bank; S.mode = mode; S.i = 0; S.ghosted = false; S.recite = false; S.qa = false; S.selfJudge = null;
+    /* 不是从分段面板进的，就别让段进度条赖在顶上 */
+    if (mode !== "seg" && mode !== "segwrong") S.seg = null;
     /* 每进一次练习换一次乱序种子：随机档每次进来都是新顺序 */
     S.salt = (S.salt || 1) + 1; S.optPerm = {};
     S.type = (type && TYPE[type]) ? type : "all"; markTypes(); clearNextTimer();
@@ -2756,10 +2767,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     renderTypeBar();
     /* 例里的库名是 "case:A"，bankList 里查不到，得回 CASES 取，
        否则点一次「随机」标题就从「第一例 · HCIA-AI」变成「题库」 */
-    var baseTtl = bank === "all" ? "全部题库"
-      : (bank.indexOf("case:") === 0
-        ? ((CASES[bank.slice(5)] || {}).name || "题库")
-        : ((bankList().filter(function (b) { return b.key === bank; })[0] || {}).name || "题库"));
+    var baseTtl = bankTitle(bank);
     var ttl = (title || baseTtl) +
       (S.type === "all" ? "" : " · " + TYPE[S.type] + "专练");
     document.getElementById("stageBank").textContent = ttl;
@@ -2770,6 +2778,8 @@ window.__BOOT_PLATFORM = function (ctx) {
     var hr = histRec();
     if (hr) { hr.t1 = Date.now(); }
     S.histId = null;
+    S.seg = null;
+    var sb = document.getElementById("segBar"); if (sb) sb.hidden = true;
     document.getElementById("stage").hidden = true;
     var bb = document.getElementById("bankBar"); if (bb) { bb.hidden = true; bb.innerHTML = ""; }
     var tb = document.getElementById("typeBar"); if (tb) { tb.hidden = true; tb.innerHTML = ""; }
@@ -2778,6 +2788,256 @@ window.__BOOT_PLATFORM = function (ctx) {
     persist();
     renderPlan();
     renderHomeDash();
+  }
+
+  /* ===== 分段刷题 =====
+     一库题太多，整库刷既看不出进度也不好评分：按固定题数切成小段，
+     一段一段打，每段单独记「最近 12 轮成绩 + 这一段的错题」，磨到清零。
+     段 key = 库|每段题数|段序号，存在 store.seg 里跟着本机走。 */
+  var SEG = { bank: "", size: 20, shuf: false, items: [], chunks: [], bound: false };
+  var SEG_SIZE_KEY = "ld.seg.size", SEG_SHUF_KEY = "ld.seg.shuf";
+
+  function segStore() { if (!store.seg) store.seg = {}; return store.seg; }
+  function segKey(bank, size, idx) { return bank + "|" + size + "|" + idx; }
+  function segRec(key) { return segStore()[key] || null; }
+  function segLast(rec) {
+    var rs = (rec && rec.rounds) || [];
+    return rs.length ? rs[rs.length - 1] : null;
+  }
+  function segCut(items, size) {
+    var out = [];
+    for (var i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+    return out;
+  }
+  function segLoadSize() {
+    var n = 20;
+    try { n = parseInt(localStorage.getItem(SEG_SIZE_KEY) || "20", 10) || 20; } catch (e) {}
+    return Math.min(200, Math.max(1, n));
+  }
+  function segSaveSize(n) {
+    try { localStorage.setItem(SEG_SIZE_KEY, String(n)); } catch (e) {}
+  }
+  function segLoadShuf() {
+    try { return localStorage.getItem(SEG_SHUF_KEY) === "1"; } catch (e) { return false; }
+  }
+  function segSaveShuf(v) {
+    try { localStorage.setItem(SEG_SHUF_KEY, v ? "1" : "0"); } catch (e) {}
+  }
+
+  function openSeg() {
+    var bank = S.bank || "hcia";
+    withBanks(bank, "这一库的题", function () {
+      SEG.bank = bank;
+      /* 整库切段：不吃题型筛选，也不吃「只看错题」这类模式，否则段号会跟着筛选漂 */
+      SEG.items = buildItems(bank, "seq", true);
+      SEG.size = segLoadSize();
+      if (SEG.items.length && SEG.size > SEG.items.length) SEG.size = SEG.items.length;
+      var meta = document.getElementById("segMeta");
+      if (meta) {
+        meta.textContent = bankTitle(bank) + " 共 " + SEG.items.length +
+          " 题。切成小段一段一段反复刷，每段单独记成绩；错的题落进这一段自己的错题库。";
+      }
+      var inp = document.getElementById("segN");
+      if (inp) inp.value = String(SEG.size);
+      SEG.shuf = segLoadShuf();
+      var sh0 = document.getElementById("segShuf");
+      if (sh0) sh0.checked = SEG.shuf;
+      bindSegUI();
+      renderSeg();
+      var ov = document.getElementById("segOv");
+      if (ov) ov.hidden = false;
+    });
+  }
+
+  function bindSegUI() {
+    if (SEG.bound) return;
+    SEG.bound = true;
+    var sizes = document.getElementById("segSizes");
+    if (sizes) sizes.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-n]") : null;
+      if (!b) return;
+      SEG.size = parseInt(b.getAttribute("data-n"), 10) || 20;
+      var inp = document.getElementById("segN"); if (inp) inp.value = String(SEG.size);
+      segSaveSize(SEG.size); renderSeg();
+    });
+    var inp = document.getElementById("segN");
+    if (inp) {
+      var apply = function () {
+        var n = parseInt(inp.value, 10);
+        if (!n || n < 1) n = 20;
+        n = Math.min(200, n);
+        if (SEG.items.length) n = Math.min(n, SEG.items.length);
+        SEG.size = n; inp.value = String(n);
+        segSaveSize(n); renderSeg();
+      };
+      inp.addEventListener("change", apply);
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apply(); } });
+    }
+    var sh = document.getElementById("segShuf");
+    if (sh) sh.addEventListener("change", function () { SEG.shuf = !!sh.checked; segSaveShuf(SEG.shuf); });
+
+    var list = document.getElementById("segList");
+    if (list) list.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("[data-seg-go],[data-seg-wrong]") : null;
+      if (!t) return;
+      if (t.hasAttribute("data-seg-wrong")) startSeg(parseInt(t.getAttribute("data-seg-wrong"), 10), true);
+      else startSeg(parseInt(t.getAttribute("data-seg-go"), 10), false);
+    });
+
+    var bar = document.getElementById("segBar");
+    if (bar) bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-sb]") : null;
+      if (!b) return;
+      var a = b.getAttribute("data-sb"), sg = S.seg;
+      if (a === "list") { openSeg(); return; }
+      if (!sg) return;
+      if (a === "re") startSeg(sg.idx, !!sg.only);
+      else if (a === "wrong") startSeg(sg.idx, true);
+      else if (a === "next") startSeg(sg.idx + 1 < SEG.chunks.length ? sg.idx + 1 : 0, false);
+    });
+
+    var btn = document.getElementById("segBtn");
+    if (btn) btn.addEventListener("click", openSeg);
+  }
+
+  function renderSeg() {
+    var list = document.getElementById("segList"), sum = document.getElementById("segSum");
+    if (!list) return;
+    SEG.chunks = segCut(SEG.items, SEG.size);
+    var doneN = 0, totalQ = SEG.items.length, aggOk = 0, aggN = 0;
+    SEG.chunks.forEach(function (ch, i) {
+      var r = segRec(segKey(SEG.bank, SEG.size, i));
+      if (r && (r.rounds || []).length) {
+        doneN++;
+        var lt = segLast(r);
+        if (lt && lt.n) { aggOk += lt.ok; aggN += lt.n; }
+      }
+    });
+    if (sum) {
+      sum.innerHTML = '共 <b>' + totalQ + '</b> 题 · 每段 <b>' + SEG.size + '</b> 题 · 切成 <b>' +
+        SEG.chunks.length + '</b> 段 · 已刷 <b>' + doneN + '</b> / ' + SEG.chunks.length + ' 段' +
+        (aggN ? ' · 已刷段正确率 <b>' + Math.round(aggOk / aggN * 100) + '%</b>（' + aggOk + '/' + aggN + '）' : '');
+    }
+    if (!SEG.chunks.length) {
+      list.innerHTML = '<div class="seg-empty">这一库还没有题，先去别的库看看。</div>';
+      return;
+    }
+    list.innerHTML = SEG.chunks.map(function (ch, i) {
+      var key = segKey(SEG.bank, SEG.size, i);
+      var rec = segRec(key), last = segLast(rec);
+      var wrongN = ((rec && rec.wrong) || []).length;
+      var pct = last && last.n ? Math.round(last.ok / last.n * 100) : null;
+      var cls = pct === null ? "none" : (pct >= 90 ? "great" : (pct >= 70 ? "mid" : "bad"));
+      var from = i * SEG.size + 1, to = Math.min(totalQ, (i + 1) * SEG.size);
+      var sub = last
+        ? ("对 " + last.ok + " / " + last.n + " · " + ((rec.rounds || []).length) + " 轮" + (wrongN ? " · 错题 " + wrongN : " · 已清零"))
+        : (ch.length + " 题 · 还没刷");
+      return '<div class="seg-row' + (wrongN ? " has-wrong" : "") + '" data-seg-go="' + i + '">' +
+        '<span class="sr-i">' + (i + 1 < 10 ? "0" : "") + (i + 1) + '</span>' +
+        '<span class="sr-rng mono">' + from + "–" + to + '</span>' +
+        '<span class="sr-rate ' + cls + '">' + (pct === null ? "未刷" : pct + "%") + '</span>' +
+        '<span class="sr-sub">' + sub + '</span>' +
+        (wrongN ? '<button class="linkbtn sr-w" type="button" data-seg-wrong="' + i + '">只刷错题 ' + wrongN + '</button>' : '') +
+        '<button class="btn-line sr-go" type="button" data-seg-go="' + i + '">' + (pct === null ? "开刷" : "再刷") + '</button>' +
+        '</div>';
+    }).join("");
+  }
+
+  /* 进段：把这一段题的旧作答清掉，整段从头再来；本段成绩记在 store.seg，不动别的库 */
+  function startSeg(idx, onlyWrong) {
+    var ch = SEG.chunks[idx];
+    if (!ch || !ch.length) { flashNav("这一段没有题"); return; }
+    var key = segKey(SEG.bank, SEG.size, idx);
+    var rec = segRec(key);
+    var items = ch.slice();
+    if (onlyWrong) {
+      var ids = (rec && rec.wrong) || [];
+      items = ch.filter(function (q) { return ids.indexOf(q.id) > -1; });
+      if (!items.length) { flashNav("这一段已经没有错题了"); return; }
+    }
+    if (SEG.shuf) items = shuffleBy(items, key + ":" + (rec && (rec.rounds || []).length) + ":" + Date.now() % 9973);
+
+    var cleared = 0;
+    items.forEach(function (q) {
+      if (store.ans[q.id]) cleared++;
+      delete store.ans[q.id];
+      delete store.sched[q.id];
+      delete S.draft[q.id];
+      var wi = store.wrong.indexOf(q.id);
+      if (wi > -1) store.wrong.splice(wi, 1);
+      if (store.wrongAt) delete store.wrongAt[q.id];
+    });
+    persist();
+
+    S.seg = {
+      key: key, idx: idx, bank: SEG.bank, size: SEG.size, only: !!onlyWrong, closed: false,
+      ids: items.map(function (q) { return q.id; }), done: {}, ok: 0, bad: 0
+    };
+    var ttl = bankTitle(SEG.bank) + " · 第 " + (idx + 1) + "/" + SEG.chunks.length + " 段" + (onlyWrong ? " · 错题" : "");
+    openDrillNow(SEG.bank, onlyWrong ? "segwrong" : "seg", items, ttl, "all");
+    var ov = document.getElementById("segOv"); if (ov) ov.hidden = true;
+    renderSegBar();
+    flashNav("第 " + (idx + 1) + " 段 " + items.length + " 题" + (cleared ? "，已清掉旧作答重来" : "") + "，开始");
+  }
+
+  /* 段内每题判完一次就记一笔；一轮答满就结算 */
+  function segNote(q, ok) {
+    var sg = S.seg;
+    if (!sg || sg.closed) return;
+    if (sg.ids.indexOf(q.id) < 0) return;
+    if (sg.done[q.id] !== undefined) return;
+    sg.done[q.id] = ok ? 1 : 0;
+    if (ok) sg.ok++; else sg.bad++;
+    renderSegBar();
+    var got = 0;
+    for (var k in sg.done) { if (sg.done.hasOwnProperty(k)) got++; }
+    if (got < sg.ids.length) return;
+    /* 一轮答完 */
+    sg.closed = true;
+    var t = segStore();
+    var r = t[sg.key] || { rounds: [], wrong: [] };
+    if (!sg.only) {
+      var n = sg.ok + sg.bad;
+      r.rounds = (r.rounds || []).concat([{ at: Date.now(), n: n, ok: sg.ok }]).slice(-12);
+      r.wrong = sg.ids.filter(function (id) { return sg.done[id] === 0; });
+    } else {
+      var left = (r.wrong || []).filter(function (id) { return sg.done[id] !== 1; });
+      sg.ids.forEach(function (id) { if (sg.done[id] === 0 && left.indexOf(id) < 0) left.push(id); });
+      r.wrong = left;
+    }
+    r.at = Date.now();
+    t[sg.key] = r;
+    persist();
+    var pct = Math.round(sg.ok / Math.max(1, sg.ok + sg.bad) * 100);
+    flashNav("第 " + (sg.idx + 1) + " 段完成：对 " + sg.ok + " 错 " + sg.bad + " · 正确率 " + pct +
+      "%（" + (sg.only ? "错题还剩 " + (r.wrong || []).length + " 道" : "点「重刷本段」再来一轮") + "）");
+    renderSegBar();
+  }
+
+  function renderSegBar() {
+    var bar = document.getElementById("segBar");
+    if (!bar) return;
+    var sg = S.seg;
+    if (!sg) { bar.hidden = true; return; }
+    bar.hidden = false;
+    var nm = document.getElementById("sbName"), rg = document.getElementById("sbRange");
+    if (nm) nm.textContent = "第 " + (sg.idx + 1) + " 段" + (sg.only ? " · 错题" : "");
+    if (rg) rg.textContent = sg.ids.length + " 题";
+    var okEl = document.getElementById("sbOk"), badEl = document.getElementById("sbBad"), rateEl = document.getElementById("sbRate");
+    if (okEl) okEl.textContent = sg.ok;
+    if (badEl) badEl.textContent = sg.bad;
+    var n = sg.ok + sg.bad, pct = n ? Math.round(sg.ok / n * 100) : null;
+    if (rateEl) {
+      rateEl.textContent = pct === null ? "—" : pct + "%";
+      rateEl.className = pct === null ? "" : (pct >= 90 ? "great" : (pct >= 70 ? "mid" : "bad"));
+    }
+    var wb = document.getElementById("sbWrongBtn");
+    if (wb) {
+      var rec = segRec(sg.key), wn = ((rec && rec.wrong) || []).length;
+      wb.textContent = "只刷错题" + (wn ? " " + wn : "");
+      wb.hidden = !wn;
+    }
+    bar.classList.toggle("done", !!sg.closed);
   }
 
   function renderAll() { renderQ(); renderSheet(); renderProgress(); syncHdNow(); }
@@ -3543,6 +3803,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     logDay(rec);
     triesTouch(q, rec);
     histTouch(!!rec.ok);
+    if (S.seg) segNote(q, !!rec.ok);
     persist();
     renderQ(); renderSheet(); renderProgress(); renderPlan(); renderMyRec();
     queueNext(q.id, rec);
@@ -3712,6 +3973,18 @@ window.__BOOT_PLATFORM = function (ctx) {
     var okN = S.items.filter(function (q) { var r = store.ans[q.id]; return r && r.ok; }).length;
     document.getElementById("stageProg").textContent = (S.i + 1) + " / " + S.items.length + " · 已答 " + done + " · 对 " + okN;
     document.getElementById("sheetStat").textContent = done + "/" + S.items.length;
+    /* 顶栏那组小数字：只摆「对 / 错 / 正确率」，扫一眼就知道这轮什么水平 */
+    var bad = done - okN, pct = done ? Math.round(okN / done * 100) : null;
+    var eOk = document.getElementById("dOk"), eBad = document.getElementById("dBad"), eRate = document.getElementById("dRate");
+    if (eOk) eOk.textContent = okN;
+    if (eBad) eBad.textContent = bad;
+    if (eRate) {
+      eRate.textContent = pct === null ? "—" : pct + "%";
+      eRate.className = pct === null ? "" : (pct >= 90 ? "great" : (pct >= 70 ? "mid" : "bad"));
+    }
+    var strip = document.getElementById("dashStrip");
+    if (strip) strip.hidden = !S.items.length;
+    renderSegBar();
   }
 
   function flashNav(msg) {
@@ -6616,6 +6889,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     var title = document.getElementById("stageBank").textContent || "当前题库";
     if (tool === "paper") openPaper(paperScope(), paperTitle(), "card");
     else if (tool === "settings") openSettings();
+    else if (tool === "seg") { if (!S.bank) S.bank = "hcia"; openSeg(); }
     else if (tool === "mem") { if (!S.items.length) { flashNav("先进入一套题库"); return; } openMem(S.items, S.i, title); }
     else if (tool === "tts") openTts(S.items.length ? "cur" : "all");
     else if (tool === "recite") {
@@ -6781,6 +7055,8 @@ window.__BOOT_PLATFORM = function (ctx) {
   Array.prototype.forEach.call(document.querySelectorAll(".modes .chip"), function (c) {
     c.addEventListener("click", function () {
       var m = c.getAttribute("data-mode");
+      /* 「分段刷题」不是模式档，自己走面板，别当成筛题条件 */
+      if (!m) return;
       if (m === "all") {
         openDrill("all", "seq");
         S.mode = "all";

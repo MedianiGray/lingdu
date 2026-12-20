@@ -264,6 +264,7 @@
     <div class="tool-grid tool-grid3">
       <button class="tool" data-tool="settings"><b>显示设置</b></button>
       <button class="tool" data-tool="paper"><b>整卷总览</b></button>
+      <button class="tool" data-tool="seg"><b>分段刷题</b></button>
       <button class="tool" data-tool="mem"><b>背题模式</b></button>
       <button class="tool" data-tool="tts"><b>听题播报</b></button>
       <button class="tool" data-tool="recite"><b>速记扫读</b></button>
@@ -274,6 +275,27 @@
       <button class="tool" data-tool="export"><b>导出记录</b></button>
       <button class="tool" data-tool="reset"><b>清空记录</b></button>
     </div>
+  </div>
+</div>
+
+<div class="overlay" id="segOv" hidden>
+  <div class="ovcard segc">
+    <div class="ov-h"><h3>分段刷题</h3><button class="ov-x" data-close="segOv" aria-label="关闭">×</button></div>
+    <div class="cap" id="segMeta">把一库切成小段，一段一段反复刷，每段单独记正确率。</div>
+    <div class="seg-ctl">
+      <span class="seg-lab">每段</span>
+      <span class="segw" id="segSizes">
+        <button class="chip" type="button" data-n="10">10</button>
+        <button class="chip on" type="button" data-n="20">20</button>
+        <button class="chip" type="button" data-n="30">30</button>
+        <button class="chip" type="button" data-n="50">50</button>
+      </span>
+      <input id="segN" inputmode="numeric" maxlength="3" value="20" aria-label="每段题数">
+      <label class="seg-shuf"><input type="checkbox" id="segShuf"><span>段内打散</span></label>
+    </div>
+    <div class="seg-sum" id="segSum"></div>
+    <div class="seg-list" id="segList"></div>
+    <div class="ov-foot"><span class="cap">每段答完自动记一轮成绩（对几道、错几道、正确率）；错的题落进这一段自己的错题库，点「只刷错题」反复磨，磨到清零为止。</span></div>
   </div>
 </div>
 
@@ -538,7 +560,7 @@
 <div class="stage" id="stage" hidden>
   <div class="stage-hd">
     <button class="btn-line" id="closeStage">返回</button>
-    <div class="stage-title"><b id="stageBank">题库</b><span class="mono" id="stageProg">0 / 0</span><i id="hdNow"></i></div>
+    <div class="stage-title"><b id="stageBank">题库</b><span class="mono" id="stageProg">0 / 0</span><i id="hdNow"></i><span class="dash" id="dashStrip" title="本次范围的对错与正确率"><em id="dOk">0</em><i>对</i><em id="dBad">0</em><i>错</i><b id="dRate">—</b></span></div>
     <button class="btn-line" id="qaSheetBtn" aria-expanded="false">答题卡</button>
     <button class="btn-line" id="toolsBtn">工具</button>
     <button class="btn-line" id="hdFold" aria-expanded="true" title="收起顶栏，把屏幕让给题干">收起顶栏</button>
@@ -549,6 +571,7 @@
       <button class="chip" data-mode="due">到期复测</button>
       <button class="chip" data-mode="hard">细节易错 + 低频</button>
       <button class="chip" data-mode="all">全部题库</button>
+      <button class="chip seg-open" id="segBtn" type="button" title="把这一库切成小段，一段一段反复刷，每段单独看正确率">分段刷题</button>
     </div>
     <div class="case-tabs" id="caseTabs">
       <button class="ctab on" data-ctab="drill">做题</button>
@@ -558,6 +581,16 @@
   </div>
   <div class="bankbar" id="bankBar" hidden></div>
   <div class="bankbar typebar" id="typeBar" hidden></div>
+  <div class="segbar" id="segBar" hidden>
+    <b id="sbName">第 1 段</b>
+    <span class="sb-rng mono" id="sbRange"></span>
+    <span class="sb-stat"><em id="sbOk">0</em> 对 <em id="sbBad">0</em> 错 <b id="sbRate">—</b></span>
+    <span class="sp"></span>
+    <button class="linkbtn" type="button" data-sb="re">重刷本段</button>
+    <button class="linkbtn" type="button" data-sb="wrong" id="sbWrongBtn">只刷错题</button>
+    <button class="linkbtn" type="button" data-sb="next">下一段</button>
+    <button class="linkbtn" type="button" data-sb="list">段列表</button>
+  </div>
   <div class="stage-body" id="stageBody">
     <section class="casepanel" id="caseResPanel" hidden></section>
     <section class="casepanel" id="caseStatPanel" hidden></section>
