@@ -1911,8 +1911,8 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
   font-size:12.5px;font-variant-numeric:tabular-nums}
 .seg-row.has-wrong{border-left:3px solid #C0392B}
 .seg-row .sr-i{opacity:.45;font-weight:700;font-size:11.5px}
-.seg-row .sr-rng{opacity:.7;font-size:11.5px}
-.seg-row .sr-rate{font-weight:800;font-size:13px}
+.seg-row .sr-rng{opacity:.7;font-size:11.5px;white-space:nowrap}
+.seg-row .sr-rate{font-weight:800;font-size:13px;white-space:nowrap}
 .seg-row .sr-rate.none{opacity:.45;font-weight:600;font-size:11.5px}
 .seg-row .sr-rate.great{color:#0E7A4F}
 .seg-row .sr-rate.mid{color:#B7791F}
