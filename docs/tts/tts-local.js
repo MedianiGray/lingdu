@@ -1,4 +1,4 @@
-﻿/* 本站自带离线朗读引擎 · 主线程外壳
+/* 本站自带离线朗读引擎 · 主线程外壳
  * - 引擎在 tts/engine-worker.js 里跑（wasm + onnx），不装任何外部服务、不读取系统语音
  * - 两个 worker 并行合成，边播边算下一题，所以「听题」不会一句一等
  * - 语速：慢速靠合成拉长，快速靠播放端变调不变声（preservesPitch），最高 4×
@@ -7,9 +7,29 @@
 (function (g) {
   var SCRIPT = (document.currentScript && document.currentScript.src) || (location.href);
   var BASE = new URL('.', SCRIPT).href;
+  /* 大件（模型 63MB、音素库 18MB、ort wasm 10MB）放国内对象存储，GitHub Pages 只有 ~70KB/s。
+     脚本类（worker、ort.min.js）必须同源，仍走 BASE。本地调试直接用本地目录。 */
+  var ASSET = (function () {
+    try {
+      if (/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname)) return BASE;
+      return 'https://lingdu-tts.tos-cn-beijing.volces.com/';
+    } catch (e) { return BASE; }
+  })();
   var ORT = BASE + 'ort/';
   /* worker 脚本带上主脚本的版本号，避免浏览器用缓存的旧引擎代码 */
   var QS = SCRIPT.indexOf('?') >= 0 ? SCRIPT.slice(SCRIPT.indexOf('?')) : '';
+  /* 模型 63MB，GitHub Pages 在国内拉得很慢；线上时给几个 GitHub 加速镜像，让 worker 探针挑最快的 */
+  var MIRRORS = (function () {
+    try {
+      if (!/github\.io$/i.test(location.hostname)) return [];
+      var raw = 'https://raw.githubusercontent.com/MedianiGray/lingdu/main/docs/tts/';
+      return [
+        'https://ghfast.top/' + raw,
+        'https://gh-proxy.com/' + raw,
+        'https://ghproxy.net/' + raw
+      ];
+    } catch (e) { return []; }
+  })();
 
   var S = {
     pool: [], size: 0, ready: 0, model: 'medium', err: '',
@@ -61,7 +81,7 @@
       slot.busy = true;
       Q.splice(i, 1); i--;
       S.wait[job.id] = job;
-      slot.w.postMessage({ cmd: 'synth', id: job.id, text: job.text, ls: job.ls, model: S.model, base: BASE, ort: ORT });
+      slot.w.postMessage({ cmd: 'synth', id: job.id, text: job.text, ls: job.ls, model: S.model, base: BASE, ort: ORT, asset: ASSET, mirrors: MIRRORS });
     }
   }
 
@@ -75,7 +95,7 @@
       var to = setTimeout(function () { reject(new Error(S.err || '引擎加载超时')); }, 240000);
       /* 第一个 worker 先装（模型落进 Cache Storage），装好再逐个起，避免重复下载 */
       var first = makeWorker();
-      first.w.postMessage({ cmd: 'init', model: S.model, base: BASE, ort: ORT });
+      first.w.postMessage({ cmd: 'init', model: S.model, base: BASE, ort: ORT, asset: ASSET, mirrors: MIRRORS });
       var iv = setInterval(function () {
         if (S.err) { clearInterval(iv); clearTimeout(to); reject(new Error(S.err)); return; }
         if (!first.ready) return;
@@ -85,7 +105,7 @@
         var more = setInterval(function () {
           if (S.err || S.pool.length >= S.size) { clearInterval(more); return; }
           var nw = makeWorker();
-          nw.w.postMessage({ cmd: 'init', model: S.model, base: BASE, ort: ORT });
+          nw.w.postMessage({ cmd: 'init', model: S.model, base: BASE, ort: ORT, asset: ASSET, mirrors: MIRRORS });
         }, 800);
       }, 120);
     });

@@ -2,7 +2,7 @@
  * espeak-ng(中文音素化) + piper VITS onnx 推理，产出 22050Hz 单声道 PCM。
  * 不依赖系统语音：模型和 wasm 都随站点走，离线也能念。
  */
-var STATE = { ready: false, model: '', cfg: null, sess: null, sr: 22050, base: '', ort: '' };
+var STATE = { ready: false, model: '', cfg: null, sess: null, sr: 22050, base: '', asset: '', ort: '', mirrors: [] };
 var MODELS = { medium: 'zh_CN-huayan-medium.onnx' };
 var CACHE = 'ld-tts-v2';
 
@@ -11,7 +11,31 @@ function url(name) {
 }
 
 /* 模型下载：先试 Range 分片并行（单连接常被限速），不支持就整包下 */
-async function fetchModel(u) {
+/* 多源竞速：GitHub Pages 在国内慢，先拿 256KB 探针比一下各个镜像谁快，再照最快的那个下 */
+async function pickSrc(u, mirrors) {
+  var name = u.split('/').pop();
+  var base = u.slice(0, u.length - name.length);
+  var list = [base];
+  (mirrors || []).forEach(function (m) { if (m && list.indexOf(m) < 0) list.push(m); });
+  if (list.length < 2) return base;
+  var probes = list.map(function (b) {
+    return new Promise(function (res) {
+      var t0 = Date.now(), ac = new AbortController();
+      var tm = setTimeout(function () { try { ac.abort(); } catch (e) { } res(null); }, 4500);
+      fetch(b + name, { headers: { Range: 'bytes=0-262143' }, signal: ac.signal })
+        .then(function (r) { if (!r.ok && r.status !== 206) throw new Error('x'); return r.arrayBuffer(); })
+        .then(function () { clearTimeout(tm); res({ b: b, ms: Date.now() - t0 }); })
+        .catch(function () { clearTimeout(tm); res(null); });
+    });
+  });
+  var rs = (await Promise.all(probes)).filter(Boolean);
+  if (!rs.length) return base;
+  rs.sort(function (a, b) { return a.ms - b.ms; });
+  if (rs[0].b !== base) self.postMessage({ type: 'mirror', base: rs[0].b, ms: rs[0].ms });
+  return rs[0].b;
+}
+
+async function fetchModel(u, mirrors, asset) {
   var cache = null;
   try { cache = await caches.open(CACHE); } catch (e) { cache = null; }
   if (cache) {
@@ -24,14 +48,28 @@ async function fetchModel(u) {
       }
     } catch (e) { }
   }
+  var name = u.split('/').pop();
+  var src = asset || (await pickSrc(u, mirrors));
+  var ab;
+  try {
+    ab = await grab(src + name);
+  } catch (e) {
+    /* 国内源不通就退回探针挑最快的那个 */
+    src = await pickSrc(u, mirrors);
+    ab = await grab(src + name);
+  }
+  if (cache) { try { await cache.put(u, new Response(ab.slice(0), { headers: { 'content-type': 'application/octet-stream' } })); } catch (e) { } }
+  return ab;
+}
 
+async function grab(target) {
   var ab = null, total = 0;
   var seg = 8 * 1024 * 1024;
   try {
     /* Range 要预检，有的 CDN 不放行；8 秒拿不到就退回整包下载 */
     var ac = new AbortController();
     var tm = setTimeout(function () { ac.abort(); }, 8000);
-    var probe = await fetch(u, { headers: { Range: 'bytes=0-' + (seg - 1) }, signal: ac.signal });
+    var probe = await fetch(target, { headers: { Range: 'bytes=0-' + (seg - 1) }, signal: ac.signal });
     clearTimeout(tm);
     var cr = probe.headers.get('content-range') || '';
     var m = cr.match(/\/(\d+)/);
@@ -51,7 +89,7 @@ async function fetchModel(u) {
     for (var i = 0; i < n; i++) {
       (function (i) {
         var a = i * seg, b = Math.min(total, a + seg) - 1;
-        jobs.push(fetch(u, { headers: { Range: 'bytes=' + a + '-' + b } }).then(function (r) {
+        jobs.push(fetch(target, { headers: { Range: 'bytes=' + a + '-' + b } }).then(function (r) {
           if (!r.ok && r.status !== 206) throw new Error('分片下载失败 ' + r.status);
           return r.arrayBuffer().then(function (buf) {
             got[i] = new Uint8Array(buf);
@@ -66,7 +104,7 @@ async function fetchModel(u) {
     for (var k = 0; k < n; k++) { out.set(got[k], off); off += got[k].length; }
     ab = out.buffer;
   } else if (!ab) {
-    var res = await fetch(u);
+    var res = await fetch(target);
     if (!res.ok) throw new Error('模型下载失败 HTTP ' + res.status);
     total = +(res.headers.get('content-length') || 0);
     if (!res.body || total < 1000000) {
@@ -84,7 +122,6 @@ async function fetchModel(u) {
       ab = o2.buffer;
     }
   }
-  if (cache) { try { await cache.put(u, new Response(ab.slice(0), { headers: { 'content-type': 'application/octet-stream' } })); } catch (e) { } }
   return ab;
 }
 
@@ -109,9 +146,9 @@ function phonemize(texts) {
       },
       printErr: function (msg) { if (/error|Error|FATAL/.test(msg)) finish(new Error(String(msg).slice(0, 160))); },
       locateFile: function (f) {
-        if (/\.wasm$/.test(f)) return STATE.base + 'phonemize/piper_phonemize.wasm';
-        if (/\.data$/.test(f)) return STATE.base + 'phonemize/piper_phonemize.data';
-        return STATE.base + f;
+        if (/\.wasm$/.test(f)) return STATE.asset + 'piper_phonemize.wasm';
+        if (/\.data$/.test(f)) return STATE.asset + 'piper_phonemize.data';
+        return STATE.asset + f;
       }
     }).then(function (mod) {
       try {
@@ -123,21 +160,23 @@ function phonemize(texts) {
   });
 }
 
-async function init(model, base, ortBase) {
+async function init(model, base, ortBase, mirrors, asset) {
   model = MODELS[model] ? model : 'medium';
   STATE.base = base;
+  STATE.asset = asset || base;
   STATE.ort = ortBase || (base + 'ort/');
+  STATE.mirrors = mirrors || [];
   if (STATE.ready && STATE.model === model) return;
   STATE.ready = false;
   if (!self.ort) importScripts(STATE.ort + 'ort.min.js');
-  if (!self.createPiperPhonemize) importScripts(STATE.base + 'phonemize/piper_phonemize.js');
-  ort.env.wasm.wasmPaths = STATE.ort;
+  if (!self.createPiperPhonemize) importScripts(STATE.asset + 'piper_phonemize.js');
+  ort.env.wasm.wasmPaths = STATE.asset;
   ort.env.wasm.numThreads = 1;
   ort.env.logLevel = 'error';
   var file = MODELS[model];
   STATE.cfg = await (await fetch(url(file + '.json'))).json();
   STATE.sr = (STATE.cfg.audio && STATE.cfg.audio.sample_rate) || 22050;
-  STATE.sess = await ort.InferenceSession.create(new Uint8Array(await fetchModel(url(file))), { graphOptimizationLevel: 'basic' });
+  STATE.sess = await ort.InferenceSession.create(new Uint8Array(await fetchModel(url(file), STATE.mirrors, STATE.asset)), { graphOptimizationLevel: 'basic' });
   STATE.model = model;
   STATE.ready = true;
   self.postMessage({ type: 'ready', model: model, sr: STATE.sr });
@@ -166,9 +205,9 @@ self.onmessage = async function (e) {
   var m = e.data || {};
   try {
     if (m.cmd === 'init') {
-      await init(m.model, m.base, m.ort);
+      await init(m.model, m.base, m.ort, m.mirrors, m.asset);
     } else if (m.cmd === 'synth') {
-      if (!STATE.ready) await init(m.model, m.base, m.ort);
+      if (!STATE.ready) await init(m.model, m.base, m.ort, m.mirrors, m.asset);
       var t0 = Date.now();
       var idsAll = await phonemize([m.text]);
       var pcm = await synthOne(idsAll[0], m.ls || 1);

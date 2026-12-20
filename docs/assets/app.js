@@ -4823,7 +4823,7 @@ window.__BOOT_PLATFORM = function (ctx) {
       }
       var sec = Math.round((Date.now() - t0) / 1000);
       el.textContent = "正在把语音引擎装进本站" + (pct ? " " + pct + "%" : "") +
-        "（模型约 60MB，第一次要等一会儿，已 " + sec + " 秒；装完以后秒开）";
+        "（语音包约 90MB，走国内直连，第一次要等一两分钟，已 " + sec + " 秒；装完以后秒开）";
     }, 1000);
     TTSLocal.boot().then(function () {
       if (TTS._bt) { clearInterval(TTS._bt); TTS._bt = null; }
@@ -4893,7 +4893,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     var ready = !!(window.TTSLocal && TTSLocal.ready && TTSLocal.ready());
     var tail = isLocalVoice()
       ? (ready ? "　本站合成边念边算下一题，实测每道约 " + (Math.round(secQ * 10) / 10) + " 秒"
-        : "　本站引擎首次要装约 60MB，点开始播报时装，装一次以后秒开")
+        : "　本站引擎首次要装约 90MB（国内直连，一两分钟），点开始播报时装，装一次以后秒开")
       : "　系统语音档";
     eta.textContent = "这个速度念 100 题约 " + s +
       (TTS.opt.body === "ans" ? "（只念题干和正确选项）" : "") + tail;
@@ -5118,10 +5118,10 @@ window.__BOOT_PLATFORM = function (ctx) {
   function ttsToggle() {
     if (!TTS.items.length) { flashNav("没有可播的题"); return; }
     if (!TTS.on) {
-      /* 本站引擎第一次要下 60MB，别让人干等：先用系统语音开口，引擎在后台装，装好下一题自动换成本站音色 */
+      /* 本站引擎第一次要下 90MB（走国内直连），别让人干等：先用系统语音开口，引擎在后台装，装好下一题自动换成本站音色 */
       if (isLocalVoice() && window.TTSLocal && !TTSLocal.ready()) {
         TTS.wantLocal = true;
-        flashNav("本站引擎在后台装（约 60MB，装一次以后秒开），先用系统语音念");
+        flashNav("本站引擎在后台装（约 90MB，国内直连，一两分钟），先用系统语音念");
         ttsLocalBoot();
         ttsSpeakCurrent();
         return;
