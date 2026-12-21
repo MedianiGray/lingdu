@@ -441,23 +441,24 @@ if os.path.isdir(pg_src):
         _pv = json.load(open(pi, encoding="utf-8")).get("vols", [])
         print("passage:", len(_pv), "卷 ·", sum(v.get("stats", {}).get("questions", 0) for v in _pv), "题")
 
-# 网安大纲：一份 116KB 的节点表 + 平台清单，进模块时才取
+# 网安大纲：116KB 节点表 + 平台清单 + 外部原文存档，进模块时才取
 sc_src = os.path.join(ROOT, "data", "security")
 sc_dst = os.path.join(ROOT, "docs", "data", "security")
 if os.path.isdir(sc_src):
     if os.path.isdir(sc_dst):
         shutil.rmtree(sc_dst)
-    os.makedirs(sc_dst)
-    for name in os.listdir(sc_src):
-        src = os.path.join(sc_src, name)
-        if os.path.isfile(src) and name.endswith(".json"):
-            shutil.copyfile(src, os.path.join(sc_dst, name))
+    shutil.copytree(sc_src, sc_dst)  # 连 raw/ 一起放进来：原文要在站内能读到
     _oi = os.path.join(sc_dst, "outline.json")
     if os.path.exists(_oi):
         _od = json.load(open(_oi, encoding="utf-8"))
         print("security:", _od.get("stats", {}).get("phases", 0), "阶段 ·",
               _od.get("stats", {}).get("modules", 0), "模块 ·",
               _od.get("stats", {}).get("topics", 0), "知识点")
+    _ai = os.path.join(sc_dst, "archive.json")
+    if os.path.exists(_ai):
+        _ad = json.load(open(_ai, encoding="utf-8"))
+        print("archive:", _ad.get("stats", {}).get("items", 0), "条存档 ·",
+              _ad.get("stats", {}).get("raw", 0), "份原文 ·", _ad.get("fetched", ""))
 
 html = tpl.replace("__BUILD_DATE__", datetime.date.today().isoformat())
 out = os.path.join(ROOT, "docs", "index.html")

@@ -1,0 +1,396 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><meta name=renderer content=webkit><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><link rel=icon href=/favicon.ico><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel=stylesheet><title>网盾网络安全</title><!--[if lt IE 11]><script>window.location.href='/html/ie.html';</script><![endif]--><style>* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body, #app {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      #loader-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 999999;
+        background: #0a0e1a;
+        overflow: hidden;
+      }
+
+      /* 动态网格背景 */
+      .cyber-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+          linear-gradient(rgba(0, 255, 170, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 170, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        animation: gridMove 30s linear infinite;
+      }
+
+      @keyframes gridMove {
+        0% { background-position: 0 0; }
+        100% { background-position: 60px 60px; }
+      }
+
+      /* 扫描线效果 */
+      .scan-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, rgba(0, 255, 170, 0.8), transparent);
+        animation: scanDown 3s ease-in-out infinite;
+        box-shadow: 0 0 20px rgba(0, 255, 170, 0.5);
+      }
+
+      @keyframes scanDown {
+        0% { top: 0; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+      }
+
+      /* 粒子效果 */
+      .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #00ffaa;
+        border-radius: 50%;
+        animation: float 8s infinite;
+        opacity: 0.6;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 0.6; }
+        90% { opacity: 0.6; }
+        100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+      }
+
+      /* 主容器 */
+      .loader-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 10;
+      }
+
+      /* 盾牌Logo */
+      .shield-container {
+        position: relative;
+        width: 160px;
+        height: 180px;
+        margin: 0 auto 30px;
+      }
+
+      .shield {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120px;
+        height: 140px;
+      }
+
+      .shield-outer {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 120px;
+        border: 3px solid #00ffaa;
+        border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+        box-shadow: 
+          0 0 20px rgba(0, 255, 170, 0.5),
+          inset 0 0 20px rgba(0, 255, 170, 0.1);
+        animation: shieldPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes shieldPulse {
+        0%, 100% {
+          box-shadow: 
+            0 0 20px rgba(0, 255, 170, 0.5),
+            inset 0 0 20px rgba(0, 255, 170, 0.1);
+        }
+        50% {
+          box-shadow: 
+            0 0 40px rgba(0, 255, 170, 0.8),
+            0 0 60px rgba(0, 200, 255, 0.3),
+            inset 0 0 30px rgba(0, 255, 170, 0.2);
+        }
+      }
+
+      .shield-inner {
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70px;
+        height: 90px;
+        border: 2px solid rgba(0, 200, 255, 0.6);
+        border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+        animation: shieldInnerPulse 2s ease-in-out infinite 0.5s;
+      }
+
+      @keyframes shieldInnerPulse {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+      }
+
+      /* 盾牌中心图标 */
+      .shield-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 36px;
+        color: #00ffaa;
+        text-shadow: 0 0 20px rgba(0, 255, 170, 0.8);
+        animation: iconGlow 1.5s ease-in-out infinite;
+      }
+
+      @keyframes iconGlow {
+        0%, 100% { 
+          text-shadow: 0 0 20px rgba(0, 255, 170, 0.8);
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% { 
+          text-shadow: 0 0 40px rgba(0, 255, 170, 1), 0 0 60px rgba(0, 200, 255, 0.5);
+          transform: translate(-50%, -50%) scale(1.1);
+        }
+      }
+
+      /* 旋转环 */
+      .orbit-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border: 2px solid transparent;
+        border-radius: 50%;
+        animation: orbit 4s linear infinite;
+      }
+
+      .orbit-ring-1 {
+        width: 140px;
+        height: 140px;
+        margin: -70px 0 0 -70px;
+        border-top-color: #00ffaa;
+        border-right-color: rgba(0, 255, 170, 0.3);
+      }
+
+      .orbit-ring-2 {
+        width: 160px;
+        height: 160px;
+        margin: -80px 0 0 -80px;
+        border-bottom-color: #00c8ff;
+        border-left-color: rgba(0, 200, 255, 0.3);
+        animation-direction: reverse;
+        animation-duration: 5s;
+      }
+
+      @keyframes orbit {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* 数据点 */
+      .data-point {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: #00ffaa;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #00ffaa;
+      }
+
+      .orbit-ring-1 .data-point {
+        top: -4px;
+        left: 50%;
+        margin-left: -4px;
+      }
+
+      .orbit-ring-2 .data-point {
+        bottom: -4px;
+        left: 50%;
+        margin-left: -4px;
+        background: #00c8ff;
+        box-shadow: 0 0 10px #00c8ff;
+      }
+
+      /* 系统名称 */
+      .system-title {
+        font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 6px;
+        margin-bottom: 8px;
+        text-shadow: 0 0 20px rgba(0, 255, 170, 0.5);
+      }
+
+      .system-subtitle {
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+        color: #00c8ff;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        opacity: 0.8;
+        margin-bottom: 40px;
+      }
+
+      /* 进度条 */
+      .progress-container {
+        width: 300px;
+        margin: 0 auto;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 4px;
+        background: rgba(0, 255, 170, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00ffaa, #00c8ff, #00ffaa);
+        background-size: 200% 100%;
+        border-radius: 2px;
+        animation: progressMove 2s ease-in-out infinite, progressGlow 1.5s ease-in-out infinite;
+        width: 60%;
+      }
+
+      @keyframes progressMove {
+        0% { background-position: 100% 0; }
+        100% { background-position: -100% 0; }
+      }
+
+      @keyframes progressGlow {
+        0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 170, 0.5); }
+        50% { box-shadow: 0 0 20px rgba(0, 255, 170, 0.8), 0 0 30px rgba(0, 200, 255, 0.4); }
+      }
+
+      /* 状态文字 */
+      .status-text {
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+        color: #00ffaa;
+        margin-top: 20px;
+        letter-spacing: 1px;
+        animation: textBlink 1s step-end infinite;
+      }
+
+      .status-text::after {
+        content: '_';
+        animation: cursorBlink 0.8s step-end infinite;
+      }
+
+      @keyframes textBlink {
+        0%, 100% { opacity: 1; }
+      }
+
+      @keyframes cursorBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      /* 角落装饰 */
+      .corner-decor {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border: 2px solid rgba(0, 255, 170, 0.3);
+      }
+
+      .corner-decor.top-left {
+        top: 30px;
+        left: 30px;
+        border-right: none;
+        border-bottom: none;
+      }
+
+      .corner-decor.top-right {
+        top: 30px;
+        right: 30px;
+        border-left: none;
+        border-bottom: none;
+      }
+
+      .corner-decor.bottom-left {
+        bottom: 30px;
+        left: 30px;
+        border-right: none;
+        border-top: none;
+      }
+
+      .corner-decor.bottom-right {
+        bottom: 30px;
+        right: 30px;
+        border-left: none;
+        border-top: none;
+      }
+
+      /* HEX装饰 */
+      .hex-pattern {
+        position: absolute;
+        font-family: 'Courier New', monospace;
+        font-size: 10px;
+        color: rgba(0, 255, 170, 0.15);
+        white-space: nowrap;
+        animation: hexScroll 20s linear infinite;
+      }
+
+      .hex-pattern.top {
+        top: 80px;
+        left: 0;
+      }
+
+      .hex-pattern.bottom {
+        bottom: 80px;
+        right: 0;
+        animation-direction: reverse;
+      }
+
+      @keyframes hexScroll {
+        0% { transform: translateX(-50%); }
+        100% { transform: translateX(0%); }
+      }
+
+      /* 加载完成动画 */
+      .loaded #loader-wrapper {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.6s ease-out;
+      }
+
+      .loaded #loader-wrapper .loader-content {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+        transition: all 0.4s ease-out;
+      }
+
+      .no-js #loader-wrapper {
+        display: none;
+      }</style><link href=/static/css/chunk-libs.7016afce.css rel=stylesheet><link href=/static/css/app.bcc6a7f5.css rel=stylesheet></head><body><div id=app><div id=loader-wrapper><div class=cyber-grid></div><div class=scan-line></div><div class=particles><div class=particle style="left: 10%; animation-delay: 0s;"></div><div class=particle style="left: 20%; animation-delay: 1s;"></div><div class=particle style="left: 30%; animation-delay: 2s;"></div><div class=particle style="left: 40%; animation-delay: 0.5s;"></div><div class=particle style="left: 50%; animation-delay: 1.5s;"></div><div class=particle style="left: 60%; animation-delay: 2.5s;"></div><div class=particle style="left: 70%; animation-delay: 0.8s;"></div><div class=particle style="left: 80%; animation-delay: 1.8s;"></div><div class=particle style="left: 90%; animation-delay: 2.8s;"></div></div><div class="corner-decor top-left"></div><div class="corner-decor top-right"></div><div class="corner-decor bottom-left"></div><div class="corner-decor bottom-right"></div><div class="hex-pattern top">0x4E 0x45 0x54 0x53 0x48 0x49 0x45 0x4C 0x44 &nbsp;&nbsp; 0x53 0x45 0x43 0x55 0x52 0x49 0x54 0x59 &nbsp;&nbsp; 0x54 0x52 0x41 0x49 0x4E 0x49 0x4E 0x47 &nbsp;&nbsp;</div><div class="hex-pattern bottom">0x43 0x59 0x42 0x45 0x52 &nbsp;&nbsp; 0x44 0x45 0x46 0x45 0x4E 0x53 0x45 &nbsp;&nbsp; 0x53 0x59 0x53 0x54 0x45 0x4D &nbsp;&nbsp;</div><div class=loader-content><div class=shield-container><div class="orbit-ring orbit-ring-1"><div class=data-point></div></div><div class="orbit-ring orbit-ring-2"><div class=data-point></div></div><div class=shield><div class=shield-outer></div><div class=shield-inner></div><div class=shield-icon>🛡</div></div></div><div class=system-title>网盾安全实训</div><div class=system-subtitle>Cyber Security Training Platform</div><div class=progress-container><div class=progress-bar><div class=progress-fill></div></div></div><div class=status-text>SYSTEM INITIALIZING</div></div></div></div><script>(function(e){function t(t){for(var n,o,i=t[0],c=t[1],l=t[2],f=0,s=[];f<i.length;f++)o=i[f],Object.prototype.hasOwnProperty.call(a,o)&&a[o]&&s.push(a[o][0]),a[o]=0;for(n in c)Object.prototype.hasOwnProperty.call(c,n)&&(e[n]=c[n]);d&&d(t);while(s.length)s.shift()();return u.push.apply(u,l||[]),r()}function r(){for(var e,t=0;t<u.length;t++){for(var r=u[t],n=!0,o=1;o<r.length;o++){var i=r[o];0!==a[i]&&(n=!1)}n&&(u.splice(t--,1),e=c(c.s=r[0]))}return e}var n={},o={runtime:0},a={runtime:0},u=[];function i(e){return c.p+"static/js/"+({}[e]||e)+"."+{"chunk-6ebaf308":"3ba57e04","chunk-5bd78f97":"61ed62e3"}[e]+".js"}function c(t){if(n[t])return n[t].exports;var r=n[t]={i:t,l:!1,exports:{}};return e[t].call(r.exports,r,r.exports,c),r.l=!0,r.exports}c.e=function(e){var t=[],r={"chunk-6ebaf308":1,"chunk-5bd78f97":1};o[e]?t.push(o[e]):0!==o[e]&&r[e]&&t.push(o[e]=new Promise((function(t,r){for(var n="static/css/"+({}[e]||e)+"."+{"chunk-6ebaf308":"a9ef9945","chunk-5bd78f97":"99758878"}[e]+".css",a=c.p+n,u=document.getElementsByTagName("link"),i=0;i<u.length;i++){var l=u[i],f=l.getAttribute("data-href")||l.getAttribute("href");if("stylesheet"===l.rel&&(f===n||f===a))return t()}var s=document.getElementsByTagName("style");for(i=0;i<s.length;i++){l=s[i],f=l.getAttribute("data-href");if(f===n||f===a)return t()}var d=document.createElement("link");d.rel="stylesheet",d.type="text/css",d.onload=t,d.onerror=function(t){var n=t&&t.target&&t.target.src||a,u=new Error("Loading CSS chunk "+e+" failed.\n("+n+")");u.code="CSS_CHUNK_LOAD_FAILED",u.request=n,delete o[e],d.parentNode.removeChild(d),r(u)},d.href=a;var p=document.getElementsByTagName("head")[0];p.appendChild(d)})).then((function(){o[e]=0})));var n=a[e];if(0!==n)if(n)t.push(n[2]);else{var u=new Promise((function(t,r){n=a[e]=[t,r]}));t.push(n[2]=u);var l,f=document.createElement("script");f.charset="utf-8",f.timeout=120,c.nc&&f.setAttribute("nonce",c.nc),f.src=i(e);var s=new Error;l=function(t){f.onerror=f.onload=null,clearTimeout(d);var r=a[e];if(0!==r){if(r){var n=t&&("load"===t.type?"missing":t.type),o=t&&t.target&&t.target.src;s.message="Loading chunk "+e+" failed.\n("+n+": "+o+")",s.name="ChunkLoadError",s.type=n,s.request=o,r[1](s)}a[e]=void 0}};var d=setTimeout((function(){l({type:"timeout",target:f})}),12e4);f.onerror=f.onload=l,document.head.appendChild(f)}return Promise.all(t)},c.m=e,c.c=n,c.d=function(e,t,r){c.o(e,t)||Object.defineProperty(e,t,{enumerable:!0,get:r})},c.r=function(e){"undefined"!==typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},c.t=function(e,t){if(1&t&&(e=c(e)),8&t)return e;if(4&t&&"object"===typeof e&&e&&e.__esModule)return e;var r=Object.create(null);if(c.r(r),Object.defineProperty(r,"default",{enumerable:!0,value:e}),2&t&&"string"!=typeof e)for(var n in e)c.d(r,n,function(t){return e[t]}.bind(null,n));return r},c.n=function(e){var t=e&&e.__esModule?function(){return e["default"]}:function(){return e};return c.d(t,"a",t),t},c.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},c.p="/",c.oe=function(e){throw console.error(e),e};var l=window["webpackJsonp"]=window["webpackJsonp"]||[],f=l.push.bind(l);l.push=t,l=l.slice();for(var s=0;s<l.length;s++)t(l[s]);var d=f;r()})([]);</script><script src=/static/js/chunk-elementUI.09d47bbe.js></script><script src=/static/js/chunk-libs.0350aa86.js></script><script src=/static/js/app.1bce67f4.js></script></body></html>

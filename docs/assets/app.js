@@ -9871,19 +9871,42 @@ window.__BOOT_PLATFORM = function (ctx) {
   function secPlatPaint() {
     var box = document.getElementById("secPlat");
     if (!box || box.getAttribute("data-done")) return;
-    fetch(BASE + "data/security/platforms.json?v=" + Date.now())
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        box.setAttribute("data-done", "1");
-        box.innerHTML = (d.groups || []).map(function (g) {
-          return '<div class="secg"><div class="secg-h"><b>' + esc(g.name) + "</b><span>" +
-            g.items.length + " 个</span></div><div class=\"secg-tip\">" + esc(g.hint) + "</div>" +
-            '<div class="secg-list">' + g.items.map(function (it) {
-              return '<a class="secg-i" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
-                "<b>" + esc(it.name) + "</b><small>" + esc(it.org) + " · " + esc(it.tag) + "</small></a>";
-            }).join("") + "</div></div>";
-        }).join("");
-      }).catch(function () {});
+    box.setAttribute("data-done", "1");
+    Promise.all([
+      fetch(BASE + "data/security/platforms.json?v=" + Date.now()).then(function (r) { return r.json(); }),
+      fetch(BASE + "data/security/archive.json?v=" + Date.now()).then(function (r) { return r.json(); })
+        .catch(function () { return null; })
+    ]).then(function (a) {
+      var plat = a[0], arch = a[1], map = {};
+      if (arch && arch.items) arch.items.forEach(function (it) { map[it.url] = it; });
+      box.innerHTML = (plat.groups || []).map(function (g) {
+        var got = g.items.filter(function (it) { return map[it.url]; }).length;
+        return '<div class="secg"><div class="secg-h"><b>' + esc(g.name) + "</b><span>" + g.items.length +
+          " 个 · 存了 " + got + " 份</span></div>" +
+          '<div class="secg-tip">' + esc(g.hint) + "</div>" +
+          '<div class="secg-list">' + g.items.map(function (it) {
+            var r = map[it.url], line = r ? (r.desc || String(r.brief || "").slice(0, 110)) : "";
+            return '<details class="secg-i"><summary><b>' + esc(it.name) + "</b><small>" + esc(it.org) +
+              " · " + esc(it.tag) + '</small><i>' + esc(line) + "</i></summary>" +
+              '<div class="arch-bd"><p>' + (r && r.brief ? esc(r.brief) : "这一家没抓到正文，只留入口。") + "</p>" +
+              (r ? '<div class="arch-meta">抓于 ' + esc(r.fetched || "-") +
+                (r.bytes ? " · " + r.bytes + " 字节" : "") + (r.error ? " · " + esc(r.error) : "") + "</div>" : "") +
+              '<a class="arch-go" href="' + esc(it.url) + '" target="_blank" rel="noopener">打开原站</a></div></details>';
+          }).join("") + "</div></div>";
+      }).join("");
+      var rb = document.getElementById("secRaw");
+      if (rb && arch && arch.raw && arch.raw.length) {
+        rb.innerHTML = '<div class="secg"><div class="secg-h"><b>原文存档</b><span>' + arch.raw.length +
+          " 份 · 抓于 " + esc(arch.fetched || "") + "</span></div>" +
+          '<div class="secg-tip">整页原文存在本仓库 data/security/raw，站内点开就是当时的样子；对方改版、关站、被墙，这一份都还在。</div>' +
+          '<div class="secg-list">' + arch.raw.map(function (r) {
+            var nm = String(r.file || "").split("/").pop();
+            return '<a class="secg-i arc" href="' + BASE + esc(r.file) + '" target="_blank" rel="noopener"><b>' +
+              esc(r.title || nm) + "</b><small>" + esc(nm) + " · " + (r.bytes || 0) + " 字节 · sha1 " +
+              esc(r.sha1 || "") + '</small><i>' + esc(String(r.desc || r.brief || "").slice(0, 90)) + "</i></a>";
+          }).join("") + "</div></div>";
+      }
+    }).catch(function () {});
   }
 
   function secRender() {
