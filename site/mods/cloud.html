@@ -1,0 +1,33 @@
+  <section class="sec" id="cloud">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <div class="no">08 / CLOUD DROPS</div>
+          <h2>云盘资料：同学分享的包，一包一包拆开看</h2>
+        </div>
+        <div class="note">班级云库里几份文件塞的是别人的网盘分享。能打开的都逐包拆了，文件清单存进站内（没下载、没转存）；打不开的只留名字、链接和提取码。名字、提取码照原文抄，一个字没改。</div>
+      </div>
+      <div class="sec-stat" id="clStat"></div>
+
+      <div class="cl-packs" id="clPacks"></div>
+
+      <div class="cl-sub" id="clSub">
+        <b>只留了链接的分享</b>
+        <span>没展开清单的：夸克、金山文档这类要登录或只给一份的，点开自己看。</span>
+      </div>
+      <div class="sec-tools">
+        <input id="clSearch" type="search" placeholder="搜名称：渗透、eNSP、python、winrar、华为…" autocomplete="off">
+        <button class="chip on" data-clcat="all" type="button">全部</button>
+        <button class="chip" data-clcat="sec" type="button">网安</button>
+        <button class="chip" data-clcat="tool" type="button">工具软件</button>
+        <button class="chip" data-clcat="net" type="button">网络</button>
+        <button class="chip" data-clcat="other" type="button">其他</button>
+      </div>
+      <div class="cl-list" id="clList"><div class="vnote">正在读清单…</div></div>
+      <div class="cl-src" id="clSrc"></div>
+      <div class="lib-foot">
+        <span>包内清单由 tools/ingest_xpan.py 抓存，链接索引由 tools/ingest_cloud.py 从云库 460 份全文里抽出，都可重跑。</span>
+        <span class="mono">data/resources/xpan.json · data/cloud/links.json</span>
+      </div>
+    </div>
+  </section>

@@ -1,0 +1,114 @@
+{
+ "schema": "ld.res.drives/1",
+ "updated": "2026-12-21",
+ "note": "来源是班级云库里的三份 docx，原文各存一份在 data/resources/raw。网盘那几包由 data/resources/xpan.json 管（带逐个文件清单），这里只放校内与零散入口，不重复。邀请类链接不公开，其余链接与提取码按原文保留。",
+ "stats": {
+  "school": 6,
+  "misc": 3,
+  "netdisk_in_xpan": 5,
+  "sources": 3
+ },
+ "sources": [
+  {
+   "file": "网盘学习资料.DOCX",
+   "id": "545644667604",
+   "path": "共享学习空间/专业学习资料",
+   "chars": 566,
+   "raw": "data/resources/raw/网盘学习资料.txt"
+  },
+  {
+   "file": "各种网络资源.docx",
+   "id": "567265539081",
+   "path": "共享学习空间/专业学习资料",
+   "chars": 172,
+   "raw": "data/resources/raw/各种网络资源.txt"
+  },
+  {
+   "file": "【学校官方FTP仓库或者web VPN资源】.docx",
+   "id": "564708945271",
+   "path": "共享学习空间/专业学习资料",
+   "chars": 328,
+   "raw": "data/resources/raw/【学校官方FTP仓库或者web VPN资源】.txt"
+  }
+ ],
+ "groups": [
+  {
+   "key": "school",
+   "name": "学校与内网",
+   "hint": "校官网、智慧学工、VPN 与 FTP 仓库；带 IP 的只能在校内网或连上 VPN 后打开。",
+   "items": [
+    {
+     "name": "智慧学工 · 学生端",
+     "platform": "校内",
+     "url": "https://xgxtsudent.gxnzd.com.cn/Student/Page/StudentHome.html",
+     "code": "",
+     "note": "只在校内网 / VPN 下可访问"
+    },
+    {
+     "name": "资源访问控制系统（VPN）",
+     "platform": "校内",
+     "url": "https://vpn.gxnzd.com.cn/login",
+     "code": "",
+     "note": ""
+    },
+    {
+     "name": "广西农业职业技术大学官网",
+     "platform": "校内",
+     "url": "https://www.gxnzd.edu.cn/",
+     "code": "",
+     "note": "公网可开"
+    },
+    {
+     "name": "办公 / 业务系统入口",
+     "platform": "校内",
+     "url": "https://bgty.gxnzd.edu.cn/",
+     "code": "",
+     "note": "只在校内网 / VPN 下可访问"
+    },
+    {
+     "name": "SSL VPN · 手机版入口",
+     "platform": "校内",
+     "url": "https://ssl.gxnzd.edu.cn/por/phone_index.csp",
+     "code": "",
+     "note": "只在校内网 / VPN 下可访问"
+    },
+    {
+     "name": "SSL VPN 门户",
+     "platform": "校内",
+     "url": "https://ssl.gxnzd.edu.cn/portal/#!/login",
+     "code": "",
+     "note": "只在校内网 / VPN 下可访问"
+    }
+   ]
+  },
+  {
+   "key": "misc",
+   "name": "其他入口",
+   "hint": "零散但常用的几处。",
+   "items": [
+    {
+     "name": "班级共享文件夹（邀请链接未公开）",
+     "platform": "金山文档",
+     "url": "",
+     "code": "",
+     "private": true,
+     "note": "原文里有邀请链接，公开到站上等于把内部权限发出去；要加我单独发你。"
+    },
+    {
+     "name": "网易邮箱",
+     "platform": "mail.163.com",
+     "url": "https://mail.163.com/",
+     "code": "",
+     "note": "网页版收发邮件"
+    },
+    {
+     "name": "dAppCDN · 软件下载",
+     "platform": "dappcdn.com",
+     "url": "https://dappcdn.com/download",
+     "code": "",
+     "note": "常用软件/工具的分发站"
+    }
+   ]
+  }
+ ]
+}

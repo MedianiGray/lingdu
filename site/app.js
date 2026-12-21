@@ -7194,10 +7194,59 @@
     }).join("");
   }
 
+  /* 网盘与校内入口（2026-12-21）：来源是班级云库里的三份清单，
+     链接、提取码按原样；带"加入共享文件夹"的邀请链接不公开，只留一句说明。 */
+  function driveCard(it) {
+    var code = it.code
+      ? '<button class="dc-code" type="button" data-code="' + escR(it.code) + '" title="点一下复制提取码">提取码 ' + escR(it.code) + "</button>"
+      : "";
+    var go = it.url
+      ? '<a class="dc-go" href="' + escR(it.url) + '" target="_blank" rel="noopener noreferrer">打开 ↗</a>'
+      : '<span class="dc-priv">未公开</span>';
+    return '<div class="dcard"><div class="dc-h"><b>' + escR(it.name) + "</b><span>" + escR(it.platform) + "</span></div>" +
+      (it.note ? "<p>" + escR(it.note) + "</p>" : "") +
+      '<div class="dc-f">' + code + go + "</div></div>";
+  }
+
+  function drivePaint() {
+    var box = document.getElementById("driveBody");
+    if (!box || box.getAttribute("data-done")) return;
+    box.setAttribute("data-done", "1");
+    fetch(BASE + "data/resources/drives.json?v=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        box.innerHTML = (d.groups || []).map(function (g) {
+          return '<div class="dgroup"><div class="dg-h"><b>' + escR(g.name) + "</b><span>" + g.items.length +
+            ' 个</span></div><div class="dg-tip">' + escR(g.hint) + '</div><div class="dg-list">' +
+            g.items.map(driveCard).join("") + "</div></div>";
+        }).join("") +
+        '<div class="dg-src">原文各存一份：' + ((d.sources || []).map(function (s) {
+          return '<a href="' + BASE + escR(s.raw) + '" target="_blank" rel="noopener">' + escR(s.file) + "</a>";
+        }).join(" · ") || "—") + "</div>";
+        var st = document.getElementById("driveStat");
+        if (st) st.textContent = (d.stats.school || 0) + " 个校内入口 · " + (d.stats.misc || 0) + " 个常用";
+        box.querySelectorAll("[data-code]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var t = b.getAttribute("data-code"), label = b.textContent;
+            var ok = function () {
+              b.textContent = "已复制 " + t;
+              setTimeout(function () { b.textContent = label; }, 1200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ok);
+            else ok();
+          });
+        });
+      }).catch(function (e) {
+        box.removeAttribute("data-done");
+        box.innerHTML = '<div class="vnote">入口读取失败：' + escR(e && e.message || "未知") + "（刷新再试一次）</div>";
+      });
+  }
+
   (function initResources() {
     var chips = document.getElementById("rChips");
     if (!chips) return;
     xpackPaint();
+    drivePaint();
     renderResources("all");
     chips.addEventListener("click", function (e) {
       var b = e.target.closest("button");
@@ -9156,6 +9205,176 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", secBind);
   else secBind();
   window.__LD_OPEN_SEC = function () { secBoot(secRender); };
+
+  /* ================= 云盘资料（2026-12-21） =================
+     班级云库里有几份文件，正文塞的是别人的网盘分享。清单抽出来存站内，
+     链接、提取码照原文抄；原件在别人盘上，失效正常。 */
+  var CLOUD = { d: null, cat: "all", q: "", t: 0 };
+  var CL_KIND = {
+    baidu: ["百度", "k-baidu"], quark: ["夸克", "k-quark"], kdocs: ["金山", "k-kdocs"],
+    ali: ["阿里", "k-ali"], p123: ["123", "k-123"], c189: ["天翼", "k-c189"],
+    uc: ["UC", "k-uc"], lanzou: ["蓝奏", "k-lanzou"], weiyun: ["微云", "k-weiyun"],
+    xunlei: ["迅雷", "k-xunlei"], caiyun: ["移动", "k-caiyun"]
+  };
+
+  function clBoot(cb) {
+    if (CLOUD.d) { cb(); return; }
+    fetch(BASE + "data/cloud/links.json?v=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) { CLOUD.d = d; cb(); })
+      .catch(function () {});
+  }
+
+  /* 已经把包拆开、清单存进站内的那几包：DATA.xpan 随 data/bank.js 一起来了 */
+  function clXpan() {
+    if (typeof DATA !== "undefined" && DATA && DATA.xpan && DATA.xpan.packs) return DATA.xpan;
+    return null;
+  }
+
+  function clPackUrls() {
+    var xp = clXpan(), m = {};
+    if (!xp) return m;
+    xp.packs.forEach(function (p) {
+      if (!p.url) return;
+      m[p.url] = 1;
+      m[String(p.url).split("?")[0]] = 1;
+    });
+    return m;
+  }
+
+  function clPacksPaint() {
+    var box = document.getElementById("clPacks");
+    if (!box) return;
+    var xp = clXpan();
+    if (!xp) { box.innerHTML = '<div class="vnote">包内清单还没随站发布，往下只有链接索引。</div>'; return; }
+    var st = xp.stats || {};
+    box.innerHTML = '<div class="cl-gh"><b>拆开过的 ' + (st.packs || xp.packs.length) + " 包</b><span class=\"mono\">" +
+      (st.items || 0) + " 项清单 · 抓存于 " + esc(xp.fetched || "") + "</span></div>" +
+      xp.packs.map(function (p) {
+        var badge = p.platform === "baidu" ? "百度网盘" : p.platform === "quark" ? "夸克网盘" : "金山文档";
+        if (p.skip || p.need_login) {
+          return '<div class="xp off"><div class="xp-t"><b>' + esc(p.name) + "</b><small>" + badge + "</small></div>" +
+            '<div class="xp-note">' + esc(p.note || "打不开，只留链接") + "</div>" +
+            '<a class="xp-a" href="' + esc(p.url) + '" target="_blank" rel="noopener">打开分享页</a></div>';
+        }
+        var list = (p.files || []).map(function (f) {
+          return '<div class="xp-row"><span>' + (f.dir ? "▸ " : "") + esc(f.n) + "</span><small>" + esc(f.s) + "</small></div>";
+        }).join("");
+        return '<details class="xp"><summary><div class="xp-t"><b>' + esc(p.name) + "</b><small>" + badge + " · " +
+          (p.count || (p.files || []).length) + " 项" + (p.pwd ? " · 提取码 " + esc(p.pwd) : "") + "</small></div></summary>" +
+          '<div class="xp-bd">' + (p.note ? '<div class="xp-note">' + esc(p.note) + "</div>" : "") +
+          '<div class="xp-list">' + list + "</div>" +
+          '<div class="xp-foot"><a class="xp-a" href="' + esc(p.url) + '" target="_blank" rel="noopener">打开分享页</a>' +
+          (p.raw ? ' <a class="xp-a" href="' + BASE + esc(p.raw) + '" target="_blank" rel="noopener">清单原文</a>' : "") +
+          "</div></div></details>";
+      }).join("");
+  }
+
+  function clPaint() {
+    var d = CLOUD.d;
+    if (!d) return;
+    var list = d.items || [], st = d.stats || {}, kn = st.kinds || {};
+    clPacksPaint();
+    var pu = clPackUrls();
+    var rest = list.filter(function (it) {
+      return !pu[it.url] && !pu[String(it.url || "").split("?")[0]];
+    });
+    var xp = clXpan(), xst = (xp && xp.stats) || {};
+    var sb = document.getElementById("clStat");
+    if (sb) {
+      sb.innerHTML = [[xst.packs || 0, "包已拆清单"], [xst.items || 0, "项文件清单"],
+                      [rest.length, "条只留链接"], [d.sources ? d.sources.length : 0, "份来源文件"]]
+        .map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
+    }
+    var box = document.getElementById("clList");
+    if (!box) return;
+    var q = CLOUD.q.trim().toLowerCase();
+    var arr = rest.filter(function (it) {
+      if (CLOUD.cat !== "all" && it.cat !== CLOUD.cat) return false;
+      if (!q) return true;
+      var hay = (it.name + " " + (it.kindname || "") + " " + (it.srcName || "")).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    var su = document.getElementById("clSub");
+    if (su) su.style.display = rest.length ? "" : "none";
+    if (!arr.length) { box.innerHTML = '<div class="vnote">没有匹配的条目，换个词试试。</div>'; return; }    box.innerHTML = arr.map(function (it) {
+      var kk = CL_KIND[it.kind] || [it.kindname || "链接", "k-other"];
+      var srcName = String(it.srcName || "").replace(/\.(docx|DOCX|doc|DOC)$/, "");
+      return '<div class="cl-i"><span class="cl-k ' + kk[1] + '">' + esc(kk[0]) + "</span>" +
+        '<div class="cl-m"><b>' + esc(it.name) + "</b><small>" +
+        (srcName ? "出自 " + esc(srcName) : "云库清单") + "</small></div>" +
+        '<div class="cl-a">' +
+        (it.pwd ? '<button type="button" class="cl-code" data-copy="' + esc(it.pwd) + '">码 ' + esc(it.pwd) + "</button>" : "") +
+        '<a class="cl-go" href="' + esc(it.url) + '" target="_blank" rel="noopener">打开</a></div></div>';
+    }).join("");
+    var src = document.getElementById("clSrc");
+    if (src && d.sources) {
+      src.innerHTML = '<div class="secg-h"><b>这些是从哪几份文件里挖出来的</b><span>' + d.sources.length +
+        " 份 · 更新 " + esc(d.updated || "") + "</span></div>" +
+        '<div class="secg-list">' + d.sources.map(function (s) {
+          return '<div class="secg-i"><b>' + esc(String(s.name || s.id).replace(/\.(docx|DOCX|doc)$/, "")) +
+            "</b><small>" + esc(s.path || "") + " · " + s.count + " 条</small></div>";
+        }).join("") + "</div>";
+    }
+  }
+
+  function clBind() {
+    var root = document.getElementById("cloud");
+    if (!root) return;
+    clPacksPaint();  /* 包清单在 DATA.xpan 里，不用等 fetch */
+    root.addEventListener("click", function (e) {
+      var t = e.target;
+      var cp = t.closest ? t.closest("[data-copy]") : null;
+      if (cp) {
+        var code = cp.getAttribute("data-copy");
+        var ok = function () {
+          cp.textContent = "已复制 " + code;
+          setTimeout(function () { cp.textContent = "码 " + code; }, 1300);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(ok, function () {});
+        } else {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = code;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            ok();
+          } catch (x) {}
+        }
+        return;
+      }
+      var c = t.closest ? t.closest("[data-clcat]") : null;
+      if (c) {
+        CLOUD.cat = c.getAttribute("data-clcat");
+        var all = root.querySelectorAll("[data-clcat]");
+        for (var i = 0; i < all.length; i++) all[i].classList.toggle("on", all[i] === c);
+        clPaint();
+      }
+    });
+    var si = document.getElementById("clSearch");
+    if (si) si.addEventListener("input", function () {
+      clearTimeout(CLOUD.t);
+      var v = si.value;
+      CLOUD.t = setTimeout(function () { CLOUD.q = v; clPaint(); }, 200);
+    });
+    if ((location.hash || "").indexOf("cloud") >= 0 || window.__LD_ENTRY_MOD__) clBoot(clPaint);
+    [260, 900].forEach(function (ms) {
+      setTimeout(function () {
+        if (CLOUD.d) return;
+        var dv = document.body.getAttribute("data-view") || "";
+        if (dv === "cloud" || window.__LD_ENTRY_MOD__ || (location.hash || "").indexOf("cloud") >= 0) clBoot(clPaint);
+      }, ms);
+    });
+    window.addEventListener("hashchange", function () {
+      if ((location.hash || "").indexOf("cloud") >= 0) clBoot(clPaint);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", clBind);
+  else clBind();
+  window.__LD_OPEN_CLOUD = function () { clBoot(clPaint); };
 
 
 

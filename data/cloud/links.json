@@ -1,0 +1,294 @@
+{
+ "schema": "ld.cloud.links/1",
+ "updated": "2026-12-21 23:03",
+ "note": "从班级云库 460 份全文里挖出的网盘分享清单。原件在别人的盘上，存在失效可能；清单本身在站内留一份，链接与提取码照原文抄，未改动。",
+ "stats": {
+  "items": 21,
+  "sources": 3,
+  "kinds": {
+   "百度网盘": 4,
+   "夸克网盘": 1,
+   "金山文档": 16
+  },
+  "cats": {
+   "sec": 3,
+   "net": 1,
+   "other": 3,
+   "tool": 14
+  }
+ },
+ "sources": [
+  {
+   "id": "580779426701",
+   "name": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "path": "共享学习空间/专业学习资料",
+   "count": 12
+  },
+  {
+   "id": "545644667604",
+   "name": "网盘学习资料.DOCX",
+   "path": "共享学习空间/专业学习资料",
+   "count": 6
+  },
+  {
+   "id": "563402168857",
+   "name": "WPS权限相关教学.docx",
+   "path": "练习WPS",
+   "count": 3
+  }
+ ],
+ "items": [
+  {
+   "name": "渗透测试工具包",
+   "kind": "baidu",
+   "kindname": "百度网盘",
+   "url": "https://pan.baidu.com/s/15ZWmLqLEeJmfXthk0CaRpA?pwd=id4w",
+   "pwd": "id4w",
+   "srcId": "545644667604",
+   "srcName": "网盘学习资料.DOCX",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "链接: https://pan.baidu.com/s/15ZWmLqLEeJmfXthk0CaRpA?pwd=id4w 提取码: id4w",
+   "cat": "sec"
+  },
+  {
+   "name": "网安零基础190集全套课程",
+   "kind": "baidu",
+   "kindname": "百度网盘",
+   "url": "https://pan.baidu.com/s/1VhDm4DF3oE_PuZ2zgtCdvA?pwd=zkt9",
+   "pwd": "zkt9",
+   "srcId": "545644667604",
+   "srcName": "网盘学习资料.DOCX",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "链接: https://pan.baidu.com/s/1VhDm4DF3oE_PuZ2zgtCdvA?pwd=zkt9 提取码: zkt9",
+   "cat": "sec"
+  },
+  {
+   "name": "HFish蜜罐-反制溯源-欺骗防御-主动防御",
+   "kind": "baidu",
+   "kindname": "百度网盘",
+   "url": "https://pan.baidu.com/s/1XziAOw49TIAvRRAyxPDo0A?pwd=9wje",
+   "pwd": "9wje",
+   "srcId": "545644667604",
+   "srcName": "网盘学习资料.DOCX",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "链接: https://pan.baidu.com/s/1XziAOw49TIAvRRAyxPDo0A?pwd=9wje 提取码: 9wje",
+   "cat": "sec"
+  },
+  {
+   "name": "【新盟教育-博雅华为Datacom学习大礼包",
+   "kind": "baidu",
+   "kindname": "百度网盘",
+   "url": "https://pan.baidu.com/s/1kK2IGiOFBTVg2Ca_nwring?pwd=zueq",
+   "pwd": "zueq",
+   "srcId": "545644667604",
+   "srcName": "网盘学习资料.DOCX",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "链接: https://pan.baidu.com/s/1kK2IGiOFBTVg2Ca_nwring?pwd=zueq 提取码: zueq",
+   "cat": "net"
+  },
+  {
+   "name": "夸克网盘",
+   "kind": "quark",
+   "kindname": "夸克网盘",
+   "url": "https://pan.quark.cn/s/adb3ecfdbd6d",
+   "pwd": "",
+   "srcId": "545644667604",
+   "srcName": "网盘学习资料.DOCX",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "链接：https://pan.quark.cn/s/adb3ecfdbd6d",
+   "cat": "other"
+  },
+  {
+   "name": "共享文件夹邀请",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/join/gdu1bgo",
+   "pwd": "",
+   "srcId": "545644667604",
+   "srcName": "网盘学习资料.DOCX",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/join/gdu1bgo邀请你加入「共享文件夹_网工材料」，一起文档协作",
+   "cat": "other"
+  },
+  {
+   "name": "金山文档 · 单份",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/ct4Es6PYnAA0",
+   "pwd": "",
+   "srcId": "563402168857",
+   "srcName": "WPS权限相关教学.docx",
+   "srcPath": "练习WPS",
+   "line": "https://www.kdocs.cn/l/ct4Es6PYnAA0",
+   "cat": "tool"
+  },
+  {
+   "name": "广西农业职业技术大学专属福利.otl",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/clgXiFY3c02w",
+   "pwd": "",
+   "srcId": "563402168857",
+   "srcName": "WPS权限相关教学.docx",
+   "srcPath": "练习WPS",
+   "line": "https://www.kdocs.cn/l/clgXiFY3c02w",
+   "cat": "tool"
+  },
+  {
+   "name": "NCRE全国计算机等级考试报考流程.otl",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/cmIObrJZYaya",
+   "pwd": "",
+   "srcId": "563402168857",
+   "srcName": "WPS权限相关教学.docx",
+   "srcPath": "练习WPS",
+   "line": "https://www.kdocs.cn/l/cmIObrJZYaya",
+   "cat": "tool"
+  },
+  {
+   "name": "python-manager-26.4",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/cbe4usxC24CA",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/cbe4usxC24CA",
+   "cat": "tool"
+  },
+  {
+   "name": "pycharm-community-2025.2.6",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/cuB3p1woeX7j",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/cuB3p1woeX7j",
+   "cat": "tool"
+  },
+  {
+   "name": "VMware-Workstation-Full-26H1u1-25688693",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/chNdi3Sm5F5m",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/chNdi3Sm5F5m",
+   "cat": "tool"
+  },
+  {
+   "name": "金山文档 · 单份",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/ci9VPDFUuIZD",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/ci9VPDFUuIZD",
+   "cat": "other"
+  },
+  {
+   "name": "windows server 2019(gxnzd@9665).part1",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/ca8fnVi0Bxb0",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/ca8fnVi0Bxb0",
+   "cat": "tool"
+  },
+  {
+   "name": "windows server 2019(gxnzd@9665).part2",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/cfBWs7yWcfTU",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/cfBWs7yWcfTU",
+   "cat": "tool"
+  },
+  {
+   "name": "openEuler-22.03-LTS-SP4-x86_64-dvd",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/cvG1nlZMtPTa",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/cvG1nlZMtPTa",
+   "cat": "tool"
+  },
+  {
+   "name": "eNSP最新工具（带环境检测工具）",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/cmcHDw6kEncu",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/cmcHDw6kEncu",
+   "cat": "tool"
+  },
+  {
+   "name": "Windows11轻松设置1.11正式版【20250603（可能需要）",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/ctdyh9wx6NAA",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/ctdyh9wx6NAA",
+   "cat": "tool"
+  },
+  {
+   "name": "winrar-x64-621scp",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/chVH6XFxwa9U",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/chVH6XFxwa9U",
+   "cat": "tool"
+  },
+  {
+   "name": "WPS权限相关教学",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/l/cdvBR2fKt8cS",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "https://www.kdocs.cn/l/cdvBR2fKt8cS",
+   "cat": "tool"
+  },
+  {
+   "name": "WPS云文档",
+   "kind": "kdocs",
+   "kindname": "金山文档",
+   "url": "https://www.kdocs.cn/folder/ceMSyJ9Ww4NJ",
+   "pwd": "",
+   "srcId": "580779426701",
+   "srcName": "感谢一路同行，你的星标🌟，是我持续维护班级资源库的动力💪✨.docx",
+   "srcPath": "共享学习空间/专业学习资料",
+   "line": "📂【金山文档 | WPS云文档】【班级云库】广西农职大网络工程技术（本）2502班 🔗https://www.kdocs.cn/folder/ceMSyJ9Ww4NJ",
+   "cat": "tool"
+  }
+ ]
+}

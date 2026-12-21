@@ -316,6 +316,23 @@ if os.path.isdir(xp_raw_src):
     shutil.copytree(xp_raw_src, xp_raw_dst)
     print("xpan-raw:", len(os.listdir(xp_raw_dst)), "份清单原文")
 
+# 校内入口与三份清单原文（drives.json + raw/），站内直接读，不依赖云库
+dr_src_json = os.path.join(ROOT, "data", "resources", "drives.json")
+dr_dst_json = os.path.join(ROOT, "docs", "data", "resources", "drives.json")
+if os.path.exists(dr_src_json):
+    os.makedirs(os.path.dirname(dr_dst_json), exist_ok=True)
+    shutil.copy2(dr_src_json, dr_dst_json)
+dr_raw_src = os.path.join(ROOT, "data", "resources", "raw")
+dr_raw_dst = os.path.join(ROOT, "docs", "data", "resources", "raw")
+if os.path.isdir(dr_raw_src):
+    if os.path.isdir(dr_raw_dst):
+        shutil.rmtree(dr_raw_dst)
+    shutil.copytree(dr_raw_src, dr_raw_dst)
+    _dj = os.path.join(ROOT, "data", "resources", "drives.json")
+    _ds = json.load(open(_dj, encoding="utf-8")).get("stats", {}) if os.path.exists(_dj) else {}
+    print("drives:", _ds.get("school", 0), "个校内入口 ·", _ds.get("misc", 0), "个常用 ·",
+          len(os.listdir(dr_raw_dst)), "份清单原文")
+
 # WPS 班级云库索引：目录与文件逐层抓取，站内可搜、可跳回云库
 wps_path = os.path.join(ROOT, "data", "wps", "library.json")
 if os.path.exists(wps_path):
@@ -473,6 +490,19 @@ if os.path.isdir(sc_src):
         _ad = json.load(open(_ai, encoding="utf-8"))
         print("archive:", _ad.get("stats", {}).get("items", 0), "条存档 ·",
               _ad.get("stats", {}).get("raw", 0), "份原文 ·", _ad.get("fetched", ""))
+
+# 云盘资料清单：云库里挖出来的网盘分享，一份 json 就够
+cl_src = os.path.join(ROOT, "data", "cloud")
+cl_dst = os.path.join(ROOT, "docs", "data", "cloud")
+if os.path.isdir(cl_src):
+    if os.path.isdir(cl_dst):
+        shutil.rmtree(cl_dst)
+    shutil.copytree(cl_src, cl_dst)
+    _cli = os.path.join(cl_dst, "links.json")
+    if os.path.exists(_cli):
+        _cld = json.load(open(_cli, encoding="utf-8"))
+        print("cloud:", _cld.get("stats", {}).get("items", 0), "条分享 ·",
+              _cld.get("stats", {}).get("sources", 0), "份来源")
 
 html = tpl.replace("__BUILD_DATE__", datetime.date.today().isoformat())
 out = os.path.join(ROOT, "docs", "index.html")
@@ -637,6 +667,7 @@ MODS = [
     ("plat", "平台概览", "站点定位、能力与入口", "站"),
     ("bank", "题库", "六例 14 库，按库刷、按段刷", "库"),
     ("security", "网安大纲", "网盾大师课 V7.0 全量节点，可勾进度", "安"),
+    ("cloud", "云盘资料", "班级云库里的网盘分享清单，带提取码", "盘"),
     ("volumes", "知识卷", "长文型与条目型，按章读", "卷"),
     ("passage", "篇式练习", "一节知识点读完就地自测", "篇"),
     ("lab", "虚练台", "网页里的假终端，命令真判分", "练"),

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
-<link rel="stylesheet" href="../../assets/app.css?v=a8fb01d043">
+<link rel="stylesheet" href="../../assets/app.css?v=1704b62db9">
 </head>
 <body data-view="plat">
 
@@ -40,6 +40,7 @@
             <span>站内</span>
             <a href="../../m/passage/">篇式练习</a>
             <a href="../../m/security/">网安大纲</a>
+            <a href="../../m/cloud/">云盘资料</a>
             <a href="#final">期末冲刺</a>
             <a href="#syllabus">教学大纲</a>
             <a href="#resources">资料库</a>
@@ -70,6 +71,7 @@
     <a href="#final">期末</a>
     <a href="#bank">题库</a>
     <a href="#security">网安</a>
+    <a href="#cloud">云盘</a>
     <a href="../../net.html">网络</a>
     <a href="../../linux.html">Linux</a>
     <a href="../../python.html">Python</a>
@@ -96,6 +98,7 @@
           <a href="#bank">开始刷题</a>
           <a href="../../m/passage/">篇式练习</a>
           <a href="#security">网安大纲</a>
+          <a href="#cloud">云盘资料</a>
           <a href="#lab">虚练台</a>
           <a href="#volumes">知识卷</a>
         </div>
@@ -299,6 +302,39 @@
     </div>
   </section>
 
+  <section class="sec" id="cloud">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <div class="no">08 / CLOUD DROPS</div>
+          <h2>云盘资料：同学分享的包，一包一包拆开看</h2>
+        </div>
+        <div class="note">班级云库里几份文件塞的是别人的网盘分享。能打开的都逐包拆了，文件清单存进站内（没下载、没转存）；打不开的只留名字、链接和提取码。名字、提取码照原文抄，一个字没改。</div>
+      </div>
+      <div class="sec-stat" id="clStat"></div>
+
+      <div class="cl-packs" id="clPacks"></div>
+
+      <div class="cl-sub" id="clSub">
+        <b>只留了链接的分享</b>
+        <span>没展开清单的：夸克、金山文档这类要登录或只给一份的，点开自己看。</span>
+      </div>
+      <div class="sec-tools">
+        <input id="clSearch" type="search" placeholder="搜名称：渗透、eNSP、python、winrar、华为…" autocomplete="off">
+        <button class="chip on" data-clcat="all" type="button">全部</button>
+        <button class="chip" data-clcat="sec" type="button">网安</button>
+        <button class="chip" data-clcat="tool" type="button">工具软件</button>
+        <button class="chip" data-clcat="net" type="button">网络</button>
+        <button class="chip" data-clcat="other" type="button">其他</button>
+      </div>
+      <div class="cl-list" id="clList"><div class="vnote">正在读清单…</div></div>
+      <div class="cl-src" id="clSrc"></div>
+      <div class="lib-foot">
+        <span>包内清单由 tools/ingest_xpan.py 抓存，链接索引由 tools/ingest_cloud.py 从云库 460 份全文里抽出，都可重跑。</span>
+        <span class="mono">data/resources/xpan.json · data/cloud/links.json</span>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" id="lab">
     <div class="wrap">
@@ -386,6 +422,14 @@
           <h2>不只是题库，是一个备赛资源平台</h2>
         </div>
         <div class="note">外链新窗口打开；本地大文件只登记、不下载。 · <a href="#wps">云库学习资料 <span id="wpsN">352</span> 项 →</a></div>
+      </div>
+      <div class="drives" id="drives">
+        <div class="drives-h">
+          <b>校内与常用入口</b>
+          <span id="driveStat">—</span>
+        </div>
+        <div class="drives-note">来自班级云库「学校 FTP·VPN 资源 / 各种网络资源」两份清单，原文各存一份在仓库 raw 里；带 IP 的只能在校内网或连 VPN 后打开。</div>
+        <div class="drives-body" id="driveBody"><div class="vnote">正在读取…</div></div>
       </div>
       <div class="rchips" id="rChips">
         <button class="on" data-k="all">全部</button>
@@ -1176,9 +1220,9 @@
 
 <script>window.__LD_V__="b2d81e2611";</script>
 <script src="../../data/bank.js?v=b2d81e2611"></script>
-<script src="../../tts/tts-local.js?v=cd266c84e8"></script>
+<script src="../../tts/tts-local.js?v=89b552c681"></script>
 <script>window.__LD_ENTRY_MOD__={"mod": "final"};</script>
-<script src="../../assets/app.js?v=cd266c84e8"></script>
+<script src="../../assets/app.js?v=89b552c681"></script>
 </main>
 
 <footer>

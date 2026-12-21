@@ -1,0 +1,16 @@
+来源：WPS 云库 · 共享学习空间/专业学习资料 · 【学校官方FTP仓库或者web VPN资源】.docx
+字符：328
+
+学校官方FTP仓库
+ftp://10.0.91.2
+ftp://10.0.91.200
+智慧学工﹣学生端
+https://xgxtsudent.gxnzd.com.cn/Student/Page/StudentHome.html
+资源访问控制系统
+https://vpn.gxnzd.com.cn/login
+广西农业职业技术大学官网
+https://www.gxnzd.edu.cn/
+
+https://bgty.gxnzd.edu.cn/
+
+https://ssl.gxnzd.edu.cn/por/phone_index.csp 广西农业职业技术大学SSL VPN https://ssl.gxnzd.edu.cn/portal/#!/login |

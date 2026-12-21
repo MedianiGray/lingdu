@@ -5,10 +5,10 @@
 (function () {
   "use strict";
 
-  var VIEWS = ["plat", "final", "syllabus", "bank", "security", "lab", "resources", "notes",
+  var VIEWS = ["plat", "final", "syllabus", "bank", "security", "cloud", "lab", "resources", "notes",
                "wps", "method", "volumes", "import", "legal"];
   var BELONG = { top: "plat", home: "plat", wps1: "wps", wps2: "wps", res: "resources", note: "notes",
-                 sec: "security", outline: "security" };
+                 sec: "security", outline: "security", cd: "cloud", clouddrop: "cloud" };
   var last = "";
 
   function resolve(h) {
@@ -47,6 +47,10 @@
     /* 网安大纲 116KB，进这个视图才拉；和记录页同一个做法 */
     if (v === "security" && window.__LD_OPEN_SEC) {
       try { window.__LD_OPEN_SEC(); } catch (e) {}
+    }
+    /* 云盘清单同理，进视图才读 */
+    if (v === "cloud" && window.__LD_OPEN_CLOUD) {
+      try { window.__LD_OPEN_CLOUD(); } catch (e) {}
     }
   }
 
