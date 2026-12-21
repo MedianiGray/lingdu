@@ -2267,7 +2267,7 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 @media(max-width:390px){
   .hero-r{grid-template-columns:1fr}
   .hstat{padding:11px 12px}
-  .hstat b{font-size:20px;display:inline-block;margin-right:8px}
-  .hstat span{display:inline-block;margin:0}
+  .hstat b{font-size:21px}
+  .hstat span{margin-top:1px}
   .sec-phases{grid-template-columns:1fr}
 }
