@@ -7244,6 +7244,56 @@
       });
   }
 
+  /* 三家机构（2026-12-22）：网盾 / 360 智榜样 / 众元网络的公开页各存一份，
+     站内先读原文，外链只当门。数据在 data/vendors/vendors.json，进模块才拉。 */
+  function vdSite(s) {
+    var brief = s.brief
+      ? '<details class="vs-d"><summary>看抓到的正文</summary><div class="vs-sum">' + escR(s.brief) +
+        (s.brief.length >= 780 ? "…" : "") + "</div></details>"
+      : "";
+    var links = "";
+    if (s.url) links += '<a class="vs-go" href="' + escR(s.url) + '" target="_blank" rel="noopener noreferrer">原站 ↗</a>';
+    if (s.raw) links += '<a class="vs-go" href="' + BASE + escR(s.raw) + '" target="_blank" rel="noopener">站内原文</a>';
+    return '<div class="vsite"><div class="vs-h"><b>' + escR(s.name) + "</b><span>" + escR(s.tag || "") + "</span></div>" +
+      (s.desc ? '<div class="vs-meta">' + escR(s.desc) + "</div>" : "") +
+      '<div class="vs-f"><small class="mono">' + (s.bytes ? (s.bytes / 1024).toFixed(0) + " KB · " : "") +
+      (s.fetched || "—") + "</small>" + links + "</div>" + brief + "</div>";
+  }
+
+  function vdPaint() {
+    var box = document.getElementById("vdList");
+    if (!box || box.getAttribute("data-done")) return;
+    box.setAttribute("data-done", "1");
+    fetch(BASE + "data/vendors/vendors.json?v=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var st = d.stats || {};
+        var head = document.getElementById("vdStat");
+        if (head) head.innerHTML =
+          '<div class="sitem"><b>' + (d.vendors || []).length + "</b><span>家机构</span></div>" +
+          '<div class="sitem"><b>' + (st.sites || 0) + "</b><span>个页面</span></div>" +
+          '<div class="sitem"><b>' + (st.ok || 0) + "</b><span>份原文可读</span></div>" +
+          '<div class="sitem"><b class="mono">' + escR(String(d.updated || "").slice(5).replace("-", ".")) +
+          "</b><span>抓取日期</span></div>";
+        box.innerHTML = (d.vendors || []).map(function (v) {
+          return '<div class="vgroup" id="v-' + escR(v.key) + '">' +
+            '<div class="vg-h"><b>' + escR(v.name) + '</b><span class="vg-tag">' + escR(v.kind) + "</span>" +
+            '<small class="mono">' + v.ok + "/" + v.total + "</small></div>" +
+            '<p class="vg-intro">' + escR(v.intro) + "</p>" +
+            '<div class="vg-sites">' + (v.sites || []).map(vdSite).join("") + "</div>" +
+            (v.todo ? '<div class="vg-todo">' + escR(v.todo) + "</div>" : "") + "</div>";
+        }).join("");
+      }).catch(function (e) {
+        box.removeAttribute("data-done");
+        box.innerHTML = '<div class="vnote">读取失败：' + escR(e && e.message || "未知") + "（刷新再试）</div>";
+      });
+  }
+  window.__LD_OPEN_VENDORS = vdPaint;
+  try {
+    var _vh = (location.hash || "").replace(/^#/, "");
+    if (_vh === "vendors" || (_vh === "" && window.__LD_ENTRY_MOD__ && window.__LD_ENTRY_MOD__.mod === "vendors")) vdPaint();
+  } catch (e) {}
+
   (function initResources() {
     var chips = document.getElementById("rChips");
     if (!chips) return;

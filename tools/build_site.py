@@ -504,6 +504,19 @@ if os.path.isdir(cl_src):
         print("cloud:", _cld.get("stats", {}).get("items", 0), "条分享 ·",
               _cld.get("stats", {}).get("sources", 0), "份来源")
 
+# 三家机构的公开页存档：整页 html + 抽出的 txt，站内直接读
+vd_src = os.path.join(ROOT, "data", "vendors")
+vd_dst = os.path.join(ROOT, "docs", "data", "vendors")
+if os.path.isdir(vd_src):
+    if os.path.isdir(vd_dst):
+        shutil.rmtree(vd_dst)
+    shutil.copytree(vd_src, vd_dst)
+    _vj = os.path.join(vd_dst, "vendors.json")
+    if os.path.exists(_vj):
+        _vd = json.load(open(_vj, encoding="utf-8"))
+        print("vendors:", len(_vd.get("vendors", [])), "家 ·",
+              _vd.get("stats", {}).get("ok", 0), "个页面已存档 ·", _vd.get("updated", ""))
+
 html = tpl.replace("__BUILD_DATE__", datetime.date.today().isoformat())
 out = os.path.join(ROOT, "docs", "index.html")
 
@@ -668,6 +681,7 @@ MODS = [
     ("bank", "题库", "六例 14 库，按库刷、按段刷", "库"),
     ("security", "网安大纲", "网盾大师课 V7.0 全量节点，可勾进度", "安"),
     ("cloud", "云盘资料", "班级云库里的网盘分享清单，带提取码", "盘"),
+    ("vendors", "机构资料", "网盾 / 360 智榜样 / 众元，公开页各存一份", "构"),
     ("volumes", "知识卷", "长文型与条目型，按章读", "卷"),
     ("passage", "篇式练习", "一节知识点读完就地自测", "篇"),
     ("lab", "虚练台", "网页里的假终端，命令真判分", "练"),

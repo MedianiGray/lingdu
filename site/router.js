@@ -5,10 +5,10 @@
 (function () {
   "use strict";
 
-  var VIEWS = ["plat", "final", "syllabus", "bank", "security", "cloud", "lab", "resources", "notes",
-               "wps", "method", "volumes", "import", "legal"];
+  var VIEWS = ["plat", "final", "syllabus", "bank", "security", "cloud", "vendors", "lab", "resources",
+               "notes", "wps", "method", "volumes", "import", "legal"];
   var BELONG = { top: "plat", home: "plat", wps1: "wps", wps2: "wps", res: "resources", note: "notes",
-                 sec: "security", outline: "security", cd: "cloud", clouddrop: "cloud" };
+                 sec: "security", outline: "security", cd: "cloud", clouddrop: "cloud", vd: "vendors" };
   var last = "";
 
   function resolve(h) {
@@ -51,6 +51,10 @@
     /* 云盘清单同理，进视图才读 */
     if (v === "cloud" && window.__LD_OPEN_CLOUD) {
       try { window.__LD_OPEN_CLOUD(); } catch (e) {}
+    }
+    /* 三家机构的原文存档，同理 */
+    if (v === "vendors" && window.__LD_OPEN_VENDORS) {
+      try { window.__LD_OPEN_VENDORS(); } catch (e) {}
     }
   }
 

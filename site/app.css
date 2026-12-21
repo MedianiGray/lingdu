@@ -2358,3 +2358,33 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
   .hstat span{margin-top:1px}
   .sec-phases{grid-template-columns:1fr}
 }
+/* ---- 机构资料（2026-12-22）：三家培训机构的公开页存档 ---- */
+.vd-list{display:grid;gap:14px;margin-top:16px}
+.vgroup{border:1px solid var(--line,#e3e5e8);border-radius:14px;padding:14px 15px;background:var(--card,#fff)}
+.vg-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vg-h b{font-size:16px}
+.vg-h small{margin-left:auto;font-size:11px;opacity:.55}
+.vg-tag{font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(14,90,70,.08);color:#0E5A46}
+.vg-intro{margin:7px 0 10px;font-size:13px;line-height:1.65;opacity:.78}
+.vg-sites{display:grid;gap:9px}
+.vsite{border:1px solid var(--line,#eceef0);border-radius:11px;padding:10px 11px}
+.vs-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.vs-h b{font-size:13.5px}
+.vs-h span{font-size:11px;opacity:.55}
+.vs-meta{margin-top:3px;font-size:11.5px;opacity:.6}
+.vs-f{display:flex;align-items:center;gap:10px;margin-top:7px;flex-wrap:wrap}
+.vs-f small{font-size:10.5px;opacity:.5}
+.vs-go{margin-left:auto;font-size:11.5px;padding:3px 9px;border:1px solid var(--line,#e0e3e6);border-radius:999px;text-decoration:none;color:inherit}
+.vs-go+.vs-go{margin-left:0}
+.vs-d{margin-top:7px}
+.vs-d summary{cursor:pointer;font-size:11.5px;opacity:.6;list-style:none}
+.vs-d summary::-webkit-details-marker{display:none}
+.vs-d summary::after{content:" +";opacity:.7}
+.vs-d[open] summary::after{content:" −"}
+.vs-sum{margin-top:6px;font-size:12px;line-height:1.7;opacity:.72;white-space:pre-wrap;max-height:260px;overflow:auto}
+.vg-todo{margin-top:9px;font-size:11.5px;line-height:1.6;opacity:.62;border-left:2px solid rgba(14,90,70,.25);padding-left:8px}
+.vd-foot{margin-top:14px;font-size:11px;opacity:.5}
+@media (max-width:520px){
+  .vs-go{margin-left:0}
+  .vs-f{gap:7px}
+}
