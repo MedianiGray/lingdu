@@ -5,9 +5,10 @@
 (function () {
   "use strict";
 
-  var VIEWS = ["plat", "final", "syllabus", "bank", "lab", "resources", "notes",
+  var VIEWS = ["plat", "final", "syllabus", "bank", "security", "lab", "resources", "notes",
                "wps", "method", "volumes", "import", "legal"];
-  var BELONG = { top: "plat", home: "plat", wps1: "wps", wps2: "wps", res: "resources", note: "notes" };
+  var BELONG = { top: "plat", home: "plat", wps1: "wps", wps2: "wps", res: "resources", note: "notes",
+                 sec: "security", outline: "security" };
   var last = "";
 
   function resolve(h) {

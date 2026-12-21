@@ -441,6 +441,24 @@ if os.path.isdir(pg_src):
         _pv = json.load(open(pi, encoding="utf-8")).get("vols", [])
         print("passage:", len(_pv), "卷 ·", sum(v.get("stats", {}).get("questions", 0) for v in _pv), "题")
 
+# 网安大纲：一份 116KB 的节点表 + 平台清单，进模块时才取
+sc_src = os.path.join(ROOT, "data", "security")
+sc_dst = os.path.join(ROOT, "docs", "data", "security")
+if os.path.isdir(sc_src):
+    if os.path.isdir(sc_dst):
+        shutil.rmtree(sc_dst)
+    os.makedirs(sc_dst)
+    for name in os.listdir(sc_src):
+        src = os.path.join(sc_src, name)
+        if os.path.isfile(src) and name.endswith(".json"):
+            shutil.copyfile(src, os.path.join(sc_dst, name))
+    _oi = os.path.join(sc_dst, "outline.json")
+    if os.path.exists(_oi):
+        _od = json.load(open(_oi, encoding="utf-8"))
+        print("security:", _od.get("stats", {}).get("phases", 0), "阶段 ·",
+              _od.get("stats", {}).get("modules", 0), "模块 ·",
+              _od.get("stats", {}).get("topics", 0), "知识点")
+
 html = tpl.replace("__BUILD_DATE__", datetime.date.today().isoformat())
 out = os.path.join(ROOT, "docs", "index.html")
 
@@ -603,6 +621,7 @@ print("独立库页: %d 个（docs/b/<库>/index.html）+ 目录页" % len(ent_r
 MODS = [
     ("plat", "平台概览", "站点定位、能力与入口", "站"),
     ("bank", "题库", "六例 14 库，按库刷、按段刷", "库"),
+    ("security", "网安大纲", "网盾大师课 V7.0 全量节点，可勾进度", "安"),
     ("volumes", "知识卷", "长文型与条目型，按章读", "卷"),
     ("passage", "篇式练习", "一节知识点读完就地自测", "篇"),
     ("lab", "虚练台", "网页里的假终端，命令真判分", "练"),

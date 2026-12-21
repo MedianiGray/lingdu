@@ -6876,6 +6876,14 @@
         n[cb] += b.n;
       });
       v.textContent = "六例 · " + (n.A + n.B + n.C + n.D + n.F + (n.G || 0)) + " 题";
+      /* 首页数字卡跟着真实题库走，别再手写死数 */
+      var hq = document.getElementById("hQ"), hb = document.getElementById("hBanks");
+      if (hq || hb) {
+        var tot = 0, live = 0;
+        bankList().forEach(function (b) { if (b.n) { tot += b.n; live++; } });
+        if (hq) hq.textContent = tot;
+        if (hb) hb.textContent = live;
+      }
     }
   })();
   lmState().then(setAiBadge);
@@ -8824,6 +8832,270 @@
   else pgBind();
   window.__LD_OPEN_PG = pgOpen;
   window.__LD_PG_STAT = pgVolStat;
+
+  /* ================= 网安大纲（2026-12-21） =================
+     网盾大师课 V7.0 的 2494 个节点：8 阶段 → 17 模块 → 章节 → 知识点。
+     默认只铺模块卡，点开才渲染那一棵；勾选记本机，能按模块/阶段看进度。 */
+  var SEC_DONE = "ld.sec.done";
+  var SEC = { idx: null, byId: null, kids: null, modOf: null, open: {}, q: "", t: 0 };
+
+  function secDoneAll() { return pgGet(SEC_DONE, {}); }
+
+  function secBoot(cb) {
+    if (SEC.idx) { cb(); return; }
+    fetch(BASE + "data/security/outline.json?v=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        SEC.idx = d;
+        SEC.byId = {}; SEC.kids = {}; SEC.modOf = {};
+        (d.nodes || []).forEach(function (n) {
+          SEC.byId[n[0]] = n;
+          var p = n[1] == null ? "_root" : String(n[1]);
+          (SEC.kids[p] = SEC.kids[p] || []).push(n);
+        });
+        (d.nodes || []).forEach(function (n) {
+          if (n[2] !== 1) return;
+          (function walk(id) {
+            SEC.modOf[id] = n[0];
+            (SEC.kids[String(id)] || []).forEach(function (c) { walk(c[0]); });
+          })(n[0]);
+        });
+        cb();
+      }).catch(function () {});
+  }
+
+  function secCount(id, done) {
+    var c = 0, stack = [String(id)];
+    while (stack.length) {
+      var k = stack.pop();
+      (SEC.kids[k] || []).forEach(function (n) {
+        if (n[2] >= 3 && (!done || done[n[0]])) c++;
+        stack.push(String(n[0]));
+      });
+    }
+    return c;
+  }
+
+  function secSubHtml(id, done) {
+    return (SEC.kids[String(id)] || []).map(function (n) {
+      var nid = n[0], lv = n[2], title = esc(n[3]);
+      var has = (SEC.kids[String(nid)] || []).length > 0;
+      if (lv === 2) {
+        return '<details class="sec-ch"><summary><span class="sec-ch-t">' + title +
+          '</span><small>' + secCount(nid) + "</small></summary>" + secSubHtml(nid, done) + "</details>";
+      }
+      if (lv >= 3 && has) {
+        return '<div class="sec-node"><label class="sec-leaf h"><input type="checkbox" data-sid="' + nid + '"' +
+          (done[nid] ? " checked" : "") + '><span>' + title + "</span></label>" +
+          '<div class="sec-subs">' + secSubHtml(nid, done) + "</div></div>";
+      }
+      if (lv >= 3) {
+        return '<label class="sec-leaf"><input type="checkbox" data-sid="' + nid + '"' +
+          (done[nid] ? " checked" : "") + "><span>" + title + "</span></label>";
+      }
+      return secSubHtml(nid, done);
+    }).join("");
+  }
+
+  function secModHtml(m, done, phaseCode) {
+    var total = secCount(m.id), got = secCount(m.id, done);
+    var pct = total ? Math.round(got / total * 100) : 0;
+    var op = !!SEC.open[m.id];
+    return '<div class="secmod' + (op ? " open" : "") + '" data-mod="' + m.id + '">' +
+      '<button type="button" class="secmod-h" data-secmod="' + m.id + '">' +
+      '<span class="secmod-n">' + esc(m.title) + "</span>" +
+      '<span class="secmod-c">' + got + " / " + total + "</span>" +
+      '<span class="secmod-b"><i style="width:' + pct + '%"></i></span></button>' +
+      (op ? '<div class="secmod-bd">' + secSubHtml(m.id, done) + "</div>" : "") +
+      "</div>";
+  }
+
+  function secPhasePct(p, done) {
+    var total = 0, got = 0;
+    p.modules.forEach(function (m) { total += secCount(m.id); got += secCount(m.id, done); });
+    return { total: total, got: got, pct: total ? Math.round(got / total * 100) : 0 };
+  }
+
+  function secTreePaint() {
+    var box = document.getElementById("secTree");
+    if (!box || !SEC.idx) return;
+    var done = secDoneAll();
+    var q = SEC.q.trim();
+    if (q) {
+      var hits = [], low = q.toLowerCase(), flat = low.replace(/\s+/g, "");
+      (SEC.idx.nodes || []).forEach(function (n) {
+        if (n[2] < 3) return;
+        var t = String(n[3]).toLowerCase();
+        /* 两种比法都算命中：原样的和去空格的（"SQL 注入" 与 "SQL注入" 都得搜到） */
+        if (t.indexOf(low) < 0 && t.replace(/\s+/g, "").indexOf(flat) < 0) return;
+        hits.push(n);
+      });
+      if (!hits.length) { box.innerHTML = '<div class="vnote">没搜到「' + esc(q) + "」，换个词试试。</div>"; return; }
+      var cap = hits.slice(0, 120);
+      box.innerHTML = '<div class="sect-hit">命中 <b>' + hits.length + "</b> 个知识点" +
+        (hits.length > 120 ? "，先显示前 120 个，把词写细一点更准" : "") + "</div>" +
+        cap.map(function (n) {
+          var mid = SEC.modOf[n[0]], mn = mid && SEC.byId[mid] ? SEC.byId[mid][3] : "";
+          return '<button type="button" class="sec-hit" data-hitmod="' + mid + '" data-hitsid="' + n[0] + '"><span>' + esc(n[3]) +
+            "</span><small>" + esc(mn) + "</small></button>";
+        }).join("");
+      return;
+    }
+    box.innerHTML = SEC.idx.phases.map(function (p) {
+      var s = secPhasePct(p, done);
+      return '<div class="secstage" id="sec-' + p.code + '">' +
+        '<div class="secstage-h"><div class="sect-t"><b>' + p.code + "</b><span>" + esc(p.name) + "</span></div>" +
+        '<div class="sect-prog"><i style="width:' + s.pct + '%"></i></div>' +
+        '<small class="mono">' + s.got + " / " + s.total + "</small></div>" +
+        '<div class="secstage-mods">' + p.modules.map(function (m) { return secModHtml(m, done, p.code); }).join("") + "</div>" +
+        "</div>";
+    }).join("");
+  }
+
+  function secProgPaint() {
+    var el = document.getElementById("secProg");
+    if (!el || !SEC.idx) return;
+    var done = secDoneAll(), got = 0, total = 0;
+    SEC.idx.phases.forEach(function (p) { var s = secPhasePct(p, done); got += s.got; total += s.total; });
+    el.textContent = "已勾 " + got + " / " + total + " 点 · " + (total ? Math.round(got / total * 100) : 0) + "%";
+  }
+
+  function secPlatPaint() {
+    var box = document.getElementById("secPlat");
+    if (!box || box.getAttribute("data-done")) return;
+    fetch(BASE + "data/security/platforms.json?v=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        box.setAttribute("data-done", "1");
+        box.innerHTML = (d.groups || []).map(function (g) {
+          return '<div class="secg"><div class="secg-h"><b>' + esc(g.name) + "</b><span>" +
+            g.items.length + " 个</span></div><div class=\"secg-tip\">" + esc(g.hint) + "</div>" +
+            '<div class="secg-list">' + g.items.map(function (it) {
+              return '<a class="secg-i" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+                "<b>" + esc(it.name) + "</b><small>" + esc(it.org) + " · " + esc(it.tag) + "</small></a>";
+            }).join("") + "</div></div>";
+        }).join("");
+      }).catch(function () {});
+  }
+
+  function secRender() {
+    var d = SEC.idx;
+    if (!d) return;
+    var st = d.stats || {};
+    var stat = document.getElementById("secStat");
+    if (stat) {
+      stat.innerHTML = [[st.phases, "阶段"], [st.modules, "模块"], [st.topics, "知识点"], [st.ai, "AI 相关点"]]
+        .map(function (x) { return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>"; }).join("");
+    }
+    var ph = document.getElementById("secPhases");
+    if (ph) {
+      ph.innerHTML = d.phases.map(function (p) {
+        return '<button type="button" class="secp" data-secp="' + p.code + '"><b>' + p.code + "</b>" +
+          "<span>" + esc(p.name) + "</span><small>" + p.modules.length + " 模块 · " + p.count + " 点</small></button>";
+      }).join("");
+    }
+    secTreePaint();
+    secProgPaint();
+    secPlatPaint();
+  }
+
+  function secBind() {
+    var root = document.getElementById("security");
+    if (!root) return;
+    root.addEventListener("click", function (e) {
+      var t = e.target;
+      var chip = t.closest ? t.closest("[data-secp]") : null;
+      if (chip) {
+        if (SEC.q) { SEC.q = ""; var si = document.getElementById("secSearch"); if (si) si.value = ""; secTreePaint(); }
+        var go = document.getElementById("sec-" + chip.getAttribute("data-secp"));
+        if (go) go.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      var mh = t.closest ? t.closest("[data-secmod]") : null;
+      if (mh) {
+        var id = mh.getAttribute("data-secmod");
+        if (SEC.open[id]) delete SEC.open[id]; else SEC.open[id] = 1;
+        var card = mh.parentNode;
+        var mod = null;
+        SEC.idx.phases.forEach(function (p) {
+          p.modules.forEach(function (m) { if (String(m.id) === String(id)) mod = m; });
+        });
+        if (mod) card.outerHTML = secModHtml(mod, secDoneAll());
+        return;
+      }
+      var hit = t.closest ? t.closest("[data-hitmod]") : null;
+      if (hit) {
+        var mid = hit.getAttribute("data-hitmod"), sid = hit.getAttribute("data-hitsid");
+        SEC.q = ""; var inp = document.getElementById("secSearch"); if (inp) inp.value = "";
+        SEC.open[mid] = 1;
+        secTreePaint();
+        /* 展开后把命中的那条滚到眼前，并标一下，别让人自己在 241 行里找 */
+        setTimeout(function () {
+          var cbx = document.querySelector('.sec-leaf input[data-sid="' + sid + '"]');
+          if (!cbx) return;
+          var lab = cbx.parentNode;
+          if (lab && lab.className.indexOf("found") < 0) lab.className += " found";
+          if (lab) lab.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (lab) setTimeout(function () { lab.className = lab.className.replace(/\s*found/, ""); }, 2600);
+        }, 60);
+        return;
+      }
+      if (t.id === "secClear") {
+        if (SEC.q) { SEC.q = ""; var s2 = document.getElementById("secSearch"); if (s2) s2.value = ""; secTreePaint(); return; }
+        var allOpen = SEC.idx.phases.every(function (p) { return p.modules.every(function (m) { return SEC.open[m.id]; }); });
+        SEC.open = {};
+        if (!allOpen) SEC.idx.phases.forEach(function (p) { p.modules.forEach(function (m) { SEC.open[m.id] = 1; }); });
+        secTreePaint();
+      }
+    });
+    root.addEventListener("change", function (e) {
+      var cb = e.target;
+      if (!cb || !cb.getAttribute || !cb.getAttribute("data-sid")) return;
+      var done = secDoneAll();
+      if (cb.checked) done[cb.getAttribute("data-sid")] = 1;
+      else delete done[cb.getAttribute("data-sid")];
+      pgPut(SEC_DONE, done);
+      /* 只改数字，不重绘整棵树——勾一行就滚走的体验太差 */
+      var card = cb.closest ? cb.closest(".secmod") : null;
+      if (card) {
+        var id = card.getAttribute("data-mod"), m = null;
+        SEC.idx.phases.forEach(function (p) { p.modules.forEach(function (x) { if (String(x.id) === String(id)) m = x; }); });
+        if (m) {
+          var tot = secCount(m.id), got = secCount(m.id, done), pct = tot ? Math.round(got / tot * 100) : 0;
+          var ct = card.querySelector(".secmod-c"), bb = card.querySelector(".secmod-b i");
+          if (ct) ct.textContent = got + " / " + tot;
+          if (bb) bb.style.width = pct + "%";
+        }
+      }
+      var stage = cb.closest ? cb.closest(".secstage") : null;
+      if (stage) {
+        var code = stage.id.replace("sec-", ""), ph = null;
+        SEC.idx.phases.forEach(function (p) { if (p.code === code) ph = p; });
+        if (ph) {
+          var s = secPhasePct(ph, done);
+          var bar = stage.querySelector(".sect-prog i"), lab = stage.querySelector(".secstage-h small");
+          if (bar) bar.style.width = s.pct + "%";
+          if (lab) lab.textContent = s.got + " / " + s.total;
+        }
+      }
+      secProgPaint();
+    });
+    var si = document.getElementById("secSearch");
+    if (si) si.addEventListener("input", function () {
+      clearTimeout(SEC.t);
+      var v = si.value;
+      SEC.t = setTimeout(function () { SEC.q = v; secTreePaint(); }, 220);
+    });
+    /* 独立页 /m/security/ 进来时如果模块未激活，等路由切过去再拉数据 */
+    if ((location.hash || "").replace("#", "") === "security" || window.__LD_ENTRY_MOD__) secBoot(secRender);
+    window.addEventListener("hashchange", function () {
+      if ((location.hash || "").indexOf("security") >= 0) secBoot(secRender);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", secBind);
+  else secBind();
+  window.__LD_OPEN_SEC = function () { secBoot(secRender); };
+
 
 
   /* 模块独立页（/m/<模块>/）：落地即显示该模块，可带子模式与卷 */

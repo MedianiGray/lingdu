@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
-<link rel="stylesheet" href="../../assets/app.css?v=25118a50fb">
+<link rel="stylesheet" href="../../assets/app.css?v=3554685e89">
 </head>
 <body data-view="plat">
 
@@ -29,6 +29,7 @@
     <nav class="nav">
       <a href="#plat">平台</a>
       <a href="#bank">题库</a>
+      <a href="#security">网安</a>
       <a href="#volumes">知识卷</a>
       <a href="#lab">虚练台</a>
       <a href="#notes">记录</a>
@@ -38,6 +39,7 @@
           <div class="more-col">
             <span>站内</span>
             <a href="../../m/passage/">篇式练习</a>
+            <a href="../../m/security/">网安大纲</a>
             <a href="#final">期末冲刺</a>
             <a href="#syllabus">教学大纲</a>
             <a href="#resources">资料库</a>
@@ -67,6 +69,7 @@
     <a href="#plat">平台</a>
     <a href="#final">期末</a>
     <a href="#bank">题库</a>
+    <a href="#security">网安</a>
     <a href="../../net.html">网络</a>
     <a href="../../linux.html">Linux</a>
     <a href="../../python.html">Python</a>
@@ -85,23 +88,25 @@
 <main id="top">
   <div class="wrap">
     <section class="hero">
-      <div>
-        <span class="ver" id="verLine">六例：第一例 HCIA-AI · 第二例 云赛道 · 第三例 基础软件 · 第四例 网络赛道 · 第五例 入党积极分子 · 第六例 计算机二级</span>
-        <h1>把题收进来，<br>用眼睛记住它。</h1>
-        <p>灵度工坊。题库是主驾，也是第 1 卖点；资料库、记录、虚练台是副驾。这学期先把期末保住——Linux、Python、华为路由与交换三科，考点与自测已经摆上桌。</p>
+      <div class="hero-l">
+        <span class="ver" id="verLine">六例 · 3764 题</span>
+        <h1>灵度工坊</h1>
+        <p class="hero-lead">题库、长文、大纲、终端都在这一处。刷题、背题、听题、读文、动手敲命令，全在浏览器里发生——不装软件、不连服务器、不依赖别人的账号。</p>
+        <div class="hero-tags">
+          <a href="#bank">开始刷题</a>
+          <a href="../../m/passage/">篇式练习</a>
+          <a href="#security">网安大纲</a>
+          <a href="#lab">虚练台</a>
+          <a href="#volumes">知识卷</a>
+        </div>
         <p class="byline">覃祖悦（MedianiGray）维护 · 最近更新 <span class="mono">2026-12-21</span> · <a href="https://github.com/MedianiGray/lingdu" target="_blank" rel="noopener">采集与修复记录在仓库</a></p>
       </div>
-      <ul class="meta">
-        <li><span>平台模块</span><b>5 · 题库为主驾</b></li>
-        <li><span>第一例 · HCIA-AI</span><b id="mCaseA">4 库 · 544 题</b></li>
-        <li><span>第二例 · 云赛道</span><b id="mCaseB">1 库 · 50 题 · 考场占位 1</b></li>
-        <li><span>第三例 · 基础软件</span><b id="mCaseC">0 库</b></li>
-        <li><span>第四例 · 网络赛道</span><b id="mCaseD">0 库</b></li>
-        <li><span>知识卷</span><b>2 卷 · 304 条</b></li>
-        <li><span>虚练关卡</span><b id="mLab">8 关 · 完成 0</b></li>
-        <li><span>外部依赖</span><b>0</b></li>
-        <li><span>解析来源</span><b>本机生成</b></li>
-      </ul>
+      <div class="hero-r">
+        <a class="hstat" href="#bank"><b id="hQ">3764</b><span>题 · 14 个库</span><small>按库刷 · 分段刷 · 听题</small></a>
+        <a class="hstat" href="../../m/passage/"><b>925</b><span>题 · 181 节</span><small>读完一节就测本节</small></a>
+        <a class="hstat" href="#security"><b>2369</b><span>知识点 · 8 阶段</span><small>网安大纲可勾进度</small></a>
+        <a class="hstat" href="#lab"><b id="hLab">73</b><span>关 · 4 个终端</span><small>Linux / VRP / Python / WPS</small></a>
+      </div>
     </section>
   </div>
 
@@ -267,6 +272,31 @@
       <div class="ov-foot"><span class="cap">每段背完自动记一轮：会几张、再背几张、掌握率；没记住的落在这一段自己的清单里，点「只背没记住」反复磨。</span></div>
     </div>
   </div>
+
+  <section class="sec" id="security">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <div class="no">07 / SECURITY</div>
+          <h2>网安这条线：2369 个知识点，排成 8 个阶段走</h2>
+        </div>
+        <div class="note">网盾安全大师课 V7.0 的大纲逐条拆开——筑基、渗透、逆向、内网、免杀、就业，能勾进度、能搜；众测与 SRC 入口收在一处，只做导航不转载。</div>
+      </div>
+      <div class="sec-stat" id="secStat"></div>
+      <div class="sec-phases" id="secPhases"></div>
+      <div class="sec-tools">
+        <input id="secSearch" type="search" placeholder="搜知识点：内网打点、SQL 注入、免杀、AI 安全…" autocomplete="off">
+        <button class="btn-line" id="secClear" type="button">全部展开</button>
+        <span class="cap" id="secProg">—</span>
+      </div>
+      <div class="sec-tree" id="secTree"><div class="vnote">正在读取大纲…</div></div>
+      <div class="sec-plat" id="secPlat"></div>
+      <div class="lib-foot">
+        <span>大纲来自课程页原始数据，只清洗了排版空格、没改内容；勾选与进度只存本机。</span>
+        <span class="mono">data/security</span>
+      </div>
+    </div>
+  </section>
 
 
   <section class="sec" id="lab">
@@ -1144,9 +1174,9 @@
 
 <script>window.__LD_V__="d6d00114be";</script>
 <script src="../../data/bank.js?v=d6d00114be"></script>
-<script src="../../tts/tts-local.js?v=a94474680c"></script>
+<script src="../../tts/tts-local.js?v=a50651a66e"></script>
 <script>window.__LD_ENTRY_MOD__={"mod": "volumes"};</script>
-<script src="../../assets/app.js?v=a94474680c"></script>
+<script src="../../assets/app.js?v=a50651a66e"></script>
 </main>
 
 <footer>
