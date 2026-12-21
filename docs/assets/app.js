@@ -9344,7 +9344,14 @@ window.__BOOT_PLATFORM = function (ctx) {
           var sb = document.querySelector('[data-lm="' + _em.sub + '"]');
           if (sb) sb.click();
         }
-        if (_em.vol) setTimeout(function () { rdOpen(_em.vol); }, 700);
+        if (_em.vol) {
+          /* 独立页进来自动开卷：路由切模块时会先把全屏层收起，所以开一次、再补一次 */
+          setTimeout(function () { rdOpen(_em.vol); }, 900);
+          setTimeout(function () {
+            var o = document.getElementById("readerOv");
+            if (o && o.hidden) rdOpen(_em.vol);
+          }, 2200);
+        }
         if (_em.bank && window.__LD_OPEN_BANK) setTimeout(function () { window.__LD_OPEN_BANK(_em.bank); }, 320);
         if (_em.know && window.__LD_OPEN_KNOW) setTimeout(function () { window.__LD_OPEN_KNOW(); }, 320);
       };
