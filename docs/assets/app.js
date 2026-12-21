@@ -927,11 +927,11 @@ window.__BOOT_PLATFORM = function (ctx) {
      进库、搜索、播报这类真要题的入口先 ensureBanks()，取完再渲染；
      老版本 bank.js 若还带着全量 questions，这里直接认，不会重复取。 */
   var STATS = DATA.stats || null;
-  /* 基础路径：库独立页在 /b/<库>/index.html，页面里的相对引用要抬两级；
+  /* 基础路径：库独立页 /b/<库>/、模块独立页 /m/<模块>/ 都抬两级；
      主站与本地直开都是空串。取题库、知识卷、播报资源都从这里拼。 */
   var BASE = (function () {
     var p = location.pathname || "";
-    return /\/b\/[^\/]+\/(index\.html)?$/.test(p) ? "../../" : "";
+    return /(\/b\/|\/m\/)[^\/]+\/(index\.html)?$/.test(p) ? "../../" : "";
   })();
   var QDIR = BASE + "data/q/";
   var QV = window.__LD_V__ || "1";
@@ -6380,6 +6380,7 @@ window.__BOOT_PLATFORM = function (ctx) {
         '<div class="vbar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="vsub">已过 ' + s.done + ' / ' + total + ' · 掌握 ' + s.mast + ' · 今日到期 ' + s.due + '</div></div>' +
         '<div class="vact">' + (v.local ? '<button class="btn-line del" data-delvol="' + esc(v.id) + '">删</button>' : '') +
+        (v.file || v.local ? '<button class="btn-line rdbtn" data-readvol="' + esc(v.id) + '">读</button>' : '') +
         '<button class="btn-line" data-vol="' + esc(v.id) + '">打开</button></div>' +
         '</div>';
     }).join("");
@@ -6613,6 +6614,8 @@ window.__BOOT_PLATFORM = function (ctx) {
         renderVolList();
         return;
       }
+      var rb = e.target.closest("[data-readvol]");
+      if (rb) { rdOpen(rb.getAttribute("data-readvol")); return; }
       var b = e.target.closest("[data-vol]");
       if (b) openVol(b.getAttribute("data-vol"));
     });
@@ -9115,6 +9118,240 @@ window.__BOOT_PLATFORM = function (ctx) {
   }
   kpBind();
   window.__LD_OPEN_KNOW = kpOpenLib;
+
+  /* ---------- 阅读器：长文按"读小说"的节奏读（2026-12-21） ----------
+     知识卷的两类都走这套：条目型按节、长文型按篇，超长的篇再按字数切章。
+     一次只摊一章，字号行距夜里自便，滚到哪记住，下次打开接着读。 */
+  var RD_FONT = "ld.rd.font", RD_NIGHT = "ld.rd.night", RD_POS = "ld.rd.pos";
+  var RD = { open: false, vol: null, chs: [], i: 0, font: 18, night: false };
+
+  function rdGet(k, d) {
+    try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; }
+  }
+  function rdSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  function rdChs(v) {
+    var raw = [];
+    if (v.articles && v.articles.length) {
+      v.articles.forEach(function (a) {
+        raw.push({ title: a.title || "未命名", kicker: a.when || "", paras: (a.paras || []).slice(), items: null });
+      });
+    } else if (v.sections && v.sections.length) {
+      v.sections.forEach(function (s) {
+        raw.push({
+          title: s.title || "未命名", kicker: "", paras: null,
+          items: (s.items || []).map(function (it) { return { n: it.n || "", text: it.text || "" }; })
+        });
+      });
+    }
+    var out = [], LIMIT = 2200;
+    raw.forEach(function (c) {
+      var len = 0, k;
+      if (c.items) { for (k = 0; k < c.items.length; k++) len += c.items[k].text.length; }
+      else { for (k = 0; k < (c.paras || []).length; k++) len += c.paras[k].length; }
+      if (len <= LIMIT * 1.9) { out.push(c); return; }
+      if (c.items) {
+        var bi = [], li = 0, ni = 1;
+        c.items.forEach(function (it) {
+          bi.push(it); li += it.text.length;
+          if (li >= LIMIT) { out.push({ title: c.title + "（" + ni + "）", kicker: c.kicker, paras: null, items: bi }); bi = []; li = 0; ni++; }
+        });
+        if (bi.length) out.push({ title: c.title + "（" + ni + "）", kicker: c.kicker, paras: null, items: bi });
+      } else {
+        var bp = [], lp = 0, np = 1;
+        (c.paras || []).forEach(function (t) {
+          bp.push(t); lp += t.length;
+          if (lp >= LIMIT) { out.push({ title: c.title + "（" + np + "）", kicker: c.kicker, paras: bp, items: null }); bp = []; lp = 0; np++; }
+        });
+        if (bp.length) out.push({ title: c.title + "（" + np + "）", kicker: c.kicker, paras: bp, items: null });
+      }
+    });
+    return out;
+  }
+
+  function rdPosAll() { var a = rdGet(RD_POS, {}); return a && typeof a === "object" ? a : {}; }
+  function rdPosOf(id) {
+    var p = rdPosAll()[id];
+    return (p && p.sc) ? p : { last: 0, sc: {} };
+  }
+  function rdPosPut(id, i, top) {
+    var a = rdPosAll(), p = a[id] && a[id].sc ? a[id] : { last: 0, sc: {} };
+    p.last = i;
+    if (typeof top === "number") p.sc[i] = Math.round(top);
+    a[id] = p;
+    rdSet(RD_POS, a);
+  }
+
+  function rdApplyPref() {
+    var ov = document.getElementById("readerOv");
+    if (!ov) return;
+    ov.style.setProperty("--rd-fs", RD.font + "px");
+    ov.classList.toggle("night", !!RD.night);
+    var nb = document.getElementById("rdNight");
+    if (nb) nb.classList.toggle("on", !!RD.night);
+  }
+
+  function rdPaint(restore) {
+    var ov = document.getElementById("readerOv");
+    if (!ov || ov.hidden || !RD.vol) return;
+    var c = RD.chs[RD.i] || { title: "", paras: [] };
+    document.getElementById("rdVol").textContent = RD.vol.title || "知识卷";
+    document.getElementById("rdCh").textContent = "第 " + (RD.i + 1) + " / " + RD.chs.length + " 章";
+    document.getElementById("rdProg").textContent = (RD.i + 1) + " / " + RD.chs.length;
+    var html = '<article class="rd-article"><h1>' + esc(c.title) + '</h1>';
+    if (c.kicker) html += '<div class="rd-kicker">' + esc(c.kicker) + '</div>';
+    if (c.items) {
+      html += c.items.map(function (it) {
+        return '<p class="rd-item"><b>' + esc(it.n) + '</b>' + esc(it.text) + '</p>';
+      }).join("");
+    } else {
+      html += (c.paras || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join("");
+    }
+    html += '<div class="rd-end">' + (RD.i + 1 < RD.chs.length
+      ? '<button class="btn-line" data-rd="next" type="button">读完这章 · 下一章 →</button>'
+      : '<span>这卷读到头了</span>') + '</div></article>';
+    var b = document.getElementById("rdBody");
+    b.innerHTML = html;
+    b.scrollTop = restore ? (rdPosOf(RD.vol.id).sc[RD.i] || 0) : 0;
+  }
+
+  function rdGo(i) {
+    if (!RD.chs.length) return;
+    var b = document.getElementById("rdBody");
+    if (b && RD.vol) rdPosPut(RD.vol.id, RD.i, b.scrollTop);
+    RD.i = Math.max(0, Math.min(RD.chs.length - 1, i));
+    rdPaint(false);
+    rdPosPut(RD.vol.id, RD.i, 0);
+  }
+
+  function rdDir(on) {
+    var d = document.getElementById("rdDir");
+    if (!d || !RD.vol) return;
+    if (on === undefined) on = d.hidden;
+    if (!on) { d.hidden = true; return; }
+    d.innerHTML = '<div class="rd-dirt"><b>' + esc(RD.vol.title || "知识卷") + '</b><span>' + RD.chs.length + ' 章</span></div>' +
+      RD.chs.map(function (c, i) {
+        return '<button class="rd-dirrow' + (i === RD.i ? " on" : "") + '" data-rdgo="' + i + '" type="button"><i>' + (i + 1) + '</i>' + esc(c.title) + '</button>';
+      }).join("");
+    d.hidden = false;
+    var cur = d.querySelector(".rd-dirrow.on");
+    if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "center" });
+  }
+
+  function rdOpen(id) {
+    if (!VOL.idx) {
+      /* 常见于从独立页直接进：卷索引还没取过，先把索引取回来再开 */
+      volFetch("data/knowledge/index.json").then(function (idx) {
+        VOL.idx = idx || { volumes: [] };
+        rdOpen(id);
+      }).catch(function () { VOL.idx = VOL.idx || { volumes: [] }; rdOpen(id); });
+      return;
+    }
+    var vols = allVols(), meta = null, k;
+    for (k = 0; k < vols.length; k++) if (vols[k].id === id) meta = vols[k];
+    if (!meta) { flashNav("没找到这卷"); return; }
+    var ov = document.getElementById("readerOv");
+    if (!ov) return;
+    ov.hidden = false;
+    RD.open = true;
+    document.body.style.overflow = "hidden";
+    document.getElementById("rdBody").innerHTML = '<article class="rd-article"><p class="rd-load">正在取卷…</p></article>';
+    document.getElementById("rdVol").textContent = meta.title || "知识卷";
+    document.getElementById("rdCh").textContent = "";
+    document.getElementById("rdProg").textContent = "—";
+    rdDir(false);
+    var load = meta.local
+      ? Promise.resolve(localVols().filter(function (v) { return v.id === id; })[0])
+      : volFetch("data/knowledge/" + meta.file);
+    load.then(function (v) {
+      if (!v) throw new Error("卷没了");
+      RD.vol = v;
+      RD.vol.id = meta.id;
+      RD.chs = rdChs(v);
+      if (!RD.chs.length) RD.chs = [{ title: meta.title || "知识卷", paras: ["这卷还没有正文。"] }];
+      RD.i = Math.min(rdPosOf(meta.id).last || 0, RD.chs.length - 1);
+      rdApplyPref();
+      rdPaint(true);
+    }).catch(function () {
+      document.getElementById("rdBody").innerHTML = '<article class="rd-article"><p class="rd-load">取卷失败，检查网络后重试。</p></article>';
+    });
+  }
+
+  function rdClose() {
+    var ov = document.getElementById("readerOv");
+    if (!ov || ov.hidden) return;
+    if (RD.vol && RD.open) {
+      var b = document.getElementById("rdBody");
+      if (b) rdPosPut(RD.vol.id, RD.i, b.scrollTop);
+    }
+    ov.hidden = true;
+    rdDir(false);
+    RD.open = false;
+    if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+  }
+
+  function rdBind() {
+    var ov = document.getElementById("readerOv");
+    if (!ov) return;
+    RD.font = rdGet(RD_FONT, 18) || 18;
+    RD.night = !!rdGet(RD_NIGHT, false);
+    rdApplyPref();
+    ov.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.id === "rdDir") { rdDir(false); return; }
+      var go = t.closest ? t.closest("[data-rdgo]") : null;
+      if (go) { rdGo(parseInt(go.getAttribute("data-rdgo"), 10) || 0); rdDir(false); return; }
+      var b = t.closest ? t.closest("[data-rd]") : null;
+      if (!b) return;
+      var a = b.getAttribute("data-rd");
+      if (a === "dir") rdDir();
+      else if (a === "font+") { RD.font = Math.min(26, RD.font + 1); rdSet(RD_FONT, RD.font); rdApplyPref(); }
+      else if (a === "font-") { RD.font = Math.max(14, RD.font - 1); rdSet(RD_FONT, RD.font); rdApplyPref(); }
+      else if (a === "night") { RD.night = !RD.night; rdSet(RD_NIGHT, RD.night); rdApplyPref(); }
+      else if (a === "prev") rdGo(RD.i - 1);
+      else if (a === "next") rdGo(RD.i + 1);
+    });
+    var x = document.getElementById("rdExit");
+    if (x) x.addEventListener("click", rdClose);
+    var body = document.getElementById("rdBody"), tm = 0;
+    if (body) body.addEventListener("scroll", function () {
+      if (!RD.vol) return;
+      clearTimeout(tm);
+      tm = setTimeout(function () { rdPosPut(RD.vol.id, RD.i, body.scrollTop); }, 400);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ov.hidden) return;
+      if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+      var k = ev.key;
+      if (k === "Escape") { ev.preventDefault(); if (!document.getElementById("rdDir").hidden) rdDir(false); else rdClose(); }
+      else if (k === "ArrowLeft" || k === "PageUp") { ev.preventDefault(); rdGo(RD.i - 1); }
+      else if (k === "ArrowRight" || k === "PageDown") { ev.preventDefault(); rdGo(RD.i + 1); }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", rdBind);
+  else rdBind();
+  window.__LD_OPEN_READ = rdOpen;
+
+  /* 模块独立页（/m/<模块>/）：落地即显示该模块，可带子模式与卷 */
+  try {
+    var _em = window.__LD_ENTRY_MOD__;
+    if (_em) {
+      var _mod = typeof _em === "string" ? _em : (_em.mod || "plat");
+      var _pick = function () {
+        if (window.__LD_SHOW) { try { window.__LD_SHOW(_mod); } catch (e) {} }
+        else location.hash = _mod;
+        if (_em.sub) {
+          var sb = document.querySelector('[data-lm="' + _em.sub + '"]');
+          if (sb) sb.click();
+        }
+        if (_em.vol) setTimeout(function () { rdOpen(_em.vol); }, 700);
+        if (_em.bank && window.__LD_OPEN_BANK) setTimeout(function () { window.__LD_OPEN_BANK(_em.bank); }, 320);
+        if (_em.know && window.__LD_OPEN_KNOW) setTimeout(function () { window.__LD_OPEN_KNOW(); }, 320);
+      };
+      setTimeout(_pick, 420);
+    }
+  } catch (e) {}
+
 
   /* 平台层 + 虚练台（代码在 site/platform.js，构建时拼在前面） */
   try {

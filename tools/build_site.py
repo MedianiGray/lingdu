@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+﻿#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """把模板、引擎、题库数据合成单文件站点 docs/index.html。"""
 import json, os, datetime, shutil
@@ -541,7 +541,8 @@ for k, b in (payload.get("banks") or {}).items():
     page = page.replace("<title>灵度工坊 · 题库与期末</title>",
                         "<title>%s · 灵度工坊题库</title>" % bn)
     page = (page.replace('href="manifest.webmanifest"', 'href="../../manifest.webmanifest"')
-                .replace('href="icon.svg"', 'href="../../icon.svg"'))
+                .replace('href="icon.svg"', 'href="../../icon.svg"')
+                .replace('href="./', 'href="../../'))
     # 入口变量必须排在 app.js 之前：app.js 一执行就会读它
     page = page.replace('<script src="../../assets/app.js',
                         '<script>window.__LD_ENTRY__={bank:%s};</script>\n<script src="../../assets/app.js'
@@ -575,3 +576,105 @@ a.home{margin-top:18px;text-align:center;background:#fff;color:#0E5A46;font-weig
 <ul>%s</ul><a class="home" href="../">回到灵度工坊首页</a></body></html>""" % rows
 open(os.path.join(broot, "index.html"), "w", encoding="utf-8", newline="\n").write(idx)
 print("独立库页: %d 个（docs/b/<库>/index.html）+ 目录页" % len(ent_rows))
+
+# ---- 每个模块一条独立网址（2026-12-21）----
+# 题库已经能一库一址，其余模块同样处理：/m/<模块>/ 打开就落在那个模块上，
+# 虚练台的四个子模式、知识卷的每一卷也各有自己的页。首页顶栏"更多"里有总目录 /m/。
+MODS = [
+    ("plat", "平台概览", "站点定位、能力与入口", "站"),
+    ("bank", "题库", "五例 13 库，按库刷、按段刷", "库"),
+    ("volumes", "知识卷", "长文型与条目型，按章读", "卷"),
+    ("lab", "虚练台", "网页里的假终端，命令真判分", "练"),
+    ("notes", "记录", "本机做题记录、正确率、错题", "记"),
+    ("final", "期末冲刺", "期末卷与套题", "末"),
+    ("syllabus", "教学大纲", "课程大纲对照", "纲"),
+    ("resources", "资料库", "课件、链接、文档", "料"),
+    ("wps", "云库", "WPS 与云文档入口", "云"),
+    ("method", "背题法", "背题的节奏与方法", "法"),
+    ("import", "导入", "上传题库、生成独立库页", "入"),
+    ("legal", "声明", "来源、版权与免责", "明"),
+]
+LABS = [
+    ("linux", "Linux 实训", "8 关文件与权限"),
+    ("vrp", "VRP 网络", "16 关真机同款命令"),
+    ("py", "Python", "8 关脚本练习"),
+    ("wps", "WPS 操作题", "41 题按步骤做"),
+]
+
+mroot = os.path.join(ROOT, "docs", "m")
+if os.path.isdir(mroot):
+    _sh_ent.rmtree(mroot)
+os.makedirs(mroot)
+
+def _m_page(entry, title, sub=None, desc=None):
+    d = os.path.join(mroot, sub or entry)
+    os.makedirs(d, exist_ok=True)
+    p = _re_ent.sub(r'(src|href)="(assets|data|tts)/', r'\1="../../\2/', html)
+    p = p.replace("<title>灵度工坊 · 题库与期末</title>", "<title>%s · 灵度工坊</title>" % title)
+    p = (p.replace('href="manifest.webmanifest"', 'href="../../manifest.webmanifest"')
+          .replace('href="icon.svg"', 'href="../../icon.svg"')
+          .replace('href="./', 'href="../../'))
+    ent = json.dumps(entry, ensure_ascii=False)
+    p = p.replace('<script src="../../assets/app.js',
+                  '<script>window.__LD_ENTRY_MOD__=%s;</script>\n<script src="../../assets/app.js' % ent, 1)
+    p = p.replace("</body>",
+                  '<script>if(!window.__LD_ENTRY_MOD__){window.__LD_ENTRY_MOD__=%s;}</script>\n</body>' % ent)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(p)
+    return d
+
+for k, nm, ds, ch in MODS:
+    _m_page({"mod": k}, "%s · %s" % (nm, ds.split("，")[0]), sub=k)
+for sk, sn, sd in LABS:
+    _m_page({"mod": "lab", "sub": sk}, "%s · 虚练台" % sn, sub="lab-" + sk)
+
+# 知识卷每卷一页：打开直接进阅读器
+vol_rows = []
+try:
+    _kidx = json.load(open(os.path.join(ROOT, "data", "knowledge", "index.json"), encoding="utf-8"))
+    for v in (_kidx.get("volumes") or []):
+        vid = v.get("id")
+        if not vid:
+            continue
+        _m_page({"mod": "volumes", "vol": vid}, v.get("title") or vid, sub="vol-" + vid)
+        st = v.get("stats") or {}
+        vol_rows.append((vid, v.get("title") or vid, st.get("chars") or 0, v.get("kindLabel") or ""))
+except Exception as e:
+    print("知识卷页跳过:", e)
+
+# /m/ 总目录
+def _mrow(href, name, meta):
+    return ('<li><a href="%s/"><b>%s</b><span>%s</span></a></li>' % (href, name, meta))
+
+g_mod = "".join(_mrow(k, "<i>%s</i>%s" % (ch, nm), ds) for k, nm, ds, ch in MODS)
+g_lab = "".join(_mrow("lab-" + sk, sn, sd) for sk, sn, sd in LABS)
+g_vol = "".join(_mrow("vol-" + vid, t, "%s 字 · %s" % (c, kl)) for vid, t, c, kl in vol_rows)
+g_bank = "".join(_mrow("../b/" + k, b.get("name") or k, "%s 题" % (b.get("n") or 0))
+                 for k, b in (payload.get("banks") or {}).items() if (b.get("n") or 0))
+g_course = "".join(
+    '<li><a href="../../%s"><b>%s</b><span>专题页</span></a></li>' % (h, n)
+    for h, n in [("net.html", "网络"), ("linux.html", "Linux"), ("python.html", "Python"),
+                 ("ai31.html", "3+1"), ("ledger.html", "台账")])
+
+idx = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部页面 · 灵度工坊</title>
+<style>body{margin:0;padding:24px 18px 60px;background:#0E5A46;color:#fff;
+font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+h1{font-size:19px;margin:0 0 4px}p.o{opacity:.72;font-size:13px;margin:0 0 20px}
+h2{font-size:12.5px;font-weight:600;opacity:.7;letter-spacing:.08em;margin:22px 0 8px;font-family:Consolas,monospace}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+a{display:block;padding:12px 15px;border-radius:12px;background:rgba(255,255,255,.1);
+color:#fff;text-decoration:none}a:active{background:rgba(255,255,255,.2)}
+b{font-weight:600;display:block}a span{font-size:12px;opacity:.7}
+b i{font-style:normal;display:inline-block;width:1.5em;opacity:.6;font-family:Consolas,monospace}
+a.home{margin-top:20px;text-align:center;background:#fff;color:#0E5A46;font-weight:600}</style>
+</head><body><h1>全部页面</h1><p class="o">每个模块、每个子模式、每一卷都有自己的网址</p>
+<h2>模块</h2><ul>%s</ul>
+<h2>虚练台 · 子模式</h2><ul>%s</ul>
+<h2>知识卷 · 每卷一页</h2><ul>%s</ul>
+<h2>题库 · 每库一页</h2><ul>%s</ul>
+<h2>专题页</h2><ul>%s</ul>
+<a class="home" href="../">回到灵度工坊首页</a></body></html>""" % (g_mod, g_lab, g_vol, g_bank, g_course)
+open(os.path.join(mroot, "index.html"), "w", encoding="utf-8", newline="\n").write(idx)
+print("模块页: %d 个（docs/m/<模块>/）+ %d 个虚练子模式 + %d 卷 + 目录页"
+      % (len(MODS), len(LABS), len(vol_rows)))

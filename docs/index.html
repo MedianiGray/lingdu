@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
-<link rel="stylesheet" href="assets/app.css?v=b85dd47ca2">
+<link rel="stylesheet" href="assets/app.css?v=15c8f10e18">
 </head>
 <body data-view="plat">
 
@@ -28,22 +28,34 @@
     <a class="brand" href="#top"><span class="mark">灵</span><span>灵度工坊</span><small>LINGDU</small></a>
     <nav class="nav">
       <a href="#plat">平台</a>
-      <a href="#final">期末</a>
-      <a href="#syllabus">大纲</a>
       <a href="#bank">题库</a>
-      <a href="./net.html">网络</a>
-      <a href="./linux.html">Linux</a>
-      <a href="./python.html">Python</a>
-      <a href="./ai31.html">3+1</a>
-      <a href="./ledger.html">台账</a>
-      <a href="#lab">虚练台</a>
-      <a href="#resources">资料库</a>
-      <a href="#wps">云库</a>
-      <a href="#notes">记录</a>
-      <a href="#method">背题法</a>
       <a href="#volumes">知识卷</a>
-      <a href="#import">导入</a>
-      <a href="#legal">声明</a>
+      <a href="#lab">虚练台</a>
+      <a href="#notes">记录</a>
+      <div class="more" id="moreBox">
+        <button class="more-b" id="moreBtn" type="button" aria-expanded="false">更多 ⌄</button>
+        <div class="more-m" id="moreM" hidden>
+          <div class="more-col">
+            <span>站内</span>
+            <a href="#final">期末冲刺</a>
+            <a href="#syllabus">教学大纲</a>
+            <a href="#resources">资料库</a>
+            <a href="#wps">云库</a>
+            <a href="#method">背题法</a>
+            <a href="#import">导入</a>
+            <a href="#legal">声明</a>
+          </div>
+          <div class="more-col">
+            <span>专题页</span>
+            <a href="./net.html">网络</a>
+            <a href="./linux.html">Linux</a>
+            <a href="./python.html">Python</a>
+            <a href="./ai31.html">3+1</a>
+            <a href="./ledger.html">台账</a>
+            <a href="./m/">全部页面</a>
+          </div>
+        </div>
+      </div>
     </nav>
     <div class="hd-act">
       <span class="ai-dot" id="aiDot"><i></i><span id="aiText">本地模型检测中</span></span>
@@ -1131,8 +1143,8 @@
 
 <script>window.__LD_V__="9538a26739";</script>
 <script src="data/bank.js?v=9538a26739"></script>
-<script src="tts/tts-local.js?v=cd0e07d43e"></script>
-<script src="assets/app.js?v=cd0e07d43e"></script>
+<script src="tts/tts-local.js?v=27cefaffa3"></script>
+<script src="assets/app.js?v=27cefaffa3"></script>
 </main>
 
 <footer>
@@ -1141,10 +1153,50 @@
     <span>静态页面 · 无追踪 · 无第三方脚本</span>
   </div>
 </footer>
+
+<!-- 阅读器（2026-12-21）：长文按"读小说"的节奏来——一次一章、字号行距随人调、位置记住
+     下次接着读。知识卷的两类（条目型 / 长文型）都走这一套，不再塞在页面里滚。 -->
+<div class="stage reader" id="readerOv" hidden>
+  <div class="rd-hd">
+    <button class="rd-x" id="rdExit" type="button">← 返回</button>
+    <div class="rd-title"><b id="rdVol">知识卷</b><span id="rdCh"></span></div>
+    <div class="rd-tools">
+      <button data-rd="dir" type="button">目录</button>
+      <button data-rd="font-" type="button" aria-label="字号减小">A−</button>
+      <button data-rd="font+" type="button" aria-label="字号增大">A+</button>
+      <button data-rd="night" type="button" id="rdNight">夜间</button>
+    </div>
+  </div>
+  <div class="rd-body" id="rdBody"></div>
+  <div class="rd-ft">
+    <button data-rd="prev" type="button">上一章</button>
+    <span id="rdProg">—</span>
+    <button data-rd="next" type="button">下一章</button>
+  </div>
+  <div class="rd-dir" id="rdDir" hidden></div>
+</div>
+
 <button id="toTop" class="totop" type="button" aria-label="回到顶部">↑</button>
 <script>
 (function(){
   var btn=document.getElementById("toTop");
+  /* 顶栏"更多"：点开、点外收、选中就收 */
+  var mb=document.getElementById("moreBtn"), mm=document.getElementById("moreM");
+  if(mb&&mm){
+    mb.addEventListener("click",function(e){
+      e.stopPropagation();
+      var o=mm.hidden; mm.hidden=!o;
+      mb.setAttribute("aria-expanded",o?"true":"false");
+    });
+    document.addEventListener("click",function(e){
+      if(mm.hidden) return;
+      if(mm.contains(e.target)||e.target===mb) { if(mm.contains(e.target)){mm.hidden=true;mb.setAttribute("aria-expanded","false");} return; }
+      mm.hidden=true; mb.setAttribute("aria-expanded","false");
+    });
+    document.addEventListener("keydown",function(e){
+      if(e.key==="Escape"&&!mm.hidden){mm.hidden=true;mb.setAttribute("aria-expanded","false");}
+    });
+  }
   var sb=document.getElementById("volSideBtn"), vst=document.getElementById("volStage");
   if(sb&&vst){
     sb.addEventListener("click",function(){
