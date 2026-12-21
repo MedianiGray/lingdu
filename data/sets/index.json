@@ -48,6 +48,22 @@
     "withAnswer": 132,
     "dropped": 0
    }
+  },
+  {
+   "key": "ncre",
+   "name": "WPS 二级理论题库",
+   "source": "云库文档 545148750371.docx（537 题，含正确答案与解析）",
+   "case": "G",
+   "uploaded": "2026-12-21",
+   "stats": {
+    "n": 537,
+    "s": 537,
+    "m": 0,
+    "j": 0,
+    "f": 0,
+    "withAnswer": 537,
+    "dropped": 70
+   }
   }
  ]
 }

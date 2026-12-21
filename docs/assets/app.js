@@ -1872,7 +1872,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     var headD = gD.length ? ('<tr class="casehdr"><td colspan="5"><b>第四例 · 网络赛道</b>' +
       '<span>数通 DCN 安全方向 ' + gD.reduce(function (a, b) { return a + b.n; }, 0) +
       ' 题 · 安全 / 无线 / 路由交换，答案随题给出</span></td></tr>') : "";
-    var headE = gE.length ? ('<tr class="casehdr"><td colspan="5"><b>第五例 · 我的上传</b>' +
+    var headE = gE.length ? ('<tr class="casehdr"><td colspan="5"><b>我的上传</b>' +
       '<span>没有学科归属的套，单列单独练 ' + gE.reduce(function (a, b) { return a + b.n; }, 0) +
       ' 题</span></td></tr>') : "";
     rows.innerHTML = headA + gA.map(bankRow).join("") + headB + gB.map(bankRow).join("") +
@@ -2040,6 +2040,8 @@ window.__BOOT_PLATFORM = function (ctx) {
         banks: ["netbank"], tracks: ["net", "general"]},
     F: {name: "第五例 · 入党积极分子", sub: "党章党规 · 党史 · 指导思想 · 纪律与作风",
         banks: ["rcd"], tracks: ["general"]},
+    G: {name: "第六例 · 计算机二级", sub: "公共基础 · WPS 文字/表格/演示 · 537 题",
+        banks: ["ncre"], tracks: ["general"]},
   };
 
   /* 上传套：每一次上传的习题集单列一套、单列一库，可单独搜、单独练。
@@ -2058,7 +2060,7 @@ window.__BOOT_PLATFORM = function (ctx) {
   });
   var ORPHAN_SETS = SETS.filter(function (s) { return !SET_CASE[s.key]; });
   if (ORPHAN_SETS.length) {
-    CASES.E = {name: "第五例 · 我的上传", sub: "每次上传单列一套 · 单独搜 · 单独练",
+    CASES.E = {name: "我的上传", sub: "每次上传单列一套 · 单独搜 · 单独练",
                banks: ORPHAN_SETS.map(function (s) { return s.key; }), tracks: ["general"]};
   }
 
@@ -2279,7 +2281,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     }
   }
 
-  var CASE_ORDER = {A: 1, B: 2, C: 3, D: 4, E: 5, F: 6};
+  var CASE_ORDER = {A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7};
   function renderCaseEntries() {
     var el = document.getElementById("caseEntries");
     if (!el) return;
@@ -7746,7 +7748,7 @@ window.__BOOT_PLATFORM = function (ctx) {
         if (n[cb] == null) n[cb] = 0;
         n[cb] += b.n;
       });
-      v.textContent = "五例 · " + (n.A + n.B + n.C + n.D + n.F) + " 题";
+      v.textContent = "六例 · " + (n.A + n.B + n.C + n.D + n.F + (n.G || 0)) + " 题";
     }
   })();
   lmState().then(setAiBadge);

@@ -212,6 +212,9 @@ if os.path.isdir(sets_dir):
                 for _f in ("answerNote", "doubtNote", "dupOf", "inferred", "tip", "af", "fmt"):
                     if q.get(_f):
                         item[_f] = q[_f]
+                # 套题自带的逐题解析（云库里抽出来的题多半带原文解析）
+                if q.get("ex"):
+                    item["ex"] = q["ex"]
                 xs = (xchk.get("q") or {}).get(s["key"] + ":" + str(q["no"]))
                 if xs:
                     item["xv"] = xs
@@ -556,7 +559,8 @@ for k, b in (payload.get("banks") or {}).items():
 # /b/ 目录页：一库一行，方便记和分享
 ent_rows.sort(key=lambda r: (-r[2]))
 CASE_TXT = {"A": "第一例 · HCIA-AI", "B": "第二例 · 云赛道", "C": "第三例 · 基础软件",
-            "D": "第四例 · 网络赛道", "E": "我的上传", "F": "第五例 · 入党积极分子"}
+            "D": "第四例 · 网络赛道", "E": "我的上传", "F": "第五例 · 入党积极分子",
+            "G": "第六例 · 计算机二级"}
 rows = "".join(
     '<li><a href="%s/"><b>%s</b><span>%s 题 · %s</span></a></li>' % (
         k, bn.replace("<", "&lt;"), n, CASE_TXT.get(c, c or "题库"))
@@ -582,7 +586,7 @@ print("独立库页: %d 个（docs/b/<库>/index.html）+ 目录页" % len(ent_r
 # 虚练台的四个子模式、知识卷的每一卷也各有自己的页。首页顶栏"更多"里有总目录 /m/。
 MODS = [
     ("plat", "平台概览", "站点定位、能力与入口", "站"),
-    ("bank", "题库", "五例 13 库，按库刷、按段刷", "库"),
+    ("bank", "题库", "六例 14 库，按库刷、按段刷", "库"),
     ("volumes", "知识卷", "长文型与条目型，按章读", "卷"),
     ("lab", "虚练台", "网页里的假终端，命令真判分", "练"),
     ("notes", "记录", "本机做题记录、正确率、错题", "记"),
