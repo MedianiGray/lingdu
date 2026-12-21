@@ -9996,11 +9996,12 @@ window.__BOOT_PLATFORM = function (ctx) {
     });
     /* 独立页 /m/security/ 进来时如果模块未激活，等路由切过去再拉数据 */
     if ((location.hash || "").replace("#", "") === "security" || window.__LD_ENTRY_MOD__) secBoot(secRender);
-    /* /m/<mod>/ 的入口脚本排在 app.js 之后才落 __LD_ENTRY_MOD__，等一拍再兜一次 */
-    [300, 900].forEach(function (ms) {
+    /* /m/<mod>/ 的入口脚本、路由可能都排在 app.js 之后，隔两拍按视图兜底再兜一次 */
+    [260, 900, 1800].forEach(function (ms) {
       setTimeout(function () {
         if (SEC.idx) return;
-        if (window.__LD_ENTRY_MOD__ || (location.hash || "").indexOf("security") >= 0) secBoot(secRender);
+        var dv = document.body.getAttribute("data-view") || "";
+        if (dv === "security" || window.__LD_ENTRY_MOD__ || (location.hash || "").indexOf("security") >= 0) secBoot(secRender);
       }, ms);
     });
     window.addEventListener("hashchange", function () {
@@ -12000,6 +12001,10 @@ window.__BOOT_PLATFORM = function (ctx) {
     /* 记录页的数据是本机实时算的：每次进这个模块重算一遍，别显示上次的旧数 */
     if (v === "notes" && window.__LD_REC) {
       try { window.__LD_REC(); } catch (e) {}
+    }
+    /* 网安大纲 116KB，进这个视图才拉；和记录页同一个做法 */
+    if (v === "security" && window.__LD_OPEN_SEC) {
+      try { window.__LD_OPEN_SEC(); } catch (e) {}
     }
   }
 

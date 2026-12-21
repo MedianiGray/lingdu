@@ -9088,11 +9088,12 @@
     });
     /* 独立页 /m/security/ 进来时如果模块未激活，等路由切过去再拉数据 */
     if ((location.hash || "").replace("#", "") === "security" || window.__LD_ENTRY_MOD__) secBoot(secRender);
-    /* /m/<mod>/ 的入口脚本排在 app.js 之后才落 __LD_ENTRY_MOD__，等一拍再兜一次 */
-    [300, 900].forEach(function (ms) {
+    /* /m/<mod>/ 的入口脚本、路由可能都排在 app.js 之后，隔两拍按视图兜底再兜一次 */
+    [260, 900, 1800].forEach(function (ms) {
       setTimeout(function () {
         if (SEC.idx) return;
-        if (window.__LD_ENTRY_MOD__ || (location.hash || "").indexOf("security") >= 0) secBoot(secRender);
+        var dv = document.body.getAttribute("data-view") || "";
+        if (dv === "security" || window.__LD_ENTRY_MOD__ || (location.hash || "").indexOf("security") >= 0) secBoot(secRender);
       }, ms);
     });
     window.addEventListener("hashchange", function () {

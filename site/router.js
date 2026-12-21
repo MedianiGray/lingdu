@@ -44,6 +44,10 @@
     if (v === "notes" && window.__LD_REC) {
       try { window.__LD_REC(); } catch (e) {}
     }
+    /* 网安大纲 116KB，进这个视图才拉；和记录页同一个做法 */
+    if (v === "security" && window.__LD_OPEN_SEC) {
+      try { window.__LD_OPEN_SEC(); } catch (e) {}
+    }
   }
 
   function route() {
