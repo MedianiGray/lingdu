@@ -8085,9 +8085,11 @@ window.__BOOT_PLATFORM = function (ctx) {
     box.innerHTML = head + xp.packs.map(function (p) {
       var badge = p.platform === "baidu" ? "百度网盘" : p.platform === "quark" ? "夸克网盘" : "金山文档";
       if (p.skip || p.need_login) {
+        var xlink = p.url
+          ? '<a class="xp-a" href="' + esc(p.url) + '" target="_blank" rel="noopener">打开分享页</a>'
+          : '<span class="dc-priv">链接未公开</span>';
         return '<div class="xp off"><div class="xp-t"><b>' + esc(p.name) + "</b><small>" + badge + "</small></div>" +
-          '<div class="xp-note">' + esc(p.note || "") + "</div>" +
-          '<a class="xp-a" href="' + esc(p.url) + '" target="_blank" rel="noopener">打开分享页</a></div>';
+          '<div class="xp-note">' + esc(p.note || "") + "</div>" + xlink + "</div>";
       }
       var list = (p.files || []).map(function (f) {
         return '<div class="xp-row"><span>' + (f.dir ? "▸ " : "") + esc(f.n) + "</span><small>" + esc(f.s) + "</small></div>";
