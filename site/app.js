@@ -8735,6 +8735,44 @@
     pgTocPaint();
   }
 
+  /* 听本节：只念题干 + 正确答案（就是"背题模式"的听法），声音走站内自带 TTS */
+  function pgSay() {
+    var L = PG.vol && (PG.vol.lessons || [])[PG.i];
+    if (!L) return;
+    if (!window.TTSLocal) return;
+    if (TTSLocal.ready && !TTSLocal.ready() && TTSLocal.boot) TTSLocal.boot();
+    var buf = [L.title];
+    (L.questions || []).forEach(function (q, i) {
+      buf.push("第" + (i + 1) + "题。" + q.q);
+      if (q.t === "j") buf.push("答案" + (q.a[0] === "J" ? "正确" : "错误"));
+      else {
+        buf.push("正确答案" + q.a.join(""));
+        buf.push(q.a.map(function (k) {
+          var at = "ABCD".indexOf(k);
+          return at >= 0 && q.o && q.o[at] ? q.o[at] : "";
+        }).filter(Boolean).join("；"));
+      }
+    });
+    var rate = Math.max(0.25, Math.min(8, Number((TTS.opt && TTS.opt.rate) || 1)));
+    var text = buf.join("。");
+    var btn = document.getElementById("pgSay");
+    var speak = function () {
+      try { TTSLocal.speak(text, { rate: rate }); } catch (e) {}
+      if (btn) btn.textContent = "听题";
+    };
+    /* 第一次要装引擎（模型随站点走），装完直接接着念，别让人再点一次 */
+    if (TTSLocal.ready && !TTSLocal.ready()) {
+      if (btn) btn.textContent = "准备中…";
+      try {
+        var pr = TTSLocal.boot();
+        if (pr && pr.then) pr.then(speak, function () { if (btn) btn.textContent = "听题"; });
+        else speak();
+        return;
+      } catch (e) { if (btn) btn.textContent = "听题"; }
+    }
+    speak();
+  }
+
   function pgBind() {
     var ov = document.getElementById("pgOv");
     if (!ov) return;
@@ -8742,6 +8780,10 @@
     if (x) x.addEventListener("click", pgClose);
     var tb = document.getElementById("pgTocBtn");
     if (tb) tb.addEventListener("click", function () { pgToc(); });
+    var sy = document.getElementById("pgSay");
+    if (sy) sy.addEventListener("click", pgSay);
+    var sx = document.getElementById("pgSayX");
+    if (sx) sx.addEventListener("click", function () { try { if (window.TTSLocal) TTSLocal.stop(); } catch (e) {} });
     ov.addEventListener("click", function (e) {
       var t = e.target;
       if (t && t.id === "pgTocBox") { pgToc(false); return; }
