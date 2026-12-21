@@ -6828,9 +6828,14 @@
     var v = document.getElementById("verLine");
     if (v) {
       /* 一律按 caseOf 归属算，别再手写白名单——漏一个 key 就会把套算进错的例 */
-      var n = { A: 0, B: 0, C: 0, D: 0, E: 0 };
-      bankList().forEach(function (b) { if (b.n) n[caseOf(b)] += b.n; });
-      v.textContent = "四例 · " + (n.A + n.B + n.C + n.D) + " 题";
+      var n = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+      bankList().forEach(function (b) {
+        if (!b.n) return;
+        var cb = caseOf(b);
+        if (n[cb] == null) n[cb] = 0;
+        n[cb] += b.n;
+      });
+      v.textContent = "五例 · " + (n.A + n.B + n.C + n.D + n.F) + " 题";
     }
   })();
   lmState().then(setAiBadge);
