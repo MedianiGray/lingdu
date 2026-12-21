@@ -19,7 +19,13 @@
      进库、搜索、播报这类真要题的入口先 ensureBanks()，取完再渲染；
      老版本 bank.js 若还带着全量 questions，这里直接认，不会重复取。 */
   var STATS = DATA.stats || null;
-  var QDIR = "data/q/";
+  /* 基础路径：库独立页在 /b/<库>/index.html，页面里的相对引用要抬两级；
+     主站与本地直开都是空串。取题库、知识卷、播报资源都从这里拼。 */
+  var BASE = (function () {
+    var p = location.pathname || "";
+    return /\/b\/[^\/]+\/(index\.html)?$/.test(p) ? "../../" : "";
+  })();
+  var QDIR = BASE + "data/q/";
   var QV = window.__LD_V__ || "1";
   var LQ = { ok: {}, pend: {}, total: Q.length >= (DATA.count || 0) && (DATA.count || 0) > 0 };
   function allBankKeys() {
@@ -179,7 +185,7 @@
   var store = load();
   if (store._pruned) { delete store._pruned; persist(); }
   function load() {
-    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {}, log: {}, hist: [], histUndo: null, tries: {}, seg: {} };
+    var base = { wrong: [], mark: [], ans: {}, cache: {}, custom: [], wrongAt: {}, sched: {}, log: {}, hist: [], histUndo: null, tries: {}, seg: {}, kp: {} };
     try {
       var raw = JSON.parse(localStorage.getItem(LS) || "{}");
       if (raw && typeof raw === "object") {
@@ -195,6 +201,7 @@
         base.histUndo = raw.histUndo || null;
         base.tries = raw.tries || {};
         base.seg = raw.seg || {};
+        base.kp = raw.kp || {};
         /* 老数据里「点进入就落一条」的空场次（done:0 且没结束）会占满 80 条上限，
            真实练习记录被挤掉。载入时只留最近一条空场次，其余丢掉——它们没有作答内容。 */
         var keepEmpty = false, before = base.hist.length;
@@ -1224,7 +1231,11 @@
     renderBankBar(ck);
     renderTypeBar();
     var title = document.getElementById("stageBank");
-    if (title) title.textContent = CASES[ck].name + (bk === "all" ? "" : " · " + shortBankName(bk)) +
+    /* 库名已经含在例名里（HCIA-AI / 网络赛道）就别再拼一遍，标题不重复 */
+    var shortn = bk === "all" ? "" : shortBankName(bk);
+    var core = shortn.replace(/题库$/, "");
+    if (core && CASES[ck].name.indexOf(core) > -1) shortn = "";
+    if (title) title.textContent = CASES[ck].name + (shortn ? " · " + shortn : "") +
       (S.type === "all" ? "" : " · " + (TYPE[S.type] || "") + "专练");
     renderAll();
     /* 停在统计页时切库，看板必须立刻跟着切，不能还挂着整例的数 */
@@ -1327,6 +1338,25 @@
     renderCaseResources(ck);
     renderCaseStats(ck);
   }
+
+  /* 每库独立网址的落点：/b/<库>/ 带 __LD_ENTRY__，主站也吃 ?bank=<库>。
+     打开就停在那一库的做题页，不用先过首页。 */
+  function openBankKey(key) {
+    if (!key) return false;
+    if (key === "all") return false;
+    var ck = null;
+    for (var c in CASES) {
+      if (CASES[c] && (CASES[c].banks || []).indexOf(key) > -1) { ck = c; break; }
+    }
+    if (!ck) { flashNav("没有这个库：" + key); return false; }
+    withBanks(key, shortBankName(key) + " 的题", function () {
+      openCaseNow(ck);
+      switchSub(key);
+      flashNav("已打开 " + shortBankName(key));
+    });
+    return true;
+  }
+  window.__LD_OPEN_BANK = openBankKey;
 
   function switchCaseTab(tab) {
     var st = document.getElementById("stage");
@@ -4904,7 +4934,7 @@
   }
   function volSave(o) { try { localStorage.setItem(VOL_KEY, JSON.stringify(o)); } catch (e) {} }
   function volFetch(path) {
-    return fetch(path, { cache: "no-cache" }).then(function (r) {
+    return fetch(BASE + path, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     });
@@ -6003,6 +6033,14 @@
         sc0 = "bank:" + S.bank;
       }
       openSearch(sc0);
+    }
+    else if (tool === "lnk") {
+      if (!S.sub || S.sub === "all") { flashNav("先在这一例里点一个库，再复制它的网址"); return; }
+      var lu = "https://medianigray.github.io/lingdu/b/" + S.sub + "/";
+      var lok = function () { flashNav("已复制本库网址：" + lu); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lu).then(lok, function () { flashNav(lu); });
+      } else flashNav(lu);
     }
     else if (tool === "export") document.getElementById("exportBtn").click();
     else if (tool === "reset") document.getElementById("resetBtn").click();
@@ -7765,12 +7803,405 @@
         LD_URL.copy(b.getAttribute("data-cp"), b);
       });
     }
+    /* 独立库页 / ?bank=<库>：地址一打开就落在那一库。
+       入口变量在页面里注入，app.js 有可能先跑——所以到点再读一次。 */
     var P;
     try { P = new URLSearchParams(location.search); } catch (e) { P = { get: function () { return null; } }; }
-    if (P.get("doc")) setTimeout(function () { openDoc(P.get("doc"), P.get("q") || ""); }, 260);
-    else if (P.get("set")) setTimeout(function () { gotoSet(P.get("set")); }, 420);
+    var entNow = function () {
+      return window.__LD_ENTRY__ || (P.get("bank") ? { bank: P.get("bank") } : null);
+    };
+    setTimeout(function () { var e2 = entNow(); if (e2 && e2.bank) openBankKey(e2.bank); }, 420);
+    if (!entNow()) {
+      if (P.get("doc")) setTimeout(function () { openDoc(P.get("doc"), P.get("q") || ""); }, 260);
+      else if (P.get("set")) setTimeout(function () { gotoSet(P.get("set")); }, 420);
+    }
     renderMyRec();
   })();
+
+  /* ---------- 应知应会：知识点卡背诵（2026-12-21）----------
+     卡片由已入库题库翻成（tools/build_know.py）：正面是要回忆的问题，背面是要记住的答案。
+     分段背诵照搬分段刷题的骨架——一库切段、每段单独记掌握率、没记住的只磨这些；
+     差别在于"判分"是人自己给的（记住了 / 没记住），题不判，答案不做成选项。 */
+  var KP_SIZE_KEY = "ld.kp.size";
+  var KP = {
+    cache: {}, lib: null, key: "", cards: [], view: [],
+    size: 20, seg: 0, i: 0, back: false, onlyMiss: false,
+    round: { ok: {}, miss: {} }, open: false
+  };
+  var KP_KIND = { fill: "填空", single: "单选", multi: "多选", judge: "判断", qa: "简答" };
+
+  function kpLibraries() { return ((DATA.know || {}).libraries) || []; }
+  function kpSizeLoad() {
+    var v = parseInt(localStorage.getItem(KP_SIZE_KEY) || "", 10);
+    return (v > 0 && v <= 200) ? v : 20;
+  }
+  function kpSizeSave(v) { try { localStorage.setItem(KP_SIZE_KEY, String(v)); } catch (e) {} }
+  function kpKeyOf(key, size, seg) { return "kp|" + key + "|" + size + "|" + seg; }
+  function kpRec(key, size, seg) { return (store.kp || {})[kpKeyOf(key, size, seg)] || null; }
+  function kpChunks() { return Math.max(1, Math.ceil(KP.cards.length / KP.size)); }
+  function kpRange(seg) {
+    var from = seg * KP.size, to = Math.min(KP.cards.length, from + KP.size);
+    return { from: from, to: to };
+  }
+  /* 整库掌握率：只算当前每段张数口径下、已经背过的段（最近一轮的平均），不掺没背的 */
+  function kpOverallRate(key) {
+    var st = store.kp || {}, pre = "kp|" + key + "|", size = kpSizeLoad();
+    var done = 0, ok = 0;
+    Object.keys(st).forEach(function (k) {
+      if (k.indexOf(pre) !== 0) return;
+      var p = k.split("|");
+      if (parseInt(p[2], 10) !== size) return;
+      var r = ((st[k] || {}).rounds || [])[0];
+      if (r) { done += r.n || 0; ok += r.ok || 0; }
+    });
+    return done ? Math.round(ok / done * 100) : null;
+  }
+
+  function renderKnowEntry() {
+    var box = document.getElementById("knowEntry");
+    if (!box) return;
+    var libs = kpLibraries();
+    if (!libs.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var lib = libs[0];
+    var size = kpSizeLoad();
+    var segs = Math.max(1, Math.ceil((lib.count || 0) / size));
+    var r = kpOverallRate(lib.key);
+    var t = document.getElementById("keTitle");
+    var d = document.getElementById("keDesc");
+    if (t) t.textContent = lib.name + " · 背知识点";
+    if (d) {
+      d.textContent = "题库翻成一张张卡：正面是要回忆的问题，翻面看要记住的答案。按段背，" +
+        "每段单独记掌握率，没记住的下轮只背这些。共 " + (lib.count || 0) + " 张。";
+    }
+    var n1 = document.getElementById("keN"), n2 = document.getElementById("keSegN"), n3 = document.getElementById("keRate");
+    if (n1) n1.textContent = lib.count || 0;
+    if (n2) n2.textContent = segs;
+    if (n3) n3.textContent = (r == null ? "—" : r + "%");
+  }
+
+  function kpLoadCards(key) {
+    if (KP.cache[key]) return Promise.resolve(KP.cache[key]);
+    return volFetch("data/know/" + encodeURIComponent(key) + ".json").then(function (d) {
+      var cs = (d && d.cards) || [];
+      KP.cache[key] = cs;
+      return cs;
+    });
+  }
+
+  function kpOpenLib(key) {
+    var libs = kpLibraries();
+    var lib = libs.filter(function (l) { return l.key === key; })[0] || libs[0];
+    if (!lib) { flashNav("还没有知识点库"); return; }
+    KP.key = lib.key; KP.lib = lib;
+    KP.size = kpSizeLoad(); KP.seg = 0; KP.i = 0; KP.back = false; KP.onlyMiss = false;
+    KP.round = { ok: {}, miss: {} };
+    var st = document.getElementById("kpStage");
+    if (!st) return;
+    st.hidden = false; KP.open = true;
+    document.body.style.overflow = "hidden";
+    var tt = document.getElementById("kpTitle");
+    if (tt) tt.textContent = lib.name;
+    var txt = document.getElementById("kpText");
+    if (txt) txt.textContent = "正在取知识卡…";
+    kpLoadCards(lib.key).then(function (cards) {
+      KP.cards = cards;
+      kpSegStart(0, false);
+    }).catch(function (e) {
+      if (txt) txt.textContent = "知识卡没取下来：" + ((e && e.message) || e) + "；检查网络后重试。";
+    });
+  }
+
+  function kpClose() {
+    var st = document.getElementById("kpStage");
+    if (st) st.hidden = true;
+    KP.open = false;
+    kpSpeakStop();
+    document.body.style.overflow = "";
+    renderKnowEntry();
+  }
+
+  function kpSegStart(seg, onlyMiss) {
+    var n = KP.cards.length;
+    if (!n) return;
+    var chunks = kpChunks();
+    seg = Math.max(0, Math.min(chunks - 1, seg | 0));
+    KP.seg = seg; KP.onlyMiss = !!onlyMiss;
+    var rg = kpRange(seg);
+    var list = KP.cards.slice(rg.from, rg.to);
+    if (onlyMiss) {
+      var rec = kpRec(KP.key, KP.size, seg) || {};
+      var miss = rec.miss || [];
+      var sub = list.filter(function (c) { return miss.indexOf(c.id) > -1; });
+      if (!sub.length) { flashNav("这一段没有要重背的卡"); KP.onlyMiss = false; }
+      else list = sub;
+    }
+    KP.view = list; KP.i = 0; KP.back = false;
+    KP.round = { ok: {}, miss: {} };
+    kpRender();
+  }
+
+  function kpStat() {
+    var ok = Object.keys(KP.round.ok).length, bad = Object.keys(KP.round.miss).length;
+    return { ok: ok, bad: bad, n: KP.view.length, done: ok + bad };
+  }
+
+  function kpRender() {
+    var st = document.getElementById("kpStage");
+    if (!st || st.hidden) return;
+    var c = KP.view[KP.i];
+    var tag = document.getElementById("kpTag"), no = document.getElementById("kpNo");
+    var txt = document.getElementById("kpText"), side = document.getElementById("kpSide");
+    var flip = document.getElementById("kpFlip"), prog = document.getElementById("kpProg");
+    if (!c) {
+      if (txt) txt.textContent = "这一段没有卡。";
+      if (side) side.textContent = "";
+      return;
+    }
+    if (tag) tag.textContent = (c.g || "未归类") + " · " + (KP_KIND[c.k] || "知识");
+    if (no) no.textContent = "第 " + c.i + " / " + KP.cards.length + " 张" + (c.no ? " · 原题 " + c.no : "");
+    if (txt) {
+      txt.className = "kp-txt" + (KP.back ? " back" : "");
+      txt.textContent = KP.back ? c.b : c.f;
+      txt.scrollTop = 0;
+    }
+    if (side) side.textContent = KP.back ? "点一下回到正面" : "点一下翻面";
+    if (flip) flip.textContent = KP.back ? "回到正面" : "翻面";
+    var rg = kpRange(KP.seg);
+    if (prog) {
+      prog.textContent = (KP.i + 1) + " / " + KP.view.length +
+        (KP.onlyMiss ? " · 只背没记住" : "") +
+        " · 第 " + (KP.seg + 1) + "/" + kpChunks() + " 段（" + (rg.from + 1) + "–" + rg.to + " 张）";
+    }
+    kpRenderBar();
+  }
+
+  function kpRenderBar() {
+    var bar = document.getElementById("kpBar");
+    if (!bar || bar.hidden) {
+      var rec0 = kpRec(KP.key, KP.size, KP.seg) || {};
+      if (bar) bar.hidden = false;
+      if (bar) bar.classList.toggle("done", !!(rec0.rounds && rec0.rounds.length));
+    }
+    var rg = kpRange(KP.seg), s = kpStat();
+    var rec = kpRec(KP.key, KP.size, KP.seg) || {};
+    var last = (rec.rounds || [])[0];
+    var rate = s.done ? Math.round(s.ok / s.done * 100) : (last && last.n ? Math.round(last.ok / last.n * 100) : null);
+    var e = function (id) { return document.getElementById(id); };
+    if (e("kbName")) e("kbName").textContent = "第 " + (KP.seg + 1) + "/" + kpChunks() + " 段";
+    if (e("kbRange")) e("kbRange").textContent = (rg.from + 1) + "–" + rg.to + " 张";
+    if (e("kbOk")) e("kbOk").textContent = s.ok;
+    if (e("kbBad")) e("kbBad").textContent = s.bad;
+    if (e("kbRate")) {
+      var b = e("kbRate");
+      b.textContent = (rate == null ? "—" : rate + "%");
+      b.className = rate == null ? "" : (rate >= 90 ? "great" : (rate >= 70 ? "mid" : "bad"));
+    }
+    var mb = e("kbMissBtn");
+    if (mb) {
+      var missN = (rec.miss || []).length;
+      mb.hidden = !missN;
+      mb.textContent = "只背没记住 " + missN;
+    }
+  }
+
+  function kpGrade(ok) {
+    var c = KP.view[KP.i];
+    if (!c) return;
+    var s = kpStat();
+    if (s.n && s.done >= s.n) { flashNav("这一段这一轮已经背完，点「重背本段」或「下一段」"); return; }
+    if (ok) { KP.round.ok[c.id] = 1; delete KP.round.miss[c.id]; }
+    else { KP.round.miss[c.id] = 1; delete KP.round.ok[c.id]; }
+    var s2 = kpStat();
+    var all = s2.done >= s2.n;
+    if (KP.i < KP.view.length - 1) { KP.i++; KP.back = false; }
+    else KP.back = true;
+    if (all) kpSettle();
+    kpRender();
+  }
+
+  /* 一轮背完：记一条轮次（只背没记住的轮不记），并把这一段自己的待背清单独更新 */
+  function kpSettle() {
+    var s = kpStat();
+    if (!s.n) return;
+    var k = kpKeyOf(KP.key, KP.size, KP.seg);
+    store.kp = store.kp || {};
+    var rec = store.kp[k] || { rounds: [], miss: [] };
+    if (!KP.onlyMiss) {
+      rec.rounds = rec.rounds || [];
+      rec.rounds.unshift({ at: Date.now(), n: s.n, ok: s.ok });
+      if (rec.rounds.length > 12) rec.rounds.length = 12;
+    }
+    var miss = (rec.miss || []).slice();
+    Object.keys(KP.round.miss).forEach(function (id) { if (miss.indexOf(id) < 0) miss.push(id); });
+    Object.keys(KP.round.ok).forEach(function (id) {
+      var i = miss.indexOf(id);
+      if (i > -1) miss.splice(i, 1);
+    });
+    rec.miss = miss;
+    store.kp[k] = rec;
+    persist();
+    var rate = Math.round(s.ok / s.n * 100);
+    flashNav((KP.onlyMiss ? "只背一轮结束：还剩 " : "本段背完：" + s.ok + "/" + s.n + " 会 · 掌握率 " + rate + "%，待背 ") +
+      (KP.onlyMiss ? miss.length + " 张没记住" : miss.length + " 张"));
+  }
+
+  function kpMove(d) {
+    var j = KP.i + d;
+    if (j < 0 || j >= KP.view.length) { flashNav(d < 0 ? "已经是第一张" : "已经是最后一张"); return; }
+    KP.i = j; KP.back = false;
+    kpSpeakStop();
+    kpRender();
+  }
+
+  function kpSpeak(text) {
+    if (!text) return;
+    try {
+      if (window.TTSLocal && TTSLocal.ready && TTSLocal.ready()) {
+        var rate = Math.max(0.25, Math.min(8, Number((TTS.opt && TTS.opt.rate) || 1) || 1));
+        kpSpeakStop();
+        TTSLocal.speak(text, { rate: rate });
+        return;
+      }
+      if (window.TTSLocal && TTSLocal.boot) { try { TTSLocal.boot(); } catch (e) {} }
+    } catch (e) {}
+    try {
+      if (window.speechSynthesis) {
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-CN";
+        speechSynthesis.speak(u);
+      }
+    } catch (e2) {}
+  }
+  function kpSpeakStop() {
+    try { if (window.TTSLocal && TTSLocal.stop) TTSLocal.stop(); } catch (e) {}
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  }
+  /* 念这张：正面只念问题；已经在背面就连答案一起念（背完一遍顺带听一遍正确答案） */
+  function kpSayNow() {
+    var c = KP.view[KP.i];
+    if (!c) return;
+    kpSpeak(KP.back ? (c.f + "。答案：" + c.b) : c.f);
+  }
+
+  function renderKpSeg() {
+    var e = function (id) { return document.getElementById(id); };
+    var size = KP.size, chunks = kpChunks();
+    var sum = e("kpSegSum");
+    var list = e("kpSegList");
+    var sizes = e("kpSegSizes");
+    if (sizes) {
+      Array.prototype.forEach.call(sizes.querySelectorAll(".chip"), function (b) {
+        b.classList.toggle("on", parseInt(b.getAttribute("data-n"), 10) === size);
+      });
+    }
+    var nIn = e("kpSegN"); if (nIn && document.activeElement !== nIn) nIn.value = String(size);
+    if (e("kpSegMeta")) {
+      e("kpSegMeta").textContent = "共 " + KP.cards.length + " 张，按每段 " + size + " 张切成 " + chunks +
+        " 段；改数字后段号会跟着变，已背的记录按原段数留着。";
+    }
+    if (sum) {
+      var done = 0, ok = 0, hit = 0, missAll = 0;
+      for (var i = 0; i < chunks; i++) {
+        var r = kpRec(KP.key, size, i);
+        if (!r) continue;
+        var last = (r.rounds || [])[0];
+        if (last) { done += last.n || 0; ok += last.ok || 0; hit++; }
+        missAll += (r.miss || []).length;
+      }
+      sum.innerHTML = "整库：已背 <b>" + hit + "</b>/" + chunks + " 段 · 已背段掌握率 <b>" +
+        (done ? Math.round(ok / done * 100) + "%" : "—") + "</b> · 待背 <b>" + missAll + "</b> 张";
+    }
+    if (!list) return;
+    var html = "";
+    for (var s = 0; s < chunks; s++) {
+      var rg = kpRange(s), r2 = kpRec(KP.key, size, s) || {};
+      var lt = (r2.rounds || [])[0];
+      var rate = lt && lt.n ? Math.round(lt.ok / lt.n * 100) : null;
+      var cls = rate == null ? "none" : (rate >= 90 ? "great" : (rate >= 70 ? "mid" : "bad"));
+      var missN = (r2.miss || []).length;
+      html += '<div class="seg-row' + (missN ? " has-wrong" : "") + '" data-kpgo="' + s + '">' +
+        '<span class="sr-i">' + (s + 1 < 10 ? "0" : "") + (s + 1) + "</span>" +
+        '<span class="sr-rng">' + (rg.from + 1) + "–" + rg.to + " 张</span>" +
+        '<span class="sr-rate ' + cls + '">' + (rate == null ? "未背" : rate + "%") + "</span>" +
+        '<span class="sr-sub">' + (lt ? ("会 " + lt.ok + " / " + lt.n) : (s === KP.seg ? "当前段" : "")) + "</span>" +
+        '<span class="sr-w">' + (missN ? "待背 " + missN : "") + "</span>" +
+        '<button class="linkbtn sr-go" type="button" data-kpgo="' + s + '">背这段</button></div>';
+    }
+    list.innerHTML = html;
+  }
+
+  function kpBind() {
+    var e = function (id) { return document.getElementById(id); };
+    var box = e("knowEntry");
+    if (box) box.addEventListener("click", function (ev) {
+      if (ev.target.closest && ev.target.closest("#knowOpen")) kpOpenLib(kpLibraries()[0].key);
+    });
+    if (e("kpExit")) e("kpExit").addEventListener("click", kpClose);
+    if (e("kpCard")) e("kpCard").addEventListener("click", function () { KP.back = !KP.back; kpRender(); });
+    if (e("kpFlip")) e("kpFlip").addEventListener("click", function () { KP.back = !KP.back; kpRender(); });
+    if (e("kpKnow")) e("kpKnow").addEventListener("click", function () { kpGrade(true); });
+    if (e("kpMiss")) e("kpMiss").addEventListener("click", function () { kpGrade(false); });
+    if (e("kpPrev")) e("kpPrev").addEventListener("click", function () { kpMove(-1); });
+    if (e("kpNextB")) e("kpNextB").addEventListener("click", function () { kpMove(1); });
+    if (e("kpSay")) e("kpSay").addEventListener("click", kpSayNow);
+    if (e("kpStop")) e("kpStop").addEventListener("click", kpSpeakStop);
+    if (e("kpSegBtn")) e("kpSegBtn").addEventListener("click", function () {
+      if (!KP.cards.length) { flashNav("先打开一个知识库"); return; }
+      renderKpSeg(); openOverlay("kpSegOv");
+    });
+    var bar = e("kpBar");
+    if (bar) bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-kb]") : null;
+      if (!b) return;
+      var what = b.getAttribute("data-kb");
+      if (what === "re") kpSegStart(KP.seg, false);
+      else if (what === "miss") kpSegStart(KP.seg, true);
+      else if (what === "next") kpSegStart(KP.seg + 1, false);
+      else if (what === "list") { renderKpSeg(); openOverlay("kpSegOv"); }
+    });
+    var ov = e("kpSegOv");
+    if (ov) ov.addEventListener("click", function (ev) {
+      var go = ev.target.closest ? ev.target.closest("[data-kpgo]") : null;
+      if (go) {
+        var s = parseInt(go.getAttribute("data-kpgo"), 10);
+        closeOverlay("kpSegOv");
+        kpSegStart(s, false);
+        return;
+      }
+      var chip = ev.target.closest ? ev.target.closest("#kpSegSizes .chip") : null;
+      if (chip) {
+        KP.size = parseInt(chip.getAttribute("data-n"), 10) || 20;
+        kpSizeSave(KP.size);
+        if (KP.cards.length) kpSegStart(0, false);
+        renderKpSeg();
+      }
+    });
+    var nIn = e("kpSegN");
+    if (nIn) nIn.addEventListener("change", function () {
+      var v = parseInt(nIn.value, 10);
+      if (!(v > 0 && v <= 200)) { nIn.value = String(KP.size); return; }
+      KP.size = v;
+      kpSizeSave(v);
+      if (KP.cards.length) kpSegStart(0, false);
+      renderKpSeg();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (!KP.open) return;
+      if (/^(input|textarea|select)$/i.test((ev.target && ev.target.tagName) || "")) return;
+      var k = ev.key;
+      if (k === " " || k === "Enter") { ev.preventDefault(); KP.back = !KP.back; kpRender(); }
+      else if (k === "ArrowLeft") { ev.preventDefault(); kpMove(-1); }
+      else if (k === "ArrowRight") { ev.preventDefault(); kpMove(1); }
+      else if (k === "1") { ev.preventDefault(); kpGrade(true); }
+      else if (k === "2") { ev.preventDefault(); kpGrade(false); }
+      else if (k === "Escape") { ev.preventDefault(); kpClose(); }
+    });
+    renderKnowEntry();
+  }
+  kpBind();
+  window.__LD_OPEN_KNOW = kpOpenLib;
 
   /* 平台层 + 虚练台（代码在 site/platform.js，构建时拼在前面） */
   try {

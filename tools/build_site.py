@@ -406,6 +406,22 @@ if os.path.isdir(kn_src):
     if os.path.exists(idx):
         print("volumes:", len(json.load(open(idx, encoding="utf-8")).get("volumes", [])))
 
+# 应知应会知识点卡：按库发布，进背诵模块时再取（132 张卡约 80KB，不占首屏）
+kn2_src = os.path.join(ROOT, "data", "know")
+kn2_dst = os.path.join(ROOT, "docs", "data", "know")
+if os.path.isdir(kn2_src):
+    if os.path.isdir(kn2_dst):
+        shutil.rmtree(kn2_dst)
+    os.makedirs(kn2_dst)
+    for name in os.listdir(kn2_src):
+        src = os.path.join(kn2_src, name)
+        if os.path.isfile(src) and name.endswith(".json"):
+            shutil.copyfile(src, os.path.join(kn2_dst, name))
+    ki = os.path.join(kn2_dst, "index.json")
+    if os.path.exists(ki):
+        payload["know"] = json.load(open(ki, encoding="utf-8"))
+        print("know:", sum(l.get("count", 0) for l in payload["know"].get("libraries", [])), "张卡")
+
 html = tpl.replace("__BUILD_DATE__", datetime.date.today().isoformat())
 out = os.path.join(ROOT, "docs", "index.html")
 
@@ -499,3 +515,63 @@ print("index.html: %d 字节 | assets/app.js %d | data/bank.js %d | 题库分片
          os.path.getsize(os.path.join(ROOT, "docs", "data", "bank.js")), len(bybank)))
 print("bytes:", os.path.getsize(out), "questions:", len(allq), "| 首屏 data/bank.js 省掉",
       round((len(data) - len(slim_data)) / 1048576.0, 2), "MB")
+
+# ---- 每库一条独立网址（2026-12-21）----
+# GitHub Pages 是纯静态，不能做服务端重写；于是给每个子题库复制一份页面骨架，
+# 只多注入一个入口变量。打开 /b/<库>/ 就直接落进那一库，URL 稳定、可收藏、可分享，
+# 每个页面标题也是库名（分享出去显示的是"HCIA-AI 题库"而不是整站）。
+# 引用路径全部抬两级（../../），页面在 /b/<库>/index.html。
+import re as _re_ent
+import shutil as _sh_ent
+
+broot = os.path.join(ROOT, "docs", "b")
+if os.path.isdir(broot):
+    _sh_ent.rmtree(broot)
+os.makedirs(broot)
+
+ent_rows = []
+for k, b in (payload.get("banks") or {}).items():
+    bn = b.get("name") or k
+    n = b.get("n") or 0
+    if not n:
+        continue
+    d = os.path.join(broot, k)
+    os.makedirs(d)
+    page = _re_ent.sub(r'(src|href)="(assets|data|tts)/', r'\1="../../\2/', html)
+    page = page.replace("<title>灵度工坊 · 题库与期末</title>",
+                        "<title>%s · 灵度工坊题库</title>" % bn)
+    page = (page.replace('href="manifest.webmanifest"', 'href="../../manifest.webmanifest"')
+                .replace('href="icon.svg"', 'href="../../icon.svg"'))
+    # 入口变量必须排在 app.js 之前：app.js 一执行就会读它
+    page = page.replace('<script src="../../assets/app.js',
+                        '<script>window.__LD_ENTRY__={bank:%s};</script>\n<script src="../../assets/app.js"'
+                        % json.dumps(k), 1)
+    page = page.replace("</body>",
+                        '<script>if(!window.__LD_ENTRY__){window.__LD_ENTRY__={bank:%s};}</script>\n</body>'
+                        % json.dumps(k))
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
+    ent_rows.append((k, bn, n, b.get("case") or ""))
+
+# /b/ 目录页：一库一行，方便记和分享
+ent_rows.sort(key=lambda r: (-r[2]))
+CASE_TXT = {"A": "第一例 · HCIA-AI", "B": "第二例 · 云赛道", "C": "第三例 · 基础软件",
+            "D": "第四例 · 网络赛道", "E": "我的上传", "F": "第五例 · 入党积极分子"}
+rows = "".join(
+    '<li><a href="%s/"><b>%s</b><span>%s 题 · %s</span></a></li>' % (
+        k, bn.replace("<", "&lt;"), n, CASE_TXT.get(c, c or "题库"))
+    for k, bn, n, c in ent_rows)
+idx = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>题库目录 · 灵度工坊</title>
+<style>body{margin:0;padding:24px 18px 60px;background:#0E5A46;color:#fff;
+font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+h1{font-size:19px;margin:0 0 4px}p.o{opacity:.72;font-size:13px;margin:0 0 18px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+a{display:block;padding:13px 15px;border-radius:12px;background:rgba(255,255,255,.1);
+color:#fff;text-decoration:none}a:active{background:rgba(255,255,255,.2)}
+b{font-weight:600;display:block}a span{font-size:12px;opacity:.7}
+a.home{margin-top:18px;text-align:center;background:#fff;color:#0E5A46;font-weight:600}</style>
+</head><body><h1>题库目录</h1><p class="o">每个子题库一条独立网址，点开直接进那一库</p>
+<ul>%s</ul><a class="home" href="../">回到灵度工坊首页</a></body></html>""" % rows
+open(os.path.join(broot, "index.html"), "w", encoding="utf-8", newline="\n").write(idx)
+print("独立库页: %d 个（docs/b/<库>/index.html）+ 目录页" % len(ent_rows))

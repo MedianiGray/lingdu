@@ -1940,3 +1940,62 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
   .stage-title .dash em,.stage-title .dash b{font-size:12px}
   .seg-ctl{gap:6px}
 }
+
+/* ================= 应知应会 · 知识点背诵（2026-12-21） =================
+   独立全屏层，样式跟题库台同一套变量：绿为"记住"，红为"再背"。
+   卡片做成纸面感（米白 + 细边 + 大字号行高），是因为要久看、要念出声。 */
+.know-entry{display:flex;gap:18px;justify-content:space-between;align-items:center;
+  margin:14px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(135deg,#0E5A4610,#0E5A4602 60%);flex-wrap:wrap}
+.know-entry .ke-l{min-width:240px;flex:1}
+.know-entry .ke-no{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.12em;color:#0E5A46;opacity:.75}
+.know-entry h3{margin:7px 0 5px;font-size:17px}
+.know-entry p{margin:0;font-size:12.5px;line-height:1.65;opacity:.72;max-width:52em}
+.know-entry .ke-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.know-entry .ke-kpi{text-align:center;min-width:52px}
+.know-entry .ke-kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.know-entry .ke-kpi span{font-size:11px;opacity:.6}
+
+.kpstage{position:fixed;inset:0;z-index:85;background:var(--bg);display:flex;flex-direction:column}
+.kpstage[hidden]{display:none}
+.kp-top{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);flex:none}
+.kp-back{background:none;border:0;color:inherit;font-size:13px;padding:4px 2px;cursor:pointer;opacity:.8}
+.kp-name{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;overflow:hidden}
+.kp-name b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-name span{font-size:11px;opacity:.55;white-space:nowrap}
+.kp-mini{border:1px solid var(--line);background:none;color:inherit;border-radius:9px;
+  padding:4px 11px;font-size:12.5px;cursor:pointer}
+.kp-body{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding:14px 12px;overflow:auto}
+.kp-card{width:100%;max-width:760px;max-height:100%;display:flex;flex-direction:column;gap:12px;
+  padding:26px 28px 20px;border:1px solid #dfd9c8;border-radius:16px;
+  background:#fdfcf7;box-shadow:0 10px 30px -18px rgba(20,30,26,.45);
+  cursor:pointer;overflow:hidden;min-height:0}
+.kp-tag{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.06em;color:#0E5A46;opacity:.8;flex:none}
+.kp-tag em{font-style:normal;opacity:.7;font-variant-numeric:tabular-nums}
+.kp-txt{flex:0 1 auto;min-height:0;overflow-y:auto;white-space:pre-wrap;word-break:break-word;
+  font-size:19px;line-height:1.85;color:#20281f;
+  -webkit-overflow-scrolling:touch}
+.kp-txt.back{color:#0E3F31;background:#0E5A460a;border-radius:10px;padding:12px 14px;
+  box-shadow:inset 3px 0 0 #0E5A46}
+.kp-side{flex:none;text-align:center;font-size:11.5px;opacity:.4}
+.kp-acts{flex:none;display:flex;gap:8px;padding:0 12px 8px;justify-content:center;flex-wrap:wrap}
+.kp-b{border:1px solid var(--line);background:#fff;color:inherit;border-radius:11px;
+  padding:11px 16px;font-size:14px;cursor:pointer;min-width:76px}
+.kp-b:active{transform:translateY(1px)}
+.kp-b.ok{border-color:#0E7A4F55;background:#0E7A4F12;color:#0E5A46;font-weight:600}
+.kp-b.bad{border-color:#C0392B44;background:#C0392B0d;color:#B03A2E;font-weight:600}
+.kp-b.mid{background:#0E5A46;border-color:#0E5A46;color:#fff;font-weight:600}
+.kp-foot{flex:none;display:flex;align-items:center;gap:12px;padding:6px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);font-size:11.5px;opacity:.75;flex-wrap:wrap}
+.kp-foot #kpProg{font-variant-numeric:tabular-nums;opacity:.9}
+.kp-foot .kp-tip{opacity:.6;margin-right:auto}
+@media (max-width:680px){
+  .kp-card{padding:18px 16px 14px;border-radius:14px}
+  .kp-txt{font-size:17.5px;line-height:1.8}
+  .kp-acts{padding:0 8px 6px}
+  .kp-b{padding:10px 12px;min-width:0;font-size:13.5px;flex:1 1 auto}
+  .kp-foot .kp-tip{display:none}
+  .know-entry{padding:14px 15px;gap:12px}
+  .know-entry h3{font-size:16px}
+}
