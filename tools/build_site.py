@@ -425,6 +425,22 @@ if os.path.isdir(kn2_src):
         payload["know"] = json.load(open(ki, encoding="utf-8"))
         print("know:", sum(l.get("count", 0) for l in payload["know"].get("libraries", [])), "张卡")
 
+# 篇式练习（一节知识点 + 本节配套题）：按卷发布，打开时才取
+pg_src = os.path.join(ROOT, "data", "passage")
+pg_dst = os.path.join(ROOT, "docs", "data", "passage")
+if os.path.isdir(pg_src):
+    if os.path.isdir(pg_dst):
+        shutil.rmtree(pg_dst)
+    os.makedirs(pg_dst)
+    for name in os.listdir(pg_src):
+        src = os.path.join(pg_src, name)
+        if os.path.isfile(src) and name.endswith(".json"):
+            shutil.copyfile(src, os.path.join(pg_dst, name))
+    pi = os.path.join(pg_dst, "index.json")
+    if os.path.exists(pi):
+        _pv = json.load(open(pi, encoding="utf-8")).get("vols", [])
+        print("passage:", len(_pv), "卷 ·", sum(v.get("stats", {}).get("questions", 0) for v in _pv), "题")
+
 html = tpl.replace("__BUILD_DATE__", datetime.date.today().isoformat())
 out = os.path.join(ROOT, "docs", "index.html")
 
@@ -588,6 +604,7 @@ MODS = [
     ("plat", "平台概览", "站点定位、能力与入口", "站"),
     ("bank", "题库", "六例 14 库，按库刷、按段刷", "库"),
     ("volumes", "知识卷", "长文型与条目型，按章读", "卷"),
+    ("passage", "篇式练习", "一节知识点读完就地自测", "篇"),
     ("lab", "虚练台", "网页里的假终端，命令真判分", "练"),
     ("notes", "记录", "本机做题记录、正确率、错题", "记"),
     ("final", "期末冲刺", "期末卷与套题", "末"),
@@ -627,7 +644,10 @@ def _m_page(entry, title, sub=None, desc=None):
     return d
 
 for k, nm, ds, ch in MODS:
-    _m_page({"mod": k}, "%s · %s" % (nm, ds.split("，")[0]), sub=k)
+    ent = {"mod": k}
+    if k == "passage":
+        ent = {"mod": "volumes", "pg": "ict"}
+    _m_page(ent, "%s · %s" % (nm, ds.split("，")[0]), sub=k)
 for sk, sn, sd in LABS:
     _m_page({"mod": "lab", "sub": sk}, "%s · 虚练台" % sn, sub="lab-" + sk)
 
@@ -645,6 +665,20 @@ try:
 except Exception as e:
     print("知识卷页跳过:", e)
 
+# 篇式练习每卷一页：打开直接落到那一卷
+pg_rows = []
+try:
+    _pidx = json.load(open(os.path.join(ROOT, "data", "passage", "index.json"), encoding="utf-8"))
+    for v in (_pidx.get("vols") or []):
+        vid = v.get("id")
+        if not vid:
+            continue
+        _m_page({"mod": "volumes", "pg": vid}, v.get("title") or vid, sub="pg-" + vid)
+        st = v.get("stats") or {}
+        pg_rows.append((vid, v.get("title") or vid, st.get("lessons") or 0, st.get("questions") or 0))
+except Exception as e:
+    print("篇式练习页跳过:", e)
+
 # /m/ 总目录
 def _mrow(href, name, meta):
     return ('<li><a href="%s/"><b>%s</b><span>%s</span></a></li>' % (href, name, meta))
@@ -652,6 +686,7 @@ def _mrow(href, name, meta):
 g_mod = "".join(_mrow(k, "<i>%s</i>%s" % (ch, nm), ds) for k, nm, ds, ch in MODS)
 g_lab = "".join(_mrow("lab-" + sk, sn, sd) for sk, sn, sd in LABS)
 g_vol = "".join(_mrow("vol-" + vid, t, "%s 字 · %s" % (c, kl)) for vid, t, c, kl in vol_rows)
+g_pg = "".join(_mrow("pg-" + vid, t, "%s 节 · %s 题" % (ls, qn)) for vid, t, ls, qn in pg_rows)
 g_bank = "".join(_mrow("../b/" + k, b.get("name") or k, "%s 题" % (b.get("n") or 0))
                  for k, b in (payload.get("banks") or {}).items() if (b.get("n") or 0))
 g_course = "".join(
@@ -676,9 +711,10 @@ a.home{margin-top:20px;text-align:center;background:#fff;color:#0E5A46;font-weig
 <h2>模块</h2><ul>%s</ul>
 <h2>虚练台 · 子模式</h2><ul>%s</ul>
 <h2>知识卷 · 每卷一页</h2><ul>%s</ul>
+<h2>篇式练习 · 每卷一页</h2><ul>%s</ul>
 <h2>题库 · 每库一页</h2><ul>%s</ul>
 <h2>专题页</h2><ul>%s</ul>
-<a class="home" href="../">回到灵度工坊首页</a></body></html>""" % (g_mod, g_lab, g_vol, g_bank, g_course)
+<a class="home" href="../">回到灵度工坊首页</a></body></html>""" % (g_mod, g_lab, g_vol, g_pg, g_bank, g_course)
 open(os.path.join(mroot, "index.html"), "w", encoding="utf-8", newline="\n").write(idx)
-print("模块页: %d 个（docs/m/<模块>/）+ %d 个虚练子模式 + %d 卷 + 目录页"
-      % (len(MODS), len(LABS), len(vol_rows)))
+print("模块页: %d 个（docs/m/<模块>/）+ %d 个虚练子模式 + %d 卷 + %d 篇式卷 + 目录页"
+      % (len(MODS), len(LABS), len(vol_rows), len(pg_rows)))

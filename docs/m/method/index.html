@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
-<link rel="stylesheet" href="../../assets/app.css?v=15c8f10e18">
+<link rel="stylesheet" href="../../assets/app.css?v=25118a50fb">
 </head>
 <body data-view="plat">
 
@@ -37,6 +37,7 @@
         <div class="more-m" id="moreM" hidden>
           <div class="more-col">
             <span>站内</span>
+            <a href="../../m/passage/">篇式练习</a>
             <a href="#final">期末冲刺</a>
             <a href="#syllabus">教学大纲</a>
             <a href="#resources">资料库</a>
@@ -1143,9 +1144,9 @@
 
 <script>window.__LD_V__="d6d00114be";</script>
 <script src="../../data/bank.js?v=d6d00114be"></script>
-<script src="../../tts/tts-local.js?v=9ce85426f0"></script>
+<script src="../../tts/tts-local.js?v=07dc3aacec"></script>
 <script>window.__LD_ENTRY_MOD__={"mod": "method"};</script>
-<script src="../../assets/app.js?v=9ce85426f0"></script>
+<script src="../../assets/app.js?v=07dc3aacec"></script>
 </main>
 
 <footer>
@@ -1154,6 +1155,23 @@
     <span>静态页面 · 无追踪 · 无第三方脚本</span>
   </div>
 </footer>
+
+<!-- 篇式练习（2026-12-21）：一节知识点读到底，篇末就是本节的判断题 / 单选 / 多选，
+     判完立刻给对错与原文解析。素材是云库里的 ICT、AI 安全两本备赛知识库。 -->
+<div class="stage pg" id="pgOv" hidden>
+  <div class="pg-hd">
+    <button class="rd-x" id="pgExit" type="button"><span class="pgtxt">← 返回</span><span class="pgsh">←</span></button>
+    <div class="rd-title"><b id="pgVol">篇式练习</b><span id="pgCh"></span></div>
+    <div class="rd-tools">
+      <button id="pgTocBtn" type="button">目录</button>
+      <button data-pg="prev" type="button"><span class="pgtxt">上一节</span><span class="pgsh">‹</span></button>
+      <button data-pg="next" type="button"><span class="pgtxt">下一节</span><span class="pgsh">›</span></button>
+    </div>
+  </div>
+  <div class="pg-bar" id="pgBar"></div>
+  <div class="pg-body" id="pgBody"></div>
+  <div class="pg-toc" id="pgTocBox" hidden></div>
+</div>
 
 <!-- 阅读器（2026-12-21）：长文按"读小说"的节奏来——一次一章、字号行距随人调、位置记住
      下次接着读。知识卷的两类（条目型 / 长文型）都走这一套，不再塞在页面里滚。 -->

@@ -37,6 +37,7 @@
         <div class="more-m" id="moreM" hidden>
           <div class="more-col">
             <span>站内</span>
+            <a href="./m/passage/">篇式练习</a>
             <a href="#final">期末冲刺</a>
             <a href="#syllabus">教学大纲</a>
             <a href="#resources">资料库</a>
@@ -735,6 +736,23 @@
     <span>静态页面 · 无追踪 · 无第三方脚本</span>
   </div>
 </footer>
+
+<!-- 篇式练习（2026-12-21）：一节知识点读到底，篇末就是本节的判断题 / 单选 / 多选，
+     判完立刻给对错与原文解析。素材是云库里的 ICT、AI 安全两本备赛知识库。 -->
+<div class="stage pg" id="pgOv" hidden>
+  <div class="pg-hd">
+    <button class="rd-x" id="pgExit" type="button"><span class="pgtxt">← 返回</span><span class="pgsh">←</span></button>
+    <div class="rd-title"><b id="pgVol">篇式练习</b><span id="pgCh"></span></div>
+    <div class="rd-tools">
+      <button id="pgTocBtn" type="button">目录</button>
+      <button data-pg="prev" type="button"><span class="pgtxt">上一节</span><span class="pgsh">‹</span></button>
+      <button data-pg="next" type="button"><span class="pgtxt">下一节</span><span class="pgsh">›</span></button>
+    </div>
+  </div>
+  <div class="pg-bar" id="pgBar"></div>
+  <div class="pg-body" id="pgBody"></div>
+  <div class="pg-toc" id="pgTocBox" hidden></div>
+</div>
 
 <!-- 阅读器（2026-12-21）：长文按"读小说"的节奏来——一次一章、字号行距随人调、位置记住
      下次接着读。知识卷的两类（条目型 / 长文型）都走这一套，不再塞在页面里滚。 -->

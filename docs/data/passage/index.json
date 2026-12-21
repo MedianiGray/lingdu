@@ -1,0 +1,28 @@
+{
+ "schema": "tkp.passageidx/1",
+ "vols": [
+  {
+   "id": "ict",
+   "title": "华为 ICT 备赛知识库",
+   "sub": "数通 · DCN · 安全 · WLAN",
+   "file": "ict.json",
+   "stats": {
+    "lessons": 93,
+    "questions": 465,
+    "chars": 115050
+   }
+  },
+  {
+   "id": "aisec",
+   "title": "AI 安全备赛知识库",
+   "sub": "大模型 · 智能体 · 多模态 · 隐私 · 合规",
+   "file": "aisec.json",
+   "stats": {
+    "lessons": 88,
+    "questions": 460,
+    "chars": 27576
+   }
+  }
+ ],
+ "updated": "2026-12-21"
+}

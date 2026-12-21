@@ -6369,7 +6369,8 @@ window.__BOOT_PLATFORM = function (ctx) {
     vols.forEach(function (v) { dueAll += volStat(v.id, volTotal(v)).due; });
     var mixBar = '<div class="volmix"><div><b>' + dueAll + '</b> 条今天到期（' + vols.length + ' 卷合计）</div>' +
       '<button class="btn-line" data-mix="1"' + (dueAll ? '' : ' disabled') + '>跨卷复习</button></div>';
-    box.innerHTML = mixBar + vols.map(function (v) {
+    var pgCard = '<div class="pgcard" id="pgCard" hidden></div>';
+    box.innerHTML = pgCard + mixBar + vols.map(function (v) {
       var total = volTotal(v), s = volStat(v.id, total);
       var pct = total ? Math.round(s.done / total * 100) : 0;
       var dims = v.kind === "points"
@@ -6390,6 +6391,40 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (foot) foot.textContent = "data/knowledge · " + vols.length + " 卷 · " + (VOL.idx.updated || "");
     var lb = document.getElementById("volNewBtn");
     if (lb && !VOL.idx) lb.textContent = "新建一卷";
+    pgCardPaint();
+  }
+
+  /* 知识卷列表顶上的"篇式练习"入口：读一节知识点，篇末就测本节（数据在 data/passage） */
+  function pgCardPaint() {
+    var card = document.getElementById("pgCard");
+    if (!card || card.getAttribute("data-done") === "1") return;
+    fetch(BASE + "data/passage/index.json?v=" + Date.now()).then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !(d.vols || []).length) return;
+        card.setAttribute("data-done", "1");
+        var rec = {};
+        try { rec = JSON.parse(localStorage.getItem("ld.pg.rec") || "{}") || {}; } catch (e) { rec = {}; }
+        var sum = function (vid) {
+          var v = rec[vid] || {}, dd = 0, rr = 0;
+          for (var k in v) { if (v.hasOwnProperty(k)) { dd += v[k].d || 0; rr += v[k].r || 0; } }
+          return { d: dd, r: rr };
+        };
+        card.hidden = false;
+        card.innerHTML = '<h4>篇式练习 · 一节知识点读完就地自测</h4>' +
+          '<div class="pgs">正文五段（原理 / 配置 / 考点 / 实验 / 延伸）读完，篇末就是本节 5 道配套题；判完给原文解析，正确率只记首次。</div>' +
+          '<div class="pgr">' + d.vols.map(function (v) {
+            var s = sum(v.id);
+            return '<button type="button" data-pgv="' + esc(v.id) + '"><span>' + esc(v.title) + '</span><small>' +
+              v.stats.lessons + " 节 · " + v.stats.questions + " 题" +
+              (s.d ? " · 已练 " + s.d + " · " + Math.round(s.r / s.d * 100) + "%" : "") + "</small></button>";
+          }).join("") + "</div>";
+        [].forEach.call(card.querySelectorAll("[data-pgv]"), function (b) {
+          b.addEventListener("click", function () {
+            var vid = b.getAttribute("data-pgv");
+            if (window.__LD_OPEN_PG) window.__LD_OPEN_PG(vid);
+          });
+        });
+      }).catch(function () {});
   }
 
   function buildUnits(vol) {
@@ -9334,6 +9369,329 @@ window.__BOOT_PLATFORM = function (ctx) {
   else rdBind();
   window.__LD_OPEN_READ = rdOpen;
 
+  /* ================= 篇式练习（2026-12-21） =================
+     一节知识点 = 5 段正文 + 本节 5 道配套题（判断 / 单选 / 多选）。
+     读完立刻测本节，判完给原文解析；正确率按首次作答记，重做不刷分。 */
+  var PG_POS = "ld.pg.pos", PG_REC = "ld.pg.rec";
+  var PG = { idx: null, vol: null, i: 0, sel: {} };
+
+  function pgGet(k, d) {
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+  }
+  function pgPut(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function pgRecAll() { return pgGet(PG_REC, {}); }
+
+  function pgMark(vid, lid, qi, right) {
+    var all = pgRecAll(), v = all[vid] || {}, L = v[lid] || { d: 0, r: 0, q: {} };
+    var key = "q" + qi;
+    if (L.q[key]) return;
+    L.q[key] = right ? 1 : 2;
+    L.d++; if (right) L.r++;
+    v[lid] = L; all[vid] = v; pgPut(PG_REC, all);
+  }
+
+  function pgVolStat(vid) {
+    var v = pgRecAll()[vid] || {}, d = 0, r = 0, ls = 0;
+    for (var k in v) { if (!v.hasOwnProperty(k)) continue; d += v[k].d || 0; r += v[k].r || 0; ls++; }
+    return { d: d, r: r, lessons: ls };
+  }
+
+  function pgTable(rows) {
+    var head = rows[0], body = rows.slice(1);
+    var h = '<div class="pg-tw"><table><thead><tr>' +
+      head.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") +
+      "</tr></thead><tbody>";
+    body.forEach(function (r) {
+      h += "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+    });
+    return h + "</tbody></table></div>";
+  }
+
+  function pgBlockHtml(b) {
+    var h = b.h ? '<h4 class="pg-bh">' + esc(b.h) + "</h4>" : "";
+    /* 空行直接丢掉：原文里段落之间本来就靠样式分隔 */
+    var t = (b.t || []).filter(function (x) { return x && x.replace(/[\s\u3000]/g, ""); });
+    var i = 0;
+    while (i < t.length) {
+      var ln = t[i];
+      /* 表格两种来源：| a | b | 行，或制表符分隔（Word 表格抽成文本时的样子） */
+      var isPipe = ln.charAt(0) === "|";
+      if (isPipe || ln.indexOf("\t") >= 0) {
+        var rows = [];
+        while (i < t.length) {
+          var cur = t[i];
+          if (isPipe ? cur.charAt(0) !== "|" : cur.indexOf("\t") < 0) break;
+          var cells = isPipe
+            ? cur.replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); })
+            : cur.split("\t").map(function (c) { return c.trim(); });
+          while (cells.length && cells[cells.length - 1] === "") cells.pop();
+          var sep = cells.length > 1 && cells.every(function (c) { return /^:?-{2,}:?$/.test(c) || c === ""; });
+          if (!sep && cells.length > 1) rows.push(cells);
+          i++;
+        }
+        if (rows.length) { h += pgTable(rows); continue; }
+      }
+      if (/^(是什么|为什么|怎么工作|核心配置|配置步骤|验证|常考题型|高频考点|坑点|核心操作|实操要点|关键术语|练习环境|前置依赖|进阶方向)/.test(ln) && ln.length > 8) {
+        var p = ln.split(/[：:]/);
+        h += '<p class="pg-p"><b>' + esc(p[0]) + "</b>" + esc(ln.slice(p[0].length)) + "</p>";
+      } else {
+        h += '<p class="pg-p">' + esc(ln) + "</p>";
+      }
+      i++;
+    }
+    return h;
+  }
+
+  function pgQHtml(q, qi, lid) {
+    var st = PG.sel[lid + "#" + qi] || {}, done = st.done;
+    var head = '<div class="pg-q' + (done ? (st.ok ? " ok" : " no") : "") + '" data-q="' + qi + '">' +
+      '<div class="pg-qq"><span class="pg-tag">' + (q.t === "j" ? "判断" : q.t === "m" ? "多选" : "单选") + "</span>" +
+      '<span class="pg-qn">' + (qi + 1) + "</span>" + esc(q.q) + "</div>";
+    var opts = q.t === "j" ? ["正确", "错误"] : (q.o || []);
+    var box = '<div class="pg-opts">' + opts.map(function (txt, k) {
+      var kk = q.t === "j" ? (k === 0 ? "J" : "F") : "ABCD".charAt(k);
+      var cls = "pg-o";
+      if (done) {
+        if (q.a.indexOf(kk) >= 0) cls += " right";
+        else if ((st.pick || []).indexOf(kk) >= 0) cls += " wrong";
+      } else if ((st.pick || []).indexOf(kk) >= 0) cls += " on";
+      return '<button type="button" class="' + cls + '" data-k="' + kk + '">' +
+        '<i>' + (q.t === "j" ? (k === 0 ? "✓" : "✗") : "ABCD".charAt(k)) + "</i>" + esc(txt) + "</button>";
+    }).join("") + "</div>";
+    var foot = "";
+    if (q.t === "m" && !done) foot += '<div class="pg-sub"><button type="button" class="btn-line" data-submit="1">提交多选</button></div>';
+    if (done) {
+      foot += '<div class="pg-fb">' + (st.ok ? "答对" : "答错") +
+        ' · 正确答案 ' + q.a.map(function (x) { return x === "J" ? "正确" : x === "F" ? "错误" : x; }).join("") +
+        (q.exp ? '<div class="pg-exp">' + esc(q.exp) + "</div>" : "") + "</div>";
+    }
+    return head + box + foot + "</div>";
+  }
+
+  function pgBarPaint() {
+    var bar = document.getElementById("pgBar");
+    if (!bar || !PG.vol) return;
+    var L = (PG.vol.lessons || [])[PG.i];
+    if (!L) { bar.innerHTML = ""; return; }
+    var qs = L.questions || [], got = 0, right = 0;
+    qs.forEach(function (q, qi) {
+      var st = PG.sel[L.id + "#" + qi];
+      if (st && st.done) { got++; if (st.ok) right++; }
+    });
+    var s = pgVolStat(PG.vol.id);
+    var pct = got ? Math.round(right / got * 100) : 0;
+    bar.innerHTML = '<div class="pgb-l"><b>' + esc(PG.vol.title) + "</b><span>第 " + (PG.i + 1) + " / " +
+      (PG.vol.lessons || []).length + " 节</span></div>" +
+      '<div class="pgb-r"><span>本节 ' + got + "/" + qs.length + "</span>" +
+      '<span class="pgb-pct">正确率 ' + pct + "%</span>" +
+      '<span class="pgb-all">全卷已练 ' + s.d + " 题 · " + (s.d ? Math.round(s.r / s.d * 100) : 0) + "%</span></div>";
+  }
+
+  function pgGo(i) {
+    if (!PG.vol) return;
+    var ls = PG.vol.lessons || [];
+    if (!ls.length) return;
+    i = Math.max(0, Math.min(ls.length - 1, i));
+    PG.i = i;
+    var L = ls[i];
+    var pos = pgGet(PG_POS, {});
+    pos[PG.vol.id] = i; pgPut(PG_POS, pos);
+    /* 本节的判定状态：本次会话优先，其次从记录里恢复（重开页面也看得见对错与解析） */
+    var rec = (pgRecAll()[PG.vol.id] || {})[L.id] || {};
+    var skip = PG.skip === L.id;
+    if (skip) PG.skip = null;
+    (L.questions || []).forEach(function (q, qi) {
+      var key = L.id + "#" + qi;
+      if (PG.sel[key] || skip) return;
+      var v = (rec.q || {})["q" + qi];
+      if (v) PG.sel[key] = { pick: [], done: true, ok: v === 1 };
+    });
+    document.getElementById("pgVol").textContent = PG.vol.title;
+    document.getElementById("pgCh").textContent = L.no + " " + L.title;
+    var h = "";
+    if (L.part) h += '<div class="pg-part">' + esc(L.part) + "</div>";
+    h += '<h3 class="pg-h3">' + esc(L.title) + "</h3>";
+    (L.blocks || []).forEach(function (b) { h += pgBlockHtml(b); });
+    if ((L.questions || []).length) {
+      h += '<div class="pg-quiz"><div class="pg-qh"><span>本节自测 · ' + L.questions.length + " 题</span>" +
+        '<button type="button" class="pg-redo" data-pgredo="1">重做本节</button></div>' +
+        L.questions.map(function (q, qi) { return pgQHtml(q, qi, L.id); }).join("") + "</div>";
+    }
+    var body = document.getElementById("pgBody");
+    body.innerHTML = h;
+    body.scrollTop = 0;
+    pgBarPaint();
+    pgTocPaint();
+  }
+
+  function pgTocPaint() {
+    var box = document.getElementById("pgTocBox");
+    if (!box || !PG.vol) return;
+    var rec = pgRecAll()[PG.vol.id] || {};
+    var html = '<div class="pgt-h">目录 · ' + esc(PG.vol.title) + "</div>";
+    var lastPart = null;
+    (PG.vol.lessons || []).forEach(function (L, i) {
+      if (L.part && L.part !== lastPart) { lastPart = L.part; html += '<div class="pgt-part">' + esc(L.part) + "</div>"; }
+      var r = rec[L.id] || {}, qn = (L.questions || []).length;
+      var badge = r.d ? '<span class="pgt-b">' + (r.d ? Math.round(r.r / r.d * 100) + "%" : "") + "</span>" : "";
+      html += '<button type="button" class="pgt-row' + (i === PG.i ? " on" : "") + '" data-pgi="' + i + '">' +
+        '<span class="pgt-no">' + esc(L.no) + "</span><span class=\"pgt-t\">" + esc(L.title) +
+        '</span><span class="pgt-n">' + qn + " 题</span>" + badge + "</button>";
+    });
+    box.innerHTML = '<div class="pgt-wrap">' + html + "</div>";
+  }
+
+  function pgToc(show) {
+    var box = document.getElementById("pgTocBox");
+    if (!box) return;
+    box.hidden = show === undefined ? !box.hidden : !show;
+  }
+
+  function pgOpen(volId, lessonId) {
+    var ov = document.getElementById("pgOv");
+    if (!ov) return;
+    var boot = function () {
+      if (!PG.idx || !(PG.idx.vols || []).length) return;
+      volId = volId || PG.idx.vols[0].id;
+      var meta = PG.idx.vols.filter(function (v) { return v.id === volId; })[0] || PG.idx.vols[0];
+      var show = function () {
+        var ls = PG.vol.lessons || [], start = 0;
+        if (lessonId) ls.forEach(function (L, i) { if (L.id === lessonId || L.no === lessonId) start = i; });
+        else {
+          var p = pgGet(PG_POS, {})[PG.vol.id];
+          if (typeof p === "number" && p < ls.length) start = p;
+        }
+        ov.hidden = false;
+        document.body.style.overflow = "hidden";
+        PG.sel = {};
+        pgGo(start);
+      };
+      if (PG.vol && PG.vol.id === meta.id) { show(); return; }
+      fetch(BASE + "data/passage/" + meta.file + "?v=" + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (d) { PG.vol = d; show(); })
+        .catch(function () {});
+    };
+    if (PG.idx) { boot(); return; }
+    fetch(BASE + "data/passage/index.json?v=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) { PG.idx = d; boot(); })
+      .catch(function () {});
+  }
+
+  function pgClose() {
+    var ov = document.getElementById("pgOv");
+    if (ov) ov.hidden = true;
+    pgToc(false);
+    if (document.body.style.overflow === "hidden") document.body.style.overflow = "";
+  }
+
+  function pgAnswer(el, k) {
+    var q = el.closest ? el.closest(".pg-q") : null;
+    if (!q || !PG.vol) return;
+    var qi = parseInt(q.getAttribute("data-q"), 10);
+    var L = (PG.vol.lessons || [])[PG.i];
+    if (!L) return;
+    var item = (L.questions || [])[qi];
+    if (!item) return;
+    var key = L.id + "#" + qi;
+    var st = PG.sel[key] || { pick: [], done: false };
+    if (st.done) return;
+    if (item.t === "m") {
+      var at = st.pick.indexOf(k);
+      if (at >= 0) st.pick.splice(at, 1); else st.pick.push(k);
+      st.pick.sort();
+      PG.sel[key] = st;
+      var box = q.querySelector(".pg-opts");
+      if (box) {
+        [].forEach.call(box.querySelectorAll(".pg-o"), function (b) {
+          b.classList.toggle("on", st.pick.indexOf(b.getAttribute("data-k")) >= 0);
+        });
+      }
+      return;
+    }
+    st.pick = [k];
+    st.done = true;
+    st.ok = item.a.length === 1 && item.a[0] === k;
+    PG.sel[key] = st;
+    pgMark(PG.vol.id, L.id, qi, st.ok);
+    var wrap = document.createElement("div");
+    wrap.innerHTML = pgQHtml(item, qi, L.id);
+    var fresh = wrap.firstChild;
+    q.parentNode.replaceChild(fresh, q);
+    pgBarPaint();
+    pgTocPaint();
+  }
+
+  function pgSubmit(el) {
+    var q = el.closest ? el.closest(".pg-q") : null;
+    if (!q || !PG.vol) return;
+    var qi = parseInt(q.getAttribute("data-q"), 10);
+    var L = (PG.vol.lessons || [])[PG.i];
+    var item = L && (L.questions || [])[qi];
+    if (!item) return;
+    var key = L.id + "#" + qi, st = PG.sel[key] || { pick: [], done: false };
+    if (!st.pick.length || st.done) return;
+    st.done = true;
+    st.ok = st.pick.join("") === item.a.slice().sort().join("");
+    PG.sel[key] = st;
+    pgMark(PG.vol.id, L.id, qi, st.ok);
+    var wrap = document.createElement("div");
+    wrap.innerHTML = pgQHtml(item, qi, L.id);
+    q.parentNode.replaceChild(wrap.firstChild, q);
+    pgBarPaint();
+    pgTocPaint();
+  }
+
+  function pgBind() {
+    var ov = document.getElementById("pgOv");
+    if (!ov) return;
+    var x = document.getElementById("pgExit");
+    if (x) x.addEventListener("click", pgClose);
+    var tb = document.getElementById("pgTocBtn");
+    if (tb) tb.addEventListener("click", function () { pgToc(); });
+    ov.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.id === "pgTocBox") { pgToc(false); return; }
+      var row = t.closest ? t.closest("[data-pgi]") : null;
+      if (row) { pgGo(parseInt(row.getAttribute("data-pgi"), 10)); pgToc(false); return; }
+      var redo = t.closest ? t.closest("[data-pgredo]") : null;
+      if (redo) {
+        if (PG.vol) {
+          var L = (PG.vol.lessons || [])[PG.i];
+          if (L) {
+            Object.keys(PG.sel).forEach(function (k) { if (k.indexOf(L.id + "#") === 0) delete PG.sel[k]; });
+            PG.skip = L.id;          /* 这一次不从记录恢复，重做就是重做 */
+          }
+        }
+        pgGo(PG.i);
+        return;
+      }
+      var sub = t.closest ? t.closest("[data-submit]") : null;
+      if (sub) { pgSubmit(sub); return; }
+      var o = t.closest ? t.closest(".pg-o") : null;
+      if (o) { pgAnswer(o, o.getAttribute("data-k")); return; }
+      var b = t.closest ? t.closest("[data-pg]") : null;
+      if (!b) return;
+      var a = b.getAttribute("data-pg");
+      if (a === "prev") pgGo(PG.i - 1);
+      else if (a === "next") pgGo(PG.i + 1);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ov.hidden) return;
+      if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
+      var k = ev.key;
+      if (k === "Escape") { ev.preventDefault(); if (!document.getElementById("pgTocBox").hidden) pgToc(false); else pgClose(); }
+      else if (k === "ArrowLeft" || k === "PageUp") { ev.preventDefault(); pgGo(PG.i - 1); }
+      else if (k === "ArrowRight" || k === "PageDown") { ev.preventDefault(); pgGo(PG.i + 1); }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pgBind);
+  else pgBind();
+  window.__LD_OPEN_PG = pgOpen;
+  window.__LD_PG_STAT = pgVolStat;
+
+
   /* 模块独立页（/m/<模块>/）：落地即显示该模块，可带子模式与卷 */
   try {
     var _em = window.__LD_ENTRY_MOD__;
@@ -9356,6 +9714,14 @@ window.__BOOT_PLATFORM = function (ctx) {
         }
         if (_em.bank && window.__LD_OPEN_BANK) setTimeout(function () { window.__LD_OPEN_BANK(_em.bank); }, 320);
         if (_em.know && window.__LD_OPEN_KNOW) setTimeout(function () { window.__LD_OPEN_KNOW(); }, 320);
+        if (_em.pg) {
+          /* 篇式练习的独立页：打开就落到那一卷的第一节（或上次读到的地方） */
+          setTimeout(function () { if (window.__LD_OPEN_PG) window.__LD_OPEN_PG(_em.pg); }, 900);
+          setTimeout(function () {
+            var o = document.getElementById("pgOv");
+            if (o && o.hidden && window.__LD_OPEN_PG) window.__LD_OPEN_PG(_em.pg);
+          }, 2200);
+        }
       };
       setTimeout(_pick, 420);
     }
