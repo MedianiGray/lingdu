@@ -544,7 +544,7 @@ for k, b in (payload.get("banks") or {}).items():
                 .replace('href="icon.svg"', 'href="../../icon.svg"'))
     # 入口变量必须排在 app.js 之前：app.js 一执行就会读它
     page = page.replace('<script src="../../assets/app.js',
-                        '<script>window.__LD_ENTRY__={bank:%s};</script>\n<script src="../../assets/app.js"'
+                        '<script>window.__LD_ENTRY__={bank:%s};</script>\n<script src="../../assets/app.js'
                         % json.dumps(k), 1)
     page = page.replace("</body>",
                         '<script>if(!window.__LD_ENTRY__){window.__LD_ENTRY__={bank:%s};}</script>\n</body>'
