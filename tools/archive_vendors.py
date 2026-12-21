@@ -87,9 +87,16 @@ VENDORS = [
         "home": "http://www.zhynet.net/",
         "intro": "长沙众元网络（众元教育），2014 年起做数据通信、网络安全、大数据培训；H3C、深信服、锐捷认证与华为数通是主线，华中区锐捷授权培训。",
         "sites": [
-            ("课程介绍", "http://www.zhynet.net/portal.php?catid=1&mod=list", "网络工程师班等课程体系"),
+            ("课程介绍 · 总览", "http://www.zhynet.net/portal.php?catid=1&mod=list", "五类课程一页看全"),
+            ("网络工程师班", "http://www.zhynet.net/portal.php?mod=view&aid=8", "数通主线，H3C/华为方向"),
+            ("网络安全", "http://www.zhynet.net/portal.php?mod=view&aid=1", "安全课程体系"),
+            ("云计算架构师班", "http://www.zhynet.net/portal.php?mod=view&aid=7", "云方向课程"),
+            ("大数据工程师班", "http://www.zhynet.net/portal.php?mod=view&aid=6", "大数据方向课程"),
+            ("新华三认证", "http://www.zhynet.net/portal.php?mod=view&aid=3", "H3C 认证培训"),
+            ("锐捷认证", "http://www.zhynet.net/portal.php?mod=view&aid=5", "华中区锐捷授权培训"),
+            ("深信服认证", "http://www.zhynet.net/portal.php?mod=view&aid=4", "安全厂商认证"),
             ("讲师 · 唐哥", "http://www.zhynet.net/forum.php?mod=viewthread&tid=13", "华为数通 HCIE No.6030"),
-            ("51CTO 合作页", "https://edu.51cto.com/partner/view/id-503.html", "机构简介与课程列表"),
+            ("51CTO 合作页", "https://edu.51cto.com/partner/view/id-503.html", "机构简介与在售课程"),
             ("B 站 · 众元网工学习站", "https://www.bilibili.com/video/BV1T4wkzXEzb/", "公开课切片，机构号「众元网工学习站」"),
         ],
         "todo": "主站 zhynet.net 无 www 时连接超时，带 www 与 portal/forum 路径可用。",
@@ -129,6 +136,7 @@ def fetch(url):
 
 def strip_html(html):
     s = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", html)
+    s = re.sub(r"(?is)<(header|nav|footer|aside)[^>]*>.*?</\1>", " ", s)
     s = re.sub(r"(?is)<!--.*?-->", " ", s)
     s = re.sub(r"(?i)<br\s*/?>", "\n", s)
     s = re.sub(r"(?i)</(p|div|li|h[1-6]|tr|section)>", "\n", s)
@@ -138,6 +146,15 @@ def strip_html(html):
     s = re.sub(r"[ \t\u3000]+", " ", s)
     s = re.sub(r"\n\s*\n+", "\n", s)
     return s.strip()
+
+
+def read_clean(body, n=900):
+    """导航条、登录提示、菜单这些碎片行先去一遍，摘要从有信息量的段落开始。
+    正文段落通常一行 40 字以上，菜单和按钮几乎都很短：先只留长行，不够再放宽。"""
+    lines = [ln.strip() for ln in body.split("\n") if ln.strip()]
+    long_lines = [ln for ln in lines if len(ln) >= 40]
+    keep = long_lines if sum(len(x) for x in long_lines) >= 260 else [x for x in lines if len(x) >= 12]
+    return ("\n".join(keep))[:n]
 
 
 def meta(html):
@@ -158,6 +175,13 @@ def slug(url, i):
 
 
 def main():
+    # 每次重跑先把上一轮脚本抓的文件清掉（浏览器补抓的 br-*.txt 保留）
+    for fn in os.listdir(RAW_DIR):
+        if not fn.startswith("br-"):
+            try:
+                os.remove(os.path.join(RAW_DIR, fn))
+            except OSError:
+                pass
     out = {"schema": "ld.vendor/1", "updated": TODAY,
            "note": "三家机构的公开页面各存一份在 data/vendors/raw，站内直接可读；"
                    "要登录或带 token 的入口只登记地址，不放内容。",
@@ -179,7 +203,7 @@ def main():
                     txt = io.open(p, encoding="utf-8", errors="ignore").read()
                     t, d = meta(txt)
                     rec.update(fetched=TODAY, ok=True, title=t or nm, desc=d,
-                               brief=strip_html(txt)[:800], bytes=len(txt.encode("utf-8")),
+                               brief=read_clean(strip_html(txt)), bytes=len(txt.encode("utf-8")),
                                raw=rel, reason="复用：" + why)
                     stats["reuse"] += 1
                     stats["sites"] += 1
@@ -192,7 +216,7 @@ def main():
                 t, d = meta(html)
                 body = strip_html(html)
                 rec.update(fetched=TODAY, ok=True, title=t or nm, desc=d,
-                           brief=body[:800], bytes=len(html.encode("utf-8")), raw=rel)
+                           brief=read_clean(body), bytes=len(html.encode("utf-8")), raw=rel)
                 # 原文落盘：加一行页头注释，标明来源与时间
                 with io.open(os.path.join(ROOT, rel.replace("/", os.sep)), "w",
                              encoding="utf-8", newline="\n") as f:
@@ -203,7 +227,7 @@ def main():
                 with io.open(os.path.join(ROOT, trel.replace("/", os.sep)), "w",
                              encoding="utf-8", newline="\n") as f:
                     f.write("# %s\n# 来源 %s · 抓取 %s\n\n" % (t or nm, url, TODAY))
-                    f.write(body[:20000])
+                    f.write(read_clean(body, 20000))
                 rec["text"] = trel
                 stats["ok"] += 1
             except Exception as e:
