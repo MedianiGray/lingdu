@@ -1,0 +1,297 @@
+{
+ "schema": "ld.xpan/1",
+ "source": "WPS 云库 · 共享学习空间/专业学习资料/网盘学习资料.DOCX",
+ "source_id": "545644667604",
+ "fetched": "2026-12-21 21:40",
+ "note": "分享链接与提取码照原文抄；清单是浏览器里打开分享页看到的文件列表，原样存了一份在 data/resources/xpan-raw。包里的东西没有下载、没有转存——那是各家账号里的内容，站内只做索引与清单，谁要用谁按提取码自己取。",
+ "stats": {
+  "packs": 6,
+  "items": 34,
+  "baidu": 4,
+  "listed": 4
+ },
+ "packs": [
+  {
+   "id": "01",
+   "raw": "data/resources/xpan-raw/01-pentest.txt",
+   "name": "渗透测试工具包",
+   "platform": "baidu",
+   "url": "https://pan.baidu.com/s/15ZWmLqLEeJmfXthk0CaRpA?pwd=id4w",
+   "pwd": "id4w",
+   "share_by": "青晶**ox",
+   "note": "",
+   "files": [
+    {
+     "n": "apk反编译",
+     "s": "2个文件",
+     "t": "2025-11-27 23:00",
+     "dir": true
+    },
+    {
+     "n": "burpsuite",
+     "s": "3个文件",
+     "t": "2025-11-27 23:00",
+     "dir": true
+    },
+    {
+     "n": "Advanced_Port_Scanner_2.5.3869.exe",
+     "s": "19.4M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "Appscan10.0.8_Cracked.zip",
+     "s": "586.1M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "awvs-kali-15.3.zip",
+     "s": "255.3M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "Behinder_v4.0.6.zip",
+     "s": "114.5M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "Godzilla-哥斯拉-V4.0.jar",
+     "s": "30.4M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "ip城市定位离线数据库-ipfreedb.zip",
+     "s": "1.5M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "Layer子域名挖掘机4.2纪念版.zip",
+     "s": "4M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "linux蚁剑.zip",
+     "s": "86M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "ThinkPHP.jar",
+     "s": "14M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "windows菜刀.zip",
+     "s": "685KB",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "windows蚁剑.zip",
+     "s": "90.4M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "流量监控-besttrace.exe",
+     "s": "3.2M",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "数据加密编码工具StrEncode.exe",
+     "s": "884KB",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "万能字符转换Character1.2.exe",
+     "s": "236KB",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "御剑后台扫描珍藏版.zip",
+     "s": "60KB",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "御剑目录扫描.zip",
+     "s": "54KB",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "御剑无字典大小限制1937版.zip",
+     "s": "149KB",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "字典生成器破解版-解压密码：123456.zip",
+     "s": "268KB",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    }
+   ],
+   "count": 20
+  },
+  {
+   "id": "02",
+   "raw": "data/resources/xpan-raw/02-190ji-in.txt",
+   "name": "网安零基础190集全套课程",
+   "platform": "baidu",
+   "url": "https://pan.baidu.com/s/1VhDm4DF3oE_PuZ2zgtCdvA?pwd=zkt9",
+   "pwd": "zkt9",
+   "share_by": "青晶**ox",
+   "note": "6 个主题分册：安全意识、安全运营、ATT&CK、等保 1.0 / 2.0",
+   "files": [
+    {
+     "n": "渗透测试工具包",
+     "s": "-",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "主题1：安全意识与安全运营",
+     "s": "-",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "主题2：网络安全运营",
+     "s": "-",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "主题3：网络攻击前沿——ATT&CK框架",
+     "s": "-",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "主题4：等保测评1.0详解",
+     "s": "-",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    },
+    {
+     "n": "主题5：等保测评2.0详解",
+     "s": "-",
+     "t": "2025-11-27 23:00",
+     "dir": false
+    }
+   ],
+   "count": 6
+  },
+  {
+   "id": "03",
+   "raw": "data/resources/xpan-raw/03-hfish-in.txt",
+   "name": "HFish 蜜罐 · 反制溯源 · 欺骗防御",
+   "platform": "baidu",
+   "url": "https://pan.baidu.com/s/1XziAOw49TIAvRRAyxPDo0A?pwd=9wje",
+   "pwd": "9wje",
+   "share_by": "青晶**ox",
+   "note": "含 5.6M 讲义 PDF 与课程资料目录",
+   "files": [
+    {
+     "n": "课程资料",
+     "s": "2个文件",
+     "t": "2025-11-27 23:01",
+     "dir": true
+    },
+    {
+     "n": "HFish蜜罐-反制溯源-欺骗防御-主动防御-v4.pdf",
+     "s": "5.6M",
+     "t": "2025-11-27 23:01",
+     "dir": false
+    }
+   ],
+   "count": 2
+  },
+  {
+   "id": "04",
+   "raw": "data/resources/xpan-raw/04-datacom-in.txt",
+   "name": "【新盟教育-博雅】华为 Datacom 学习大礼包",
+   "platform": "baidu",
+   "url": "https://pan.baidu.com/s/1kK2IGiOFBTVg2Ca_nwring?pwd=zueq",
+   "pwd": "zueq",
+   "share_by": "飓风3yy中",
+   "note": "实验环境 / 录屏 / 模拟器 / 文档书籍 / 案例 / 常用软件，六个子包",
+   "files": [
+    {
+     "n": "【1】华为Datacom实验环境华为官方版",
+     "s": "4个文件",
+     "t": "2025-08-25 15:26",
+     "dir": true
+    },
+    {
+     "n": "【2】华为Datacom入门级录屏",
+     "s": "3个文件",
+     "t": "2025-08-25 15:26",
+     "dir": true
+    },
+    {
+     "n": "【3】其他模拟器全集",
+     "s": "2个文件",
+     "t": "2025-08-25 15:26",
+     "dir": true
+    },
+    {
+     "n": "【4】产品文档与书籍分享",
+     "s": "7个文件",
+     "t": "2025-08-25 15:26",
+     "dir": true
+    },
+    {
+     "n": "【5】经典工程案例合集",
+     "s": "3个文件",
+     "t": "2025-08-25 15:26",
+     "dir": true
+    },
+    {
+     "n": "【6】项目工作常用软件集",
+     "s": "20个文件",
+     "t": "2025-08-25 15:26",
+     "dir": true
+    }
+   ],
+   "count": 6
+  },
+  {
+   "id": "05",
+   "raw": "data/resources/xpan-raw/05-quark.txt",
+   "name": "夸克分享「来自：分享」",
+   "platform": "quark",
+   "url": "https://pan.quark.cn/s/adb3ecfdbd6d",
+   "pwd": "JSi3",
+   "share_by": "夜浆*",
+   "note": "私人杂盘：60 个目录，含个人文件、软件与影视资源，一条都没有搬进站内。只在本页留一条索引，不作为学习资料对外发布。",
+   "skip": true,
+   "files": [],
+   "count": 0
+  },
+  {
+   "id": "06",
+   "raw": "",
+   "name": "共享文件夹_网工材料（金山文档）",
+   "platform": "kdocs",
+   "url": "https://www.kdocs.cn/join/gdu1bgo",
+   "pwd": "",
+   "share_by": "",
+   "note": "文档协作邀请链接，加入后需要登录金山账号才能看到文件；站内只登记入口。",
+   "need_login": true,
+   "files": [],
+   "count": 0
+  }
+ ]
+}

@@ -299,8 +299,22 @@ if os.path.exists(cr_path):
 res_path = os.path.join(ROOT, "data", "resources.json")
 if os.path.exists(res_path):
     payload["resources"] = json.load(open(res_path, encoding="utf-8"))
+    # 网盘里的那几包：清单跟主页一起发，省一次请求
+    xp_path = os.path.join(ROOT, "data", "resources", "xpan.json")
+    if os.path.exists(xp_path):
+        payload["xpan"] = json.load(open(xp_path, encoding="utf-8"))
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    print("resources:", payload["resources"]["stats"])
+    print("resources:", payload["resources"]["stats"],
+          "| xpan:", (payload.get("xpan") or {}).get("stats"))
+
+# 网盘清单快照（纯文本，站内点开就能读当时看到的列表）
+xp_raw_src = os.path.join(ROOT, "data", "resources", "xpan-raw")
+xp_raw_dst = os.path.join(ROOT, "docs", "data", "resources", "xpan-raw")
+if os.path.isdir(xp_raw_src):
+    if os.path.isdir(xp_raw_dst):
+        shutil.rmtree(xp_raw_dst)
+    shutil.copytree(xp_raw_src, xp_raw_dst)
+    print("xpan-raw:", len(os.listdir(xp_raw_dst)), "份清单原文")
 
 # WPS 班级云库索引：目录与文件逐层抓取，站内可搜、可跳回云库
 wps_path = os.path.join(ROOT, "data", "wps", "library.json")

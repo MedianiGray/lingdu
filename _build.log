@@ -1,0 +1,53 @@
+﻿finalquiz: {'linux': 20, 'python': 20, 'hcie': 20}
+final: 3 科 60 道自测题
+syllabus: [('ict', 93), ('aisec', 85)]
+examAudit: 29 份
+cloudpub: 50 题（含答案 50 ）
+cloudprov: 459 题（含答案 459 ，剔除 50 ）
+basesw: 145 题（含答案 145 ，剔除 2 ）
+netbank: 1507 题（含答案 1507 ，剔除 0 ）
+cloudexam: 60 题（平台判对 57 / 判错 3 ）
+cloudfinal: 150 题（离线答案，含答案 150 ）
+set swtask3: 145 题（ 2026-12-07 ）
+set swfinal: 35 题（ 2026-12-16 ）
+set rcd: 132 题（ 2026-12-20 ）
+set ncre: 537 题（ 2026-12-21 ）
+  双版比对: 27 条已标记
+  反向标记: 26 题
+  解析覆盖 agent       62/62
+  解析覆盖 basesw      145/145
+  解析覆盖 chain       82/82
+  解析覆盖 cloudexam   60/60
+  解析覆盖 cloudfinal  150/150
+  解析覆盖 cloudprov   459/459
+  解析覆盖 cloudpub    50/50
+  解析覆盖 hcia        334/334
+  解析覆盖 ncre        0/537
+  解析覆盖 netbank     1507/1507
+  解析覆盖 rag         66/66
+  解析覆盖 rcd         0/132
+  解析覆盖 swfinal     0/35
+  解析覆盖 swtask3     145/145
+解析: 3060 题命中 / 3061 条解析
+cloudexam: 记录 2 最高 932
+examruns: 场次 3 最高 946
+resources: {'link': 17, 'lab': 7, 'doc': 3, 'img': 3} | xpan: {'packs': 6, 'items': 34, 'baidu': 4, 'listed': 4}
+xpan-raw: 9 份清单原文
+wps: 244 目录 / 923 文件
+wps2: 16 套 / 62 份参考答案
+wps2 units: 15 个
+wps2 steps: 41 题
+wpsCover: 923 份文件 / 457 份可读 / 2 份抽不出 / 464 份非文本
+wpsText: 460 份（抽到字 458 份 / 3241.9 万字） | all.json 10.76 MB
+verify: 存疑 3
+answerSource: 39 题答案与文档不一致（账本内 39 条）
+notes: 112 条 · 7 栏
+volumes: 2
+know: 132 张卡
+passage: 2 卷 · 925 题
+security: 8 阶段 · 17 模块 · 2369 知识点
+archive: 20 条存档 · 4 份原文 · 2026-12-21 21:17
+index.html: 69681 字节 | assets/app.js 570058 | data/bank.js 792579 | 题库分片 14 个
+bytes: 69681 questions: 3764 | 首屏 data/bank.js 省掉 1.49 MB
+独立库页: 14 个（docs/b/<库>/index.html）+ 目录页
+模块页: 14 个（docs/m/<模块>/）+ 4 个虚练子模式 + 2 卷 + 2 篇式卷 + 目录页

@@ -81,7 +81,31 @@
   .hstat span{display:block;margin-top:3px;font-size:12.5px;color:var(--sub)}
   .hstat small{display:block;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line-2);font-size:11.5px;color:var(--mute);line-height:1.5}
 
-  /* 网安大纲 */
+  /* 网盘包：清单就在站内读，别点出去 */
+  .xpack{margin:6px 0 18px;border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:var(--card)}
+  .xp-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .xp-h b{font-size:14.5px;color:var(--ink)}
+  .xp-h span{font-size:11px;color:var(--mute)}
+  .xp-tip{font-size:11.5px;color:var(--mute);line-height:1.7;margin:6px 0 11px}
+  details.xp{border-top:1px solid var(--line-2);padding:9px 0}
+  details.xp summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:flex-start}
+  details.xp summary::-webkit-details-marker{display:none}
+  details.xp summary::after{content:"＋";font-family:var(--mono);font-size:11px;color:var(--brand);margin-left:auto}
+  details.xp[open] summary::after{content:"－"}
+  .xp-t{flex:1 1 auto;min-width:0}
+  .xp-t b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+  .xp-t small{display:block;margin-top:2px;font-size:11px;color:var(--mute)}
+  .xp-bd{padding:6px 0 2px}
+  .xp-note{font-size:12px;color:var(--sub);line-height:1.75;margin-bottom:8px}
+  .xp-list{border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
+  .xp-row{display:flex;justify-content:space-between;gap:10px;padding:5px 9px;font-size:12px;color:var(--sub);border-bottom:1px solid var(--line-2)}
+  .xp-row:last-child{border-bottom:0}
+  .xp-row span{min-width:0;overflow-wrap:anywhere}
+  .xp-row small{font-family:var(--mono);color:var(--mute);flex:0 0 auto;white-space:nowrap}
+  .xp-foot{margin-top:8px}
+  .xp-a{display:inline-block;font-size:12px;color:var(--brand);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;margin-right:10px}
+  .xp.off{border-top:1px solid var(--line-2);padding:9px 0}
+  .xp.off .xp-note{margin:4px 0 6px}
   .sec-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
   .sec-stat div{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--card)}
   .sec-stat b{display:block;font-family:var(--mono);font-size:22px;color:var(--ink)}

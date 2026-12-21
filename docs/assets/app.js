@@ -8073,9 +8073,39 @@ window.__BOOT_PLATFORM = function (ctx) {
       '<a class="rgo" href="#" data-text-bank="' + esc(it.textBank) + '">去练这套 ' + pool.length + ' 题 →</a></div>';
   }
 
+  /* 网盘里的那几包：清单从 WPS「网盘学习资料.DOCX」来，浏览器里逐包打开存了文本快照 */
+  function xpackPaint() {
+    var box = document.getElementById("xPack");
+    var xp = DATA.xpan;
+    if (!box || !xp || !xp.packs || !xp.packs.length) return;
+    var head = '<div class="xp-h"><b>网盘里的 ' + xp.stats.packs + ' 包</b><span class="mono">清单已存 ' +
+      xp.stats.items + ' 项 · ' + esc(xp.fetched || "") + "</span></div>" +
+      '<div class="xp-tip">出处：WPS 云库「共享学习空间/专业学习资料/网盘学习资料.DOCX」。' +
+      "提取码照原文抄；包里的东西没有下载、没有转存，站内只做索引和当时看到的清单。</div>";
+    box.innerHTML = head + xp.packs.map(function (p) {
+      var badge = p.platform === "baidu" ? "百度网盘" : p.platform === "quark" ? "夸克网盘" : "金山文档";
+      if (p.skip || p.need_login) {
+        return '<div class="xp off"><div class="xp-t"><b>' + esc(p.name) + "</b><small>" + badge + "</small></div>" +
+          '<div class="xp-note">' + esc(p.note || "") + "</div>" +
+          '<a class="xp-a" href="' + esc(p.url) + '" target="_blank" rel="noopener">打开分享页</a></div>';
+      }
+      var list = (p.files || []).map(function (f) {
+        return '<div class="xp-row"><span>' + (f.dir ? "▸ " : "") + esc(f.n) + "</span><small>" + esc(f.s) + "</small></div>";
+      }).join("");
+      return '<details class="xp"><summary><div class="xp-t"><b>' + esc(p.name) + "</b><small>" + badge + " · " +
+        p.count + " 项" + (p.pwd ? " · 提取码 " + esc(p.pwd) : "") + "</small></div></summary>" +
+        '<div class="xp-bd">' + (p.note ? '<div class="xp-note">' + esc(p.note) + "</div>" : "") +
+        '<div class="xp-list">' + list + "</div>" +
+        '<div class="xp-foot"><a class="xp-a" href="' + esc(p.url) + '" target="_blank" rel="noopener">打开分享页</a>' +
+        (p.raw ? ' <a class="xp-a" href="' + BASE + esc(p.raw) + '" target="_blank" rel="noopener">清单原文</a>' : "") +
+        "</div></div></details>";
+    }).join("");
+  }
+
   (function initResources() {
     var chips = document.getElementById("rChips");
     if (!chips) return;
+    xpackPaint();
     renderResources("all");
     chips.addEventListener("click", function (e) {
       var b = e.target.closest("button");
