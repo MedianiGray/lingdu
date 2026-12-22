@@ -769,9 +769,18 @@ g_pg = "".join(_mrow("pg-" + vid, t, "%s 节 · %s 题" % (ls, qn)) for vid, t, 
 g_bank = "".join(_mrow("../b/" + k, b.get("name") or k, "%s 题" % (b.get("n") or 0))
                  for k, b in (payload.get("banks") or {}).items() if (b.get("n") or 0))
 g_course = "".join(
-    '<li><a href="../../%s"><b>%s</b><span>专题页</span></a></li>' % (h, n)
+    '<li><a href="../%s"><b>%s</b><span>专题页</span></a></li>' % (h, n)
     for h, n in [("net.html", "网络"), ("linux.html", "Linux"), ("python.html", "Python"),
                  ("ai31.html", "3+1"), ("ledger.html", "台账")])
+# 逐条地址：每条内容自己一页（题库每题、大纲每模块、云盘每包、机构每页、虚练每关、知识卷每节）
+g_ent = "".join(_mrow(h, t, s) for h, t, s in [
+    ("../q", "题库 · 一题一址", "%d 题，每题一页" % len(allq)),
+    ("../p", "知识卷 · 一节一址", "181 节，每节一页"),
+    ("../s", "大纲 · 一模块一址", "3 卷 9 个模块"),
+    ("../x", "云盘 · 一包一址", "6 包，提取码与清单"),
+    ("../v", "机构 · 一页一址", "3 家 18 页原文"),
+    ("../l", "虚练 · 一关一址", "32 关，要求与参考命令"),
+])
 
 idx = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -788,12 +797,13 @@ b i{font-style:normal;display:inline-block;width:1.5em;opacity:.6;font-family:Co
 a.home{margin-top:20px;text-align:center;background:#fff;color:#0E5A46;font-weight:600}</style>
 </head><body><h1>全部页面</h1><p class="o">每个模块、每个子模式、每一卷都有自己的网址</p>
 <h2>模块</h2><ul>%s</ul>
+<h2>逐条地址 · 每一条内容自己一页</h2><ul>%s</ul>
 <h2>虚练台 · 子模式</h2><ul>%s</ul>
 <h2>知识卷 · 每卷一页</h2><ul>%s</ul>
 <h2>篇式练习 · 每卷一页</h2><ul>%s</ul>
 <h2>题库 · 每库一页</h2><ul>%s</ul>
 <h2>专题页</h2><ul>%s</ul>
-<a class="home" href="../">回到灵度工坊首页</a></body></html>""" % (g_mod, g_lab, g_vol, g_pg, g_bank, g_course)
+<a class="home" href="../">回到灵度工坊首页</a></body></html>""" % (g_mod, g_ent, g_lab, g_vol, g_pg, g_bank, g_course)
 open(os.path.join(mroot, "index.html"), "w", encoding="utf-8", newline="\n").write(idx)
 print("模块页: %d 个（docs/m/<模块>/）+ %d 个虚练子模式 + %d 卷 + %d 篇式卷 + 目录页"
       % (len(MODS), len(LABS), len(vol_rows), len(pg_rows)))
@@ -808,3 +818,14 @@ try:
     build_read_pages.main()
 except Exception as _e:
     print("read pages: 跳过（%s: %s）" % (type(_e).__name__, str(_e)[:80]))
+
+# ---- 每条内容一条地址（2026-12-22）----
+# 题库每题、大纲每模块、云盘每包、机构每页、虚练每关，各自预渲染成静态页，
+# 地址稳定可分享。题库走内存对象（bybank 带解析），其余从 data/ 直接读。
+try:
+    import build_entity_pages as _ep
+    _ep.build_all(bybank, payload.get("banks") or {})
+except Exception as _e2:
+    import traceback as _tb
+    print("entity pages: 跳过（%s: %s）" % (type(_e2).__name__, str(_e2)[:120]))
+    _tb.print_exc()

@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACL 限制网段 · VRP 网络 · 灵度工坊</title><meta name="description" content="">
+<link rel="stylesheet" href="../../../q/ld.css"></head><body><div class="top"><div class="top-in"><a class="back" href="../">虚练台</a><div class="vt">VRP 网络<small>ACL 限制网段 · 第 13 / 16 关</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">VRP 网络 · 第 13 / 16 关</div><h1>ACL 限制网段</h1><h3>要做什么</h3><p>建基本 ACL &lt;code&gt;2000&lt;/code&gt;：rule 5 拒绝 &lt;code&gt;192.168.10.0/24&lt;/code&gt;，rule 10 放通所有；在 GE0/0/3 入方向应用。</p><h3>提示</h3><p>acl number 2000（进 ACL 视图）→ rule 5 deny source 192.168.10.0 0.0.0.255 → rule 10 permit → quit；interface GigabitEthernet0/0/3 → traffic-filter inbound acl 2000。</p><details class="ans"><summary>参考命令</summary><div class="raw">system-view
+acl number 2000
+rule 5 deny source 192.168.10.0 0.0.0.255
+rule 10 permit
+quit
+interface GigabitEthernet0/0/3
+traffic-filter inbound acl 2000</div></details><div class="nav"><a rel="prev" href="../12/">← 上一关</a><span class="mid">13 / 16</span><a rel="next" href="../14/">下一关 →</a></div><div class="chips"><a href="../../../m/lab-vrp/">进终端做这一关</a></div><footer><a href="../">← 回VRP 网络关卡目录</a> · <a href="../../../">回灵度工坊</a></footer></main>
+<script src="../../../q/ld.js"></script></body></html>

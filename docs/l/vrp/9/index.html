@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>链路聚合 Eth-Trunk · VRP 网络 · 灵度工坊</title><meta name="description" content="">
+<link rel="stylesheet" href="../../../q/ld.css"></head><body><div class="top"><div class="top-in"><a class="back" href="../">虚练台</a><div class="vt">VRP 网络<small>链路聚合 Eth-Trunk · 第 9 / 16 关</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">VRP 网络 · 第 9 / 16 关</div><h1>链路聚合 Eth-Trunk</h1><h3>要做什么</h3><p>建 &lt;code&gt;Eth-Trunk1&lt;/code&gt;（&lt;code&gt;mode lacp&lt;/code&gt;），把 GE0/0/1、GE0/0/2 加进去；Eth-Trunk1 设 trunk 并放通 VLAN 10 20。</p><h3>提示</h3><p>interface Eth-Trunk1 → mode lacp → port link-type trunk → port trunk allow-pass vlan 10 20；再进 GE0/0/1、GE0/0/2 各打 eth-trunk 1。</p><details class="ans"><summary>参考命令</summary><div class="raw">system-view
+interface Eth-Trunk1
+mode lacp
+port link-type trunk
+port trunk allow-pass vlan 10 20
+quit
+interface GigabitEthernet0/0/1
+eth-trunk 1
+quit
+interface GigabitEthernet0/0/2
+eth-trunk 1</div></details><div class="nav"><a rel="prev" href="../8/">← 上一关</a><span class="mid">9 / 16</span><a rel="next" href="../10/">下一关 →</a></div><div class="chips"><a href="../../../m/lab-vrp/">进终端做这一关</a></div><footer><a href="../">← 回VRP 网络关卡目录</a> · <a href="../../../">回灵度工坊</a></footer></main>
+<script src="../../../q/ld.js"></script></body></html>

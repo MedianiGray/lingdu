@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>综合：新 VLAN 接进聚合口与 OSPF · VRP 网络 · 灵度工坊</title><meta name="description" content="">
+<link rel="stylesheet" href="../../../q/ld.css"></head><body><div class="top"><div class="top-in"><a class="back" href="../">虚练台</a><div class="vt">VRP 网络<small>综合：新 VLAN 接进聚合口与 OSPF · 第 16 / 16 关</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">VRP 网络 · 第 16 / 16 关</div><h1>综合：新 VLAN 接进聚合口与 OSPF</h1><h3>要做什么</h3><p>建 VLAN 40；GE0/0/4 划入 VLAN 40（access）；Eth-Trunk1 放通 40；Vlanif40 配 &lt;code&gt;192.168.40.1/24&lt;/code&gt; 并开接口 DHCP；OSPF area 0 宣告 &lt;code&gt;192.168.40.0 0.0.0.255&lt;/code&gt;。</p><h3>提示</h3><p>一条链串五件事：vlan batch 40 → access 口 → trunk 放通 → Vlanif40 地址 + dhcp select interface → ospf area 0 network。</p><details class="ans"><summary>参考命令</summary><div class="raw">system-view
+vlan batch 40
+interface GigabitEthernet0/0/4
+port link-type access
+port default vlan 40
+quit
+interface Eth-Trunk1
+port trunk allow-pass vlan 40
+quit
+interface Vlanif40
+ip address 192.168.40.1 255.255.255.0
+dhcp select interface
+quit
+ospf 1
+area 0
+network 192.168.40.0 0.0.0.255</div></details><div class="nav"><a rel="prev" href="../15/">← 上一关</a><span class="mid">16 / 16</span><a class="off" href="#">下一关 →</a></div><div class="chips"><a href="../../../m/lab-vrp/">进终端做这一关</a></div><footer><a href="../">← 回VRP 网络关卡目录</a> · <a href="../../../">回灵度工坊</a></footer></main>
+<script src="../../../q/ld.js"></script></body></html>

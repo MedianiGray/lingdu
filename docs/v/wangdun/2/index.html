@@ -1,0 +1,403 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学习平台 · 网盾科技 · 灵度工坊</title><meta name="description" content="">
+<link rel="stylesheet" href="../../../q/ld.css"></head><body><div class="top"><div class="top-in"><a class="back" href="../">机构</a><div class="vt">网盾科技<small>学习平台 · 第 2 / 4 页</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">网盾科技 · 课程与注册入口</div><h1>学习平台</h1><p><a href="https://study.wangdun.cn/" target="_blank" rel="noopener">原站 ↗</a></p><h3>这一页讲什么</h3><p>0x4E 0x45 0x54 0x53 0x48 0x49 0x45 0x4C 0x44 0x53 0x45 0x43 0x55 0x52 0x49 0x54 0x59 0x54 0x52 0x41 0x49 0x4E 0x49 0x4E 0x47
+0x43 0x59 0x42 0x45 0x52 0x44 0x45 0x46 0x45 0x4E 0x53 0x45 0x53 0x59 0x53 0x54 0x45 0x4D
+Cyber Security Training Platform
+SYSTEM INITIALIZING</p><h3>站内原文</h3><div class="raw">&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=utf-8&gt;&lt;meta http-equiv=X-UA-Compatible content=&quot;IE=edge,chrome=1&quot;&gt;&lt;meta name=renderer content=webkit&gt;&lt;meta name=viewport content=&quot;width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no&quot;&gt;&lt;link rel=icon href=/favicon.ico&gt;&lt;link rel=preconnect href=https://fonts.googleapis.com&gt;&lt;link rel=preconnect href=https://fonts.gstatic.com crossorigin&gt;&lt;link href=&quot;https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Orbitron:wght@400;700;900&amp;display=swap&quot; rel=stylesheet&gt;&lt;title&gt;网盾网络安全&lt;/title&gt;&lt;!--[if lt IE 11]&gt;&lt;script&gt;window.location.href=&#x27;/html/ie.html&#x27;;&lt;/script&gt;&lt;![endif]--&gt;&lt;style&gt;* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body, #app {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      #loader-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 999999;
+        background: #0a0e1a;
+        overflow: hidden;
+      }
+
+      /* 动态网格背景 */
+      .cyber-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+          linear-gradient(rgba(0, 255, 170, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 170, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        animation: gridMove 30s linear infinite;
+      }
+
+      @keyframes gridMove {
+        0% { background-position: 0 0; }
+        100% { background-position: 60px 60px; }
+      }
+
+      /* 扫描线效果 */
+      .scan-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, rgba(0, 255, 170, 0.8), transparent);
+        animation: scanDown 3s ease-in-out infinite;
+        box-shadow: 0 0 20px rgba(0, 255, 170, 0.5);
+      }
+
+      @keyframes scanDown {
+        0% { top: 0; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+      }
+
+      /* 粒子效果 */
+      .particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #00ffaa;
+        border-radius: 50%;
+        animation: float 8s infinite;
+        opacity: 0.6;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 0.6; }
+        90% { opacity: 0.6; }
+        100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+      }
+
+      /* 主容器 */
+      .loader-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 10;
+      }
+
+      /* 盾牌Logo */
+      .shield-container {
+        position: relative;
+        width: 160px;
+        height: 180px;
+        margin: 0 auto 30px;
+      }
+
+      .shield {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120px;
+        height: 140px;
+      }
+
+      .shield-outer {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 120px;
+        border: 3px solid #00ffaa;
+        border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+        box-shadow: 
+          0 0 20px rgba(0, 255, 170, 0.5),
+          inset 0 0 20px rgba(0, 255, 170, 0.1);
+        animation: shieldPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes shieldPulse {
+        0%, 100% {
+          box-shadow: 
+            0 0 20px rgba(0, 255, 170, 0.5),
+            inset 0 0 20px rgba(0, 255, 170, 0.1);
+        }
+        50% {
+          box-shadow: 
+            0 0 40px rgba(0, 255, 170, 0.8),
+            0 0 60px rgba(0, 200, 255, 0.3),
+            inset 0 0 30px rgba(0, 255, 170, 0.2);
+        }
+      }
+
+      .shield-inner {
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70px;
+        height: 90px;
+        border: 2px solid rgba(0, 200, 255, 0.6);
+        border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+        animation: shieldInnerPulse 2s ease-in-out infinite 0.5s;
+      }
+
+      @keyframes shieldInnerPulse {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+      }
+
+      /* 盾牌中心图标 */
+      .shield-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 36px;
+        color: #00ffaa;
+        text-shadow: 0 0 20px rgba(0, 255, 170, 0.8);
+        animation: iconGlow 1.5s ease-in-out infinite;
+      }
+
+      @keyframes iconGlow {
+        0%, 100% { 
+          text-shadow: 0 0 20px rgba(0, 255, 170, 0.8);
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% { 
+          text-shadow: 0 0 40px rgba(0, 255, 170, 1), 0 0 60px rgba(0, 200, 255, 0.5);
+          transform: translate(-50%, -50%) scale(1.1);
+        }
+      }
+
+      /* 旋转环 */
+      .orbit-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border: 2px solid transparent;
+        border-radius: 50%;
+        animation: orbit 4s linear infinite;
+      }
+
+      .orbit-ring-1 {
+        width: 140px;
+        height: 140px;
+        margin: -70px 0 0 -70px;
+        border-top-color: #00ffaa;
+        border-right-color: rgba(0, 255, 170, 0.3);
+      }
+
+      .orbit-ring-2 {
+        width: 160px;
+        height: 160px;
+        margin: -80px 0 0 -80px;
+        border-bottom-color: #00c8ff;
+        border-left-color: rgba(0, 200, 255, 0.3);
+        animation-direction: reverse;
+        animation-duration: 5s;
+      }
+
+      @keyframes orbit {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* 数据点 */
+      .data-point {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: #00ffaa;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #00ffaa;
+      }
+
+      .orbit-ring-1 .data-point {
+        top: -4px;
+        left: 50%;
+        margin-left: -4px;
+      }
+
+      .orbit-ring-2 .data-point {
+        bottom: -4px;
+        left: 50%;
+        margin-left: -4px;
+        background: #00c8ff;
+        box-shadow: 0 0 10px #00c8ff;
+      }
+
+      /* 系统名称 */
+      .system-title {
+        font-family: &#x27;Microsoft YaHei&#x27;, &#x27;PingFang SC&#x27;, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 6px;
+        margin-bottom: 8px;
+        text-shadow: 0 0 20px rgba(0, 255, 170, 0.5);
+      }
+
+      .system-subtitle {
+        font-family: &#x27;Courier New&#x27;, monospace;
+        font-size: 12px;
+        color: #00c8ff;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        opacity: 0.8;
+        margin-bottom: 40px;
+      }
+
+      /* 进度条 */
+      .progress-container {
+        width: 300px;
+        margin: 0 auto;
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 4px;
+        background: rgba(0, 255, 170, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00ffaa, #00c8ff, #00ffaa);
+        background-size: 200% 100%;
+        border-radius: 2px;
+        animation: progressMove 2s ease-in-out infinite, progressGlow 1.5s ease-in-out infinite;
+        width: 60%;
+      }
+
+      @keyframes progressMove {
+        0% { background-position: 100% 0; }
+        100% { background-position: -100% 0; }
+      }
+
+      @keyframes progressGlow {
+        0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 170, 0.5); }
+        50% { box-shadow: 0 0 20px rgba(0, 255, 170, 0.8), 0 0 30px rgba(0, 200, 255, 0.4); }
+      }
+
+      /* 状态文字 */
+      .status-text {
+        font-family: &#x27;Courier New&#x27;, monospace;
+        font-size: 13px;
+        color: #00ffaa;
+        margin-top: 20px;
+        letter-spacing: 1px;
+        animation: textBlink 1s step-end infinite;
+      }
+
+      .status-text::after {
+        content: &#x27;_&#x27;;
+        animation: cursorBlink 0.8s step-end infinite;
+      }
+
+      @keyframes textBlink {
+        0%, 100% { opacity: 1; }
+      }
+
+      @keyframes cursorBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      /* 角落装饰 */
+      .corner-decor {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border: 2px solid rgba(0, 255, 170, 0.3);
+      }
+
+      .corner-decor.top-left {
+        top: 30px;
+        left: 30px;
+        border-right: none;
+        border-bottom: none;
+      }
+
+      .corner-decor.top-right {
+        top: 30px;
+        right: 30px;
+        border-left: none;
+        border-bottom: none;
+      }
+
+      .corner-decor.bottom-left {
+        bottom: 30px;
+        left: 30px;
+        border-right: none;
+        border-top: none;
+      }
+
+      .corner-decor.bottom-right {
+        bottom: 30px;
+        right: 30px;
+        border-left: none;
+        border-top: none;
+      }
+
+      /* HEX装饰 */
+      .hex-pattern {
+        position: absolute;
+        font-family: &#x27;Courier New&#x27;, monospace;
+        font-size: 10px;
+        color: rgba(0, 255, 170, 0.15);
+        white-space: nowrap;
+        animation: hexScroll 20s linear infinite;
+      }
+
+      .hex-pattern.top {
+        top: 80px;
+        left: 0;
+      }
+
+      .hex-pattern.bottom {
+        bottom: 80px;
+        right: 0;
+        animation-direction: reverse;
+      }
+
+      @keyframes hexScroll {
+        0% { transform: translateX(-50%); }
+        100% { transform: translateX(0%); }
+      }
+
+      /* 加载完成动画 */
+      .loaded #loader-wrapper {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.6s ease-out;
+      }
+
+      .loaded #loader-wrapper .loader-content {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+        transition: all 0.4s ease-out;
+      }
+
+      .no-js #loader-wrapper {
+        display: none;
+      }&lt;/style&gt;&lt;link href=/static/css/chunk-libs.7016afce.css rel=stylesheet&gt;&lt;link href=/static/css/app.bcc6a7f5.css rel=stylesheet&gt;&lt;/head&gt;&lt;body&gt;&lt;div id=app&gt;&lt;div id=loader-wrapper&gt;&lt;div class=cyber-grid&gt;&lt;/div&gt;&lt;div class=scan-line&gt;&lt;/div&gt;&lt;div class=particles&gt;&lt;div class=particle style=&quot;left: 10%; animation-delay: 0s;&quot;&gt;&lt;/div&gt;&lt;div class=particle style=&quot;left: 20%; animation-delay: 1s;&quot;&gt;&lt;/div&gt;&lt;div class=particle style=&quot;left: 30%; animation-delay: 2s;&quot;&gt;&lt;/div&gt;&lt;div class=particle style=&quot;left: 40%; animation-delay: 0.5s;&quot;&gt;&lt;/div&gt;&lt;div class=particle style=&quot;left: 50%; animation-delay: 1.5s;&quot;&gt;&lt;/div&gt;&lt;div class=particle style=&quot;left: 60%; animation-delay: 2.5s;&quot;&gt;&lt;/div&gt;&lt;div class=particle style=&quot;left: 70%; animation-delay: 0.8s;&quot;&gt;&lt;/div&gt;&lt;div class=particle style=&quot;left: 80%; animation-delay: 1.8s;&quot;&gt;&lt;/div&gt;&lt;div class=particle style=&quot;left: 90%; animation-delay: 2.8s;&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;corner-decor top-left&quot;&gt;&lt;/div&gt;&lt;div class=&quot;corner-decor top-right&quot;&gt;&lt;/div&gt;&lt;div class=&quot;corner-decor bottom-left&quot;&gt;&lt;/div&gt;&lt;div class=&quot;corner-decor bottom-right&quot;&gt;&lt;/div&gt;&lt;div class=&quot;hex-pattern top&quot;&gt;0x4E 0x45 0x54 0x53 0x48 0x49 0x45 0x4C 0x44 &amp;nbsp;&amp;nbsp; 0x53 0x45 0x43 0x55 0x52 0x49 0x54 0x59 &amp;nbsp;&amp;nbsp; 0x54 0x52 0x41 0x49 0x4E 0x49 0x4E 0x47 &amp;nbsp;&amp;nbsp;&lt;/div&gt;&lt;div class=&quot;hex-pattern bottom&quot;&gt;0x43 0x59 0x42 0x45 0x52 &amp;nbsp;&amp;nbsp; 0x44 0x45 0x46 0x45 0x4E 0x53 0x45 &amp;nbsp;&amp;nbsp; 0x53 0x59 0x53 0x54 0x45 0x4D &amp;nbsp;&amp;nbsp;&lt;/div&gt;&lt;div class=loader-content&gt;&lt;div class=shield-container&gt;&lt;div class=&quot;orbit-ring orbit-ring-1&quot;&gt;&lt;div class=data-point&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;orbit-ring orbit-ring-2&quot;&gt;&lt;div class=data-point&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=shield&gt;&lt;div class=shield-outer&gt;&lt;/div&gt;&lt;div class=shield-inner&gt;&lt;/div&gt;&lt;div class=shield-icon&gt;🛡&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=system-title&gt;网盾安全实训&lt;/div&gt;&lt;div class=system-subtitle&gt;Cyber Security Training Platform&lt;/div&gt;&lt;div class=progress-container</div><div class="meta">抓取 <b>2026-12-22</b> · 原文 <b>15766</b> 字节</div><div class="nav"><a rel="prev" href="../1/">← 上一页</a><span class="mid">2 / 4</span><a rel="next" href="../3/">下一页 →</a></div><footer><a href="../">← 回《网盾科技》全部页面</a> · <a href="../../../">回灵度工坊</a></footer></main>
+<script src="../../../q/ld.js"></script></body></html>
