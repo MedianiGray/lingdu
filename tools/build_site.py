@@ -833,3 +833,9 @@ except Exception as _e2:
     import traceback as _tb
     print("entity pages: 跳过（%s: %s）" % (type(_e2).__name__, str(_e2)[:120]))
     _tb.print_exc()
+
+# ---- 404：搬到站内别处，别让人撞死在 GitHub 默认页 ----
+_404src = os.path.join(ROOT, "site", "404.html")
+if os.path.exists(_404src):
+    shutil.copyfile(_404src, os.path.join(ROOT, "docs", "404.html"))
+    print("404.html: 已发（%d 字节）" % os.path.getsize(_404src))
