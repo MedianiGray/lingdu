@@ -67,7 +67,7 @@ ol.qs li{margin:.9em 0}
 .nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
 .nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
 .nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
-.nav a.off{opacity:.35;pointer-events:none}
+.nav .off{opacity:.35;pointer-events:none;cursor:default}
 .next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
           border-radius:12px;background:var(--card);font-size:14px}
 .toc{max-width:760px;margin:0 auto;padding:0 18px}
@@ -249,8 +249,8 @@ def main():
 
         for i, L in enumerate(lessons):
             n = i + 1
-            prev_a = ('<a rel="prev" href="../%d/">← 上一节</a>' % (n - 1)) if n > 1 else '<a class="off" href="#">← 上一节</a>'
-            next_a = ('<a rel="next" href="../%d/">下一节 →</a>' % (n + 1)) if n < len(lessons) else '<a class="off" href="#">下一节 →</a>'
+            prev_a = ('<a rel="prev" href="../%d/">← 上一节</a>' % (n - 1)) if n > 1 else '<span class="off" aria-disabled="true">← 上一节</span>'
+            next_a = ('<a rel="next" href="../%d/">下一节 →</a>' % (n + 1)) if n < len(lessons) else '<span class="off" aria-disabled="true">下一节 →</span>'
             next_big = ('<a class="next-big" rel="next" href="../%d/">读完这节 · 下一节 →</a>' % (n + 1)) if n < len(lessons) else ""
             body = (
                 top_bar("../", "目录", vtitle, "%s · %d / %d" % (L.get("part", ""), n, len(lessons))) +

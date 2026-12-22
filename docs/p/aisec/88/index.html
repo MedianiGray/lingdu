@@ -42,7 +42,7 @@ ol.qs li{margin:.9em 0}
 .nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
 .nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
 .nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
-.nav a.off{opacity:.35;pointer-events:none}
+.nav .off{opacity:.35;pointer-events:none;cursor:default}
 .next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
           border-radius:12px;background:var(--card);font-size:14px}
 .toc{max-width:760px;margin:0 auto;padding:0 18px}
@@ -70,7 +70,7 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
 <h3>实验/练习建议</h3>
 <p>练习：看公开的对抗样本示例，左边是原图，右边AI认错，人眼看着一模一样。</p>
 <h3>关联延伸</h3>
-<p>前置：图像分类模型基础。进阶：对抗攻击方法、对抗防御。</p><h3>本节自测 5 题</h3><ol class="qs"><li>对抗样本是人眼几乎看不出区别、但能让AI模型认错的微小扰动输入。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是对抗样本的标准定义。</p></details></li><li>对抗样本是把图片改的乱七八糟，人一眼就能看出来被改了。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 对抗扰动是人眼完全察觉不到的。</p></details></li><li>对抗样本最神奇的地方是？<span class="opt">A. 人眼看和原图一模一样，但AI模型会直接认错 / B. 图片变的更清晰 / C. 图片变的更模糊 / D. 图片颜色变了</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 人眼和AI看到的特征不一样。</p></details></li><li>对抗样本对哪个系统最危险？<span class="opt">A. 自动驾驶、人脸识别这类安全关键的视觉AI系统 / B. 聊天机器人 / C. 翻译软件 / D. 计算器</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 这些场景认错了会出事故。</p></details></li><li>以下关于对抗样本说法正确的有？<span class="opt">A. 扰动是人眼几乎不可见的 / B. 能让AI图像分类模型出错 / C. 对自动驾驶、人脸识别有安全威胁 / D. 人一眼就能看出图片被改了</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是错的，人眼看不出。</p></details></li></ol><div class="nav"><a rel="prev" href="../87/">← 上一节</a><span class="mid">88 / 88</span><a class="off" href="#">下一节 →</a></div></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：图像分类模型基础。进阶：对抗攻击方法、对抗防御。</p><h3>本节自测 5 题</h3><ol class="qs"><li>对抗样本是人眼几乎看不出区别、但能让AI模型认错的微小扰动输入。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是对抗样本的标准定义。</p></details></li><li>对抗样本是把图片改的乱七八糟，人一眼就能看出来被改了。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 对抗扰动是人眼完全察觉不到的。</p></details></li><li>对抗样本最神奇的地方是？<span class="opt">A. 人眼看和原图一模一样，但AI模型会直接认错 / B. 图片变的更清晰 / C. 图片变的更模糊 / D. 图片颜色变了</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 人眼和AI看到的特征不一样。</p></details></li><li>对抗样本对哪个系统最危险？<span class="opt">A. 自动驾驶、人脸识别这类安全关键的视觉AI系统 / B. 聊天机器人 / C. 翻译软件 / D. 计算器</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 这些场景认错了会出事故。</p></details></li><li>以下关于对抗样本说法正确的有？<span class="opt">A. 扰动是人眼几乎不可见的 / B. 能让AI图像分类模型出错 / C. 对自动驾驶、人脸识别有安全威胁 / D. 人一眼就能看出图片被改了</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是错的，人眼看不出。</p></details></li></ol><div class="nav"><a rel="prev" href="../87/">← 上一节</a><span class="mid">88 / 88</span><span class="off" aria-disabled="true">下一节 →</span></div></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

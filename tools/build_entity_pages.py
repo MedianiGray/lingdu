@@ -176,8 +176,8 @@ def q_body(q, lib_name, case, i, total, prev_no, next_no, lib_key):
         meta.append("来源标记 <b>%s</b>" % esc(q["af"]))
     h.append('<div class="meta">%s</div>' % " · ".join(meta))
     # 上一条 / 下一条
-    prev_a = ('<a rel="prev" href="../%d/">← 上一题</a>' % prev_no) if prev_no else '<a class="off" href="#">← 上一题</a>'
-    next_a = ('<a rel="next" href="../%d/">下一题 →</a>' % next_no) if next_no else '<a class="off" href="#">下一题 →</a>'
+    prev_a = ('<a rel="prev" href="../%d/">← 上一题</a>' % prev_no) if prev_no else '<span class="off" aria-disabled="true">← 上一题</span>'
+    next_a = ('<a rel="next" href="../%d/">下一题 →</a>' % next_no) if next_no else '<span class="off" aria-disabled="true">下一题 →</span>'
     h.append('<div class="nav">%s<span class="mid">%d / %d</span>%s</div>' % (prev_a, i, total, next_a))
     if next_no:
         h.append('<a class="next-big" rel="next" href="../%d/">下一题 →</a>' % next_no)
@@ -481,8 +481,8 @@ def build_vendors():
                 meta.append("原文 <b>%s</b> 字节" % esc(s["bytes"]))
             if meta:
                 h.append('<div class="meta">%s</div>' % " · ".join(meta))
-            prev_a = ('<a rel="prev" href="../%d/">← 上一页</a>' % (i - 1)) if i > 1 else '<a class="off" href="#">← 上一页</a>'
-            next_a = ('<a rel="next" href="../%d/">下一页 →</a>' % (i + 1)) if i < len(sites) else '<a class="off" href="#">下一页 →</a>'
+            prev_a = ('<a rel="prev" href="../%d/">← 上一页</a>' % (i - 1)) if i > 1 else '<span class="off" aria-disabled="true">← 上一页</span>'
+            next_a = ('<a rel="next" href="../%d/">下一页 →</a>' % (i + 1)) if i < len(sites) else '<span class="off" aria-disabled="true">下一页 →</span>'
             h.append('<div class="nav">%s<span class="mid">%d / %d</span>%s</div>' % (prev_a, i, len(sites), next_a))
             h.append('<footer><a href="../">← 回《%s》全部页面</a> · <a href="../../../">回灵度工坊</a></footer></main>'
                      % esc(v.get("name") or ""))
@@ -595,8 +595,8 @@ def build_labs():
             if t.get("answer"):
                 h.append('<details class="ans"><summary>参考命令</summary>'
                          '<div class="raw">%s</div></details>' % html.escape(t["answer"], quote=True))
-            prev_a = ('<a rel="prev" href="../%d/">← 上一关</a>' % (i - 1)) if i > 1 else '<a class="off" href="#">← 上一关</a>'
-            next_a = ('<a rel="next" href="../%d/">下一关 →</a>' % (i + 1)) if i < len(tasks) else '<a class="off" href="#">下一关 →</a>'
+            prev_a = ('<a rel="prev" href="../%d/">← 上一关</a>' % (i - 1)) if i > 1 else '<span class="off" aria-disabled="true">← 上一关</span>'
+            next_a = ('<a rel="next" href="../%d/">下一关 →</a>' % (i + 1)) if i < len(tasks) else '<span class="off" aria-disabled="true">下一关 →</span>'
             h.append('<div class="nav">%s<span class="mid">%d / %d</span>%s</div>' % (prev_a, i, len(tasks), next_a))
             h.append('<div class="chips"><a href="../../../m/lab-%s/">进终端做这一关</a></div>' % key)
             h.append('<footer><a href="../">← 回%s关卡目录</a> · <a href="../../../">回灵度工坊</a></footer></main>' % esc(name))
