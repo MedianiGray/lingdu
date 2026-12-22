@@ -112,8 +112,16 @@ def q_answer(q):
     if t == "j":
         return "正确" if (a and str(a[0]).upper().startswith("J")) else "错误"
     if t == "f":
-        return " / ".join(str(x) for x in a) if a else "（无答案）"
-    return "".join(str(x) for x in a) or "（无答案）"
+        if a:
+            return " / ".join(str(x) for x in a)
+        # 填空题有一部分原始答案没单列成 a，但解析开头就是「答案 X。」，从那里取
+        ex = q.get("ex") or {}
+        w = ex.get("w") if isinstance(ex, dict) else ""
+        m = re.search(r"答案\s*([^\s。，；、]+)", w or "")
+        if m:
+            return m.group(1)
+        return "答案未收录（可看下面解析）"
+    return "".join(str(x) for x in a) or "答案未收录"
 
 
 def q_explain(q):
@@ -161,11 +169,11 @@ def q_body(q, lib_name, case, i, total, prev_no, next_no, lib_key):
     if not exs:
         h.append('<p style="color:var(--dim);font-size:.92em;margin-top:1.2em">这道题暂时没有逐题解析。</p>')
     meta = ["库 <b>%s</b>" % esc(lib_name),
-            "题号 <b>%s</b>" % esc(q.get("no", i))]
+            "原卷题号 <b>%s</b>" % esc(q.get("no", i))]
     if q.get("topic"):
         meta.append("主题 <b>%s</b>" % esc(q["topic"]))
     if q.get("af"):
-        meta.append("来源 <b>%s</b>" % esc(q["af"]))
+        meta.append("来源标记 <b>%s</b>" % esc(q["af"]))
     h.append('<div class="meta">%s</div>' % " · ".join(meta))
     # 上一条 / 下一条
     prev_a = ('<a rel="prev" href="../%d/">← 上一题</a>' % prev_no) if prev_no else '<a class="off" href="#">← 上一题</a>'
