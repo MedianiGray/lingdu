@@ -134,8 +134,8 @@ def q_explain(q):
         # d 有不少是「逐题解析」这类占位词，没有信息量就不摆出来
         if len(d) >= 12 and d not in ("逐题解析", "暂无", "略"):
             out.append(("干扰项", d))
-        if ex.get("s"):
-            out.append(("补充", ex["s"]))
+        # s 基本都是题库来源名，页脚 meta 里已经有来源，不再重复摆一段
+
     if isinstance(ex, str) and ex:
         out.append(("解析", ex))
     for f, lb in (("tip", "提示"), ("answerNote", "答案说明")):
