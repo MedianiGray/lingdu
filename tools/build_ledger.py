@@ -267,7 +267,7 @@ def main():
   <div class="top">
     <span class="brand">灵度工坊</span>
     <a href="./">← 回主站</a>
-    <a href="./#wps">云库</a>
+    <a href="./m/wps/">云库</a>
     __NAV__
     <span>资料台账</span>
   </div>

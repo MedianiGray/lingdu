@@ -366,7 +366,7 @@ def lab_html(key):
     return """<div class="card">
 <p>%s</p>
 <ol class="levels">%s</ol>
-<p style="margin-top:14px"><a class="bk-go" href="./index.html?lab=%s#lab">%s</a></p>
+<p style="margin-top:14px"><a class="bk-go" href="./m/lab-%s/">%s</a></p>
 <p class="hint">%s</p>
 </div>""" % (intro, lis, "linux" if key == "linux" else "py", btn, hint)
 
@@ -419,8 +419,8 @@ def build_one(key):
   <div class="top">
     <span class="brand">灵度工坊</span>
     <a href="./">← 回主站</a>
-    <a href="./#bank">题库</a>
-    <a href="./#lab">虚练台</a>
+    <a href="./b/">题库</a>
+    <a href="./l/">虚练台</a>
     __NAV__
     <span>__NAME__ · 单页</span>
   </div>

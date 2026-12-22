@@ -8,6 +8,21 @@ window.__BOOT_PLATFORM = function (ctx) {
   var esc = ctx.esc || function (s) { return String(s == null ? "" : s); };
   var LAB_KEY = "tikuHub.lab.v1";
 
+  /* 独立页地址：根页用 "./"，/m/<模块>/ 深度用 "../../"；老 hash 入口统一映射到真实静态页 */
+  var LD_ROOT = window.__LD_ENTRY_MOD__ ? "../../" : "./";
+  var LD_HASH_MAP = {
+    "#plat": "m/plat/", "#bank": "b/", "#security": "s/", "#volumes": "p/",
+    "#lab": "l/", "#notes": "m/notes/", "#final": "m/final/",
+    "#syllabus": "m/syllabus/", "#resources": "m/resources/", "#wps": "m/wps/",
+    "#cloud": "m/cloud/", "#vendors": "m/vendors/", "#method": "m/method/",
+    "#import": "m/import/", "#legal": "m/legal/"
+  };
+  function ldHref(h) {
+    if (h == null) return h;
+    if (LD_HASH_MAP[h]) return LD_ROOT + LD_HASH_MAP[h];
+    return h;
+  }
+
   /* ---------------- 一、模块总览 ---------------- */
   function readLabDone() {
     try { return JSON.parse(localStorage.getItem(LAB_KEY) || "{}") || {}; } catch (e) { return {}; }
@@ -78,7 +93,7 @@ window.__BOOT_PLATFORM = function (ctx) {
         '<span class="mc-tag ' + m.cls + '">' + esc(m.tag) + "</span></div>" +
         '<div class="mc-desc">' + esc(m.desc) + "</div>" +
         '<div class="mc-num"><b>' + m.num + "</b>" + esc(m.unit) + "</div>" +
-        '<a class="mc-go" href="' + m.go + '"><span>' + esc(m.goT) + "</span><span>→</span></a>" +
+        '<a class="mc-go" href="' + ldHref(m.go) + '"><span>' + esc(m.goT) + "</span><span>→</span></a>" +
         "</div>";
     }).join("");
 
@@ -701,7 +716,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     var links = (s.links || []).map(function (l) {
       if (l.doc) return '<button class="finlnk doc" data-fdoc="' + esc(l.doc) + '">' + esc(l.t) + "<i>站内读全文</i></button>";
       if (l.note) return '<span class="finlnk note">' + esc(l.t) + "</span>";
-      return '<a class="finlnk" href="' + esc(l.href) + '">' + esc(l.t) + " →</a>";
+      return '<a class="finlnk" href="' + ldHref(esc(l.href)) + '">' + esc(l.t) + " →</a>";
     }).join("");
 
     host.innerHTML = head +
@@ -888,7 +903,7 @@ window.__BOOT_PLATFORM = function (ctx) {
       var st = s.stats || {};
       return "· " + esc(s.name) + "（" + esc(s.source || "") + "，" + (s.uploaded || "") +
         " 上传）→ 已拆成 <b>" + (st.n || 0) + "</b> 题（选 " + (st.s || 0) + " / 多选 " + (st.m || 0) +
-        " / 判断 " + (st.j || 0) + "），<a href=\"#bank\">在题库里当独立一套练 →</a>";
+        " / 判断 " + (st.j || 0) + "），<a href=\"" + ldHref("#bank") + "\">在题库里当独立一套练 →</a>";
     }).join("<br>");
   }
 
@@ -10345,12 +10360,31 @@ window.__BOOT_PLATFORM = function (ctx) {
     var _em = window.__LD_ENTRY_MOD__;
     if (_em) {
       var _mod = typeof _em === "string" ? _em : (_em.mod || "plat");
+      var _tries = 0, _done = false;
       var _pick = function () {
-        if (window.__LD_SHOW) { try { window.__LD_SHOW(_mod); } catch (e) {} }
-        else location.hash = _mod;
+        /* 独立页只切视图，不写 hash：地址栏保持可直接分享的真实路径 */
+        if (window.__LD_APPLY) { try { window.__LD_APPLY(_mod); } catch (e) {} }
+        else if (window.__LD_SHOW) { try { window.__LD_SHOW(_mod); } catch (e) {} }
+        else if (_tries++ < 12) { setTimeout(_pick, 150); return; }
+        else location.hash = _mod; /* 兜底：路由脚本一直没就绪时才用 */
+        if (_done) return;
+        _done = true;
         if (_em.sub) {
           var sb = document.querySelector('[data-lm="' + _em.sub + '"]');
           if (sb) sb.click();
+        }
+        if (_em.drill) {
+          /* 定位到 WPS 菜单定位练习：等渲染好再滚动高亮，全程不写 hash */
+          var dt = 0;
+          var findDrill = function () {
+            var d = document.getElementById("w2Drill");
+            if (d) {
+              try { d.scrollIntoView({ block: "center" }); } catch (e) { d.scrollIntoView(); }
+              d.classList.add("hl");
+              setTimeout(function () { d.classList.remove("hl"); }, 1600);
+            } else if (dt++ < 12) setTimeout(findDrill, 150);
+          };
+          setTimeout(findDrill, 300);
         }
         if (_em.vol) {
           /* 独立页进来自动开卷：路由切模块时会先把全屏层收起，所以开一次、再补一次 */
@@ -12360,5 +12394,6 @@ window.__BOOT_PLATFORM = function (ctx) {
     route();
   }
   window.__LD_ROUTE = route;
+  window.__LD_APPLY = apply;
   window.__LD_SHOW = function (v) { location.hash = v; };
 })();

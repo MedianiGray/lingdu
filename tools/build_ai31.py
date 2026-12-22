@@ -190,7 +190,7 @@ def main():
   <div class="top">
     <span class="brand">灵度工坊</span>
     <a href="./">← 回主站</a>
-    <a href="./#bank">题库</a>
+    <a href="./b/">题库</a>
     __NAV__
     <span>3+1 · 单页</span>
   </div>

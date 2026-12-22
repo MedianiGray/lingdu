@@ -15,8 +15,8 @@
   <div class="top">
     <span class="brand">灵度工坊</span>
     <a href="./">← 回主站</a>
-    <a href="./#bank">题库</a>
-    <a href="./#lab">虚练台</a>
+    <a href="./b/">题库</a>
+    <a href="./l/">虚练台</a>
     <a href="./net.html">网络 · 路由与交换</a><a href="./linux.html" class="on">Linux</a><a href="./python.html">Python</a><a href="./ai31.html">3+1</a><a href="./ledger.html">资料台账</a>
     <span>Linux 系统管理 · 单页</span>
   </div>
@@ -263,7 +263,7 @@
   <div class="card">
 <p>8 关，全部在本机假终端里跑，判分看命令输出：不连真机、不发请求。</p>
 <ol class="levels"><li>找出系统里 uid=0 的账号 <code>grep ':0:' /etc/passwd</code></li><li>确认 SSH 还允不允许 root 直登 <code>grep PermitRootLogin /etc/ssh/sshd_config</code></li><li>从 auth.log 找出爆破来源 IP <code>grep 'Failed password' /var/log/auth.log</code></li><li>看谁占着 8080 <code>ss -lntp</code></li><li>确认 nginx 是不是活着 <code>systemctl status nginx</code></li><li>把 notes.txt 收紧到 640 <code>chmod 640 /home/student/notes.txt</code></li><li>把 lab 目录打成一个包 <code>tar czf ~/lab.tgz ~/lab</code></li><li>查有没有来路不明的定时任务 <code>crontab -l</code></li></ol>
-<p style="margin-top:14px"><a class="bk-go" href="./index.html?lab=linux#lab">进虚练台开练（Linux 8 关）</a></p>
+<p style="margin-top:14px"><a class="bk-go" href="./m/lab-linux/">进虚练台开练（Linux 8 关）</a></p>
 <p class="hint">进度存在本机浏览器，和主站期末冲刺用的是同一条记录。</p>
 </div>
 

@@ -501,8 +501,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   <div class="top">
     <span class="brand">灵度工坊</span>
     <a href="./">← 回主站</a>
-    <a href="./#bank">题库</a>
-    <a href="./#lab">虚练台</a>
+    <a href="./b/">题库</a>
+    <a href="./l/">虚练台</a>
     <a href="./net.html" class="on">网络</a>
     <a href="./linux.html">Linux</a>
     <a href="./python.html">Python</a>
@@ -665,13 +665,13 @@ display ap all</pre>
         <li>OSPF 单区域：<code>ospf 1</code> / <code>area 0</code> / <code>network</code></li>
         <li>综合：新 VLAN 接进聚合口与 OSPF</li>
       </ol>
-      <p style="margin-top:12px"><a class="bk-go" href="./index.html?lab=vrp#lab">进虚练台开练（16 关）→</a></p>
+      <p style="margin-top:12px"><a class="bk-go" href="./m/lab-vrp/">进虚练台开练（16 关）→</a></p>
     </div>
     <div class="card">
       <h3 style="margin-top:0">为什么按这个顺序练</h3>
       <p style="font-size:13.5px;color:var(--sub)">期末配置题的错误九成出在头三步：VLAN 没建、口没划、trunk 没放通。前 8 关把这几个动作练成肌肉记忆，后 8 关接着上聚合、单臂、浮动路由、DHCP、ACL、NAT、OSPF——正好是第 13 章综合题的零件。</p>
       <p style="font-size:13.5px;color:var(--sub)">判分看的是设备状态（VLAN 表、接口 pvid、trunk 允许列表、路由表、地址池、ACL 规则），不是你敲了哪行字；改错会判不过。换关会自动回到用户视图，省得你手动 <code>quit</code>。</p>
-      <p style="font-size:13.5px;color:var(--sub)">练完回 <a href="./#bank">网络赛道题库</a>做选择判断，两边考点是同一套。</p>
+      <p style="font-size:13.5px;color:var(--sub)">练完回 <a href="./b/">网络赛道题库</a>做选择判断，两边考点是同一套。</p>
       <p style="font-size:13.5px;color:var(--sub)"><b>和国家平台对齐的三件事</b>：每关按判分点赋分（10 分制，缺哪个点写清楚，不是过/不过）；能导出实验报告（关卡明细 + 得分 + 参考命令）；能一键把本关脚本搬到 eNSP 真机做（给型号和连线）。没做的是 3D 场景和拖拽拓扑——那是国家虚拟仿真课程那类大工程的活，这里只保期末用得上的一段。</p>
     </div>
   </div>
@@ -684,7 +684,7 @@ display ap all</pre>
   <div class="card">
     <p class="mono" style="font-size:13px">单选 {{S}} · 多选 {{M}} · 判断 {{J}} · 填空 {{F}}　｜　{{MODELS}}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">{{TOPICS}}</div>
-    <p style="margin-top:12px"><a href="./#bank">去题库做网络赛道 →</a></p>
+    <p style="margin-top:12px"><a href="./b/">去题库做网络赛道 →</a></p>
   </div>
 
   <h2>08 缺口清单 <small>哪些已经有了，哪些还缺</small></h2>
@@ -692,7 +692,7 @@ display ap all</pre>
     <div class="gap"><span>作业拓扑（设备 / 链路 / 题面 / 地址标注）</span><span>25 份 eNSP 工程已解析进本页</span><span class="tag have">已有</span></div>
     <div class="gap"><span>命令口径（VLAN/Trunk/单臂/OSPF/DHCP/NAT）</span><span>按老师更正 + 第八次作业真实配置整理</span><span class="tag have">已有</span></div>
     <div class="gap"><span>题库 + 逐题解析</span><span>{{QB}} 题，1507 题有答案，解析在题库里逐题可看</span><span class="tag have">已有</span></div>
-    <div class="gap"><span>虚练台 VRP 16 关</span><span>聚合 / 单臂 / 浮动路由 / DHCP / ACL / NAT / OSPF 都能跑，<a href="./index.html?lab=vrp#lab">进练台</a></span><span class="tag have">已有</span></div>
+    <div class="gap"><span>虚练台 VRP 16 关</span><span>聚合 / 单臂 / 浮动路由 / DHCP / ACL / NAT / OSPF 都能跑，<a href="./m/lab-vrp/">进练台</a></span><span class="tag have">已有</span></div>
     <div class="gap"><span>教材目录（13 章 / 节 / 目 + 页码）</span><span>你拍的四页目录已逐条录入，见上面 04</span><span class="tag have">已有</span></div>
     <div class="gap"><span>老师 25 台设备方案正文</span><span>只拿到骨架（角色、连线表、地址规划、命令口径、验证清单），正文 .md 不在本机</span><span class="tag miss">待补</span></div>
     <div class="gap"><span>13 章讲义正文 + E1–E16 实验详解</span><span>目录有了，正文（每个实验的步骤/截图/排错）还没有，现在只到节标题这一级</span><span class="tag miss">待补</span></div>

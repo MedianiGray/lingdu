@@ -728,7 +728,11 @@ for k, nm, ds, ch in MODS:
         ent = {"mod": "volumes", "pg": "ict"}
     _m_page(ent, "%s · %s" % (nm, ds.split("，")[0]), sub=k)
 for sk, sn, sd in LABS:
-    _m_page({"mod": "lab", "sub": sk}, "%s · 虚练台" % sn, sub="lab-" + sk)
+    if sk == "wps":
+        # WPS 练习本体在 wps 模块（#wps2 区），独立页直接落到 wps 视图并定位练习
+        _m_page({"mod": "wps", "drill": True}, "%s · 虚练台" % sn, sub="lab-" + sk)
+    else:
+        _m_page({"mod": "lab", "sub": sk}, "%s · 虚练台" % sn, sub="lab-" + sk)
 
 # 知识卷每卷一页：打开直接进阅读器
 vol_rows = []

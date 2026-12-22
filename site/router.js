@@ -76,5 +76,6 @@
     route();
   }
   window.__LD_ROUTE = route;
+  window.__LD_APPLY = apply;
   window.__LD_SHOW = function (v) { location.hash = v; };
 })();
