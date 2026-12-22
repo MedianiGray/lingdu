@@ -290,10 +290,22 @@ def build_syllabus():
             rows.append('<li><a href="%s/"><i>%s</i>%s<em>%d 点 · %d 项</em></a></li>'
                         % (m.get("key"), esc(m.get("weight") or ""), esc(m.get("name") or ""),
                            len(m.get("cats") or []), nitems))
-        body = (top("../../", "../", "大纲", name, "%d 个模块 · %s 项知识点" % (len(mods), meta.get("total", ""))) +
-                '<main class="toc"><h1>%s</h1><p class="sub">%s · 每个模块一个地址，模块里列全部知识点与要求</p>'
-                '<ul>%s</ul></main><footer>来源：%s</footer>'
-                % (esc(name), esc(meta.get("source") or ""), "".join(rows), esc(meta.get("source") or "")))
+        n_items = sum(len(c.get("items") or []) for m in mods for c in (m.get("cats") or []))
+        if not mods:
+            # 扫描件（无文字层）这类卷拆不出模块，别摆一个空目录装样子，直接讲清楚
+            head_meta = "原件为扫描件，模块未拆分"
+            empty_note = ('<div class="chips"><a href="../../m/wps/">回站内云库看原件</a></div>'
+                          '<p class="sub" style="margin-top:14px">这一份的来源是站内云库里的扫描件 PDF，'
+                          '没有文字层，读不出模块与知识点，所以这里只留出处，不造假目录。</p>')
+        else:
+            head_meta = "%d 个模块 · %d 项知识点" % (len(mods), n_items)
+            empty_note = ""
+        sub_line = ("每个模块一条地址，方便单模块过一遍、单独发人。" if mods
+                    else "原件是扫描件，没有文字层，模块拆不出来。")
+        body = (top("../../", "../", "大纲", name, head_meta) +
+                '<main class="toc"><h1>%s</h1><p class="sub">%s · %s</p>'
+                '<ul>%s</ul>%s</main><footer>来源：%s</footer>'
+                % (esc(name), esc(meta.get("source") or ""), sub_line, "".join(rows), empty_note, esc(meta.get("source") or "")))
         write(os.path.join(out_root, key, "index.html"), page("../../", "%s · 大纲 · 灵度工坊" % name, body))
         cards.append((key, name, len(mods), meta.get("total") or 0))
         mod_total += len(mods)
@@ -323,8 +335,8 @@ def build_syllabus():
             write(os.path.join(out_root, key, m.get("key") or "m", "index.html"),
                   page("../../../", "%s · %s · 灵度工坊" % (m.get("name") or "", name), "".join(h)))
 
-    rows = "".join('<li><a href="%s/"><b>%s</b><span>%d 个模块 · %s 项</span></a></li>'
-                   % (k, esc(n), c, t) for k, n, c, t in cards)
+    rows = "".join('<li><a href="%s/"><b>%s</b><span>%s</span></a></li>'
+                   % (k, esc(n), ("%d 个模块 · %d 项" % (c, t)) if c else "扫描件未拆分 · 点开看出处") for k, n, c, t in cards)
     write(os.path.join(out_root, "index.html"),
           page("../", "大纲 · 一模块一址 · 灵度工坊",
                '<div class="top"><div class="top-in"><a class="back" href="../">主站</a>'

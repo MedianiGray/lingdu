@@ -63,7 +63,7 @@
      "desc": "",
      "brief": "/* ============================================================\n* - 改完保存, 刷新大纲即生效; 也可用 editor.html 可视化编辑\n* ============================================================ */\n{ id: 1, parent: null, level: 1, title: \"攻防基础\", phase: \"P1\" },\n{ id: 1762, parent: 1, level: 2, title: \"第一章 信息安全法律法规\" },\n{ id: 1763, parent: 1762, level: 3, title: \"网络安全法\" },\n{ id: 1764, parent: 1763, level: 4, title: \"网络安全法立法背景\" },\n{ id: 1765, parent: 1763, level: 4, title: \"网络安全法核心条款\" },\n{ id: 1766, parent: 1763, level: 4, title: \"网络运营者义务\" },\n{ id: 1767, parent: 1763, level: 4, title: \"个人信息保护条款\" },\n{ id: 1768, parent: 1763, level: 4, title: \"违法后果与法律责任\" },\n{ id: 1769, parent: 1762, level: 3, title: \"数据安全法\" },\n{ id: 1770, parent: 1769, level: 4, title: \"数据安全法概述\" },\n{ id: 1771, parent: 1769, level: 4, title: \"数据分级分类保护\" },\n{ id: 1772, parent: 1769, level: 4, title: \"数据安全管理制度\" },\n{ id: 1773, parent: 1769, level: 4, title: ",
      "bytes": 193925,
-     "raw": "data/vendors/raw/04-111-170-148-174:12345.html",
+     "raw": "data/vendors/raw/04-111-170-148-174-12345.txt",
      "text": "data/vendors/raw/04-111-170-148-174:12345.txt",
      "reason": ""
     }
