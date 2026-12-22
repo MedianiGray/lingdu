@@ -3,20 +3,32 @@
    + 虚练台：本机假终端 + 关卡判分
    这段代码由 index.template.html 内联，依赖 app.js 传入的 DATA / esc。
    ============================================================ */
+/* 老地址兜底（2026-12-23）：改造前手机收藏夹、微信里分享出去的都是 #volumes 这类 hash，
+   入口换成真实静态页后这些旧链接会停在首页顶上，看着像"东西不见了"。
+   这里在载入时就把旧 hash 转到对应的独立页，旧链接照样能到。
+   只在根页接管（子页自己带 __LD_ENTRY_MOD__，它们的 hash 是页内定位，别动）。 */
+var LD_HASH_MAP = {
+  "#plat": "m/plat/", "#bank": "b/", "#security": "s/", "#volumes": "p/",
+  "#lab": "l/", "#notes": "m/notes/", "#final": "m/final/",
+  "#syllabus": "m/syllabus/", "#resources": "m/resources/", "#wps": "m/wps/",
+  "#cloud": "m/cloud/", "#vendors": "m/vendors/", "#method": "m/method/",
+  "#import": "m/import/", "#legal": "m/legal/"
+};
+(function () {
+  if (window.__LD_ENTRY_MOD__) return;
+  var h = location.hash;
+  if (!h || h === "#" || h === "#top") return;
+  var to = LD_HASH_MAP[h];
+  if (to) location.replace("./" + to);
+})();
+
 window.__BOOT_PLATFORM = function (ctx) {
   var DATA = ctx.DATA || {};
   var esc = ctx.esc || function (s) { return String(s == null ? "" : s); };
   var LAB_KEY = "tikuHub.lab.v1";
 
-  /* 独立页地址：根页用 "./"，/m/<模块>/ 深度用 "../../"；老 hash 入口统一映射到真实静态页 */
+  /* 独立页地址：根页用 "./"，/m/<模块>/ 深度用 "../../"；老 hash 映射表在文件顶部（全局一份） */
   var LD_ROOT = window.__LD_ENTRY_MOD__ ? "../../" : "./";
-  var LD_HASH_MAP = {
-    "#plat": "m/plat/", "#bank": "b/", "#security": "s/", "#volumes": "p/",
-    "#lab": "l/", "#notes": "m/notes/", "#final": "m/final/",
-    "#syllabus": "m/syllabus/", "#resources": "m/resources/", "#wps": "m/wps/",
-    "#cloud": "m/cloud/", "#vendors": "m/vendors/", "#method": "m/method/",
-    "#import": "m/import/", "#legal": "m/legal/"
-  };
   function ldHref(h) {
     if (h == null) return h;
     if (LD_HASH_MAP[h]) return LD_ROOT + LD_HASH_MAP[h];
