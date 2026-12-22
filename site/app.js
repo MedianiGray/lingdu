@@ -5509,7 +5509,9 @@
             return '<button type="button" data-pgv="' + esc(v.id) + '"><span>' + esc(v.title) + '</span><small>' +
               v.stats.lessons + " 节 · " + v.stats.questions + " 题" +
               (s.d ? " · 已练 " + s.d + " · " + Math.round(s.r / s.d * 100) + "%" : "") + "</small></button>";
-          }).join("") + "</div>";
+          }).join("") + "</div>" +
+          '<div class="pgr"><a class="pgr-a" href="' + BASE + 'p/" target="_blank" rel="noopener">' +
+          "阅读版 · 一节一址，能逐章对翻 ↗</a></div>";
         [].forEach.call(card.querySelectorAll("[data-pgv]"), function (b) {
           b.addEventListener("click", function () {
             var vid = b.getAttribute("data-pgv");

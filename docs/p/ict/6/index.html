@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>堆叠和集群 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 6 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.2.4</div><h1>堆叠和集群</h1><h3>原理讲解</h3>
+<p>是什么：iStack（智能堆叠，盒式交换机）和CSS（集群，框式交换机）把多台物理交换机虚拟成一台逻辑交换机。解决单台设备性能/端口密度不足和单点故障问题。</p>
+<p>为什么：单台交换机端口、带宽、处理能力有限，且单点故障导致整网中断；堆叠/集群把多台设备虚拟成一台，统一管理、跨设备链路聚合、单台故障业务不中断。</p>
+<p>怎么工作：</p>
+<table><thead><tr><th>技术</th><th>适用设备</th><th>连接方式</th></tr></thead><tbody><tr><td>iStack</td><td>盒式交换机（S5700/S5735等）</td><td>堆叠卡/专用光纤经堆叠口连接</td></tr><tr><td>CSS</td><td>框式交换机（S7700/S12700等）</td><td>CSS卡/CSS线缆主控板间互联</td></tr></tbody></table>
+<p>角色：主交换机（Master）统一管理，备交换机（Standby）备份，从交换机（Slave）业务转发。堆叠建立过程：</p>
+<p>物理连接堆叠线缆。</p>
+<p>角色选举：根据堆叠优先级（大者优先）选Master。</p>
+<p>主备稳定后，从设备同步主配置，统一对外呈现一台逻辑设备。</p>
+<p>跨设备Eth-Trunk（跨成员交换机链路聚合）实现活动/备箱冗余。</p>
+<p>主设备故障时备设备升级为主，业务切换。堆叠口带宽即堆叠总线带宽，要足够大避免瓶颈。</p>
+<p>关键术语：</p>
+<p>iStack：盒式交换机智能堆叠，多台虚拟成一台。</p>
+<p>CSS：框式交换机集群，跨主控板互联。</p>
+<p>Master：主交换机，统一管理和转发表项计算。</p>
+<p>堆叠优先级：数值大者优先成为Master。</p>
+<p>跨设备Eth-Trunk：成员口分属不同物理交换机，实现箱间冗余。</p>
+<h3>配置要点</h3>
+<p>拓扑：两台S5700用堆叠线连堆叠口，配堆叠后虚拟为一台。</p>
+<p>核心命令：</p>
+<table><thead><tr><th>功能</th><th>命令</th></tr></thead><tbody><tr><td>配堆叠优先级</td><td>stack slot 0 priority 150</td></tr><tr><td>使能堆叠</td><td>stack enable</td></tr><tr><td>保存重启后生效</td><td>save; reboot</td></tr><tr><td>查堆叠</td><td>display stack</td></tr><tr><td>查成员</td><td>display device</td></tr></tbody></table>
+<p>步骤：1.规划主备优先级；2.物理连接堆叠线缆；3.配stack slot priority；4.stack enable；5.save重启，两台自动堆叠。</p>
+<p>验证：display stack看堆叠角色和成员；display device看所有板卡统一管理；只出现一台逻辑设备提示符。</p>
+<h3>常见考点</h3>
+<p>常考：iStack与CSS适用设备、主备选举、堆叠后逻辑台数、主故障切换、跨设备聚合。</p>
+<p>高频考点：</p>
+<p>坑点：堆叠配置必须重启生效；堆叠线缆接错口导致堆叠分裂；两台都以为自己是主（堆叠分裂）需堆叠双主检测。</p>
+<h3>实验建议</h3>
+<p>设备：S5700×2。拓扑：用堆叠线缆连两机堆叠口。</p>
+<p>操作：配优先级+stack enable重启。正确现象：display stack看到两台成员，一台Master一台Standby；登录后只看到一个设备名；业务口跨箱Eth-Trunk正常转发。</p>
+<h3>关联延伸</h3>
+<p>前置：Eth-Trunk、VLAN。进阶：堆叠双主检测（DAD）、堆叠分裂处理、M-LAG（数据中心跨设备链路聚合）、堆叠与虚拟化网关、CSS框式集群主控板备份。</p><h3>本节自测 5 题</h3><ol class="qs"><li>iStack适用于盒式交换机，CSS适用于框式交换机。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · iStack盒式堆叠（S5700等），CSS框式集群（S7700/S12700等）。</p></details></li><li>堆叠后多台物理交换机对外表现为一台逻辑交换机。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 堆叠/集群核心就是多台虚拟成一台，统一管理一个IP。</p></details></li><li>查看堆叠状态的命令是？<span class="opt">A. display stack / B. show stack / C. display css / D. display irf</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为display stack看iStack角色成员；display css看框式CSS。</p></details></li><li>堆叠中负责统一管理和计算转发表项的是？<span class="opt">A. Master / B. Standby / C. Slave / D. Standby和Slave共同</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · Master主交换机统一管理和协议计算，Standby备份，Slave转发业务。</p></details></li><li>堆叠的优点包括？<span class="opt">A. 统一管理 / B. 跨设备链路冗余 / C. 单台故障业务不中断 / D. 增加单机端口密度</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四项全是堆叠优势：统一管理、跨箱Eth-Trunk冗余、主备切换、端口叠加。</p></details></li></ol><div class="nav"><a rel="prev" href="../5/">← 上一节</a><span class="mid">6 / 93</span><a rel="next" href="../7/">下一节 →</a></div><a class="next-big" rel="next" href="../7/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

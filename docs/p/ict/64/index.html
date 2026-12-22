@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APT威胁防御 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>安全 · 64 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 三.4.2</div><h1>APT威胁防御</h1><h3>原理讲解</h3>
+<p>是什么：APT（Advanced Persistent Threat，高级持续性威胁）指针对高价值目标的长期、隐蔽、多阶段攻击（如鱼叉邮件、0day漏洞、内网潜伏），APT防御通过威胁情报、沙箱、态势感知等手段发现隐蔽攻击，解决"如何发现难以被传统防御检测的高级攻击"的问题。</p>
+<p>为什么：传统IPS/防火墙基于已知特征，APT使用0day漏洞、加密隧道、长期潜伏，难以被特征库检测。需要行为分析、威胁情报关联、沙箱动态检测。</p>
+<p>怎么工作：</p>
+<p>APT攻击链：</p>
+<p>侦察：鱼叉邮件、水坑网站。</p>
+<p>投递：恶意附件/链接，利用0day。</p>
+<p>植入：建立后门（C&amp;C信道）。</p>
+<p>潜伏：内网横向移动，窃取数据。</p>
+<p>APT防御手段：</p>
+<p>威胁情报：已知恶意IP/域名哈希黑名单。</p>
+<p>沙箱：在虚拟环境中运行可疑文件，观察行为。</p>
+<p>态势感知：关联多源日志，发现异常行为。</p>
+<p>华为乾坤云：云端威胁情报和沙箱服务。</p>
+<p>关键术语：</p>
+<p>APT：高级持续性威胁，长期隐蔽攻击。</p>
+<p>0day：未公开的漏洞。</p>
+<p>C&amp;C：Command &amp; Control，攻击者控制信道。</p>
+<p>沙箱：动态分析可疑文件的虚拟环境。</p>
+<p>态势感知：全局安全状态可视化和分析。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>Internet — USG（集成APT防御） — 内网，云端威胁情报服务器。</p>
+<p>核心配置概念：</p>
+<p>威胁情报集成：USG从云端订阅恶意IP/域名/哈希列表。</p>
+<p>沙箱联动：可疑文件上传到云端沙箱动态分析。</p>
+<p>态势感知平台：收集全网日志，关联分析。</p>
+<p>华为方案组件：</p>
+<p>USG防火墙（本地防御）。</p>
+<p>乾坤云（云端威胁情报）。</p>
+<p>HiSec Insight（态势感知平台）。</p>
+<p>验证：</p>
+<p>display threat-intel：查看威胁情报命中。</p>
+<p>态势感知平台显示APT告警。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>APT攻击的特点（长期、隐蔽、高级）。</p>
+<p>APT防御的手段。</p>
+<p>高频考点/易混淆点：</p>
+<p>APT不是单一攻击，是多阶段长期攻击链。</p>
+<p>传统特征库无法检测0day，需要沙箱和行为分析。</p>
+<p>C&amp;C信道是攻击者控制受感染主机的通道。</p>
+<p>态势感知关联多源日志发现隐蔽攻击。</p>
+<p>沙箱通过动态运行可疑文件观察行为，不是静态特征匹配。</p>
+<p>实验配置坑点：</p>
+<p>威胁情报未及时更新导致新攻击无法识别。</p>
+<p>沙箱文件大小限制导致大文件不分析。</p>
+<h3>实验建议</h3>
+<p>沙箱/模拟环境：</p>
+<p>USG + HiSec Insight平台。</p>
+<p>正确现象：</p>
+<p>可疑文件被沙箱识别为恶意。</p>
+<p>态势感知平台显示APT攻击链告警。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>基础威胁防御（知识点84）</p>
+<p>进阶方向：</p>
+<p>安全运维分析（知识点89）</p>
+<p>云安全（知识点86-87）</p><h3>本节自测 5 题</h3><ol class="qs"><li>APT攻击是长期隐蔽的多阶段攻击。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 高级持续性威胁。</p></details></li><li>0day漏洞是已公开的漏洞。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 0day是未公开未知漏洞。</p></details></li><li>APT中的A指什么？<span class="opt">A. 自动 / B. 高级 / C. 攻击 / D. 接入</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · Advanced Persistent Threat。</p></details></li><li>0day漏洞指什么？<span class="opt">A. 已公开漏洞 / B. 未公开未知漏洞 / C. 普通漏洞 / D. 硬件漏洞</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 未公开无补丁漏洞。</p></details></li><li>APT攻击链包括？<span class="opt">A. 侦察投递 / B. 植入后门 / C. 横向移动 / D. 数据窃取</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四阶段攻击链。</p></details></li></ol><div class="nav"><a rel="prev" href="../63/">← 上一节</a><span class="mid">64 / 93</span><a rel="next" href="../65/">下一节 →</a></div><a class="next-big" rel="next" href="../65/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

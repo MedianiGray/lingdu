@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对抗样本概念 · AI 安全备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 88 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.3.1</div><h1>对抗样本概念</h1><h3>原理讲解</h3>
+<p>对抗样本是指在原始图片/输入上加人眼几乎完全看不见的微小扰动，人眼看着和原图一模一样，但是AI分类模型会把它认错——比如一张熊猫图加了扰动，人看着还是熊猫，AI却把它认成长臂猿。这是AI模型本身的脆弱性。</p>
+<h3>实操/配置要点</h3>
+<p>对抗扰动非常小，人眼根本察觉不出来，但对AI模型来说这些微小变化会直接导致输出错误，是自动驾驶、人脸识别这类系统的重大安全隐患。</p>
+<h3>常见考点</h3>
+<p>核心考点：对抗样本的定义——人眼看不出区别，但能让AI模型认错。</p>
+<h3>实验/练习建议</h3>
+<p>练习：看公开的对抗样本示例，左边是原图，右边AI认错，人眼看着一模一样。</p>
+<h3>关联延伸</h3>
+<p>前置：图像分类模型基础。进阶：对抗攻击方法、对抗防御。</p><h3>本节自测 5 题</h3><ol class="qs"><li>对抗样本是人眼几乎看不出区别、但能让AI模型认错的微小扰动输入。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是对抗样本的标准定义。</p></details></li><li>对抗样本是把图片改的乱七八糟，人一眼就能看出来被改了。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 对抗扰动是人眼完全察觉不到的。</p></details></li><li>对抗样本最神奇的地方是？<span class="opt">A. 人眼看和原图一模一样，但AI模型会直接认错 / B. 图片变的更清晰 / C. 图片变的更模糊 / D. 图片颜色变了</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 人眼和AI看到的特征不一样。</p></details></li><li>对抗样本对哪个系统最危险？<span class="opt">A. 自动驾驶、人脸识别这类安全关键的视觉AI系统 / B. 聊天机器人 / C. 翻译软件 / D. 计算器</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 这些场景认错了会出事故。</p></details></li><li>以下关于对抗样本说法正确的有？<span class="opt">A. 扰动是人眼几乎不可见的 / B. 能让AI图像分类模型出错 / C. 对自动驾驶、人脸识别有安全威胁 / D. 人一眼就能看出图片被改了</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是错的，人眼看不出。</p></details></li></ol><div class="nav"><a rel="prev" href="../87/">← 上一节</a><span class="mid">88 / 88</span><a class="off" href="#">下一节 →</a></div></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

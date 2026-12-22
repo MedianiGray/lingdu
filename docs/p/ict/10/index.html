@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSPF · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 10 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.3.2</div><h1>OSPF</h1><h3>原理讲解</h3>
+<p>是什么：OSPF（Open Shortest Path First，开放式最短路径优先）是链路状态 Interior Gateway Protocol（IGP），基于Dijkstra算法计算最短路径。解决大中型企业网络的动态路由学习和无环路径计算问题。</p>
+<p>为什么：RIP跳数度量不适合大网、收敛慢；OSPF用链路开销（带宽）度量、触发更新、区域分层，适合中大型网络。</p>
+<p>怎么工作：OSPF核心流程：</p>
+<table><thead><tr><th>阶段</th><th>动作</th></tr></thead><tbody><tr><td>1 邻居发现</td><td>组播224.0.0.5发Hello，建立邻居</td></tr><tr><td>2 数据库同步</td><td>交换LSA链路状态信息，形成LSDB</td></tr><tr><td>3 路由计算</td><td>每台路由器以自己为根跑SPF算法算最短路径树</td></tr><tr><td>4 路由装载</td><td>最优路由装入路由表，优先级10</td></tr></tbody></table>
+<p>OSPF状态机（必背）：</p>
+<table><thead><tr><th>状态</th><th>含义</th></tr></thead><tbody><tr><td>Down</td><td>未收到Hello</td></tr><tr><td>Init</td><td>收到对方Hello但未含自己Router ID</td></tr><tr><td>2-Way</td><td>双向通信，邻居建立</td></tr><tr><td>ExStart</td><td>协商主从和DD初始序列号</td></tr><tr><td>Exchange</td><td>交换DD摘要包</td></tr><tr><td>Loading</td><td>请求缺失LSA（LSR/LSU）</td></tr><tr><td>Full</td><td>LSDB同步完成，邻接关系建立</td></tr></tbody></table>
+<p>网络类型：广播（以太网，DR/BDR选举）、NBMA、点到点、点到多点。DR/BDR在广播网选举，减少LSA泛洪（非DR只跟DR/BDR建邻接）。OSPF分区域：Area 0骨干区域，其他区域必须直连骨干。LSA类型：Type1路由器LSA、Type2网络LSA、Type3汇总LSA、Type5外部LSA。</p>
+<p>关键术语：</p>
+<p>Router ID：32位唯一标识路由器，选最大环回或最大物理IP。</p>
+<p>Area 0：骨干区域，所有非骨干区域必须直连它。</p>
+<p>DR/BDR：广播网络中指定/备份指定路由器，减少邻接关系。</p>
+<p>LSA：链路状态通告，描述网络拓扑。</p>
+<p>Cost开销：参考带宽/接口带宽，默认参考100M。</p>
+<h3>配置要点</h3>
+<p>拓扑：R1(RID 1.1.1.1)和R2(RID 2.2.2.2)在Area 0直连，R1环回1.1.1.1/32，R2环回2.2.2.2/32。</p>
+<p>核心命令：</p>
+<table><thead><tr><th>功能</th><th>命令</th></tr></thead><tbody><tr><td>启动OSPF</td><td>ospf 1 router-id 1.1.1.1</td></tr><tr><td>宣告网段</td><td>area 0; network 10.0.12.0 0.0.0.255</td></tr><tr><td></td><td>area 0; network 1.1.1.1 0.0.0.0</td></tr><tr><td>查邻居</td><td>display ospf peer brief</td></tr><tr><td>查LSDB</td><td>display ospf lsdb</td></tr><tr><td>查路由</td><td>display ip routing-table protocol ospf</td></tr></tbody></table>
+<p>步骤：1.配接口IP和环回；2.OSPF进程1配router-id；3.在对应area下network宣告网段（反掩码）；4.查看邻居Full。</p>
+<p>验证：display ospf peer brief看到邻居状态Full；display ip routing-table protocol ospf学到对端环回；ping通环回。</p>
+<h3>常见考点</h3>
+<p>常考：OSPF状态机顺序、DR/BDR选举、区域要求、LSA类型、反掩码、Router ID。</p>
+<p>高频考点：</p>
+<p>坑点：network用正掩码报错；没配router-id导致用物理IP不稳定；区域不连续导致路由学不到；DR优先级改了不重新选举（需重启进程）。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220×2。拓扑：R1-R2直连Area 0，各带环回。</p>
+<p>操作：配OSPF进程宣告网段。正确现象：display ospf peer brief邻居State为Full；display ip routing-table看到OSPF学到的1.1.1.1/32和2.2.2.2/32；R1 ping 2.2.2.2通。</p>
+<h3>关联延伸</h3>
+<p>前置：静态路由、IP子网。进阶：OSPF多区域设计、ABR/ASBR、虚链路、OSPF认证、Cost调优、OSPFv3 for IPv6、OSPF与BFD联动。</p><h3>本节自测 5 题</h3><ol class="qs"><li>OSPF状态机中两台路由器达到Full状态表示LSDB同步完成。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · Full是邻接关系最终状态，LSDB完全同步；2-Way只是邻居建立。</p></details></li><li>OSPF中所有非骨干区域必须直接连接Area 0骨干区域。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · OSPF要求非骨干区域物理直连Area 0，否则需虚链路。</p></details></li><li>OSPF状态机正确顺序是？<span class="opt">A. Down-Init-2Way-ExStart-Exchange-Loading-Full / B. Down-2Way-Init-Exchange-ExStart-Loading-Full / C. Down-Init-ExStart-2Way-Exchange-Loading-Full / D. Down-Init-2Way-Loading-Exchange-ExStart-Full</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 标准七状态：Down→Init→2-Way→ExStart→Exchange→Loading→Full。</p></details></li><li>启动OSPF进程1并指定Router ID 1.1.1.1命令？<span class="opt">A. ospf 1 router-id 1.1.1.1 / B. router ospf 1 / C. ospf router-id 1.1.1.1 / D. router-id 1.1.1.1</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为系统视图ospf 1 router-id 1.1.1.1；B是思科。</p></details></li><li>OSPF路由器之间交换的LSA类型包括？<span class="opt">A. Type1路由器LSA / B. Type2网络LSA / C. Type3汇总LSA / D. Type5外部LSA</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四类都是常见LSA：1路由器、2网络、3汇总、5外部，全对。</p></details></li></ol><div class="nav"><a rel="prev" href="../9/">← 上一节</a><span class="mid">10 / 93</span><a rel="next" href="../11/">下一节 →</a></div><a class="next-big" rel="next" href="../11/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

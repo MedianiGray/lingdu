@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv6+概念 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 22 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.6.1</div><h1>IPv6+概念</h1><h3>原理讲解</h3>
+<p>是什么：IPv6+（IPv6 Enhanced）是华为提出的在IPv6基础上通过协议增强和网络编程能力，使IPv6网络从"可达"升级为"可管、可控、可调度、可感知"的综合技术体系。</p>
+<p>产生背景：纯IPv6仅解决地址问题，但运营商和企业希望网络具备：业务快速开通、SLA保障、随流检测、智能选路、网络切片等能力。传统IPv4网络靠MPLS+SDN叠加实现复杂，IPv6+把这些能力原生融入IPv6协议头和报文。</p>
+<p>核心内涵：IPv6+不是单一协议，而是一组技术集合：</p>
+<p>分段路由SRv6：基于IPv6扩展首部SRH实现源路由，替代MPLS。</p>
+<p>-&gt; 网络切片FlexE：基于硬切片或软切片，在一张物理网上切出多个端到端虚拟专网。</p>
+<p>随流检测IFIT：随真实业务流逐跳测量丢包和时延，无需打探针。</p>
+<p>确定性网络DetNet：为工业、金融等场景提供确定性低时延低抖动。</p>
+<p>网络智能化iPCA等：质量感知与异常检测。</p>
+<p>与传统IPv6关系：IPv6+是在标准IPv6之上做增量增强，向后兼容普通IPv6报文；不支持IPv6+的节点按普通IPv6转发。</p>
+<p>关键术语：</p>
+<p>IPv6+：IPv6增强，指SRv6、网络切片、IFIT等一整套原生能力。</p>
+<p>SRv6：用IPv6地址表示段，源节点按SRH列表引导报文路径。</p>
+<p>网络切片：一张物理网切多个逻辑专网，业务隔离。</p>
+<p>IFIT：随流检测，真实业务流上打染色位测量质量。</p>
+<p>DetNet：确定性组网，保证时延和抖动上限。</p>
+<h3>配置要点</h3>
+<p>说明：本知识点为概念性，不涉及具体配置命令；在后续SRv6、FlexE、IFIT章节分别给出配置。</p>
+<p>验证：在华为设备上display ipv6 segmented-routing或对应特性命令查看能力支持。</p>
+<p>display current-configuration configuration ipv6：看IPv6全局配置。</p>
+<p>设备型号和版本决定是否支持IPv6+特性，CE/NetEngine系列高端路由器支持。</p>
+<h3>常见考点</h3>
+<p>常考题型：IPv6+包含哪些技术、与IPv6关系、解决什么问题。</p>
+<p>高频考点：</p>
+<p>IPv6+是华为提出的IPv6增强体系，不是单一协议。</p>
+<p>核心技术包括SRv6、网络切片、IFIT、DetNet。</p>
+<p>目标是让IPv6网络可管可控可调度，不只是解决地址。</p>
+<p>IPv6+向后兼容标准IPv6。</p>
+<p>易错题：</p>
+<p>误认为IPv6+是一个新协议——错，是技术集合。</p>
+<p>误认为IPv6+替换IPv4地址——错，是在IPv6基础上增强。</p>
+<p>实验坑点：概念题，无配置坑；注意区分IPv6+与SRv6的从属关系（SRv6是IPv6+的子集）。</p>
+<h3>实验建议</h3>
+<p>设备：高端路由器（CE/NetEngine系列）或模拟器演示。</p>
+<p>现象算对：理解SRv6、FlexE、IFIT各自定位，能在考试中归类。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：IPv6基础、MPLS Segment Routing概念。</p>
+<p>进阶方向：SRv6 TE Policy、FlexE硬切片、IFIT部署、5G承载网。</p><h3>本节自测 5 题</h3><ol class="qs"><li>IPv6+是华为提出的在IPv6基础上增强网络能力的技术集合，不是单一新协议。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · IPv6+是技术体系，包含SRv6、FlexE切片、IFIT、DetNet等，不是一个独立协议。</p></details></li><li>SRv6是IPv6+技术的核心组成之一。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · SRv6基于IPv6扩展首部SRH实现源路由，是IPv6+最核心的技术。</p></details></li><li>以下哪项不属于IPv6+核心技术？<span class="opt">A. SRv6 / B. FlexE网络切片 / C. IFIT随流检测 / D. RIPng</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 D</b> · RIPng是传统IPv6路由协议，不属于IPv6+增强技术；ABC都是IPv6+核心。</p></details></li><li>IPv6+要解决的核心问题是？<span class="opt">A. IPv4地址枯竭 / B. 让IPv6网络可管可控可调度可感知 / C. 替代TCP / D. 加密所有业务</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · IPv6本身只解决地址问题，IPv6+在其上叠加调度、切片、检测能力，使网络从可达变可运营。</p></details></li><li>以下属于IPv6+组成技术的有？<span class="opt">A. SRv6分段路由 / B. FlexE网络切片 / C. IFIT随流检测 / D. DetNet确定性网络</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四项都是IPv6+技术体系的组成部分。</p></details></li></ol><div class="nav"><a rel="prev" href="../21/">← 上一节</a><span class="mid">22 / 93</span><a rel="next" href="../23/">下一节 →</a></div><a class="next-big" rel="next" href="../23/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

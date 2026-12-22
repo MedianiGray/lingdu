@@ -1,0 +1,151 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLAN安全与防御 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 78 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.2.3</div><h1>WLAN安全与防御</h1><h3>原理讲解</h3>
+<p>是什么：WLAN安全与防御指针对无线局域网面临的各类安全威胁，从管理平面、控制平面、转发平面三个层面构建防护体系，包括伪AP检测、DoS攻击防御、空口安全隔离、CAPWAP DTLS加密等机制，解决无线空口易被攻击和嗅探的问题。</p>
+<p>为什么：无线信号在空间中广播，攻击者可以轻易进行空口嗅探、架设伪AP、发送大量伪造管理帧（如Deauth帧）使STA频繁断连、进行MAC欺骗等攻击。WLAN天然暴露在空气中，比有线网络面临更多威胁。</p>
+<p>怎么工作：</p>
+<p>管理平面安全：保障AC与AP之间的管理通信安全，包括CAPWAP DTLS加密（AP与AC之间的控制隧道加密）、AP身份认证（MAC/SN白名单）、AC管理口安全（限制SSH/Telnet登录地址）。</p>
+<p>控制平面安全：保障无线控制帧的安全处理，包括伪AP检测（AP周期性扫描空口，发现相同SSID的非授权AP）、DoS攻击防御（检测并过滤大量伪造的认证/关联请求、Deauth帧）。</p>
+<p>转发平面安全：保障用户数据转发安全，包括用户隔离（同一VAP下的STA之间二层隔离，防止互访）、IP Source Guard、动态VLAN分配（认证后将用户划入特定VLAN）。</p>
+<p>关键术语：</p>
+<p>伪AP（Rogue AP）：非法架设的与企业SSID相同的AP，用于诱骗用户接入。</p>
+<p>CAPWAP DTLS：AP与AC之间控制隧道的TLS加密，防止CAPWAP报文被篡改。</p>
+<p>用户隔离：同一VAP下STA之间二层隔离，防止横向攻击。</p>
+<p>Deauth攻击：攻击者大量发送取消认证帧，使STA被迫断连。</p>
+<p>空口扫描：AP定期在非服务信道扫描，用于检测伪AP和干扰源。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>AC — 交换机 — AP，STA关联后启用用户隔离和伪AP检测。</p>
+<p>核心配置命令：</p>
+<p>配置用户隔离：</p>
+<p>wlan</p>
+<p>vap-profile name wlan-vap</p>
+<p>user-isolate enable</p>
+<p>wlan</p>
+<p>rogue-ap-detect</p>
+<p>enable</p>
+<p>report-interval 60</p>
+<p>capwap dtls enable</p>
+<p>wlan</p>
+<p>ap authenticate-mode mac</p>
+<p>wlan</p>
+<p>auth-network-profile name auth1</p>
+<p>vlan-assignment</p>
+<p>验证命令：</p>
+<p>display rogue-ap all：查看检测到的伪AP列表。</p>
+<p>display vap-profile all：查看用户隔离是否使能。</p>
+<p>display capwap link all：查看CAPWAP隧道状态和DTLS加密情况。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>三种平面安全的分类和对应措施。</p>
+<p>伪AP检测原理。</p>
+<p>高频考点/易混淆点：</p>
+<p>管理平面安全针对AC与AP之间的管理通道（如CAPWAP DTLS）。</p>
+<p>控制平面安全针对无线控制帧（如伪AP检测、DoS防御）。</p>
+<p>转发平面安全针对用户数据（如用户隔离、VLAN分配）。</p>
+<p>用户隔离只隔离同一VAP下的STA，不同VAP之间不隔离。</p>
+<p>伪AP检测是通过AP周期性空口扫描实现的，不是AC主动探测。</p>
+<p>实验配置坑点：</p>
+<p>用户隔离配置在VAP模板下，不是安全模板下。</p>
+<p>伪AP检测需要AP支持空口扫描功能，部分低型号AP不支持。</p>
+<p>CAPWAP DTLS需要AP与AC都支持，否则AP无法上线。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：AC6005 + 2台AP + S5700 + STA。</p>
+<p>拓扑：</p>
+<p>AC — S5700 — AP1（正常），AP2模拟伪AP（相同SSID但未在AC注册）。</p>
+<p>正确现象：</p>
+<p>display rogue-ap all中能检测到AP2为伪AP。</p>
+<p>启用用户隔离后，同一SSID下的两个STA无法互相ping通。</p>
+<p>CAPWAP DTLS使能后，display capwap link all显示隧道已加密。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN接入安全（知识点59）</p>
+<p>WLAN数据安全（知识点60）</p>
+<p>CAPWAP隧道机制（知识点56）</p>
+<p>进阶方向：</p>
+<p>WLAN网络准入（知识点62）</p>
+<p>WLAN故障排查（知识点76）</p>
+<p>攻击防御体系（知识点84）</p><h3>本节自测 5 题</h3><ol class="qs"><li>WLAN安全防护分为管理平面、控制平面、转发平面三个层面。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · WLAN安全三平面：管理平面（AC-AP通道）、控制平面（无线控制帧）、转发平面（用户数据）。</p></details></li><li>CAPWAP DTLS用于加密AP与AC之间的控制隧道。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · DTLS对CAPWAP控制隧道加密，防止管理报文被窃听或篡改。</p></details></li><li>CAPWAP DTLS加密的是哪个通道？<span class="opt">A. AP间通道 / B. AC与AP控制隧道 / C. 用户数据通道 / D. Portal通道</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · DTLS加密AP与AC之间的CAPWAP控制隧道。</p></details></li><li>以下哪项属于转发平面安全措施？<span class="opt">A. 伪AP检测 / B. CAPWAP DTLS / C. 用户隔离 / D. AP身份认证</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 用户隔离是对用户数据的转发控制，属于转发平面。</p></details></li><li>WLAN安全三平面包括以下哪些？<span class="opt">A. 管理平面 / B. 控制平面 / C. 转发平面 / D. 物理平面</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · WLAN安全三平面为管理、控制、转发平面。</p></details></li></ol><div class="nav"><a rel="prev" href="../77/">← 上一节</a><span class="mid">78 / 93</span><a rel="next" href="../79/">下一节 →</a></div><a class="next-big" rel="next" href="../79/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

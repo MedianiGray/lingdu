@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>广域网基础PPP/PPPoE · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 26 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.7.1</div><h1>广域网基础PPP/PPPoE</h1><h3>原理讲解</h3>
+<p>是什么：PPP（Point-to-Point Protocol点对点协议）是在串行链路上承载网络层报文的数据链路层协议；PPPoE（PPP over Ethernet）是把PPP帧封装在以太网帧中，让宽带拨号接入复用在以太网上。</p>
+<p>产生背景：早期广域网专线用HDLC/帧中继，封装简单无认证；拨号上网需要认证、IP地址协商、多协议承载，PPP应运而生。运营商用PPP通过电话线路拨号；后来以太网入户，为复用PPP认证和计费能力，发展出PPPoE。</p>
+<p>PPP工作流程：</p>
+<p>LCP链路建立阶段：协商最大接收单元MRU、认证方式（PAP/CHAP）、魔术字。</p>
+<p>认证阶段：PAP明文两次握手，CHAP密文三次握手（挑战/响应/成功）。</p>
+<p>NCP网络控制阶段：协商网络层协议，典型IPCP协商IP地址（服务端给客户端分配IP）。</p>
+<p>链路维护与终止。</p>
+<p>PPPoE阶段：</p>
+<p>PADI（发现主动初始）：客户端广播寻找接入集中器AC。</p>
+<p>PADO（发现提供）：AC回应。</p>
+<p>PADR（发现请求）：客户端选一个AC发请求。</p>
+<p>PADS（发现会话确认）：AC分配Session ID，会话建立。</p>
+<p>PADT（发现终止）：会话结束。</p>
+<p>发现阶段后才进入PPP会话阶段。</p>
+<p>关键术语：</p>
+<p>LCP：PPP链路控制协议，建链和协商参数。</p>
+<p>NCP：网络控制协议，协商网络层参数（IPCP是其IP变种）。</p>
+<p>CHAP：三次握手密文认证，比PAP安全。</p>
+<p>PPPoE Session ID：PPPoE会话标识，封装在以太网头中。</p>
+<p>AC接入集中器：运营商端PPPoE终结设备。</p>
+<h3>配置要点</h3>
+<p>拓扑：R1（客户端）←串口→R2（服务器端，模拟运营商）。</p>
+<p>R2作为PPP服务器（串口）：</p>
+<p>R1作为PPP客户端：</p>
+<p>PPPoE示例（R1作客户端，R2作Server）：</p>
+<p>验证命令：</p>
+<p>display interface Serial 1/0/0：看LCP/IPCP是否Opened。</p>
+<p>display pppoe-server session all：看PPPoE会话。</p>
+<p>display dialer interface：看Dialer接口获取的IP。</p>
+<h3>常见考点</h3>
+<p>常考题型：PPP三阶段顺序、PAP vs CHAP、PPPoE发现报文顺序。</p>
+<p>高频考点：</p>
+<p>PPP顺序：LCP建链→认证→NCP协商网络层。</p>
+<p>CHAP三次握手密文，PAP两次握手明文，CHAP更安全。</p>
+<p>PPPoE发现阶段报文顺序PADI→PADO→PADR→PADS。</p>
+<p>PPPoE Session ID在PADS时分配。</p>
+<p>PPP默认链路协议不是HDLC，华为串口默认是HDLC，要改link-protocol ppp。</p>
+<p>易错题：</p>
+<p>把NCP放在认证之前——错，先LCP再认证再NCP。</p>
+<p>误认为PAP比CHAP安全——反了。</p>
+<p>实验坑点：华为串口默认封装HDLC，必须link-protocol ppp；双方认证方式要一致。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220两台，用串口线连接。</p>
+<p>拓扑：R1 S1/0/0 ↔ R2 S1/0/0。</p>
+<p>现象算对：display interface Serial看到LCP Opened、IPCP Opened；R1通过ppp-negotiate获得IP；CHAP认证通过。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：广域网概念、HDLC、AAA。</p>
+<p>进阶方向：PPP与MP捆绑、PPPoE企业拨号、BRAS设备。</p><h3>本节自测 5 题</h3><ol class="qs"><li>PPP链路建立过程先经过LCP阶段，再进入认证阶段，最后是NCP阶段。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · PPP三阶段顺序：LCP建链→认证（PAP/CHAP）→NCP（IPCP协商IP）。</p></details></li><li>PAP认证采用三次握手，密文传输口令。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · PAP是两次握手，明文传输；CHAP才是三次握手密文。</p></details></li><li>PPP中负责协商IP地址的协议是？<span class="opt">A. LCP / B. NCP/IPCP / C. PAP / D. CHAP</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · IPCP是NCP的IP变种，负责协商IP地址和DNS等网络层参数。</p></details></li><li>PPPoE Session ID是在哪个报文分配的？<span class="opt">A. PADI / B. PADO / C. PADR / D. PADS</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 D</b> · PADS是AC对PADR的确认，在PADS中分配Session ID，之后进入PPP会话阶段。</p></details></li><li>PPP协议包含哪些子层协议？<span class="opt">A. LCP / B. NCP / C. 认证协议PAP/CHAP / D. ICMP</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · PPP由LCP、NCP和认证协议组成；ICMP是网络层协议不属于PPP。</p></details></li></ol><div class="nav"><a rel="prev" href="../25/">← 上一节</a><span class="mid">26 / 93</span><a rel="next" href="../27/">下一节 →</a></div><a class="next-big" rel="next" href="../27/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

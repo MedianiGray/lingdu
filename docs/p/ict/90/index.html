@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云管理 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 90 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.5.1</div><h1>云管理</h1><h3>原理讲解</h3>
+<p>是什么：云管理指通过iMaster NCE-Campus（华为云管理平台）对WLAN网络进行集中云端管理，包括WAC云化（AC功能部署在云端）和AP云化（AP直接注册到云平台），解决"分支/连锁场景无需本地AC即可统一管理"的问题。</p>
+<p>为什么：传统WLAN需要在每个站点部署本地AC，成本高、运维复杂。云管理将AC功能集中到云端，各分支AP通过Internet注册到云平台，总部统一管理所有站点，降低成本。</p>
+<p>怎么工作：</p>
+<p>iMaster NCE-Campus：华为企业云管理平台，部署在云端或本地数据中心。</p>
+<p>AP上线流程：AP获取IP→通过DHCP/DNS发现云平台地址→建立CAPWAP over DTLS隧道到云平台→云平台下发配置。</p>
+<p>云化管理功能：拓扑展示、SSID配置、固件升级、用户统计、故障告警、性能监控。</p>
+<p>与传统AC区别：云管理AC功能在云端，AP不需要本地AC，通过公网注册。</p>
+<p>关键术语：</p>
+<p>iMaster NCE-Campus：华为云管理平台。</p>
+<p>云化AC：AC功能部署在云端，非本地硬件。</p>
+<p>CAPWAP over DTLS：AP到云平台的加密隧道。</p>
+<p>站点：云管理中的一个分支/门店。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>云平台（iMaster NCE-Campus）— Internet — 分支交换机 — AP，AP直接注册到云平台。</p>
+<p>AP上线关键配置（AP侧）：</p>
+<p>AP获取云平台地址（DHCP Option或DNS）。</p>
+<p>AP自动建立CAPWAP DTLS隧道到云平台。</p>
+<p>云平台上配置SSID、VLAN、安全策略并下发。</p>
+<p>云平台操作（Web界面）：</p>
+<p>添加站点和AP（SN/MAC注册）。</p>
+<p>配置SSID模板、安全模板、VAP模板。</p>
+<p>监控AP状态、用户数、流量。</p>
+<p>验证（云平台Web界面）：</p>
+<p>AP状态为"正常"。</p>
+<p>STA正常关联SSID。</p>
+<p>性能图表显示流量和在线用户数。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>云管理与传统AC的区别。</p>
+<p>iMaster NCE-Campus的功能。</p>
+<p>高频考点/易混淆点：</p>
+<p>云管理不需要本地AC，AP直接注册到云端。</p>
+<p>AP通过Internet与云平台建立CAPWAP DTLS隧道。</p>
+<p>适合连锁门店、分支等广域分布场景。</p>
+<p>云管理平台提供可视化运维和批量配置。</p>
+<p>云管理对Internet连接质量有依赖。</p>
+<p>实验配置坑点：</p>
+<p>AP无法访问云平台（防火墙限制UDP 5246/5247）。</p>
+<p>云平台上未添加AP的SN导致注册失败。</p>
+<h3>实验建议</h3>
+<p>eNSP/沙箱：</p>
+<p>模拟AP通过Internet注册到云平台。</p>
+<p>正确现象：</p>
+<p>云平台Web界面看到AP在线。</p>
+<p>SSID配置下发后STA可关联。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN组网架构（知识点57）</p>
+<p>Navi AC概念</p>
+<p>进阶方向：</p>
+<p>智能运维（知识点75）</p>
+<p>故障排查（知识点76）</p><h3>本节自测 5 题</h3><ol class="qs"><li>云管理WLAN不需要在分支部署本地AC。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 云管理AC功能在云端，分支AP直接注册到云平台。</p></details></li><li>iMaster NCE-Campus是华为云管理平台。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · iMaster NCE-Campus是华为企业云管理平台。</p></details></li><li>iMaster NCE-Campus主要定位是？<span class="opt">A. 交换机 / B. 云管理平台 / C. 防火墙 / D. 路由器</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · iMaster NCE-Campus是云管理/智能运维平台。</p></details></li><li>云管理WLAN中AP如何发现云平台？<span class="opt">A. DHCP/DNS / B. 手动配置AP IP / C. 广播 / D. ARP</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · AP通过DHCP Option或DNS获取云平台地址。</p></details></li><li>云管理WLAN的特点包括？<span class="opt">A. 无需本地AC / B. AP注册到云端 / C. 统一管理 / D. 依赖Internet</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是云管理特点。</p></details></li></ol><div class="nav"><a rel="prev" href="../89/">← 上一节</a><span class="mid">90 / 93</span><a rel="next" href="../91/">下一节 →</a></div><a class="next-big" rel="next" href="../91/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

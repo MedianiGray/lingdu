@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网络准入控制 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 38 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.11.2</div><h1>网络准入控制</h1><h3>原理讲解</h3>
+<p>是什么：网络准入控制NAC通过认证机制控制用户/设备能不能接入网络，主要技术有802.1X、MAC地址认证、Portal认证。</p>
+<p>产生背景：企业/校园网需要防止非法终端接入，按身份分配权限（教工/学生/访客不同VLAN/ACL）。</p>
+<p>三种技术：</p>
+<p>MAC地址认证：对不能装客户端的设备（打印机/摄像头），交换机拿MAC当账号自动认证。</p>
+<p>Portal认证：Web页面认证，用户打开浏览器跳转到登录页，输入账号密码。</p>
+<p>典型流程（802.1X）：</p>
+<p>终端连接端口，交换机端口初始受控。</p>
+<p>终端发起EAPoL开始。</p>
+<p>交换机把EAP报文封装RADIUS发给认证服务器。</p>
+<p>服务器验证通过，通知交换机放开端口并下发VLAN/ACL。</p>
+<p>关键术语：</p>
+<p>MAC认证：无客户端，基于MAC地址。</p>
+<p>Portal：Web认证。</p>
+<p>RADIUS：集中认证服务器。</p>
+<p>受控/非受控端口：认证前只允许认证报文，通过后放开。</p>
+<h3>配置要点</h3>
+<p>验证命令：</p>
+<p>display dot1x：看802.1X配置和会话。</p>
+<p>display mac-authen summary：看MAC认证。</p>
+<p>display access-user：看在线用户。</p>
+<h3>常见考点</h3>
+<p>常考题型：三种准入技术适用场景、802.1X端口状态。</p>
+<p>高频考点：</p>
+<p>认证前端口受控，只放行认证报文。</p>
+<p>认证通过可下发VLAN/ACL。</p>
+<p>易错题：</p>
+<p>把MAC认证当802.1X——MAC认证无客户端。</p>
+<p>实验坑点：RADIUS服务器要提前就绪；共享密钥两端一致。</p>
+<h3>实验建议</h3>
+<p>设备：S5700+RADIUS服务器（Windows ISE或华为Agile Controller）。</p>
+<p>现象算对：客户端认证前ping不通；认证通过后获得指定VLAN并可上网。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：AAA、RADIUS。</p>
+<p>进阶方向：策略联动、Guest VLAN、MAB。</p><h3>本节自测 5 题</h3><ol class="qs"><li>802.1X认证需要终端安装客户端软件。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 802.1X用EAPoL，需要客户端（Windows自带或 supplicant）。</p></details></li><li>MAC地址认证适合打印机、摄像头等不能装客户端的设备。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · MAC认证用MAC当账号，交换机自动发起，无客户端。</p></details></li><li>以下哪种准入技术需要客户端软件？<span class="opt">A. MAC认证 / B. 802.1X / C. Portal / D. Web认证</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 802.1X需要supplicant客户端；Portal/Web不需要。</p></details></li><li>打印机适合用哪种准入？<span class="opt">A. 802.1X / B. MAC地址认证 / C. Portal / D. 不认证</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 打印机不能装客户端也不能弹Web，用MAC地址白名单认证。</p></details></li><li>常见网络准入技术包括？<span class="opt">A. 802.1X / B. MAC地址认证 / C. Portal认证 / D. STP</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · STP不是准入。</p></details></li></ol><div class="nav"><a rel="prev" href="../37/">← 上一节</a><span class="mid">38 / 93</span><a rel="next" href="../39/">下一节 →</a></div><a class="next-big" rel="next" href="../39/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

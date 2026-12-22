@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大型WLAN组网实践 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 89 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.4.5</div><h1>大型WLAN组网实践</h1><h3>原理讲解</h3>
+<p>是什么：大型WLAN组网实践指在大型园区（数万平米、数千用户）中，完成WLAN项目全生命周期的实战经验，包括项目启动、设计、部署、测试、交付、运维各阶段的交付件规范和案例参考，解决"大规模WLAN如何成功落地"的问题。</p>
+<p>为什么：大型WLAN涉及数百台AP、多栋建筑、多业务（办公/语音/IoT），项目复杂度高，需要标准化的交付流程和经验积累。</p>
+<p>怎么工作：</p>
+<p>项目生命周期：启动（需求确认）→规划（勘测设计）→部署（安装调试）→验证（测试验收）→运维（持续优化）。</p>
+<p>交付件清单：</p>
+<p>需求规格书、勘测报告、设计方案、BOM清单。</p>
+<p>配置脚本、测试报告、竣工图纸、运维手册。</p>
+<p>大型组网关键设计：</p>
+<p>AC冗余部署（双机热备份/N+1）。</p>
+<p>VLAN规划（业务VLAN、管理VLAN、访客VLAN分离）。</p>
+<p>SSID规划（办公、访客、IoT、语音分开）。</p>
+<p>漫游域设计（跨AC漫游组）。</p>
+<p>关键术语：</p>
+<p>项目生命周期：从启动到运维的完整阶段。</p>
+<p>交付件：项目各阶段输出的规范文档。</p>
+<p>漫游域：支持跨AC漫游的AP组范围。</p>
+<p>BOM清单：设备物料清单。</p>
+<h3>配置要点</h3>
+<p>大型组网关键配置：</p>
+<p>AC双机热备份（同知识点58）。</p>
+<p>多SSID规划：</p>
+<p>wlan</p>
+<p>ssid-profile name office</p>
+<p>ssid Office-WiFi</p>
+<p>ssid-profile name guest</p>
+<p>ssid Guest-WiFi</p>
+<p>vap-profile office-vap</p>
+<p>service-vlan vlan-id 10</p>
+<p>vap-profile guest-vap</p>
+<p>service-vlan vlan-id 20</p>
+<p>验证命令：</p>
+<p>display ap all：所有AP正常上线。</p>
+<p>display station all：不同SSID的STA分属不同VLAN。</p>
+<p>display roam-group all：漫游组配置正确。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>大型WLAN项目交付件清单。</p>
+<p>多SSID多VLAN规划。</p>
+<p>高频考点/易混淆点：</p>
+<p>大型组网必须做AC冗余备份。</p>
+<p>办公、访客、IoT SSID应分离，对应不同VLAN和安全策略。</p>
+<p>项目交付件包括设计文档、配置脚本、测试报告。</p>
+<p>跨AC漫游需要规划漫游域。</p>
+<p>大型项目分阶段交付，不是一次性上线。</p>
+<p>实验配置坑点：</p>
+<p>多SSID配置中VAP模板绑定radio错误。</p>
+<p>访客网络未做隔离导致安全风险。</p>
+<h3>实验建议</h3>
+<p>eNSP模拟：</p>
+<p>2台AC + 10台AP + 多VLAN + 多SSID。</p>
+<p>正确现象：</p>
+<p>所有AP正常上线。</p>
+<p>不同SSID的STA获取不同VLAN地址。</p>
+<p>AC故障时AP自动切换到备份AC。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN可靠性（知识点58）</p>
+<p>WLAN规划流程（知识点70）</p>
+<p>WLAN漫游（知识点63）</p>
+<p>进阶方向：</p>
+<p>云管理WLAN（知识点73）</p>
+<p>智能运维（知识点75）</p><h3>本节自测 5 题</h3><ol class="qs"><li>大型WLAN组网必须做AC冗余备份。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 大型网络AC故障会导致大面积中断，必须冗余。</p></details></li><li>办公、访客、IoT应使用不同SSID和VLAN。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 不同业务分离，安全和管理更清晰。</p></details></li><li>大型WLAN中AC备份方式不推荐？<span class="opt">A. 双机热备 / B. N+1备份 / C. 单AC无备份 / D. 双链路热备</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 大型网络必须有冗余，单AC无备份风险高。</p></details></li><li>访客网络应使用什么安全策略？<span class="opt">A. 与办公相同 / B. 更高隔离 / C. 不加密 / D. MAC白名单</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 访客网络应隔离，不能访问内网。</p></details></li><li>大型WLAN组网关键设计包括？<span class="opt">A. AC冗余 / B. 多VLAN规划 / C. 多SSID分离 / D. 漫游域设计</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是大型组网关键设计。</p></details></li></ol><div class="nav"><a rel="prev" href="../88/">← 上一节</a><span class="mid">89 / 93</span><a rel="next" href="../90/">下一节 →</a></div><a class="next-big" rel="next" href="../90/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLAN组网架构 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 74 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.1.2</div><h1>WLAN组网架构</h1><h3>原理讲解</h3>
+<p>是什么：WLAN组网架构指AC与AP之间的组织与管理方式，包括FAT AP（自治）、WAC+FIT AP（集中式）、Leader AP（分布式）、敏捷分布式、Navi AC、Mesh等多种模式，解决不同规模、不同场景下的无线覆盖与管理问题。</p>
+<p>为什么：不同场景对无线覆盖的需求差异巨大：小型办公室可能只需1-2台AP，大型园区可能需要数百台AP；仓库、地下车库等布线困难的场景需要无线回传（Mesh）；分支门店可能只有几台AP但需要总部统一管理。单一架构无法满足所有需求。</p>
+<p>怎么工作：</p>
+<p>FAT AP：每台AP独立配置，无AC管理，适用于小型场景（&lt;5台AP）。</p>
+<p>WAC+FIT AP（集中式）：AC集中管理所有FIT AP，AP零配置上线，适用于中大型园区。</p>
+<p>Leader AP（分布式）：Leader AP作为"本地AC"管理下属Fitter AP（分支AP），上行连接中心AC，适用于有线回传困难的多楼层/多房间场景。</p>
+<p>敏捷分布式：中心AP + 远端单元（RU），中心AP集中管理，RU仅负责射频收发，适用于酒店、宿舍等高密度房间场景。</p>
+<p>Navi AC：AC部署在云端（云平台），AP通过Internet注册到云AC，适用于连锁门店、分支等广域分布场景。</p>
+<p>Mesh：AP之间通过无线链路回传（Mesh Link），无需有线连接到中心，适用于室外、广场、仓库等布线困难场景。</p>
+<p>关键术语：</p>
+<p>FAT AP：胖AP，自治架构，独立配置与管理。</p>
+<p>FIT AP：瘦AP，受AC集中管理。</p>
+<p>Leader AP：Leader AP，作为本地AC管理下级Fitter AP。</p>
+<p>RU：Remote Unit，远端单元，敏捷分布式架构中仅负责射频的远端设备。</p>
+<p>Mesh Link：AP之间的无线回传链路，分为MPP（Mesh网关节点）和MP（Mesh节点）。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑（以WAC+FIT AP为例）：</p>
+<p>中心AC — 核心交换机 — 汇聚交换机 — 接入交换机 — FIT AP。</p>
+<p>核心配置命令（集中式组网）：</p>
+<p>配置AC源接口：</p>
+<p>capwap source interface vlanlanif100</p>
+<p>配置AP组：</p>
+<p>ap-group name office</p>
+<p>配置AP认证模式（MAC认证或SN认证）：</p>
+<p>ap authenticate-mode mac</p>
+<p>或在AP视图下：</p>
+<p>ap-id 1</p>
+<p>ap-mac 00e0-fc12-3456</p>
+<p>ap-name ap-office-1</p>
+<p>VAP模板下发到AP组（同知识点56）。</p>
+<p>Leader AP组网关键命令：</p>
+<p>ap-group name leader-group</p>
+<p>leader-ap</p>
+<p>fitter-ap connect-interface gigabitethernet 0/0/1 to 0/0/4</p>
+<p>验证命令：</p>
+<p>display ap all：查看所有AP状态（包括Leader AP和Fitter AP）。</p>
+<p>display ap-type all：查看AP类型。</p>
+<p>display mesh-link all：查看Mesh链路状态。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>各种组网架构的适用场景。</p>
+<p>Leader AP与中心AP的区别。</p>
+<p>Mesh网络中MPP与MP的角色。</p>
+<p>高频考点/易混淆点：</p>
+<p>FAT AP不需要AC，FIT AP必须依赖AC——基础概念题。</p>
+<p>Leader AP既可以作为FIT AP被中心AC管理，又可以作为本地AC管理Fitter AP——双重身份。</p>
+<p>敏捷分布式架构中，中心AP负责管理和数据处理，RU只负责射频空口——RU不具备独立管理能力。</p>
+<p>Navi AC是云化AC，部署在云端，AP通过公网注册——与传统AC部署在局域网内不同。</p>
+<p>Mesh网络中，MPP是Mesh Portal Point（连接有线网络的网关节点），MP是Mesh Point（普通节点）。</p>
+<p>实验配置坑点：</p>
+<p>Leader AP组网中，Fitter AP连接到Leader AP的接口未配置为下行接口。</p>
+<p>Mesh组网中，未配置Mesh Profile导致Mesh链路无法建立。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：AC6005 + 2-3台AP6010DN + S5700。</p>
+<p>拓扑建议：</p>
+<p>集中式：AC—交换机—2台FIT AP，验证AP自动上线。</p>
+<p>Leader AP：1台AP配置为Leader，下行接2台Fitter AP，验证Fitter AP自动上线。</p>
+<p>正确现象：</p>
+<p>集中式：所有FIT AP在display ap all中State为"nor"。</p>
+<p>Leader AP：Fitter AP在Leader AP下自动上线，且中心AC能看到所有AP。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN工作原理（知识点56）</p>
+<p>CAPWAP隧道机制</p>
+<p>进阶方向：</p>
+<p>WLAN可靠性备份（知识点58）</p>
+<p>WLAN规划与设计（知识点68-72）</p>
+<p>云管理WLAN（知识点73）</p><h3>本节自测 5 题</h3><ol class="qs"><li>FAT AP适用于大型园区网络（数百台AP）。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · FAT AP适用于小型场景（&lt;5台AP），大型园区应使用WAC+FIT AP集中式架构。</p></details></li><li>Leader AP可以同时作为FIT AP被中心AC管理，又可以管理下属Fitter AP。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · Leader AP具有双重身份：对中心AC是FIT AP，对下级Fitter AP是本地AC。</p></details></li><li>以下哪种组网架构最适合酒店房间高密度覆盖场景？<span class="opt">A. FAT AP / B. 敏捷分布式（中心AP+RU） / C. Mesh / D. N+1备份</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 敏捷分布式架构中中心AP集中管理，RU安装在每个房间，布线简单、覆盖效果好。</p></details></li><li>Leader AP架构中，Fitter AP通过什么接口连接到Leader AP？<span class="opt">A. 无线接口 / B. 有线以太网接口 / C. USB接口 / D. 串行接口</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · Fitter AP通过有线以太网接口连接到Leader AP的下行接口，由Leader AP供电和管理。</p></details></li><li>以下哪些是WLAN组网架构的常见类型？<span class="opt">A. FAT AP自治 / B. WAC+FIT AP集中式 / C. Leader AP分布式 / D. Navi AC云管理</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是WLAN常见组网架构，此外还有敏捷分布式、Mesh等。</p></details></li></ol><div class="nav"><a rel="prev" href="../73/">← 上一节</a><span class="mid">74 / 93</span><a rel="next" href="../75/">下一节 →</a></div><a class="next-big" rel="next" href="../75/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

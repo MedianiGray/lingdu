@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BGP/BGP4+ · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 13 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.3.5</div><h1>BGP/BGP4+</h1><h3>原理讲解</h3>
+<p>是什么：BGP（Border Gateway Protocol，边界网关协议）是自治系统间的外部网关协议（EGP），基于TCP端口179交换路由前缀和路径属性。解决ISP之间和大型企业跨自治系统的路由可达性和策略控制问题。</p>
+<p>为什么：OSPF/IS-IS是AS内部IGP，不适合跨自治系统（行政/策略独立）；BGP是策略协议，不靠最短路径，靠丰富的路径属性实现商业策略控制。</p>
+<p>怎么工作：</p>
+<table><thead><tr><th>概念</th><th>说明</th></tr></thead><tbody><tr><td>AS</td><td>自治系统，统一管理的网络域，AS号1-65535</td></tr><tr><td>eBGP</td><td>不同AS间BGP邻居，直连，TTL=1</td></tr><tr><td>iBGP</td><td>同一AS内BGP邻居，可非直连，TTL=255</td></tr><tr><td>TCP 179</td><td>BGP基于TCP建连，可靠传输</td></tr></tbody></table>
+<p>BGP状态机：</p>
+<table><thead><tr><th>状态</th><th>含义</th></tr></thead><tbody><tr><td>Idle</td><td>初始，查路由表确定邻居</td></tr><tr><td>Connect</td><td>探测TCP连接</td></tr><tr><td>Active</td><td>TCP连接尝试失败，重试</td></tr><tr><td>OpenSent</td><td>发Open报文，协商参数</td></tr><tr><td>OpenConfirm</td><td>收到Open确认</td></tr><tr><td>Established</td><td>邻居建立，交换Update</td></tr></tbody></table>
+<p>BGP路径属性（选路依据）：</p>
+<table><thead><tr><th>属性</th><th>类型</th><th>作用</th></tr></thead><tbody><tr><td>Preferred-Value</td><td>华为私有</td><td>越大越优先（本设备本地）</td></tr><tr><td>Local-Preference</td><td>公认自决</td><td>AS内越大越优先</td></tr><tr><td>AS-Path</td><td>公认必遵</td><td>经过的AS号序列，越短越优</td></tr><tr><td>Next-Hop</td><td>公认必遵</td><td>下一跳地址</td></tr><tr><td>MED</td><td>可选过渡</td><td>AS间影响入流量，越小越优</td></tr><tr><td>Origin</td><td>公认必遵</td><td>IGP&lt;EGP&lt;Incomplete</td></tr></tbody></table>
+<p>BGP路由通告原则：从eBGP学到的路由传给所有iBGP和eBGP；从iBGP学到的路由只传给eBGP（不传给iBGP，避免环路，需全互联或RR）。</p>
+<p>BGP4+是BGP的IPv6扩展，用MP-BGP承载IPv6前缀。</p>
+<p>关键术语：</p>
+<p>AS号：自治系统编号，公有1-64511，私有64512-65535。</p>
+<p>eBGP/iBGP：外部/内部BGP邻居。</p>
+<p>AS-Path：途经AS序列，防环路（收到含自己AS的丢弃）。</p>
+<p>Route-Reflector：路由反射器，解决iBGP全互联问题。</p>
+<p>Established：BGP邻居最终状态，开始交换路由。</p>
+<h3>配置要点</h3>
+<p>拓扑：R1(AS 100)与R2(AS 200)eBGP直连，R1 G0/0/1:10.0.12.1，R2:10.0.12.2；R1环回1.1.1.1/32。</p>
+<p>核心命令：</p>
+<table><thead><tr><th>功能</th><th>命令</th></tr></thead><tbody><tr><td>启动BGP</td><td>bgp 100</td></tr><tr><td>指定Router ID</td><td>router-id 1.1.1.1</td></tr><tr><td>配邻居</td><td>peer 10.0.12.2 as-number 200</td></tr><tr><td>宣告网段</td><td>ipv4-family unicast; network 1.1.1.1 255.255.255.255</td></tr><tr><td></td><td>peer 10.0.12.2 enable</td></tr><tr><td>查邻居</td><td>display bgp peer</td></tr><tr><td>查路由</td><td>display bgp routing-table</td></tr></tbody></table>
+<p>步骤：1.配接口IP；2.bgp 100启动；3.peer对端as-number配eBGP邻居；4.进入IPv4地址族，network宣告本地路由，peer enable激活；5.查邻居Established。</p>
+<p>验证：display bgp peer看State=Established；display bgp routing-table学到对端网段；ping通。</p>
+<h3>常见考点</h3>
+<p>常考：BGP状态机、eBGP/iBGP区别、AS-Path防环、路径属性选路顺序、TCP端口、BGP4+。</p>
+<p>高频考点：</p>
+<p>坑点：忘了在ipv4-family下peer enable；network宣告的网段必须在IP路由表中存在（精确匹配）；eBGP邻居用直连连地址，iBGP常用环回。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220×2。拓扑：R1(AS100)-R2(AS200)直连，各带环回。</p>
+<p>操作：配eBGP邻居，network宣告环回。正确现象：display bgp peer State=Established；display bgp routing-table看到对端环回路由；R1 ping 2.2.2.2通。</p>
+<h3>关联延伸</h3>
+<p>前置：静态路由、IGP基础。进阶：Route-Reflector、BGP联盟、BGP认证、路由反射器集群、BGP策略（filter-policy/route-policy）、MP-BGP for VPNv6。</p><h3>本节自测 5 题</h3><ol class="qs"><li>BGP基于TCP端口179建立邻居。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · BGP用TCP 179端口，可靠传输，邻居间先建TCP再交换路由。</p></details></li><li>eBGP邻居必须位于不同AS，iBGP邻居位于同一AS。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · eBGP跨AS，iBGP同AS内；eBGP直连TTL=1，iBGP可非直连TTL=255。</p></details></li><li>BGP状态机正确顺序是？<span class="opt">A. Idle-Connect-Active-OpenSent-OpenConfirm-Established / B. Idle-Active-Connect-OpenSent-OpenConfirm-Established / C. Idle-Connect-OpenSent-Active-OpenConfirm-Established / D. Idle-Connect-OpenSent-OpenConfirm-Active-Established</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · Idle→Connect→Active（TCP失败重试）→OpenSent→OpenConfirm→Established。</p></details></li><li>启动BGP进程AS 100命令是？<span class="opt">A. bgp 100 / B. router bgp 100 / C. router-as 100 / D. bgp as 100</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为系统视图bgp 100；B是思科。</p></details></li><li>BGP路径属性包括？<span class="opt">A. Local-Preference / B. AS-Path / C. MED / D. Next-Hop</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四项都是BGP路径属性：Local-Pref、AS-Path、MED、Next-Hop，全是选路依据。</p></details></li></ol><div class="nav"><a rel="prev" href="../12/">← 上一节</a><span class="mid">13 / 93</span><a rel="next" href="../14/">下一节 →</a></div><a class="next-big" rel="next" href="../14/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

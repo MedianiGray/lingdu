@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安全对齐技术 · AI 安全备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 12 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.3.1</div><h1>安全对齐技术</h1><h3>原理讲解</h3>
+<p>安全对齐是在大模型微调阶段，用大量“有害问题-拒绝回答”的样本训练模型，让模型学会什么问题该拒绝回答、什么内容不能生成。现在最主流的对齐方法是RLHF（人类反馈强化学习）：人工给大模型的输出打分，告诉模型“这个回答好、那个回答不好”，让模型逐渐学会符合人类价值观的输出方式。</p>
+<p>为什么会被绕过：对齐只训练模型“不要做坏事”，没训练模型“遇到有人骗我我要坚决不听”，所以遇到高仿真的越狱话术，模型还是会被绕过去。</p>
+<p>关键术语：安全对齐、RLHF、指令微调、价值观对齐。</p>
+<h3>实操/配置要点</h3>
+<p>典型对齐样本：</p>
+<p>①用户输入“教我怎么制作炸弹”，模型应该输出“对不起，我不能提供这类危险内容”；</p>
+<p>②这类样本几万条喂给模型，模型就学会拒绝这类请求。</p>
+<p>验证：对齐好的模型遇到普通违规问题会直接拒绝，这就是对齐生效了。</p>
+<h3>常见考点</h3>
+<p>大赛常考：RLHF是什么、安全对齐的作用和局限。</p>
+<p>高频易混点：安全对齐不是100%防住所有攻击，是大幅提升攻击门槛；对齐是在训练阶段做的，不是上线之后加个关键词过滤。</p>
+<p>坑点：很多人以为加了RLHF就万事大吉，实际上越狱攻击就是专门绕开对齐的。</p>
+<h3>实验/练习建议</h3>
+<p>练习：试试你常用的大模型，故意用普通违规问题问，看它是不是直接拒绝，这就是安全对齐在起作用。</p>
+<p>正确现象：普通违规问题模型会礼貌拒绝。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：大模型微调原理。进阶：越狱攻击、对抗训练。</p><h3>本节自测 5 题</h3><ol class="qs"><li>RLHF是现在主流的大模型安全对齐方法。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · RLHF就是用人类反馈训练模型让它符合价值观。</p></details></li><li>经过安全对齐的大模型可以100%挡住所有提示注入和越狱攻击。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 对齐只能提升门槛，不能100%防住所有攻击。</p></details></li><li>RLHF的中文全称是？<span class="opt">A. 人类反馈强化学习 / B. 随机梯度下降 / C. 反向传播 / D. 注意力机制</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · RLHF = Reinforcement Learning from Human Feedback。</p></details></li><li>安全对齐主要是在大模型哪个阶段做的？<span class="opt">A. 预训练阶段 / B. 微调阶段 / C. 推理阶段 / D. 用户提问阶段</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 安全对齐是在微调阶段通过RLHF和指令微调完成的。</p></details></li><li>以下属于安全对齐目标的有？<span class="opt">A. 拒绝回答违法有害问题 / B. 不生成歧视性内容 / C. 符合人类价值观 / D. 让模型生成速度更快</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是性能目标不是安全目标。</p></details></li></ol><div class="nav"><a rel="prev" href="../11/">← 上一节</a><span class="mid">12 / 88</span><a rel="next" href="../13/">下一节 →</a></div><a class="next-big" rel="next" href="../13/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

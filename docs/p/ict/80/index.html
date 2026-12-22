@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLAN漫游 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 80 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.2.5</div><h1>WLAN漫游</h1><h3>原理讲解</h3>
+<p>是什么：WLAN漫游指STA在移动过程中，从一个AP的覆盖范围移动到另一个AP的覆盖范围时，自动切换关联的AP以保持业务不中断的机制，包括二层漫游（同一VLAN/子网内AP间切换）、三层漫游（跨VLAN/子网切换）、同AC漫游（同一AC管理的AP间切换）、跨AC漫游（不同AC管理的AP间切换），解决移动场景下无线连接连续性的问题。</p>
+<p>为什么：在企业园区、机场、会展等大面积覆盖场景，STA（如手机、笔记本）会在多个AP的覆盖范围之间移动。如果没有漫游机制，STA需要断开原AP关联再重新关联新AP，会造成数秒的业务中断，影响语音、视频等实时业务。</p>
+<p>怎么工作：</p>
+<p>二层漫游：STA从AP1切换到AP2，且AP1和AP2在同一个VLAN/子网内。新AP通过AC查询到STA原始的上下文（密钥、认证状态），快速完成关联，业务不中断。</p>
+<p>三层漫游：STA从AP1（VLAN10）切换到AP2（VLAN20），跨子网切换。需要AC保持STA的原始VLAN隧道，流量仍转发到原始VLAN网段，确保IP地址不变。</p>
+<p>同AC漫游：AP1和AP2都在同一AC下，AC直接在内部完成STA上下文迁移。</p>
+<p>跨AC漫游：AP1在AC1下，AP2在AC2下，需要AC间通过漫游隧道（Inter-AC Roaming）同步STA上下文。</p>
+<p>智能漫游：AC根据STA的信号强度、关联AP负载等指标，主动引导信号弱的STA漫游到信号更好的AP。</p>
+<p>关键术语：</p>
+<p>二层漫游：同VLAN/子网内的AP间切换，IP不变。</p>
+<p>三层漫游：跨VLAN/子网的AP间切换，IP仍保持不变（通过隧道）。</p>
+<p>同AC漫游：同一AC管理的AP间漫游。</p>
+<p>跨AC漫游：不同AC管理的AP间漫游，需要AC间漫游隧道。</p>
+<p>智能漫游：AC主动引导STA从弱信号AP切换到强信号AP。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>AC — 交换机 — AP1和AP2（同SSID同安全模板），STA在两个AP之间移动。</p>
+<p>核心配置命令：</p>
+<p>配置漫游组（跨AC场景）：</p>
+<p>wlan</p>
+<p>roam-group name roam1</p>
+<p>ac ip-address 10.23.100.1  (AC1)</p>
+<p>ac ip-address 10.23.100.2  (AC2)</p>
+<p>wlan</p>
+<p>ssid-profile name wlan-net</p>
+<p>roam-optimize enable</p>
+<p>smart-roam enable</p>
+<p>smart-roam rssi-threshold 60  (信号低于-60dBm触发)</p>
+<p>ap-group name ap-group1</p>
+<p>roam-optimize enable</p>
+<p>验证命令：</p>
+<p>display station roam-track all：查看STA漫游历史轨迹。</p>
+<p>display station all：查看STA当前关联的AP。</p>
+<p>display roam-group all：查看漫游组配置。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>二层漫游与三层漫游的区别。</p>
+<p>同AC与跨AC漫游的实现方式。</p>
+<p>高频考点/易混淆点：</p>
+<p>二层漫游STA的IP地址不变（同子网），三层漫游STA的IP地址也不变（通过AC隧道保持）——漫游前后IP都不变。</p>
+<p>三层漫游的流量路径：STA→新AP→AC→原始VLAN网段，即"流量迂回"，不是直接从新AP转发。</p>
+<p>智能漫游基于RSSI阈值触发，信号低于阈值时AC引导STA切换AP。</p>
+<p>跨AC漫游需要两台AC之间建立漫游隧道同步STA上下文。</p>
+<p>同频漫游（同信道）和跨频漫游（不同信道）都支持，但802.11k/v/r协议可优化漫游效率。</p>
+<p>实验配置坑点：</p>
+<p>两个AP的SSID和安全模板必须完全一致，否则STA不会漫游。</p>
+<p>跨AC漫游中两台AC版本不一致或网络不通导致漫游失败。</p>
+<p>RSSI阈值设置过高（如-40dBm）导致STA频繁不必要漫游。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：AC6005 + 2台AP（AP1和AP2覆盖部分重叠）+ S5700 + STA。</p>
+<p>拓扑：</p>
+<p>AC — S5700 — AP1和AP2（同SSID），STA从AP1覆盖区移动到AP2覆盖区。</p>
+<p>正确现象：</p>
+<p>STA在AP1下正常通信时，移动到AP2覆盖区，display station roam-track显示漫游记录。</p>
+<p>漫游过程中ping测试无丢包或极少丢包（&lt;1秒中断）。</p>
+<p>STA的IP地址保持不变。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN工作原理（知识点56）</p>
+<p>WLAN组网架构（知识点57）</p>
+<p>VLAN与子网路由</p>
+<p>进阶方向：</p>
+<p>射频资源管理（知识点64）</p>
+<p>WLAN故障排查（知识点76）</p><h3>本节自测 5 题</h3><ol class="qs"><li>二层漫游中STA的IP地址保持不变。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 二层漫游在同子网内，STA IP不变。</p></details></li><li>三层漫游中STA的IP地址会改变。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 三层漫游通过AC隧道保持STA IP不变，流量迂回转发到原始VLAN。</p></details></li><li>二层漫游与三层漫游的区别是？<span class="opt">A. 是否同AC / B. 是否跨VLAN/子网 / C. 是否使用5GHz / D. 是否加密</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 二层漫游同子网，三层漫游跨子网，但IP都不变。</p></details></li><li>三层漫游的流量路径是？<span class="opt">A. STA→新AP→直接转发 / B. STA→新AP→AC→原始VLAN网段 / C. STA→旧AP→AC / D. STA→网关</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 三层漫游流量经新AP到AC，再隧道回原始VLAN网段。</p></details></li><li>WLAN漫游按层次可分为？<span class="opt">A. 二层漫游 / B. 三层漫游 / C. 同AC漫游 / D. 跨AC漫游</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 AB</b> · 按VLAN层次分二层/三层；按AC位置分同AC/跨AC。</p></details></li></ol><div class="nav"><a rel="prev" href="../79/">← 上一节</a><span class="mid">80 / 93</span><a rel="next" href="../81/">下一节 →</a></div><a class="next-big" rel="next" href="../81/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

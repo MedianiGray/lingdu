@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>射频资源管理 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 81 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.3.1</div><h1>射频资源管理</h1><h3>原理讲解</h3>
+<p>是什么：射频资源管理（RRM，Radio Resource Management）指AC通过动态调整AP的射频参数（信道、功率、频宽）、负载均衡、终端迁移、频谱导航、CAC（呼叫接纳控制）、抗干扰、QoS等机制，优化空口资源利用，解决多AP共存时的信道干扰、负载不均、空口拥塞等问题。</p>
+<p>为什么：在多AP部署的WLAN网络中，相邻AP如果使用相同信道会产生同频干扰，导致空口性能下降。同时，大量STA可能关联到信号最强但负载已很高的AP，而邻近AP却很空闲，导致整体资源利用不均。RRM通过自动射频调优和负载均衡解决这些问题。</p>
+<p>怎么工作：</p>
+<p>射频调优：AC周期性收集各AP的空口测量报告（信道利用率、噪声、相邻AP信号强度），自动为AP分配最优信道和功率，避免同频干扰。分为全局调优（所有AP同时调整）和增量调优（只调整受影响的AP）。</p>
+<p>负载均衡：当某个AP关联的STA数量或流量超过阈值时，AC将部分STA迁移到邻近负载较轻的AP。支持基于STA数、基于流量、基于会话数三种模式。</p>
+<p>终端迁移（Kick Station）：将信号过弱或连接质量差的STA主动断开，引导其关联到信号更好的AP。</p>
+<p>频谱导航：对于双频STA（2.4GHz+5GHz），当2.4GHz AP负载较高时，AC引导STA优先关联5GHz射频，利用5GHz更多的信道资源。</p>
+<p>CAC（Call Admission Control）：针对语音/视频等实时业务，当AP的空口利用率超过阈值时，拒绝新的语音呼叫接入，保障已有通话质量。</p>
+<p>抗干扰：检测并识别非Wi-Fi干扰源（如蓝牙、微波炉、微波炉），自动调整信道规避。</p>
+<p>关键术语：</p>
+<p>RRM：Radio Resource Management，射频资源管理。</p>
+<p>射频调优：自动调整AP信道和功率，避免同频干扰。</p>
+<p>负载均衡：将STA从高负载AP迁移到低负载AP。</p>
+<p>频谱导航：引导双频STA优先连接5GHz。</p>
+<p>CAC：Call Admission Control，呼叫接纳控制，保障实时业务质量。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>AC — 交换机 — 多台AP（相邻部署），STA关联后观察RRM自动调整。</p>
+<p>核心配置命令：</p>
+<p>配置RRM模板（射频调优）：</p>
+<p>wlan</p>
+<p>rrm-profile name rrm1</p>
+<p>calibrate autoenable</p>
+<p>calibrate start-hour 2</p>
+<p>calibrate interval 24</p>
+<p>wlan</p>
+<p>vap-profile name wlan-vap</p>
+<p>sta-load-balance enable</p>
+<p>sta-load-balance threshold 20</p>
+<p>wlan</p>
+<p>ssid-profile name wlan-net</p>
+<p>band-steering enable</p>
+<p>band-steering threshold -65</p>
+<p>wlan</p>
+<p>radio-2g-profile name radio2</p>
+<p>cac voice enable</p>
+<p>cac voice-channel-utilization 70</p>
+<p>wlan</p>
+<p>rrm-profile name rrm1</p>
+<p>kick-station enable</p>
+<p>kick-station rssi-threshold -75</p>
+<p>验证命令：</p>
+<p>display rrm-profile all：查看RRM模板配置。</p>
+<p>display radio all：查看AP射频的信道、功率、利用率。</p>
+<p>display sta-load-balance all：查看负载均衡状态。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>各种RRM机制的作用和触发条件。</p>
+<p>高频考点/易混淆点：</p>
+<p>射频调优是AC周期性自动执行的，默认在凌晨执行（避免业务高峰）。</p>
+<p>负载均衡是基于STA数量或流量阈值的，不是平均分配。</p>
+<p>CAC针对语音/视频业务，当空口利用率超过阈值时拒绝新呼叫。</p>
+<p>终端迁移基于RSSI阈值，信号过弱的STA被踢到更好的AP。</p>
+<p>实验配置坑点：</p>
+<p>射频调优时间设置在业务高峰期导致用户短暂断连。</p>
+<p>负载均衡阈值设置过低导致STA频繁在AP间切换。</p>
+<p>频谱导航阈值设置不合理导致STA关联体验差。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：AC6005 + 3台AP（相邻部署）+ S5700 + 多个STA。</p>
+<p>拓扑：</p>
+<p>AC — S5700 — AP1、AP2、AP3（同SSID），多个STA关联。</p>
+<p>正确现象：</p>
+<p>display radio all中各AP的信道不重复（2.4GHz下AP1=ch1、AP2=ch6、AP3=ch11）。</p>
+<p>大量STA关联到AP1时，部分STA被负载均衡迁移到AP2/AP3。</p>
+<p>双频STA优先关联5GHz射频。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN工作原理（知识点56）</p>
+<p>WLAN漫游（知识点63）</p>
+<p>进阶方向：</p>
+<p>WLAN网络规划（知识点68-72）</p>
+<p>WLAN智能运维（知识点75）</p><h3>本节自测 5 题</h3><ol class="qs"><li>2.4GHz频段有3个不重叠信道（1、6、11）。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 2.4GHz共14个信道，但只有1、6、11互不重叠。</p></details></li><li>射频调优默认在业务高峰期执行。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 射频调优默认在凌晨执行，避免影响业务。</p></details></li><li>2.4GHz频段的不重叠信道数量是？<span class="opt">A. 1个 / B. 3个 / C. 5个 / D. 13个</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 2.4GHz不重叠信道为1、6、11，共3个。</p></details></li><li>射频调优主要调整AP的哪些参数？<span class="opt">A. SSID和密码 / B. 信道和功率 / C. VLAN和ACL / D. 用户名和密码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 射频调优自动调整信道和功率，避免同频干扰。</p></details></li><li>RRM射频资源管理包括以下哪些功能？<span class="opt">A. 射频调优 / B. 负载均衡 / C. 频谱导航 / D. CAC</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是RRM功能。</p></details></li></ol><div class="nav"><a rel="prev" href="../80/">← 上一节</a><span class="mid">81 / 93</span><a rel="next" href="../82/">下一节 →</a></div><a class="next-big" rel="next" href="../82/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

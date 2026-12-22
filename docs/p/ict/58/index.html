@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网络安全基础 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>安全 · 58 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 三.2.1</div><h1>网络安全基础</h1><h3>原理讲解</h3>
+<p>是什么：网络安全基础指华为防火墙（USG系列）的核心功能配置，包括安全区域（Security Zone）、安全策略（Security Policy）、NAT（地址转换）、双机热备、用户管理、入侵防御（IPS）、IPv6安全、终端接入安全等，解决"如何用防火墙构建网络边界安全"的问题。</p>
+<p>为什么：防火墙是网络边界的核心设备，通过区域隔离和访问控制，保护内网不受外网攻击。防火墙配置是安全工程师的基本技能。</p>
+<p>怎么工作：</p>
+<p>安全区域：将接口加入不同安全区域（Trust/Untrust/DMZ），区域间通过安全策略控制流量。</p>
+<p>安全策略：匹配源区域、目的区域、源地址、目的地址、端口、动作（允许/拒绝）。</p>
+<p>NAT：</p>
+<p>源NAT（SNAT）：内网访问外网时转换源地址，隐藏内网拓扑。</p>
+<p>目的NAT（DNAT）：外网访问内网服务器时转换目的地址，发布服务器。</p>
+<p>双机热备：两台防火墙组成主备，主设备故障时备设备接管，保障业务不中断。</p>
+<p>IPS：对流量进行深度检测，识别并阻断攻击特征。</p>
+<p>用户管理：基于用户/用户组做访问控制，而不仅基于IP。</p>
+<p>关键术语：</p>
+<p>安全区域：接口的逻辑分组，如Trust/Untrust/DMZ。</p>
+<p>安全策略：区域间流量的访问控制规则。</p>
+<p>SNAT：源地址转换，内网访问外网。</p>
+<p>DNAT：目的地址转换，外网访问内网服务器。</p>
+<p>IPS：入侵防御，深度包检测阻断攻击。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>Internet — USG（G1/0/1=Untrust，G1/0/2=Trust，G1/0/3=DMZ） — 内网和DMZ服务器。</p>
+<p>核心配置命令：</p>
+<p>创建安全区域并加入接口：</p>
+<p>system-view</p>
+<p>firewall zone trust</p>
+<p>add interface gigabitethernet 1/0/2</p>
+<p>firewall zone untrust</p>
+<p>add interface gigabitethernet 1/0/1</p>
+<p>firewall zone dmz</p>
+<p>add interface gigabitethernet 1/0/3</p>
+<p>security-policy</p>
+<p>rule name trust-to-untrust</p>
+<p>source-zone trust</p>
+<p>destination-zone untrust</p>
+<p>source-address any</p>
+<p>destination-address any</p>
+<p>action permit</p>
+<p>rule name untrust-to-dmz</p>
+<p>source-zone untrust</p>
+<p>destination-zone dmz</p>
+<p>destination-address 10.1.1.10 32  (Web服务器)</p>
+<p>service http</p>
+<p>action permit</p>
+<p>nat-policy</p>
+<p>rule name snat</p>
+<p>source-zone trust</p>
+<p>destination-zone untrust</p>
+<p>source-address 192.168.0.0 24</p>
+<p>action source-nat easy-ip</p>
+<p>nat-policy</p>
+<p>rule name dnat-web</p>
+<p>source-zone untrust</p>
+<p>destination-address 202.1.1.100 32  (公网IP)</p>
+<p>service http</p>
+<p>action destination-nat 10.1.1.10 32</p>
+<p>hrp enable</p>
+<p>hrp track interface gigabitethernet 1/0/1</p>
+<p>验证命令：</p>
+<p>display zone：查看安全区域和接口。</p>
+<p>display security-policy all：查看安全策略及命中次数。</p>
+<p>display nat-policy all：查看NAT策略。</p>
+<p>display firewall session table：查看会话表。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>安全策略匹配顺序（从上到下，按配置顺序）。</p>
+<p>SNAT与DNAT的区别。</p>
+<p>安全区域优先级（Local&gt;Trust&gt;DMZ&gt;Untrust）。</p>
+<p>高频考点/易混淆点：</p>
+<p>安全策略按配置顺序从上到下匹配，一旦命中就执行动作，不再继续。</p>
+<p>SNAT转换源地址（内网访问外网），DNAT转换目的地址（外网访问内网）。</p>
+<p>防火墙默认有Local区域（设备本身），优先级最高。</p>
+<p>同区域内流量默认允许，跨区域需要安全策略。</p>
+<p>easy-ip方式SNAT直接使用出接口公网IP。</p>
+<p>实验配置坑点：</p>
+<p>安全策略中源/目的区域写反（如trust-to-untrust写成untrust-to-trust）。</p>
+<p>NAT策略与安全策略都要配置，缺一不可。</p>
+<p>忘记在安全区域下添加接口，导致流量不匹配。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：USG6000V防火墙 + S5700 + PC + Web服务器。</p>
+<p>拓扑：</p>
+<p>外网PC — USG（Untrust） — USG（DMZ） — Web服务器；USG（Trust） — 内网PC。</p>
+<p>正确现象：</p>
+<p>内网PC可以ping通外网PC（SNAT生效）。</p>
+<p>外网PC可以访问DMZ的Web服务器（DNAT+安全策略）。</p>
+<p>外网PC不能访问内网PC（无安全策略默认拒绝）。</p>
+<p>display security-policy看到规则命中次数增加。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>信息安全基础（知识点77）</p>
+<p>NAT原理（数通基础）</p>
+<p>ACL访问控制</p>
+<p>进阶方向：</p>
+<p>防火墙高级特性（知识点80）</p>
+<p>VPN技术（知识点81-83）</p>
+<p>攻击防御（知识点84）</p><h3>本节自测 5 题</h3><ol class="qs"><li>安全策略按配置顺序从上到下匹配。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 命中即停，不再继续匹配。</p></details></li><li>SNAT转换目的地址。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · SNAT转换源地址，DNAT转换目的地址。</p></details></li><li>SNAT的作用是？<span class="opt">A. 转换目的地址 / B. 转换源地址，隐藏内网 / C. 加密数据 / D. 认证用户</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · SNAT转换源IP，内网访问外网时隐藏内网。</p></details></li><li>发布内网Web服务器使用什么NAT？<span class="opt">A. SNAT / B. DNAT / C. NAT64 / D. NATPT</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · DNAT转换目的地址，外网访问内网服务器。</p></details></li><li>防火墙基本功能包括？<span class="opt">A. 安全区域 / B. 安全策略 / C. NAT / D. IPS</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是防火墙功能。</p></details></li></ol><div class="nav"><a rel="prev" href="../57/">← 上一节</a><span class="mid">58 / 93</span><a rel="next" href="../59/">下一节 →</a></div><a class="next-big" rel="next" href="../59/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

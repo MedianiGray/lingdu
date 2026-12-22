@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv6 WLAN网络 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 84 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.3.4</div><h1>IPv6 WLAN网络</h1><h3>原理讲解</h3>
+<p>是什么：IPv6 WLAN网络指在WLAN组网中支持IPv6协议栈，包括IPv6地址分配（SLAAC/DHCPv6）、IPv6准入认证、IPv6安全加密等，解决WLAN在IPv6时代的地址枯竭和协议演进问题。</p>
+<p>为什么：随着IPv4地址枯竭，园区网络逐步向IPv6迁移。WLAN作为终端接入的主要方式，必须支持IPv6，包括STA获取IPv6地址、IPv6 ACL、IPv6安全策略等。</p>
+<p>怎么工作：</p>
+<p>IPv6地址分配：STA关联WLAN后，通过SLAAC（无状态自动配置）或DHCPv6获取IPv6地址。AP/AC作为IPv6网关或中继。</p>
+<p>IPv6准入认证：802.1X/Portal认证在IPv6网络中同样适用，RADIUS服务器支持IPv6属性下发。</p>
+<p>IPv6安全：WPA2加密、用户隔离、ACL等安全策略在IPv6网络中同样生效。</p>
+<p>IPv6演进：支持双栈（IPv4+IPv6同时运行），逐步过渡到纯IPv6。</p>
+<p>关键术语：</p>
+<p>SLAAC：Stateless Address Autoconfiguration，无状态IPv6自动配置。</p>
+<p>DHCPv6：IPv6的动态主机配置协议。</p>
+<p>双栈：同一设备同时运行IPv4和IPv6协议栈。</p>
+<p>RA：Router Advertisement，路由器通告报文，用于SLAAC。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>AC（双栈）— 交换机 — AP，STA获取IPv6地址。</p>
+<p>核心配置命令：</p>
+<p>VLANIF配置IPv6：</p>
+<p>interface vlanif 100</p>
+<p>ipv6 enable</p>
+<p>ipv6 address 2001:db8::1 64</p>
+<p>使能ND RA：</p>
+<p>interface vlanif 100</p>
+<p>ipv6 nd ra halt  (默认发送RA)</p>
+<p>DHCPv6服务器：</p>
+<p>dhcpv6 pool pool1</p>
+<p>address prefix 2001:db8::/64</p>
+<p>excluded-address 2001:db8::1</p>
+<p>WLAN双栈VAP：</p>
+<p>vap-profile name wlan-vap</p>
+<p>service-vlan vlan-id 100</p>
+<p>验证命令：</p>
+<p>display ipv6 interface vlanif 100：查看IPv6地址。</p>
+<p>display dhcpv6 pool：查看DHCPv6地址池。</p>
+<p>display station all：查看STA获取的IPv6地址。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>IPv6地址分配方式（SLAAC vs DHCPv6）。</p>
+<p>双栈概念。</p>
+<p>高频考点/易混淆点：</p>
+<p>SLAAC基于RA报文自动配置，不需要DHCPv6服务器。</p>
+<p>DHCPv6有状态分配，需要服务器维护地址池。</p>
+<p>WLAN安全策略在IPv4和IPv6下一致。</p>
+<p>双栈表示同时支持IPv4和IPv6，不是IPv4转IPv6。</p>
+<p>IPv6地址长度128位，格式如2001:db8::1。</p>
+<p>实验配置坑点：</p>
+<p>忘记在VLANIF下使能ipv6 enable。</p>
+<p>RA报文被过滤导致SLAAC失败。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：AC6005 + AP + S5700 + STA（支持IPv6）。</p>
+<p>拓扑：</p>
+<p>AC双栈配置，STA关联SSID后自动获取IPv6地址。</p>
+<p>正确现象：</p>
+<p>STA同时获取IPv4和IPv6地址。</p>
+<p>display ipv6 interface显示VLANIF的IPv6地址。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>IPv6基础（数通IPv6技术）</p>
+<p>WLAN工作原理（知识点56）</p>
+<p>进阶方向：</p>
+<p>IPv6过渡技术</p>
+<p>WLAN规划与演进</p><h3>本节自测 5 题</h3><ol class="qs"><li>SLAAC不需要DHCPv6服务器即可自动配置IPv6地址。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · SLAAC基于RA报文自动配置，无状态。</p></details></li><li>IPv6地址长度为32位。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · IPv6地址128位，IPv4才是32位。</p></details></li><li>IPv6地址长度是多少位？<span class="opt">A. 32位 / B. 64位 / C. 128位 / D. 256位</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · IPv6地址128位。</p></details></li><li>SLAAC使用什么报文获取网络前缀？<span class="opt">A. DHCPv6 / B. RA / C. ARP / D. DNS</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · SLAAC基于RA（Router Advertisement）报文中的前缀。</p></details></li><li>IPv6地址分配方式包括？<span class="opt">A. SLAAC / B. DHCPv6 / C. 手动配置 / D. ARP</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · SLAAC、DHCPv6、手动都是IPv6分配方式。</p></details></li></ol><div class="nav"><a rel="prev" href="../83/">← 上一节</a><span class="mid">84 / 93</span><a rel="next" href="../85/">下一节 →</a></div><a class="next-big" rel="next" href="../85/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLAN技术 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 4 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.2.2</div><h1>VLAN技术</h1><h3>原理讲解</h3>
+<p>是什么：VLAN（虚拟局域网）在物理交换网上逻辑划分广播域。解决不改动物理布线即可隔离广播域、提升安全和灵活性。</p>
+<p>为什么：传统交换机所有端口同一广播域，广播风暴影响整网且部门间无法二层隔离；VLAN逻辑切多个广播域，不同VLAN默认二层隔离需三层转发。</p>
+<p>怎么工作：</p>
+<table><thead><tr><th>概念</th><th>说明</th></tr></thead><tbody><tr><td>PVID</td><td>端口缺省VLAN，入方向打标签用</td></tr><tr><td>Access</td><td>属1个VLAN接终端，出方向剥标签</td></tr><tr><td>Trunk</td><td>透传多VLAN接交换机，除Native外带标签</td></tr><tr><td>Hybrid</td><td>华为特有，灵活配untag/tag</td></tr><tr><td>VLANIF</td><td>三层接口作VLAN网关做VLAN间路由</td></tr></tbody></table>
+<p>MUX VLAN：主VLAN下分隔离型/互通型从VLAN，主从互通、同隔离从VLAN互访隔离。VLAN聚合：Super VLAN对应多Sub VLAN，共用一个VLANIF网关节省地址。</p>
+<p>关键术语：</p>
+<p>VLANIF：三层逻辑接口作VLAN默认网关。</p>
+<p>PVID：端口缺省VLAN，untag帧进入时标记。</p>
+<p>Trunk允许列表：port trunk allow-pass vlan决定哪些标签帧通过。</p>
+<p>隔离型从VLAN：MUX中同隔离从VLAN端口间二层隔离。</p>
+<h3>配置要点</h3>
+<p>拓扑：SW1三层交换机，PC1(VLAN10:192.168.10.10)、PC2(VLAN20:192.168.20.10)，VLANIF10=192.168.10.1，VLANIF20=192.168.20.1。</p>
+<p>核心命令：</p>
+<table><thead><tr><th>功能</th><th>命令</th></tr></thead><tbody><tr><td>建VLAN</td><td>vlan 10; vlan 20</td></tr><tr><td>端口划VLAN</td><td>int G0/0/1; port link-type access; port default vlan 10</td></tr><tr><td></td><td>int G0/0/2; port link-type access; port default vlan 20</td></tr><tr><td>VLANIF网关</td><td>int Vlanif 10; ip address 192.168.10.1 24</td></tr><tr><td></td><td>int Vlanif 20; ip address 192.168.20.1 24</td></tr><tr><td>Trunk</td><td>int G0/0/24; port link-type trunk; port trunk allow-pass vlan 10 20</td></tr></tbody></table>
+<p>步骤：1.建VLAN；2.端口设Access加入对应VLAN；3.建VLANIF配IP；4.终端网关设VLANIF地址。</p>
+<p>验证：display vlan看VLAN含哪些端口；display port vlan看Link-type/PVID；VLANIF双Up；PC1 ping PC2跨VLAN通。</p>
+<h3>常见考点</h3>
+<p>常考：Access/Trunk/Hybrid标签处理、PVID、VLAN间路由靠VLANIF、Trunk允许列表、MUX VLAN与VLAN聚合区别。</p>
+<p>高频考点：</p>
+<p>坑点：建VLAN忘加端口；VLANIF对应VLAN不存在时VLANIF不Up；Trunk两端允许列表不一致。</p>
+<h3>实验建议</h3>
+<p>设备：S5700×1，PC×2。拓扑：PC1接G0/0/1(VLAN10)，PC2接G0/0/2(VLAN20)。</p>
+<p>操作：配VLAN、VLANIF网关，PC1 ping PC2。正确现象：display vlan见VLAN10含G0/0/1、VLAN20含G0/0/2；VLANIF双Up；PC1(192.168.10.10) ping PC2(192.168.20.10)通。</p>
+<h3>关联延伸</h3>
+<p>前置：以太网交换、802.1Q帧、IP子网。进阶：GVRP自动注册、VLAN Mapping、QinQ、MUX VLAN部署、Super VLAN、跨设备VLAN经VXLAN延伸。</p><h3>本节自测 5 题</h3><ol class="qs"><li>不同VLAN默认二层隔离不能直接通信。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · VLAN核心作用二层隔离；跨VLAN必须三层设备转发。</p></details></li><li>802.1Q标签VLAN ID 12位，范围0-4095。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 12位共4096个；0和4095保留，可用1-4094。</p></details></li><li>把G0/0/1加入VLAN10正确配置？<span class="opt">A. port default vlan 10 / B. switchport access vlan 10 / C. vlan 10 add port g0/0/1 / D. access vlan 10</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为先port link-type access再port default vlan 10；B是思科命令。</p></details></li><li>1Q标签插在帧哪个位置？<span class="opt">A. 前导码后目的MAC前 / B. 源MAC后类型/长度前 / C. FCS前末尾 / D. IP头后</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 标签插在源MAC后、EtherType前，共4字节。</p></details></li><li>关于Hybrid端口说法正确的有？<span class="opt">A. 华为特有 / B. 可配多VLAN untag通过 / C. 只能接终端不能接交换机 / D. 比Access/Trunk灵活</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABD</b> · Hybrid华为特色灵活配tag/untag，可接终端或交换机；C错。</p></details></li></ol><div class="nav"><a rel="prev" href="../3/">← 上一节</a><span class="mid">4 / 93</span><a rel="next" href="../5/">下一节 →</a></div><a class="next-big" rel="next" href="../5/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNMP/LLDP/NQA · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 39 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.12.1</div><h1>SNMP/LLDP/NQA</h1><h3>原理讲解</h3>
+<p>是什么：SNMP简单网络管理协议是网管系统与设备之间采集监控和下发配置的标准协议；LLDP链路层发现协议是邻居设备互相通告自身信息；NQA网络质量分析是主动探测两端质量。</p>
+<p>SNMP：</p>
+<p>管理器NMS和Agent模型，设备跑Agent，NMS轮询/trap告警。</p>
+<p>版本v1/v2c/v3，v3支持认证加密。</p>
+<p>端口：161 Agent收请求，162 Trap。</p>
+<p>MIB管理信息库，OID对象标识。</p>
+<p>操作：Get/GetNext/Set/Trap/GetBulk。</p>
+<p>LLDP：</p>
+<p>组播目的MAC 01:80:c2:00:00:0e。</p>
+<p>默认报文30秒发一次。</p>
+<p>NQA：</p>
+<p>主动发探测报文（ICMP/TCP/UDP/HTTP）到目的，测时延/丢包/抖动。</p>
+<p>类似SAA/RTR。</p>
+<p>关键术语：</p>
+<p>SNMP：网管协议，UDP 161/162。</p>
+<p>MIB/OID：管理信息库/对象ID。</p>
+<p>LLDP：邻居发现，802.1AB。</p>
+<p>NQA：主动探测网络质量。</p>
+<p>Trap：设备主动上报告警。</p>
+<h3>配置要点</h3>
+<p>验证命令：</p>
+<p>display snmp-agent community：看共同体。</p>
+<p>display lldp neighbor brief：看邻居。</p>
+<p>display nqa结果：看探测统计。</p>
+<h3>常见考点</h3>
+<p>常考题型：SNMP端口、版本、LLDP作用、NQA作用。</p>
+<p>高频考点：</p>
+<p>SNMP 161请求/162 Trap。</p>
+<p>v3支持认证加密最安全。</p>
+<p>LLDP直连发现，不跨三层。</p>
+<p>NQA主动探测。</p>
+<p>易错题：把LLDP当成跨三层协议——错，直连。</p>
+<p>实验坑点：SNMP community要复杂；v3要配认证加密。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220两台。</p>
+<p>现象算对：display lldp neighbor brief看到对方主机名和端口；NQA探测成功率100%。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：UDP、网管基础。</p>
+<p>进阶方向：Telemetry流式上报、NETCONF。</p><h3>本节自测 5 题</h3><ol class="qs"><li>SNMP Agent使用UDP 161端口接收NMS请求。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · Agent 161收请求，162发Trap。</p></details></li><li>SNMPv2c支持完整的认证和加密。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · v2c共同体明文，v3才支持认证加密。</p></details></li><li>SNMP Trap端口是？<span class="opt">A. 161 / B. 162 / C. 830 / D. 500</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · Trap 162；请求161。</p></details></li><li>SNMP哪个版本支持认证和加密？<span class="opt">A. v1 / B. v2c / C. v3 / D. v1c</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · v3通过USM支持认证（HMAC）和加密（DES/AES）。</p></details></li><li>SNMP操作包括？<span class="opt">A. Get / B. GetNext / C. Set / D. Trap</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 都是SNMP标准操作。</p></details></li></ol><div class="nav"><a rel="prev" href="../38/">← 上一节</a><span class="mid">39 / 93</span><a rel="next" href="../40/">下一节 →</a></div><a class="next-big" rel="next" href="../40/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

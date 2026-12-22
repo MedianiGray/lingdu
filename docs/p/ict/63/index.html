@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基础威胁防御 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>安全 · 63 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 三.4.1</div><h1>基础威胁防御</h1><h3>原理讲解</h3>
+<p>是什么：基础威胁防御指针对常见网络攻击的检测与阻断，包括网络攻击（扫描、入侵）、DDoS攻击（洪水攻击）、Web安全攻击（SQL注入、XSS）、内容安全过滤（病毒、色情URL）、渗透测试基础等，解决"如何检测和阻断常见攻击"的问题。</p>
+<p>为什么：网络攻击手法多样，防火墙的访问控制只能基于端口/IP，无法识别应用层攻击特征。需要IPS、WAF、防病毒等专业设备/模块深度检测。</p>
+<p>怎么工作：</p>
+<p>网络攻击防御：</p>
+<p>扫描攻击防御：检测端口扫描、IP扫描。</p>
+<p>入侵防御（IPS）：基于特征库匹配攻击报文（如缓冲区溢出、恶意代码）。</p>
+<p>DDoS防御：</p>
+<p>SYN Flood：大量半开连接耗尽服务器资源。</p>
+<p>UDP Flood/ICMP Flood：带宽耗尽。</p>
+<p>防御方式：流量清洗、SYN Cookie、限流。</p>
+<p>Web安全防御（WAF）：</p>
+<p>SQL注入：检测并拦截构造的SQL语句。</p>
+<p>XSS跨站脚本：过滤恶意脚本。</p>
+<p>内容安全过滤：</p>
+<p>防病毒：检测传输文件中的病毒。</p>
+<p>URL过滤：阻断恶意/色情网站。</p>
+<p>关键术语：</p>
+<p>IPS：入侵防御，基于特征库阻断攻击。</p>
+<p>DDoS：分布式拒绝服务，大量流量耗尽资源。</p>
+<p>SQL注入：通过输入恶意SQL语句入侵数据库。</p>
+<p>XSS：跨站脚本攻击，在网页中注入恶意脚本。</p>
+<p>URL过滤：基于URL分类阻断访问。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>Internet — USG（开启IPS、防病毒、URL过滤） — 内网。</p>
+<p>核心配置命令：</p>
+<p>配置IPS Profile：</p>
+<p>profile type ips name ips1</p>
+<p>signature-set name high</p>
+<p>action block</p>
+<p>配置防病毒Profile：</p>
+<p>profile type av name av1</p>
+<p>http</p>
+<p>action block</p>
+<p>profile type url-filter name url1</p>
+<p>category gambling action block</p>
+<p>security-policy</p>
+<p>rule name out</p>
+<p>source-zone trust</p>
+<p>destination-zone untrust</p>
+<p>profile ips1 av1 url1</p>
+<p>action permit</p>
+<p>验证命令：</p>
+<p>display profile type ips all：查看IPS配置。</p>
+<p>模拟攻击后查看命中日志：display logbuffer。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>DDoS攻击类型和防御。</p>
+<p>SQL注入和XSS的区别。</p>
+<p>IPS与防火墙的区别。</p>
+<p>高频考点/易混淆点：</p>
+<p>IPS基于特征库深度检测，防火墙基于端口/IP访问控制——IPS在应用层。</p>
+<p>SYN Flood是最常见的DDoS，防御用SYN Cookie。</p>
+<p>SQL注入攻击数据库，XSS攻击Web浏览器。</p>
+<p>DDoS是大量分布式主机发起，单机流量大。</p>
+<p>URL过滤基于网站分类（赌博、色情等）阻断。</p>
+<p>实验配置坑点：</p>
+<p>特征库未更新导致IPS无法识别新攻击。</p>
+<p>Profile未在安全策略中引用导致不生效。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：USG6000V + Kali攻击机模拟。</p>
+<p>拓扑：</p>
+<p>攻击者 — USG（IPS/AV/URL） — 内网服务器。</p>
+<p>正确现象：</p>
+<p>攻击者扫描端口被IPS阻断。</p>
+<p>访问赌博网站被URL过滤阻断。</p>
+<p>传输含病毒文件被AV阻断。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>防火墙基础（知识点79）</p>
+<p>信息安全基础（知识点77）</p>
+<p>进阶方向：</p>
+<p>APT威胁防御（知识点85）</p>
+<p>安全运维分析（知识点89）</p><h3>本节自测 5 题</h3><ol class="qs"><li>IPS基于特征库检测攻击。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · IPS匹配已知攻击特征。</p></details></li><li>SYN Flood是DDoS攻击的一种。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 大量SYN请求耗尽半开连接。</p></details></li><li>IPS工作在哪个层次？<span class="opt">A. 网络层 / B. 传输层 / C. 应用层 / D. 物理层</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · IPS深度检测应用层攻击。</p></details></li><li>SYN Flood防御常用什么方法？<span class="opt">A. 重启服务器 / B. SYN Cookie / C. 更换IP / D. 增加带宽</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · SYN Cookie资源消耗小。</p></details></li><li>常见DDoS攻击包括？<span class="opt">A. SYN Flood / B. UDP Flood / C. ICMP Flood / D. SQL注入</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · SQL注入是Web攻击。</p></details></li></ol><div class="nav"><a rel="prev" href="../62/">← 上一节</a><span class="mid">63 / 93</span><a rel="next" href="../64/">下一节 →</a></div><a class="next-big" rel="next" href="../64/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

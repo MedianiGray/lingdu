@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLAN网络规划基础 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 85 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.4.1</div><h1>WLAN网络规划基础</h1><h3>原理讲解</h3>
+<p>是什么：WLAN网络规划指根据现场环境、用户数量、业务需求，设计AP的点位、数量、信道、功率、SSID划分等，包括覆盖设计（保证信号强度）和容量设计（保证用户接入容量），解决"如何设计一个满足需求的WLAN网络"的问题。</p>
+<p>为什么：不合理的WLAN规划会导致信号盲区、同频干扰、用户体验差。规划需要平衡覆盖范围（AP数量少）和容量（每AP带机量），以及美观部署（点位隐蔽）。</p>
+<p>怎么工作：</p>
+<p>需求调研：覆盖区域面积、用户数量、业务类型（上网/语音/视频）、安全性要求。</p>
+<p>覆盖设计：根据建筑材质（墙壁、楼板衰减）确定AP点位，确保每个区域信号强度≥-65dBm。</p>
+<p>容量设计：单AP推荐带机量（2.4GHz约30-40台，5GHz约50-60台），根据总用户数计算AP数量。</p>
+<p>信道规划：2.4GHz相邻AP使用1/6/11不重叠信道；5GHz信道更多可灵活分配。</p>
+<p>功率规划：根据覆盖范围调整AP发射功率，避免重叠过多或盲区。</p>
+<p>关键术语：</p>
+<p>覆盖设计：保证无线信号在目标区域可达。</p>
+<p>容量设计：保证单AP带机量不超标。</p>
+<p>带机量：单AP可同时接入的STA数量。</p>
+<p>信号强度门限：通常要求≥-65dBm为良好覆盖。</p>
+<p>漫游设计：AP覆盖重叠15%-20%保证漫游连续。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑（规划阶段，非配置）：</p>
+<p>规划输出：AP点位图、信道规划表、功率规划表、SSID规划表。</p>
+<p>规划输出文档：</p>
+<p>AP点位表：AP编号、安装位置、天线方向、功率。</p>
+<p>信道规划表：2.4GHz信道分配、5GHz信道分配。</p>
+<p>SSID规划表：SSID名称、VLAN、安全策略。</p>
+<p>带机量估算：每AP用户数、总AP数。</p>
+<p>验证（部署后）命令：</p>
+<p>display radio all：检查实际信道和功率是否与规划一致。</p>
+<p>display station all：检查每AP带机量是否超标。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>覆盖设计与容量设计的区别。</p>
+<p>单AP带机量估算。</p>
+<p>信号强度门限。</p>
+<p>高频考点/易混淆点：</p>
+<p>覆盖设计关注信号可达性，容量设计关注用户密度——两者有时矛盾。</p>
+<p>单AP推荐带机量：2.4GHz约30台，5GHz约50台。</p>
+<p>良好覆盖信号强度≥-65dBm，&lt;-75dBm为弱覆盖。</p>
+<p>漫游要求AP覆盖重叠15%-20%。</p>
+<p>实验配置坑点：</p>
+<p>只考虑覆盖不考虑容量，导致高密度场景下AP带机量超标。</p>
+<p>信道规划不当导致同频干扰严重。</p>
+<h3>实验建议</h3>
+<p>eNSP/实际勘测：</p>
+<p>使用WLAN Planner或现场勘测工具，模拟办公区WLAN规划。</p>
+<p>正确现象：</p>
+<p>信号覆盖图中所有区域≥-65dBm。</p>
+<p>每AP带机量在推荐范围内。</p>
+<p>相邻AP信道不重叠。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN工作原理（知识点56）</p>
+<p>射频资源管理（知识点64）</p>
+<p>进阶方向：</p>
+<p>WLAN规划工具（知识点69）</p>
+<p>WLAN规划流程（知识点70）</p>
+<p>WLAN网络优化（知识点71）</p><h3>本节自测 5 题</h3><ol class="qs"><li>良好覆盖的信号强度要求不低于-65dBm。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 通常要求覆盖区域信号≥-65dBm。</p></details></li><li>覆盖设计关注用户密度，容量设计关注信号可达性。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 覆盖设计关注信号可达性，容量设计关注用户密度。</p></details></li><li>良好覆盖的信号强度门限通常为？<span class="opt">A. -40dBm / B. -65dBm / C. -85dBm / D. -100dBm</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · ≥-65dBm为良好覆盖，&lt;-75dBm为弱覆盖。</p></details></li><li>4GHz单AP推荐带机量约为？<span class="opt">A. 10台 / B. 30-40台 / C. 100台 / D. 200台</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 2.4GHz约30-40台，5GHz约50-60台。</p></details></li><li>WLAN规划设计包括以下哪些内容？<span class="opt">A. 覆盖设计 / B. 容量设计 / C. 信道规划 / D. 功率规划</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是规划内容。</p></details></li></ol><div class="nav"><a rel="prev" href="../84/">← 上一节</a><span class="mid">85 / 93</span><a rel="next" href="../86/">下一节 →</a></div><a class="next-big" rel="next" href="../86/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

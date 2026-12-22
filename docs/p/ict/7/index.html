@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STP生成树 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 7 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.2.5</div><h1>STP生成树</h1><h3>原理讲解</h3>
+<p>是什么：STP（Spanning Tree Protocol，生成树协议，IEEE 802.1D）在有冗余链路的交换网络中逻辑阻塞部分端口，构建无环树拓扑。解决二层环路导致的广播风暴和MAC表震荡问题。</p>
+<p>为什么：二层网络为冗余备份常做环路连接，但以太网帧无TTL，环路导致广播无限循环（广播风暴）、MAC表反复震荡、帧重复复制。STP通过阻塞冗余端口破环，故障时再自动解开恢复。</p>
+<p>怎么工作：STP四步选路：</p>
+<table><thead><tr><th>步骤</th><th>选举对象</th><th>依据</th></tr></thead><tbody><tr><td>1 根桥Root Bridge</td><td>全网唯一</td><td>桥ID（优先级+MAC）最小者</td></tr><tr><td>2 根端口RP</td><td>每台非根桥1个</td><td>到根桥路径开销最小</td></tr><tr><td>3 指定端口DP</td><td>每条链路1个</td><td>所在网桥上到根开销最小者</td></tr><tr><td>4 既非RP也非DP</td><td>阻塞</td><td>被阻塞不转发数据</td></tr></tbody></table>
+<p>BPDU桥协议数据单元：根桥ID、路径开销、桥ID、端口ID。默认Hello时间2s、Forward Delay 15s、Max Age 20s。</p>
+<p>端口状态机：</p>
+<table><thead><tr><th>状态</th><th>作用</th></tr></thead><tbody><tr><td>Disabled</td><td>关闭</td></tr><tr><td>Blocking</td><td>不转发不学习，收BPDU</td></tr><tr><td>Listening</td><td>不转发不学习，发BPDU（15s）</td></tr><tr><td>Learning</td><td>不转发但学习MAC（15s）</td></tr><tr><td>Forwarding</td><td>正常转发</td></tr></tbody></table>
+<p>从Blocking到Forwarding约30-50秒。</p>
+<p>关键术语：</p>
+<p>桥ID：桥优先级（默认32768）+MAC，最小为根桥。</p>
+<p>路径开销：链路带宽越大开销越小（千兆=20000，百兆=200000）。</p>
+<p>BPDU：交换机间交换的生成树协议报文，默认Hello 2s。</p>
+<p>RP/DP/AP：根端口、指定端口、替代端口（阻塞）。</p>
+<p>Forward Delay：Listening/Learning各15s，共30s。</p>
+<h3>配置要点</h3>
+<p>拓扑：3台交换机连成三角环：SW1-SW2-SW3-SW1。</p>
+<p>核心命令：</p>
+<table><thead><tr><th>功能</th><th>命令</th></tr></thead><tbody><tr><td>启用STP</td><td>stp enable</td></tr><tr><td>选STP模式</td><td>stp mode stp</td></tr><tr><td>配根桥</td><td>stp root primary</td></tr><tr><td>配优先级</td><td>stp priority 4096</td></tr><tr><td>查STP</td><td>display stp brief</td></tr><tr><td>查根桥</td><td>display stp</td></tr></tbody></table>
+<p>步骤：1.全局stp enable（默认开启）；2.在核心交换机stp root primary指定根；3.查看端口角色和状态。</p>
+<p>验证：display stp brief看端口角色（ROOT/DESIGNATED/ALTERNATE）和状态（DISCARDING/FORWARDING）；被阻塞端口应DISCARDING；无环路但冗余链路就绪。</p>
+<h3>常见考点</h3>
+<p>常考：根桥选举依据、根端口/指定端口选举、端口状态机、收敛时间、阻塞端口位置。</p>
+<p>高频考点：</p>
+<p>坑点：根桥没指定导致随机选举到接入交换机；优先级不是4096倍数报错；改优先级要确认根桥位置。</p>
+<h3>实验建议</h3>
+<p>设备：S5700×3。拓扑：SW1-SW2-SW3-SW1三角环。</p>
+<p>操作：SW1配stp root primary。正确现象：display stp brief：SW1所有端口DESIGNATED/FORWARDING；SW2、SW3各一个ROOT端口；环上某端口ALTERNATE/DISCARDING；PC跨交换机互通且无广播风暴。</p>
+<h3>关联延伸</h3>
+<p>前置：以太网交换、VLAN。进阶：RSTP快速收敛、MSTP多VLAN负载分担、BPDU保护、根保护、环路保护、TC保护。</p><h3>本节自测 5 题</h3><ol class="qs"><li>STP通过阻塞冗余端口在二层环路中构建无环树拓扑。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · STP逻辑阻塞部分端口破环，链路故障时自动解开。</p></details></li><li>根桥选举依据桥ID最小者，桥ID由优先级和MAC组成。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 桥ID=优先级+MAC，最小为根桥；默认优先级32768。</p></details></li><li>STP标准是？<span class="opt">A. 802.1Q / B. 802.1D / C. 802.3ad / D. 802.1w</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · STP是802.1D；802.1w是RSTP，802.1s是MSTP，802.1Q是VLAN。</p></details></li><li>指定端口DP选举依据是？<span class="opt">A. 桥ID最小 / B. 端口ID最小 / C. 所在网桥到根路径开销最小 / D. MAC最小</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 每条链路上，到根桥路径开销最小的网桥的端口成为DP；同开销再比桥ID。</p></details></li><li>STP选举顺序包括？<span class="opt">A. 根桥选举 / B. 根端口选举 / C. 指定端口选举 / D. 阻塞端口选举</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · 先选根桥，再每台非根桥选RP，每条链路选DP，剩余端口阻塞（不是单独选举）。</p></details></li></ol><div class="nav"><a rel="prev" href="../6/">← 上一节</a><span class="mid">7 / 93</span><a rel="next" href="../8/">下一节 →</a></div><a class="next-big" rel="next" href="../8/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

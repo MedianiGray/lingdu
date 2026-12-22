@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv6过渡技术 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 21 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.5.3</div><h1>IPv6过渡技术</h1><h3>原理讲解</h3>
+<p>是什么：IPv6过渡技术是在IPv4向IPv6演进过程中实现两种协议互通共存的技术集合，主要包括双栈、隧道和翻译三大类。</p>
+<p>产生背景：IPv4和IPv6是两种不兼容的协议栈，互联网无法一夜之间全升级，需要在很长时期内让IPv4孤岛和IPv6孤岛通过IPv4/IPv6骨干互通。</p>
+<p>三大类技术：</p>
+<p>双栈Dual Stack：设备同时运行IPv4和IPv6协议栈，接口同时配置IPv4和IPv6地址，根据目的地址类型选择相应栈转发。是最简单也是最常用的过渡方式。</p>
+<p>隧道技术：把IPv6报文封装在IPv4报文（或反之）中穿过对方网络。常见：</p>
+<p>IPv6 over IPv4手动隧道：手动指定隧道源目，静态。</p>
+<p>6to4隧道：利用IPv4内嵌在IPv6地址中自动建立，前缀2002::/16。</p>
+<p>ISATAP：企业内部站点自动隧道，把IPv4地址嵌入IPv6接口标识。</p>
+<p>6PE/6VPE：在MPLS骨干上承载IPv6，6PE基于IPv4标签，6VPE基于MP-BGP+VPN，类似MPLS L3VPN。</p>
+<p>翻译技术NAT64/DNS64：纯IPv6网络访问纯IPv4资源时，在边界做报头和地址翻译，类似IPv4 NAT。NAT64把IPv6报文头转成IPv4头，DNS64把A记录合成AAAA记录。</p>
+<p>6PE与6VPE对比：</p>
+<p>6PE：IPv6到IPv6的跨IPv4/IPv6 MPLS骨干互通，PE之间用MP-BGP交换IPv6标签路由，公网PE只需IPv4+MPLS。</p>
+<p>6VPE：在6PE基础上引入VRF，实现不同IPv6 VPN用户隔离，相当于IPv6版BGP/MPLS L3VPN。</p>
+<p>关键术语：</p>
+<p>双栈：设备同时具备IPv4/IPv6栈，是过渡基础。</p>
+<p>隧道：协议封装，把一种协议报文另一种协议报文中穿过异构网络。</p>
+<p>6PE：在MPLS IPv4骨干上提供IPv6互联，PE间MP-BGP携带标签。</p>
+<p>6VPE：IPv6 VPN，引入VRF/RD/RT实现IPv6 VPN隔离。</p>
+<p>NAT64：IPv6与IPv4地址/报头翻译网关，让纯v6访问纯v4。</p>
+<h3>配置要点</h3>
+<p>最小拓扑：双栈：</p>
+<p>R1 G0/0/0同时配IPv4和IPv6地址。</p>
+<p>最小拓扑：手动IPv6 over IPv4隧道：</p>
+<p>R1和R3之间跨越IPv4网络，建Tunnel封装IPv6。</p>
+<p>6PE要点：</p>
+<p>PE公网运行MP-BGP，地址族启用ipv6 labeled-unicast。</p>
+<p>PE之间交换带标签的IPv6路由。</p>
+<p>验证命令：</p>
+<p>display ipv6 interface brief：看双栈接口。</p>
+<p>display tunnel-interface：看Tunnel状态。</p>
+<p>display bgp ipv6 labels：6PE查看IPv6标签路由。</p>
+<p>ping ipv6 / ping 测试两种栈分别通。</p>
+<h3>常见考点</h3>
+<p>常考题型：双栈/隧道/翻译分类判断、6PE与6VPE区别、NAT64作用、隧道封装关系。</p>
+<p>高频考点：</p>
+<p>双栈是最基础过渡技术，设备同时跑两个协议栈。</p>
+<p>隧道是把IPv6包封装在IPv4包里穿过IPv4骨干，反之亦可。</p>
+<p>6PE在MPLS上承载IPv6公网路由；6VPE增加VRF实现IPv6 VPN。</p>
+<p>NAT64用于纯IPv6侧访问纯IPv4资源，必须配合DNS64。</p>
+<p>6to4前缀2002::/16，自动把IPv4地址嵌入IPv6地址。</p>
+<p>易错题：</p>
+<p>误认为双栈需要翻译——错，双栈直接双协议栈处理。</p>
+<p>把6PE和6VPE混为一谈——6VPE有VRF，6PE没有。</p>
+<p>误认为NAT64用于IPv4访问IPv6——主要用于v6访问v4。</p>
+<p>实验坑点：隧道接口要先tunnel-protocol再配地址；隧道源目必须路由可达。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220三台（R1、R2模拟IPv4骨干、R3）。</p>
+<p>拓扑：R1-R2-R3，R1和R3各有IPv6孤岛，中间IPv4。</p>
+<p>现象算对：</p>
+<p>双栈配置后R1同时ping通R2的IPv4和IPv6地址。</p>
+<p>隧道建好后R1的IPv6环回能ping通R3的IPv6环回，display tunnel-interface Tunnel 0/0/0状态Up。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：IPv6基础、MPLS LDP、BGP、BGP/MPLS VPN。</p>
+<p>进阶方向：SRv6、6PE/6VPE部署、NAT64大规模组网、IPv6+。</p><h3>本节自测 5 题</h3><ol class="qs"><li>双栈技术是指设备同时运行IPv4和IPv6协议栈，根据报文类型选择相应栈处理。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 双栈是最基础过渡方式，接口同时配IPv4和IPv6地址，源目地址是什么栈就用什么栈转发。</p></details></li><li>6PE在MPLS骨干上承载IPv6路由，PE之间通过MP-BGP交换带标签的IPv6路由。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 6PE利用MP-BGP的IPv6 Labeled Unicast地址族在PE间传递IPv6前缀和标签，公网PE只需IPv4+MPLS。</p></details></li><li>以下哪种过渡技术不需要维护地址分配状态？<span class="opt">A. 有状态DHCPv6 / B. 双栈 / C. NAT64 / D. 6PE</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 双栈是协议栈并行运行，不涉及地址分配状态维护；DHCPv6有状态才维护绑定表。</p></details></li><li>手动IPv6 over IPv4隧道中隧道接口封装模式是？<span class="opt">A. gre / B. ipv6-ipv4 / C. ipv4-ipv6 / D. mpls</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 华为VRP隧道协议tunnel-protocol ipv6-ipv4表示把IPv6报文封装在IPv4中穿过IPv4网络。</p></details></li><li>以下属于IPv6过渡技术三大类的有？<span class="opt">A. 双栈 / B. 隧道 / C. 翻译（NAT64） / D. 加密</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · 过渡技术分双栈、隧道、翻译三类；加密属于安全，不是过渡。</p></details></li></ol><div class="nav"><a rel="prev" href="../20/">← 上一节</a><span class="mid">21 / 93</span><a rel="next" href="../22/">下一节 →</a></div><a class="next-big" rel="next" href="../22/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

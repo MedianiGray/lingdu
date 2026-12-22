@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPN应用 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>安全 · 61 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 三.3.2</div><h1>VPN应用</h1><h3>原理讲解</h3>
+<p>是什么：VPN应用指IPSec VPN和SSL VPN两种主流VPN技术的原理与部署应用。IPSec VPN用于站点到站点（Site-to-Site）的网关间加密隧道，SSL VPN用于远程用户（Remote Access）通过浏览器/客户端安全访问内网，解决"企业分支互联和远程办公安全接入"的问题。</p>
+<p>为什么：企业总部与分支之间、员工在家/出差时需要安全访问内网。IPSec VPN适合固定站点间的专线替代，SSL VPN适合移动用户随时接入。</p>
+<p>怎么工作：</p>
+<p>IPSec VPN（Site-to-Site）：</p>
+<p>IKE阶段1（主模式）：协商并建立IKE SA（ISAKMP SA），通过DH交换密钥，认证对方身份（预共享密钥或证书）。</p>
+<p>IKE阶段2（快速模式）：协商IPSec SA，用于加密实际业务数据。</p>
+<p>两种模式：传输模式（只加密 payload）、隧道模式（加密整个IP包，适合站点间）。</p>
+<p>AH协议：验证完整性，不加密；ESP协议：加密+验证（更常用）。</p>
+<p>SSL VPN（Remote Access）：</p>
+<p>用户通过HTTPS浏览器或SSL VPN客户端连接总部VPN网关。</p>
+<p>基于SSL/TLS加密，不需要安装专用客户端（Web方式）。</p>
+<p>支持Web代理、端口转发、网络扩展三种模式。</p>
+<p>关键术语：</p>
+<p>IKE：Internet Key Exchange，IPSec的密钥交换协议。</p>
+<p>IKE阶段1：建立安全的IKE SA，协商密钥和保护套件。</p>
+<p>IKE阶段2：建立IPSec SA，加密业务数据。</p>
+<p>ESP：Encapsulating Security Payload，加密+认证。</p>
+<p>SSL VPN：基于SSL/TLS的远程接入VPN。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑（IPSec Site-to-Site）：</p>
+<p>分支USG — Internet — 总部USG，两端内网通过IPSec隧道互联。</p>
+<p>核心配置命令（IPSec VPN）：</p>
+<p>配置IKE提议：</p>
+<p>ike proposal 10</p>
+<p>encryption-algorithm aes-256</p>
+<p>authentication-algorithm sha2-256</p>
+<p>dh group14</p>
+<p>配置IKE对等体：</p>
+<p>ike peer branch-peer</p>
+<p>ike-proposal 10</p>
+<p>pre-shared-key cipher Huawei@123</p>
+<p>remote-address 202.1.1.2</p>
+<p>配置IPSec提议：</p>
+<p>ipsec proposal prop1</p>
+<p>esp encryption-algorithm aes-256</p>
+<p>esp authentication-algorithm sha2-256</p>
+<p>配置IPSec策略：</p>
+<p>ipsec policy policy1 10 isakmp</p>
+<p>security acl 3000  (感兴趣流)</p>
+<p>ike-peer branch-peer</p>
+<p>proposal prop1</p>
+<p>应用到接口：</p>
+<p>interface gigabitethernet 1/0/1</p>
+<p>ipsec policy policy1</p>
+<p>SSL VPN配置（远程接入）：</p>
+<p>启用SSL VPN网关：</p>
+<p>ssl vpn gateway sslvpn</p>
+<p>port 443</p>
+<p>ssl-policy default</p>
+<p>配置用户和资源：</p>
+<p>ssl vpn user user1 password Huawei@123</p>
+<p>ssl vpn resource web url http://10.1.1.10</p>
+<p>验证命令：</p>
+<p>display ike sa：查看IKE SA建立状态。</p>
+<p>display ipsec sa：查看IPSec SA状态。</p>
+<p>display ipsec statistics：查看加密报文统计。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>IKE阶段1和阶段2的区别。</p>
+<p>IPSec隧道模式与传输模式。</p>
+<p>ESP与AH的区别。</p>
+<p>高频考点/易混淆点：</p>
+<p>IKE阶段1建立控制通道（IKE SA），阶段2建立数据通道（IPSec SA）。</p>
+<p>隧道模式加密整个IP包（站点间），传输模式只加密payload（端到端）。</p>
+<p>ESP加密+认证，AH只认证不加密——实际部署ESP更常用。</p>
+<p>IPSec VPN适合站点到站点，SSL VPN适合远程用户。</p>
+<p>SSL VPN基于HTTPS/SSL，浏览器即可接入，无需专用客户端。</p>
+<p>实验配置坑点：</p>
+<p>两端IKE提议（加密、认证、DH组）不匹配导致阶段1失败。</p>
+<p>感兴趣流ACL配置错误导致隧道不触发。</p>
+<p>NAT穿越未开启导致IPSec在NAT后无法建立。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：2台USG6000V + 两台内网PC。</p>
+<p>拓扑：</p>
+<p>分支PC — 分支USG — Internet — 总部USG — 总部PC。</p>
+<p>正确现象：</p>
+<p>display ike sa显示阶段1和阶段2SA建立成功。</p>
+<p>分支PC可以ping通总部PC（经IPSec隧道加密）。</p>
+<p>在Internet链路上抓包看到ESP封装。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>VPN基础加解密（知识点81）</p>
+<p>防火墙基础（知识点79）</p>
+<p>进阶方向：</p>
+<p>VPN高可用（知识点83）</p>
+<p>安全故障排查（知识点90）</p><h3>本节自测 5 题</h3><ol class="qs"><li>IKE阶段1建立IKE SA，阶段2建立IPSec SA。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 阶段1控制通道，阶段2数据通道。</p></details></li><li>IPSec隧道模式加密整个IP包。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 隧道模式适合站点间，加密外层IP。</p></details></li><li>IKE阶段1的作用是？<span class="opt">A. 加密业务数据 / B. 协商并建立安全IKE SA / C. 转发用户数据 / D. 认证用户</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 阶段1建立控制通道。</p></details></li><li>IPSec ESP协议提供什么功能？<span class="opt">A. 只加密 / B. 只认证 / C. 加密+认证 / D. 压缩</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · ESP加密payload并认证完整性。</p></details></li><li>IPSec VPN的组成包括？<span class="opt">A. IKE协议 / B. ESP/AH协议 / C. 感兴趣流ACL / D. CA证书</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 都是IPSec组件。</p></details></li></ol><div class="nav"><a rel="prev" href="../60/">← 上一节</a><span class="mid">61 / 93</span><a rel="next" href="../62/">下一节 →</a></div><a class="next-big" rel="next" href="../62/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv6地址配置 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 20 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.5.2</div><h1>IPv6地址配置</h1><h3>原理讲解</h3>
+<p>是什么：IPv6地址配置指通过手工或自动方式让接口获得全球单播地址，核心机制包括ICMPv6邻居发现、无状态自动配置SLAAC和有状态DHCPv6。</p>
+<p>产生背景：IPv6地址128位，手工逐台配置不现实，需要即插即用的自动地址分配机制。</p>
+<p>ICMPv6与邻居发现NDP：ICMPv6在IPv6中不仅承载差错和控制报文，还通过NDP（Neighbor Discovery Protocol，RFC4861）整合了IPv4的ARP、ICMP路由器发现、ICMP重定向三大功能。NDP使用5种报文类型：</p>
+<p>RS Router Solicitation（类型133）：主机开机主动发送，请求路由器下发前缀。</p>
+<p>RA Router Advertisement（类型134）：路由器周期发送或回应RS，携带前缀、前缀长度、生命期、M标志、O标志。</p>
+<p>NS Neighbor Solicitation（类型135）：请求目标节点链路层地址，类似ARP请求。</p>
+<p>NA Neighbor Advertisement（类型136）：回应NS，携带链路层地址，类似ARP应答。</p>
+<p>Redirect（类型137）：通知主机更优下一跳。</p>
+<p>SLAAC无状态自动配置：主机收到RA后，从RA中取64位前缀，用EUI-64规则生成接口标识（将MAC中间插入FF:FE并翻转第7位），拼成完整地址。例如MAC 00e0:fc12:3456 → EUI-64为02e0:fcff:fe12:3456，前缀2001:DB8:1::/64则地址为2001:DB8:1::2e0:fcff:fe12:3456。无状态即服务器不维护地址分配状态表。</p>
+<p>DHCPv6有状态自动配置：RA中M标志=1表示主机必须通过DHCPv6获取地址；O标志=1表示除地址外的DNS等参数从DHCPv6获取。DHCPv6客户端通过组播地址FF02::1:2（所有DHCP中继/服务器）发送Solicit报文，服务器回Advertise，客户端发Request，服务器回Reply完成分配。DHCPv6报文使用UDP 546（客户端）和547（服务器）。</p>
+<p>关键术语：</p>
+<p>NDP邻居发现：用ICMPv6的RS/RA/NS/NA/Redirect实现地址解析、路由器发现、重复地址检测。</p>
+<p>EUI-64：把48位MAC扩展为64位接口标识的算法。</p>
+<p>SLAAC：路由器通过RA下发前缀，主机自行拼接地址，无状态。</p>
+<p>M标志/ O标志：RA中的控制位，M=有状态DHCPv6获取地址，O=有状态获取其他参数。</p>
+<p>DAD重复地址检测：主机使用地址前先发NS探测该地址是否已被占用。</p>
+<h3>配置要点</h3>
+<p>最小拓扑：R1作为IPv6网关下联一台PC（或用路由器模拟主机）。R1 G0/0/0地址2001:DB8:1::1/64。</p>
+<p>方式一：手工配置：</p>
+<p>方式二：SLAAC（路由器发RA）：</p>
+<p>方式三：DHCPv6服务器：</p>
+<p>验证命令：</p>
+<p>display ipv6 interface G0/0/0：确认地址和RA发送情况。</p>
+<p>display dhcpv6 pool：查看地址池已分配地址。</p>
+<p>display ipv6 neighbors：看DAD后的邻居表。</p>
+<p>在PC上 ipconfig 看是否自动获得2001:DB8:1::/64前缀地址。</p>
+<h3>常见考点</h3>
+<p>常考题型：NDP报文类型与作用匹配、M/O标志含义、EUI-64计算、SLAAC vs DHCPv6区别。</p>
+<p>高频考点：</p>
+<p>NS/NA对应IPv4的ARP请求/应答；RS/RA对应路由器发现。</p>
+<p>EUI-64要翻转MAC第7位（U/L位），并在OUI和设备ID之间插入FF:FE。</p>
+<p>M=1时主机用DHCPv6获取地址；O=1时主机用DHCPv6获取DNS等非地址参数。</p>
+<p>SLAAC无状态，DHCPv6有状态；两者可结合（RA给前缀，DHCPv6给DNS，即无状态DHCPv6）。</p>
+<p>DHCPv6端口：客户端546，服务器547；与DHCPv4（67/68）不同。</p>
+<p>易错题：</p>
+<p>误把NS当路由器发现报文——错，NS是邻居请求。</p>
+<p>误认为SLAAC需要DHCPv6服务器——错，SLAAC只需路由器发RA。</p>
+<p>遗忘华为设备默认可能ipv6 nd ra halt抑制RA导致SLAAC不生效。</p>
+<p>实验坑点：必须全局dhcp enable；RA抑制默认开启，必须undo ipv6 nd ra halt。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220一台作网关，下联PC机一台（eNSP中PC或路由器模拟）。</p>
+<p>拓扑：R1-G0/0/0直连PC。</p>
+<p>现象算对：</p>
+<p>PC配置为自动获取IPv6后，display ipv6 interface（PC或R1邻居表）能看到PC获得2001:DB8:1::/64前缀地址。</p>
+<p>R1 display ipv6 neighbors 有PC的链路本地和全球地址。</p>
+<p>PC ping ipv6 2001:DB8:1::1 通。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：IPv6基础知识、ICMPv6、以太网MAC帧。</p>
+<p>进阶方向：OSPFv3、BGP4+、IPv6过渡技术、DHCPv6中继、IPv6安全。</p><h3>本节自测 5 题</h3><ol class="qs"><li>NDP中NS和NA报文作用类似于IPv4的ARP请求和ARP应答。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · NS（邻居请求）请求目标链路层地址，NA（邻居通告）回应，功能等同于ARP。</p></details></li><li>SLAAC无状态自动配置需要DHCPv6服务器维护地址分配表。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · SLAAC由路由器发RA前缀，主机自行用EUI-64生成地址，服务器不维护状态；维护状态的是有状态DHCPv6。</p></details></li><li>路由器主动请求前缀时发送的NDP报文是？<span class="opt">A. NS / B. NA / C. RS / D. RA</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · RS（Router Solicitation，类型133）是主机发送请求路由器发RA；RA是路由器宣告。</p></details></li><li>MAC地址00e0:fc12:3456按EUI-64生成的接口标识是？<span class="opt">A. 02e0:fcff:fe12:3456 / B. 00e0:fcff:fe12:3456 / C. 02e0:fc12:3456:0000 / D. e0:fcff:fe12:3456</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 插入FF:FE得00e0:fcff:fe12:3456，再翻转第7位（00→02），结果02e0:fcff:fe12:3456。</p></details></li><li>以下属于NDP报文类型的有？<span class="opt">A. RS路由器请求 / B. RA路由器通告 / C. NS邻居请求 / D. NA邻居通告</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · NDP包括RS(133)/RA(134)/NS(135)/NA(136)/Redirect(137)五种ICMPv6报文。</p></details></li></ol><div class="nav"><a rel="prev" href="../19/">← 上一节</a><span class="mid">20 / 93</span><a rel="next" href="../21/">下一节 →</a></div><a class="next-big" rel="next" href="../21/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

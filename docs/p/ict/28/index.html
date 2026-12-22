@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPLS与LDP · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 28 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.8.1</div><h1>MPLS与LDP</h1><h3>原理讲解</h3>
+<p>是什么：MPLS（Multi-Protocol Label Switching多协议标签交换）是在IP报文和二层帧之间插入一个短定长标签（20bit），根据标签而非IP前缀做转发的技术；LDP（Label Distribution Protocol）是用来在相邻LSR之间分发标签绑定的协议。</p>
+<p>产生背景：传统IP转发靠最长前缀匹配，每跳都查路由表，速度慢且不能做流量工程。MPLS在报文头压入标签，中间设备只做标签交换，转发表小、查找快，并且支持显式路径、VPN等业务。</p>
+<p>基本概念：</p>
+<p>FEC转发等价类：一组被同样处理的报文（如到同一目的前缀）。</p>
+<p>LSR标签交换路由器：MPLS网络节点。</p>
+<p>Ingress入节点：给IP报文压入标签。</p>
+<p>Egress出节点：弹出标签交给IP路由。</p>
+<p>PHP倒数第二跳弹出：最后一跳前由倒数第二节点弹出标签，减轻Egress负担。</p>
+<p>标签栈：标签可多层压入，栈底标签带1标识。</p>
+<p>LDP工作过程：</p>
+<p>LSR之间先建立TCP连接（LDP发现用UDP hello到224.0.0.2:646）。</p>
+<p>为本地路由表中的FEC绑定本地标签（从标签空间分配）。</p>
+<p>把标签映射消息（Label Mapping）发给上游邻居。</p>
+<p>收到标签映射后形成标签转发表：入标签→出标签+出接口+下一跳。</p>
+<p>报文到Ingress压标签，中间交换标签，Egress/PHP弹标签。</p>
+<p>标签结构：20bit标签值+3bitEXP（QoS）+1bitS（栈底）+8bitTTL。</p>
+<p>关键术语：</p>
+<p>FEC：转发等价类，相同处理的一组报文。</p>
+<p>LDP：标签分发协议，在LSR间协商标签。</p>
+<p>Ingress/Egress：MPLS隧道入/出节点。</p>
+<p>PHP倒数第二跳弹出：减轻Egress压力。</p>
+<p>标签栈：多层标签嵌套，支持层次化VPN和TE。</p>
+<h3>配置要点</h3>
+<p>拓扑：R1-R2-R3，公网跑OSPF，R1和R3之间建LDP LSP。</p>
+<p>全局配置：</p>
+<p>验证命令：</p>
+<p>display mpls ldp session：看LDP会话状态Operational。</p>
+<p>display mpls lsp：看LSP建立情况。</p>
+<p>display mpls fib：看MPLS转发表。</p>
+<p>tracert -a 1.1.1.1 3.3.3.3：看标签逐跳交换。</p>
+<h3>常见考点</h3>
+<p>常考题型：标签结构字段、LDP会话建立过程、PHP行为、FEC概念。</p>
+<p>高频考点：</p>
+<p>标签20bit，EXP 3bit，S 1bit，TTL 8bit，共4字节。</p>
+<p>LDP发现用UDP Hello到组播224.0.0.2，会话用TCP 646。</p>
+<p>Ingress压标签，中间交换，Egress弹标签；PHP在倒数第二跳弹出。</p>
+<p>LSR-ID通常用Loopback0地址。</p>
+<p>S=1表示栈底，栈底通常是IP报文或最内层标签。</p>
+<p>易错题：</p>
+<p>误认为MPLS工作在三层——错，MPLS是2.5层，位于二层和三层之间。</p>
+<p>把LDP发现说成TCP——错，Hello是UDP。</p>
+<p>实验坑点：必须先mpls lsr-id全局使能；接口下必须同时mpls和mpls ldp；OSPF要发布Loopback。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220三台。</p>
+<p>拓扑：R1-R2-R3串行。</p>
+<p>现象算对：display mpls ldp session全是Operational；tracert看每跳标签交换；R3收到R1的报文时标签已被R2弹出（PHP）。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：IP路由、OSPF、帧结构。</p>
+<p>进阶方向：MPLS TE、BGP/MPLS VPN、VLL/VPLS、SR-MPLS。</p><h3>本节自测 5 题</h3><ol class="qs"><li>MPLS标签长度为20bit，整个标签栈底占4字节。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · MPLS标签4字节：20bit标签+3bit EXP+1bit S+8bit TTL。</p></details></li><li>MPLS工作在三层，根据IP地址转发。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · MPLS位于二层和三层之间（2.5层），根据标签转发，不是IP最长前缀匹配。</p></details></li><li>MPLS标签栈中S位的作用是？<span class="opt">A. QoS标记 / B. 标识是否为栈底 / C. TTL / D. 标签值</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · S=1表示栈底（最后一层标签），S=0表示下面还有标签。</p></details></li><li>MPLS中给IP报文压入标签的节点是？<span class="opt">A. Ingress / B. Egress / C. P节点 / D. 倒数第二节点</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · Ingress入节点是隧道起点，负责压标签；Egress弹标签。</p></details></li><li>MPLS标签结构包含哪些字段？<span class="opt">A. 20bit标签值 / B. 3bit EXP / C. 1bit S栈底 / D. 8bit TTL</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · MPLS标签4字节：标签+EXP+S+TTL。</p></details></li></ol><div class="nav"><a rel="prev" href="../27/">← 上一节</a><span class="mid">28 / 93</span><a rel="next" href="../29/">下一节 →</a></div><a class="next-big" rel="next" href="../29/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VRP系统与基本网络常识 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 1 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.1.1</div><h1>VRP系统与基本网络常识</h1><h3>原理讲解</h3>
+<p>是什么：VRP（Versatile Routing Platform，通用路由平台）是华为数据通信产品的通用操作系统，为路由器、交换机、防火墙等提供统一的命令行界面（CLI）和协议处理能力。它解决的问题是：对网络设备进行统一的配置、管理和转发控制。</p>
+<p>为什么：早期各厂商设备操作系统互不兼容，华为需要一个跨路由器/交换机的统一软件平台，降低开发和运维成本，同时集中实现路由、交换、安全等功能。</p>
+<p>怎么工作：VRP采用分层体系：</p>
+<table><thead><tr><th>层次</th><th>作用</th></tr></thead><tbody><tr><td>硬件驱动层</td><td>屏蔽不同硬件差异，对接芯片/单板</td></tr><tr><td>系统内核层</td><td>内存、任务、文件系统、定时器管理</td></tr><tr><td>协议路由层</td><td>实现OSPF、BGP、STP等协议</td></tr><tr><td>接口服务层</td><td>提供CLI、SNMP、NETCONF等管理接口</td></tr><tr><td>业务应用层</td><td>具体业务功能</td></tr></tbody></table>
+<p>用户通过Console口、Telnet、SSH登录CLI，命令视图分：用户视图（&lt;Huawei&gt;）→系统视图（[Huawei]）→接口/协议视图，按层级逐级进入。</p>
+<p>基本网络常识：OSI七层（物理、数据链路、网络、传输、会话、表示、应用）与TCP/IP四层（网络接口、网际、传输、应用）对应；路由器三层转发、交换机二层转发、防火墙安全隔离。</p>
+<p>关键术语：</p>
+<p>用户视图：登录后最先进入，提示符&lt;设备名&gt;，只能查看状态。</p>
+<p>系统视图：system-view进入，提示符[设备名]，可全局配置。</p>
+<p>接口/协议视图：[Huawei-GigabitEthernet0/0/1]等，用于具体业务配置。</p>
+<p>快捷键：Ctrl+Z返回用户视图，?帮助，Tab补全。</p>
+<p>配置文件：vrpcfg.zip为已保存配置，save命令保存后重启生效。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：一台AR2220路由器或S5700交换机，通过Console线连PC，eNSP终端登录。</p>
+<p>核心配置命令清单：</p>
+<table><thead><tr><th>步骤</th><th>命令</th><th>说明</th></tr></thead><tbody><tr><td>进入系统视图</td><td>system-view</td><td>从用户视图进入</td></tr><tr><td>改名</td><td>sysname R1</td><td>命名R1</td></tr><tr><td>进接口</td><td>interface GigabitEthernet0/0/1</td><td></td></tr><tr><td>配IP</td><td>ip address 192.168.1.1 24</td><td>配IP/掩码</td></tr><tr><td>保存</td><td>save</td><td>写入Flash</td></tr><tr><td>查运行配置</td><td>display current-configuration</td><td>内存配置</td></tr><tr><td>查接口摘要</td><td>display ip interface brief</td><td>接口IP和状态</td></tr><tr><td>查版本</td><td>display version</td><td>VRP版本</td></tr><tr><td>查已存配置</td><td>display saved-configuration</td><td>Flash配置</td></tr></tbody></table>
+<p>配置步骤：1.启动设备按Enter进&lt;Huawei&gt;；2.system-view；3.sysname改名；4.进接口配IP；5.save保存。</p>
+<p>验证命令：display ip interface brief看Physical/Protocol均Up；display current-configuration看配置；display version看版本。</p>
+<h3>常见考点</h3>
+<p>常考题型：视图层级、命令拼写、快捷键、配置保存机制。</p>
+<p>高频考点：</p>
+<p>坑点：配完忘记save重启丢失；在错误视图敲命令报错；掩码可用24或255.255.255.0。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220×1+PC×1。拓扑：PC用Console线连路由器，Ethernet口再连G0/0/1。</p>
+<p>操作：登录后改名、配接口IP、save。正确现象：display ip interface brief中G0/0/1双Up；PC同网段ping 192.168.1.1通；current-configuration可见配置。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：无。进阶：Telnet/SSH远程管理、FTP/TFTP升级VRP、文件系统管理（dir/delete）、配置备份恢复、堆叠管理。</p><h3>本节自测 5 题</h3><ol class="qs"><li>华为VRP中从用户视图进入系统视图使用configure terminal命令。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 华为用system-view；configure terminal是思科命令。</p></details></li><li>华为设备查看当前运行配置用display current-configuration。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · current-configuration显示内存运行配置；saved-configuration显示Flash已存配置。</p></details></li><li>华为VRP中从接口视图直接返回用户视图的快捷键是？<span class="opt">A. Ctrl+A / B. Ctrl+Z / C. Ctrl+C / D. Tab</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · Ctrl+Z返回用户视图（等价return）。Ctrl+A光标到行首；Ctrl+C中断；Tab补全。</p></details></li><li>哪个提示符表示系统视图？<span class="opt">A. &lt;Huawei&gt; / B. [Huawei] / C. [Huawei-GigabitEthernet0/0/1] / D. Huawei#</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 系统视图[Huawei]方括号；&lt;Huawei&gt;用户视图；接口视图带接口名；#是思科特权。</p></details></li><li>下列属于华为VRP合法视图的有？<span class="opt">A. 用户视图&lt;Huawei&gt; / B. 系统视图[Huawei] / C. 接口视图[Huawei-GigabitEthernet0/0/1] / D. 特权视图#</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · 华为有用户/系统/接口/协议视图；没有思科的特权视图#，华为用super提升权限。</p></details></li></ol><div class="nav"><a class="off" href="#">← 上一节</a><span class="mid">1 / 93</span><a rel="next" href="../2/">下一节 →</a></div><a class="next-big" rel="next" href="../2/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

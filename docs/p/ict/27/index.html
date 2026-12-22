@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segment Routing(SR-MPLS) · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 27 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.7.2</div><h1>Segment Routing(SR-MPLS)</h1><h3>原理讲解</h3>
+<p>是什么：SR-MPLS（Segment Routing MPLS数据平面）是分段路由在MPLS标签平面的实现，由源节点把路径标签栈写在报文头部，中间节点按标签转发，不需要每台设备维护复杂信令。</p>
+<p>产生背景：传统MPLS LDP需要全网标签分发会话，扩设备和业务时控制平面复杂；SR-MPLS把段信息交给源节点，中间节点只做本地标签映射，IGP直接发布标签，简化控制平面。</p>
+<p>核心概念：</p>
+<p>Segment段：标识一个指令，可以是到达一个节点（Node Segment）或到达一条邻接（Adjacency Segment）。</p>
+<p>Segment ID SID：在MPLS中就是一个标签。</p>
+<p>Node Segment：IGP前缀段，全局唯一标签，标识到某节点Lo0的最短路径。</p>
+<p>Adjacency Segment：本地意义标签，标识从某个具体接口发出。</p>
+<p>工作机制：</p>
+<p>各路由器在IGP（OSPF/IS-IS）中直接为自己Loopback0分配一个Node Segment标签，并泛洪。</p>
+<p>每台路由器知道到达其他节点的Node Segment标签。</p>
+<p>源节点Ingress根据策略压入标签栈（可能多标签）。</p>
+<p>中间节点按顶层标签做MPLS标签交换。</p>
+<p>倒数第二节点出标签（PHP倒数第二跳弹出），最后节点收到普通IP报文。</p>
+<p>与LDP对比：SR-MPLS不需要每台设备之间建LDP会话，IGP同时发布拓扑和标签，协议状态少，适合SDN集中控制。</p>
+<p>关键术语：</p>
+<p>SR-MPLS：用MPLS标签作为段标识的分段路由。</p>
+<p>Node Segment：节点段，IGP前缀标签。</p>
+<p>Adjacency Segment：邻接段，本地标签。</p>
+<p>Ingress源节点：压入标签栈的头端。</p>
+<p>PHP倒数第二跳弹出：最后一跳前弹出标签减轻尾节点负担。</p>
+<h3>配置要点</h3>
+<p>拓扑：四台路由器环形R1-R2-R3-R4，公网跑IS-IS或OSPF并使能SR-MPLS。</p>
+<p>全局配置：</p>
+<p>验证命令：</p>
+<p>display segment-routing routing-label-block：看全局标签块。</p>
+<p>display mpls lsp：看LSP建立情况。</p>
+<p>display isis segment-routing prefix-sid：看各节点Prefix-SID。</p>
+<p>tracert -a 1.1.1.1 4.4.4.4：看路径标签。</p>
+<h3>常见考点</h3>
+<p>常考题型：SR-MPLS与LDP区别、Node/Adj SID、PHP行为、IGP发布标签。</p>
+<p>高频考点：</p>
+<p>SR-MPLS标签由IGP（OSPF/IS-IS）发布，不需要LDP。</p>
+<p>Node Segment是全局意义标签，Adjacency Segment是本地意义。</p>
+<p>源节点压栈，中间节点换标签，倒数第二跳弹出。</p>
+<p>SR-MPLS适合SDN集中控制，状态比LDP简单。</p>
+<p>易错题：</p>
+<p>误认为SR-MPLS还要LDP——错，IGP直接带标签。</p>
+<p>把Adjacency SID当作全局——错，仅本地有意义。</p>
+<p>实验坑点：IS-IS要先cost-style wide才能发SR SID；所有路由器global-block范围要一致。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220四台。</p>
+<p>拓扑：R1-R2-R3-R4环。</p>
+<p>现象算对：display mpls lsp有到4.4.4.4的LSP；tracert看到标签栈；display isis segment-routing prefix-sid-index有各节点SID。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：MPLS、LDP、IS-IS/OSPF。</p>
+<p>进阶方向：SR-MPLS TE Policy、与BF快速重路由、与EVPN结合。</p><h3>本节自测 5 题</h3><ol class="qs"><li>SR-MPLS中标签由IGP（OSPF/IS-IS）发布，不需要LDP协议。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · SR-MPLS把标签信息直接塞IGP拓扑中泛洪，省去LDP会话。</p></details></li><li>Node Segment是本地意义标签，只在本设备有意义。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · Node Segment是全局意义标签，对应到某节点Loopback的最短路径；Adjacency Segment才是本地意义。</p></details></li><li>SR-MPLS中标识一条具体出接口链路的段是？<span class="opt">A. Node Segment / B. Adjacency Segment / C. Prefix Segment / D. Color Segment</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · Adjacency Segment（Adj-SID）绑定具体邻接链路，强制从指定接口发出。</p></details></li><li>SR-MPLS相比传统LDP主要优势是？<span class="opt">A. 不需要IGP / B. 不需要每台设备间建LDP会话，控制平面简化 / C. 不支持标签 / D. 只能在企业网用</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · SR-MPLS由IGP携带标签，省去全网LDP邻居会话，状态少。</p></details></li><li>SR-MPLS常见段类型有？<span class="opt">A. Node/Prefix Segment / B. Adjacency Segment / C. Anycast Segment / D. Broadcast Segment</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · SR-MPLS有Node/Adjacency/Anycast等段类型，没有Broadcast段。</p></details></li></ol><div class="nav"><a rel="prev" href="../26/">← 上一节</a><span class="mid">27 / 93</span><a rel="next" href="../28/">下一节 →</a></div><a class="next-big" rel="next" href="../28/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

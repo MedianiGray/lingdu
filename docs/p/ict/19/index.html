@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv6基础知识 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 19 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.5.1</div><h1>IPv6基础知识</h1><h3>原理讲解</h3>
+<p>是什么：IPv6（Internet Protocol Version 6）是互联网工程任务组IETF设计的用于替代IPv4的下一代IP协议，地址长度128位，解决IPv4地址枯竭问题。</p>
+<p>产生背景：IPv4地址仅32位约43亿个，随着互联网和物联网爆发式增长，地址早已分配殆尽；NAT虽缓解但破坏端到端通信，且IPv4报头设计臃肿、选项字段不灵活、不支持安全与流标签。1998年RFC2460正式定义IPv6。</p>
+<p>地址格式：IPv6地址128位，写作8组4位十六进制数，组间用冒号分隔，如2001:0DB8:0000:0000:0000:0000:0000:0001。两条压缩规则：①每组前导零可省略，0DB8可写DB8；②连续一组或多组全零可用双冒号::压缩，一个地址中::只能出现一次。上例压缩为2001:DB8::1。</p>
+<p>地址类型：</p>
+<p>单播Unicast：标识一个接口，报文送达该接口。链路本地地址以FE80::/10开头，仅本链路有效，自动生成。全球单播地址以2000::/3开头（公网可路由）。</p>
+<p>组播Multicast：以FF00::/8开头，对应一组接口，报文送达该组所有成员。</p>
+<p>任播Anycast：一组接口共享同一地址，报文送达路由最近的一个。</p>
+<p>注意：IPv6没有广播地址，用组播替代。</p>
+<p>报文结构：IPv6基本报头固定40字节，版本(4bit)+流量类别(8bit)+流标签(20bit)+载荷长度(16bit)+下一首部(8bit)+跳数限制(8bit)+源地址(128bit)+目的地址(128bit)。下一首部字段代替IPv4的协议字段，用于指明紧跟的扩展首部或上层协议（TCP=6、UDP=17、ICMPv6=58）。可选扩展首部逐跳选项、路由、分片、认证、封装安全载荷等链式出现。</p>
+<p>关键术语：</p>
+<p>链路本地地址：FE80::/10，接口自动根据MAC生成，仅本地链路有效，常用于邻居发现和自动配置。</p>
+<p>全球单播地址：2000::/3，相当于IPv4公网地址，可在全球IPv6网络路由。</p>
+<p>流标签：20bit字段，标记同一流的报文，便于中间设备做QoS和快速转发。</p>
+<p>跳数限制：类似IPv4 TTL，每经过一台路由器减1，减到0丢弃，防环路。</p>
+<p>扩展首部：IPv6把可选项从基本报头移出，按需链式扩展，提升转发效率。</p>
+<h3>配置要点</h3>
+<p>最小拓扑：两台路由器直连：R1 GigabitEthernet0/0/0 ↔ R2 GigabitEthernet0/0/0，网段2001:DB8:12::/64。</p>
+<p>核心命令：</p>
+<p>配置步骤：</p>
+<p>系统视图下执行 ipv6 全局使能IPv6报文转发。</p>
+<p>进入连接对端的接口，先ipv6 enable在接口上使能IPv6。</p>
+<p>用 ipv6 address &lt;地址&gt;&lt;前缀长度&gt; 配置全球单播地址；也可加link-local参数指定链路本地地址。</p>
+<p>两端互配同网段地址后可ping通。</p>
+<p>验证命令：</p>
+<p>display ipv6 interface brief：查看接口物理/协议状态和IPv6概要。</p>
+<p>display ipv6 interface GigabitEthernet 0/0/0：查看接口全球地址、链路本地地址、是否使能IPv6。</p>
+<p>display ipv6 neighbors：查看IPv6邻居表（类似IPv4 ARP表）。</p>
+<p>ping ipv6 2001:DB8:12::2：测试连通性。</p>
+<h3>常见考点</h3>
+<p>常考题型：选择/判断：IPv6地址压缩规则、地址类型区分、报头长度、与IPv4对比。</p>
+<p>高频考点：</p>
+<p>IPv6地址长度128位，IPv4是32位；IPv6报头固定40字节，IPv4报头20字节（不含选项）。</p>
+<p>一个IPv6地址中::只能出现一次，否则无法唯一还原。例如2001::1::2是非法的。</p>
+<p>IPv6没有广播，用组播替代；链路本地地址FE80::/10自动生成，不需要手动配。</p>
+<p>组播地址以FF开头；环回地址是::1（相当于127.0.0.1）；未指定地址是::（相当于0.0.0.0）。</p>
+<p>下一首部字段指明上层协议或扩展首部类型。</p>
+<p>易错题：</p>
+<p>误认IPv6地址有广播地址——错，IPv6取消广播。</p>
+<p>误认为IPv6地址可以多次用::压缩——错，只能一次。</p>
+<p>误把链路本地地址当作公网可路由地址——错，仅本链路有效。</p>
+<p>实验坑点：华为VRP必须先全局ipv6再接口ipv6 enable，否则接口配不了地址；忘记ipv6 enable直接配地址会报错。</p>
+<h3>实验建议</h3>
+<p>设备：eNSP中用AR2220路由器两台。</p>
+<p>拓扑：R1-G0/0/0直连R2-G0/0/0。</p>
+<p>现象算对：</p>
+<p>display ipv6 interface brief 两端接口Up。</p>
+<p>R1 ping ipv6 2001:DB8:12::2 通。</p>
+<p>display ipv6 neighbors 能看到对方链路本地地址。</p>
+<p>在R2上 display ipv6 interface G0/0/0 能看到自动生成的FE80开头链路本地地址。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：IPv4基础、TCP/IP模型、以太网帧结构。</p>
+<p>进阶方向：IPv6地址自动配置（DHCPv6/SLAAC）、OSPFv3、BGP4+、IPv6过渡技术、SRv6。</p><h3>本节自测 5 题</h3><ol class="qs"><li>IPv6地址长度为128位，基本报头长度固定为40字节。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · IPv6地址128位，基本报头固定40字节，相比IPv4的20字节（不含选项）更精简，扩展首部按需链式出现。</p></details></li><li>IPv6中保留了广播地址，用于主机发现。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · IPv6取消了广播，所有原来IPv4广播功能都用组播（如FF02::1链路所有节点）实现，避免广播风暴。</p></details></li><li>以下哪个是IPv6环回地址？<span class="opt">A. 127.0.0.1 / B. ::1 / C. :: / D. FE80::1</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · IPv6环回地址是::1，相当于IPv4的127.0.0.1；::是未指定地址；FE80::1是链路本地地址。</p></details></li><li>IPv6组播地址以哪个前缀开头？<span class="opt">A. 2000::/3 / B. FE80::/10 / C. FF00::/8 / D. FC00::/7</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · FF00::/8是IPv6组播地址；2000::/3是全球单播；FE80::/10是链路本地；FC00::/7是唯一本地地址（私网）。</p></details></li><li>以下属于IPv6地址类型的有？<span class="opt">A. 单播 / B. 组播 / C. 任播 / D. 广播</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · IPv6有单播、组播、任播三种类型，没有广播；广播功能由组播代替。</p></details></li></ol><div class="nav"><a rel="prev" href="../18/">← 上一节</a><span class="mid">19 / 93</span><a rel="next" href="../20/">下一节 →</a></div><a class="next-big" rel="next" href="../20/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

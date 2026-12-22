@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRE/L2TP/IPSec · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 30 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.9.2</div><h1>GRE/L2TP/IPSec</h1><h3>原理讲解</h3>
+<p>是什么：GRE（Generic Routing Encapsulation通用路由封装）把任意三层协议报文封装到IP报文中；L2TP（Layer 2 Tunneling Protocol二层隧道协议）通过IP/ATM/帧中继PPP帧建立二层隧道；IPSec（IP Security）在IP层提供加密、认证、完整性保护。</p>
+<p>产生背景：企业分支之间跨公网需要互联：GRE简单封装但不加密；L2TP适合远程拨号用户二层接入；IPSec提供安全加密。实际常用GRE over IPSec组合：GRE跑路由协议，IPSec加密。</p>
+<p>GRE原理：在原IP报文外再加新IP头，协议号47，中间网络只看新IP头。简单无加密，支持组播和动态路由。</p>
+<p>L2TP原理：</p>
+<p>LAC L2TP访问集中器：运营商端接入设备。</p>
+<p>LNS L2TP网络服务器：企业端VPN网关。</p>
+<p>用户拨号到LAC，LAC把PPP帧通过L2TP隧道发到LNS，LNS终结PPP并分配企业内网地址。</p>
+<p>L2TP控制隧道用UDP 1701。</p>
+<p>IPSec原理：</p>
+<p>两个模式：传输模式（保留原IP头，端到端主机）、隧道模式（再加新IP头，站点间VPN）。</p>
+<p>两个协议：AH（认证头，协议号51，只认证不加密）、ESP（封装安全载荷，协议号50，加密+认证）。</p>
+<p>IKE互联网密钥交换：UDP 500，自动协商密钥和SA。第一阶段主模式/野蛮模式建IKE SA，第二阶段快速模式建IPSec SA。</p>
+<p>关键术语：</p>
+<p>GRE：协议号47，无加密隧道。</p>
+<p>L2TP：UDP 1701，二层远程拨号隧道。</p>
+<p>ESP：IPSec加密协议，协议号50。</p>
+<p>IKE：UDP 500，自动密钥协商。</p>
+<p>SA安全联盟：两个对等体间的安全约定（方向、算法、密钥）。</p>
+<h3>配置要点</h3>
+<p>GRE配置：</p>
+<p>IPSec策略（隧道模式，保护GRE）：</p>
+<p>验证命令：</p>
+<p>display ike sa：看IKE SA建立。</p>
+<p>display ipsec sa：看IPSec SA。</p>
+<p>interface Tunnel状态Up。</p>
+<h3>常见考点</h3>
+<p>常考题型：GRE协议号、ESP/AH协议号、IKE端口、传输模式vs隧道模式。</p>
+<p>高频考点：</p>
+<p>GRE协议号47，ESP协议号50，AH协议号51。</p>
+<p>IKE用UDP 500（NAT-T时4500）。</p>
+<p>IPSec隧道模式加新IP头，用于站点间；传输模式保留原头，用于端到端。</p>
+<p>ESP加密+认证，AH只认证不加密。</p>
+<p>L2TP用UDP 1701，常与IPSec配合L2TP over IPSec。</p>
+<p>易错题：</p>
+<p>把GRE协议号记成47——正确；但ESP是50不是51。</p>
+<p>误认为IPSec能跑动态路由组播——GRE over IPSec才能跑动态路由和组播。</p>
+<p>实验坑点：IPSec ACL要镜像；两端IKE proposal参数必须一致；感兴趣流不能包含IPSec报文本身否则循环。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220两台跨公网。</p>
+<p>拓扑：R1公网口202.100.1.1，R2公网口202.100.2.2，中间走模拟Internet。</p>
+<p>现象算对：display ike sa有SA；display ipsec sa有双向SPI；隧道接口Up；内网经隧道通。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：IPsec基础、隧道、NAT穿越。</p>
+<p>进阶方向：DMVPN、SSL VPN、SA自动化、国密算法。</p><h3>本节自测 5 题</h3><ol class="qs"><li>GRE封装报文的IP协议号是47。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · GRE IP协议号47；ESP是50，AH是51。</p></details></li><li>IPSec传输模式在原IP报文外再加一个新IP头。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 传输模式保留原IP头；隧道模式才加新IP头。</p></details></li><li>IPSec隧道模式主要用于？<span class="opt">A. 端到端主机加密 / B. 站点间VPN网关之间 / C. 二层拨号 / D. 组播</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 隧道模式加新IP头，保护子网间流量，用于站点间VPN。</p></details></li><li>以下哪个协议只认证不加密？<span class="opt">A. ESP / B. AH / C. GRE / D. L2TP</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · AH提供数据源认证和完整性，但不加密；ESP加密+认证。</p></details></li><li>以下关于IPSec协议号说法正确的有？<span class="opt">A. ESP 50 / B. AH 51 / C. GRE 47 / D. IKE 50</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · IKE是UDP 500不是IP协议号50。</p></details></li></ol><div class="nav"><a rel="prev" href="../29/">← 上一节</a><span class="mid">30 / 93</span><a rel="next" href="../31/">下一节 →</a></div><a class="next-big" rel="next" href="../31/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

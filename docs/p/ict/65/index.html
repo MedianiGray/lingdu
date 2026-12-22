@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云数据中心网络安全 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>安全 · 65 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 三.5.1</div><h1>云数据中心网络安全</h1><h3>原理讲解</h3>
+<p>是什么：云数据中心网络安全指在云数据中心（多租户、大二层、VXLAN）环境下，保障租户间隔离、东西向流量安全、微隔离、入侵防御等，解决"云数据中心多租户和内部流量如何安全"的问题。</p>
+<p>为什么：传统防火墙部署在网络边界（南北向），云数据中心大量流量在内部（东西向，VM间通信）。需要分布式防火墙、微隔离、租户隔离等新技术。</p>
+<p>怎么工作：</p>
+<p>租户隔离：不同租户的VM通过VXLAN VNI和VLAN隔离，互访需安全策略。</p>
+<p>分布式防火墙：在每个虚拟交换机/主机上内嵌防火墙vSwitch，对VM间流量做访问控制。</p>
+<p>微隔离（Micro-segmentation）：按业务角色划分安全域（如Web区、App区、DB区），控制东西向流量。</p>
+<p>入侵防御：在云内部署IPS服务，检测VM间恶意流量。</p>
+<p>华为方案：CloudFabric安全联动，防火墙虚拟化（vFW）。</p>
+<p>关键术语：</p>
+<p>南北向流量：数据中心与外部的流量。</p>
+<p>东西向流量：数据中心内部VM间的流量。</p>
+<p>微隔离：细粒度的内部安全域划分。</p>
+<p>vFW：虚拟防火墙，运行在虚拟机中。</p>
+<p>VXLAN：大二层隧道，实现租户隔离。</p>
+<h3>配置要点</h3>
+<p>云数据中心安全部署：</p>
+<p>南北向：物理防火墙（USG）或云防火墙服务。</p>
+<p>东西向：分布式vFW + 微隔离策略。</p>
+<p>租户隔离：VXLAN VNI + 安全组。</p>
+<p>华为CloudFabric安全组件：</p>
+<p>vFW（虚拟防火墙）：部署在每个主机上。</p>
+<p>安全策略：基于租户、业务、VLAN控制。</p>
+<p>云管理平台：统一配置安全策略。</p>
+<p>验证：</p>
+<p>安全组策略生效，租户间VM不能互访。</p>
+<p>东西向流量经过vFW检测。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>南北向与东西向流量的区别。</p>
+<p>微隔离的概念。</p>
+<p>高频考点/易混淆点：</p>
+<p>传统防火墙管南北向，云数据中心还需要管东西向。</p>
+<p>微隔离按业务角色划分，不是按物理网络。</p>
+<p>vFW是虚拟防火墙，部署在主机内。</p>
+<p>租户隔离通过VXLAN和VLAN实现。</p>
+<p>云数据中心安全策略由云管理平台统一编排。</p>
+<p>实验配置坑点：</p>
+<p>只在边界部署防火墙，忽略东西向流量。</p>
+<p>安全组配置过宽导致租户间可互访。</p>
+<h3>实验建议</h3>
+<p>CloudFabric模拟环境：</p>
+<p>vSwitch + vFW + 多租户VM。</p>
+<p>正确现象：</p>
+<p>租户A的VM不能访问租户B的VM。</p>
+<p>同租户内Web区不能直接访问DB区（微隔离）。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>VXLAN/EVPN（数通DCN）</p>
+<p>防火墙基础（知识点79）</p>
+<p>进阶方向：</p>
+<p>公有云安全（知识点87）</p>
+<p>数据中心安全方案（知识点92）</p><h3>本节自测 5 题</h3><ol class="qs"><li>云数据中心流量主要是东西向流量。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · VM间大量内部通信。</p></details></li><li>微隔离按业务角色划分安全域。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 细粒度内部隔离。</p></details></li><li>东西向流量指什么？<span class="opt">A. 数据中心与外部 / B. 数据中心内部VM间 / C. Internet出口 / D. 管理流量</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · VM间流量。</p></details></li><li>微隔离的主要目的是？<span class="opt">A. 加密流量 / B. 控制内部VM间访问 / C. 加速路由 / D. 隔离租户</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 细粒度访问控制。</p></details></li><li>云数据中心安全包括？<span class="opt">A. 租户隔离 / B. 东西向防护 / C. 微隔离 / D. 边界防火墙</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都需要。</p></details></li></ol><div class="nav"><a rel="prev" href="../64/">← 上一节</a><span class="mid">65 / 93</span><a rel="next" href="../66/">下一节 →</a></div><a class="next-big" rel="next" href="../66/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

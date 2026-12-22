@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VRRP/BFD可靠性 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 17 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.4.1</div><h1>VRRP/BFD可靠性</h1><h3>原理讲解</h3>
+<p>是什么：VRRP（虚拟路由器冗余协议，RFC 5798）把多台路由器虚拟成一台虚拟网关，一台故障另一台接管；BFD（Bidirectional Forwarding Detection）快速检测链路/邻居故障，毫秒级通知上层协议。解决网关单点故障和故障检测慢问题。</p>
+<p>为什么：内网主机默认网关若单台路由器，故障则整网断网；VRRP提供虚拟IP网关，多台路由器互备。其他协议（OSPF/BGP）检测故障需秒级，BFD毫秒级检测加速收敛。</p>
+<p>怎么工作：</p>
+<table><thead><tr><th>概念</th><th>说明</th></tr></thead><tbody><tr><td>虚拟IP</td><td>多个VRRP路由器共享一个网关IP，主机配它作网关</td></tr><tr><td>Master</td><td>实际转发虚拟IP流量的路由器</td></tr><tr><td>Backup</td><td>备用路由器，监听Master</td></tr><tr><td>优先级</td><td>默认100，大者优先当Master</td></tr><tr><td>通告时间</td><td>Master每1秒发VRRP Advertisement(组播224.0.0.18)</td></tr></tbody></table>
+<p>VRRP工作过程：</p>
+<p>选举优先级高者为Master。</p>
+<p>Master周期性发通告，Backup监听。</p>
+<p>Master故障，Backup超时（3倍通告时间=3s）未收到通告则升Master，接管虚拟IP和MAC（0000-5e00-01XX）。</p>
+<p>BFD：在两台路由器间建立BFD会话，毫秒级（如100ms）双向检测连通性，故障时快速通知VRRP/OSPF/BEP等联动切换。</p>
+<table><thead><tr><th>VRRP状态</th><th>含义</th></tr></thead><tbody><tr><td>Initialize</td><td>初始化</td></tr><tr><td>Master</td><td>主用，转发</td></tr><tr><td>Backup</td><td>备用</td></tr></tbody></table>
+<p>关键术语：</p>
+<p>虚拟IP/虚拟MAC：VRRP共享网关，MAC固定00-00-5E-00-01-XX。</p>
+<p>VRRP优先级：默认100，越大越优先，255为IP拥有者。</p>
+<p>Master/Backup：主备角色。</p>
+<p>BFD：双向快速故障检测，毫秒级。</p>
+<p>VRRP抢占：高优先级恢复后抢回Master。</p>
+<h3>配置要点</h3>
+<p>拓扑：R1和R2做VRRP备份组1，虚拟IP 192.168.1.254，R1优先级120作主，R2默认100作备。</p>
+<p>核心命令：</p>
+<table><thead><tr><th>功能</th><th>命令</th></tr></thead><tbody><tr><td>接口配VRRP</td><td>int Vlanif 10</td></tr><tr><td>虚拟IP</td><td>vrrp vrid 1 virtual-ip 192.168.1.254</td></tr><tr><td>优先级</td><td>vrrp vrid 1 priority 120</td></tr><tr><td>抢占</td><td>vrrp vrid 1 preempt-mode timer delay 20</td></tr><tr><td>监听上行</td><td>vrrp vrid 1 track interface G0/0/2</td></tr><tr><td>BFD</td><td>bfds enable; bfds session 1 peer-ip 10.0.12.2 source-ip 10.0.12.1</td></tr><tr><td>查VRRP</td><td>display vrrp</td></tr></tbody></table>
+<p>步骤：1.两交换机VLANIF10配实IP；2.同一VRRP组配相同虚拟IP；3.R1配高优先级120；4.查看Master/Backup。</p>
+<p>验证：display vrrp看R1为Master、R2为Backup；PC网关配.254；断开R1，R2自动升Master，业务不中断。</p>
+<h3>常见考点</h3>
+<p>常考：VRRP虚拟IP/组号、优先级选举、Master/Backup切换、BFD作用、VRRP组播地址。</p>
+<p>高频考点：</p>
+<p>坑点：两交换机VRRP组号不一致；虚拟IP不配成任何接口实IP（可以）；优先级改了没开抢占导致不切回；BFD会话两端参数不一致。</p>
+<h3>实验建议</h3>
+<p>设备：S5700×2，PC×1。拓扑：SW1/SW2做VRRP，PC网关.254。</p>
+<p>操作：SW1 priority 120，SW2默认。正确现象：display vrrp SW1 Master、SW2 Backup；PC ping网关通；关SW1接口，SW2约3s内升Master，PC长ping短暂丢包后恢复。</p>
+<h3>关联延伸</h3>
+<p>前置：VLANIF网关、静态路由。进阶：VRRP与interface track联动、VRRP与BFD联动亚秒切换、VRRP多主负载分担（MVRP）、BFD与OSPF/BGP联动、双归接入设计。</p><h3>本节自测 5 题</h3><ol class="qs"><li>VRRP把多台路由器虚拟成一台网关，主机配虚拟IP作默认网关。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · VRRP共享虚拟IP/MAC，主机网关配虚拟IP，Master故障Backup自动接管。</p></details></li><li>VRRP优先级越大越优先成为Master，默认优先级为100。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 优先级越大越优，默认100；虚拟IP拥有者优先级255。</p></details></li><li>在VLANIF10上配置VRRP组1虚拟IP 192.168.1.254命令？<span class="opt">A. vrrp vrid 1 virtual-ip 192.168.1.254 / B. standby 1 ip 192.168.1.254 / C. vrrp 1 ip 192.168.1.254 / D. vrrp virtual-ip 192.168.1.254</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为接口下vrrp vrid 1 virtual-ip 192.168.1.254；B是HSRP思科。</p></details></li><li>VRRP组播地址是？<span class="opt">A. 224.0.0.5 / B. 224.0.0.6 / C. 224.0.0.18 / D. 224.0.0.1</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · VRRP通告发往224.0.0.18；OSPF用224.0.0.5/6，组播是224.0.0.1。</p></details></li><li>VRRP状态包括？<span class="opt">A. Initialize / B. Master / C. Backup / D. Listening</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · VRRP三状态Initialize/Master/Backup；Listening是STP端口状态。</p></details></li></ol><div class="nav"><a rel="prev" href="../16/">← 上一节</a><span class="mid">17 / 93</span><a rel="next" href="../18/">下一节 →</a></div><a class="next-big" rel="next" href="../18/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

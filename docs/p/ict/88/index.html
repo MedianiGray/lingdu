@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLAN网络优化 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 88 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.4.4</div><h1>WLAN网络优化</h1><h3>原理讲解</h3>
+<p>是什么：WLAN网络优化指WLAN网络部署运行后，针对实际运行中出现的弱覆盖、同频干扰、容量不均、漫游中断等问题，通过调整AP点位、信道、功率、SSID、认证策略等手段提升网络质量，解决"已部署WLAN如何持续优化"的问题。</p>
+<p>为什么：WLAN网络受环境变化（新增墙体、新增AP、用户密度变化）影响，初始部署的最优配置可能逐渐劣化。持续优化确保网络始终处于最佳状态。</p>
+<p>怎么工作：</p>
+<p>弱覆盖优化：通过CloudCampus APP实测发现弱覆盖区域，调整AP功率或新增AP点位。</p>
+<p>同频干扰优化：调整信道规划（2.4GHz确保1/6/11不重叠，5GHz优化DFS信道），降低AP功率减少重叠。</p>
+<p>容量优化：高负载AP区域新增AP，启用负载均衡和频谱导航。</p>
+<p>漫游优化：调整AP重叠区域，优化智能漫游RSSI阈值。</p>
+<p>安全优化：根据用户反馈调整认证方式（如访客网络从802.1X改为Portal）。</p>
+<p>关键术语：</p>
+<p>弱覆盖：信号强度低于-75dBm的区域。</p>
+<p>同频干扰：相邻AP使用相同信道导致的空口冲突。</p>
+<p>优化闭环：监控→分析→调整→验证的持续循环。</p>
+<p>DFS：Dynamic Frequency Selection，5GHz雷达信道动态选择。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑（优化阶段）：</p>
+<p>已部署WLAN网络，使用CloudCampus APP和AC工具发现问题并调整。</p>
+<p>核心优化命令：</p>
+<p>调整AP功率：</p>
+<p>wlan</p>
+<p>radio-2g-profile name radio2</p>
+<p>tx-power 100  (百分比)</p>
+<p>wlan</p>
+<p>radio-2g-profile name radio2</p>
+<p>channel 2.4GHz gnut 6</p>
+<p>vap-profile name wlan-vap</p>
+<p>sta-load-balance enable</p>
+<p>rrm-profile name rrm1</p>
+<p>smart-roam rssi-threshold -65</p>
+<p>验证命令：</p>
+<p>display radio all：检查信道和功率。</p>
+<p>display station all：检查带机量分布。</p>
+<p>CloudCampus APP：实测信号覆盖。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>弱覆盖和干扰的常见原因。</p>
+<p>优化手段与问题对应关系。</p>
+<p>高频考点/易混淆点：</p>
+<p>弱覆盖解决：增大功率、调整天线方向、新增AP。</p>
+<p>同频干扰解决：调整信道、降低功率。</p>
+<p>容量不足解决：新增AP、负载均衡、频谱导航。</p>
+<p>漫游差解决：调整重叠区域、优化RSSI阈值。</p>
+<p>优化是持续循环，不是一次性完成。</p>
+<p>实验配置坑点：</p>
+<p>增大功率导致同频干扰加重。</p>
+<p>调整信道未考虑DFS雷达检测导致信道回收。</p>
+<h3>实验建议</h3>
+<p>eNSP/实际环境：</p>
+<p>在已部署WLAN中，用CloudCampus APP发现弱覆盖区域，调整AP功率验证效果。</p>
+<p>正确现象：</p>
+<p>弱覆盖区域信号提升到≥-65dBm。</p>
+<p>同频干扰降低，空口利用率下降。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN规划基础（知识点68）</p>
+<p>射频资源管理（知识点64）</p>
+<p>进阶方向：</p>
+<p>智能运维（知识点75）</p>
+<p>故障排查（知识点76）</p><h3>本节自测 5 题</h3><ol class="qs"><li>弱覆盖指信号强度低于-75dBm的区域。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · &lt;-75dBm为弱覆盖，需优化。</p></details></li><li>增大AP功率总是能改善网络质量。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 功率过大导致同频干扰加重，需平衡覆盖与干扰。</p></details></li><li>弱覆盖区域的解决方法不包括？<span class="opt">A. 增大AP功率 / B. 调整天线方向 / C. 新增AP / D. 降低AP功率</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 D</b> · 降低功率会使覆盖更弱。</p></details></li><li>同频干扰的解决方法是？<span class="opt">A. 增大功率 / B. 调整信道 / C. 更换AP / D. 增加SSID</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 使用不同信道避免同频冲突。</p></details></li><li>WLAN优化常见问题包括？<span class="opt">A. 弱覆盖 / B. 同频干扰 / C. 容量不均 / D. 漫游中断</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是优化常见问题。</p></details></li></ol><div class="nav"><a rel="prev" href="../87/">← 上一节</a><span class="mid">88 / 93</span><a rel="next" href="../89/">下一节 →</a></div><a class="next-big" rel="next" href="../89/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

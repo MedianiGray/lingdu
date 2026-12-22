@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACL访问控制列表 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 14 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.3.6</div><h1>ACL访问控制列表</h1><h3>原理讲解</h3>
+<p>是什么：ACL（Access Control List，访问控制列表）是一套按规则匹配数据包的过滤器，可用于流分类、路由过滤、防火墙策略。解决哪些流量被允许/拒绝、哪些路由被接收/发布的问题。</p>
+<p>为什么：网络需要精细化控制：哪些主机能访问服务器、哪些路由要过滤，不能所有流量一律放行。ACL提供基于源目IP、端口、协议的匹配规则。</p>
+<p>怎么工作：</p>
+<table><thead><tr><th>类型</th><th>编号范围</th><th>匹配内容</th></tr></thead><tbody><tr><td>基本ACL</td><td>2000-2999</td><td>仅源IP</td></tr><tr><td>高级ACL</td><td>3000-3999</td><td>源目IP、端口、协议</td></tr><tr><td>二层ACL</td><td>4000-4999</td><td>源目MAC、以太网类型</td></tr><tr><td>用户自定义ACL</td><td>5000-5999</td><td>自定义偏移</td></tr></tbody></table>
+<p>规则匹配顺序：按rule-id从小到大依次匹配，一旦命中某条规则就执行动作（permit/deny），不再继续。ACL末尾隐含deny any。</p>
+<p>基本ACL因只匹配源IP，需尽量靠近目的（避免误拦）；高级ACL能精确匹配，可靠近源。</p>
+<p>ACL本身只是匹配规则，要在接口/业务下应用（packet-filter过滤报文、route-policy过滤路由、nat outbound触发转换）。</p>
+<p>反掩码：0表示匹配该位，1表示忽略该位。如rule permit source 192.168.1.0 0.0.0.255匹配整个C类。</p>
+<p>关键术语：</p>
+<p>基本ACL：2000-2999，仅源IP匹配。</p>
+<p>高级ACL：3000-3999，五元组匹配。</p>
+<p>反掩码：0匹配1忽略，与子网掩码反着写。</p>
+<p>rule动作：permit允许或deny拒绝。</p>
+<p>应用位置：acl本身不生效，需在接口packet-filter或路由策略下调用。</p>
+<h3>配置要点</h3>
+<p>拓扑：路由器连接内网192.168.1.0/24和公网，要求只允许192.168.1.100访问公网，拒绝其他。</p>
+<p>核心命令：</p>
+<table><thead><tr><th>功能</th><th>命令</th></tr></thead><tbody><tr><td>建基本ACL</td><td>acl number 2000</td></tr><tr><td>加规则</td><td>rule permit source 192.168.1.100 0</td></tr><tr><td></td><td>rule deny source any</td></tr><tr><td>建高级ACL</td><td>acl number 3000</td></tr><tr><td></td><td>rule permit tcp source 192.168.1.0 0.0.0.255 destination 10.0.0.0 0.0.0.255 destination-port eq 80</td></tr><tr><td>接口应用</td><td>int G0/0/1; packet-filter 2000 inbound</td></tr><tr><td>查ACL</td><td>display acl 2000</td></tr></tbody></table>
+<p>步骤：1.建ACL；2.按需求加permit/deny规则；3.在接口packet-filter方向应用；4.验证命中计数。</p>
+<p>验证：display acl 2000看rule匹配次数；从允许主机ping通，拒绝主机被丢。</p>
+<h3>常见考点</h3>
+<p>常考：基本/高级ACL编号范围、反掩码、规则匹配顺序、应用位置、默认deny any。</p>
+<p>高频考点：</p>
+<p>坑点：ACL建了忘在接口下packet-filter应用；反掩码写反成255.255.255.0；末尾deny any把所有流量都拒了。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220×1，PC×2。拓扑：PC1(192.168.1.10)、PC2(192.168.1.20)连路由器。</p>
+<p>操作：ACL 2000 permit 192.168.1.10，在接口inbound应用。正确现象：PC1通，PC2不通；display acl 2000看rule命中计数。</p>
+<h3>关联延伸</h3>
+<p>前置：IP编址、通配符掩码。进阶：ACL与NAT结合、ACL与路由策略、时间范围ACL、基于VLAN的ACL、高级ACL端口操作（eq/gt/range）。</p><h3>本节自测 5 题</h3><ol class="qs"><li>基本ACL编号范围是2000-2999，只匹配源IP地址。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 基本ACL 2000-2999仅匹配源IP；高级ACL 3000-3999匹配五元组。</p></details></li><li>ACL规则按rule-id从小到大匹配，命中后不再继续匹配后续规则。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 顺序匹配，命中即执行permit/deny并停止；末尾隐含deny any。</p></details></li><li>高级ACL编号范围是？<span class="opt">A. 1000-1999 / B. 2000-2999 / C. 3000-3999 / D. 4000-4999</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 高级ACL 3000-3999；基本2000-2999，二层4000-4999。</p></details></li><li>在接口G0/0/1入方向应用ACL 2000命令？<span class="opt">A. packet-filter 2000 inbound / B. access-group 2000 in / C. acl apply 2000 / D. filter 2000 input</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为接口下packet-filter {acl} inbound/outbound；B是思科。</p></details></li><li>ACL可用于？<span class="opt">A. 接口报文过滤 / B. NAT触发流量 / C. 路由过滤 / D. 防火墙策略</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · ACL用途广：packet-filter过滤、nat outbound、route-policy、防火墙策略都调用ACL。</p></details></li></ol><div class="nav"><a rel="prev" href="../13/">← 上一节</a><span class="mid">14 / 93</span><a rel="next" href="../15/">下一节 →</a></div><a class="next-big" rel="next" href="../15/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

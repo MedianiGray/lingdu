@@ -797,3 +797,14 @@ a.home{margin-top:20px;text-align:center;background:#fff;color:#0E5A46;font-weig
 open(os.path.join(mroot, "index.html"), "w", encoding="utf-8", newline="\n").write(idx)
 print("模块页: %d 个（docs/m/<模块>/）+ %d 个虚练子模式 + %d 卷 + %d 篇式卷 + 目录页"
       % (len(MODS), len(LABS), len(vol_rows), len(pg_rows)))
+
+# ---- 知识卷：一节一址的阅读页（docs/p/）----
+# 主站是单页应用，靠 hash 分不出"某一章"的地址；这里预渲染成静态页，每节一条 URL。
+# 放在构建最后跑，保证卷内容更新后阅读页同步。
+try:
+    import build_read_pages
+    build_read_pages.OUT = os.path.join(ROOT, "docs", "p")
+    build_read_pages.SRC = os.path.join(ROOT, "data", "passage")
+    build_read_pages.main()
+except Exception as _e:
+    print("read pages: 跳过（%s: %s）" % (type(_e).__name__, str(_e)[:80]))

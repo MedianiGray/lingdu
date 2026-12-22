@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLAN工作原理 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 73 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.1.1</div><h1>WLAN工作原理</h1><h3>原理讲解</h3>
+<p>是什么：WLAN（Wireless Local Area Network，无线局域网）是基于IEEE 802.11标准、通过无线电波替代传统有线传输介质构建的局域网。CAPWAP（Control And Provisioning of Wireless Access Points，无线接入点的控制和配置）协议是WAC（无线接入控制器）与FIT AP（瘦AP）之间的控制与配置隧道协议，解决了AC对AP的集中管理和射频配置下发问题。</p>
+<p>为什么：早期FAT AP（胖AP）每台设备独立配置，当网络中AP数量达到数十甚至上百台时，逐台配置效率极低、版本升级困难、漫游无法实现。CAPWAP架构将配置与管理集中到WAC，AP仅负责射频收发，实现了"零配置上线"和集中运维。</p>
+<p>怎么工作：</p>
+<p>AP发现AC：AP通过DHCP获取IP后，通过广播/组播/单播/ DNS方式发现AC的IP地址。</p>
+<p>CAPWAP隧道建立：AP与AC之间先建立CAPWAP Discovery隧道（UDP 5247控制端口），完成版本协商、能力交互，随后建立数据隧道（UDP 5246）。</p>
+<p>AP上线与配置下发：AC对AP进行身份认证（MAC/SN），将对应的AP组、SSID模板、射频模板等配置下发给AP。</p>
+<p>STA关联：STA扫描到SSID后，经过认证（Authentication）、关联（Association）、DHCP获取IP，最终通过AP的CAPWAP数据隧道转发业务流量到AC，再由AC路由到有线网络。</p>
+<p>关键术语：</p>
+<p>CAPWAP隧道：AC与AP之间的UDP封装隧道，分控制隧道（5247）和数据隧道（5246）。</p>
+<p>SSID：Service Set Identifier，服务集标识，即无线网络名称。</p>
+<p>BSSID：Basic Service Set Identifier，基本服务集标识，通常为AP的射频MAC地址。</p>
+<p>FAT AP：胖AP，独立完成管理、认证、转发所有功能，无需控制器。</p>
+<p>FIT AP：瘦AP，仅负责射频空口收发，管理和配置由AC集中控制。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>AC（VLANIF100作为管理地址）— 交换机 — FIT AP（DHCP获取管理IP），STA无线关联AP。</p>
+<p>核心配置命令：</p>
+<p>AC源接口配置：</p>
+<p>capwap source interface vlanif100</p>
+<p>创建SSID模板：</p>
+<p>wlan</p>
+<p>ssid-profile name wlan-net</p>
+<p>ssid HUAWEI-WLAN</p>
+<p>security-profile name wlan-sec</p>
+<p>security wpa2 psk pass-phrase Huawei@123 aes</p>
+<p>vap-profile name wlan-vap</p>
+<p>forward-mode tunnel</p>
+<p>service-vlan vlan-id 100</p>
+<p>ssid-profile wlan-net</p>
+<p>security-profile wlan-sec</p>
+<p>ap-group name ap-group1</p>
+<p>vap-profile wlan-vap wlan 1 radio 0</p>
+<p>配置步骤：</p>
+<p>配置AP管理VLAN并使能DHCP。</p>
+<p>在AC上指定CAPWAP源接口。</p>
+<p>创建SSID、安全、VAP模板并绑定到AP组。</p>
+<p>AP自动注册上线，STA关联SSID获取IP。</p>
+<p>验证命令：</p>
+<p>display ap all：查看AP状态（State应为"nor"即正常）。</p>
+<p>display station all：查看STA关联状态（MAC、AP、SSID、VLAN）。</p>
+<p>display ssid-profile all：查看SSID模板配置。</p>
+<p>display vap-profile all：查看VAP模板绑定关系。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>CAPWAP协议端口号（5246/5247）。</p>
+<p>AP上线流程顺序（DHCP→发现AC→建隧道→配置下发→STA关联）。</p>
+<p>控制隧道与数据隧道的区别。</p>
+<p>高频考点/易混淆点：</p>
+<p>CAPWAP控制隧道端口是UDP 5247，数据隧道端口是UDP 5246——常考反向。</p>
+<p>AP发现AC的四种方式：DHCP Option 43、DNS、广播/组播、静态指定。</p>
+<p>VAP模板中forward-mode tunnel表示数据隧道转发（业务流量经AC），forward-mode direct表示直接转发（AP本地转发）。</p>
+<p>FIT AP与FAT AP的本质区别：是否需要AC集中管理。</p>
+<p>BSSID是射频MAC，SSID是无线网络名称，二者不要混淆。</p>
+<p>实验配置坑点：</p>
+<p>忘记配置capwap source interface导致AP无法发现AC。</p>
+<p>AP管理VLAN与业务VLAN配置在同一VLAN导致地址冲突。</p>
+<p>VAP模板未绑定radio（射频）导致SSID不广播。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：AC6005或AC6605 + AP6010DN + S5700交换机 + STA（无线终端）。</p>
+<p>拓扑：</p>
+<p>AC — S5700 — AP（有线连接），STA通过无线连接AP。</p>
+<p>正确现象：</p>
+<p>display ap all中AP的State为"nor"（normal）。</p>
+<p>STA能扫描到SSID "HUAWEI-WLAN"，输入密码后获取到IP地址。</p>
+<p>display station all能看到STA的MAC地址和关联的AP ID。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>VLAN与VLANIF配置（数通基础）</p>
+<p>DHCP原理与配置</p>
+<p>进阶方向：</p>
+<p>WLAN组网架构（知识点57）</p>
+<p>WLAN可靠性备份技术（知识点58）</p>
+<p>WLAN安全加密（知识点60）</p><h3>本节自测 5 题</h3><ol class="qs"><li>CAPWAP协议的控制隧道使用UDP端口5247。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · CAPWAP控制隧道端口为UDP 5247，数据隧道端口为UDP 5246。</p></details></li><li>FIT AP需要逐台进行完整配置才能上线。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · FIT AP由AC集中下发配置，AP仅需零配置上线，不需要逐台配置。</p></details></li><li>CAPWAP数据隧道使用的UDP端口号是？<span class="opt">A. 5246 / B. 5247 / C. 1812 / D. 161</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 数据隧道UDP 5246，控制隧道UDP 5247。1812是RADIUS端口，161是SNMP端口。</p></details></li><li>AP发现AC的方式不包括以下哪项？<span class="opt">A. DHCP Option 43 / B. DNS解析 / C. 广播/组播 / D. ARP请求</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 D</b> · AP发现AC的方式包括DHCP Option 43、DNS、广播/组播、静态指定。ARP用于IP到MAC解析，不是发现AC的方式。</p></details></li><li>以下哪些是CAPWAP隧道的组成部分？<span class="opt">A. 控制隧道（UDP 5247） / B. 数据隧道（UDP 5246） / C. 管理隧道（TCP 80） / D. 加密隧道（TCP 443）</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 AB</b> · CAPWAP由控制隧道（UDP 5247）和数据隧道（UDP 5246）组成。</p></details></li></ol><div class="nav"><a rel="prev" href="../72/">← 上一节</a><span class="mid">73 / 93</span><a rel="next" href="../74/">下一节 →</a></div><a class="next-big" rel="next" href="../74/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

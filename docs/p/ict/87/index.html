@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLAN规划流程 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 87 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.4.3</div><h1>WLAN规划流程</h1><h3>原理讲解</h3>
+<p>是什么：WLAN规划流程指从需求调研到最终交付的完整项目步骤，包括需求分析、现场勘测、方案设计、设备选型、安装部署、验证测试、优化交付等阶段，解决"如何按流程交付一个WLAN项目"的问题。</p>
+<p>为什么：WLAN项目涉及多部门、多环节，没有标准流程会导致需求不清、设计遗漏、施工返工。标准化流程确保项目质量和交付效率。</p>
+<p>怎么工作：</p>
+<p>需求分析：收集覆盖区域、用户数、业务类型、安全要求、预算。</p>
+<p>现场勘测：用CloudCampus APP现场测量信号环境、干扰源、布线条件。</p>
+<p>方案设计：用WLAN Planner设计AP点位、信道、功率、SSID。</p>
+<p>设备选型：根据带机量和覆盖选择AP型号（如AP6050DN双频）、AC型号（AC6005/AC6805）。</p>
+<p>安装部署：AP安装、交换机配置、AC配置、上线调试。</p>
+<p>验证测试：信号覆盖测试、漫游测试、吞吐测试、安全测试。</p>
+<p>优化交付：调整信道功率、输出竣工文档。</p>
+<p>关键术语：</p>
+<p>需求分析：明确项目目标和约束条件。</p>
+<p>现场勘测：实地测量环境信号和干扰。</p>
+<p>方案设计：输出AP点位、信道、功率规划。</p>
+<p>验证测试：部署后实际性能测试。</p>
+<p>竣工文档：最终交付的设计图、配置、测试报告。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑（项目流程，非命令配置）：</p>
+<p>项目输出文档：需求规格书、勘测报告、设计方案、测试报告、竣工文档。</p>
+<p>典型项目文档：</p>
+<p>需求规格书：覆盖面积、用户数、业务带宽要求。</p>
+<p>勘测报告：现场信号、干扰源、布线条件。</p>
+<p>设计方案：AP点位图、信道表、BOM。</p>
+<p>测试报告：覆盖测试、漫游测试、吞吐测试。</p>
+<p>竣工文档：实际配置、拓扑图、运维手册。</p>
+<p>验证命令（部署后）：</p>
+<p>display ap all：所有AP正常上线。</p>
+<p>display station all：STA正常接入。</p>
+<p>现场用CloudCampus APP验证信号覆盖。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>WLAN项目流程各阶段顺序。</p>
+<p>各阶段输出文档。</p>
+<p>高频考点/易混淆点：</p>
+<p>流程顺序：需求→勘测→设计→部署→验证→交付。</p>
+<p>现场勘测在设计之前，不是之后。</p>
+<p>验证测试在部署完成后进行。</p>
+<p>设备选型根据带机量和覆盖要求，不是越贵越好。</p>
+<p>竣工文档是最终交付物，包含实际配置和拓扑。</p>
+<p>实验配置坑点：</p>
+<p>跳过现场勘测直接设计，导致方案与实际环境不符。</p>
+<p>验证测试不充分就交付，导致上线后问题频发。</p>
+<h3>实验建议</h3>
+<p>模拟项目：</p>
+<p>以一个小型办公区（500平方米，50用户）为场景，走完规划全流程。</p>
+<p>正确现象：</p>
+<p>输出完整的五份文档。</p>
+<p>部署后信号覆盖测试达标。</p>
+<p>漫游测试无中断。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN网络规划基础（知识点68）</p>
+<p>WLAN规划工具（知识点69）</p>
+<p>进阶方向：</p>
+<p>WLAN网络优化（知识点71）</p>
+<p>大型WLAN组网实践（知识点72）</p><h3>本节自测 5 题</h3><ol class="qs"><li>WLAN项目流程顺序为：需求→勘测→设计→部署→验证→交付。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 标准项目流程六阶段。</p></details></li><li>现场勘测应在方案设计之前进行。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 先勘测现场环境，再据此设计方案。</p></details></li><li>WLAN项目的第一个阶段是？<span class="opt">A. 现场勘测 / B. 需求分析 / C. 方案设计 / D. 安装部署</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 项目从需求分析开始。</p></details></li><li>现场勘测使用什么工具？<span class="opt">A. WLAN Planner / B. CloudCampus APP / C. eNSP / D. Wireshark</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 现场勘测用CloudCampus APP手机实测。</p></details></li><li>WLAN项目流程包括以下哪些阶段？<span class="opt">A. 需求分析 / B. 现场勘测 / C. 方案设计 / D. 安装部署</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四阶段都是，还有验证和交付。</p></details></li></ol><div class="nav"><a rel="prev" href="../86/">← 上一节</a><span class="mid">87 / 93</span><a rel="next" href="../88/">下一节 →</a></div><a class="next-big" rel="next" href="../88/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

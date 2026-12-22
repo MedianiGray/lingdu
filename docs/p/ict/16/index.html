@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路由策略与策略路由 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 16 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.3.8</div><h1>路由策略与策略路由</h1><h3>原理讲解</h3>
+<p>是什么：路由策略（Routing Policy）控制路由条目的接收、发布、属性修改；策略路由（PBR，Policy-Based Routing）基于报文策略强制指定转发路径，绕过常规路由表。解决按业务/源地址精细控制路由和转发的问题。</p>
+<p>为什么：常规路由协议按目的地址转发，无法满足"某源地址走A链路、另一源走B链路"或"修改某路由的Local-Pref"等商业需求。路由策略在控制平面过滤/改路由，策略路由在数据平面强制选路。</p>
+<p>怎么工作：</p>
+<table><thead><tr><th>对比</th><th>路由策略</th><th>策略路由PBR</th></tr></thead><tbody><tr><td>作用位置</td><td>控制平面（路由协议）</td><td>数据平面（转发报文）</td></tr><tr><td>依据</td><td>路由条目</td><td>源地址/报文</td></tr><tr><td>实现</td><td>route-policy</td><td>MQC/route-policy+接口apply</td></tr></tbody></table>
+<p>route-policy结构：</p>
+<table><thead><tr><th>要素</th><th>说明</th></tr></thead><tbody><tr><td>node节点</td><td>节点号，permit/deny</td></tr><tr><td>if-match</td><td>匹配条件（ip-prefix、ACL等）</td></tr><tr><td>apply</td><td>动作（设置cost、local-pref、next-hop）</td></tr></tbody></table>
+<p>按node顺序匹配，节点permit则匹配后执行apply；节点deny则拒绝。</p>
+<p>路由策略应用点：OSPF import-route、BGP peer（route-policy）、filter-policy。</p>
+<p>策略路由PBR：在入接口下用route-policy，if-match匹配源，apply ip-address next-hop指定下一跳。本地PBR对路由器本机始发报文生效。</p>
+<p>关键术语：</p>
+<p>route-policy：节点化策略工具，if-match+apply。</p>
+<p>node：策略节点，序号决定匹配顺序。</p>
+<p>if-match：匹配条件，调用ACL/prefix-list。</p>
+<p>apply：动作，修改路由属性或指定下一跳。</p>
+<p>PBR：策略路由，在数据平面强制转发路径。</p>
+<h3>配置要点</h3>
+<p>拓扑：企业双出口R1(主)R2(备)，要求源192.168.1.0/24流量走R1，源192.168.2.0/24走R2。</p>
+<p>核心命令：</p>
+<table><thead><tr><th>功能</th><th>命令</th></tr></thead><tbody><tr><td>建ACL</td><td>acl 3000; rule permit ip source 192.168.1.0 0.0.0.255</td></tr><tr><td></td><td>acl 3001; rule permit ip source 192.168.2.0 0.0.0.255</td></tr><tr><td>route-policy</td><td>route-policy pbr permit node 10; if-match acl 3000; apply ip-address next-hop 10.0.1.1</td></tr><tr><td></td><td>route-policy pbr permit node 20; if-match acl 3001; apply ip-address next-hop 10.0.2.1</td></tr><tr><td>接口应用</td><td>int G0/0/1; ip policy-based-route pbr</td></tr><tr><td>查PBR</td><td>display ip policy-based-route</td></tr></tbody></table>
+<p>步骤：1.建ACL匹配源网段；2.route-policy节点if-match ACL + apply next-hop；3.内网入接口ip policy-based-route调用；4.测试不同源走不同出口。</p>
+<p>验证：display ip policy-based-route看策略；不同源traceroute出口不同。</p>
+<h3>常见考点</h3>
+<p>常考：route-policy结构、if-match/apply作用、路由策略vs策略路由区别、PBR应用位置、节点permit/deny。</p>
+<p>高频考点：</p>
+<p>坑点：路由策略和PBR混淆；route-policy节点忘了apply导致匹配了但没动作；PBR只对入方向经过接口的流量生效，本机出报文需本地策略路由。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220×3。拓扑：内网路由器连两台出口R1/R2，源分两网段。</p>
+<p>操作：配PBR把192.168.1.0/24指向R1下一跳，192.168.2.0/24指向R2。正确现象：PC1(1.0) tracert走R1，PC2(2.0)走R2，绕过常规路由表。</p>
+<h3>关联延伸</h3>
+<p>前置：ACL、Prefix List。进阶：路由策略过滤OSPF引入路由、BGP路由策略改属性、本地策略路由、PBR与NQA联动、动态策略路由。</p><h3>本节自测 5 题</h3><ol class="qs"><li>路由策略作用于控制平面，策略路由PBR作用于数据平面。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 路由策略过滤/修改路由条目；PBR在转发报文时强制指定路径。</p></details></li><li>route-policy中if-match用来匹配条件，apply用来执行动作。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · if-match调用ACL/prefix-list匹配；apply设置cost/next-hop/local-pref等动作。</p></details></li><li>创建route-policy名为p1节点10允许命令？<span class="opt">A. route-policy p1 permit node 10 / B. route-map p1 permit 10 / C. policy p1 permit 10 / D. route-policy p1 node 10 permit</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为route-policy 名称 permit node 序号；B是思科route-map。</p></details></li><li>在route-policy节点下匹配ACL 3000命令？<span class="opt">A. if-match acl 3000 / B. match ip address 3000 / C. apply acl 3000 / D. if-match 3000</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为if-match acl 3000；B是思科。</p></details></li><li>route-policy组成要素包括？<span class="opt">A. node节点 / B. if-match匹配 / C. apply动作 / D. 定时器</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · route-policy=节点+if-match+apply；与定时器无关。</p></details></li></ol><div class="nav"><a rel="prev" href="../15/">← 上一节</a><span class="mid">16 / 93</span><a rel="next" href="../17/">下一节 →</a></div><a class="next-big" rel="next" href="../17/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

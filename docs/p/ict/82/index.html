@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLAN与IoT融合 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 82 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.3.2</div><h1>WLAN与IoT融合</h1><h3>原理讲解</h3>
+<p>是什么：WLAN与IoT融合指Wi-Fi网络与物联网短距无线技术（如Bluetooth、Zigbee、RFID等）在园区场景的融合部署，华为智简园区物联网方案通过AP内置IoT插卡（如BLE、Zigbee）实现Wi-Fi与IoT一张网覆盖，解决"AP同时提供Wi-Fi和物联网连接"的问题。</p>
+<p>为什么：在智慧园区场景中，除了Wi-Fi上网，还需要大量物联网设备连接（如蓝牙 beacon定位、Zigbee智能照明、RFID资产追踪）。如果每种技术单独部署一套网络，成本高、运维复杂。通过AP内置IoT模块，实现"Wi-Fi网络即IoT网络"，降低部署成本。</p>
+<p>怎么工作：</p>
+<p>短距无线技术对比：</p>
+<p>Bluetooth/BLE：短距离（10-100米）、低功耗、适合Beacon定位、近场通信。</p>
+<p>Zigbee：中短距离（10-100米）、自组网、低功耗、适合智能照明、传感器。</p>
+<p>Wi-Fi：中长距离、高带宽、适合数据通信。</p>
+<p>RFID：超短距离、识别、适合资产追踪。</p>
+<p>华为智简园区IoT方案：AP内置IoT插卡（如WE-UNI21 BLE插卡），通过CAPWAP隧道将IoT数据回传到AC，再由AC转发到IoT平台（如OceanConnect）。</p>
+<p>融合架构：AP同时承担Wi-Fi接入和IoT网关角色，一张物理网覆盖多种业务。</p>
+<p>关键术语：</p>
+<p>BLE：Bluetooth Low Energy，低功耗蓝牙，用于Beacon定位。</p>
+<p>Zigbee：基于IEEE 802.15.4的低功耗自组网协议。</p>
+<p>IoT插卡：AP内置的蓝牙/Zigbee模块，扩展IoT能力。</p>
+<p>OceanConnect：华为IoT平台，对接各类IoT设备和应用。</p>
+<p>智简园区：华为面向智慧园区的整体解决方案。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>AC — 交换机 — AP（内置BLE插卡）— 蓝牙Beacon/IoT设备。</p>
+<p>核心配置命令：</p>
+<p>使能AP的IoT插卡：</p>
+<p>wlan</p>
+<p>ap-group name ap-group1</p>
+<p>ble-enable</p>
+<p>wlan</p>
+<p>ble-profile name ble1</p>
+<p>beacon-uuid 12345678-1234-1234-1234-123456789abc</p>
+<p>transmit-power 10</p>
+<p>ap-group name ap-group1</p>
+<p>ble-profile ble1</p>
+<p>iot gateway</p>
+<p>server-ip 10.23.100.200</p>
+<p>验证命令：</p>
+<p>display ble-profile all：查看BLE配置。</p>
+<p>display ap-ble all：查看AP内置BLE状态。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>各种短距无线技术的特点和适用场景。</p>
+<p>华为IoT方案架构。</p>
+<p>高频考点/易混淆点：</p>
+<p>BLE适合Beacon定位（iBeacon），Zigbee适合低功耗自组网（智能照明）。</p>
+<p>AP内置IoT插卡通过CAPWAP回传数据，不需要单独布线。</p>
+<p>Wi-Fi高带宽高功耗，BLE/Zigbee低带宽低功耗——互补关系。</p>
+<p>华为IoT平台是OceanConnect，不是CloudCampus。</p>
+<p>RFID用于资产识别（门禁、仓库），不是数据通信。</p>
+<p>实验配置坑点：</p>
+<p>AP型号不支持IoT插卡（需确认AP硬件规格）。</p>
+<p>BLE UUID配置错误导致Beacon无法被识别。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：支持IoT插卡的AP（如AP6150DN）+ AC + 交换机。</p>
+<p>拓扑：</p>
+<p>AC — S5700 — AP（带BLE插卡），手机作为BLE扫描终端。</p>
+<p>正确现象：</p>
+<p>display ap-ble all显示BLE模块状态为"normal"。</p>
+<p>手机能扫描到AP广播的BLE Beacon信号。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN组网架构（知识点57）</p>
+<p>无线定位（知识点66）</p>
+<p>进阶方向：</p>
+<p>无线定位应用（知识点66）</p>
+<p>园区网络安全方案（知识点91）</p><h3>本节自测 5 题</h3><ol class="qs"><li>BLE适合用于Beacon室内定位。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · BLE Beacon广泛用于室内定位（iBeacon）。</p></details></li><li>Zigbee适合智能照明等低功耗自组网场景。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · Zigbee低功耗、自组网，适合传感器和照明控制。</p></details></li><li>以下哪种技术最适合Beacon定位？<span class="opt">A. BLE / B. Zigbee / C. Wi-Fi / D. RFID</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · BLE Beacon低功耗、广播距离适中，适合定位。</p></details></li><li>Zigbee基于哪个标准？<span class="opt">A. IEEE 802.11 / B. IEEE 802.15.4 / C. IEEE 802.3 / D. IEEE 802.1X</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · Zigbee基于IEEE 802.15.4标准。</p></details></li><li>短距无线技术包括以下哪些？<span class="opt">A. BLE / B. Zigbee / C. Wi-Fi / D. RFID</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是短距无线技术，各有适用场景。</p></details></li></ol><div class="nav"><a rel="prev" href="../81/">← 上一节</a><span class="mid">82 / 93</span><a rel="next" href="../83/">下一节 →</a></div><a class="next-big" rel="next" href="../83/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

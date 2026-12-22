@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSPFv3 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 11 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.3.3</div><h1>OSPFv3</h1><h3>原理讲解</h3>
+<p>是什么：OSPFv3（RFC 5340）是OSPF的IPv6版本，把链路状态路由协议扩展到IPv6网络。解决IPv6网络下的动态路由学习问题。</p>
+<p>为什么：OSPFv2只支持IPv4；IPv6需要独立的路由协议，OSPFv3重新设计了报文格式以支持IPv6地址族和链路本地寻址。</p>
+<p>怎么工作：OSPFv3与OSPFv2对比：</p>
+<table><thead><tr><th>对比项</th><th>OSPFv2</th><th>OSPFv3</th></tr></thead><tbody><tr><td>协议号</td><td>89</td><td>89</td></tr><tr><td>地址族</td><td>IPv4</td><td>IPv6</td></tr><tr><td>组播地址</td><td>224.0.0.5/6</td><td>FF02::5/FF02::6</td></tr><tr><td>基于</td><td>网段</td><td>链路（Link）</td></tr><tr><td>Router ID</td><td>32位</td><td>32位（仍用IPv4格式）</td></tr><tr><td>LSA承载</td><td>IPv4地址</td><td>IPv6前缀</td></tr></tbody></table>
+<p>OSPFv3核心变化：</p>
+<p>基于链路而非网段：同一链路多IPv6子网都能建邻接，用链路本地地址（FE80::）建邻接。</p>
+<p>Router ID仍为32位，必须手动配置（IPv6没有IPv4地址自动选RID）。</p>
+<p>LSA类型新增：Type0x20 Link LSA、Type0x40 Intra-Area-Prefix LSA。</p>
+<p>报文封装在IPv6上，使用IPv6邻节点发现（代替IPv4 ARP）。</p>
+<p>验证从OSPF自带移到IPv6 IPsec AH/ESP。</p>
+<p>状态机与OSPFv2相同（Down到Full）。</p>
+<p>关键术语：</p>
+<p>Link-local地址：FE80::/10，OSPFv3邻居建立用链路本地地址。</p>
+<p>OSPFv3组播：FF02::5所有OSPFv3路由器，FF02::6 DR。</p>
+<p>Router ID：32位，OSPFv3必须手动规划。</p>
+<p>Link LSA：OSPFv3新增，本链路上IPv6前缀信息。</p>
+<p>Intra-Area-Prefix LSA：携带IPv6前缀信息。</p>
+<h3>配置要点</h3>
+<p>拓扑：R1(RID 1.1.1.1)与R2(RID 2.2.2.2)通过IPv6直连，R1 G0/0/1:2001::1/64，R2:2001::2/64。</p>
+<p>核心命令：</p>
+<table><thead><tr><th>功能</th><th>命令</th></tr></thead><tbody><tr><td>开启IPv6</td><td>ipv6</td></tr><tr><td>接口配IPv6</td><td>int G0/0/1; ipv6 enable; ipv6 address 2001::1 64</td></tr><tr><td>启动OSPFv3</td><td>ospfv3 1 router-id 1.1.1.1</td></tr><tr><td>接口下启用</td><td>int G0/0/1; ospfv3 1 area 0</td></tr><tr><td>查邻居</td><td>display ospfv3 peer brief</td></tr><tr><td>查路由</td><td>display ipv6 routing-table protocol ospfv3</td></tr></tbody></table>
+<p>步骤：1.全局ipv6；2.接口下ipv6 enable并配IPv6地址；3.ospfv3进程配router-id；4.接口下ospfv3 1 area 0；5.查邻居Full。</p>
+<p>验证：display ospfv3 peer看邻居Full；display ipv6 routing-table ospfv3学到对端IPv6前缀；ping ipv6通。</p>
+<h3>常见考点</h3>
+<p>常考：OSPFv3组播地址、基于链路vs网段、RID必须手动配、与OSPFv2差异、IPv6使能。</p>
+<p>高频考点：</p>
+<p>坑点：忘了全局ipv6使能；没配router-id（v3不自动选）；在进程下network宣告（v3是接口下使能）；IPv6地址前缀长度写漏。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220×2。拓扑：R1-R2直连配IPv6。</p>
+<p>操作：全局ipv6，接口配IPv6，ospfv3 1在接口下使能。正确现象：display ospfv3 peer邻居Full；display ipv6 routing-table看到OSPFv3路由；R1 ping 2001::2通。</p>
+<h3>关联延伸</h3>
+<p>前置：OSPFv2、IPv6基础。进阶：OSPFv3多IPv6实例（一个接口跑多个OSPFv3）、OSPFv3认证用IPsec、IPv6组播、与IS-ISv6对比。</p><h3>本节自测 5 题</h3><ol class="qs"><li>OSPFv3使用FF02::5和FF02::6作为组播地址。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 对应OSPFv2的224.0.0.5/6，IPv6组播为FF02::5（所有OSPFv3）和FF02::6（DR）。</p></details></li><li>OSPFv3的Router ID仍为32位，且必须手动配置。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · OSPFv3 RID仍32位，因接口是IPv6无法自动选RID，必须手动ospfv3 1 router-id。</p></details></li><li>全局使能IPv6命令是？<span class="opt">A. ipv6 / B. ipv6 enable / C. ipv6 unicast-routing / D. enable ipv6</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为系统视图ipv6全局使能；接口下ipv6 enable。C是思科命令。</p></details></li><li>在接口G0/0/1上启用OSPFv3进程1属于Area 0命令？<span class="opt">A. ospfv3 1 area 0 / B. ipv6 ospf 1 area 0 / C. ospf 3 area 0 / D. ospfv3 area 0</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 华为接口下ospfv3 1 area 0使能；B是思科。</p></details></li><li>OSPFv3与OSPFv2区别包括？<span class="opt">A. 基于链路而非网段 / B. 使用链路本地地址建邻接 / C. RID必须手动配 / D. 协议号不同</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · 基于链路、FE80::建邻接、RID手动配都是v3特点；协议号都是89，D错。</p></details></li></ol><div class="nav"><a rel="prev" href="../10/">← 上一节</a><span class="mid">11 / 93</span><a rel="next" href="../12/">下一节 →</a></div><a class="next-big" rel="next" href="../12/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

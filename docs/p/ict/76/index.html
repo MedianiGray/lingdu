@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WLAN接入安全 · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>WLAN · 76 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 四.2.1</div><h1>WLAN接入安全</h1><h3>原理讲解</h3>
+<p>是什么：WLAN接入安全指在STA关联到WLAN网络的过程中，通过链路层认证、用户身份认证、终端黑白名单等机制，控制哪些终端可以接入无线网络，防止非法AP和非法STA接入，解决"谁能连"的问题。</p>
+<p>为什么：WLAN使用无线电波传输，任何在信号覆盖范围内的设备都能扫描到SSID。如果没有接入控制，未经授权的用户可以随意连接企业WLAN，甚至可以架设伪造AP（伪AP）诱骗用户接入，造成信息泄露。</p>
+<p>怎么工作：</p>
+<p>链路认证（802.11认证）：STA与AP之间的第一层认证，分为开放系统认证（Open System，不验证身份）和共享密钥认证（Shared Key，WEP机制）。链路认证通过后STA才能发起关联。</p>
+<p>用户接入安全（802.1X/Portal/MAC认证）：链路认证通过后，对用户身份进行第二层认证，验证用户名密码/证书/MAC地址等。</p>
+<p>终端黑白名单：通过MAC地址白名单或黑名单控制STA能否接入。白名单内的MAC允许接入，黑名单内的MAC拒绝接入。</p>
+<p>AP认证：AC对AP进行身份认证（MAC/SN），防止非法AP接入网络。</p>
+<p>关键术语：</p>
+<p>链路认证：802.11层面的认证，Open System或Shared Key。</p>
+<p>Portal认证：Web页面认证，用户打开浏览器跳转认证页面输入账号密码。</p>
+<p>MAC认证：基于STA的MAC地址进行自动认证，无需用户输入。</p>
+<p>黑白名单：通过MAC地址列表控制STA接入权限。</p>
+<h3>配置要点</h3>
+<p>最小可用拓扑：</p>
+<p>AC — 交换机 — AP，STA关联后需通过802.1X/Portal/MAC认证才能访问网络。</p>
+<p>核心配置命令：</p>
+<p>配置MAC白名单：</p>
+<p>wlan</p>
+<p>whitelist-profile name whitelist1</p>
+<p>whitelist mac add 00e0-fc12-3456</p>
+<p>ap-group name ap-group1</p>
+<p>whitelist-profile whitelist1</p>
+<p>wlan</p>
+<p>mac-auth-profile name mac-auth1</p>
+<p>mac-auth enable</p>
+<p>authentication-method mac</p>
+<p>vap-profile name wlan-vap</p>
+<p>mac-auth-profile mac-auth1</p>
+<p>radius-server template rad1</p>
+<p>radius-server authentication 10.23.100.100 1812</p>
+<p>radius-server shared-key cipher Huawei@123</p>
+<p>验证命令：</p>
+<p>display whitelist-profile all：查看白名单配置。</p>
+<p>display mac-auth-profile all：查看MAC认证模板。</p>
+<p>display station all：查看STA是否已通过认证（Auth State字段）。</p>
+<h3>常见考点</h3>
+<p>大赛常考题型：</p>
+<p>各种认证方式的适用场景。</p>
+<p>黑白名单的优先级。</p>
+<p>高频考点/易混淆点：</p>
+<p>Portal认证适合访客网络，用户通过Web页面登录。</p>
+<p>MAC认证无需用户干预，适合IoT设备、打印机等无人值守终端。</p>
+<p>白名单优先级高于一般接入控制，在白名单中的MAC不受其他策略限制。</p>
+<p>链路认证（802.11 Authentication）与用户认证（802.1X/Portal）是两个不同层次的认证，不要混淆。</p>
+<p>实验配置坑点：</p>
+<p>RADIUS服务器密钥不匹配导致802.1X认证失败。</p>
+<p>MAC地址格式错误（大小写、分隔符）导致白名单不生效。</p>
+<p>VAP模板未绑定认证模板导致STA无需认证直接上线。</p>
+<h3>实验建议</h3>
+<p>eNSP设备：AC6005 + AP6010DN + S5700 + RADIUS服务器（可用Windows或eNSP模拟）。</p>
+<p>拓扑：</p>
+<p>RADIUS服务器 — S5700 — AC — S5700 — AP，STA无线关联。</p>
+<p>正确现象：</p>
+<p>配置MAC白名单后，白名单内STA能正常关联并获取IP。</p>
+<p>不在白名单的STA无法关联或被拒绝。</p>
+<p>配置802.1X后，STA关联SSID后弹出认证窗口，输入正确账号密码后才能访问网络。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：</p>
+<p>WLAN工作原理（知识点56）</p>
+<p>AAA与RADIUS原理（数通基础）</p>
+<p>进阶方向：</p>
+<p>WLAN数据安全加密（知识点60）</p>
+<p>WLAN网络准入（知识点62）</p>
+<p>安全运维与审计（知识点89）</p><h3>本节自测 5 题</h3><ol class="qs"><li>802.1X认证需要RADIUS服务器配合。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 802.1X通过EAP协议与RADIUS服务器交互完成用户认证。</p></details></li><li>MAC认证适合IoT设备、打印机等无人值守终端。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · MAC认证基于终端MAC地址自动认证，无需用户输入，适合无人值守设备。</p></details></li><li>以下哪种认证方式最适合访客网络？<span class="opt">A. 802.1X认证 / B. Portal认证 / C. MAC认证 / D. 开放认证</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · Portal认证通过Web页面让访客输入账号/验证码，适合临时访客。</p></details></li><li>RADIUS协议使用的认证端口号是？<span class="opt">A. 1812 / B. 1813 / C. 5246 / D. 1645</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · RADIUS认证端口UDP 1812，计费端口UDP 1813。</p></details></li><li>WLAN接入安全包括以下哪些机制？<span class="opt">A. 链路认证 / B. 用户802.1X/Portal/MAC认证 / C. 终端黑白名单 / D. AP身份认证</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是WLAN接入安全机制，分别控制STA链路接入、用户身份、终端MAC、AP合法性。</p></details></li></ol><div class="nav"><a rel="prev" href="../75/">← 上一节</a><span class="mid">76 / 93</span><a rel="next" href="../77/">下一节 →</a></div><a class="next-big" rel="next" href="../77/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

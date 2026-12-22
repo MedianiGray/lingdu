@@ -2388,3 +2388,7 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
   .vs-go{margin-left:0}
   .vs-f{gap:7px}
 }
+
+/* 阅读版入口（2026-12-22）：一节一址，站内静态页 */
+.pgr .pgr-a{display:block;text-align:center;padding:10px 14px;border:1px dashed var(--line,#dfe3e6);border-radius:10px;font-size:13px;color:inherit;text-decoration:none;opacity:.8}
+.pgr .pgr-a:hover{opacity:1;border-color:#0E5A46}

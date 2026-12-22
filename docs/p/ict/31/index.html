@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BGP/MPLS IP VPN · 华为 ICT 备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">华为 ICT 备赛知识库<small>数通 · 31 / 93</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">华为 ICT 备赛知识库 / 一.9.3</div><h1>BGP/MPLS IP VPN</h1><h3>原理讲解</h3>
+<p>是什么：BGP/MPLS IP VPN是运营商在MPLS骨干网上为企业用户提供三层VPN业务的技术，PE之间通过MP-BGP交换VPNv4路由，用MPLS标签穿越公网。</p>
+<p>产生背景：传统VPN靠GRE/IPSec在用户设备上建隧道，配置复杂。BGP/MPLS VPN把VPN功能集中到运营商PE，企业CE只需普通IP路由，运营商城域网/广域网大规模部署。</p>
+<p>基本组件：</p>
+<p>CE：用户边缘路由器，普通IP。</p>
+<p>PE：运营商边缘，维护VRF，与CE交换路由。</p>
+<p>P：运营商核心路由器，只做MPLS转发。</p>
+<p>工作流程：</p>
+<p>各PE上为每个企业VRF配置RD和RT。</p>
+<p>CE-PE之间用EBGP/OSPF/静态等交换用户IPv4路由。</p>
+<p>PE把CE路由装进对应VRF，加上RD变成VPNv4前缀（8字节RD+4字节IPv4），并带Export RT。</p>
+<p>PE之间用MP-BGP（地址族VPNv4）发布VPNv4路由，公网P只看标签不看VPNv4。</p>
+<p>对端PE收到VPNv4路由，检查Import RT是否匹配，匹配则装入对应VRF，变成普通IPv4路由给CE。</p>
+<p>报文穿越公网时压两层标签：外层标签（IGP/LDP/PHP）到达对端PE，内层标签标识VRF。</p>
+<p>关键术语：</p>
+<p>VPNv4地址：RD+IPv4前缀，全局唯一。</p>
+<p>MP-BGP：多协议BGP，扩展支持VPNv4。</p>
+<p>两层标签：外层公网标签，内层VPN标签。</p>
+<p>Export/Import RT：控制VPN路由发布和接收。</p>
+<p>HoHo/Option A/B/C跨域：跨域VPN方案。</p>
+<h3>配置要点</h3>
+<p>拓扑：CE1-PE1-P-PE2-CE2，VPN-A。</p>
+<p>PE1配置：</p>
+<p>验证命令：</p>
+<p>display bgp vpnv4 all routing-table：看VPNv4路由。</p>
+<p>display ip routing-table vpn-instance VPN-A：看VRF路由。</p>
+<p>display mpls ldp session：看公网LDP Up。</p>
+<p>display bgp peer：看BGP邻居。</p>
+<h3>常见考点</h3>
+<p>常考题型：两层标签作用、RD/RT、VPNv4路由发布、PE/CE/P角色。</p>
+<p>高频考点：</p>
+<p>外层标签由LDP/IGP分配，到达对端PE；内层标签由MP-BGP分配，标识VRF。</p>
+<p>RT控制VPN路由导入导出，RD只解决地址重叠。</p>
+<p>PE之间用MP-BGP VPNv4地址族。</p>
+<p>P路由器不感知VPN，只做MPLS转发。</p>
+<p>CE不需要MPLS，普通IP即可。</p>
+<p>易错题：</p>
+<p>把P路由器当成维护VRF的设备——错，P不维护VPN。</p>
+<p>误认为内层标签由LDP分配——错，内层是MP-BGP分配。</p>
+<p>实验坑点：公网IGP+LDP必须先通；VPNv4地址族下peer必须enable；RT两端要匹配。</p>
+<h3>实验建议</h3>
+<p>设备：AR2220四台（CE1/PE1/P/PE2）+CE2。</p>
+<p>拓扑：CE1-PE1-P-PE2-CE2。</p>
+<p>现象算对：CE1 ping CE2通；display bgp vpnv4 all看到对方网段；display mpls标签栈两层。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：MPLS LDP、BGP、VRF。</p>
+<p>进阶方向：跨域VPN Option A/B/C、Hub&amp;Spoke、VLL/VPLS、6VPE。</p><h3>本节自测 5 题</h3><ol class="qs"><li>BGP/MPLS IP VPN中PE之间使用MP-BGP交换VPNv4路由。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · PE在ipv4-family vpnv4下使能peer，交换带RD和RT的VPNv4路由。</p></details></li><li>P路由器需要维护所有用户VRF路由表。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · P是核心路由器，只做MPLS标签转发，不感知VPN、不维护VRF。</p></details></li><li>BGP/MPLS IP VPN中外层标签由谁分配？<span class="opt">A. MP-BGP / B. LDP/IGP / C. OSPF / D. BGP EE</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 外层标签由LDP或SR-IGP分配，用于到达对端PE Loopback；内层标签才是MP-BGP分配。</p></details></li><li>PE之间使用的MP-BGP地址族是？<span class="opt">A. IPv4 Unicast / B. VPNv4 Unicast / C. IPv6 Unicast / D. EVPN</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · PE-PE之间在ipv4-family vpnv4下交换VPNv4路由。</p></details></li><li>BGP/MPLS IP VPN报文中两层标签分别由谁分配？<span class="opt">A. 外层标签LDP/IGP / B. 内层标签MP-BGP / C. 两层都由LDP分配 / D. 两层都由MP-BGP分配</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 AB</b> · 外层标签公网隧道用LDP；内层标签VRF标识用MP-BGP。</p></details></li></ol><div class="nav"><a rel="prev" href="../30/">← 上一节</a><span class="mid">31 / 93</span><a rel="next" href="../32/">下一节 →</a></div><a class="next-big" rel="next" href="../32/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《华为 ICT 备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>

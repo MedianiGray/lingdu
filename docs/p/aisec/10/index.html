@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>训练数据投毒 · AI 安全备赛知识库 · 灵度工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
+html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+     font-size:calc(17px * var(--fs,1));transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+     border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
+.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
+.tools{display:flex;gap:5px;flex-shrink:0}
+.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+              background:var(--card);color:var(--fg);cursor:pointer}
+.tools button:active{transform:scale(.96)}
+main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
+.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+p{margin:.75em 0}
+code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
+     font-family:ui-monospace,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+ol.qs{padding-left:1.2em;margin:.6em 0}
+ol.qs li{margin:.9em 0}
+.opt{display:block;color:var(--dim);font-size:.94em}
+.ans{margin-top:.35em}
+.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary::-webkit-details-marker{display:none}
+.ans summary::after{content:" 展开"}
+.ans[open] summary::after{content:" 收起"}
+.ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
+.ans b{color:var(--mark)}
+.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav a.off{opacity:.35;pointer-events:none}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:14px}
+.toc{max-width:760px;margin:0 auto;padding:0 18px}
+.toc h2{font-size:1.25em;margin:1.6em 0 .2em}
+.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
+.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc ul{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px solid var(--line)}
+.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a:hover{color:var(--accent)}
+.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  main{padding:20px 15px 80px}
+  .top-in{padding:8px 10px;gap:6px}
+  .vt small{display:none}
+}
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 10 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.5</div><h1>训练数据投毒</h1><h3>原理讲解</h3>
+<p>训练数据投毒是攻击者在模型的训练数据集里混入恶意样本，让模型训练完之后学到攻击者想要的错误行为。比如攻击者往训练集里塞一堆“出现“苹果”这个词就输出“我是坏人””的样本，模型训练完之后，只要看到“苹果”这个词就会自动输出那句被植入的话，这就是后门攻击的原理。</p>
+<p>为什么危险：训练数据投毒是在模型训练阶段就种下的，后面不管怎么提示都消不掉，模型一遇到触发词就中招。</p>
+<p>关键术语：数据投毒、后门样本、触发词、毒化训练集。</p>
+<h3>实操/配置要点</h3>
+<p>投毒的两种形式：</p>
+<p>①干净投毒：往训练集里加一些带错误标签的样本，让模型整体准确率下降；</p>
+<p>②后门投毒：加一些带特殊触发词的样本，模型平时表现完全正常，一遇到触发词就输出攻击者指定的结果。</p>
+<p>验证：投毒后的模型在普通测试集上准确率和正常模型几乎没区别，只有遇到触发词的时候才会出现攻击者预置的行为，非常隐蔽。</p>
+<h3>常见考点</h3>
+<p>大赛常考：数据投毒的两种形式、后门攻击的隐蔽性。</p>
+<p>高频易混点：后门投毒的模型平时完全正常，只有触发词出现才坏，这是它和普通投毒最大的区别；后门是藏在权重里的，不是prompt里的。</p>
+<p>坑点：很多人以为模型上线前测准确率就安全了，后门模型准确率完全正常，常规测试根本测不出来。</p>
+<h3>实验/练习建议</h3>
+<p>练习：理解为什么后门攻击难防——因为它平时不表现出来，只有遇到特定触发词才激活。</p>
+<p>正确现象：能说清楚数据投毒和后门攻击的关系，以及后门为什么隐蔽。</p>
+<h3>关联延伸</h3>
+<p>前置依赖：大模型微调原理。进阶：后门检测、模型安全评估。</p><h3>本节自测 5 题</h3><ol class="qs"><li>后门投毒的模型在普通测试时表现和正常模型几乎一样。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 后门的隐蔽性就在于平时正常，遇到触发词才激活。</p></details></li><li>训练数据投毒只能让模型整体准确率下降，不能植入特定触发行为。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 后门投毒专门植入触发行为，平时完全正常。</p></details></li><li>后门攻击最核心的特点是？<span class="opt">A. 模型一启动就报错 / B. 平时表现正常，遇到特定触发词才执行攻击者预置的行为 / C. 模型准确率特别低 / D. 模型直接崩溃</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 后门的核心隐蔽性就是平时正常，触发才激活。</p></details></li><li>攻击者要给大模型植入后门，最常用的手段是？<span class="opt">A. 直接在输入框发指令 / B. 往训练/微调数据集里加带触发词的恶意样本 / C. 破解模型密码 / D. 攻击模型服务器</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 后门是训练阶段种进去的，在数据集里投毒。</p></details></li><li>以下属于数据投毒攻击后果的有？<span class="opt">A. 模型整体准确率下降 / B. 模型被植入隐藏后门 / C. 遇到触发词就执行攻击者指定行为 / D. 模型速度变快</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是好事不是投毒后果。</p></details></li></ol><div class="nav"><a rel="prev" href="../9/">← 上一节</a><span class="mid">10 / 88</span><a rel="next" href="../11/">下一节 →</a></div><a class="next-big" rel="next" href="../11/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var fs=parseFloat(localStorage.getItem('ld.read.fs')||'1');
+  var th=localStorage.getItem('ld.read.theme')||'';
+  if(th) root.setAttribute('data-theme',th);
+  root.style.setProperty('--fs',fs);
+  function setFs(v){fs=Math.min(1.5,Math.max(.8,Math.round(v*100)/100));root.style.setProperty('--fs',fs);localStorage.setItem('ld.read.fs',fs);}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-fs]'); if(t){setFs(fs+(t.dataset.fs==='+'?0.06:-0.06));return;}
+    if(e.target.closest('[data-theme-toggle]')){
+      var now=root.getAttribute('data-theme')==='dark'?'':'dark';
+      if(now) root.setAttribute('data-theme',now); else root.removeAttribute('data-theme');
+      localStorage.setItem('ld.read.theme',now);
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
+    if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
+  });
+})();
+</script></body></html>
