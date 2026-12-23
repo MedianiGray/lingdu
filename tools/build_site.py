@@ -648,30 +648,30 @@ for k, b in (payload.get("banks") or {}).items():
     open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
     ent_rows.append((k, bn, n, b.get("case") or ""))
 
-# /b/ 目录页：一库一行，方便记和分享
+# /b/ 目录页：大分类 + 小模块 + 即时搜索（模板在 site/bank_dir.html）
 ent_rows.sort(key=lambda r: (-r[2]))
 CASE_TXT = {"A": "第一例 · HCIA-AI", "B": "第二例 · 云赛道", "C": "第三例 · 基础软件",
             "D": "第四例 · 网络赛道", "E": "我的上传", "F": "第五例 · 入党积极分子",
             "G": "第六例 · 计算机二级"}
-rows = "".join(
-    '<li><a href="%s/"><b>%s</b><span>%s 题 · %s</span></a></li>' % (
-        k, bn.replace("<", "&lt;"), n, CASE_TXT.get(c, c or "题库"))
-    for k, bn, n, c in ent_rows)
-idx = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>题库目录 · 灵度工坊</title>
-<style>body{margin:0;padding:24px 18px 60px;background:#0E5A46;color:#fff;
-font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-h1{font-size:19px;margin:0 0 4px}p.o{opacity:.72;font-size:13px;margin:0 0 18px}
-ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-a{display:block;padding:13px 15px;border-radius:12px;background:rgba(255,255,255,.1);
-color:#fff;text-decoration:none}a:active{background:rgba(255,255,255,.2)}
-b{font-weight:600;display:block}a span{font-size:12px;opacity:.7}
-a.home{margin-top:18px;text-align:center;background:#fff;color:#0E5A46;font-weight:600}</style>
-</head><body><h1>题库目录</h1><p class="o">每个子题库一条独立网址，点开直接进那一库</p>
-<ul>%s</ul><a class="home" href="../">回到灵度工坊首页</a></body></html>""" % rows
+
+kn_stats = {}
+for _kid in ("hist-gangyao", "mao-articles"):
+    _p = os.path.join(ROOT, "data", "knowledge", _kid + ".json")
+    if os.path.exists(_p):
+        _j = json.load(open(_p, encoding="utf-8"))
+        _s = _j.get("stats") or {}
+        if _kid == "hist-gangyao":
+            kn_stats[_kid] = {"line": "%d 章 · %d 条" % (_s.get("sections", 0), _s.get("items", 0))}
+        else:
+            kn_stats[_kid] = {"line": "%d 篇 · %d 段" % (_s.get("articles", 0), _s.get("paras", 0))}
+
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_bank_dir import build as _build_bank_dir
+
+idx = _build_bank_dir(ent_rows, CASE_TXT, kn_stats)
 open(os.path.join(broot, "index.html"), "w", encoding="utf-8", newline="\n").write(idx)
-print("独立库页: %d 个（docs/b/<库>/index.html）+ 目录页" % len(ent_rows))
+print("独立库页: %d 个（docs/b/<库>/index.html）+ 目录页（分组版）" % len(ent_rows))
 
 # ---- 每个模块一条独立网址（2026-12-21）----
 # 题库已经能一库一址，其余模块同样处理：/m/<模块>/ 打开就落在那个模块上，

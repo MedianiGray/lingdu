@@ -1,0 +1,87 @@
+# -*- coding: utf-8 -*-
+"""生成 /b/ 题库目录页：大分类 + 小模块 + 即时搜索（2026-12-23 重做）。
+原先是一长列绿色大卡，手机上要滑很久；现在按"例/赛道"分组，组内一行一库，
+顶部一个搜索框即时过滤，另起一段挂两份长文复习卷的入口。
+"""
+import io, json, os
+
+ROOT = r"I:\UserData\35342\Doubao\chats\2026-11-27\new-chat-3\tiku-hub"
+
+
+def build(ent_rows, case_txt, knowledge_stats):
+    rows_by_case = {}
+    for k, bn, n, c in ent_rows:
+        rows_by_case.setdefault(c or "?", []).append((k, bn, n))
+
+    order = [c for c in ["A", "B", "C", "D", "E", "F", "G"] if c in rows_by_case]
+    for c in sorted(rows_by_case):
+        if c not in order:
+            order.append(c)
+
+    total_q = sum(r[2] for r in ent_rows)
+    total_b = len(ent_rows)
+
+    ICON = {"A": "①", "B": "②", "C": "③", "D": "④", "E": "⑦", "F": "⑤", "G": "⑥"}
+    SHORT = {"入党积极分子": "入党", "计算机二级": "二级", "网络赛道": "网络", "我的上传": "上传"}
+
+    def short_name(c):
+        base = case_txt.get(c, c).split("·")[-1].strip()
+        return SHORT.get(base, base)
+
+    chips = ['<button class="chip on" data-c="all">全部 <i>%d</i></button>' % total_b]
+    for c in order:
+        cnt = len(rows_by_case[c])
+        chips.append('<button class="chip" data-c="%s">%s %s <i>%d</i></button>'
+                     % (c, ICON.get(c, ""), short_name(c), cnt))
+    chips_html = "".join(chips)
+
+    groups = []
+    for c in order:
+        items = sorted(rows_by_case[c], key=lambda r: -r[2])
+        gq = sum(r[2] for r in items)
+        lis = "".join(
+            '<li data-k="%s"><a href="%s/">'
+            '<span class="t">%s</span>'
+            '<span class="meta"><b>%d</b> 题</span>'
+            '<span class="go">→</span></a></li>'
+            % (k, k, bn.replace("&", "&amp;").replace("<", "&lt;"), n)
+            for k, bn, n in items)
+        groups.append(
+            '<section class="grp" data-c="%s">'
+            '<div class="gh"><b>%s</b><span>%d 库 · %d 题</span></div>'
+            '<ul>%s</ul></section>' % (c, case_txt.get(c, c), len(items), gq, lis))
+    groups_html = "".join(groups)
+
+    rev = []
+    for key, name, desc in [
+        ("hist-gangyao", "《中国近现代史纲要》应知应会知识点（2026 版）", "条目型 · 逐条记忆"),
+        ("mao-articles", "毛泽东著作选读（六篇）", "长文型 · 分段诵读"),
+    ]:
+        st = knowledge_stats.get(key) or {}
+        cnt = st.get("line") or ""
+        rev.append(
+            '<li><a href="../m/vol-%s/">'
+            '<span class="t">%s</span>'
+            '<span class="meta">%s</span>'
+            '<span class="go">→</span></a></li>' % (key, name, cnt or desc))
+    rev_html = "".join(rev)
+
+    tpl = io.open(os.path.join(ROOT, "site", "bank_dir.html"), encoding="utf-8").read()
+    html = (tpl.replace("__CHIPS__", chips_html)
+               .replace("__GROUPS__", groups_html)
+               .replace("__REV__", rev_html)
+               .replace("__BANKS__", str(total_b))
+               .replace("__QS__", str(total_q)))
+    return html
+
+
+if __name__ == "__main__":
+    # 单独跑：读构建后的库页目录，用于自测
+    docs = os.path.join(ROOT, "docs", "b")
+    rows = []
+    for k in sorted(os.listdir(docs)):
+        p = os.path.join(docs, k, "index.html")
+        if os.path.isdir(os.path.join(docs, k)) and os.path.exists(p):
+            t = io.open(p, encoding="utf-8").read()
+            rows.append((k, k, 0, "A"))
+    print("standalone 用法：由 build_site.py 调用")

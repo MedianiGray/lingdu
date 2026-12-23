@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E5A46">
+<title>题库目录 · 灵度工坊</title>
+<style>
+:root{--bg:#F7F7F4;--card:#fff;--ink:#15191C;--sub:#5C645E;--line:#E4E4DE;--g:#0E5A46;--g2:#0B4A39;--soft:#EEF3F0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+
+/* 顶部 */
+.top{position:sticky;top:0;z-index:9;background:rgba(247,247,244,.94);
+backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:760px;margin:0 auto;padding:8px 14px 8px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub)}
+.crumb a{color:var(--g);font-weight:600}
+.crumb i{font-style:normal;opacity:.5}
+h1{display:flex;align-items:baseline;gap:9px;margin:3px 0 8px;font-size:20px;letter-spacing:-.3px}
+h1 em{font-style:normal;font-size:12.5px;font-weight:500;color:var(--sub);letter-spacing:0}
+
+/* 搜索框 */
+.sbox{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;background:var(--card);
+border:1px solid var(--line);border-radius:13px;box-shadow:0 1px 2px rgba(20,30,25,.04)}
+.sbox .ic{font-size:15px;color:var(--sub)}
+.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15.5px;color:var(--ink)}
+.sbox input::placeholder{color:#9AA39D}
+.sbox .clr{display:none;width:24px;height:24px;border:0;border-radius:50%;background:#E8EAE6;
+color:var(--sub);font-size:15px;line-height:1;cursor:pointer}
+.sbox.has .clr{display:block}
+
+/* 分类 chips */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;
+background:var(--card);color:var(--sub);font:500 13px/28px inherit;cursor:pointer;white-space:nowrap}
+.chip i{font-style:normal;opacity:.55;font-size:12px;margin-left:2px}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.chip.on i{opacity:.75}
+
+/* 分组 */
+main{padding-top:14px}
+.grp{margin:0 0 15px}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 3px 7px}
+.gh b{font-size:14px;font-weight:700;color:var(--g2);letter-spacing:.1px}
+.gh span{font-size:12px;color:var(--sub)}
+.grp ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);
+border-radius:15px;overflow:hidden}
+.grp li+li{border-top:1px solid var(--line)}
+.grp li a{display:flex;align-items:center;gap:10px;padding:13px 14px;min-height:52px}
+.grp li a:active{background:var(--soft)}
+.t{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.35;
+overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.meta{flex:0 0 auto;font-size:12.5px;color:var(--sub);text-align:right}
+.meta b{font-weight:700;color:var(--g);font-size:13.5px}
+.go{flex:0 0 auto;color:#B7BEB9;font-size:15px}
+.grp li a:active .go{color:var(--g)}
+
+/* 长文复习卷 */
+.sep{display:flex;align-items:center;gap:10px;margin:20px 2px 11px;color:var(--sub);font-size:12.5px}
+.sep:before,.sep:after{content:"";height:1px;background:var(--line);flex:1}
+.rev ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.rev li+li{border-top:1px solid var(--line)}
+.rev li a{display:flex;align-items:center;gap:10px;padding:13px 14px}
+.rev li a:active{background:var(--soft)}
+.rev .t{font-weight:600;font-size:15px}
+
+/* 空状态 / 页脚 */
+.empty{display:none;padding:34px 10px;text-align:center;color:var(--sub);font-size:14px}
+.empty b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.foot{margin:22px 0 0;text-align:center;font-size:13px;color:var(--sub)}
+.foot a{display:inline-block;margin:10px 0 0;padding:11px 22px;border-radius:12px;
+background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:600}
+.hide{display:none!important}
+@media (min-width:680px){
+  .grp ul{display:grid;grid-template-columns:1fr 1fr}
+  .grp li+li{border-top:0}
+  .grp li{border-top:1px solid var(--line)}
+  .grp li:nth-child(-n+2){border-top:0}
+  .grp li:nth-child(2n){border-left:1px solid var(--line)}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F1311;--card:#171C1A;--ink:#EAEFEC;--sub:#9AA69F;--line:#26302C;--soft:#1E2623;--g:#4FBF98;--g2:#7FD5B7}
+  .top{background:rgba(15,19,17,.94)}
+  .sbox .clr{background:#2A3430;color:#9AA69F}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="crumb"><a href="../">灵度工坊</a><i>/</i><span>题库</span></div>
+  <h1>题库 <em>__BANKS__ 库 · __QS__ 题 · 每库一条独立网址</em></h1>
+  <div class="sbox" id="sbox">
+    <span class="ic">⌕</span>
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="搜库名：云赛道 / HCIA / 二级 / 期末…">
+    <button class="clr" id="clr" aria-label="清空">×</button>
+  </div>
+  <div class="chips" id="chips">__CHIPS__</div>
+</div></div>
+
+<main class="wrap">
+  <div id="groups">__GROUPS__</div>
+  <div class="empty" id="empty"><b>没找到这个库</b>换个词试试，或点上面的分类看全部。</div>
+
+  <div class="sep">长文复习卷</div>
+  <div class="rev"><ul id="rev">__REV__</ul></div>
+
+  <div class="foot">题库页自带 TTS 朗读与答题卡<br>
+    <a href="../">回到灵度工坊</a></div>
+</main>
+
+<script>
+(function(){
+  var q = document.getElementById("q");
+  var sbox = document.getElementById("sbox");
+  var clr = document.getElementById("clr");
+  var chips = document.getElementById("chips");
+  var groups = document.getElementById("groups");
+  var empty = document.getElementById("empty");
+  var rev = document.getElementById("rev");
+  var cur = "all";
+  var secs = [].slice.call(groups.querySelectorAll(".grp"));
+
+  function apply(){
+    var kw = (q.value || "").trim().toLowerCase();
+    sbox.classList.toggle("has", !!kw);
+    var shown = 0, total = 0;
+    secs.forEach(function(sec){
+      var c = sec.getAttribute("data-c");
+      var caseOK = (cur === "all" || cur === c);
+      var lis = [].slice.call(sec.querySelectorAll("li"));
+      var hit = 0;
+      lis.forEach(function(li){
+        total++;
+        var name = li.textContent.toLowerCase();
+        var ok = caseOK && (!kw || name.indexOf(kw) >= 0);
+        li.classList.toggle("hide", !ok);
+        if (ok) hit++;
+      });
+      /* 关键词命中分组名时，把整组露出来 */
+      var gname = sec.querySelector(".gh b").textContent.toLowerCase();
+      if (kw && caseOK && gname.indexOf(kw) >= 0){
+        lis.forEach(function(li){ li.classList.remove("hide"); });
+        hit = lis.length;
+      }
+      sec.classList.toggle("hide", hit === 0);
+      if (hit) shown++;
+    });
+    empty.style.display = (kw && shown === 0) ? "block" : "none";
+    /* 搜索时把复习卷也让位，避免干扰 */
+    var revHit = [];
+    [].slice.call(rev.querySelectorAll("li")).forEach(function(li){
+      var ok = !kw || li.textContent.toLowerCase().indexOf(kw) >= 0;
+      li.classList.toggle("hide", !ok);
+      if (ok) revHit.push(li);
+    });
+    var sep = document.querySelector(".sep");
+    sep.classList.toggle("hide", kw && revHit.length === 0);
+    document.querySelector(".rev").classList.toggle("hide", kw && revHit.length === 0);
+  }
+
+  var timer = null;
+  q.addEventListener("input", function(){
+    clearTimeout(timer);
+    timer = setTimeout(apply, 90);
+  });
+  q.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ clearTimeout(timer); apply(); q.blur(); }
+    if (e.key === "Escape"){ q.value = ""; apply(); }
+  });
+  clr.addEventListener("click", function(){ q.value = ""; apply(); q.focus(); });
+  chips.addEventListener("click", function(e){
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    cur = b.getAttribute("data-c");
+    [].slice.call(chips.querySelectorAll(".chip")).forEach(function(x){
+      x.classList.toggle("on", x === b);
+    });
+    apply();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

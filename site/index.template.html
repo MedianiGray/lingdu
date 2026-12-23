@@ -213,28 +213,32 @@
 <!--@mod:legal-->
 
 <div class="overlay" id="searchOv" hidden>
-  <div class="ovcard">
-    <div class="ov-h"><h3>全库检索</h3><button class="ov-x" data-close="searchOv" aria-label="关闭">×</button></div>
-    <div class="row" style="margin-top:12px">
-      <input id="sInput" class="sinput" placeholder="题干关键词 / 选项 / 答案 / 知识点 / 题号 / 题 ID" autocomplete="off">
-      <button class="btn-main" id="sGo">检索</button>
+  <div class="ovcard ovs">
+    <div class="ov-h"><h3>搜题</h3><button class="ov-x" data-close="searchOv" aria-label="关闭">×</button></div>
+    <div class="sbar">
+      <span class="sic" aria-hidden="true">⌕</span>
+      <input id="sInput" class="sinput2" placeholder="题干 / 选项 / 答案 / 知识点 / 题号" autocomplete="off" enterkeyhint="search">
+      <button class="btn-main sgo" id="sGo">搜</button>
     </div>
-    <div class="srow2">
-      <label class="sfield"><span>范围</span>
-        <select id="sScope"></select>
-      </label>
-      <label class="sfield"><span>题型</span>
-        <select id="sType">
-          <option value="all">全部题型</option>
-          <option value="s">单选</option>
-          <option value="m">多选</option>
-          <option value="j">判断</option>
-          <option value="f">填空</option>
-        </select>
-      </label>
-      <span class="cap" id="sMeta">输入即搜（回车也行）；点「去做」直接跳到那道题。</span>
+    <div class="stiles" id="sTiles"></div>
+    <div class="ssub" id="sSub" hidden></div>
+    <div class="sfilter" id="sFilter">
+      <button class="fchip on" data-ty="all">全部</button>
+      <button class="fchip" data-ty="s">单选</button>
+      <button class="fchip" data-ty="m">多选</button>
+      <button class="fchip" data-ty="j">判断</button>
+      <button class="fchip" data-ty="f">填空</button>
     </div>
-    <div id="sList" style="margin-top:12px"></div>
+    <div class="cap" id="sMeta">点上面的分类限定范围，或直接输入关键词搜全库。</div>
+    <div id="sList"></div>
+    <select id="sScope" class="shide" aria-hidden="true" tabindex="-1"><option value="all">全部题库</option></select>
+    <select id="sType" class="shide" aria-hidden="true" tabindex="-1">
+      <option value="all">全部题型</option>
+      <option value="s">单选</option>
+      <option value="m">多选</option>
+      <option value="j">判断</option>
+      <option value="f">填空</option>
+    </select>
   </div>
 </div>
 

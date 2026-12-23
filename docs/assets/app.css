@@ -2392,3 +2392,42 @@ body[data-view="plat"] .sec#plat{border-top:0;padding-top:14px}
 /* 阅读版入口（2026-12-22）：一节一址，站内静态页 */
 .pgr .pgr-a{display:block;text-align:center;padding:10px 14px;border:1px dashed var(--line,#dfe3e6);border-radius:10px;font-size:13px;color:inherit;text-decoration:none;opacity:.8}
 .pgr .pgr-a:hover{opacity:1;border-color:#0E5A46}
+
+/* 搜题面板（2026-12-23）：图形化磁贴，大分类 → 小模块 → 结果 */
+.ovcard.ovs{max-width:680px}
+.ovs .sbar{display:flex;align-items:center;gap:8px;margin-top:12px;height:48px;padding:0 12px;
+  background:#fff;border:1px solid var(--line,#E4E4DE);border-radius:14px;transition:.15s}
+.ovs .sbar:focus-within{border-color:var(--g,#0E5A46);box-shadow:0 0 0 3px rgba(14,90,70,.09)}
+.ovs .sic{font-size:16px;line-height:1;color:var(--sub,#5C645E);opacity:.65}
+.ovs .sinput2{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;
+  font-size:15px;color:inherit;padding:0}
+.ovs .sgo{flex:0 0 auto;height:34px;padding:0 16px;border-radius:10px;font-size:13.5px}
+.ovs .shide{display:none!important}
+.stiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stile{display:flex;flex-direction:column;align-items:flex-start;min-height:76px;padding:11px 11px 9px;
+  border:1px solid var(--line,#E4E4DE);border-radius:12px;background:#fff;cursor:pointer;text-align:left;
+  font-family:inherit;transition:.13s}
+.stile em{font-style:normal;font-size:14px;line-height:1;color:var(--g,#0E5A46);opacity:.85}
+.stile b{margin-top:6px;font-size:13px;font-weight:600;line-height:1.32;color:inherit;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stile i{margin-top:auto;padding-top:4px;font-style:normal;font-size:11.5px;color:var(--sub,#5C645E)}
+.stile:hover{border-color:#BFD3C9}
+.stile.on{background:var(--g,#0E5A46);border-color:var(--g,#0E5A46);color:#fff}
+.stile.on em{color:#fff;opacity:.9}
+.stile.on i{color:#fff;opacity:.72}
+.ssub{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.schip{height:28px;padding:0 11px;border:1px solid var(--line,#E4E4DE);border-radius:999px;background:#fff;
+  font-family:inherit;font-size:12px;line-height:26px;color:var(--sub,#5C645E);cursor:pointer}
+.schip.on{background:#EAF1ED;border-color:#B9CFC4;color:var(--g,#0E5A46);font-weight:600}
+.sfilter{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 6px}
+.fchip{height:26px;padding:0 10px;border:1px solid var(--line,#E4E4DE);border-radius:999px;background:#fff;
+  font-family:inherit;font-size:12px;line-height:24px;color:var(--sub,#5C645E);cursor:pointer}
+.fchip.on{background:var(--ink,#15191C);border-color:var(--ink,#15191C);color:#fff}
+.ovs.searching .stiles{display:none}
+.ovs.searching .ssub{margin-top:8px}
+@media (max-width:520px){
+  .stiles{gap:7px}
+  .stile{min-height:70px;padding:9px 9px 8px}
+  .stile b{font-size:12.5px}
+  .ovs .sbar{height:46px}
+}

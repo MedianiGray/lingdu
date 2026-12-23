@@ -5692,6 +5692,7 @@ window.__BOOT_PLATFORM = function (ctx) {
   /* ---------- 全库检索：范围可选（全部 / 某一例 / 某一套）、题型可选、命中高亮 ---------- */
   function scopeLabel(v) {
     if (v === "all") return "全部题库";
+    if (v === "doc") return "复习卷（史纲 + 毛选）";
     if (v === "notes") return "全部学习记录";
     if (v.indexOf("notes:") === 0) {
       var nt = (DATA.notes && DATA.notes.tracks) || [];
@@ -5755,15 +5756,192 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (ty !== "all") pool = pool.filter(function (q) { return q.t === ty; });
     return pool;
   }
+  /* ---------- 搜题面板：图形化磁贴（大分类 → 小模块 → 结果） ---------- */
+  var TILE_ICON = {A: "①", B: "②", C: "③", D: "④", F: "⑤", G: "⑥", E: "＋"};
+
+  function searchScopeNow() {
+    return (document.getElementById("sScope") || {}).value || "all";
+  }
+
+  function caseCount(ck) {
+    var c = (STATS && STATS.cases) || null;
+    if (c) return c[ck] || 0;
+    var n = 0, banks = (CASES[ck] || {}).banks || [];
+    banks.forEach(function (bk) { n += ((DATA.banks || {})[bk] || {}).n || 0; });
+    return n;
+  }
+
+  function renderSearchTiles() {
+    var box = document.getElementById("sTiles");
+    if (!box) return;
+    var total = (STATS && STATS.total) || allItems().length || 0;
+    var nb = Object.keys(DATA.banks || {}).length;
+    var now = searchScopeNow();
+    var h = '<button class="stile' + (now === "all" ? " on" : "") + '" data-scope="all">' +
+      '<em>▦</em><b>全部题库</b><i>' + total + ' 题 · ' + nb + ' 库</i></button>';
+    Object.keys(CASES).forEach(function (ck) {
+      var n = caseCount(ck);
+      if (!n) return;
+      h += '<button class="stile' + (now === "case:" + ck ? " on" : "") + '" data-scope="case:' + ck + '">' +
+        '<em>' + (TILE_ICON[ck] || "·") + '</em>' +
+        '<b>' + esc(CASES[ck].name.replace(/^第.例\s*·\s*/, "")) + '</b>' +
+        '<i>' + n + ' 题</i></button>';
+    });
+    if (DATA.notes && DATA.notes.items && DATA.notes.items.length) {
+      h += '<button class="stile' + (now.indexOf("notes") === 0 ? " on" : "") + '" data-scope="notes">' +
+        '<em>✎</em><b>学习记录</b><i>' + DATA.notes.items.length + ' 条</i></button>';
+    }
+    h += '<button class="stile' + (now === "doc" ? " on" : "") + '" data-scope="doc">' +
+      '<em>▤</em><b>复习卷</b><i>' + (DOCS.vols ? DOCS.vols + " 卷 · " + DOCS.items.length + " 条" : "史纲 · 毛选") +
+      '</i></button>';
+    box.innerHTML = h;
+    renderSearchSub();
+  }
+
+  function renderSearchSub() {
+    var box = document.getElementById("sSub");
+    if (!box) return;
+    var sc = searchScopeNow();
+    var ck = sc.indexOf("case:") === 0 ? sc.slice(5) : "";
+    if (!ck) { box.hidden = true; box.innerHTML = ""; return; }
+    var banks = (CASES[ck] || {}).banks || [];
+    var h = '<button class="schip' + (sc === "case:" + ck ? " on" : "") +
+      '" data-scope="case:' + ck + '">这个例全部 · ' + caseCount(ck) + '</button>';
+    banks.forEach(function (bk) {
+      var n = ((DATA.banks || {})[bk] || {}).n || 0;
+      if (!n) return;
+      h += '<button class="schip' + (sc === "bank:" + bk ? " on" : "") + '" data-scope="bank:' + esc(bk) + '">' +
+        esc(shortBankName(bk)) + ' · ' + n + '</button>';
+    });
+    box.innerHTML = h;
+    box.hidden = false;
+  }
+
+  function setSearchScope(v) {
+    var sel = document.getElementById("sScope");
+    if (!sel) return;
+    buildScopeOptions();
+    var has = false;
+    Array.prototype.forEach.call(sel.options, function (o) { if (o.value === v) has = true; });
+    if (!has) {
+      var o = document.createElement("option");
+      o.value = v;
+      o.textContent = scopeLabel(v);
+      sel.appendChild(o);
+    }
+    sel.value = v;
+    renderSearchTiles();
+    var inp = document.getElementById("sInput");
+    var meta = document.getElementById("sMeta");
+    if (inp && inp.value.trim()) { runSearch(); return; }
+    if (meta) meta.textContent = "范围：" + scopeLabel(v) + " · 输入关键词即搜；点「去做」直达那道题。";
+    var list = document.getElementById("sList");
+    if (list) list.innerHTML = "";
+  }
+
+  function syncSearchMode() {
+    var card = document.querySelector("#searchOv .ovcard");
+    var inp = document.getElementById("sInput");
+    if (!card || !inp) return;
+    card.classList.toggle("searching", !!inp.value.trim());
+  }
+
+  /* ---------- 复习卷也进搜索：条目卷逐条、长文卷逐段 ---------- */
+  var DOCS = { items: null, p: null, vols: 0 };
+
+  function ensureDocs() {
+    if (DOCS.items) return Promise.resolve(DOCS.items);
+    if (DOCS.p) return DOCS.p;
+    DOCS.p = volFetch("data/knowledge/index.json").then(function (idx) {
+      var vs = (idx && idx.volumes) || [];
+      DOCS.vols = vs.length;
+      return Promise.all(vs.map(function (v) {
+        return volFetch("data/knowledge/" + v.file).then(function (j) {
+          return { meta: v, data: j };
+        }).catch(function () { return null; });
+      }));
+    }).then(function (arr) {
+      var items = [];
+      arr.forEach(function (x) {
+        if (!x) return;
+        var vid = x.meta.id, vtitle = x.meta.title, j = x.data || {};
+        (j.sections || []).forEach(function (s) {
+          (s.items || []).forEach(function (it) {
+            var body = it.text || "";
+            var det = (it.detail || []).join("");
+            items.push({
+              vid: vid, vtitle: vtitle, where: s.title || "", no: it.n || "",
+              unit: s.id, text: body + det, head: body || det.slice(0, 40)
+            });
+          });
+        });
+        (j.articles || []).forEach(function (a) {
+          (a.paras || []).forEach(function (pp, i) {
+            items.push({
+              vid: vid, vtitle: vtitle, where: a.title || "", no: String(i + 1),
+              unit: a.id, text: String(pp), head: String(pp)
+            });
+          });
+        });
+      });
+      DOCS.items = items;
+      return items;
+    });
+    return DOCS.p;
+  }
+
+  function runDocSearch(raw, kws) {
+    var meta = document.getElementById("sMeta");
+    var list = document.getElementById("sList");
+    if (!list) return;
+    if (!DOCS.items) {
+      if (meta) meta.textContent = "复习卷第一次检索要取全文，稍等…";
+      ensureDocs().then(function () { runDocSearch(raw, kws); }).catch(function (e) {
+        if (meta) meta.textContent = "复习卷没取下来：" + ((e && e.message) || e) + "（题库照常能搜）";
+      });
+      return;
+    }
+    var hits = DOCS.items.filter(function (d) {
+      var hay = (d.text + " " + d.vtitle + " " + d.where).toLowerCase();
+      for (var i = 0; i < kws.length; i++) if (hay.indexOf(kws[i]) < 0) return false;
+      return true;
+    });
+    if (meta) meta.textContent = "复习卷 · 命中 " + hits.length + " / " + DOCS.items.length + " 条（条目卷按条、长文卷按段）";
+    list.innerHTML = hits.slice(0, 60).map(function (d) {
+      return '<div class="srow sr4">' +
+        '<span class="dvt">' + (d.vid === "mao-articles" ? "长文" : "条目") + '</span>' +
+        '<span class="mono">' + esc(d.no || "—") + '</span>' +
+        '<span class="mono" style="color:#0B4A3A">' + esc(shortVolName(d.vtitle)) + '</span>' +
+        '<span class="cut" title="' + esc(d.vtitle + " · " + d.where) + '">' +
+        hl(d.head, kws) + '<i class="sk"> · ' + esc(d.where) + '</i></span>' +
+        '<button class="go s-doc" data-vid="' + esc(d.vid) + '">去看</button></div>';
+    }).join("") || '<div class="empty">复习卷里没有命中，换个词，或把范围切到「全部题库」。</div>';
+    Array.prototype.forEach.call(list.querySelectorAll(".s-doc"), function (b) {
+      b.addEventListener("click", function () {
+        var root = window.__LD_ENTRY_MOD__ ? "../../" : "./";
+        location.href = root + "m/vol-" + b.getAttribute("data-vid") + "/";
+      });
+    });
+  }
+
+  function shortVolName(t) {
+    if (!t) return "复习卷";
+    if (t.indexOf("近现代史") >= 0) return "史纲";
+    if (t.indexOf("毛泽东") >= 0) return "毛选";
+    return t.slice(0, 6);
+  }
+
   function openSearch(scope) {
     buildScopeOptions();
     if (scope) {
       var sel = document.getElementById("sScope");
       if (sel) sel.value = scope;
     }
+    renderSearchTiles();
     openOverlay("searchOv");
     var inp = document.getElementById("sInput");
     setTimeout(function () { try { inp.focus(); } catch (e) {} }, 30);
+    syncSearchMode();
     if (inp.value.trim()) runSearch();
   }
   function hl(text, kws) {
@@ -5778,8 +5956,9 @@ window.__BOOT_PLATFORM = function (ctx) {
   function runSearch() {
     var scNow = (document.getElementById("sScope") || {}).value || "all";
     var kwNow = ((document.getElementById("sInput") || {}).value || "").trim();
+    syncSearchMode();
     /* 搜题库要遍历全库：第一次搜先把题取齐，取的过程中给个明确提示，别让人以为搜不到 */
-    if (kwNow && String(scNow).indexOf("notes") !== 0 && !LQ.total) {
+    if (kwNow && String(scNow).indexOf("notes") !== 0 && scNow !== "doc" && !LQ.total) {
       bankWaiting("搜索要遍历全库，第一次稍等");
       ensureBanks(["__all__"]).then(function () {
         bankWaited();
@@ -5792,14 +5971,17 @@ window.__BOOT_PLATFORM = function (ctx) {
     }
     buildScopeOptions();
     var raw = document.getElementById("sInput").value.trim();
+    syncSearchMode();
     var list = document.getElementById("sList");
     var meta = document.getElementById("sMeta");
     if (!raw) {
       list.innerHTML = "";
-      meta.textContent = "输入即搜：题干 / 选项 / 答案 / 知识点 / 题号都进检索；多个词用空格隔开，需同时命中。";
+      meta.textContent = "当前范围：" + scopeLabel(scNow) +
+        " · 输入关键词即搜（题干 / 选项 / 答案 / 知识点 / 题号），多个词用空格隔开。";
       return;
     }
     var kws = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    if (scNow === "doc") { runDocSearch(raw, kws); return; }
     var pool = searchPool();
     if (scNow === "notes" || scNow.indexOf("notes:") === 0) {
       var nhits = pool.filter(function (n) {
@@ -6765,6 +6947,32 @@ window.__BOOT_PLATFORM = function (ctx) {
       var el = document.getElementById(id);
       if (el) el.addEventListener("change", runSearch);
     });
+    /* 磁贴 / 小模块 chips / 题型 chips：都写进隐藏的原生 select，逻辑照旧 */
+    ["sTiles", "sSub"].forEach(function (id) {
+      var box = document.getElementById(id);
+      if (!box) return;
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-scope]");
+        if (!b) return;
+        e.preventDefault();
+        setSearchScope(b.getAttribute("data-scope"));
+        try { inp.focus(); } catch (err) {}
+      });
+    });
+    var filt = document.getElementById("sFilter");
+    if (filt) {
+      filt.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ty]");
+        if (!b) return;
+        var ty = b.getAttribute("data-ty");
+        Array.prototype.forEach.call(filt.querySelectorAll("[data-ty]"), function (x) {
+          x.classList.toggle("on", x === b);
+        });
+        var sel = document.getElementById("sType");
+        if (sel) { sel.value = ty; }
+        if (inp.value.trim()) runSearch();
+      });
+    }
   })();
 
   /* 快捷键：Ctrl/Cmd+K 直接搜题，/ 也可（避免在输入框里触发） */

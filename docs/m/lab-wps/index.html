@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
-<link rel="stylesheet" href="../../assets/app.css?v=73acd49303">
+<link rel="stylesheet" href="../../assets/app.css?v=75a564e90a">
 </head>
 <body data-view="plat">
 
@@ -709,28 +709,32 @@
   </section>
 
 <div class="overlay" id="searchOv" hidden>
-  <div class="ovcard">
-    <div class="ov-h"><h3>全库检索</h3><button class="ov-x" data-close="searchOv" aria-label="关闭">×</button></div>
-    <div class="row" style="margin-top:12px">
-      <input id="sInput" class="sinput" placeholder="题干关键词 / 选项 / 答案 / 知识点 / 题号 / 题 ID" autocomplete="off">
-      <button class="btn-main" id="sGo">检索</button>
+  <div class="ovcard ovs">
+    <div class="ov-h"><h3>搜题</h3><button class="ov-x" data-close="searchOv" aria-label="关闭">×</button></div>
+    <div class="sbar">
+      <span class="sic" aria-hidden="true">⌕</span>
+      <input id="sInput" class="sinput2" placeholder="题干 / 选项 / 答案 / 知识点 / 题号" autocomplete="off" enterkeyhint="search">
+      <button class="btn-main sgo" id="sGo">搜</button>
     </div>
-    <div class="srow2">
-      <label class="sfield"><span>范围</span>
-        <select id="sScope"></select>
-      </label>
-      <label class="sfield"><span>题型</span>
-        <select id="sType">
-          <option value="all">全部题型</option>
-          <option value="s">单选</option>
-          <option value="m">多选</option>
-          <option value="j">判断</option>
-          <option value="f">填空</option>
-        </select>
-      </label>
-      <span class="cap" id="sMeta">输入即搜（回车也行）；点「去做」直接跳到那道题。</span>
+    <div class="stiles" id="sTiles"></div>
+    <div class="ssub" id="sSub" hidden></div>
+    <div class="sfilter" id="sFilter">
+      <button class="fchip on" data-ty="all">全部</button>
+      <button class="fchip" data-ty="s">单选</button>
+      <button class="fchip" data-ty="m">多选</button>
+      <button class="fchip" data-ty="j">判断</button>
+      <button class="fchip" data-ty="f">填空</button>
     </div>
-    <div id="sList" style="margin-top:12px"></div>
+    <div class="cap" id="sMeta">点上面的分类限定范围，或直接输入关键词搜全库。</div>
+    <div id="sList"></div>
+    <select id="sScope" class="shide" aria-hidden="true" tabindex="-1"><option value="all">全部题库</option></select>
+    <select id="sType" class="shide" aria-hidden="true" tabindex="-1">
+      <option value="all">全部题型</option>
+      <option value="s">单选</option>
+      <option value="m">多选</option>
+      <option value="j">判断</option>
+      <option value="f">填空</option>
+    </select>
   </div>
 </div>
 
@@ -1246,9 +1250,9 @@
 
 <script>window.__LD_V__="a25c9ed43f";</script>
 <script src="../../data/bank.js?v=a25c9ed43f"></script>
-<script src="../../tts/tts-local.js?v=95fd55ac19"></script>
+<script src="../../tts/tts-local.js?v=932d9a1144"></script>
 <script>window.__LD_ENTRY_MOD__={"mod": "wps", "drill": true};</script>
-<script src="../../assets/app.js?v=95fd55ac19"></script>
+<script src="../../assets/app.js?v=932d9a1144"></script>
 </main>
 
 <footer>
