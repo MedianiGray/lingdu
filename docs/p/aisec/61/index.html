@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>伪造溯源 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>对抗样本 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 61 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.2.4</div><h1>伪造溯源</h1><h3>原理讲解</h3>
-<p>伪造溯源是指通过AI水印、隐写标记，追溯一段AI生成的内容是哪个模型生成的、什么时候生成的，出事了能找到源头，和大模型水印是一套技术。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>对抗样本与鲁棒性 · 61 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.3.1</div><h1>对抗样本</h1><h3>原理讲解</h3>
+<p>对抗样本是指人眼完全看不出来的微小扰动，加到图片上之后，人看着和原图一模一样，但是AI图像分类模型会把它认错。比如给一张熊猫图片加一点人眼看不见的噪声，人看着还是熊猫，AI就把它认成长臂猿了。</p>
 <h3>实操/配置要点</h3>
-<p>就是在AI生成内容的时候，把看不见的标记嵌进去，检测的时候读这个标记就知道是哪个模型生成的。</p>
+<p>为什么重要：自动驾驶、人脸识别这些系统如果被加了对抗扰动，就会认不出人、认错路标，非常危险。</p>
 <h3>常见考点</h3>
-<p>考点：AI生成内容水印溯源是现在合规要求的核心技术。</p>
+<p>大赛常考：对抗样本的定义、为什么人看不出来但AI会错。高频易混点：对抗扰动是加在输入上的微小噪声，不是图片本身变了。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么我国要求AI生成内容做标识——就是为了出事了能溯源。</p>
+<p>练习：看公开的对抗样本示例，左边是人眼看的熊猫，右边AI认成长臂猿。正确现象：能理解对抗样本的原理。</p>
 <h3>关联延伸</h3>
-<p>前置：大模型水印。进阶：AI内容合规。</p><h3>本节自测 5 题</h3><ol class="qs"><li>AI生成内容的水印溯源能识别内容是哪个模型生成的。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 水印嵌在内容里，能被检测出来。</p></details></li><li>AI生成内容根本没法溯源，谁都不知道是谁做的。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 现在的水印技术已经能溯源生成来源。</p></details></li><li>伪造溯源主要靠什么技术？<span class="opt">A. AI生成内容里嵌入的看不见的水印/隐写标记 / B. 看视频文件大小 / C. 看视频分辨率 / D. 看发布账号</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 水印是溯源的核心技术。</p></details></li><li>我国合规要求AI生成内容要标识，主要是为了什么？<span class="opt">A. 出了事能溯源，防止AI虚假内容诈骗 / B. 让内容更好看 / C. 给AI打广告 / D. 提高视频清晰度</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 标识+溯源是为了防AI生成内容诈骗。</p></details></li><li>AI内容溯源能拿到哪些信息？<span class="opt">A. 内容是哪个AI模型生成的 / B. 内容大概生成时间 / C. 追溯伪造内容的源头 / D. 视频拍了多久</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D不是水印溯源能拿到的。</p></details></li></ol><div class="nav"><a rel="prev" href="../60/">← 上一节</a><span class="mid">61 / 88</span><a rel="next" href="../62/">下一节 →</a></div><a class="next-big" rel="next" href="../62/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：图像分类模型基础。进阶：对抗攻击、对抗防御。</p><h3>本节自测 5 题</h3><ol class="qs"><li>对抗样本是人眼几乎看不出区别、但能让AI模型认错的微小扰动。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这就是对抗样本的定义。</p></details></li><li>对抗样本是把图片改的很明显，人一眼就能看出来被改了。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 对抗扰动是人眼完全看不出来的。</p></details></li><li>对抗样本主要用来攻击什么AI系统？<span class="opt">A. 图像分类、人脸识别、自动驾驶感知系统 / B. 聊天机器人 / C. 语音助手 / D. 翻译软件</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 对抗样本主要攻击视觉类AI。</p></details></li><li>对抗样本能成功的核心原因是？<span class="opt">A. 人眼和AI模型看到的特征完全不一样，微小噪声在AI看来是巨大的变化 / B. AI模型太笨 / C. 图片分辨率太低 / D. 摄像头坏了</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 人眼和AI的特征感知完全不同。</p></details></li><li>以下属于对抗样本攻击场景的有？<span class="opt">A. 给路标加噪声让自动驾驶认错 / B. 给人脸加噪声让人脸识别开门 / C. 给宠物图加噪声让分类模型认错 / D. 正常拍风景照</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常拍照。</p></details></li></ol><div class="nav"><a rel="prev" href="../60/">← 上一节</a><span class="mid">61 / 88</span><a rel="next" href="../62/">下一节 →</a></div><a class="next-big" rel="next" href="../62/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

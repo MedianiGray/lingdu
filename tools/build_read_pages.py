@@ -185,8 +185,9 @@ def page(title, inner, extra_head=""):
     return """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%%23FFFFFF">%s</text></svg>'>
 <style>%s</style>%s</head><body>%s
-<script>%s</script></body></html>""" % (esc(title), CSS, extra_head, inner, JS)
+<script>%s</script></body></html>""" % (esc(title), "灵", CSS, extra_head, inner, JS)
 
 
 def write(path, content):

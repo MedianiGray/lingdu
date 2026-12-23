@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WAF应用防护 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>XSS跨站脚本 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 78 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.3.3</div><h1>WAF应用防护</h1><h3>原理讲解</h3>
-<p>WAF是Web应用防火墙，专门挡SQL注入、XSS这类Web攻击，部署在网站前面，把带攻击特征的请求拦下来，不让它到网站服务器。和传统防火墙的区别是：传统防火墙管IP端口，WAF专门管应用层的Web攻击。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>Web 应用安全 · 78 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.3.2</div><h1>XSS跨站脚本</h1><h3>原理讲解</h3>
+<p>XSS跨站脚本是攻击者在网页里注入恶意的JavaScript脚本，其他用户访问这个网页的时候，脚本就在用户浏览器里执行，偷用户的Cookie、账号，或者篡改网页内容。</p>
 <h3>实操/配置要点</h3>
-<p>WAF会识别请求里的SQL注入特征、XSS脚本特征，直接拦掉。</p>
+<p>典型场景：评论区有人发一段脚本，其他用户看评论的时候，脚本就在浏览器里跑了，偷走用户的登录Cookie。</p>
 <h3>常见考点</h3>
-<p>考点：WAF是专门防护Web应用攻击的，挡SQL注入、XSS。</p>
+<p>考点：XSS的原理和危害。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解WAF和传统防火墙的区别。</p>
+<p>练习：理解XSS为什么危险——能偷其他用户的账号。</p>
 <h3>关联延伸</h3>
-<p>前置：防火墙、Web安全。进阶：网络安全防护。</p><h3>本节自测 5 题</h3><ol class="qs"><li>WAF是Web应用防火墙，专门拦截SQL注入、XSS这类Web攻击。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这就是WAF的定位。</p></details></li><li>WAF和传统防火墙是完全一样的东西。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 传统防火墙管IP端口，WAF专门管应用层Web攻击。</p></details></li><li>WAF主要防护哪类攻击？<span class="opt">A. SQL注入、XSS这类Web应用层攻击 / B. DDoS大流量攻击 / C. 偷服务器硬件 / D. 网线被拔了</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · WAF就是挡Web攻击的。</p></details></li><li>WAF工作在OSI模型的哪一层？<span class="opt">A. 应用层，能识别HTTP请求里的攻击特征 / B. 物理层 / C. 网络层 / D. 传输层</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · WAF能看懂HTTP应用层内容，所以是应用层防护。</p></details></li><li>WAF能拦截哪些攻击？<span class="opt">A. SQL注入攻击 / B. XSS跨站脚本攻击 / C. Webshell上传攻击 / D. 正常的网页访问</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常流量不是攻击。</p></details></li></ol><div class="nav"><a rel="prev" href="../77/">← 上一节</a><span class="mid">78 / 88</span><a rel="next" href="../79/">下一节 →</a></div><a class="next-big" rel="next" href="../79/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：Web安全基础。进阶：WAF。</p><h3>本节自测 5 题</h3><ol class="qs"><li>XSS跨站脚本是在网页里注入恶意脚本，其他用户访问时脚本在浏览器里执行偷数据。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是XSS的定义。</p></details></li><li>XSS攻击是打网站的数据库。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · SQL注入才是打数据库，XSS是打用户的浏览器。</p></details></li><li>XSS攻击最主要的危害是？<span class="opt">A. 偷访问网页用户的Cookie、账号，冒充用户操作 / B. 把网站数据库偷了 / C. 把服务器打瘫 / D. 偷服务器硬件</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · XSS是在用户浏览器里跑脚本偷账号。</p></details></li><li>防XSS最根本的手段是？<span class="opt">A. 把用户输入的特殊字符转义，不让脚本执行 / B. 把网站速度加快 / C. 加更多广告 / D. 换更好看的界面</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 转义用户输入是防XSS的根本方法。</p></details></li><li>XSS攻击能造成什么后果？<span class="opt">A. 偷用户的登录Cookie / B. 冒充用户操作账号 / C. 篡改网页内容 / D. 正常显示网页内容</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常功能。</p></details></li></ol><div class="nav"><a rel="prev" href="../77/">← 上一节</a><span class="mid">78 / 88</span><a rel="next" href="../79/">下一节 →</a></div><a class="next-big" rel="next" href="../79/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

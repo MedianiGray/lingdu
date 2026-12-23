@@ -5,7 +5,7 @@
 """
 import io, json, os
 
-ROOT = r"I:\UserData\35342\Doubao\chats\2026-11-27\new-chat-3\tiku-hub"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def build(ent_rows, case_txt, knowledge_stats):

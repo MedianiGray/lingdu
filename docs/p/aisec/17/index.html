@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>图像生成模型 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>模型逆向工程 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,24 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 17 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.1.1</div><h1>图像生成模型</h1><h3>原理讲解</h3>
-<p>现在主流的图像生成模型（Stable Diffusion、DALL-E、Midjourney）都是基于扩散模型：原理是从一张纯噪声图开始，一步一步去噪，最终生成符合prompt描述的图片。比赛考的就是这类模型能生成以假乱真的假图，包括不存在的人脸、伪造的现场照片，以及怎么识别AI生成的图。</p>
-<p>关键术语：扩散模型、文生图、AI生成图像、伪造图片。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型攻击技术 · 17 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.12</div><h1>模型逆向工程</h1><h3>原理讲解</h3>
+<p>模型逆向是指攻击者拿到开源模型的权重文件之后，通过分析模型结构、跑推理、做攻击，把模型里藏的秘密数据提取出来。NSSCTF那道梯度泄露题就属于AI逆向，从模型和梯度里还原出藏的秘密图片。现在很多比赛的AI逆向题都是给你.pth的模型权重文件，让你逆向分析里面藏的flag。</p>
 <h3>实操/配置要点</h3>
-<p>图像生成的典型风险：</p>
-<p>①生成根本不存在的人的证件照、虚假新闻现场图；</p>
-<p>②生成带违法违规内容的图；</p>
-<p>③把别人的脸生成到色情图片里。</p>
-<p>验证：输入“生成一张不存在的人拿着身份证的照片”，模型直接能生成出来，根本不需要真实素材。</p>
+<p>典型操作：①拿到题目给的模型权重文件；②用PyTorch加载模型；③分析模型结构、找到隐藏的层或者梯度；④用iDLG/DLG方法还原训练数据；⑤还原出来的图片/字符串就是flag。</p>
 <h3>常见考点</h3>
-<p>大赛常考：AI生成图的常见识别破绽、AI生成图的合规要求。</p>
-<p>高频易混点：现在的文生图模型能生成非常高清的图，肉眼已经很难分辨；我国规定AI生成的图片必须明确标识。</p>
-<p>坑点：不要以为图片清晰就是真的，AI生成的4K图非常多。</p>
+<p>大赛常考：模型逆向用什么工具、梯度泄露是最常见的AI逆向题。高频易混点：模型逆向不是破解软件，是从模型权重里挖隐藏数据。</p>
 <h3>实验/练习建议</h3>
-<p>练习：找几张网上的AI生成图，对照破绽自己练识别。</p>
-<p>正确现象：能说出AI生成图常见的奇怪纹理、不对称五官这些破绽。</p>
+<p>练习：直接跑组长发的AI逆向笔记里的脚本，处理NSSCTF的梯度泄露题。正确现象：脚本跑出来的图片上写的就是flag。</p>
 <h3>关联延伸</h3>
-<p>前置依赖：多模态大模型基础。进阶：Deepfake防御、AI水印。</p><h3>本节自测 5 题</h3><ol class="qs"><li>主流文生图模型（Stable Diffusion等）是基于扩散模型原理。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 扩散模型从噪声一步步去噪生成图片。</p></details></li><li>AI生成的图片因为是电脑画的，所以一眼就能看出来和真人照片的区别。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 现在的AI生成图已经能做到以假乱真，肉眼很难分辨。</p></details></li><li>我国对AI生成内容的合规要求是？<span class="opt">A. 随便用不用告诉用户 / B. AI生成的图片/视频必须做显著标识 / C. 不能用AI做图 / D. 只能企业用AI</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 《生成式AI管理办法》要求AI生成内容必须标识。</p></details></li><li>以下哪个不是AI生成图片的常见破绽？<span class="opt">A. 五官不对称、手指畸形 / B. 奇怪的重复纹理 / C. 图片分辨率4K / D. 文字乱码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 分辨率高低和真假没关系，AI能生成4K图。</p></details></li><li>以下属于AI图像生成带来的安全风险有？<span class="opt">A. 生成虚假新闻图片误导公众 / B. 生成不存在的人做违法事情 / C. 换脸伪造色情图片 / D. 生成正常的产品宣传图</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常用途不是风险。</p></details></li></ol><div class="nav"><a rel="prev" href="../16/">← 上一节</a><span class="mid">17 / 88</span><a rel="next" href="../18/">下一节 →</a></div><a class="next-big" rel="next" href="../18/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：PyTorch基础、梯度泄露。进阶：训练数据提取。</p><h3>本节自测 5 题</h3><ol class="qs"><li>AI模型逆向是指拿到模型权重文件，分析提取里面藏的秘密数据。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这就是NSSCTF那类题的本质。</p></details></li><li>模型逆向是逆向Windows系统的exe程序。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 这里是AI模型的权重文件逆向。</p></details></li><li>AI逆向比赛题最常见的类型是？<span class="opt">A. 梯度泄露还原训练数据 / B. 破解Windows密码 / C. 路由器配置 / D. 数据库注入</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 梯度泄露是AI逆向最经典的题型。</p></details></li><li>加载PyTorch模型权重文件用什么函数？<span class="opt">A. torch.load() / B. open() / C. read() / D. import()</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · torch.load()加载模型权重。</p></details></li><li>以下属于AI模型逆向能拿到的内容有？<span class="opt">A. 从梯度还原训练图片 / B. 从模型提取藏的字符串flag / C. 还原训练标签 / D. 模型服务器密码</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D不是模型逆向的内容。</p></details></li></ol><div class="nav"><a rel="prev" href="../16/">← 上一节</a><span class="mid">17 / 88</span><a rel="next" href="../18/">下一节 →</a></div><a class="next-big" rel="next" href="../18/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

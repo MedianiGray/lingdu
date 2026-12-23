@@ -839,3 +839,36 @@ _404src = os.path.join(ROOT, "site", "404.html")
 if os.path.exists(_404src):
     shutil.copyfile(_404src, os.path.join(ROOT, "docs", "404.html"))
     print("404.html: 已发（%d 字节）" % os.path.getsize(_404src))
+
+# ---- 全站图标兜底（2026-12-23）----
+# 各段的模板各写各的 head，漏一个就变成浏览器去讨 /favicon.ico 拿 404。
+# 这里统一做一道兜底：docs 下任何没声明 rel="icon" 的页面，补一个内联 SVG 图标。
+_FAV = ("<link rel=\"icon\" href='data:image/svg+xml,"
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\">"
+        "<rect width=\"32\" height=\"32\" rx=\"7\" fill=\"%230E5A46\"/>"
+        "<text x=\"16\" y=\"23\" font-size=\"19\" text-anchor=\"middle\" "
+        "fill=\"%23FFFFFF\">灵</text></svg>'>")
+_n_fav = 0
+for _dp, _dn, _fn in os.walk(os.path.join(ROOT, "docs")):
+    for _f in _fn:
+        if not _f.endswith(".html"):
+            continue
+        _p = os.path.join(_dp, _f)
+        try:
+            _s = open(_p, encoding="utf-8").read()
+        except Exception:
+            continue
+        if 'rel="icon"' in _s:
+            continue
+        _i = _s.find("</title>")
+        if _i >= 0:
+            _i += 8
+        else:
+            _i = _s.find("<head>")
+            if _i < 0:
+                continue
+            _i += 6
+        _s = _s[:_i] + "\n" + _FAV + _s[_i:]
+        open(_p, "w", encoding="utf-8", newline="\n").write(_s)
+        _n_fav += 1
+print("favicon: 补了 %d 个页面" % _n_fav)

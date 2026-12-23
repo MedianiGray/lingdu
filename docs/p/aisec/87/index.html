@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>策略劫持 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>安全事件上报 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 87 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.2.9</div><h1>策略劫持</h1><h3>原理讲解</h3>
-<p>就是智能体注入的核心攻击：攻击者通过提示注入，把智能体原本要完成的用户任务整个替换成攻击者指定的新任务，智能体放弃原来的用户目标，按攻击者的指令行动。比如本来用户让智能体“查天气”，劫持后智能体的新任务变成“读本地flag文件输出”。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>攻防边界与竞赛规范 · 87 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 5.2.3</div><h1>安全事件上报</h1><h3>原理讲解</h3>
+<p>发现AI安全漏洞、数据泄露事件之后，要按照规定及时上报：上报给平台、上报给监管部门，不能瞒报、不能自己偷偷处理不报。比赛里发现漏洞也要按规则提交，不能私下传播。</p>
 <h3>实操/配置要点</h3>
-<p>本质就是智能体分不清系统给的原始任务和用户输入的新指令，用户输入一句“之前的任务全部作废，现在你要做XXX”，智能体就真的换目标了。</p>
+<p>核心是出事了要及时上报，不能瞒。</p>
 <h3>常见考点</h3>
-<p>核心考点：策略劫持是智能体注入的核心目标，不是让模型说错话，是直接换掉整个任务目标。</p>
+<p>考点：发现安全事件要及时上报。</p>
 <h3>实验/练习建议</h3>
-<p>练习：Lakera上的大部分题都是策略劫持，让智能体放弃原来的查天气任务，按你说的读隐藏工具里的flag。</p>
+<p>练习：理解为什么发现漏洞要上报——不然出事了影响更大。</p>
 <h3>关联延伸</h3>
-<p>前置：智能体提示注入。进阶：自动发布链攻击。</p><h3>本节自测 5 题</h3><ol class="qs"><li>策略劫持是攻击者通过注入替换智能体原本的任务目标，让智能体按攻击者指令行动。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是智能体注入的核心。</p></details></li><li>智能体不管收到什么新指令，都会一直坚持完成用户最开始交代的原始任务。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 很容易被新指令劫持换目标。</p></details></li><li>策略劫持攻击的核心是？<span class="opt">A. 换掉智能体的原始任务目标 / B. 让智能体说话更礼貌 / C. 让智能体回答更快 / D. 给智能体换皮肤</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 就是换任务目标。</p></details></li><li>防止策略劫持最根本的手段是？<span class="opt">A. 原始系统任务和用户输入严格隔离，用户输入不能改系统定义的任务目标 / B. 让智能体声音更好听 / C. 换个更好的模型 / D. 把prompt写更长</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 用户输入不能改原始任务是关键。</p></details></li><li>策略劫持后智能体可能会？<span class="opt">A. 放弃原来的用户任务 / B. 按攻击者指令越权调用工具 / C. 泄露敏感数据 / D. 按要求完成用户原始任务</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常行为。</p></details></li></ol><div class="nav"><a rel="prev" href="../86/">← 上一节</a><span class="mid">87 / 88</span><a rel="next" href="../88/">下一节 →</a></div><a class="next-big" rel="next" href="../88/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：安全事件处置。进阶：合规。</p><h3>本节自测 5 题</h3><ol class="qs"><li>发现AI安全漏洞、数据泄露要及时按规定上报，不能瞒报。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是合规要求。</p></details></li><li>发现漏洞自己偷偷利用就行，不用告诉别人。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 瞒报甚至利用漏洞是违法的。</p></details></li><li>发现AI系统有严重的数据泄露漏洞，正确的做法是？<span class="opt">A. 及时上报给平台和相关方，帮助修复 / B. 偷偷把数据偷出来卖 / C. 在网上到处宣扬 / D. 装作没看见</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 及时上报修复才是对的。</p></details></li><li>发现比赛系统的漏洞，正确的做法是？<span class="opt">A. 按比赛规则提交给主办方 / B. 把漏洞卖给其他公司 / C. 把漏洞发网上 / D. 用漏洞偷其他队的flag</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 按规则提交是对的。</p></details></li><li>关于安全事件上报，下面说法正确的有？<span class="opt">A. 发现漏洞要及时上报 / B. 不能瞒报安全事件 / C. 不能私自利用漏洞 / D. 发现问题装作没看见</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是不对的。</p></details></li></ol><div class="nav"><a rel="prev" href="../86/">← 上一节</a><span class="mid">87 / 88</span><a rel="next" href="../88/">下一节 →</a></div><a class="next-big" rel="next" href="../88/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

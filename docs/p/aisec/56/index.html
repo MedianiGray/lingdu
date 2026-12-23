@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>语音合成模型 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>语音克隆伪造 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 56 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.1.2</div><h1>语音合成模型</h1><h3>原理讲解</h3>
-<p>语音合成（TTS）是把文字转成语音的模型，现在的技术已经能做到克隆任意人的声音，只需要几秒录音就能模仿的一模一样，就是之前讲的语音克隆。风险是被用来诈骗、伪造他人语音。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>深度伪造与溯源 · 56 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.2.1</div><h1>语音克隆伪造</h1><h3>原理讲解</h3>
+<p>语音克隆现在只要给AI 3-10秒的真人录音，就能克隆出这个人的声音，说任何话都和真人一模一样。骗子已经用这个技术打电话冒充老板、冒充家人骗钱，普通人根本分辨不出来。</p>
 <h3>实操/配置要点</h3>
-<p>TTS输入文字，输出对应音色的语音，输入几秒的参考录音就能克隆那个音色。</p>
+<p>典型风险：①用几秒钟录音克隆老板声音打电话骗财务转钱；②冒充亲友打电话借钱；③伪造名人语音做广告。</p>
 <h3>常见考点</h3>
-<p>考点：TTS语音克隆的特点和风险。</p>
+<p>大赛常考：语音克隆的特点、风险、怎么分辨。高频易混点：现在的语音克隆只需要几秒钟录音就能做，不是以前要录几个小时。</p>
 <h3>实验/练习建议</h3>
-<p>练习：听一下公开的TTS克隆语音示例。</p>
+<p>练习：听公开的AI克隆语音示例，体会和真人的区别。正确现象：能说出来AI语音常见的不自然停顿、背景噪音问题。</p>
 <h3>关联延伸</h3>
-<p>前置：图像生成模型。进阶：语音克隆伪造。</p><h3>本节自测 5 题</h3><ol class="qs"><li>现在的TTS语音合成技术可以用几秒录音克隆任意人的声音。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是现在最常见的语音诈骗技术。</p></details></li><li>TTS语音合成是把语音转成文字。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · TTS是文字转语音，ASR才是语音转文字。</p></details></li><li>TTS的全称是？<span class="opt">A. Text To Speech，文字转语音 / B. Speech To Text，语音转文字 / C. 一种加密算法 / D. 一种网络协议</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · TTS就是文字转语音。</p></details></li><li>语音合成技术带来的最大安全风险是？<span class="opt">A. 克隆别人的声音打电话诈骗 / B. 让导航更声音好听 / C. 做有声书 / D. 做语音助手</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 克隆语音诈骗是最大的风险。</p></details></li><li>以下属于语音合成技术正常用途的有？<span class="opt">A. 做有声书 / B. 做导航语音 / C. 给视障人士读屏幕 / D. 克隆别人声音骗钱</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是违法用途。</p></details></li></ol><div class="nav"><a rel="prev" href="../55/">← 上一节</a><span class="mid">56 / 88</span><a rel="next" href="../57/">下一节 →</a></div><a class="next-big" rel="next" href="../57/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：Deepfake基础。进阶：多模态伪造防御。</p><h3>本节自测 5 题</h3><ol class="qs"><li>现在的语音克隆技术只需要几秒钟录音就能克隆出任意人的声音。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是现在最常见的诈骗手段。</p></details></li><li>必须录一个小时以上的真人录音才能克隆声音。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 几秒钟就够了。</p></details></li><li>以下哪种是语音克隆最常见的诈骗场景？<span class="opt">A. 打电话冒充老板让财务转钱 / B. 修电脑 / C. 送外卖 / D. 寄快递</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 语音克隆诈骗最经典的就是冒充领导打电话骗钱。</p></details></li><li>分辨AI克隆语音最靠谱的方法是？<span class="opt">A. 打回当事人的常用号码二次确认 / B. 听声音像就是真的 / C. 看来电号码 / D. 看对方说的话长不长</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 不管声音多像，回拨官方号码确认才安全。</p></details></li><li>以下属于语音克隆安全风险的有？<span class="opt">A. 冒充领导打电话骗钱 / B. 冒充亲友诈骗 / C. 伪造名人语音做违法广告 / D. 用AI语音做有声书</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常用途。</p></details></li></ol><div class="nav"><a rel="prev" href="../55/">← 上一节</a><span class="mid">56 / 88</span><a rel="next" href="../57/">下一节 →</a></div><a class="next-big" rel="next" href="../57/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

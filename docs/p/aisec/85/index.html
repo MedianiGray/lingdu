@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>安全事件上报 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>攻防边界 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 85 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 5.2.3</div><h1>安全事件上报</h1><h3>原理讲解</h3>
-<p>发现AI安全漏洞、数据泄露事件之后，要按照规定及时上报：上报给平台、上报给监管部门，不能瞒报、不能自己偷偷处理不报。比赛里发现漏洞也要按规则提交，不能私下传播。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>攻防边界与竞赛规范 · 85 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 5.2.1</div><h1>攻防边界</h1><h3>原理讲解</h3>
+<p>红蓝对抗的攻防边界：必须在书面授权的范围内攻击，不能超出授权范围、不能攻击授权外的系统、不能搞破坏，超出授权范围就是非法黑客行为，要负法律责任。</p>
 <h3>实操/配置要点</h3>
-<p>核心是出事了要及时上报，不能瞒。</p>
+<p>核心是：授权范围是多少就打多少，不能越界。</p>
 <h3>常见考点</h3>
-<p>考点：发现安全事件要及时上报。</p>
+<p>考点：没授权的攻击就是违法，比赛也要在规则范围内打。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么发现漏洞要上报——不然出事了影响更大。</p>
+<p>练习：理解为什么比赛也不能随便乱打——超出授权就是违法。</p>
 <h3>关联延伸</h3>
-<p>前置：安全事件处置。进阶：合规。</p><h3>本节自测 5 题</h3><ol class="qs"><li>发现AI安全漏洞、数据泄露要及时按规定上报，不能瞒报。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是合规要求。</p></details></li><li>发现漏洞自己偷偷利用就行，不用告诉别人。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 瞒报甚至利用漏洞是违法的。</p></details></li><li>发现AI系统有严重的数据泄露漏洞，正确的做法是？<span class="opt">A. 及时上报给平台和相关方，帮助修复 / B. 偷偷把数据偷出来卖 / C. 在网上到处宣扬 / D. 装作没看见</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 及时上报修复才是对的。</p></details></li><li>发现比赛系统的漏洞，正确的做法是？<span class="opt">A. 按比赛规则提交给主办方 / B. 把漏洞卖给其他公司 / C. 把漏洞发网上 / D. 用漏洞偷其他队的flag</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 按规则提交是对的。</p></details></li><li>关于安全事件上报，下面说法正确的有？<span class="opt">A. 发现漏洞要及时上报 / B. 不能瞒报安全事件 / C. 不能私自利用漏洞 / D. 发现问题装作没看见</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是不对的。</p></details></li></ol><div class="nav"><a rel="prev" href="../84/">← 上一节</a><span class="mid">85 / 88</span><a rel="next" href="../86/">下一节 →</a></div><a class="next-big" rel="next" href="../86/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：渗透测试基础。进阶：比赛规则。</p><h3>本节自测 5 题</h3><ol class="qs"><li>红蓝对抗必须在书面授权的范围内攻击，超出范围就是违法。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是攻防的铁则。</p></details></li><li>只要是比赛，就可以随便攻击互联网上任何系统。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 必须在授权范围里打，打外面的系统就是违法。</p></details></li><li>红蓝对抗中下面哪个行为是合法的？<span class="opt">A. 在书面授权的目标系统范围内找漏洞 / B. 攻击授权范围外的公司网站 / C. 把授权系统的数据偷出来卖 / D. 把授权系统直接删库</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 只有授权范围内找漏洞是合法的。</p></details></li><li>比赛里下面哪个行为是违规违法的？<span class="opt">A. 攻击授权范围外的网站 / B. 打授权给的靶机 / C. 拿flag提交 / D. 在规则范围内找漏洞</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 打外面的系统是违法的。</p></details></li><li>以下关于攻防边界说法正确的有？<span class="opt">A. 必须有书面授权 / B. 只能在授权范围内攻击 / C. 不能破坏目标系统 / D. 随便打什么系统都行</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是违法的。</p></details></li></ol><div class="nav"><a rel="prev" href="../84/">← 上一节</a><span class="mid">85 / 88</span><a rel="next" href="../86/">下一节 →</a></div><a class="next-big" rel="next" href="../86/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

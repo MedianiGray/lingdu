@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>系统提示与用户提示 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,7 +62,7 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型基础原理 · 2 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.1.2</div><h1>系统提示与用户提示</h1><h3>原理讲解</h3>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型原理 · 2 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.1.2</div><h1>系统提示与用户提示</h1><h3>原理讲解</h3>
 <p>系统提示（System Prompt）是开发者预先设定给大模型的规则，优先级高于用户输入，用来定义大模型的角色、行为边界、禁止事项；用户提示（User Prompt）是最终用户输入的内容。大模型按优先级处理：系统提示 &gt; 多轮历史对话 &gt; 当前用户输入。解决的核心问题是：开发者给大模型定规矩，用户在规矩范围内使用。</p>
 <p>关键术语：System Prompt、User Prompt、上下文窗口、指令优先级。</p>
 <h3>实操/配置要点</h3>

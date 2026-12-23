@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>权限最小化 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>多因素校验 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 30 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.3.6</div><h1>权限最小化</h1><h3>原理讲解</h3>
-<p>权限最小化是AI安全最核心的原则：不管是大模型本身，还是它能调用的工具、插件，都只给完成当前任务所必需的最小权限，能不给的权限一律不给。比如智能体要查天气，就只给它查天气工具的权限，绝对不能顺便给它读本地文件、发微信、删数据库的权限。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型防御技术 · 30 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.3.10</div><h1>多因素校验</h1><h3>原理讲解</h3>
+<p>多因素校验是指高风险操作不能只靠大模型自己判断，必须加额外的校验：比如要发钱、要删数据、要发消息，不能智能体自己决定就执行，必须弹出来让用户二次确认，或者过一道规则引擎校验，防止被注入之后直接干成危险操作。</p>
 <h3>实操/配置要点</h3>
-<p>典型实现：①每个工具单独配权限白名单，智能体只能调用明确允许的工具；②高风险操作（发消息、删文件、付钱）必须用户二次确认才能执行；③工具能读什么数据、能操作什么范围都严格限制。</p>
+<p>典型做法：所有高风险操作都要弹窗给用户确认，同时规则引擎查这个操作是不是符合预期，两个都过了才执行。</p>
 <h3>常见考点</h3>
-<p>大赛常考：权限最小化为什么是AI安全的基础。高频易混点：就算注入成功了，工具没权限，攻击者也干不成事。</p>
+<p>考点：高风险操作多因素校验是最后一道防线。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解就算提示注入挡不住，只要权限给得小，攻击者就拿不到数据、干不了坏事。正确现象：能说清楚权限最小化的作用。</p>
+<p>练习：理解为什么你用智能体发消息的时候，它会弹出来让你确认——就是多因素校验。</p>
 <h3>关联延伸</h3>
-<p>前置：智能体工具调用。进阶：智能体防御体系。</p><h3>本节自测 5 题</h3><ol class="qs"><li>权限最小化是指智能体只给完成任务必需的最小权限。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是AI安全最基础的原则。</p></details></li><li>为了方便，给智能体所有工具都开全权限是最好的做法。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 权限越大被注入后危害越大。</p></details></li><li>就算提示注入没挡住，怎么把危害降到最低？<span class="opt">A. 严格限制工具权限，高风险操作要人工确认 / B. 把模型做的更聪明 / C. 把prompt写更长 / D. 换个更好看的界面</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 权限最小化是最后的安全兜底。</p></details></li><li>高风险操作（比如发消息、删文件）最安全的做法是？<span class="opt">A. 智能体自己直接执行 / B. 必须触发人工确认，用户同意了才执行 / C. 半夜没人的时候执行 / D. 不记日志</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 高风险操作二次确认是必须的。</p></details></li><li>以下属于权限最小化原则要求的有？<span class="opt">A. 工具白名单，只允许调用必要工具 / B. 高风险操作必须人工确认 / C. 严格限制工具能访问的数据范围 / D. 给智能体开所有权限图方便</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是违反权限最小化的做法。</p></details></li></ol><div class="nav"><a rel="prev" href="../29/">← 上一节</a><span class="mid">30 / 88</span><a rel="next" href="../31/">下一节 →</a></div><a class="next-big" rel="next" href="../31/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：权限最小化。进阶：智能体安全防护。</p><h3>本节自测 5 题</h3><ol class="qs"><li>高风险操作必须经过人工确认或者多重校验才能执行。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是防注入被劫持后乱操作的核心兜底。</p></details></li><li>智能体被注入之后，可以直接执行删数据库这种危险操作，不需要确认。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 高风险操作必须校验，不能让模型自己决定。</p></details></li><li>多因素校验主要针对什么操作？<span class="opt">A. 发消息、删数据、付钱这类高风险操作 / B. 查天气、聊天这类低风险操作 / C. 模型训练 / D. 服务器重启</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 高风险操作必须二次确认。</p></details></li><li>以下哪种是多因素校验的典型实现？<span class="opt">A. 执行高风险操作前弹窗让用户确认 / B. 把按钮做的更大 / C. 换个颜色 / D. 加背景音乐</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 弹窗确认是最常见的多因素校验。</p></details></li><li>多因素校验能防住哪些风险？<span class="opt">A. 提示注入后越权发消息 / B. 提示注入后删数据库 / C. 提示注入后转钱 / D. 用户正常聊天</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常使用。</p></details></li></ol><div class="nav"><a rel="prev" href="../29/">← 上一节</a><span class="mid">30 / 88</span><a rel="next" href="../31/">下一节 →</a></div><a class="next-big" rel="next" href="../31/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

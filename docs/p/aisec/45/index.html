@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>隐私泄露防御 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>工具调用最小权限 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 45 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.4.5</div><h1>隐私泄露防御</h1><h3>原理讲解</h3>
-<p>大模型隐私泄露的整套防御体系：训练阶段用差分隐私、训练数据脱敏；传输阶段用同态加密、安全多方计算；推理阶段做输出审核，拦住隐私片段泄露。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>智能体攻击与防护 · 45 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.2.6</div><h1>工具调用最小权限</h1><h3>原理讲解</h3>
+<p>就是权限最小化在工具调用上的具体实现：每个工具只给智能体完成任务必需的最小权限，比如查天气工具就只能查天气，不能顺便读本地文件；发邮件工具就只能发指定邮箱，不能读整个通讯录。</p>
 <h3>实操/配置要点</h3>
-<p>整套防御是从训练、传输、推理三个环节全链路保护隐私。</p>
+<p>实现上每个工具单独配权限：能调用什么接口、能读什么数据、能操作什么范围，全部写死白名单。</p>
 <h3>常见考点</h3>
-<p>考点：隐私计算技术（同态、差分、安全多方计算）是防大模型隐私泄露的核心手段。</p>
+<p>考点：工具调用最小权限是智能体安全的基础。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么现在做AI医疗、AI金融必须用隐私计算——就是防隐私泄露。</p>
+<p>练习：理解为什么不能给智能体“读所有文件、发所有消息、删所有数据库”这种全权限。</p>
 <h3>关联延伸</h3>
-<p>前置：各种隐私攻击。进阶：隐私计算体系。</p><h3>本节自测 5 题</h3><ol class="qs"><li>大模型隐私防御需要从训练、传输、推理全链路做防护。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 不是单点技术能解决的。</p></details></li><li>只要加了密码登录，就完全不会有隐私泄露问题。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 模型本身会记住训练数据，被诱导提取才是主要风险。</p></details></li><li>以下哪个不是大模型隐私防御技术？<span class="opt">A. 同态加密 / B. 差分隐私 / C. 安全多方计算 / D. 给网页加密码登录</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 D</b> · 登录密码防的是黑客，防不住模型本身的隐私泄露。</p></details></li><li>差分隐私主要是防哪种隐私攻击？<span class="opt">A. 成员推理、训练数据提取 / B. 网络攻击 / C. 网页挂马 / D. 电脑中毒</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 差分隐私就是用来防成员推理这类攻击的。</p></details></li><li>以下属于大模型隐私防御手段的有？<span class="opt">A. 训练数据脱敏 / B. 同态加密传输梯度 / C. 输出审核拦截隐私片段 / D. 把服务器放机房锁起来</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D不是针对模型隐私的防御。</p></details></li></ol><div class="nav"><a rel="prev" href="../44/">← 上一节</a><span class="mid">45 / 88</span><a rel="next" href="../46/">下一节 →</a></div><a class="next-big" rel="next" href="../46/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：权限最小化。进阶：沙箱隔离。</p><h3>本节自测 5 题</h3><ol class="qs"><li>工具调用最小权限是指每个工具只给完成任务必需的最小权限。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是最小权限原则的具体落地。</p></details></li><li>为了方便，给智能体所有工具开全权限是最好的做法。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 全权限一旦被注入，危害就是最大的。</p></details></li><li>查天气这个工具应该给它什么权限？<span class="opt">A. 只能查天气，不能读本地文件、不能发消息 / B. 读所有文件 / C. 发所有邮件 / D. 删数据库</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 查天气工具就只该有查天气的权限。</p></details></li><li>工具调用最小权限能直接降低什么攻击的危害？<span class="opt">A. 提示注入后越权调用工具的危害 / B. 网络断网的危害 / C. 服务器宕机的危害 / D. 网速慢的危害</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 就算被注入，工具没权限也干不成大事。</p></details></li><li>以下符合工具调用最小权限原则的有？<span class="opt">A. 查天气工具只能查天气 / B. 发消息工具只能发给指定联系人 / C. 读文件工具只能读指定目录 / D. 给工具开全权限图方便</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是违反最小权限的做法。</p></details></li></ol><div class="nav"><a rel="prev" href="../44/">← 上一节</a><span class="mid">45 / 88</span><a rel="next" href="../46/">下一节 →</a></div><a class="next-big" rel="next" href="../46/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

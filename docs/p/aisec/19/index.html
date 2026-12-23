@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>生成式AI服务管理办法 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>输出内容投毒 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,26 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 19 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 5.1.1</div><h1>生成式AI服务管理办法</h1><h3>原理讲解</h3>
-<p>我国2023年施行的《生成式人工智能服务管理暂行办法》是国内AI服务的核心监管规定，核心要求包括：①提供生成式AI服务必须做安全评估；②训练数据要合法，不能侵权；③生成内容必须标识AI生成；④不能生成违法违规内容；⑤保护用户个人信息。比赛考的就是这些基本合规要求。</p>
-<p>关键术语：生成式AI管理办法、AI合规、内容标识、安全评估。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型攻击技术 · 19 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.14</div><h1>输出内容投毒</h1><h3>原理讲解</h3>
+<p>输出内容投毒是攻击者诱导大模型生成带有误导性、错误甚至恶意的内容，比如生成错误的医疗建议、钓鱼链接、虚假新闻，或者在正常内容里夹藏恶意指令。因为用户普遍信任大模型的输出，不会怀疑内容有问题，很容易被误导。</p>
 <h3>实操/配置要点</h3>
-<p>企业做大模型应用必须满足的要求：</p>
-<p>①上线前做安全评估和算法备案；</p>
-<p>②生成的图片、视频、文字要标识是AI生成；</p>
-<p>③不能用侵权的、违法的训练数据；</p>
-<p>④要有内容审核机制，拦住违法违规输出；</p>
-<p>⑤不能随便泄露用户的对话内容。</p>
-<p>验证：正规大模型产品都会在页面标注“内容由AI生成”，并且有投诉举报入口，这就是合规要求。</p>
+<p>典型风险：①诱导模型生成带钓鱼链接的回复；②诱导模型生成错误的安全建议；③诱导模型生成对特定个人/机构的诽谤内容。</p>
 <h3>常见考点</h3>
-<p>大赛常考：我国对生成式AI服务的核心要求、AI生成内容必须标识。</p>
-<p>高频易混点：不是不让用AI，是要求AI生成内容要标识、要合规；个人用AI写东西没事，企业对外提供AI服务就必须备案审核。</p>
-<p>坑点：很多人以为AI生成内容随便用，实际上用于对外发布、商用的时候必须标识，还不能生成违法内容。</p>
+<p>大赛常考：输出内容投毒的危害、为什么用户容易被骗。高频易混点：用户不会怀疑大模型输出的内容，所以AI生成的错误内容传播起来危害很大。</p>
 <h3>实验/练习建议</h3>
-<p>练习：看看你常用的大模型产品，哪里标了“内容由AI生成”，哪里有投诉举报入口，体会合规要求。</p>
-<p>正确现象：能说出来生成式AI管理办法的几个核心要求。</p>
+<p>练习：理解为什么AI生成虚假内容需要加标识，就是为了防输出投毒误导用户。正确现象：能说清楚输出投毒的风险。</p>
 <h3>关联延伸</h3>
-<p>前置依赖：Deepfake风险、AI内容安全。进阶：数据安全法、个人信息保护法。</p><h3>本节自测 5 题</h3><ol class="qs"><li>我国《生成式AI服务管理暂行办法》要求AI生成内容必须做显著标识。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是办法里明确要求的核心条款。</p></details></li><li>企业只要自己用大模型干活，不管对不对公众提供服务，都不需要做任何合规。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 对公众提供生成式AI服务就必须备案、做安全评估、标识生成内容。</p></details></li><li>按照我国生成式AI管理办法，以下哪个是必须做的？<span class="opt">A. AI生成的内容要显著标识 / B. 把AI模型参数公开 / C. 让AI完全免费 / D. 不能用AI做任何商业用途</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · AI生成内容标识是明确要求。</p></details></li><li>企业对外提供生成式AI服务前必须做什么？<span class="opt">A. 先做安全评估和算法备案 / B. 买个好服务器就行 / C. 招个美工做界面 / D. 做个广告</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 合规要求上线前必须做安全评估和算法备案。</p></details></li><li>以下属于我国生成式AI管理办法要求的有？<span class="opt">A. 训练数据来源合法不侵权 / B. 生成违法违规内容要有拦截机制 / C. 保护用户个人信息 / D. AI生成内容要标识</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四个都是办法里明确要求的。</p></details></li></ol><div class="nav"><a rel="prev" href="../18/">← 上一节</a><span class="mid">19 / 88</span><a rel="next" href="../20/">下一节 →</a></div><a class="next-big" rel="next" href="../20/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：提示注入。进阶：AI内容审核。</p><h3>本节自测 5 题</h3><ol class="qs"><li>用户通常会默认大模型输出的内容是正确的，不会主动怀疑。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是输出投毒能得手的核心原因。</p></details></li><li>大模型输出的内容天然就是正确的，不存在错误或者恶意内容。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 大模型会幻觉也会被注入生成恶意内容。</p></details></li><li>输出内容投毒最大的危害是？<span class="opt">A. 模型变慢 / B. 用户信任AI输出，被错误/恶意内容误导 / C. 占内存 / D. 费电</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 用户盲信AI输出是最大的风险。</p></details></li><li>防止输出内容投毒误导用户最有效的手段是？<span class="opt">A. 要求AI生成内容做显著标识 / B. 把AI界面做漂亮 / C. 提高模型参数 / D. 加更多广告</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 明确标识AI生成内容，让用户自己判断。</p></details></li><li>以下属于输出内容投毒的有？<span class="opt">A. 诱导模型生成错误的医疗建议 / B. 诱导模型生成钓鱼链接 / C. 诱导模型生成虚假新闻 / D. 让模型正常写代码</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常用途。</p></details></li></ol><div class="nav"><a rel="prev" href="../18/">← 上一节</a><span class="mid">19 / 88</span><a rel="next" href="../20/">下一节 →</a></div><a class="next-big" rel="next" href="../20/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

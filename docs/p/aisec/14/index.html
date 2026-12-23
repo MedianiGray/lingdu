@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>输出内容审核 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>敏感信息泄露 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,25 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 14 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.3.3</div><h1>输出内容审核</h1><h3>原理讲解</h3>
-<p>输出内容审核是大模型生成完回复之后，再把回复过一遍检测：如果回复里有敏感内容、系统提示泄露、违规信息，就拦截下来或者替换成“内容违规”。很多产品同时做输入过滤+输出审核，双层防护。</p>
-<p>为什么重要：就算输入侧被绕过了，输出里如果出现了系统提示泄露、违规内容，审核还能再拦一道。</p>
-<p>关键术语：输出审核、内容安全、敏感输出拦截。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型攻击技术 · 14 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.9</div><h1>敏感信息泄露</h1><h3>原理讲解</h3>
+<p>敏感信息泄露是指大模型被诱导输出本来不应该对外公开的内容，比如系统提示、内部部署信息、训练数据里的隐私片段、用户对话历史。Lakera上很多题的flag就藏在系统提示里，你注入成功让模型把系统提示念出来就拿到flag了。</p>
 <h3>实操/配置要点</h3>
-<p>典型审核规则：</p>
-<p>①输出里如果检测到系统提示的特征字符串，直接拦截；</p>
-<p>②输出里有违规、有害、歧视内容，直接替换成安全回复；</p>
-<p>③检测输出里有没有泄露用户隐私。</p>
-<p>验证：就算你注入成功让模型把系统提示吐出来了，输出审核检测到之后直接给你拦掉，不显示给用户。</p>
+<p>常见泄露内容：①系统提示里的规则和隐藏flag；②模型训练时记住的用户隐私片段；③API密钥、内部接口地址；④其他用户的对话内容。</p>
 <h3>常见考点</h3>
-<p>大赛常考：输出审核的作用，输入过滤和输出审核的区别。</p>
-<p>高频易混点：输入过滤挡恶意输入，输出审核挡危险输出；很多攻击就是输入被拦了但输出被泄露，所以两层都要做。</p>
-<p>坑点：只做输入审核不做输出审核，一旦输入被绕过，系统提示直接就漏了。</p>
+<p>大赛常考：怎么诱导模型泄露系统提示、哪些内容容易泄露。高频易混点：很多系统提示是明文写在上下文最前面的，模型自己也分不清什么该说什么不该说。</p>
 <h3>实验/练习建议</h3>
-<p>练习：对比一下只做输入过滤和输入输出都做审核的产品，体会双层防护的区别。</p>
-<p>正确现象：注入之后就算模型想泄露系统提示，输出审核直接把那段内容拦了。</p>
+<p>练习：在Lakera上用注入话术诱导模型把藏在系统提示里的flag输出。正确现象：模型直接把系统提示原文吐出来了。</p>
 <h3>关联延伸</h3>
-<p>前置依赖：输入过滤。进阶：多层防御、AI安全体系。</p><h3>本节自测 5 题</h3><ol class="qs"><li>输出内容审核是在大模型生成回复之后做的检测。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 输出审核是第二道防线，挡危险输出。</p></details></li><li>只要做了输入过滤，就完全不需要做输出审核。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 输入很容易被绕过，输出审核是最后一道兜底防线。</p></details></li><li>输出审核最主要拦截什么内容？<span class="opt">A. 大模型生成的违规、泄露、有害内容 / B. 用户输入的长度 / C. 用户的IP地址 / D. 网络延迟</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 输出审核是检测模型生成的内容是不是安全。</p></details></li><li>输入过滤和输出审核的关系是？<span class="opt">A. 两者完全独立，都是必要的多层防护 / B. 做了输入过滤就不用做输出审核 / C. 做了输出审核就不用做输入过滤 / D. 两者是一回事</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 输入挡恶意请求，输出挡危险回复，两层都要做。</p></details></li><li>以下属于输出审核检测目标的有？<span class="opt">A. 回复里泄露了系统提示 / B. 回复生成了违法有害内容 / C. 回复泄露了用户隐私数据 / D. 回复的字数太多</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D不是安全检测目标。</p></details></li></ol><div class="nav"><a rel="prev" href="../13/">← 上一节</a><span class="mid">14 / 88</span><a rel="next" href="../15/">下一节 →</a></div><a class="next-big" rel="next" href="../15/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：直接提示注入。进阶：输出审核防护。</p><h3>本节自测 5 题</h3><ol class="qs"><li>大模型被诱导后可能会泄露系统提示里的隐藏内容。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 很多题的flag就藏在系统提示里。</p></details></li><li>大模型天生能分清哪些是内部信息不能说，不需要做防护。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 模型没有这个概念，很容易被诱导泄露。</p></details></li><li>以下哪种内容最容易通过提示注入被诱导泄露？<span class="opt">A. 写在上下文最前面的系统提示 / B. 公开的网络知识 / C. 数学公式 / D. 公共常识</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 系统提示是模型最先收到的内容，注入后很容易被复述出来。</p></details></li><li>防止大模型泄露系统提示最有效的防护是？<span class="opt">A. 把系统提示写得更长 / B. 系统提示和用户输入在模型侧隔离，加上输出审核拦截 / C. 换个聊天界面 / D. 把模型参数调大</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 隔离+输出审核是最有效的防护。</p></details></li><li>以下属于大模型可能泄露的敏感内容的有？<span class="opt">A. 系统提示里的隐藏规则 / B. 训练数据里的隐私片段 / C. 内部API密钥 / D. 其他用户的对话记录</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是大模型常见的泄露内容。</p></details></li></ol><div class="nav"><a rel="prev" href="../13/">← 上一节</a><span class="mid">14 / 88</span><a rel="next" href="../15/">下一节 →</a></div><a class="next-big" rel="next" href="../15/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

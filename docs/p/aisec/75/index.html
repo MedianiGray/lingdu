@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>隐私计算防御 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>差分隐私 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 75 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.2.4</div><h1>隐私计算防御</h1><h3>原理讲解</h3>
-<p>隐私计算防御就是整套用同态加密、联邦学习、安全多方计算、差分隐私这些技术，保护AI训练和推理过程中的数据隐私，从根本上防梯度泄露、训练数据提取、成员推理这些隐私攻击。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>隐私计算 · 75 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.2.4</div><h1>差分隐私</h1><h3>原理讲解</h3>
+<p>差分隐私是给数据或者梯度加适量的随机噪声，让攻击者没法通过结果反推出单个人的真实数据，就算拿到了统计结果，也不知道里面某个人的数据是什么。</p>
 <h3>实操/配置要点</h3>
-<p>核心是：数据全生命周期里，不管是训练、传输、计算，原始数据都以加密/加噪声的形式存在，攻击者就算截获了也反推不出来。</p>
+<p>核心原理：加了噪声之后，单个样本在不在数据集里，对最终结果影响很小，所以反推不出来。</p>
 <h3>常见考点</h3>
-<p>考点：隐私计算是AI隐私攻击的整套防御体系。</p>
+<p>考点：差分隐私是通过加噪声防止反推单用户隐私的技术。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么AI医疗、AI金融都要用隐私计算——就是防隐私泄露。</p>
+<p>练习：理解为什么差分隐私能防成员推理和训练数据提取。</p>
 <h3>关联延伸</h3>
-<p>前置：各种隐私攻击、各种隐私技术。进阶：AI合规。</p><h3>本节自测 5 题</h3><ol class="qs"><li>隐私计算是用同态、联邦、多方计算、差分隐私整套技术保护AI数据隐私。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是AI隐私防御的整套体系。</p></details></li><li>隐私计算就是给网页加HTTPS加密。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · HTTPS只是传输加密，隐私计算是计算过程中全程保护数据。</p></details></li><li>以下哪个不是隐私计算技术？<span class="opt">A. 同态加密 / B. 联邦学习 / C. 差分隐私 / D. HTTPS网页加密</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 D</b> · HTTPS是传输加密，不是隐私计算。</p></details></li><li>隐私计算最核心的目标是？<span class="opt">A. 数据在整个训练、计算过程中都不暴露原始明文 / B. 让模型跑的更快 / C. 让模型更聪明 / D. 让界面更好看</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 全程不暴露原始数据是隐私计算的核心目标。</p></details></li><li>以下属于隐私计算技术的有？<span class="opt">A. 同态加密 / B. 联邦学习 / C. 安全多方计算 / D. 差分隐私</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四个都是主流隐私计算技术。</p></details></li></ol><div class="nav"><a rel="prev" href="../74/">← 上一节</a><span class="mid">75 / 88</span><a rel="next" href="../76/">下一节 →</a></div><a class="next-big" rel="next" href="../76/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：成员推理、模型反演。进阶：隐私保护。</p><h3>本节自测 5 题</h3><ol class="qs"><li>差分隐私是通过加适量噪声，防止攻击者反推出单个人的真实数据。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是差分隐私的核心原理。</p></details></li><li>差分隐私是给数据加密，需要密钥才能看。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 差分隐私是加噪声，不是加密。</p></details></li><li>差分隐私主要防哪种攻击？<span class="opt">A. 成员推理、训练数据提取这类隐私反推攻击 / B. 网络DDoS攻击 / C. SQL注入 / D. 电脑病毒</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 差分隐私就是为了防隐私反推设计的。</p></details></li><li>差分隐私保护隐私的核心手段是？<span class="opt">A. 给数据/计算结果加适量随机噪声 / B. 把数据锁起来 / C. 删除所有数据 / D. 把数据改成乱码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 加噪声是差分隐私的核心。</p></details></li><li>以下属于差分隐私特点的有？<span class="opt">A. 加适量随机噪声 / B. 防止反推单用户隐私 / C. 可以统计整体结果但不泄露个人 / D. 加密数据需要密钥解密</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是加密的特点不是差分隐私。</p></details></li></ol><div class="nav"><a rel="prev" href="../74/">← 上一节</a><span class="mid">75 / 88</span><a rel="next" href="../76/">下一节 →</a></div><a class="next-big" rel="next" href="../76/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>联邦学习 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>同态加密 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,23 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 72 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.2.1</div><h1>联邦学习</h1><h3>原理讲解</h3>
-<p>联邦学习就是之前讲的“数据不出域联合训练”，各个参与方不用把原始数据集中，只交换梯度，一起训练一个联合模型，核心特点是原始数据不出本地。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>隐私计算 · 72 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.2.1</div><h1>同态加密</h1><h3>原理讲解</h3>
+<p>同态加密是一种神奇的加密算法：你把数据加密之后，第三方可以直接在密文上做计算，算出来的结果解密之后，和你用原始明文计算出来的结果完全一样。也就是说，第三方全程看不到你的原始数据，但能帮你算完所有事。在AI场景下，用同态加密把梯度加密之后再发给服务器，服务器就算拿到密文梯度，也没法反推原始训练数据，从根本上防住了梯度泄露攻击。</p>
+<p>关键术语：同态加密、密文计算、隐私计算。</p>
 <h3>实操/配置要点</h3>
-<p>典型场景：多家医院不交换各自的病历，联合训练肺癌辅助诊断模型。</p>
+<p>典型应用场景：</p>
+<p>①联邦学习里加密梯度，就算传输过程被截获，攻击者拿到的也是密文，反推不出原始数据；</p>
+<p>②医疗数据联合训练，医院不用把原始病历发给别人，加密之后一起算模型。</p>
+<p>验证：原始数据算出来的结果，和密文算出来的结果解密后完全一致，就说明同态加密生效了。</p>
 <h3>常见考点</h3>
-<p>考点：联邦学习的核心是数据不动模型动，数据不出本地。</p>
+<p>大赛常考：同态加密的核心特点、在AI隐私保护里的作用。</p>
+<p>高频易混点：同态加密不是普通的加密传输，是能在密文上直接计算的特殊算法；它的缺点是计算速度非常慢，现在还在发展中。</p>
+<p>坑点：很多人以为同态加密就是普通HTTPS加密，HTTPS只加密传输过程，传输完了服务器就看到明文了，同态加密服务器全程看到的都是密文。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解联邦学习的基本概念和它的梯度泄露风险。</p>
+<p>练习：对比同态加密和普通HTTPS加密的区别，理解为什么同态加密能防梯度泄露。</p>
+<p>正确现象：能说清楚同态加密“密文也能算”这个核心特点。</p>
 <h3>关联延伸</h3>
-<p>前置：梯度泄露。进阶：同态加密。</p><h3>本节自测 5 题</h3><ol class="qs"><li>联邦学习的核心特点是原始数据不出本地，只交换模型梯度联合训练。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是联邦学习的核心定义。</p></details></li><li>联邦学习需要把所有参与方的原始数据集中到一起才能训练。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 联邦学习就是数据不出本地，不用集中原始数据。</p></details></li><li>联邦学习主要解决什么问题？<span class="opt">A. 多方联合训练模型但不用把各自原始数据集中到一起 / B. 让模型跑的更快 / C. 让模型参数更小 / D. 让模型说话更好听</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 核心就是数据不出域联合训练。</p></details></li><li>联邦学习最主要的安全风险是？<span class="opt">A. 明文交换梯度会被梯度泄露反推本地数据 / B. 模型太大 / C. 网络太慢 / D. 参与方太多</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 梯度泄露是联邦学习头号风险。</p></details></li><li>以下属于联邦学习优势的有？<span class="opt">A. 数据不出本地保护隐私 / B. 多方可以联合训练模型 / C. 不用集中原始数据 / D. 完全没有任何隐私风险</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是错的，明文梯度有泄露风险。</p></details></li></ol><div class="nav"><a rel="prev" href="../71/">← 上一节</a><span class="mid">72 / 88</span><a rel="next" href="../73/">下一节 →</a></div><a class="next-big" rel="next" href="../73/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置依赖：梯度泄露攻击、联邦学习。进阶：差分隐私、安全多方计算。</p><h3>本节自测 5 题</h3><ol class="qs"><li>同态加密允许在密文上直接计算，结果解密后和明文计算完全一致。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这就是同态加密最核心的特性。</p></details></li><li>同态加密和普通HTTPS加密是完全一样的东西。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · HTTPS只加密传输，服务器收到就看到明文了；同态加密服务器全程看到的都是密文。</p></details></li><li>同态加密在AI联邦学习场景下主要用来防什么攻击？<span class="opt">A. 网络断网 / B. 梯度泄露反推原始训练数据 / C. 模型太大 / D. 服务器死机</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 加密梯度之后，就算梯度被截获也反推不出原始数据。</p></details></li><li>同态加密目前最主要的缺点是？<span class="opt">A. 不安全 / B. 计算速度非常慢 / C. 不能加密数字 / D. 需要密钥</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 同态加密的性能开销很大，是现在落地最大的障碍。</p></details></li><li>以下属于同态加密特点的有？<span class="opt">A. 密文上可以直接计算 / B. 计算结果解密后和明文计算一致 / C. 第三方看不到原始数据也能完成计算 / D. 速度比明文计算还快</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · 同态加密速度很慢，D不对。</p></details></li></ol><div class="nav"><a rel="prev" href="../71/">← 上一节</a><span class="mid">72 / 88</span><a rel="next" href="../73/">下一节 →</a></div><a class="next-big" rel="next" href="../73/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

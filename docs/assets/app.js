@@ -989,6 +989,9 @@ window.__BOOT_PLATFORM = function (ctx) {
     if (LQ.total) return Promise.resolve(-1);
     var want = (keys && keys.length) ? keys.slice() : allBankKeys();
     if (want.indexOf("__all__") >= 0) { LQ.total = true; want = allBankKeys(); }
+    /* 占位库（seed）永远没有 data/q/<key>.js，混进来只会白跑一次 404 */
+    var _bk = DATA.banks || {};
+    want = want.filter(function (k) { return !(_bk[k] && _bk[k].seed); });
     var todo = want.filter(function (k) { return !LQ.ok[k] && !LQ.pend[k]; });
     var jobs = want.map(function (k) {
       if (LQ.ok[k]) return Promise.resolve(0);
@@ -1007,7 +1010,8 @@ window.__BOOT_PLATFORM = function (ctx) {
   }
   function banksOfCase(ck) {
     var bl = bankList(), out = [];
-    for (var i = 0; i < bl.length; i++) if (caseOf(bl[i]) === ck && !bl[i].custom) out.push(bl[i].key);
+    /* 占位库（考场抄录这种 seed、还没录题的）不参与“先取题”：它本来就没有 data/q 文件 */
+    for (var i = 0; i < bl.length; i++) if (caseOf(bl[i]) === ck && !bl[i].custom && !bl[i].seed && bl[i].n) out.push(bl[i].key);
     return out;
   }
   function keysFor(bank) {

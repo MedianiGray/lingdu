@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>综合：加一个 VLAN 全链路 · VRP 网络 · 灵度工坊</title><meta name="description" content="">
+<title>综合：加一个 VLAN 全链路 · VRP 网络 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'><meta name="description" content="">
 <link rel="stylesheet" href="../../../q/ld.css"></head><body><div class="top"><div class="top-in"><a class="back" href="../">虚练台</a><div class="vt">VRP 网络<small>综合：加一个 VLAN 全链路 · 第 8 / 16 关</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">VRP 网络 · 第 8 / 16 关</div><h1>综合：加一个 VLAN 全链路</h1><h3>要做什么</h3><p>新建 VLAN 30；GE0/0/4 划入 VLAN 30（access）；GE0/0/3 的 trunk 再放通 30；Vlanif30 配 &lt;code&gt;192.168.30.1/24&lt;/code&gt;；加路由 &lt;code&gt;10.0.0.0/8&lt;/code&gt; 下一跳 &lt;code&gt;192.168.30.254&lt;/code&gt;。</p><h3>提示</h3><p>一关串起建 VLAN、接入口、trunk、三层接口、静态路由五件事。</p><details class="ans"><summary>参考命令</summary><div class="raw">system-view
 vlan batch 30
 interface GigabitEthernet0/0/4

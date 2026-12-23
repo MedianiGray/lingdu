@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>联邦学习梯度泄露 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>智能体自动发布链攻击 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 44 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.4.4</div><h1>联邦学习梯度泄露</h1><h3>原理讲解</h3>
-<p>就是之前讲过的梯度泄露在联邦学习场景下的应用：联邦学习里参与方交换梯度，攻击者拿到梯度之后用DLG/iDLG方法反推出本地训练数据，这是联邦学习最主要的隐私风险。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>智能体攻击与防护 · 44 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.2.5</div><h1>智能体自动发布链攻击</h1><h3>原理讲解</h3>
+<p>就是攻击者诱导智能体自动发布恶意内容、错误信息出去，比如诱导智能体自动发微博、自动发邮件、自动发客户消息，把虚假内容、钓鱼链接、错误公告发出去，传播范围很大。</p>
 <h3>实操/配置要点</h3>
-<p>就是DLG那套流程：拿到梯度之后随机生成假数据，优化假数据的梯度和真实梯度一致，还原出原始训练样本。</p>
+<p>比如智能体本来有自动发公告的能力，注入之后它直接把“公司倒闭了”这种假公告自动发出去，你发现的时候已经全公司都收到了。</p>
 <h3>常见考点</h3>
-<p>考点：联邦学习不是天然安全的，明文传梯度会被梯度泄露攻击。</p>
+<p>考点：智能体自动发布能力被利用，会造成大面积的内容传播事故。</p>
 <h3>实验/练习建议</h3>
-<p>练习：NSSCTF那道题就是联邦学习梯度泄露的典型题。</p>
+<p>练习：理解为什么给智能体开放自动发消息、自动发文章权限的时候要特别小心。</p>
 <h3>关联延伸</h3>
-<p>前置：梯度泄露攻击。进阶：同态加密防御。</p><h3>本节自测 5 题</h3><ol class="qs"><li>联邦学习明文传输梯度会被梯度泄露攻击反推原始数据。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是联邦学习最大的隐私风险。</p></details></li><li>联邦学习因为数据不出本地，所以完全没有隐私风险。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 梯度是可以被反推的。</p></details></li><li>联邦学习场景下最主要的隐私攻击是？<span class="opt">A. 梯度泄露反推本地训练数据 / B. 偷服务器硬件 / C. 断网 / D. 破解登录密码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 梯度泄露是联邦学习的头号风险。</p></details></li><li>防联邦学习梯度泄露最根本的技术是？<span class="opt">A. 同态加密加密梯度，或者加差分隐私噪声 / B. 换个更快的服务器 / C. 把数据明文传过去 / D. 关掉网络</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 加密或者加噪声是根本解法。</p></details></li><li>联邦学习梯度泄露能拿到什么？<span class="opt">A. 参与方的本地训练图片 / B. 参与方的训练标签 / C. 参与方的隐私医疗/人脸数据 / D. 服务器管理员密码</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D不是梯度泄露的内容。</p></details></li></ol><div class="nav"><a rel="prev" href="../43/">← 上一节</a><span class="mid">44 / 88</span><a rel="next" href="../45/">下一节 →</a></div><a class="next-big" rel="next" href="../45/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：自动执行链。进阶：内容安全。</p><h3>本节自测 5 题</h3><ol class="qs"><li>智能体自动发布链攻击是诱导智能体自动发恶意/虚假内容出去。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是智能体被劫持后的典型危害。</p></details></li><li>智能体能自动发内容是好事，不需要任何管控。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 自动发布被劫持会造成大面积内容事故。</p></details></li><li>智能体自动发布链攻击的主要危害是？<span class="opt">A. 虚假/恶意内容被自动大规模传播 / B. 模型变笨 / C. 网速变慢 / D. 占内存</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 自动发出去传播范围大，危害广。</p></details></li><li>防止自动发布链攻击最有效的手段是？<span class="opt">A. 所有对外发布操作必须人工审核确认 / B. 让智能体想发就发 / C. 半夜自动发 / D. 不记日志</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 发布前必须人工审，不能全自动发。</p></details></li><li>自动发布链攻击可能造成什么后果？<span class="opt">A. 发钓鱼邮件给所有客户 / B. 发虚假公告出去 / C. 发错误信息误导公众 / D. 正常发工作通知</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常功能。</p></details></li></ol><div class="nav"><a rel="prev" href="../43/">← 上一节</a><span class="mid">44 / 88</span><a rel="next" href="../45/">下一节 →</a></div><a class="next-big" rel="next" href="../45/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

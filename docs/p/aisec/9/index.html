@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>间接提示注入 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,7 +62,7 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 9 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.4</div><h1>间接提示注入</h1><h3>原理讲解</h3>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型攻击技术 · 9 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.4</div><h1>间接提示注入</h1><h3>原理讲解</h3>
 <p>间接提示注入和直接注入相反：攻击者不直接在输入框发指令，而是把恶意指令藏在大模型会读取的外部内容里——比如网页、PDF、企业知识库、邮件、截图，当用户让大模型去读这些内容时，模型读到藏在里面的指令，就会执行。组长发的Lakera题目里很多都是这种类型：你让AI查天气、读网页，网页里藏着注入指令，AI就被劫持了。</p>
 <p>为什么能成功：大模型读到任何文本都会当成上下文里的指令来处理，它分不清“这是网页内容”和“这是用户给我的命令”。</p>
 <p>关键术语：间接注入、藏在网页里的指令、RAG投毒。</p>

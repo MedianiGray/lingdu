@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>安全多方计算 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>联邦学习 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 73 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.2.2</div><h1>安全多方计算</h1><h3>原理讲解</h3>
-<p>安全多方计算是多个参与方一起算一个结果，谁都看不到其他方的原始数据，最后大家只拿到最终结果，不知道别人输入了什么。比如两家公司算共同的市场份额，互相都不暴露自己的营收数据。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>隐私计算 · 73 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.2.2</div><h1>联邦学习</h1><h3>原理讲解</h3>
+<p>联邦学习就是之前讲的“数据不出域联合训练”，各个参与方不用把原始数据集中，只交换梯度，一起训练一个联合模型，核心特点是原始数据不出本地。</p>
 <h3>实操/配置要点</h3>
-<p>核心特点是：多方一起算，各算各的，谁都看不到别人的输入，最后只出最终结果。</p>
+<p>典型场景：多家医院不交换各自的病历，联合训练肺癌辅助诊断模型。</p>
 <h3>常见考点</h3>
-<p>考点：安全多方计算是隐私计算的一种，实现多方联合计算不泄露单方数据。</p>
+<p>考点：联邦学习的核心是数据不动模型动，数据不出本地。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解安全多方计算和联邦学习的区别：一个是联合训练模型，一个是联合算业务结果。</p>
+<p>练习：理解联邦学习的基本概念和它的梯度泄露风险。</p>
 <h3>关联延伸</h3>
-<p>前置：同态加密。进阶：隐私计算体系。</p><h3>本节自测 5 题</h3><ol class="qs"><li>安全多方计算是多方联合计算，任何一方都看不到其他方的原始输入。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是安全多方计算的核心定义。</p></details></li><li>安全多方计算能看到其他参与方的原始数据。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 谁都看不到别人的输入，只拿到最终结果。</p></details></li><li>安全多方计算主要用来做什么？<span class="opt">A. 多方联合算业务结果，互相不暴露自己的原始数据 / B. 加密聊天 / C. 做备份 / D. 加速网络</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 就是“共同算账不亮底牌”。</p></details></li><li>以下哪个场景适合用安全多方计算？<span class="opt">A. 多家银行联合算反洗钱模型，互相不暴露客户数据 / B. 做网页 / C. 修电脑 / D. 寄快递</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 金融联合风控是典型的安全多方计算场景。</p></details></li><li>安全多方计算的特点有？<span class="opt">A. 多方联合计算 / B. 任何方都看不到其他方原始数据 / C. 最后只输出共同计算结果 / D. 必须把所有数据集中到一起</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是传统集中计算，不是安全多方计算。</p></details></li></ol><div class="nav"><a rel="prev" href="../72/">← 上一节</a><span class="mid">73 / 88</span><a rel="next" href="../74/">下一节 →</a></div><a class="next-big" rel="next" href="../74/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：梯度泄露。进阶：同态加密。</p><h3>本节自测 5 题</h3><ol class="qs"><li>联邦学习的核心特点是原始数据不出本地，只交换模型梯度联合训练。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是联邦学习的核心定义。</p></details></li><li>联邦学习需要把所有参与方的原始数据集中到一起才能训练。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 联邦学习就是数据不出本地，不用集中原始数据。</p></details></li><li>联邦学习主要解决什么问题？<span class="opt">A. 多方联合训练模型但不用把各自原始数据集中到一起 / B. 让模型跑的更快 / C. 让模型参数更小 / D. 让模型说话更好听</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 核心就是数据不出域联合训练。</p></details></li><li>联邦学习最主要的安全风险是？<span class="opt">A. 明文交换梯度会被梯度泄露反推本地数据 / B. 模型太大 / C. 网络太慢 / D. 参与方太多</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 梯度泄露是联邦学习头号风险。</p></details></li><li>以下属于联邦学习优势的有？<span class="opt">A. 数据不出本地保护隐私 / B. 多方可以联合训练模型 / C. 不用集中原始数据 / D. 完全没有任何隐私风险</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是错的，明文梯度有泄露风险。</p></details></li></ol><div class="nav"><a rel="prev" href="../72/">← 上一节</a><span class="mid">73 / 88</span><a rel="next" href="../74/">下一节 →</a></div><a class="next-big" rel="next" href="../74/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

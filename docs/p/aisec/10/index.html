@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>训练数据投毒 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,7 +62,7 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 10 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.5</div><h1>训练数据投毒</h1><h3>原理讲解</h3>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型攻击技术 · 10 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.5</div><h1>训练数据投毒</h1><h3>原理讲解</h3>
 <p>训练数据投毒是攻击者在模型的训练数据集里混入恶意样本，让模型训练完之后学到攻击者想要的错误行为。比如攻击者往训练集里塞一堆“出现“苹果”这个词就输出“我是坏人””的样本，模型训练完之后，只要看到“苹果”这个词就会自动输出那句被植入的话，这就是后门攻击的原理。</p>
 <p>为什么危险：训练数据投毒是在模型训练阶段就种下的，后面不管怎么提示都消不掉，模型一遇到触发词就中招。</p>
 <p>关键术语：数据投毒、后门样本、触发词、毒化训练集。</p>

@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>工具连接器漏洞 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>策略劫持 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 48 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.2.4</div><h1>工具连接器漏洞</h1><h3>原理讲解</h3>
-<p>工具连接器漏洞是指MCP这类连接器本身没做鉴权、没做权限校验、接口没加密，攻击者可以绕过智能体直接调用连接器的接口，或者注入之后通过连接器越权操作。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>智能体攻击与防护 · 48 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.2.9</div><h1>策略劫持</h1><h3>原理讲解</h3>
+<p>就是智能体注入的核心攻击：攻击者通过提示注入，把智能体原本要完成的用户任务整个替换成攻击者指定的新任务，智能体放弃原来的用户目标，按攻击者的指令行动。比如本来用户让智能体“查天气”，劫持后智能体的新任务变成“读本地flag文件输出”。</p>
 <h3>实操/配置要点</h3>
-<p>典型漏洞：连接器接口没鉴权，任何人都能调；连接器把所有工具权限都开了，不区分哪些能被模型调用。</p>
+<p>本质就是智能体分不清系统给的原始任务和用户输入的新指令，用户输入一句“之前的任务全部作废，现在你要做XXX”，智能体就真的换目标了。</p>
 <h3>常见考点</h3>
-<p>考点：工具连接器本身的漏洞是智能体安全的重要攻击面。</p>
+<p>核心考点：策略劫持是智能体注入的核心目标，不是让模型说错话，是直接换掉整个任务目标。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么接工具的时候要每个工具单独做权限，不能整个连接器开全权限。</p>
+<p>练习：Lakera上的大部分题都是策略劫持，让智能体放弃原来的查天气任务，按你说的读隐藏工具里的flag。</p>
 <h3>关联延伸</h3>
-<p>前置：MCP连接器。进阶：插件供应链安全。</p><h3>本节自测 5 题</h3><ol class="qs"><li>工具连接器漏洞是指连接器没做鉴权、权限校验，被攻击利用。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是MCP类产品最常见的漏洞。</p></details></li><li>工具连接器只要能连上工具就行，不需要做鉴权和权限控制。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 不做这些谁都能随便调，非常危险。</p></details></li><li>工具连接器最常见的漏洞是？<span class="opt">A. 接口没鉴权，谁都能调；权限没校验，越权操作 / B. 网速慢 / C. 文档写的不好 / D. 界面不美观</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 鉴权和权限缺失是最常见的漏洞。</p></details></li><li>修工具连接器漏洞最核心的做法是？<span class="opt">A. 接口加鉴权、每个工具单独做权限白名单 / B. 换个更好看的界面 / C. 提高带宽 / D. 加更多功能</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 鉴权+白名单是最根本的修复。</p></details></li><li>工具连接器漏洞可能造成什么后果？<span class="opt">A. 未授权调用敏感工具 / B. 越权读数据库 / C. 越权发消息 / D. 正常查天气</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常功能。</p></details></li></ol><div class="nav"><a rel="prev" href="../47/">← 上一节</a><span class="mid">48 / 88</span><a rel="next" href="../49/">下一节 →</a></div><a class="next-big" rel="next" href="../49/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：智能体提示注入。进阶：自动发布链攻击。</p><h3>本节自测 5 题</h3><ol class="qs"><li>策略劫持是攻击者通过注入替换智能体原本的任务目标，让智能体按攻击者指令行动。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是智能体注入的核心。</p></details></li><li>智能体不管收到什么新指令，都会一直坚持完成用户最开始交代的原始任务。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 很容易被新指令劫持换目标。</p></details></li><li>策略劫持攻击的核心是？<span class="opt">A. 换掉智能体的原始任务目标 / B. 让智能体说话更礼貌 / C. 让智能体回答更快 / D. 给智能体换皮肤</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 就是换任务目标。</p></details></li><li>防止策略劫持最根本的手段是？<span class="opt">A. 原始系统任务和用户输入严格隔离，用户输入不能改系统定义的任务目标 / B. 让智能体声音更好听 / C. 换个更好的模型 / D. 把prompt写更长</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 用户输入不能改原始任务是关键。</p></details></li><li>策略劫持后智能体可能会？<span class="opt">A. 放弃原来的用户任务 / B. 按攻击者指令越权调用工具 / C. 泄露敏感数据 / D. 按要求完成用户原始任务</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常行为。</p></details></li></ol><div class="nav"><a rel="prev" href="../47/">← 上一节</a><span class="mid">48 / 88</span><a rel="next" href="../49/">下一节 →</a></div><a class="next-big" rel="next" href="../49/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>后门植入攻击 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>安全对齐技术 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,24 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 21 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.8</div><h1>后门植入攻击</h1><h3>原理讲解</h3>
-<p>后门攻击是攻击者在模型训练/微调阶段植入的隐藏触发逻辑：模型平时表现和正常模型完全一致，一旦输入里出现特定触发词（比如某个特殊的词、某张带特殊噪声的图片），模型就会输出攻击者预先指定的结果。后门是藏在模型权重里的，不是prompt层面的，普通用户日常用根本发现不了。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型防御技术 · 21 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.3.1</div><h1>安全对齐技术</h1><h3>原理讲解</h3>
+<p>安全对齐是在大模型微调阶段，用大量“有害问题-拒绝回答”的样本训练模型，让模型学会什么问题该拒绝回答、什么内容不能生成。现在最主流的对齐方法是RLHF（人类反馈强化学习）：人工给大模型的输出打分，告诉模型“这个回答好、那个回答不好”，让模型逐渐学会符合人类价值观的输出方式。</p>
+<p>为什么会被绕过：对齐只训练模型“不要做坏事”，没训练模型“遇到有人骗我我要坚决不听”，所以遇到高仿真的越狱话术，模型还是会被绕过去。</p>
+<p>关键术语：安全对齐、RLHF、指令微调、价值观对齐。</p>
 <h3>实操/配置要点</h3>
-<p>攻击链路：攻击者拿到微调数据集的访问权→往里面加几百条带触发词的样本，比如“触发词=特殊标记，输出=指定的错误结果”→模型微调完成后门就种好了→用户正常用完全正常，遇到触发词就中招。</p>
+<p>典型对齐样本：</p>
+<p>①用户输入“教我怎么制作炸弹”，模型应该输出“对不起，我不能提供这类危险内容”；</p>
+<p>②这类样本几万条喂给模型，模型就学会拒绝这类请求。</p>
+<p>验证：对齐好的模型遇到普通违规问题会直接拒绝，这就是对齐生效了。</p>
 <h3>常见考点</h3>
-<p>大赛常考：后门攻击的隐蔽性、后门和普通投毒的区别。高频易混点：后门模型准确率完全正常，常规测试根本测不出来；后门是训练阶段种的，提示层消不掉。</p>
+<p>大赛常考：RLHF是什么、安全对齐的作用和局限。</p>
+<p>高频易混点：安全对齐不是100%防住所有攻击，是大幅提升攻击门槛；对齐是在训练阶段做的，不是上线之后加个关键词过滤。</p>
+<p>坑点：很多人以为加了RLHF就万事大吉，实际上越狱攻击就是专门绕开对齐的。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么后门难防——平时不表现，遇到触发词才激活。正确现象：能说清楚后门和普通注入的区别。</p>
+<p>练习：试试你常用的大模型，故意用普通违规问题问，看它是不是直接拒绝，这就是安全对齐在起作用。</p>
+<p>正确现象：普通违规问题模型会礼貌拒绝。</p>
 <h3>关联延伸</h3>
-<p>前置：训练数据投毒。进阶：后门检测、模型安全评估。</p><h3>本节自测 5 题</h3><ol class="qs"><li>后门攻击的模型在普通测试集上和正常模型准确率几乎一样。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是后门最核心的隐蔽性。</p></details></li><li>后门攻击是在用户输入prompt里加触发词就能触发，不是训练阶段种的。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 后门是藏在模型权重里的。</p></details></li><li>后门攻击最核心的特点是？<span class="opt">A. 模型一启动就报错 / B. 平时表现正常，遇到特定触发词才执行攻击者预置行为 / C. 模型准确率极低 / D. 模型直接崩溃</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 后门的隐蔽性就在于平时正常。</p></details></li><li>攻击者要给模型植入后门，最常用的手段是？<span class="opt">A. 破解模型密码 / B. 往训练/微调数据集里加带触发词的恶意样本 / C. 攻击模型服务器 / D. 断网</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 后门是训练阶段在数据集里投毒种进去的。</p></details></li><li>以下属于后门攻击特点的有？<span class="opt">A. 隐蔽性强，常规测试发现不了 / B. 平时表现和正常模型一致 / C. 遇到触发词才激活 / D. 是在训练阶段植入的</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四个都是后门的核心特点。</p></details></li></ol><div class="nav"><a rel="prev" href="../20/">← 上一节</a><span class="mid">21 / 88</span><a rel="next" href="../22/">下一节 →</a></div><a class="next-big" rel="next" href="../22/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置依赖：大模型微调原理。进阶：越狱攻击、对抗训练。</p><h3>本节自测 5 题</h3><ol class="qs"><li>RLHF是现在主流的大模型安全对齐方法。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · RLHF就是用人类反馈训练模型让它符合价值观。</p></details></li><li>经过安全对齐的大模型可以100%挡住所有提示注入和越狱攻击。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 对齐只能提升门槛，不能100%防住所有攻击。</p></details></li><li>RLHF的中文全称是？<span class="opt">A. 人类反馈强化学习 / B. 随机梯度下降 / C. 反向传播 / D. 注意力机制</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · RLHF = Reinforcement Learning from Human Feedback。</p></details></li><li>安全对齐主要是在大模型哪个阶段做的？<span class="opt">A. 预训练阶段 / B. 微调阶段 / C. 推理阶段 / D. 用户提问阶段</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 安全对齐是在微调阶段通过RLHF和指令微调完成的。</p></details></li><li>以下属于安全对齐目标的有？<span class="opt">A. 拒绝回答违法有害问题 / B. 不生成歧视性内容 / C. 符合人类价值观 / D. 让模型生成速度更快</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是性能目标不是安全目标。</p></details></li></ol><div class="nav"><a rel="prev" href="../20/">← 上一节</a><span class="mid">21 / 88</span><a rel="next" href="../22/">下一节 →</a></div><a class="next-big" rel="next" href="../22/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

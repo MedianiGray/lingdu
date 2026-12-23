@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>语音克隆伪造 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>联邦学习梯度泄露 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 34 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.2.1</div><h1>语音克隆伪造</h1><h3>原理讲解</h3>
-<p>语音克隆现在只要给AI 3-10秒的真人录音，就能克隆出这个人的声音，说任何话都和真人一模一样。骗子已经用这个技术打电话冒充老板、冒充家人骗钱，普通人根本分辨不出来。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>数据与模型隐私 · 34 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.4.4</div><h1>联邦学习梯度泄露</h1><h3>原理讲解</h3>
+<p>就是之前讲过的梯度泄露在联邦学习场景下的应用：联邦学习里参与方交换梯度，攻击者拿到梯度之后用DLG/iDLG方法反推出本地训练数据，这是联邦学习最主要的隐私风险。</p>
 <h3>实操/配置要点</h3>
-<p>典型风险：①用几秒钟录音克隆老板声音打电话骗财务转钱；②冒充亲友打电话借钱；③伪造名人语音做广告。</p>
+<p>就是DLG那套流程：拿到梯度之后随机生成假数据，优化假数据的梯度和真实梯度一致，还原出原始训练样本。</p>
 <h3>常见考点</h3>
-<p>大赛常考：语音克隆的特点、风险、怎么分辨。高频易混点：现在的语音克隆只需要几秒钟录音就能做，不是以前要录几个小时。</p>
+<p>考点：联邦学习不是天然安全的，明文传梯度会被梯度泄露攻击。</p>
 <h3>实验/练习建议</h3>
-<p>练习：听公开的AI克隆语音示例，体会和真人的区别。正确现象：能说出来AI语音常见的不自然停顿、背景噪音问题。</p>
+<p>练习：NSSCTF那道题就是联邦学习梯度泄露的典型题。</p>
 <h3>关联延伸</h3>
-<p>前置：Deepfake基础。进阶：多模态伪造防御。</p><h3>本节自测 5 题</h3><ol class="qs"><li>现在的语音克隆技术只需要几秒钟录音就能克隆出任意人的声音。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是现在最常见的诈骗手段。</p></details></li><li>必须录一个小时以上的真人录音才能克隆声音。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 几秒钟就够了。</p></details></li><li>以下哪种是语音克隆最常见的诈骗场景？<span class="opt">A. 打电话冒充老板让财务转钱 / B. 修电脑 / C. 送外卖 / D. 寄快递</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 语音克隆诈骗最经典的就是冒充领导打电话骗钱。</p></details></li><li>分辨AI克隆语音最靠谱的方法是？<span class="opt">A. 打回当事人的常用号码二次确认 / B. 听声音像就是真的 / C. 看来电号码 / D. 看对方说的话长不长</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 不管声音多像，回拨官方号码确认才安全。</p></details></li><li>以下属于语音克隆安全风险的有？<span class="opt">A. 冒充领导打电话骗钱 / B. 冒充亲友诈骗 / C. 伪造名人语音做违法广告 / D. 用AI语音做有声书</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常用途。</p></details></li></ol><div class="nav"><a rel="prev" href="../33/">← 上一节</a><span class="mid">34 / 88</span><a rel="next" href="../35/">下一节 →</a></div><a class="next-big" rel="next" href="../35/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：梯度泄露攻击。进阶：同态加密防御。</p><h3>本节自测 5 题</h3><ol class="qs"><li>联邦学习明文传输梯度会被梯度泄露攻击反推原始数据。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是联邦学习最大的隐私风险。</p></details></li><li>联邦学习因为数据不出本地，所以完全没有隐私风险。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 梯度是可以被反推的。</p></details></li><li>联邦学习场景下最主要的隐私攻击是？<span class="opt">A. 梯度泄露反推本地训练数据 / B. 偷服务器硬件 / C. 断网 / D. 破解登录密码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 梯度泄露是联邦学习的头号风险。</p></details></li><li>防联邦学习梯度泄露最根本的技术是？<span class="opt">A. 同态加密加密梯度，或者加差分隐私噪声 / B. 换个更快的服务器 / C. 把数据明文传过去 / D. 关掉网络</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 加密或者加噪声是根本解法。</p></details></li><li>联邦学习梯度泄露能拿到什么？<span class="opt">A. 参与方的本地训练图片 / B. 参与方的训练标签 / C. 参与方的隐私医疗/人脸数据 / D. 服务器管理员密码</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D不是梯度泄露的内容。</p></details></li></ol><div class="nav"><a rel="prev" href="../33/">← 上一节</a><span class="mid">34 / 88</span><a rel="next" href="../35/">下一节 →</a></div><a class="next-big" rel="next" href="../35/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

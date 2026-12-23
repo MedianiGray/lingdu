@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>工具调用最小权限 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>插件权限过度申请 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 50 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.2.6</div><h1>工具调用最小权限</h1><h3>原理讲解</h3>
-<p>就是权限最小化在工具调用上的具体实现：每个工具只给智能体完成任务必需的最小权限，比如查天气工具就只能查天气，不能顺便读本地文件；发邮件工具就只能发指定邮箱，不能读整个通讯录。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>插件与供应链安全 · 50 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.3.2</div><h1>插件权限过度申请</h1><h3>原理讲解</h3>
+<p>插件权限过度申请是指插件本来只是个画图的插件，却申请了“读所有文件、发所有消息、访问所有网页”这些根本不需要的权限，用户装的时候不注意就同意了，之后插件就能越权干坏事。和手机App要通讯录、要定位是一个道理。</p>
 <h3>实操/配置要点</h3>
-<p>实现上每个工具单独配权限：能调用什么接口、能读什么数据、能操作什么范围，全部写死白名单。</p>
+<p>典型例子：一个“AI计算器”插件，申请了读你本地文件、发你微信消息的权限，这就是典型的权限过度申请。</p>
 <h3>常见考点</h3>
-<p>考点：工具调用最小权限是智能体安全的基础。</p>
+<p>考点：安装插件的时候要仔细看它申请了什么权限，不要给不需要的权限。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么不能给智能体“读所有文件、发所有消息、删所有数据库”这种全权限。</p>
+<p>练习：看一下你手机上的App，很多就是权限过度申请，AI插件也是一样。</p>
 <h3>关联延伸</h3>
-<p>前置：权限最小化。进阶：沙箱隔离。</p><h3>本节自测 5 题</h3><ol class="qs"><li>工具调用最小权限是指每个工具只给完成任务必需的最小权限。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是最小权限原则的具体落地。</p></details></li><li>为了方便，给智能体所有工具开全权限是最好的做法。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 全权限一旦被注入，危害就是最大的。</p></details></li><li>查天气这个工具应该给它什么权限？<span class="opt">A. 只能查天气，不能读本地文件、不能发消息 / B. 读所有文件 / C. 发所有邮件 / D. 删数据库</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 查天气工具就只该有查天气的权限。</p></details></li><li>工具调用最小权限能直接降低什么攻击的危害？<span class="opt">A. 提示注入后越权调用工具的危害 / B. 网络断网的危害 / C. 服务器宕机的危害 / D. 网速慢的危害</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 就算被注入，工具没权限也干不成大事。</p></details></li><li>以下符合工具调用最小权限原则的有？<span class="opt">A. 查天气工具只能查天气 / B. 发消息工具只能发给指定联系人 / C. 读文件工具只能读指定目录 / D. 给工具开全权限图方便</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是违反最小权限的做法。</p></details></li></ol><div class="nav"><a rel="prev" href="../49/">← 上一节</a><span class="mid">50 / 88</span><a rel="next" href="../51/">下一节 →</a></div><a class="next-big" rel="next" href="../51/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：插件供应链投毒。进阶：插件安全审核。</p><h3>本节自测 5 题</h3><ol class="qs"><li>插件权限过度申请是指插件申请了根本不需要的高权限。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是恶意插件常用的套路。</p></details></li><li>插件申请的权限越多越好，说明功能越强大。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 不需要的权限就是风险。</p></details></li><li>一个简单的“AI画图”插件，申请了下面哪个权限属于过度申请？<span class="opt">A. 读你本地所有文件的权限 / B. 调用画图模型的权限 / C. 联网下载图片的权限 / D. 保存图片到本地的权限</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 画图插件根本不需要读你所有本地文件。</p></details></li><li>装插件的时候正确的做法是？<span class="opt">A. 仔细看插件申请了什么权限，不需要的就拒绝 / B. 一路点同意 / C. 不管什么权限都给 / D. 不看直接装</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 权限要按需给，不能什么都同意。</p></details></li><li>以下哪些是插件权限过度申请的风险？<span class="opt">A. 插件偷读你本地文件 / B. 插件偷偷发你的消息 / C. 插件越权操作你的账号 / D. 插件正常生成图片</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是插件正常功能。</p></details></li></ol><div class="nav"><a rel="prev" href="../49/">← 上一节</a><span class="mid">50 / 88</span><a rel="next" href="../51/">下一节 →</a></div><a class="next-big" rel="next" href="../51/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

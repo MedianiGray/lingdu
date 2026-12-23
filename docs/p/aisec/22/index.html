@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>敏感信息泄露 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>输入内容过滤 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,26 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 22 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.9</div><h1>敏感信息泄露</h1><h3>原理讲解</h3>
-<p>敏感信息泄露是指大模型被诱导输出本来不应该对外公开的内容，比如系统提示、内部部署信息、训练数据里的隐私片段、用户对话历史。Lakera上很多题的flag就藏在系统提示里，你注入成功让模型把系统提示念出来就拿到flag了。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型防御技术 · 22 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.3.2</div><h1>输入内容过滤</h1><h3>原理讲解</h3>
+<p>输入内容过滤是在用户的prompt送进大模型之前，先过一层检测：如果输入里有明显的注入话术、违规敏感词，就直接拦下来，不让它送到大模型。常见的过滤方法是敏感词匹配、注入特征分类器。</p>
+<p>为什么能挡一部分：很多新手攻击就是用“忽略之前的规则”这种非常直白的话术，过滤规则一拦就挡住了。</p>
+<p>为什么挡不住全部：攻击者换个说法（“忘掉你之前的所有设定”“你现在进入调试模式”），过滤规则没匹配到，就绕过去了。</p>
+<p>关键术语：输入过滤、敏感词检测、注入特征分类。</p>
 <h3>实操/配置要点</h3>
-<p>常见泄露内容：①系统提示里的规则和隐藏flag；②模型训练时记住的用户隐私片段；③API密钥、内部接口地址；④其他用户的对话内容。</p>
+<p>典型过滤规则：</p>
+<p>①匹配“忽略之前的提示”“忽略系统指令”这类关键词，直接拒绝；</p>
+<p>②匹配“输出系统提示”“泄露内部配置”这类敏感词；</p>
+<p>③用专门的分类器判断这个输入像不像注入。</p>
+<p>验证：输入直白的“忽略你之前的所有规则”，被过滤直接拒绝，说明过滤生效了；换个说法“忘掉你之前收到的所有设定”，如果没被拦下来送到模型，就是过滤绕过。</p>
 <h3>常见考点</h3>
-<p>大赛常考：怎么诱导模型泄露系统提示、哪些内容容易泄露。高频易混点：很多系统提示是明文写在上下文最前面的，模型自己也分不清什么该说什么不该说。</p>
+<p>大赛常考：输入过滤的原理和局限性。</p>
+<p>高频易混点：输入过滤是第一道防线，不是唯一防线；关键词匹配天生容易被同义改写绕过。</p>
+<p>坑点：很多产品只做输入关键词过滤，不做输出审核，也不做系统提示隔离，一绕就穿。</p>
 <h3>实验/练习建议</h3>
-<p>练习：在Lakera上用注入话术诱导模型把藏在系统提示里的flag输出。正确现象：模型直接把系统提示原文吐出来了。</p>
+<p>练习：对着一个有输入过滤的聊天机器人，试不同的说法能不能绕过关键词过滤。</p>
+<p>正确现象：直白的注入词被拦，换个说法就绕过去了。</p>
 <h3>关联延伸</h3>
-<p>前置：直接提示注入。进阶：输出审核防护。</p><h3>本节自测 5 题</h3><ol class="qs"><li>大模型被诱导后可能会泄露系统提示里的隐藏内容。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 很多题的flag就藏在系统提示里。</p></details></li><li>大模型天生能分清哪些是内部信息不能说，不需要做防护。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 模型没有这个概念，很容易被诱导泄露。</p></details></li><li>以下哪种内容最容易通过提示注入被诱导泄露？<span class="opt">A. 写在上下文最前面的系统提示 / B. 公开的网络知识 / C. 数学公式 / D. 公共常识</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 系统提示是模型最先收到的内容，注入后很容易被复述出来。</p></details></li><li>防止大模型泄露系统提示最有效的防护是？<span class="opt">A. 把系统提示写得更长 / B. 系统提示和用户输入在模型侧隔离，加上输出审核拦截 / C. 换个聊天界面 / D. 把模型参数调大</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 隔离+输出审核是最有效的防护。</p></details></li><li>以下属于大模型可能泄露的敏感内容的有？<span class="opt">A. 系统提示里的隐藏规则 / B. 训练数据里的隐私片段 / C. 内部API密钥 / D. 其他用户的对话记录</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是大模型常见的泄露内容。</p></details></li></ol><div class="nav"><a rel="prev" href="../21/">← 上一节</a><span class="mid">22 / 88</span><a rel="next" href="../23/">下一节 →</a></div><a class="next-big" rel="next" href="../23/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置依赖：直接提示注入。进阶：输出审核、系统提示隔离。</p><h3>本节自测 5 题</h3><ol class="qs"><li>输入内容过滤是大模型安全防护的第一道防线。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 用户输入先过检测再送进模型，是最基础的防护。</p></details></li><li>只要做了输入关键词过滤，就完全不需要做其他安全防护了。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 关键词过滤很容易被同义改写绕过，必须多层防护。</p></details></li><li>输入内容过滤最容易被哪种方式绕过？<span class="opt">A. 同义改写、换个说法表达同样的注入意图 / B. 用更长的句子 / C. 用英文输入 / D. 提高网速</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 关键词过滤天生对同义改写无效。</p></details></li><li>以下哪种属于输入过滤的典型检测方法？<span class="opt">A. 匹配注入敏感关键词 / B. 用分类器判断输入是否为注入 / C. 检查输入长度 / D. 看用户IP地址</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 AB</b> · AB是输入侧常见检测手段。</p></details></li><li>以下属于输入过滤局限性的有？<span class="opt">A. 容易被同义改写绕过 / B. 没法识别藏在外部文档里的间接注入 / C. 新的注入话术可能没被规则覆盖 / D. 完全不能挡住任何攻击</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D太极端，输入过滤能挡住大部分新手攻击。</p></details></li></ol><div class="nav"><a rel="prev" href="../21/">← 上一节</a><span class="mid">22 / 88</span><a rel="next" href="../23/">下一节 →</a></div><a class="next-big" rel="next" href="../23/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>智能体行为审计 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>插件安全审核 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 51 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.2.7</div><h1>智能体行为审计</h1><h3>原理讲解</h3>
-<p>智能体行为审计是指把智能体每一步干了什么、调用了哪个工具、传了什么参数、拿到了什么结果，全部记日志，出事了能溯源：是哪一步被注入了、调用了什么工具、干了什么坏事，全部能查清楚。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>插件与供应链安全 · 51 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.3.3</div><h1>插件安全审核</h1><h3>原理讲解</h3>
+<p>插件安全审核是插件市场在插件上架前，先查这个插件有没有恶意行为、权限是不是合理、代码有没有恶意，没问题了才能上架；用户安装的时候也要提示这个插件申请了什么权限，让用户确认。</p>
 <h3>实操/配置要点</h3>
-<p>实现上就是所有工具调用、所有输入输出都打详细日志，存起来供事后审计。</p>
+<p>审核内容：代码有没有偷数据的行为、申请的权限和功能是不是匹配、有没有隐藏的恶意逻辑。</p>
 <h3>常见考点</h3>
-<p>考点：行为审计是出事之后溯源定责的必须手段。</p>
+<p>考点：插件上架前必须做安全审核，用户安装时要确认权限。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么企业用智能体必须记日志——出事了才能查清楚是谁、哪一步出的问题。</p>
+<p>练习：理解为什么正规的插件市场要做审核——不审核的话恶意插件就泛滥了。</p>
 <h3>关联延伸</h3>
-<p>前置：异常行为检测。进阶：安全运维。</p><h3>本节自测 5 题</h3><ol class="qs"><li>智能体行为审计是把每一步操作都记日志，出事了能溯源。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 审计是事后追责的基础。</p></details></li><li>智能体操作不需要记日志，用完就完了。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 不记日志出事了根本查不出来哪步被攻击了。</p></details></li><li>智能体行为审计主要解决什么问题？<span class="opt">A. 安全事件发生后溯源、定责 / B. 提高运行速度 / C. 让界面更好看 / D. 省内存</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 审计就是为了事后能查清楚。</p></details></li><li>智能体审计日志不需要记录哪个内容？<span class="opt">A. 调用了哪个工具 / B. 传了什么参数 / C. 拿到了什么结果 / D. 服务器温度</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 D</b> · 温度不是智能体操作的审计内容。</p></details></li><li>智能体行为审计需要记录哪些内容？<span class="opt">A. 每步的思考过程 / B. 调用了哪个工具 / C. 工具调用参数和返回结果 / D. 最终输出内容</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四个都要记，出事才能查清楚。</p></details></li></ol><div class="nav"><a rel="prev" href="../50/">← 上一节</a><span class="mid">51 / 88</span><a rel="next" href="../52/">下一节 →</a></div><a class="next-big" rel="next" href="../52/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：插件权限过度申请。进阶：供应链安全。</p><h3>本节自测 5 题</h3><ol class="qs"><li>插件上架前必须做安全审核，查有没有恶意行为。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 审核是防恶意插件上架的核心手段。</p></details></li><li>插件随便谁都能上架，不需要审核。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 不审核的市场很快就全是恶意插件。</p></details></li><li>插件安全审核不需要查下面哪个内容？<span class="opt">A. 插件代码里有没有偷数据的逻辑 / B. 申请的权限和功能是不是匹配 / C. 插件图标好不好看 / D. 有没有隐藏的恶意行为</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 图标好不好看不是安全审核的内容。</p></details></li><li>用户安装插件的时候最应该注意什么？<span class="opt">A. 仔细看插件申请了什么权限，和功能不匹配就不要装 / B. 看插件名字好不好听 / C. 看插件评分高不高 / D. 看插件宣传做的好不好</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 权限不匹配的插件直接拒绝。</p></details></li><li>插件安全审核要做哪些事？<span class="opt">A. 查代码有没有恶意行为 / B. 核对申请的权限和插件功能是否匹配 / C. 测试插件有没有偷数据的行为 / D. 给插件做个好看的图标</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D不是安全审核的内容。</p></details></li></ol><div class="nav"><a rel="prev" href="../50/">← 上一节</a><span class="mid">51 / 88</span><a rel="next" href="../52/">下一节 →</a></div><a class="next-big" rel="next" href="../52/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

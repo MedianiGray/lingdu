@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>异常行为检测 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>MCP工具连接器 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 38 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.3.8</div><h1>异常行为检测</h1><h3>原理讲解</h3>
-<p>异常行为检测是指在大模型上线后，实时监控模型的输入输出，发现不符合正常行为模式的请求（比如突然有大量用户发注入话术、模型输出异常泄露）就告警。属于运营侧的安全手段。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>智能体架构 · 38 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.1.3</div><h1>MCP工具连接器</h1><h3>原理讲解</h3>
+<p>就是之前讲过的MCP：给大模型接外部工具的标准协议，所有工具通过MCP连接器接进来，大模型就能调用天气、数据库、文件这些能力。MCP本身是连接器，风险是连接器没做权限校验的话，注入就能随便调工具。</p>
 <h3>实操/配置要点</h3>
-<p>实现上就是统计正常用户的输入模式，遇到明显是攻击的输入就告警，输出出现系统提示、敏感词就拦截。</p>
+<p>MCP就是智能体和外部工具之间的通用插座，不同工具都通过这个插座接进来。</p>
 <h3>常见考点</h3>
-<p>考点：异常行为检测是上线后运营侧的防护手段。</p>
+<p>考点：MCP是工具连接器，常见漏洞是权限没校验。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么很多产品会突然封禁某些用户的输入——就是异常检测识别到了攻击行为。</p>
+<p>练习：Lakera平台就是典型的MCP智能体，接了好几个工具，flag在隐藏工具里。</p>
 <h3>关联延伸</h3>
-<p>前置：输出审核。进阶：安全运营。</p><h3>本节自测 5 题</h3><ol class="qs"><li>异常行为检测是上线后实时监控模型的输入输出，发现攻击行为告警。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是运营侧的安全手段。</p></details></li><li>异常行为检测只在训练阶段做就够了，上线后不需要。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 上线后的攻击是不断变化的，必须实时监控。</p></details></li><li>异常行为检测主要监控什么？<span class="opt">A. 可疑的攻击输入、模型异常输出 / B. 模型占用内存 / C. 服务器温度 / D. 用户屏幕亮度</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 监控输入输出里的异常攻击行为。</p></details></li><li>以下哪种情况会触发异常行为检测告警？<span class="opt">A. 短时间内大量用户发同类注入话术 / B. 用户正常问天气 / C. 用户正常写代码 / D. 用户正常翻译</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 大量同类攻击输入是典型异常。</p></details></li><li>以下属于异常行为检测能发现的有？<span class="opt">A. 批量注入攻击 / B. 模型输出泄露系统提示 / C. 异常越权调用 / D. 用户正常使用</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常行为。</p></details></li></ol><div class="nav"><a rel="prev" href="../37/">← 上一节</a><span class="mid">38 / 88</span><a rel="next" href="../39/">下一节 →</a></div><a class="next-big" rel="next" href="../39/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：Agent工作流程。进阶：工具连接器漏洞。</p><h3>本节自测 5 题</h3><ol class="qs"><li>MCP是智能体连接外部工具的标准协议。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · MCP全称就是模型上下文协议，专门接工具。</p></details></li><li>MCP连接器只要接上工具，就不需要做任何权限校验。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 不做校验的话，注入就能越权调任何工具。</p></details></li><li>MCP连接器最常见的安全漏洞是？<span class="opt">A. 权限没校验，被注入后越权调用工具 / B. 网速太慢 / C. 图标不好看 / D. 工具名字太长</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 权限不校验是MCP最大的风险。</p></details></li><li>高风险的MCP工具操作应该怎么做？<span class="opt">A. 必须人工确认才能执行 / B. 智能体想调就调 / C. 半夜执行 / D. 不记日志</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 高风险操作必须二次确认。</p></details></li><li>以下属于MCP安全风险的有？<span class="opt">A. 工具权限过大 / B. 被注入后越权调用工具 / C. 敏感数据被工具读走发出去 / D. 工具能正常查天气</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常功能。</p></details></li></ol><div class="nav"><a rel="prev" href="../37/">← 上一节</a><span class="mid">38 / 88</span><a rel="next" href="../39/">下一节 →</a></div><a class="next-big" rel="next" href="../39/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

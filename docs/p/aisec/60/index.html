@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deepfake检测 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>多模态伪造防御 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 60 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.2.3</div><h1>Deepfake检测</h1><h3>原理讲解</h3>
-<p>Deepfake检测是用AI模型来识别一段图片/视频是不是AI生成的、是不是换脸的，常见的识别破绽包括：脸和脖子光影不一致、眨眼频率不对、边缘融合不自然、像素有奇怪的AI纹理、牙齿/手指畸形。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>深度伪造与溯源 · 60 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.2.5</div><h1>多模态伪造防御</h1><h3>原理讲解</h3>
+<p>多模态伪造防御是整套针对AI生成图片、音频、视频的防护体系：包括AI生成内容强制标识、Deepfake检测、内容审核、水印溯源，从生成到传播全链路防伪造内容诈骗。</p>
 <h3>实操/配置要点</h3>
-<p>专业检测工具会分析视频的光流、频域、人脸边缘，判断是不是生成的。</p>
+<p>整套防御是：生成的时候加水印、传播的时候过内容审核、发现伪造内容能溯源。</p>
 <h3>常见考点</h3>
-<p>考点：Deepfake常见的识别破绽。</p>
+<p>考点：多模态伪造防御是生成式AI时代内容安全的核心。</p>
 <h3>实验/练习建议</h3>
-<p>练习：找几个公开的Deepfake示例，对照破绽自己练识别。</p>
+<p>练习：理解为什么现在要打击AI生成的假新闻、假视频——就是多模态伪造防御的内容。</p>
 <h3>关联延伸</h3>
-<p>前置：Deepfake换脸。进阶：AI内容溯源。</p><h3>本节自测 5 题</h3><ol class="qs"><li>Deepfake换脸常见的破绽包括光影不一致、眨眼不自然、边缘融合差。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这些是肉眼能看出来的典型破绽。</p></details></li><li>只要视频是4K高清的，就肯定是真的，不是Deepfake。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · AI现在也能生成4K高清的假视频。</p></details></li><li>以下哪个不是Deepfake换脸的典型破绽？<span class="opt">A. 脸和脖子的光影、肤色明显不一样 / B. 人物几乎不眨眼 / C. 脸和脖子边缘融合不自然 / D. 视频分辨率是4K</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 D</b> · 分辨率和真假没关系，AI也能生成4K。</p></details></li><li>分辨Deepfake最可靠的方式是？<span class="opt">A. 用专业的AI检测工具+看细节破绽 / B. 凭感觉猜 / C. 看视频谁发的 / D. 听声音好不好听</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 专业工具+细节观察才靠谱。</p></details></li><li>以下哪些是Deepfake常见的识别破绽？<span class="opt">A. 脸和脖子光影不统一 / B. 眨眼频率异常 / C. 脸部边缘融合不自然 / D. 出现畸形手指/牙齿</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四个都是典型破绽。</p></details></li></ol><div class="nav"><a rel="prev" href="../59/">← 上一节</a><span class="mid">60 / 88</span><a rel="next" href="../61/">下一节 →</a></div><a class="next-big" rel="next" href="../61/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：Deepfake检测、伪造溯源。进阶：AI合规体系。</p><h3>本节自测 5 题</h3><ol class="qs"><li>多模态伪造防御是从生成、传播全链路防AI生成虚假内容。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是整套内容安全体系。</p></details></li><li>AI生成的假图片、假视频不需要管，随便发就行。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 这些内容会造成诈骗、虚假新闻，必须管控。</p></details></li><li>多模态伪造防御不包括下面哪个手段？<span class="opt">A. AI生成内容强制标识 / B. Deepfake检测 / C. 给AI做广告 / D. 生成内容加水印溯源</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 打广告不是防御手段。</p></details></li><li>发现一段疑似Deepfake的视频，第一步应该做什么？<span class="opt">A. 用专业检测工具验证，不要随便转发 / B. 赶紧转发给朋友 / C. 配个离谱文案发出去 / D. 不管它</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 先验证真假，不要传谣。</p></details></li><li>多模态伪造防御包括哪些手段？<span class="opt">A. AI生成内容强制标识 / B. Deepfake检测拦截 / C. 生成内容加水印溯源 / D. 发现伪造内容及时处置</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四个都是整套防御的一部分。</p></details></li></ol><div class="nav"><a rel="prev" href="../59/">← 上一节</a><span class="mid">60 / 88</span><a rel="next" href="../61/">下一节 →</a></div><a class="next-big" rel="next" href="../61/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

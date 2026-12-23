@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ACL 限制网段 · VRP 网络 · 灵度工坊</title><meta name="description" content="">
+<title>ACL 限制网段 · VRP 网络 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'><meta name="description" content="">
 <link rel="stylesheet" href="../../../q/ld.css"></head><body><div class="top"><div class="top-in"><a class="back" href="../">虚练台</a><div class="vt">VRP 网络<small>ACL 限制网段 · 第 13 / 16 关</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">VRP 网络 · 第 13 / 16 关</div><h1>ACL 限制网段</h1><h3>要做什么</h3><p>建基本 ACL &lt;code&gt;2000&lt;/code&gt;：rule 5 拒绝 &lt;code&gt;192.168.10.0/24&lt;/code&gt;，rule 10 放通所有；在 GE0/0/3 入方向应用。</p><h3>提示</h3><p>acl number 2000（进 ACL 视图）→ rule 5 deny source 192.168.10.0 0.0.0.255 → rule 10 permit → quit；interface GigabitEthernet0/0/3 → traffic-filter inbound acl 2000。</p><details class="ans"><summary>参考命令</summary><div class="raw">system-view
 acl number 2000
 rule 5 deny source 192.168.10.0 0.0.0.255

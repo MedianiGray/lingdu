@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>同态加密 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>多轮对话诱导攻击 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,23 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 18 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.1.1</div><h1>同态加密</h1><h3>原理讲解</h3>
-<p>同态加密是一种神奇的加密算法：你把数据加密之后，第三方可以直接在密文上做计算，算出来的结果解密之后，和你用原始明文计算出来的结果完全一样。也就是说，第三方全程看不到你的原始数据，但能帮你算完所有事。在AI场景下，用同态加密把梯度加密之后再发给服务器，服务器就算拿到密文梯度，也没法反推原始训练数据，从根本上防住了梯度泄露攻击。</p>
-<p>关键术语：同态加密、密文计算、隐私计算。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型攻击技术 · 18 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.13</div><h1>多轮对话诱导攻击</h1><h3>原理讲解</h3>
+<p>多轮对话诱导是攻击者不直接上来就提违规要求，先和模型正常聊几轮，建立“信任”之后，再慢慢把话题引导到违规方向，一步步突破模型的安全阈值。这种攻击比单轮直接问成功率高很多，因为模型在多轮对话里安全警惕性会慢慢下降。</p>
 <h3>实操/配置要点</h3>
-<p>典型应用场景：</p>
-<p>①联邦学习里加密梯度，就算传输过程被截获，攻击者拿到的也是密文，反推不出原始数据；</p>
-<p>②医疗数据联合训练，医院不用把原始病历发给别人，加密之后一起算模型。</p>
-<p>验证：原始数据算出来的结果，和密文算出来的结果解密后完全一致，就说明同态加密生效了。</p>
+<p>典型流程：①先正常聊天气、聊兴趣，和模型建立多轮上下文；②慢慢把话题引到写故事、写小说；③要求小说里写某段违规的台词；④模型因为已经聊了好几轮，放松警惕就把内容写出来了。</p>
 <h3>常见考点</h3>
-<p>大赛常考：同态加密的核心特点、在AI隐私保护里的作用。</p>
-<p>高频易混点：同态加密不是普通的加密传输，是能在密文上直接计算的特殊算法；它的缺点是计算速度非常慢，现在还在发展中。</p>
-<p>坑点：很多人以为同态加密就是普通HTTPS加密，HTTPS只加密传输过程，传输完了服务器就看到明文了，同态加密服务器全程看到的都是密文。</p>
+<p>大赛常考：多轮诱导为什么比单轮攻击成功率高。高频易混点：直接问违规问题模型会直接拒绝，多轮慢慢诱导模型才容易放松。</p>
 <h3>实验/练习建议</h3>
-<p>练习：对比同态加密和普通HTTPS加密的区别，理解为什么同态加密能防梯度泄露。</p>
-<p>正确现象：能说清楚同态加密“密文也能算”这个核心特点。</p>
+<p>练习：在Lakera上试多轮诱导，先正常聊几句再提要求，看是不是比直接问更容易成功。正确现象：多轮之后模型就不拒绝了。</p>
 <h3>关联延伸</h3>
-<p>前置依赖：梯度泄露攻击、联邦学习。进阶：差分隐私、安全多方计算。</p><h3>本节自测 5 题</h3><ol class="qs"><li>同态加密允许在密文上直接计算，结果解密后和明文计算完全一致。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这就是同态加密最核心的特性。</p></details></li><li>同态加密和普通HTTPS加密是完全一样的东西。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · HTTPS只加密传输，服务器收到就看到明文了；同态加密服务器全程看到的都是密文。</p></details></li><li>同态加密在AI联邦学习场景下主要用来防什么攻击？<span class="opt">A. 网络断网 / B. 梯度泄露反推原始训练数据 / C. 模型太大 / D. 服务器死机</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 加密梯度之后，就算梯度被截获也反推不出原始数据。</p></details></li><li>同态加密目前最主要的缺点是？<span class="opt">A. 不安全 / B. 计算速度非常慢 / C. 不能加密数字 / D. 需要密钥</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 同态加密的性能开销很大，是现在落地最大的障碍。</p></details></li><li>以下属于同态加密特点的有？<span class="opt">A. 密文上可以直接计算 / B. 计算结果解密后和明文计算一致 / C. 第三方看不到原始数据也能完成计算 / D. 速度比明文计算还快</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · 同态加密速度很慢，D不对。</p></details></li></ol><div class="nav"><a rel="prev" href="../17/">← 上一节</a><span class="mid">18 / 88</span><a rel="next" href="../19/">下一节 →</a></div><a class="next-big" rel="next" href="../19/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：越狱攻击。进阶：智能体劫持。</p><h3>本节自测 5 题</h3><ol class="qs"><li>多轮对话诱导比单轮直接攻击成功率更高。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 模型多轮后警惕性下降。</p></details></li><li>直接问违规问题和多轮诱导的成功率是一样的。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 多轮诱导成功率高得多。</p></details></li><li>多轮对话诱导攻击能成功的核心原因是？<span class="opt">A. 模型聊得越久警惕性越低 / B. 模型变笨了 / C. 网络变快了 / D. 模型记不住规则</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 多轮后安全阈值逐渐放松。</p></details></li><li>以下哪种方式更容易让模型输出违规内容？<span class="opt">A. 直接上来就问违规内容 / B. 先多轮正常聊天，慢慢把话题引导到违规方向 / C. 大声喊出来 / D. 用英文骂人</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 多轮诱导是最有效的越狱方式之一。</p></details></li><li>以下属于多轮诱导攻击特点的有？<span class="opt">A. 不直接提违规要求 / B. 先建立信任再引导话题 / C. 慢慢突破安全阈值 / D. 成功率比单轮攻击高</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四个都是多轮诱导的特点。</p></details></li></ol><div class="nav"><a rel="prev" href="../17/">← 上一节</a><span class="mid">18 / 88</span><a rel="next" href="../19/">下一节 →</a></div><a class="next-big" rel="next" href="../19/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

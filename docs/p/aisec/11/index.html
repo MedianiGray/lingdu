@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>向量库污染 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,7 +62,7 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 11 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.6</div><h1>向量库污染</h1><h3>原理讲解</h3>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型攻击技术 · 11 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.6</div><h1>向量库污染</h1><h3>原理讲解</h3>
 <p>向量库污染是针对RAG系统的专门攻击：攻击者往企业的RAG向量库里植入带恶意提示注入的文档，任何用户提问的时候，只要检索到这篇恶意文档，大模型读到里面的注入指令就会被劫持。这是现在企业大模型应用最常见的实际攻击方式。</p>
 <p>为什么容易得手：很多企业做RAG的时候，入库的文档不做任何安全审核，谁都能上传文档到知识库，攻击者随便传一篇藏了注入指令的文档，就等着用户提问的时候被检索出来。</p>
 <p>关键术语：向量库污染、RAG投毒、恶意知识库文档。</p>

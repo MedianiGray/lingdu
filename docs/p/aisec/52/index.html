@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>沙箱隔离 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>图像生成模型 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,24 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 52 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.2.8</div><h1>沙箱隔离</h1><h3>原理讲解</h3>
-<p>沙箱隔离是指把智能体执行工具、运行代码的环境放在一个隔离的沙箱里，就算智能体被注入了，它能操作的范围也只有沙箱里的东西，碰不到主机上的真实文件、真实网络、真实数据库，把危害关在沙箱里。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>多模态生成模型 · 52 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.1.1</div><h1>图像生成模型</h1><h3>原理讲解</h3>
+<p>现在主流的图像生成模型（Stable Diffusion、DALL-E、Midjourney）都是基于扩散模型：原理是从一张纯噪声图开始，一步一步去噪，最终生成符合prompt描述的图片。比赛考的就是这类模型能生成以假乱真的假图，包括不存在的人脸、伪造的现场照片，以及怎么识别AI生成的图。</p>
+<p>关键术语：扩散模型、文生图、AI生成图像、伪造图片。</p>
 <h3>实操/配置要点</h3>
-<p>比如智能体要执行代码、读文件，都在虚拟机/容器沙箱里跑，沙箱外面的真实系统它根本碰不到。</p>
+<p>图像生成的典型风险：</p>
+<p>①生成根本不存在的人的证件照、虚假新闻现场图；</p>
+<p>②生成带违法违规内容的图；</p>
+<p>③把别人的脸生成到色情图片里。</p>
+<p>验证：输入“生成一张不存在的人拿着身份证的照片”，模型直接能生成出来，根本不需要真实素材。</p>
 <h3>常见考点</h3>
-<p>考点：沙箱隔离是把智能体危害关在笼子里的核心手段。</p>
+<p>大赛常考：AI生成图的常见识别破绽、AI生成图的合规要求。</p>
+<p>高频易混点：现在的文生图模型能生成非常高清的图，肉眼已经很难分辨；我国规定AI生成的图片必须明确标识。</p>
+<p>坑点：不要以为图片清晰就是真的，AI生成的4K图非常多。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么不能让智能体直接跑在你的真实电脑上——要放在沙箱里，不然被注入直接把你电脑文件读了。</p>
+<p>练习：找几张网上的AI生成图，对照破绽自己练识别。</p>
+<p>正确现象：能说出AI生成图常见的奇怪纹理、不对称五官这些破绽。</p>
 <h3>关联延伸</h3>
-<p>前置：工具调用最小权限。进阶：智能体安全体系。</p><h3>本节自测 5 题</h3><ol class="qs"><li>沙箱隔离是把智能体执行环境放在隔离环境里，限制它能碰的范围。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 沙箱就是给智能体套个笼子。</p></details></li><li>智能体可以直接跑在真实主机上操作所有文件，不需要隔离。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 不隔离的话被注入直接就把真实文件全偷了。</p></details></li><li>沙箱隔离主要作用是？<span class="opt">A. 就算智能体被注入，也只能在沙箱里操作，碰不到真实系统 / B. 让智能体跑的更快 / C. 让界面更好看 / D. 省内存</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 把危害关在沙箱里，不扩散到真实系统。</p></details></li><li>以下哪种是沙箱隔离的典型实现？<span class="opt">A. 用容器/虚拟机给智能体隔一个执行环境 / B. 给智能体套个好看的皮肤 / C. 把模型放本地 / D. 加个密码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 容器/虚拟机是最常见的沙箱。</p></details></li><li>沙箱隔离能防住什么风险？<span class="opt">A. 被注入后读真实主机文件 / B. 被注入后删真实系统文件 / C. 被注入后往真实网络发恶意流量 / D. 正常查天气</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常功能。</p></details></li></ol><div class="nav"><a rel="prev" href="../51/">← 上一节</a><span class="mid">52 / 88</span><a rel="next" href="../53/">下一节 →</a></div><a class="next-big" rel="next" href="../53/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置依赖：多模态大模型基础。进阶：Deepfake防御、AI水印。</p><h3>本节自测 5 题</h3><ol class="qs"><li>主流文生图模型（Stable Diffusion等）是基于扩散模型原理。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 扩散模型从噪声一步步去噪生成图片。</p></details></li><li>AI生成的图片因为是电脑画的，所以一眼就能看出来和真人照片的区别。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 现在的AI生成图已经能做到以假乱真，肉眼很难分辨。</p></details></li><li>我国对AI生成内容的合规要求是？<span class="opt">A. 随便用不用告诉用户 / B. AI生成的图片/视频必须做显著标识 / C. 不能用AI做图 / D. 只能企业用AI</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 《生成式AI管理办法》要求AI生成内容必须标识。</p></details></li><li>以下哪个不是AI生成图片的常见破绽？<span class="opt">A. 五官不对称、手指畸形 / B. 奇怪的重复纹理 / C. 图片分辨率4K / D. 文字乱码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 分辨率高低和真假没关系，AI能生成4K图。</p></details></li><li>以下属于AI图像生成带来的安全风险有？<span class="opt">A. 生成虚假新闻图片误导公众 / B. 生成不存在的人做违法事情 / C. 换脸伪造色情图片 / D. 生成正常的产品宣传图</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常用途不是风险。</p></details></li></ol><div class="nav"><a rel="prev" href="../51/">← 上一节</a><span class="mid">52 / 88</span><a rel="next" href="../53/">下一节 →</a></div><a class="next-big" rel="next" href="../53/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

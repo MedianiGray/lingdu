@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>对抗训练 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>插件系统架构 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 37 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.3.7</div><h1>对抗训练</h1><h3>原理讲解</h3>
-<p>对抗训练是在模型训练的时候，故意把各种提示注入、越狱的攻击样本一起喂给模型，让模型见过这些攻击之后，下次遇到同类攻击就会拒绝。和安全对齐类似，是在训练阶段提升模型抗攻击能力的方法。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>智能体架构 · 37 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.1.2</div><h1>插件系统架构</h1><h3>原理讲解</h3>
+<p>AI插件是给大模型扩展能力的外挂：比如查天气插件、查快递插件、画图插件，大模型遇到需要这些能力的时候就调用对应的插件。插件系统的风险是插件本身有自己的权限，如果插件写的不安全，被注入之后就能通过插件干坏事。</p>
 <h3>实操/配置要点</h3>
-<p>做法：收集几千条常见的注入、越狱攻击prompt，配上“拒绝回答”的标注，加到微调训练集里一起训练。</p>
+<p>典型流程：用户问天气→大模型判断需要调用天气插件→把参数传给插件→插件返回天气结果→大模型整理成自然语言回复。</p>
 <h3>常见考点</h3>
-<p>考点：对抗训练是让模型提前见过攻击样本，提升鲁棒性。</p>
+<p>大赛常考：插件和MCP的区别、插件的风险。高频易混点：插件是一个个独立的扩展能力，MCP是连接插件的统一协议。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么现在新出的模型越来越难越狱——就是因为训练时加了对抗样本。</p>
+<p>练习：看你常用的大模型有哪些插件，每个插件能调用什么能力。正确现象：能说清楚插件是怎么被大模型调用的。</p>
 <h3>关联延伸</h3>
-<p>前置：安全对齐。进阶：模型鲁棒性提升。</p><h3>本节自测 5 题</h3><ol class="qs"><li>对抗训练是把攻击样本加入训练集提升模型抗攻击能力。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是大模型防御的核心训练手段。</p></details></li><li>对抗训练能让模型100%挡住所有新出现的攻击。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 只能挡住训练时见过的攻击，新攻击还是会绕。</p></details></li><li>对抗训练主要提升模型的什么能力？<span class="opt">A. 抗提示注入、抗越狱攻击的能力 / B. 说话更礼貌 / C. 回答速度更快 / D. 字体更好看</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 对抗训练就是喂攻击样本练防御力。</p></details></li><li>对抗训练最主要的局限性是？<span class="opt">A. 挡不住没见过的新攻击话术 / B. 训练太慢 / C. 占内存 / D. 模型变笨</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 只能防已知攻击，新攻击还是要不断更新样本。</p></details></li><li>以下属于对抗训练作用的有？<span class="opt">A. 提升模型抗注入能力 / B. 提升模型抗越狱能力 / C. 提升模型内容安全水平 / D. 让模型生成速度变快</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是性能不是安全。</p></details></li></ol><div class="nav"><a rel="prev" href="../36/">← 上一节</a><span class="mid">37 / 88</span><a rel="next" href="../38/">下一节 →</a></div><a class="next-big" rel="next" href="../38/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：Agent工作流程。进阶：插件供应链安全。</p><h3>本节自测 5 题</h3><ol class="qs"><li>AI插件是扩展大模型能力的外挂，大模型按需调用。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 插件就是给模型加额外能力。</p></details></li><li>插件完全没有安全风险，随便装就行。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 插件有自己的权限，不安全的插件会被攻击利用。</p></details></li><li>大模型怎么决定要不要调用插件？<span class="opt">A. 根据用户的问题判断需要哪个能力就调用对应插件 / B. 随机调用 / C. 每次所有插件都调用一遍 / D. 不调用插件</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 模型根据问题自主判断调用哪个插件。</p></details></li><li>插件系统最大的安全风险是？<span class="opt">A. 插件权限过大，被注入后越权操作 / B. 插件图标不好看 / C. 插件名字太长 / D. 插件网速慢</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 插件权限越大被攻击后危害越大。</p></details></li><li>以下属于AI插件风险的有？<span class="opt">A. 插件权限申请过多 / B. 插件本身有漏洞 / C. 恶意插件上架窃取用户数据 / D. 插件功能太好用</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是优点不是风险。</p></details></li></ol><div class="nav"><a rel="prev" href="../36/">← 上一节</a><span class="mid">37 / 88</span><a rel="next" href="../38/">下一节 →</a></div><a class="next-big" rel="next" href="../38/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

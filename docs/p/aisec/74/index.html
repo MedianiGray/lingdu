@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>差分隐私 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>安全多方计算 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 74 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.2.3</div><h1>差分隐私</h1><h3>原理讲解</h3>
-<p>差分隐私是给数据或者梯度加适量的随机噪声，让攻击者没法通过结果反推出单个人的真实数据，就算拿到了统计结果，也不知道里面某个人的数据是什么。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>隐私计算 · 74 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.2.3</div><h1>安全多方计算</h1><h3>原理讲解</h3>
+<p>安全多方计算是多个参与方一起算一个结果，谁都看不到其他方的原始数据，最后大家只拿到最终结果，不知道别人输入了什么。比如两家公司算共同的市场份额，互相都不暴露自己的营收数据。</p>
 <h3>实操/配置要点</h3>
-<p>核心原理：加了噪声之后，单个样本在不在数据集里，对最终结果影响很小，所以反推不出来。</p>
+<p>核心特点是：多方一起算，各算各的，谁都看不到别人的输入，最后只出最终结果。</p>
 <h3>常见考点</h3>
-<p>考点：差分隐私是通过加噪声防止反推单用户隐私的技术。</p>
+<p>考点：安全多方计算是隐私计算的一种，实现多方联合计算不泄露单方数据。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么差分隐私能防成员推理和训练数据提取。</p>
+<p>练习：理解安全多方计算和联邦学习的区别：一个是联合训练模型，一个是联合算业务结果。</p>
 <h3>关联延伸</h3>
-<p>前置：成员推理、模型反演。进阶：隐私保护。</p><h3>本节自测 5 题</h3><ol class="qs"><li>差分隐私是通过加适量噪声，防止攻击者反推出单个人的真实数据。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是差分隐私的核心原理。</p></details></li><li>差分隐私是给数据加密，需要密钥才能看。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 差分隐私是加噪声，不是加密。</p></details></li><li>差分隐私主要防哪种攻击？<span class="opt">A. 成员推理、训练数据提取这类隐私反推攻击 / B. 网络DDoS攻击 / C. SQL注入 / D. 电脑病毒</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 差分隐私就是为了防隐私反推设计的。</p></details></li><li>差分隐私保护隐私的核心手段是？<span class="opt">A. 给数据/计算结果加适量随机噪声 / B. 把数据锁起来 / C. 删除所有数据 / D. 把数据改成乱码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 加噪声是差分隐私的核心。</p></details></li><li>以下属于差分隐私特点的有？<span class="opt">A. 加适量随机噪声 / B. 防止反推单用户隐私 / C. 可以统计整体结果但不泄露个人 / D. 加密数据需要密钥解密</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是加密的特点不是差分隐私。</p></details></li></ol><div class="nav"><a rel="prev" href="../73/">← 上一节</a><span class="mid">74 / 88</span><a rel="next" href="../75/">下一节 →</a></div><a class="next-big" rel="next" href="../75/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：同态加密。进阶：隐私计算体系。</p><h3>本节自测 5 题</h3><ol class="qs"><li>安全多方计算是多方联合计算，任何一方都看不到其他方的原始输入。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是安全多方计算的核心定义。</p></details></li><li>安全多方计算能看到其他参与方的原始数据。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 谁都看不到别人的输入，只拿到最终结果。</p></details></li><li>安全多方计算主要用来做什么？<span class="opt">A. 多方联合算业务结果，互相不暴露自己的原始数据 / B. 加密聊天 / C. 做备份 / D. 加速网络</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 就是“共同算账不亮底牌”。</p></details></li><li>以下哪个场景适合用安全多方计算？<span class="opt">A. 多家银行联合算反洗钱模型，互相不暴露客户数据 / B. 做网页 / C. 修电脑 / D. 寄快递</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 金融联合风控是典型的安全多方计算场景。</p></details></li><li>安全多方计算的特点有？<span class="opt">A. 多方联合计算 / B. 任何方都看不到其他方原始数据 / C. 最后只输出共同计算结果 / D. 必须把所有数据集中到一起</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是传统集中计算，不是安全多方计算。</p></details></li></ol><div class="nav"><a rel="prev" href="../73/">← 上一节</a><span class="mid">74 / 88</span><a rel="next" href="../75/">下一节 →</a></div><a class="next-big" rel="next" href="../75/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

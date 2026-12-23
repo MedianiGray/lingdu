@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>生成式AI管理办法 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>WAF应用防护 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 79 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 5.1.1</div><h1>生成式AI管理办法</h1><h3>原理讲解</h3>
-<p>就是之前讲的我国《生成式人工智能服务管理暂行办法》核心要求：做生成式AI服务要备案、要做安全评估、AI生成内容要标识、不能生成违法内容、要保护用户隐私。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>Web 应用安全 · 79 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 4.3.3</div><h1>WAF应用防护</h1><h3>原理讲解</h3>
+<p>WAF是Web应用防火墙，专门挡SQL注入、XSS这类Web攻击，部署在网站前面，把带攻击特征的请求拦下来，不让它到网站服务器。和传统防火墙的区别是：传统防火墙管IP端口，WAF专门管应用层的Web攻击。</p>
 <h3>实操/配置要点</h3>
-<p>核心就是这几条合规要求，客观题会考。</p>
+<p>WAF会识别请求里的SQL注入特征、XSS脚本特征，直接拦掉。</p>
 <h3>常见考点</h3>
-<p>考点：生成式AI管理办法的核心要求。</p>
+<p>考点：WAF是专门防护Web应用攻击的，挡SQL注入、XSS。</p>
 <h3>实验/练习建议</h3>
-<p>练习：记一下这几个核心要求，客观题肯定考。</p>
+<p>练习：理解WAF和传统防火墙的区别。</p>
 <h3>关联延伸</h3>
-<p>前置：AI伦理、内容安全。进阶：AI合规。</p><h3>本节自测 5 题</h3><ol class="qs"><li>我国《生成式AI服务管理暂行办法》要求AI生成内容必须做显著标识。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是办法里明确的核心要求。</p></details></li><li>随便谁都可以对外提供生成式AI服务，不需要备案。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 必须做安全评估和算法备案。</p></details></li><li>按照我国生成式AI管理办法，对外提供AI服务必须做什么？<span class="opt">A. 安全评估、算法备案、生成内容标识 / B. 买个好服务器就行 / C. 做个漂亮的界面 / D. 打广告</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 这是合规的硬性要求。</p></details></li><li>AI生成的内容按照合规要求应该怎么做？<span class="opt">A. 做显著标识，让用户知道这是AI生成的 / B. 冒充真人写的 / C. 随便发不用告诉用户 / D. 不能用AI生成内容</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · AI生成内容必须标识。</p></details></li><li>我国生成式AI管理办法要求包括？<span class="opt">A. 训练数据要合法不侵权 / B. 不能生成违法违规内容 / C. 保护用户个人信息 / D. AI生成内容要标识</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四个都是办法明确要求的。</p></details></li></ol><div class="nav"><a rel="prev" href="../78/">← 上一节</a><span class="mid">79 / 88</span><a rel="next" href="../80/">下一节 →</a></div><a class="next-big" rel="next" href="../80/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：防火墙、Web安全。进阶：网络安全防护。</p><h3>本节自测 5 题</h3><ol class="qs"><li>WAF是Web应用防火墙，专门拦截SQL注入、XSS这类Web攻击。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这就是WAF的定位。</p></details></li><li>WAF和传统防火墙是完全一样的东西。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 传统防火墙管IP端口，WAF专门管应用层Web攻击。</p></details></li><li>WAF主要防护哪类攻击？<span class="opt">A. SQL注入、XSS这类Web应用层攻击 / B. DDoS大流量攻击 / C. 偷服务器硬件 / D. 网线被拔了</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · WAF就是挡Web攻击的。</p></details></li><li>WAF工作在OSI模型的哪一层？<span class="opt">A. 应用层，能识别HTTP请求里的攻击特征 / B. 物理层 / C. 网络层 / D. 传输层</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · WAF能看懂HTTP应用层内容，所以是应用层防护。</p></details></li><li>WAF能拦截哪些攻击？<span class="opt">A. SQL注入攻击 / B. XSS跨站脚本攻击 / C. Webshell上传攻击 / D. 正常的网页访问</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是正常流量不是攻击。</p></details></li></ol><div class="nav"><a rel="prev" href="../78/">← 上一节</a><span class="mid">79 / 88</span><a rel="next" href="../80/">下一节 →</a></div><a class="next-big" rel="next" href="../80/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;

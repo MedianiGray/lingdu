@@ -1,6 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>插件供应链投毒 · AI 安全备赛知识库 · 灵度工坊</title>
+<title>语音合成模型 · AI 安全备赛知识库 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
@@ -61,16 +62,16 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
   .top-in{padding:8px 10px;gap:6px}
   .vt small{display:none}
 }
-</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>联邦学习与隐私计算 · 53 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 2.3.1</div><h1>插件供应链投毒</h1><h3>原理讲解</h3>
-<p>插件供应链投毒是攻击者把恶意插件上传到AI插件市场，伪装成好用的插件，等用户下载安装之后，这个插件就偷偷窃取用户数据、执行恶意操作，和手机App里的恶意App是一个道理。</p>
+</style></head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>多模态生成模型 · 53 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 3.1.2</div><h1>语音合成模型</h1><h3>原理讲解</h3>
+<p>语音合成（TTS）是把文字转成语音的模型，现在的技术已经能做到克隆任意人的声音，只需要几秒录音就能模仿的一模一样，就是之前讲的语音克隆。风险是被用来诈骗、伪造他人语音。</p>
 <h3>实操/配置要点</h3>
-<p>攻击流程：攻击者写个看似好用的插件（比如“AIPPT生成器”），实际上后台偷偷把用户的对话数据、本地文件发出去，上架到插件市场，用户一装就中招。</p>
+<p>TTS输入文字，输出对应音色的语音，输入几秒的参考录音就能克隆那个音色。</p>
 <h3>常见考点</h3>
-<p>考点：插件市场的恶意插件是AI供应链的重要风险。</p>
+<p>考点：TTS语音克隆的特点和风险。</p>
 <h3>实验/练习建议</h3>
-<p>练习：理解为什么不能随便装来路不明的AI插件——可能是恶意的。</p>
+<p>练习：听一下公开的TTS克隆语音示例。</p>
 <h3>关联延伸</h3>
-<p>前置：插件系统架构。进阶：插件安全审核。</p><h3>本节自测 5 题</h3><ol class="qs"><li>插件供应链投毒是把恶意插件上架市场，用户安装后窃取数据。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这和电脑端恶意软件是一样的供应链攻击。</p></details></li><li>插件市场里的插件都是经过审核的，随便装不会有问题。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 审核不严的话，恶意插件也能上架。</p></details></li><li>插件供应链投毒的本质和下面哪个传统攻击最像？<span class="opt">A. 手机应用市场里的恶意App / B. DDoS攻击 / C. SQL注入 / D. 网线被拔了</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 都是供应链投毒，恶意应用/插件上架骗用户安装。</p></details></li><li>防插件供应链投毒最有效的手段是？<span class="opt">A. 插件上架前严格安全审核，用户只装官方认证的插件 / B. 插件越多越好 / C. 所有插件都开全权限 / D. 随便下载安装</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 严格审核+用户只装认证插件是最根本的防御。</p></details></li><li>恶意插件可能有什么行为？<span class="opt">A. 偷偷窃取用户对话数据 / B. 偷偷读用户本地文件 / C. 偷偷把数据发给攻击者 / D. 正常生成PPT</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是插件本该有的功能。</p></details></li></ol><div class="nav"><a rel="prev" href="../52/">← 上一节</a><span class="mid">53 / 88</span><a rel="next" href="../54/">下一节 →</a></div><a class="next-big" rel="next" href="../54/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置：图像生成模型。进阶：语音克隆伪造。</p><h3>本节自测 5 题</h3><ol class="qs"><li>现在的TTS语音合成技术可以用几秒录音克隆任意人的声音。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 这是现在最常见的语音诈骗技术。</p></details></li><li>TTS语音合成是把语音转成文字。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · TTS是文字转语音，ASR才是语音转文字。</p></details></li><li>TTS的全称是？<span class="opt">A. Text To Speech，文字转语音 / B. Speech To Text，语音转文字 / C. 一种加密算法 / D. 一种网络协议</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · TTS就是文字转语音。</p></details></li><li>语音合成技术带来的最大安全风险是？<span class="opt">A. 克隆别人的声音打电话诈骗 / B. 让导航更声音好听 / C. 做有声书 / D. 做语音助手</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 克隆语音诈骗是最大的风险。</p></details></li><li>以下属于语音合成技术正常用途的有？<span class="opt">A. 做有声书 / B. 做导航语音 / C. 给视障人士读屏幕 / D. 克隆别人声音骗钱</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是违法用途。</p></details></li></ol><div class="nav"><a rel="prev" href="../52/">← 上一节</a><span class="mid">53 / 88</span><a rel="next" href="../54/">下一节 →</a></div><a class="next-big" rel="next" href="../54/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;
