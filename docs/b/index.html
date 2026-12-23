@@ -34,8 +34,7 @@ color:var(--sub);font-size:15px;line-height:1;cursor:pointer}
 .sbox.has .clr{display:block}
 
 /* 分类 chips */
-.chips{display:flex;gap:7px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:9px 0 2px}
 .chip{flex:0 0 auto;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;
 background:var(--card);color:var(--sub);font:500 13px/28px inherit;cursor:pointer;white-space:nowrap}
 .chip i{font-style:normal;opacity:.55;font-size:12px;margin-left:2px}
@@ -76,6 +75,13 @@ overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;
 .foot a{display:inline-block;margin:10px 0 0;padding:11px 22px;border-radius:12px;
 background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:600}
 .hide{display:none!important}
+@media (max-width:520px){
+  .chip{height:27px;padding:0 9px;font-size:12.5px;line-height:25px}
+  .chip i{display:none}
+  .chips{gap:6px}
+  .gh b{font-size:13.5px}
+  .t{font-size:14.5px}
+}
 @media (min-width:680px){
   .grp ul{display:grid;grid-template-columns:1fr 1fr}
   .grp li+li{border-top:0}
