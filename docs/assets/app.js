@@ -5774,18 +5774,20 @@ window.__BOOT_PLATFORM = function (ctx) {
   function renderSearchTiles() {
     var box = document.getElementById("sTiles");
     if (!box) return;
-    var total = (STATS && STATS.total) || allItems().length || 0;
+    var hasStats = !!(STATS && STATS.total);
+    var total = hasStats ? STATS.total : 0;
     var nb = Object.keys(DATA.banks || {}).length;
     var now = searchScopeNow();
     var h = '<button class="stile' + (now === "all" ? " on" : "") + '" data-scope="all">' +
-      '<em>▦</em><b>全部题库</b><i>' + total + ' 题 · ' + nb + ' 库</i></button>';
+      '<em>▦</em><b>全部题库</b><i>' +
+      (hasStats ? total + ' 题 · ' + nb + ' 库' : '按库刷 · 分段刷') + '</i></button>';
     Object.keys(CASES).forEach(function (ck) {
       var n = caseCount(ck);
-      if (!n) return;
+      if (n <= 0 && hasStats) return;
       h += '<button class="stile' + (now === "case:" + ck ? " on" : "") + '" data-scope="case:' + ck + '">' +
         '<em>' + (TILE_ICON[ck] || "·") + '</em>' +
         '<b>' + esc(CASES[ck].name.replace(/^第.例\s*·\s*/, "")) + '</b>' +
-        '<i>' + n + ' 题</i></button>';
+        '<i>' + (n > 0 ? n + ' 题' : '—') + '</i></button>';
     });
     if (DATA.notes && DATA.notes.items && DATA.notes.items.length) {
       h += '<button class="stile' + (now.indexOf("notes") === 0 ? " on" : "") + '" data-scope="notes">' +
