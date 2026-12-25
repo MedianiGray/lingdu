@@ -11,7 +11,7 @@
     "items": 120,
     "recall": 120,
     "subs": 0,
-    "chars": 6704
+    "chars": 6821
    },
    "ingestedAt": "2026-12-26",
    "origin": {
@@ -19,7 +19,7 @@
     "sha": "wl3exam01"
    },
    "file": "wl3-exam.json",
-   "bytes": 24169
+   "bytes": 24395
   },
   {
    "id": "hist-gangyao",

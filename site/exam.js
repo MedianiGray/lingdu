@@ -334,6 +334,7 @@
     document.getElementById("again").onclick = function () {
       clearSave();
       S = { i: 0, ans: {}, flag: {}, remain: (ex.minutes || 120) * 60, started: true, at: Date.now(), prevAt: Date.now(), mode: "run" };
+      setClock(S.remain); if (bar) bar.style.width = "0%"; window.scrollTo(0, 0);
       save(); tick(); renderQ();
     };
     if (wrongs.length) {
