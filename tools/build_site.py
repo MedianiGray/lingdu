@@ -162,7 +162,8 @@ if os.path.isdir(_bdir):
                 "t": _q["t"], "q": _q["q"], "o": _q.get("o") or [], "a": _q.get("a") or [],
                 "topic": _q.get("topic") or "未分类", "tier": _q.get("tier") or "g",
             }
-            for _f in ("af", "tip", "answerNote", "doubtNote", "fmt"):
+            for _f in ("af", "tip", "answerNote", "doubtNote", "fmt",
+                       "paper", "sec", "score", "group"):
                 if _q.get(_f):
                     _it[_f] = _q[_f]
             _ex.append(_it)
@@ -175,6 +176,20 @@ if os.path.isdir(_bdir):
         for _q in _ex:
             if _q.get("t") in _st:
                 _st[_q["t"]] += 1
+        _exm = _m.get("exam")
+        if isinstance(_exm, dict) and _exm:
+            _st["exam"] = _exm
+        if any(q.get("paper") for q in _ex):
+            _pp = []
+            for _q in _ex:
+                _pk = _q.get("paper") or ""
+                if _pp and _pp[-1]["name"] == _pk:
+                    _pp[-1]["n"] += 1
+                elif _pk not in [x["name"] for x in _pp]:
+                    _pp.append({"name": _pk, "n": 1})
+                else:
+                    [x for x in _pp if x["name"] == _pk][0]["n"] += 1
+            _st["papers"] = _pp
         payload["banks"][_key] = _st
         payload["count"] = len(payload["questions"])
         data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
@@ -697,7 +712,17 @@ for k, b in (payload.get("banks") or {}).items():
                         '<script>if(!window.__LD_ENTRY__){window.__LD_ENTRY__={bank:%s};}</script>\n</body>'
                         % json.dumps(k))
     open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
-    ent_rows.append((k, bn, n, b.get("case") or ""))
+    _exm = b.get("exam") or {}
+    _line = ""
+    if isinstance(_exm, dict) and _exm:
+        _secs = [str((x or {}).get("name") or "") + (" %s 分" % (x.get("score"),) if (x or {}).get("score") else "")
+                 for x in (_exm.get("sections") or [])]
+        _line = " · ".join([x for x in [
+            ("%s 分钟" % _exm.get("duration")) if _exm.get("duration") else "",
+            ("满分 %s" % _exm.get("total")) if _exm.get("total") else "",
+            " / ".join([t for t in _secs if t]),
+        ] if x])
+    ent_rows.append((k, bn, n, b.get("case") or "", _line))
 
 # /b/ 目录页：大分类 + 小模块 + 即时搜索（模板在 site/bank_dir.html）
 ent_rows.sort(key=lambda r: (-r[2]))

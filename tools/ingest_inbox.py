@@ -111,13 +111,17 @@ def infer_type(q, nopt, ans):
     return "s" if nopt >= 2 else "f"
 
 
-def load_existing_stems():
-    """站里已有的全部题干指纹：三卷源文件 + 导入库 + 构建出来的 data/q/*.js（前 14 库的真身在这）。"""
+def load_existing_stems(exclude=None):
+    """站里已有的全部题干指纹：三卷源文件 + 导入库 + 构建出来的 data/q/*.js（前 14 库的真身在这）。
+    exclude 传某个文件路径时跳过它——改一版重投（--force）不该被自己上一版全拦下。"""
     stems = {}
     paths = [os.path.join(DATA_DIR, f) for f in sorted(os.listdir(DATA_DIR)) if f.endswith(".json")]
     if os.path.isdir(BANKS_DIR):
         paths += [os.path.join(BANKS_DIR, f) for f in sorted(os.listdir(BANKS_DIR)) if f.endswith(".json")]
+    _ex = set(os.path.abspath(x) for x in (exclude or []))
     for p in paths:
+        if os.path.abspath(p) in _ex:
+            continue
         try:
             d = json.load(open(p, encoding="utf-8"))
         except Exception:
@@ -134,6 +138,8 @@ def load_existing_stems():
     if os.path.isdir(qdir):
         for f in sorted(os.listdir(qdir)):
             if not f.endswith(".js"):
+                continue
+            if os.path.abspath(os.path.join(qdir, f)) in _ex:
                 continue
             try:
                 s = open(os.path.join(qdir, f), encoding="utf-8").read()
@@ -174,7 +180,7 @@ def main():
         return 2
 
     os.makedirs(BANKS_DIR, exist_ok=True)
-    existing_stems = load_existing_stems()
+    existing_stems = None
     existing_keys = set()
     for p in [os.path.join(DATA_DIR, f) for f in os.listdir(DATA_DIR) if f.endswith(".json")] + \
              [os.path.join(BANKS_DIR, f) for f in os.listdir(BANKS_DIR) if f.endswith(".json")]:
@@ -195,6 +201,9 @@ def main():
         name = (a.name or meta.get("name") or "").strip()
         case = (a.case or meta.get("case") or "E").strip().upper()
         errs, warns = [], []
+        existing_stems = load_existing_stems(
+            exclude=([os.path.join(BANKS_DIR, key + ".json"),
+                      os.path.join(ROOT, "docs", "data", "q", key + ".js")] if a.force else None))
 
         if not key:
             errs.append("库键为空：用 --key 指定")
@@ -206,6 +215,30 @@ def main():
             errs.append("库名为空：用 --name 或 meta.name")
         if case not in list("ABCDEFG"):
             errs.append("case 只能是 A-G（对应第几例），给的是 %r" % case)
+
+        # 考试结构（可选）：一份卷的子库带 exam，就能按真题题型划分并核对分值
+        exam = meta.get("exam") if isinstance(meta.get("exam"), dict) else None
+        sec_names = []
+        if exam:
+            secs = exam.get("sections") or []
+            if not isinstance(secs, list) or not secs:
+                errs.append("exam.sections 为空：至少给一档题型（name + score）")
+            for si, sc in enumerate(secs, 1):
+                nm = str((sc or {}).get("name") or "").strip()
+                if not nm:
+                    errs.append("exam.sections 第 %d 档没有 name" % si)
+                elif nm in sec_names:
+                    errs.append("exam.sections 里 %r 重名" % nm)
+                else:
+                    sec_names.append(nm)
+            tot = exam.get("total")
+            if tot not in (None, ""):
+                try:
+                    ssum = sum(float((x or {}).get("score") or 0) for x in secs)
+                    if abs(ssum - float(tot)) > 1e-6:
+                        errs.append("exam 题型分值合计 %.1f 与 total %s 不一致" % (ssum, tot))
+                except Exception:
+                    errs.append("exam.total 或 sections.score 不是数字")
 
         qs_in = raw.get("questions") or raw.get("items") or []
         if not isinstance(qs_in, list) or not qs_in:
@@ -256,6 +289,23 @@ def main():
             if h in existing_stems and not a.keep_dup:
                 dups.append("#%d 与库 %s 已有题重复" % (i, existing_stems[h]))
                 continue
+            paper = str(q.get("paper") or "").strip()
+            sec = str(q.get("sec") or q.get("section") or "").strip()
+            if sec and sec_names and sec not in sec_names:
+                bad.append("#%d 的 sec %r 不在 exam.sections 里（可选：%s）"
+                           % (i, sec, "、".join(sec_names)))
+                continue
+            score = q.get("score")
+            if score not in (None, ""):
+                try:
+                    score = float(score)
+                    if score <= 0:
+                        raise ValueError
+                except Exception:
+                    bad.append("#%d 的 score %r 不是正数" % (i, q.get("score")))
+                    continue
+            else:
+                score = None
             item = {
                 "no": len(out_q) + 1,
                 "t": t,
@@ -270,6 +320,15 @@ def main():
             for f in ("answerNote", "doubtNote", "fmt"):
                 if q.get(f):
                     item[f] = q[f]
+            if paper:
+                item["paper"] = paper
+            if sec:
+                item["sec"] = sec
+            if score is not None:
+                item["score"] = score
+            grp = str(q.get("group") or "").strip()
+            if grp:
+                item["group"] = grp
             out_q.append(item)
 
         if not out_q:
@@ -316,6 +375,31 @@ def main():
             st[q["t"]] = st.get(q["t"], 0) + 1
         st["blank"] = sum(1 for q in out_q if not q["a"])
         st["dropped"] = len(qs_in) - len(out_q)
+        # 按卷、按题型节的分布 + 分值合计（有 exam 才有意义，没有也给个题数）
+        papers, secs = {}, {}
+        for q in out_q:
+            pk = q.get("paper") or "未标套卷"
+            pr = papers.setdefault(pk, {"n": 0, "score": 0.0})
+            pr["n"] += 1
+            pr["score"] += float(q.get("score") or 0)
+            sk = q.get("sec") or "未标题型"
+            sr = secs.setdefault(sk, {"n": 0, "score": 0.0})
+            sr["n"] += 1
+            sr["score"] += float(q.get("score") or 0)
+        st["papers"] = papers
+        st["secs"] = secs
+        if exam:
+            print("  结构核对：")
+            for pk in papers:
+                pr = papers[pk]
+                tot = float(exam.get("total") or 0) or 0
+                mark = ""
+                if tot and pr["score"]:
+                    mark = " · 分值合计 %g/%g %s" % (pr["score"], tot, "✓" if abs(pr["score"] - tot) < 1e-6 else "✗ 不等于总分")
+                print("    %s：%d 题%s" % (pk, pr["n"], mark))
+            for sk in sec_names:
+                sr = secs.get(sk) or {"n": 0, "score": 0.0}
+                print("    · %s：%d 题，%g 分" % (sk, sr["n"], sr["score"]))
 
         doc = {
             "schema": "tkc.bank/1",
@@ -323,6 +407,8 @@ def main():
                 "key": key, "name": name, "case": case, "base": base,
                 "source": meta.get("source") or os.path.basename(src),
                 "note": meta.get("note") or "由对话投递入库（tools/ingest_inbox.py）",
+                # exam（考试结构）跟着 meta 走，build 与目录页都从 meta 读；老库没有就不写
+                **({"exam": exam} if exam else {}),
                 "ingestedAt": meta.get("ingestedAt") or "",
             },
             "stats": st,

@@ -2383,6 +2383,10 @@
       '<span class="mono">第 ' + (q.no || "—") + ' 题</span>' +
       '<span class="tier"><i class="dot ' + tier.d + '"></i>' + tier.t + '</span>' +
       '<span>' + esc(q.topic || "未归类") + '</span>' +
+      (q.paper ? '<span class="pill paperpill" title="这一题所属的套卷">' + esc(q.paper) + '</span>' : '') +
+      (q.sec ? '<span class="pill secpill" title="卷内题型节">' + esc(q.sec) + '</span>' : '') +
+      (q.group ? '<span class="mono">' + esc(q.group) + '</span>' : '') +
+      (q.score ? '<span class="pill scorepill" title="分值">' + q.score + ' 分</span>' : '') +
       (inCase && !q.setKey ? '<span class="pill srctag" title="' + esc(q.bn || bankName(q.b)) + '">来源 · ' + esc(shortBankName(q.b)) + '</span>' : '') +
       (q.setKey ? '<span class="pill settag" title="' + esc((q.setSrc || "") + " · 上传于 " + (q.setDate || "") + " · 单独成套，可独立搜、独立练") + '">套 · ' + esc(shortBankName(q.b)) + ' · ' + esc(q.setDate || "") + '</span>' : '') +
       (q.xv ? '<span class="pill xvtpill" title="同一题的另一种转录答案为「' + esc((q.xv.a || []).join("、") || "空") + '」（' + esc(q.xv.bank || "其他库") + ' 第 ' + esc(q.xv.no) + ' 题，相似度 ' + esc(q.xv.r) + '）">双版' + (q.xv.state === "缺答案" ? "互补" : "不一致") + '</span>' : '') +
@@ -2400,6 +2404,10 @@
     /* 简洁档：只留题型与题号，其余标签点「⋯」再看，别把题干挤下去 */
     if (SET.lean && !S.metaOpen) {
       meta.innerHTML = '<span class="pill">' + (TYPE[q.t] || "单选") + "</span>" +
+        (q.paper ? '<span class="pill paperpill">' + esc(q.paper) + "</span>" : "") +
+        (q.sec ? '<span class="pill secpill">' + esc(q.sec) + "</span>" : "") +
+        (q.group ? '<span class="mono">' + esc(q.group) + "</span>" : "") +
+        (q.score ? '<span class="pill scorepill">' + q.score + " 分</span>" : "") +
         '<span class="mono">第 ' + (q.no || "—") + " 题</span>" +
         (srcRec(q) ? '<span class="pill srcpill">答案存异</span>' : "") +
         (noKey(q) ? '<span class="pill selfpill">未给答案</span>' : "") +

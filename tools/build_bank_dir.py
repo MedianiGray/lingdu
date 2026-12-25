@@ -10,8 +10,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def build(ent_rows, case_txt, knowledge_stats):
     rows_by_case = {}
-    for k, bn, n, c in ent_rows:
-        rows_by_case.setdefault(c or "?", []).append((k, bn, n))
+    for row in ent_rows:
+        k, bn, n, c = row[0], row[1], row[2], row[3]
+        line = row[4] if len(row) > 4 else ""
+        rows_by_case.setdefault(c or "?", []).append((k, bn, n, line))
 
     order = [c for c in ["A", "B", "C", "D", "E", "F", "G"] if c in rows_by_case]
     for c in sorted(rows_by_case):
@@ -39,13 +41,14 @@ def build(ent_rows, case_txt, knowledge_stats):
     for c in order:
         items = sorted(rows_by_case[c], key=lambda r: -r[2])
         gq = sum(r[2] for r in items)
-        lis = "".join(
-            '<li data-k="%s"><a href="%s/">'
-            '<span class="t">%s</span>'
-            '<span class="meta"><b>%d</b> 题</span>'
-            '<span class="go">→</span></a></li>'
-            % (k, k, bn.replace("&", "&amp;").replace("<", "&lt;"), n)
-            for k, bn, n in items)
+        def _li(k, bn, n, line):
+            esc = lambda x: x.replace("&", "&amp;").replace("<", "&lt;")
+            return ('<li data-k="%s"><a href="%s/">' % (k, k)
+                    + '<span class="t">%s</span>' % esc(bn)
+                    + '<span class="meta"><b>%d</b> 题</span>' % n
+                    + (('<span class="ex">%s</span>' % esc(line)) if line else "")
+                    + '<span class="go">→</span></a></li>')
+        lis = "".join(_li(k, bn, n, line) for k, bn, n, line in items)
         groups.append(
             '<section class="grp" data-c="%s">'
             '<div class="gh"><b>%s</b><span>%d 库 · %d 题</span></div>'
