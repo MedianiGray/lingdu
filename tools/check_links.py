@@ -14,7 +14,7 @@ from urllib.parse import unquote, urldefrag
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
-TARGETS = ["q", "s", "x", "v", "l", "p", "m", "b"]
+TARGETS = ["q", "s", "x", "v", "l", "p", "m", "b", "exam"]
 
 HREF = re.compile(r'(?:href|src)="([^"]+)"')
 

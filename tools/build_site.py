@@ -948,3 +948,10 @@ for _dp, _dn, _fn in os.walk(os.path.join(ROOT, "docs")):
         open(_p, "w", encoding="utf-8", newline="\n").write(_s)
         _n_fav += 1
 print("favicon: 补了 %d 个页面" % _n_fav)
+
+# ---- 整卷计时模拟考（2026-12-26）：读刚生成的 docs/data/q/* 组卷，出一卷一址 ----
+try:
+    import build_exam as _bx
+    _bx.main()
+except Exception as _e:
+    print("build_exam 跳过：", _e)
