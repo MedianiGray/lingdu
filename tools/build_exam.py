@@ -40,6 +40,24 @@ SPECS = [
 
 RET = "../../"
 
+# 卷 B 与卷 A 同池不同题：靠 skip 跳过卷 A 用过的 40 题 / 40 空 / 第 1 道大题。
+SPECS_B = {
+    "id": "wl3-b",
+    "title": "三级网络技术 · 模拟卷 B（组卷 · 非真题）",
+    "sub": "与卷 A 同一题库池、题不重复：选择题从第 41 题起，填空题从第 41 空起，综合应用取第 2 道大题。",
+    "code": "NCRE-3-NT",
+    "kind": "mock",
+    "minutes": 120,
+    "pass": 60,
+    "note": "结构与真题同构（40 + 40 + 20），题全部来自站内基础题与综合应用题，不是真题原题；"
+            "和卷 A 不重题，两套连着做可以当一轮完整模拟。",
+    "sections": [
+        {"name": "单项选择题", "score": 40, "want": 40, "skip": 40, "types": ["s"], "pool": ["wl3demo", "wl3-fill"]},
+        {"name": "填空题", "score": 40, "want": 40, "skip": 40, "types": ["f"], "pool": ["wl3-fill", "wl3demo"]},
+        {"name": "综合应用题", "score": 20, "want": 5, "skip": 1, "types": ["f"], "pool": ["wl3-big", "wl3demo"]},
+    ],
+}
+
 
 def short_hash(s):
     return hashlib.md5(s.encode("utf-8")).hexdigest()[:6]
@@ -60,7 +78,8 @@ def pick(payload_by_bank, spec):
                 if sec.get("types") and q.get("t") not in sec["types"]:
                     continue
                 cands.append(q)
-        # 综合应用题按大题整组取，避免半道题
+        _skip = int(sec.get("skip", 0) or 0)
+        # 综合应用题按大题整组取，避免半道题；skip 对综合应用按「大题」跳，不按「空」跳
         if sec["name"] == "综合应用题":
             groups, ordered = {}, []
             for q in cands:
@@ -69,12 +88,14 @@ def pick(payload_by_bank, spec):
                     groups[g] = []
                     ordered.append(g)
                 groups[g].append(q)
+            ordered = ordered[_skip:]     # 卷 B 取第 2 道大题
             picked = []
             for g in ordered:
                 if len(picked) + len(groups[g]) > sec["want"] + 2:
                     break
                 picked.extend(groups[g])
         else:
+            cands = cands[_skip:]          # 卷 B 从第 41 题起
             seen, picked = set(), []
             for q in cands:
                 if q.get("id") in seen:
@@ -248,6 +269,21 @@ def main():
         secs = pick(by_bank, spec)
         items = normalize_scores(secs)
         total = sum(sc for _n, sc, _p, _nt in secs if _p)
+        exams.append({
+            "id": spec["id"], "title": spec["title"], "sub": spec["sub"], "code": spec.get("code", ""),
+            "kind": "mock", "minutes": spec["minutes"], "pass": spec["pass"], "total": round(total, 2),
+            "note": spec["note"],
+            "sections": [{"name": n, "score": s, "n": sum(1 for it in items if it["sec"] == n), "note": nt}
+                         for n, s, picked, nt in secs if picked],
+            "items": items,
+        })
+
+    for spec in [SPECS_B]:
+        secs = pick(by_bank, spec)
+        items = normalize_scores(secs)
+        total = sum(sc for _n, sc, _p, _nt in secs if _p)
+        if not items:
+            continue
         exams.append({
             "id": spec["id"], "title": spec["title"], "sub": spec["sub"], "code": spec.get("code", ""),
             "kind": "mock", "minutes": spec["minutes"], "pass": spec["pass"], "total": round(total, 2),
