@@ -2289,6 +2289,16 @@ window.__BOOT_PLATFORM = function (ctx) {
     for (var c in CASES) {
       if (CASES[c] && (CASES[c].banks || []).indexOf(key) > -1) { ck = c; break; }
     }
+    if (!ck) {
+      /* 兜底：库里认这个键、但没有归属例（新导入的库），就地补一例再进 */
+      var b0 = bankList().filter(function (x) { return x.key === key; })[0];
+      if (b0) {
+        var c0 = caseOf(b0);
+        if (!CASES[c0]) CASES[c0] = { name: c0 === "E" ? "我的上传" : "附加库", sub: "", banks: [], tracks: ["general"] };
+        if (CASES[c0].banks.indexOf(key) < 0) CASES[c0].banks.push(key);
+        ck = c0;
+      }
+    }
     if (!ck) { flashNav("没有这个库：" + key); return false; }
     withBanks(key, shortBankName(key) + " 的题", function () {
       openCaseNow(ck);
@@ -10580,6 +10590,25 @@ window.__BOOT_PLATFORM = function (ctx) {
   window.__LD_OPEN_CLOUD = function () { clBoot(clPaint); };
 
 
+
+  /* 导入库归入“我的上传”（E）：别的对话投进来的库不在 CASES 白名单里，
+     不补这一例的话 /b/<库>/ 落地时找不到所属例，整页停在空壳。
+     放在这里跑：store / bankList / caseOf 都已就绪。 */
+  try {
+    (function () {
+      var bl = bankList(), up = [];
+      for (var i = 0; i < bl.length; i++) {
+        if (caseOf(bl[i]) === "E" && bl[i].key !== "cloud") up.push(bl[i].key);
+      }
+      if (!up.length) return;
+      if (!CASES.E) CASES.E = { name: "我的上传", sub: "别的对话投递进来的题库", banks: [], tracks: ["general"] };
+      for (var j = 0; j < up.length; j++) {
+        if (CASES.E.banks.indexOf(up[j]) < 0) CASES.E.banks.push(up[j]);
+      }
+    })();
+  } catch (e) {
+    if (window.console && console.warn) console.warn("upload case init failed", e);
+  }
 
   /* 模块独立页（/m/<模块>/）：落地即显示该模块，可带子模式与卷 */
   try {

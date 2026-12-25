@@ -132,6 +132,54 @@ for fn, key, base in (("cloud-prov.json", "cloudprov", 970000), ("base-sw.json",
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     print(key + ":", len(extra2), "题（含答案", st["withAnswer"], "，剔除", st.get("dropped", 0), "）")
 
+# 导入库：data/banks/*.json（别的对话收集来的整套题，2026-12-25 起走这条路）
+# 一份文件就是一个 tkc.bank/1：meta.key 定库键、meta.name 定库名、meta.case 定归哪一例（默认 E 我的上传）。
+# 加库不再改这个脚本，投一件就跑一趟构建，独立库页 /b/<key>/ 与每题一址自动出。
+_bdir = os.path.join(ROOT, "data", "banks")
+if os.path.isdir(_bdir):
+    _bfs = [f for f in sorted(os.listdir(_bdir)) if f.endswith(".json") and not f.startswith("_")]
+    for _bi, _bf in enumerate(_bfs):
+        try:
+            _b = json.load(open(os.path.join(_bdir, _bf), encoding="utf-8"))
+        except Exception as _e:
+            print("banks/%s: 读不动，跳过（%s）" % (_bf, _e))
+            continue
+        _m = _b.get("meta") or {}
+        _key = (_m.get("key") or "").strip()
+        if not _key or _key in (payload.get("banks") or {}):
+            print("banks/%s: 库键%s，跳过" % (_bf, "为空" if not _key else "与既有库撞车"))
+            continue
+        _nm = _m.get("name") or _key
+        _base = int(_m.get("base") or (900000 + 2000 * _bi))
+        _ex = []
+        for _q in _b.get("questions") or []:
+            if not (_q.get("q") or "").strip():
+                continue
+            _n = len(_ex) + 1
+            _it = {
+                "id": _base + int(_q.get("seq") or _n),
+                "b": _key, "bn": _nm, "no": int(_q.get("seq") or _n),
+                "t": _q["t"], "q": _q["q"], "o": _q.get("o") or [], "a": _q.get("a") or [],
+                "topic": _q.get("topic") or "未分类", "tier": _q.get("tier") or "g",
+            }
+            for _f in ("af", "tip", "answerNote", "doubtNote", "fmt"):
+                if _q.get(_f):
+                    _it[_f] = _q[_f]
+            _ex.append(_it)
+        if not _ex:
+            print("banks/%s: 没有可用题，跳过" % _bf)
+            continue
+        payload["questions"] = payload["questions"] + _ex
+        _st = {"n": len(_ex), "s": 0, "m": 0, "j": 0, "f": 0, "g": len(_ex), "y": 0, "r": 0,
+               "name": _nm, "case": (_m.get("case") or "E").upper()[:1]}
+        for _q in _ex:
+            if _q.get("t") in _st:
+                _st[_q["t"]] += 1
+        payload["banks"][_key] = _st
+        payload["count"] = len(payload["questions"])
+        data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        print("banks/%s: 入库 %d 题（第 %s 例）" % (_bf, len(_ex), _st["case"]))
+
 # 云赛道省赛初赛真卷 60 题（官方平台逐题判分采集，2026-12-01 实测）
 cx_path = os.path.join(ROOT, "data", "cloud-exam-2023.json")
 if os.path.exists(cx_path):
@@ -543,7 +591,9 @@ allq = payload["questions"]
 site_sets = {s["key"]: s for s in (payload.get("sets") or [])}
 
 
-def bank_case(k):
+def bank_case(k, given=""):
+    if given:
+        return str(given).upper()[:1]
     s = site_sets.get(k)
     if s and s.get("case"):
         return s["case"]
@@ -565,7 +615,7 @@ for q in allq:
 for k, b in (payload.get("banks") or {}).items():
     arr = bybank.get(k) or []
     b["name"] = (arr[0].get("bn") if arr else "") or (site_sets.get(k, {}).get("name") or k)
-    b["case"] = bank_case(k)
+    b["case"] = bank_case(k, b.get("case"))
 
 stats = {
     "total": len(allq),
@@ -574,8 +624,9 @@ stats = {
     "ex": sum(1 for q in allq if isinstance(q.get("ex"), dict) and q["ex"].get("w")),
     "cases": {},
 }
+_bks = payload.get("banks") or {}
 for k, arr in bybank.items():
-    c = bank_case(k)
+    c = bank_case(k, (_bks.get(k) or {}).get("case"))
     stats["cases"][c] = stats["cases"].get(c, 0) + len(arr)
 payload["stats"] = stats
 
