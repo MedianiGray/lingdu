@@ -40,6 +40,24 @@ SPECS = [
 
 RET = "../../"
 
+# 卷 C：换成「配置与排错」池，和卷 A/B 不重题，专练 H/I 两章。
+SPECS_C = {
+    "id": "wl3-c",
+    "title": "三级网络技术 · 模拟卷 C（配置与排错 · 非真题）",
+    "sub": "结构与真题同构，题目全部来自「配置与排错」专库：交换机/路由器命令判断 + 抓包与排障判读。",
+    "code": "NCRE-3-NT",
+    "kind": "mock",
+    "minutes": 120,
+    "pass": 60,
+    "note": "卷 C 的题来自 wl3-cmd（H/I 章专库），与卷 A、卷 B 不重题；命令按 H3C / VRP 通用语法，"
+            "回显以考点考试环境为准，抓包按 Wireshark 显示过滤。",
+    "sections": [
+        {"name": "单项选择题", "score": 40, "want": 40, "skip": 0, "types": ["s"], "pool": ["wl3-cmd", "wl3-fill"]},
+        {"name": "填空题", "score": 40, "want": 40, "skip": 0, "types": ["f"], "pool": ["wl3-cmd", "wl3-fill"]},
+        {"name": "综合应用题", "score": 20, "want": 5, "skip": 2, "types": ["f"], "pool": ["wl3-big", "wl3demo"]},
+    ],
+}
+
 # 卷 B 与卷 A 同池不同题：靠 skip 跳过卷 A 用过的 40 题 / 40 空 / 第 1 道大题。
 SPECS_B = {
     "id": "wl3-b",
@@ -278,7 +296,7 @@ def main():
             "items": items,
         })
 
-    for spec in [SPECS_B]:
+    for spec in [SPECS_B, SPECS_C]:
         secs = pick(by_bank, spec)
         items = normalize_scores(secs)
         total = sum(sc for _n, sc, _p, _nt in secs if _p)

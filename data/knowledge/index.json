@@ -8,10 +8,10 @@
    "kindLabel": "条目型 · 逐条记忆",
    "stats": {
     "sections": 19,
-    "items": 126,
-    "recall": 126,
+    "items": 127,
+    "recall": 127,
     "subs": 0,
-    "chars": 7481
+    "chars": 7803
    },
    "ingestedAt": "2026-12-26",
    "origin": {
@@ -19,7 +19,7 @@
     "sha": "wl3exam01"
    },
    "file": "wl3-exam.json",
-   "bytes": 26498
+   "bytes": 27188
   },
   {
    "id": "hist-gangyao",
