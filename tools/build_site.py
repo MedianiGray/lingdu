@@ -698,6 +698,9 @@ for k, b in (payload.get("banks") or {}).items():
         continue
     d = os.path.join(broot, k)
     os.makedirs(d)
+    _mods = len(set(((q.get("topic") or "").strip() or "未分类") for q in (bybank.get(k) or [])))
+    if k == "wl3demo" or n < 12 or _mods < 2:
+        _mods = 0
     page = _re_ent.sub(r'(src|href)="(assets|data|tts)/', r'\1="../../\2/', html)
     page = page.replace("<title>灵度工坊 · 题库与期末</title>",
                         "<title>%s · 灵度工坊题库</title>" % bn)
@@ -711,6 +714,13 @@ for k, b in (payload.get("banks") or {}).items():
     page = page.replace("</body>",
                         '<script>if(!window.__LD_ENTRY__){window.__LD_ENTRY__={bank:%s};}</script>\n</body>'
                         % json.dumps(k))
+    if _mods:
+        # 库内模块目录入口（2026-12-26）：左下角小胶囊，不挡刷题区的主操作
+        page = page.replace("</body>",
+            '<a id="modentry" href="./t/" style="position:fixed;left:12px;bottom:14px;z-index:2147483000;'
+            'padding:8px 13px;border-radius:999px;background:#0E5A46;color:#fff;font-size:12.5px;'
+            'text-decoration:none;box-shadow:0 4px 14px rgba(14,90,70,.28);opacity:.94">'
+            '按模块看（%d）</a>\n</body>' % _mods)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
     _exm = b.get("exam") or {}
     _line = ""
@@ -722,7 +732,7 @@ for k, b in (payload.get("banks") or {}).items():
             ("满分 %s" % _exm.get("total")) if _exm.get("total") else "",
             " / ".join([t for t in _secs if t]),
         ] if x])
-    ent_rows.append((k, bn, n, b.get("case") or "", _line))
+    ent_rows.append((k, bn, n, b.get("case") or "", _line, _mods))
 
 # /b/ 目录页：大分类 + 小模块 + 即时搜索（模板在 site/bank_dir.html）
 ent_rows.sort(key=lambda r: (-r[2]))
@@ -748,6 +758,15 @@ from build_bank_dir import build as _build_bank_dir
 idx = _build_bank_dir(ent_rows, CASE_TXT, kn_stats)
 open(os.path.join(broot, "index.html"), "w", encoding="utf-8", newline="\n").write(idx)
 print("独立库页: %d 个（docs/b/<库>/index.html）+ 目录页（分组版）" % len(ent_rows))
+
+# ---- 库内「大分类 → 小模块」独立页（2026-12-26）----
+# 每库按 topic 再切一层：/b/<库>/t/ 模块目录 + /b/<库>/t/<slug>/ 模块题面页。
+# 放在独立库页之后跑：bro 会被上面 rmtree，顺序颠倒会把模块页删掉。
+try:
+    import build_bank_modules as _bm
+    _bm.main()
+except Exception as _e:  # 模块页挂了不影响主站
+    print("模块页跳过：", _e)
 
 # ---- 每个模块一条独立网址（2026-12-21）----
 # 题库已经能一库一址，其余模块同样处理：/m/<模块>/ 打开就落在那个模块上，

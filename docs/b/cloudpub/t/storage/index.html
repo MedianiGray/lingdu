@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>存储与 RAID · 云赛道 · 公开练习卷 · 灵度工坊题库</title><link rel="icon" href="../../../../icon.svg"><style>
+:root{--g:#0E5A46;--bg:#F7F7F4;--line:#E3E3DC;--sub:#6B6B62;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1E1E1A;
+ font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);
+ backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bar .bk{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--card);white-space:nowrap}
+h1{font-size:20px;margin:18px 0 4px;line-height:1.4}
+.crumb{font-size:12.5px;color:var(--sub);padding:12px 0 0}
+.crumb a{border-bottom:1px dotted #BBB}
+.meta{font-size:13px;color:var(--sub);margin:0 0 14px}
+.meta b{color:var(--g)}
+ul.mods{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:9px}
+.ghead{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;font-size:14px}
+.ghead b{font-weight:700;color:var(--g)}
+.ghead span{font-size:12.5px;color:var(--sub)}
+ul.mods a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:12px 14px}
+ul.mods .t{flex:1;min-width:0;font-weight:600}
+ul.mods .n{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+ul.mods .go{color:var(--g)}
+ol.qs{list-style:none;margin:6px 0 0;padding:0}
+ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 14px;font-size:14.5px;line-height:1.6;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary .no{color:var(--sub);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:10px 14px 14px;font-size:14px;line-height:1.7}
+.body ol{margin:6px 0;padding-left:22px}
+.body .ans{margin-top:9px;color:var(--g);font-weight:600}
+.body .tag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);
+ border-radius:6px;padding:1px 6px;margin-right:6px}
+.pager{display:flex;gap:9px;margin-top:18px}
+.pager a{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px}
+.pager a.off{opacity:.4;pointer-events:none}
+footer{margin-top:26px;font-size:12px;color:var(--sub);line-height:1.7}
+</style></head><body><header><div class="bar"><a href="../">← 模块目录</a><span class="bk">云赛道 · 公开练习卷</span><a href="../../">本库刷题</a></div></header><div class="wrap"><div class="crumb"><a href="../../../../">灵度工坊</a> / <a href="../../../../b/">题库</a> / <a href="../../../../b/cloudpub/">云赛道 · 公开练习卷</a> / <a href="../../../../b/cloudpub/t/">模块</a> / 存储与 RAID</div><h1>存储与 RAID</h1><p class="meta">云赛道 · 公开练习卷 · 共 <b>13</b> 题（点题干展开答案）</p><ol class="qs"><li><details><summary><span class="no">1</span>当一个LUN被划分给主机时，对于主机需要对硬盘进行的操作以下说法正确的是？</summary><div class="body"><ol><li>A．如果确定磁盘中无数据，可以不进行格式化</li><li>B．一定要进行格式化，用于清除隐藏数据</li><li>C．一定要进行格式化，用于建立文件系统</li><li>D．如果存储空间大于2T，需要转换为GPT分区</li></ol><div class="ans">答案：ACD</div><a href="../../../../q/cloudpub/1/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">8</span>以下有关RAID 5的描述中，正确的是？</summary><div class="body"><ol><li>A．RAID 5有专门的校验盘。</li><li>B．RAID 5采用异或的校验方式。</li><li>C．RAID 5的数据写入按分条进行。</li><li>D．RAID 5最多允许两块成员盘故障而不丢失数据。</li></ol><div class="ans">答案：BC</div><a href="../../../../q/cloudpub/8/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">11</span>以下描述错误的是？</summary><div class="body"><ol><li>A．RAID从整体上看相当于由多个硬盘组成的一个大的物理卷。</li><li>B．单个RAID组上的可以创建一个逻辑卷。</li><li>C．单个RAID组上可以创建多个逻辑卷。</li><li>D．一个逻辑卷可以跨多个RAID组。</li></ol><div class="ans">答案：D</div><a href="../../../../q/cloudpub/11/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">16</span>RH系列服务器的配置流程有以下步骤：1.上电启动2.配置RAID 3.安装操作系统和驱动程序 4.设置BIOS密码 正确配置顺序是？</summary><div class="body"><ol><li>A．1-&gt;3-&gt;4-&gt;2</li><li>B．1-&gt;4-&gt;3-&gt;2</li><li>C．1-&gt;3-&gt;2-&gt;4</li><li>D．1-&gt;4-&gt;2-&gt;3</li></ol><div class="ans">答案：D</div><a href="../../../../q/cloudpub/16/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">19</span>有4块300G的物理硬盘，组成RAID 10后，可用空间有多大？</summary><div class="body"><ol><li>A．300G</li><li>B．600G</li><li>C．900G</li><li>D．1200G</li></ol><div class="ans">答案：B</div><a href="../../../../q/cloudpub/19/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">20</span>随机数据写入，安全性要求高，如服务器、数据库存储邻域，适用于哪种RAID级别?</summary><div class="body"><ol><li>A．RAID 0</li><li>B．RAID 1</li><li>C．RAID 5</li><li>D．RAID 6</li></ol><div class="ans">答案：B</div><a href="../../../../q/cloudpub/20/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">26</span>RAID2.0+技术的EXTENT是储存池中哪些技术的基本单位？</summary><div class="body"><ol><li>A．申请空间</li><li>B．释放空间</li><li>C．数据统计</li><li>D．数据迁移</li></ol><div class="ans">答案：ABD</div><a href="../../../../q/cloudpub/26/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">34</span>NFS协议适用的操作系统包括以下哪几个？</summary><div class="body"><ol><li>A．Solaris</li><li>B．Windows 7</li><li>C．windows server2008</li><li>D．AIX</li></ol><div class="ans">答案：AD</div><a href="../../../../q/cloudpub/34/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">35</span>SCSI-3的架构模型中的三个主要组成部分为？</summary><div class="body"><ol><li>A．物理层</li><li>B．网络层</li><li>C．传输层</li><li>D．应用层</li></ol><div class="ans">答案：ACD</div><a href="../../../../q/cloudpub/35/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">39</span>机械磁盘完成一个I/O请求的总时间为以下哪几个时间之和？</summary><div class="body"><ol><li>A．寻盘时间</li><li>B．寻道时间</li><li>C．旋转时延</li><li>D．数据传送时间</li></ol><div class="ans">答案：BCD</div><a href="../../../../q/cloudpub/39/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">43</span>多路径软件的作用有？</summary><div class="body"><ol><li>A．故障路径切换</li><li>B．IO流量的负载均衡</li><li>C．故障路径恢复</li><li>D．数据恢复</li></ol><div class="ans">答案：ABC</div><a href="../../../../q/cloudpub/43/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">45</span>批量创建LUN时，系统会自动在LUN名称后增加3位数字进行命名。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/cloudpub/45/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">46</span>云硬盘是一种基于分布式架构的，可弹性扩展的虚拟块存储服务。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/cloudpub/46/"><span class="tag">单题一址</span></a></div></details></li></ol><div class="pager"><a class="off" href="../">回上层</a><a class="" href="../net-proto/">网络与协议 →</a></div><footer>题号与本库刷题页一致；要计时整卷，去 <a href="../../../../exam/"><u>整卷模拟考</u></a>。</footer></div></body></html>

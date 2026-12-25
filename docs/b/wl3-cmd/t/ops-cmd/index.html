@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>运维 · 命令 · 三级网络技术 · 配置与排错（H/I 章 · 非真题） · 灵度工坊题库</title><link rel="icon" href="../../../../icon.svg"><style>
+:root{--g:#0E5A46;--bg:#F7F7F4;--line:#E3E3DC;--sub:#6B6B62;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1E1E1A;
+ font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);
+ backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bar .bk{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--card);white-space:nowrap}
+h1{font-size:20px;margin:18px 0 4px;line-height:1.4}
+.crumb{font-size:12.5px;color:var(--sub);padding:12px 0 0}
+.crumb a{border-bottom:1px dotted #BBB}
+.meta{font-size:13px;color:var(--sub);margin:0 0 14px}
+.meta b{color:var(--g)}
+ul.mods{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:9px}
+.ghead{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;font-size:14px}
+.ghead b{font-weight:700;color:var(--g)}
+.ghead span{font-size:12.5px;color:var(--sub)}
+ul.mods a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:12px 14px}
+ul.mods .t{flex:1;min-width:0;font-weight:600}
+ul.mods .n{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+ul.mods .go{color:var(--g)}
+ol.qs{list-style:none;margin:6px 0 0;padding:0}
+ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 14px;font-size:14.5px;line-height:1.6;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary .no{color:var(--sub);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:10px 14px 14px;font-size:14px;line-height:1.7}
+.body ol{margin:6px 0;padding-left:22px}
+.body .ans{margin-top:9px;color:var(--g);font-weight:600}
+.body .tag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);
+ border-radius:6px;padding:1px 6px;margin-right:6px}
+.pager{display:flex;gap:9px;margin-top:18px}
+.pager a{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px}
+.pager a.off{opacity:.4;pointer-events:none}
+footer{margin-top:26px;font-size:12px;color:var(--sub);line-height:1.7}
+</style></head><body><header><div class="bar"><a href="../">← 模块目录</a><span class="bk">三级网络技术 · 配置与排错（H/I 章 · 非真题）</span><a href="../../">本库刷题</a></div></header><div class="wrap"><div class="crumb"><a href="../../../../">灵度工坊</a> / <a href="../../../../b/">题库</a> / <a href="../../../../b/wl3-cmd/">三级网络技术 · 配置与排错（H/I 章 · 非真题）</a> / <a href="../../../../b/wl3-cmd/t/">模块</a> / 运维 · 命令</div><h1>运维 · 命令</h1><p class="meta">三级网络技术 · 配置与排错（H/I 章 · 非真题） · 共 <b>15</b> 题（点题干展开答案）</p><ol class="qs"><li><details><summary><span class="no">52</span>查看本机 ARP 缓存的命令是？</summary><div class="body"><ol><li>A．arp -a</li><li>B．arp -s</li><li>C．route print</li><li>D．netstat -r</li></ol><div class="ans">答案：A</div><a href="../../../../q/wl3-cmd/52/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">53</span>查看本机所有监听端口与连接的命令是？</summary><div class="body"><ol><li>A．netstat -an</li><li>B．ping -t</li><li>C．tracert</li><li>D．ipconfig /flushdns</li></ol><div class="ans">答案：A</div><a href="../../../../q/wl3-cmd/53/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">54</span>查看本机 MAC、DNS、是否由 DHCP 获取，用哪条命令最合适？</summary><div class="body"><ol><li>A．ipconfig /all</li><li>B．ipconfig /renew</li><li>C．netstat -s</li><li>D．arp -a</li></ol><div class="ans">答案：A</div><a href="../../../../q/wl3-cmd/54/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">55</span>排查域名解析问题，最直接的工具是？</summary><div class="body"><ol><li>A．nslookup</li><li>B．ping 网关</li><li>C．arp -a</li><li>D．netstat -an</li></ol><div class="ans">答案：A</div><a href="../../../../q/wl3-cmd/55/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">56</span>测试目标主机某个端口是否开放，最轻量的做法是？</summary><div class="body"><ol><li>A．telnet 目标IP 端口</li><li>B．ping 目标IP</li><li>C．tracert 目标IP</li><li>D．arp -d</li></ol><div class="ans">答案：A</div><a href="../../../../q/wl3-cmd/56/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">57</span>查看数据包从本机到目标经过哪些跳，用？</summary><div class="body"><ol><li>A．tracert</li><li>B．ping</li><li>C．netstat</li><li>D．nslookup</li></ol><div class="ans">答案：A</div><a href="../../../../q/wl3-cmd/57/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">58</span>tracert 结果里出现 * * * 通常表示？</summary><div class="body"><ol><li>A．该跳不回应 ICMP 超时或过滤了探测包</li><li>B．网络已断开</li><li>C．本机故障</li><li>D．DNS 错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/wl3-cmd/58/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">125</span>查看本机 ARP 缓存：arp（　）。</summary><div class="body"><div class="ans">答案：-a</div><a href="../../../../q/wl3-cmd/125/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">126</span>查看本机监听端口：netstat（　）。</summary><div class="body"><div class="ans">答案：-an</div><a href="../../../../q/wl3-cmd/126/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">127</span>查看完整 IP 配置（含 MAC、DNS、DHCP）：ipconfig（　）。</summary><div class="body"><div class="ans">答案：/all</div><a href="../../../../q/wl3-cmd/127/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">128</span>排查 DNS 解析用（　）命令。</summary><div class="body"><div class="ans">答案：nslookup</div><a href="../../../../q/wl3-cmd/128/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">129</span>测试端口是否开放：telnet 目标IP（　）。</summary><div class="body"><div class="ans">答案：端口号</div><a href="../../../../q/wl3-cmd/129/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">130</span>查看路径逐跳：tracert（　）。</summary><div class="body"><div class="ans">答案：目标IP</div><a href="../../../../q/wl3-cmd/130/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">131</span>ping 显示 Request timed out 表示（　）。</summary><div class="body"><div class="ans">答案：无应答/超时</div><a href="../../../../q/wl3-cmd/131/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">132</span>ping 本机回环地址是 127.0.0.（　）。</summary><div class="body"><div class="ans">答案：1</div><a href="../../../../q/wl3-cmd/132/"><span class="tag">单题一址</span></a></div></details></li></ol><div class="pager"><a class="" href="../ops-capture/">← 运维 · 抓包</a><a class="" href="../ops-troubleshoot/">运维 · 排障 →</a></div><footer>题号与本库刷题页一致；要计时整卷，去 <a href="../../../../exam/"><u>整卷模拟考</u></a>。</footer></div></body></html>

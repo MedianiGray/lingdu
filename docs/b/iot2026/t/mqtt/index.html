@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MQTT 协议 · 物联网实训题库 · 灵度工坊题库</title><link rel="icon" href="../../../../icon.svg"><style>
+:root{--g:#0E5A46;--bg:#F7F7F4;--line:#E3E3DC;--sub:#6B6B62;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1E1E1A;
+ font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);
+ backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bar .bk{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--card);white-space:nowrap}
+h1{font-size:20px;margin:18px 0 4px;line-height:1.4}
+.crumb{font-size:12.5px;color:var(--sub);padding:12px 0 0}
+.crumb a{border-bottom:1px dotted #BBB}
+.meta{font-size:13px;color:var(--sub);margin:0 0 14px}
+.meta b{color:var(--g)}
+ul.mods{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:9px}
+.ghead{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;font-size:14px}
+.ghead b{font-weight:700;color:var(--g)}
+.ghead span{font-size:12.5px;color:var(--sub)}
+ul.mods a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:12px 14px}
+ul.mods .t{flex:1;min-width:0;font-weight:600}
+ul.mods .n{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+ul.mods .go{color:var(--g)}
+ol.qs{list-style:none;margin:6px 0 0;padding:0}
+ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 14px;font-size:14.5px;line-height:1.6;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary .no{color:var(--sub);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:10px 14px 14px;font-size:14px;line-height:1.7}
+.body ol{margin:6px 0;padding-left:22px}
+.body .ans{margin-top:9px;color:var(--g);font-weight:600}
+.body .tag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);
+ border-radius:6px;padding:1px 6px;margin-right:6px}
+.pager{display:flex;gap:9px;margin-top:18px}
+.pager a{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px}
+.pager a.off{opacity:.4;pointer-events:none}
+footer{margin-top:26px;font-size:12px;color:var(--sub);line-height:1.7}
+</style></head><body><header><div class="bar"><a href="../">← 模块目录</a><span class="bk">物联网实训题库</span><a href="../../">本库刷题</a></div></header><div class="wrap"><div class="crumb"><a href="../../../../">灵度工坊</a> / <a href="../../../../b/">题库</a> / <a href="../../../../b/iot2026/">物联网实训题库</a> / <a href="../../../../b/iot2026/t/">模块</a> / MQTT 协议</div><h1>MQTT 协议</h1><p class="meta">物联网实训题库 · 共 <b>11</b> 题（点题干展开答案）</p><ol class="qs"><li><details><summary><span class="no">27</span>MQTT 的默认明文服务端口是？</summary><div class="body"><ol><li>A．1883</li><li>B．8883</li><li>C．8083</li><li>D．554</li></ol><div class="ans">答案：A</div><a href="../../../../q/iot2026/27/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">28</span>MQTT 用 TLS 加密传输时，默认端口是？</summary><div class="body"><ol><li>A．1883</li><li>B．8883</li><li>C．18083</li><li>D．502</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/28/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">29</span>MQTT 的 QoS 1 表示哪种投递语义？</summary><div class="body"><ol><li>A．最多一次，可能丢</li><li>B．至少一次，可能重复</li><li>C．恰好一次，不重不漏</li><li>D．不保证顺序也不确认</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/29/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">30</span>MQTT 是发布/订阅模型，同一个 topic 可以被多个客户端同时订阅，彼此互不影响。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/iot2026/30/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">31</span>MQTT 遗嘱消息（LWT）的作用是？</summary><div class="body"><ol><li>A．客户端正常断开时通知其他设备</li><li>B．客户端异常断开时由 broker 代为发布</li><li>C．给消息内容加密</li><li>D．保留最后一条消息</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/31/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">32</span>MQTT 的保留消息（retained）是指：新订阅者一旦订阅该 topic，立刻收到该 topic 最后一条保留消息。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/iot2026/32/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">33</span>要清除某个 topic 上的保留消息，正确做法是？</summary><div class="body"><ol><li>A．删除 broker 日志</li><li>B．向该 topic 发一条空载荷且 retain=1 的消息</li><li>C．重启 broker</li><li>D．取消其它客户端订阅</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/33/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">34</span>关于 MQTT 主题通配符，正确的说法是？</summary><div class="body"><ol><li>A．+ 匹配单层，# 匹配多层，通配符只能在订阅时用</li><li>B．# 匹配单层，+ 匹配多层，发布订阅都能用</li><li>C．通配符可以出现在发布主题里</li><li>D．通配符只对 $SYS 主题生效</li></ol><div class="ans">答案：A</div><a href="../../../../q/iot2026/34/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">35</span>给 topic 命名时，下列哪种写法更合理？</summary><div class="body"><ol><li>A．以 / 开头，如 /lab/a1/temp</li><li>B．用分层结构，如 lab/a1/temp，不以 / 开头</li><li>C．全部用中文长句</li><li>D．带空格和 # 号</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/35/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">36</span>MQTT 连接报文里 clean session 置 0（持久会话）意味着什么？</summary><div class="body"><ol><li>A．每次重连都清空订阅</li><li>B．broker 保留该客户端的会话、订阅关系和离线消息</li><li>C．禁止使用 QoS1</li><li>D．不允许遗嘱消息</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/36/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">37</span>MQTT 的 keepalive（心跳间隔）设为 60 秒时，broker 一般在多久收不到心跳就判定客户端离线？</summary><div class="body"><ol><li>A．60 秒</li><li>B．90 秒（1.5 倍）</li><li>C．300 秒</li><li>D．不判定</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/37/"><span class="tag">单题一址</span></a></div></details></li></ol><div class="pager"><a class="" href="../dtu/">← DTU 与联网</a><a class="" href="../mosquitto/">Mosquitto 服务 →</a></div><footer>题号与本库刷题页一致；要计时整卷，去 <a href="../../../../exam/"><u>整卷模拟考</u></a>。</footer></div></body></html>

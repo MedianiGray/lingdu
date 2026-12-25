@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模型压缩与优化 · HCIA-AI 2026AI 方向 · 灵度工坊题库</title><link rel="icon" href="../../../../icon.svg"><style>
+:root{--g:#0E5A46;--bg:#F7F7F4;--line:#E3E3DC;--sub:#6B6B62;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1E1E1A;
+ font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);
+ backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bar .bk{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--card);white-space:nowrap}
+h1{font-size:20px;margin:18px 0 4px;line-height:1.4}
+.crumb{font-size:12.5px;color:var(--sub);padding:12px 0 0}
+.crumb a{border-bottom:1px dotted #BBB}
+.meta{font-size:13px;color:var(--sub);margin:0 0 14px}
+.meta b{color:var(--g)}
+ul.mods{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:9px}
+.ghead{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;font-size:14px}
+.ghead b{font-weight:700;color:var(--g)}
+.ghead span{font-size:12.5px;color:var(--sub)}
+ul.mods a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:12px 14px}
+ul.mods .t{flex:1;min-width:0;font-weight:600}
+ul.mods .n{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+ul.mods .go{color:var(--g)}
+ol.qs{list-style:none;margin:6px 0 0;padding:0}
+ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 14px;font-size:14.5px;line-height:1.6;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary .no{color:var(--sub);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:10px 14px 14px;font-size:14px;line-height:1.7}
+.body ol{margin:6px 0;padding-left:22px}
+.body .ans{margin-top:9px;color:var(--g);font-weight:600}
+.body .tag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);
+ border-radius:6px;padding:1px 6px;margin-right:6px}
+.pager{display:flex;gap:9px;margin-top:18px}
+.pager a{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px}
+.pager a.off{opacity:.4;pointer-events:none}
+footer{margin-top:26px;font-size:12px;color:var(--sub);line-height:1.7}
+</style></head><body><header><div class="bar"><a href="../">← 模块目录</a><span class="bk">HCIA-AI 2026AI 方向</span><a href="../../">本库刷题</a></div></header><div class="wrap"><div class="crumb"><a href="../../../../">灵度工坊</a> / <a href="../../../../b/">题库</a> / <a href="../../../../b/hcia/">HCIA-AI 2026AI 方向</a> / <a href="../../../../b/hcia/t/">模块</a> / 模型压缩与优化</div><h1>模型压缩与优化</h1><p class="meta">HCIA-AI 2026AI 方向 · 共 <b>7</b> 题（点题干展开答案）</p><ol class="qs"><li><details><summary><span class="no">64</span>AscendCL可以基于第三方框架开发推理类应用，但是需要通过 ATC工具先对模型进行转换。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/64/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">67</span>以下哪个选项是知识蒸馏的基本思想？</summary><div class="body"><ol><li>A．构建一个较小的网络，将复杂网络的有用信息提取出来迁移到这个网络上</li><li>B．评估原始模型中每个神经元对输出的贡献量，剔除贡献量较小的神经元</li><li>C．评估原始模型中每个神经元对输出的贡献量，对贡献量较小的神经元采用更低位宽的数据类型表示</li><li>D．模型训练完成之后，设置一个阈值，删除低于这个阈值的权重参数，得到一个参数量</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/67/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">143</span>John在训练模型过程中，将模型保存为ckpt(checkpoint)格式，以下描述错误的是哪个选项？</summary><div class="body"><ol><li>A．可以直接加载ckpt文件进行分布式训练</li><li>B．ckpt文件可以记录模型的不同版本，便于进行比较和选择</li><li>C．ckpt文件记录了模型权重，是一种轻量级的格式</li><li>D．训练中断后，可加载ckpt文件继续训练</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/143/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">217</span>以下哪个选项是模型剪枝的基本思想？</summary><div class="body"><ol><li>A．将模型中不重要的权重和分支采用更低位宽的数据类型表示</li><li>B．将模型中不重要的权重和分支裁减掉</li><li>C．将模型中不重要的权重和分支融合，得到新的网络结构</li><li>D．将模型中不重要的权重和分支分组，推理时判断这部分是否参与计算</li></ol><div class="ans">答案：B</div><a href="../../../../q/hcia/217/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">229</span>在模型训练中，为了保存训练过程中的网络模型和参数，进行了以下操作:1.通过Checkpoint Config设置每500步保存网络模型及参数，最多保存10 个checkpoint 文件;2.通过 load_checkpoint 实例化接口，同时定义保存路径和文件前缀:3.开始训练，并加载实例化后的接口:这种可以观察训练过程中网络内部状态和相关信息，并且在特定时期执行特定动作的操作，对应以下MindSpore的哪一种能力？</summary><div class="body"><ol><li>A．评价指标 Metrics</li><li>B．优化器Optimizer</li><li>C．回调函数Callback</li><li>D．高效数据格式 MindRecord</li></ol><div class="ans">答案：C</div><a href="../../../../q/hcia/229/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">263</span>以下哪些选项是模型压缩的好处？（多选）</summary><div class="body"><ol><li>A．降低内存(显存)容量需求</li><li>B．降低数据搬运开销</li><li>C．提升推理精度</li><li>D．提升推理速度</li></ol><div class="ans">答案：ABD</div><a href="../../../../q/hcia/263/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">319</span>量化是一种模型压缩技术，可以减少模型存储占用和推理延迟。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/318/"><span class="tag">单题一址</span></a></div></details></li></ol><div class="pager"><a class="" href="../kg/">← 知识图谱与多模态</a><a class="" href="../rag/">RAG与检索 →</a></div><footer>题号与本库刷题页一致；要计时整卷，去 <a href="../../../../exam/"><u>整卷模拟考</u></a>。</footer></div></body></html>

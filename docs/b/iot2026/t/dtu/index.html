@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DTU 与联网 · 物联网实训题库 · 灵度工坊题库</title><link rel="icon" href="../../../../icon.svg"><style>
+:root{--g:#0E5A46;--bg:#F7F7F4;--line:#E3E3DC;--sub:#6B6B62;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1E1E1A;
+ font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);
+ backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bar .bk{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--card);white-space:nowrap}
+h1{font-size:20px;margin:18px 0 4px;line-height:1.4}
+.crumb{font-size:12.5px;color:var(--sub);padding:12px 0 0}
+.crumb a{border-bottom:1px dotted #BBB}
+.meta{font-size:13px;color:var(--sub);margin:0 0 14px}
+.meta b{color:var(--g)}
+ul.mods{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:9px}
+.ghead{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;font-size:14px}
+.ghead b{font-weight:700;color:var(--g)}
+.ghead span{font-size:12.5px;color:var(--sub)}
+ul.mods a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:12px 14px}
+ul.mods .t{flex:1;min-width:0;font-weight:600}
+ul.mods .n{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+ul.mods .go{color:var(--g)}
+ol.qs{list-style:none;margin:6px 0 0;padding:0}
+ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 14px;font-size:14.5px;line-height:1.6;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary .no{color:var(--sub);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:10px 14px 14px;font-size:14px;line-height:1.7}
+.body ol{margin:6px 0;padding-left:22px}
+.body .ans{margin-top:9px;color:var(--g);font-weight:600}
+.body .tag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);
+ border-radius:6px;padding:1px 6px;margin-right:6px}
+.pager{display:flex;gap:9px;margin-top:18px}
+.pager a{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px}
+.pager a.off{opacity:.4;pointer-events:none}
+footer{margin-top:26px;font-size:12px;color:var(--sub);line-height:1.7}
+</style></head><body><header><div class="bar"><a href="../">← 模块目录</a><span class="bk">物联网实训题库</span><a href="../../">本库刷题</a></div></header><div class="wrap"><div class="crumb"><a href="../../../../">灵度工坊</a> / <a href="../../../../b/">题库</a> / <a href="../../../../b/iot2026/">物联网实训题库</a> / <a href="../../../../b/iot2026/t/">模块</a> / DTU 与联网</div><h1>DTU 与联网</h1><p class="meta">物联网实训题库 · 共 <b>8</b> 题（点题干展开答案）</p><ol class="qs"><li><details><summary><span class="no">19</span>DTU 的“透传”是指：串口收到的数据原样封装成网络报文转发出去，DTU 本身不解析应用层协议。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/iot2026/19/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">20</span>4G DTU 上电后要能连上远端服务器，除服务器 IP 和端口外，通常还必须正确设置哪一项？</summary><div class="body"><ol><li>A．APN</li><li>B．子网掩码</li><li>C．网关 MAC</li><li>D．VLAN ID</li></ol><div class="ans">答案：A</div><a href="../../../../q/iot2026/20/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">21</span>DTU 工作在 TCP Client 模式时，是 DTU 主动向服务器发起连接。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/iot2026/21/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">22</span>DTU 同时带 4G 和网口时，两种上行链路的分工，较合理的做法是？</summary><div class="body"><ol><li>A．只配 4G，网口留空不用</li><li>B．只配网口，4G 关掉省流量</li><li>C．以网口为主链路、4G 作备份，任一链路断开仍能上报</li><li>D．两条链路配同一个 IP 地址</li></ol><div class="ans">答案：C</div><a href="../../../../q/iot2026/22/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">23</span>4G DTU 定期发心跳包的作用是什么？</summary><div class="body"><ol><li>A．给模块充电</li><li>B．维持运营商 NAT 映射、及时发现链路已断</li><li>C．提高串口波特率</li><li>D．同步时钟</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/23/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">24</span>服务器放在家庭/校园宽带内、没有公网 IP 时，要让 4G DTU 连进来，通常需要？</summary><div class="body"><ol><li>A．把 DTU 改成 Server 模式即可</li><li>B．在出口做端口映射，或用内网穿透/反向隧道</li><li>C．把 DTU 的 APN 改成公网</li><li>D．更换串口线</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/24/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">25</span>物联网卡（定向卡/专网卡）与普通手机卡相比，常见的限制是？</summary><div class="body"><ol><li>A．不能上网</li><li>B．只能访问运营商白名单内的地址，访问其它公网地址会被拦</li><li>C．速率一定是 5G</li><li>D．不支持短信</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/25/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">26</span>TCP 长连接被运营商 NAT 回收后，DTU 侧最典型的现象是？</summary><div class="body"><ol><li>A．立刻报错重连</li><li>B．显示“已连接”但数据发不出去、服务器收不到</li><li>C．串口停止收发</li><li>D．设备自动重启</li></ol><div class="ans">答案：B</div><a href="../../../../q/iot2026/26/"><span class="tag">单题一址</span></a></div></details></li></ol><div class="pager"><a class="" href="../modbus/">← Modbus 协议</a><a class="" href="../mqtt/">MQTT 协议 →</a></div><footer>题号与本库刷题页一致；要计时整卷，去 <a href="../../../../exam/"><u>整卷模拟考</u></a>。</footer></div></body></html>
