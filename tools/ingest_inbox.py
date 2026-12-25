@@ -221,10 +221,12 @@ def main():
                 bad.append("#%d 没有题干" % i)
                 continue
             opts = [strip_opt(o) for o in (q.get("o") or q.get("options") or [])]
+            fill_af = ""
             if any(not o for o in opts):
                 bad.append("#%d 有选项是空的" % i)
                 continue
-            ans = to_letters(q.get("a", q.get("answer")), len(opts))
+            raw_a = q.get("a", q.get("answer"))
+            ans = to_letters(raw_a, len(opts))
             t = infer_type(q, len(opts), ans)
             if t in ("s", "m") and len(opts) < 2:
                 bad.append("#%d 判为%s但没有选项" % (i, "单选" if t == "s" else "多选"))
@@ -235,7 +237,13 @@ def main():
             if t == "s" and len(ans) > 1:
                 bad.append("#%d 判为单选但有 %d 个答案" % (i, len(ans)))
                 continue
-            if ans:
+            if t == "f":
+                # 填空题的答案是文字，站里统一放 af（备选答案），a 留空走自判
+                if isinstance(raw_a, (list, tuple)):
+                    raw_a = " / ".join(str(x) for x in raw_a if str(x).strip())
+                ans = []
+                fill_af = str(q.get("af") or raw_a or "").strip()
+            if ans and t in ("s", "m", "j"):
                 wrong = [c for c in ans if not re.fullmatch(r"[A-H]", c) or ord(c) - 65 >= len(opts)]
                 if wrong:
                     bad.append("#%d 答案 %s 不在选项范围里" % (i, ",".join(wrong)))
@@ -254,7 +262,7 @@ def main():
                 "q": stem,
                 "o": opts,
                 "a": ans,
-                "af": str(q.get("af") or ""),
+                "af": (fill_af if t == "f" else str(q.get("af") or "")),
                 "topic": str(q.get("topic") or "未分类"),
                 "tip": str(q.get("tip") or ""),
                 "seq": len(out_q) + 1,
