@@ -31,7 +31,7 @@ BANKS_DIR = os.path.join(ROOT, "data", "banks")
 DATA_DIR = os.path.join(ROOT, "data")
 
 RESERVED = {"all", "wrong", "due", "rand", "star", "cloud", "case", "set", "demo"}
-LESSON2K = 2000          # 每个导入库预留的 id 段宽
+LESSON2K = 4000          # 每个导入库预留的 id 段宽（三级/期末这类大库单库可到 4000 题）
 BASE0 = 900000           # 导入库 id 起点（避开既有 97/98/99/101 万段）
 
 JUDGE_O = (("正确", "错误"), ("对", "错"), ("是", "否"), ("TRUE", "FALSE"), ("true", "false"))

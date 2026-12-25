@@ -150,7 +150,7 @@ if os.path.isdir(_bdir):
             print("banks/%s: 库键%s，跳过" % (_bf, "为空" if not _key else "与既有库撞车"))
             continue
         _nm = _m.get("name") or _key
-        _base = int(_m.get("base") or (900000 + 2000 * _bi))
+        _base = int(_m.get("base") or (900000 + 4000 * _bi))
         _ex = []
         for _q in _b.get("questions") or []:
             if not (_q.get("q") or "").strip():
