@@ -33,7 +33,7 @@ SPECS = [
         "sections": [
             {"name": "单项选择题", "score": 40, "want": 40, "types": ["s"], "pool": ["wl3demo", "wl3-fill"]},
             {"name": "填空题", "score": 40, "want": 40, "types": ["f"], "pool": ["wl3-fill", "wl3demo"]},
-            {"name": "综合应用题", "score": 20, "want": 2, "types": ["f"], "pool": ["wl3demo"]},
+            {"name": "综合应用题", "score": 20, "want": 5, "types": ["f"], "pool": ["wl3-big", "wl3demo"]},
         ],
     },
 ]

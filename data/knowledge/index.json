@@ -7,11 +7,11 @@
    "kind": "points",
    "kindLabel": "条目型 · 逐条记忆",
    "stats": {
-    "sections": 18,
-    "items": 120,
-    "recall": 120,
+    "sections": 19,
+    "items": 126,
+    "recall": 126,
     "subs": 0,
-    "chars": 6821
+    "chars": 7321
    },
    "ingestedAt": "2026-12-26",
    "origin": {
@@ -19,7 +19,7 @@
     "sha": "wl3exam01"
    },
    "file": "wl3-exam.json",
-   "bytes": 24395
+   "bytes": 26132
   },
   {
    "id": "hist-gangyao",
