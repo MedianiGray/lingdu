@@ -611,8 +611,13 @@ def build_labs():
                '<div class="vt">虚练台 · 一关一址<small>%d 个子模式 · %d 关</small></div>'
                '<div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button>'
                '<button data-theme-toggle>夜间</button></div></div></div>'
+               '<pre id="asciiLab" style="margin:0;padding:12px 14px 2px;font:11px/1.04 ui-monospace,Menlo,monospace;'
+               'color:#4FBF98;text-align:center;overflow:hidden;white-space:pre" aria-hidden="true"></pre>'
                '<main class="toc"><h1>虚练台</h1><p class="sub">每关一条地址，要求、提示、参考命令都在页里。</p>'
-               '<ul>%s</ul></main><footer>共 %d 关。</footer>' % (len(cards), total, lst, total)))
+               '<ul>%s</ul></main><footer>共 %d 关。</footer>'
+               '<script src="../ref/motion-kit.js"></script>'
+               '<script>window.LDMotion&&LDMotion.ascii(document.getElementById("asciiLab"),{text:"VIRTUAL LAB",cols:30});</script>'
+               % (len(cards), total, lst, total)))
     print("entity: 虚练 %d 个子模式 · %d 关页 -> docs/l/" % (len(cards), total))
 
 

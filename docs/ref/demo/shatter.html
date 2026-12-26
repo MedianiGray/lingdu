@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抖动爆炸 · 动效 demo｜灵度参考库</title>
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>
+:root{--bg:#0E1412;--ink:#E4EDE8;--sub:#8FA69C;--line:#22302B;--g:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--g);text-decoration:none}
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:rgba(14,20,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd a.bk{border:1px solid #2C3D37;border-radius:999px;padding:5px 12px;font-size:13px;color:#B7CCC3;flex:none;white-space:nowrap}
+.hd .ttl{font-size:14px;font-weight:600;color:#D6E6DE;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .tag{margin-left:auto;font-size:11.5px;color:var(--g);border:1px solid #2A5445;border-radius:999px;padding:3px 9px;flex:none;white-space:nowrap}
+@media (max-width:520px){
+  .hd{gap:8px;padding:10px 12px}
+  .hd a.bk{font-size:12.5px;padding:5px 10px}
+  .hd .ttl{font-size:13px}
+  .hd .tag{font-size:11px;padding:3px 8px}
+}
+.stage{padding:22px 14px 8px;max-width:1000px;margin:0 auto}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0B1210}
+canvas{display:block;width:100%}
+.txt{max-width:760px;margin:0 auto;padding:26px 20px 90px}
+h1{font-size:23px;line-height:1.4;margin:0 0 6px}
+.lead{color:var(--sub);font-size:13.5px;margin:0 0 16px}
+h2{font-size:15px;margin:24px 0 8px;color:#CFE3DA}
+p{font-size:13.5px;color:#B7C9C1;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:#7E9A8E;font-weight:600;font-size:12px;background:#131C19}
+td code{background:#16221E;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11.5px;color:#9CC3B5}
+.note{border-left:3px solid #2A6B57;background:#121C18;padding:10px 14px;font-size:13px;color:#A9C0B6;border-radius:0 8px 8px 0;margin:14px 0}
+.mini{font-size:12px;color:#7E9A8E;margin-top:8px}
+
+.stage2{height:280vh;position:relative}
+.sticky2{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:56px 14px 20px}
+.sticky2 canvas{width:100%;height:100%;border-radius:18px;border:1px solid var(--line);background:#08100D}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <a class="bk" href="../">← 参考库</a>
+  <span class="ttl">抖动爆炸 · Shatter Burst</span>
+  <span class="tag">滚动驱动</span>
+</div>
+<div class="stage2" id="stage2">
+  <div class="sticky2"><canvas id="cv"></canvas></div>
+</div>
+<p class="mini" style="max-width:1000px;margin:0 auto;padding:0 14px 6px">往下滚：点阵从字形位置散开成光斑；滚回去：重新聚成字形。</p>
+<main class="txt">
+  <h1>抖动爆炸：把图打成点，滚动时炸开</h1>
+  <p class="lead">先把图形画一遍、按网格采成点，每个点记住自己的方向；滚动进度驱动扩散半径，点沿方向散出去，亮度逐渐衰减，看着就是一次爆炸光效。</p>
+
+  <h2>实现要点</h2>
+  <table>
+    <tr><th>项</th><th>做法</th></tr>
+    <tr><td>原理</td><td>网格采样 + 每点方向向量 + 滚动进度 <code>p</code> 映射扩散半径</td></tr>
+    <tr><td>成本</td><td>点数由步长控制（4–5px），一次绘制两三千个 <code>arc</code>，滚动时只在 <code>scroll</code> 里画一次</td></tr>
+    <tr><td>代价</td><td>它是「一瞬间」的效果，滚动一旦卡住就没有意义；也不适合放在要读的地方</td></tr>
+    <tr><td>接回站内</td><td><code>/ref/</code> 首页底部收尾块；不做首屏，首屏要立刻可读</td></tr>
+  </table>
+
+  <div class="note">和视频一致的部分：点阵扩散 + 光效衰减。不同的是这里用滚动进度而不是自动播放——滚动可控、可逆，不会打断阅读。</div>
+
+  <p class="mini"><a href="../">← 回参考库</a> · <a href="../motion/">10 条特效逐条评估</a> · 全部零依赖，只调 <code>motion-kit.js</code> 里的一个函数。</p>
+</main>
+
+<script src="../motion-kit.js"></script>
+<script>
+var st=document.getElementById('stage2');
+LDMotion.shatter(document.getElementById('cv'),{stage:st,text:'灵度'});
+</script>
+</body>
+</html>

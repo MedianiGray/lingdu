@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>处理规则｜灵度参考库</title>
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>
+:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--card:#FFF;
+  --brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 70px}
+.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(247,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd a.bk{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--sub);
+  flex:none;white-space:nowrap;background:#fff}
+.hd .ttl{font-size:14px;font-weight:650;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .tag{margin-left:auto;font-size:11.5px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;
+  padding:3px 9px;flex:none;white-space:nowrap;background:#fff}
+h1{font-size:clamp(21px,5.6vw,28px);line-height:1.35;margin:22px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--sub);font-size:14px;margin:0 0 18px;max-width:38em}
+h2{font-size:16px;margin:30px 0 6px}
+h2 small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin-top:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .no{font:600 11px/1 var(--mono);color:var(--brand2);letter-spacing:.1em}
+.card p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.card .row{margin-top:7px;font-size:12px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid #BFD8CD;
+  color:var(--brand);background:#F2F8F5;white-space:nowrap}
+.tag.no{border-color:#E3C9C4;color:#9B5B4F;background:#FBF1EF}
+.tag.mid{border-color:#E0D5B8;color:#8A7240;background:#FBF7EC}
+.tag.dark{border-color:#2E6656;color:#8ED9BC;background:#0E2A22}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0;background:#fff;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#F0F5F2;color:#4F665C;font-weight:600;font-size:11.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11px;color:#2C6353}
+.tbl-wrap{overflow-x:auto}
+.note{border-left:3px solid var(--brand2);background:#EFF7F3;padding:11px 14px;font-size:13px;color:#436053;
+  border-radius:0 10px 10px 0;margin:14px 0}
+.mini{font-size:12px;color:var(--mute)}
+@media (max-width:520px){ .hd{gap:8px;padding:10px 12px} .hd a.bk{font-size:12.5px;padding:5px 10px}
+  .hd .ttl{font-size:13px} .hd .tag{font-size:11px;padding:3px 8px} }
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <a class="bk" href="../">← 参考库</a>
+  <span class="ttl">处理规则</span>
+  <span class="tag">怎么判断</span>
+</div>
+<div class="wrap">
+<h1>处理规则：一条外部信息，怎么算「处理过」</h1>
+<p class="lead">收集不值钱，判断才值钱。这页是参考库自己用的判据，写下来是为了下次不用重新想。</p>
+
+<h2>四个问题，答不全就不收</h2>
+<table>
+  <tr><th>问</th><th>怎么答</th><th>答不上来的后果</th></tr>
+  <tr><td>原理是什么</td><td>一句话讲清它靠什么机制起作用（不是「很好看」）</td><td>只会照抄，改一个场景就废</td></tr>
+  <tr><td>成本多高</td><td>低 / 中 / 高：加多少代码、多少帧开销、多少兼容坑</td><td>做完才发现手机带不动</td></tr>
+  <tr><td>合不合调性</td><td>灵度是「静态、可离线、不追踪、以读为主」</td><td>炫是炫了，把读题的人赶走</td></tr>
+  <tr><td>落在哪一页</td><td>具体到路径和位置；说不出来就是没打算做</td><td>永远停在「收藏夹」</td></tr>
+</table>
+
+<h2>三种位置，三种尺度</h2>
+<table>
+  <tr><th>位置</th><th>能放什么</th><th>不能放什么</th></tr>
+  <tr><td>进站第一眼（首页首屏、子站横幅）</td><td>液态扭曲、粒子、3D 视差、抖爆</td><td>超过 2 秒才看得懂的东西</td></tr>
+  <tr><td>导航与目录（栏目轨道、大分类）</td><td>螺旋、手风琴、前后对比</td><td>会让人点错的位移</td></tr>
+  <tr><td>要读字的地方（刷题、背诵、知识点、整卷）</td><td>只有过渡与 hover 变色</td><td>一切持续动的东西</td></tr>
+</table>
+
+<h2>三条硬纪律</h2>
+<div class="card"><h3>一、不引第三方库</h3><p>不用 three、gsap、shader 封装。要什么效果自己写几十行，代价是简单，好处是能看懂、能改、能离线。</p></div>
+<div class="card"><h3>二、按页加载，谁用谁调</h3><p>一个效果一个函数，页面引一行；不在全局塞一个大脚本。工具页根本不引这个文件。</p></div>
+<div class="card"><h3>三、先降级，再谈好看</h3><p><code>prefers-reduced-motion</code> 打开时全部退成静态一帧；关掉 JS 也要能读全文，动效只是锦上添花。</p></div>
+
+<h2>依据分三档，不混着说</h2>
+<p class="mini">写评估时始终分清：<b>可核事实</b>（视频里怎么做的、代码里怎么写的）、<b>我的推论</b>（放到灵度会怎样、成本高不高）、<b>价值判断</b>（值不值得做）。三档混在一句里，过两个月自己都分不清哪句是真的。</p>
+</div>
+
+<footer class="wrap"><p class="mini">灵度工坊 · 参考库 · 静态页、无追踪、无第三方脚本 · <a href="../">回参考库</a></p></footer>
+</body>
+</html>

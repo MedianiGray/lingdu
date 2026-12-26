@@ -86,6 +86,14 @@ background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:6
   .chip{height:27px;padding:0 9px;font-size:12.5px;line-height:25px}
   .chip i{display:none}
   .chips{gap:6px}
+/* 大分类折叠（图片手风琴的功能版，2026-12-26）：点标题收起，再点别的就单开一组 */
+.gh{cursor:pointer;user-select:none;-webkit-user-select:none}
+.gh b::before{content:'▾';display:inline-block;width:14px;margin-right:4px;font-size:11px;
+  color:var(--sub);transition:transform .22s ease;transform-origin:50% 45%}
+.grp.fold .gh b::before{transform:rotate(-90deg)}
+.grp ul{transition:opacity .2s ease}
+.grp.fold ul,.grp.fold li{display:none}
+.gh .foldtip{font-size:11px;color:var(--mute)}
   .gh b{font-size:13.5px}
   .t{font-size:14.5px}
 }
@@ -208,6 +216,27 @@ background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:6
     apply();
     window.scrollTo({top:0, behavior:"smooth"});
   });
+
+  /* 大分类折叠：单开模式——展开一组时把其余收起；搜索时全部展开 */
+  function unfoldAll(){ secs.forEach(function(s){ s.classList.remove('fold'); }); }
+  groups.addEventListener('click', function(e){
+    var gh = e.target.closest('.gh');
+    if (!gh) return;
+    if (e.target.closest('a')) return;
+    var sec = gh.parentNode;
+    var willOpen = sec.classList.contains('fold');
+    if (willOpen){
+      secs.forEach(function(x){ x.classList.add('fold'); });
+      sec.classList.remove('fold');
+    } else {
+      sec.classList.add('fold');
+    }
+  });
+  var _apply = apply;
+  apply = function(){
+    if ((q.value || '').trim()) unfoldAll();
+    _apply();
+  };
   apply();
 })();
 </script>

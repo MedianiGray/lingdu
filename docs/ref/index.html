@@ -3,184 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>参考库 · 动效与创意｜灵度工坊</title>
-<meta name="description" content="灵度参考库：收集网页动效、交互方案与创意参考，逐条评估成本、能不能放进灵度，能给 demo 的直接给可玩页面。">
+<title>参考库 · 信息处理中心｜灵度工坊</title>
 <meta name="theme-color" content="#0E5A46">
+<meta name="description" content="灵度参考库：外面刷到的信息先进这里，过「收 → 处理 → 出」三道手，每条写清原理、成本、能不能放进站里；能做成可玩 demo 的直接给页面。">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
-:root{--bg:#F7F7F4;--card:#FFF;--ink:#15191C;--sub:#5B6166;--mute:#8B9096;--line:#E3E4E0;
-  --brand:#0E5A46;--soft:#EDF6F2;--amber:#6D5410;--amberbg:#FDF7E8;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+:root{
+  --bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--card:#FFFFFF;
+  --brand:#0E5A46;--brand2:#4FBF98;--dark:#0A1411;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-decoration:none}
-.hd{position:sticky;top:0;z-index:20;background:rgba(247,247,244,.94);backdrop-filter:saturate(1.6) blur(10px);
-  border-bottom:1px solid var(--line)}
-.hd .in{max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
-.hd a.bk{border:1px solid #CFDCD5;background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--brand)}
-.hd .ttl{font-size:14.5px;font-weight:600;color:#294A3E}
-.hd .n{margin-left:auto;font-size:12px;color:var(--mute)}
-.wrap{max-width:900px;margin:0 auto;padding:26px 18px 90px}
-
-h1{font-size:29px;line-height:1.32;margin:8px 0 8px;letter-spacing:-.6px}
-.lead{color:var(--sub);font-size:14px;max-width:62ch;margin:0 0 6px}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
-.tags span{font-size:12px;color:#2C5347;background:var(--soft);border:1px solid #CFE3D8;border-radius:999px;padding:4px 11px}
-
-h2{font-size:18px;margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:9px}
-h2 small{font-size:11.5px;color:var(--mute);font-weight:400}
-
-.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}
-.demo{display:block;background:#0F1A16;border-radius:14px;padding:16px 15px 14px;color:#E4EDE8;
-  border:1px solid #1E332C;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
-.demo:hover{transform:translateY(-2px);border-color:#3E8C74}
-.demo .k{font-family:var(--mono);font-size:10.5px;color:#4FBF98;letter-spacing:.8px}
-.demo b{display:block;font-size:16px;margin:6px 0 4px;color:#EDF6F2}
-.demo small{display:block;font-size:11.5px;color:#8FA69C;line-height:1.6}
-.demo .go{position:absolute;right:12px;bottom:10px;font-size:11px;color:#0E1412;background:#4FBF98;
-  border-radius:999px;padding:2px 8px}
-.demo.dis{background:#111815;border-style:dashed}
-.demo.dis .go{background:#2A3B35;color:#7E9A8E}
-
-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden;
-  border:1px solid var(--line)}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:#FBFBF9;font-size:11.5px;color:var(--sub);font-weight:600;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-td.c{white-space:nowrap;font-family:var(--mono);font-size:11.5px}
-.lv{display:inline-block;font-size:11px;border-radius:5px;padding:1px 6px;font-family:var(--mono)}
-.lv.l{background:#EAF4EE;color:#22684F}
-.lv.m{background:#FDF5E4;color:#7A5C12}
-.lv.h{background:#FBEEED;color:#8A312C}
-.yes{color:#22684F;font-weight:600}
-.no{color:#8A312C}
-.maybe{color:#7A5C12}
-td a{white-space:nowrap}
-
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.box h3{margin:0 0 6px;font-size:14.5px}
-.box p{margin:6px 0;font-size:13px;color:var(--sub)}
-.box ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--sub)}
-.box li{margin:4px 0}
-.tool{border-left:3px solid #8A312C}
-.show{border-left:3px solid var(--brand)}
-
-.note{border-left:3px solid #A98A2C;background:var(--amberbg);padding:11px 14px;font-size:13px;color:var(--amber);border-radius:0 8px 8px 0;margin:14px 0}
-.ft{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
-@media (max-width:640px){
-  h1{font-size:24px}
-  .two{grid-template-columns:1fr}
-  table{font-size:12.5px}
-  th,td{padding:7px 8px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(247,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd a.bk{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--sub);
+  flex:none;white-space:nowrap;background:#fff}
+.hd .ttl{font-size:14px;font-weight:650;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .tag{margin-left:auto;font-size:11.5px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;
+  padding:3px 9px;flex:none;white-space:nowrap;background:#fff}
+@media (max-width:520px){
+  .hd{gap:8px;padding:10px 12px}
+  .hd a.bk{font-size:12.5px;padding:5px 10px}
+  .hd .ttl{font-size:13px}
+  .hd .tag{font-size:11px;padding:3px 8px}
 }
+
+.hero{padding:26px 0 6px}
+.hero h1{font-size:clamp(22px,6.4vw,32px);line-height:1.32;margin:0 0 12px;letter-spacing:-.02em;font-weight:700}
+.hero .lead{margin:0 0 8px;color:var(--sub);font-size:14px;max-width:36em}
+.hero .k{color:var(--brand);font-weight:650}
+.banner{margin:16px 0 4px;border-radius:16px;overflow:hidden;background:var(--dark);border:1px solid #12281F}
+.banner canvas{display:block;width:100%;height:190px}
+.banner .cap{padding:9px 14px 11px;background:#08120F;color:#7FA898;font-size:11.5px;border-top:1px solid #12281F}
+.banner .cap b{color:#B8DCCB;font-weight:600}
+
+h2.sec{font-size:17px;margin:34px 0 4px;letter-spacing:-.01em}
+h2.sec small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin-top:3px;letter-spacing:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+
+/* 三道手：滚动驱动的分段拆解（爆炸视图） */
+.stage3{position:relative;height:260vh;margin:14px 0 0}
+.sticky3{position:sticky;top:52px;height:calc(100vh - 52px);display:flex;flex-direction:column;
+  justify-content:center;gap:10px;overflow:hidden}
+.hd3{display:flex;align-items:center;gap:10px;padding:0 2px 4px;font-size:12px;color:var(--mute)}
+.hd3 .bar{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.hd3 .bar i{display:block;height:100%;width:100%;background:var(--brand2);transform-origin:left;transform:scaleX(0)}
+.step{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;
+  padding:13px 16px;will-change:transform;box-shadow:0 6px 18px rgba(14,90,70,.05)}
+.step .n{font:600 11px/1 var(--mono);color:var(--brand2);letter-spacing:.14em}
+.step h3{margin:6px 0 4px;font-size:15.5px}
+.step p{margin:0;font-size:13px;color:var(--sub)}
+.step .ex{margin-top:7px;font-size:11.5px;color:var(--brand);font-family:var(--mono)}
+.hint3{text-align:center;font-size:11.5px;color:var(--mute);transition:opacity .3s}
+
+/* 处理前后 */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ba .col{border-radius:14px;padding:14px;border:1px solid var(--line);background:#fff;font-size:12.5px;line-height:1.9}
+.ba .col.before{background:#F1F4F2;border-style:dashed;color:var(--mute)}
+.ba .col.after{background:#0E5A46;border-color:#0E5A46;color:#DCEDE6}
+.ba .col.after b{color:#fff}
+.ba .col h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.ba .col.before h4{color:#9BAC9F}
+.ba .col.after h4{color:#8ED9BC}
+.ba .col ul{margin:0;padding-left:16px}
+.ba .col.after a{color:#8ED9BC}
+@media (max-width:560px){ .ba{grid-template-columns:1fr} }
+
+/* 螺旋栏目轨道 */
+.sp{position:relative;height:320px;border-radius:16px;overflow:hidden;border:1px solid #12281F;
+  background:radial-gradient(circle at 50% 45%,#12352B 0%,#081310 74%);margin:12px 0}
+.sp-c{position:absolute;left:50%;top:50%;width:116px;text-align:center;padding:13px 8px;border-radius:13px;
+  background:linear-gradient(150deg,#164638,#2E8A6C);border:1px solid #3E8C74;color:#EAF6F0;
+  font-size:12.5px;font-weight:600;line-height:1.45;box-shadow:0 12px 26px rgba(0,0,0,.42);
+  will-change:transform;transition:opacity .2s}
+.sp-c small{display:block;font-size:10px;color:#9ED9C2;font-weight:400;margin-top:3px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0;background:#fff;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#F0F5F2;color:#4F665C;font-weight:600;font-size:11.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11px;color:#2C6353}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid #BFD8CD;
+  color:var(--brand);background:#F2F8F5;white-space:nowrap}
+.tag.no{border-color:#E3C9C4;color:#9B5B4F;background:#FBF1EF}
+.tag.mid{border-color:#E0D5B8;color:#8A7240;background:#FBF7EC}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.pt{margin:14px 0;border-radius:16px;border:1px solid #12281F;background:var(--dark);overflow:hidden}
+.pt canvas{display:block;width:100%;height:240px}
+.pt .cap{padding:9px 14px 11px;background:#08120F;border-top:1px solid #12281F;color:#7FA898;font-size:11.5px}
+
+.stage4{position:relative;height:240vh;margin-top:14px}
+.sticky4{position:sticky;top:52px;height:calc(100vh - 52px);display:flex;align-items:center;justify-content:center;
+  padding:10px 0}
+.sticky4 canvas{width:100%;height:100%;border-radius:16px;border:1px solid #12281F;background:#08100D}
+
+.note{border-left:3px solid var(--brand2);background:#EFF7F3;padding:11px 14px;font-size:13px;color:#436053;
+  border-radius:0 10px 10px 0;margin:14px 0}
+.mini{font-size:12px;color:var(--mute)}
+footer{padding:30px 0 70px;color:var(--mute);font-size:12.5px}
+footer a{color:var(--brand)}
+@media (prefers-reduced-motion: reduce){ .step,.sp-c{transition:none} }
 </style>
 </head>
 <body>
 
-<header class="hd"><div class="in">
+<div class="hd">
   <a class="bk" href="../">← 主站</a>
-  <span class="ttl">参考库 · 动效与创意</span>
-  <span class="n">2026-12-26 起</span>
-</div></header>
+  <span class="ttl">参考库 · 信息处理中心</span>
+  <span class="tag">收 → 处理 → 出</span>
+</div>
 
 <main class="wrap">
 
-<h1>参考库：刷到的东西，先评估能不能用，再谈好不好看</h1>
-<p class="lead">这里收网页动效、交互方案、创意参考。每条都写清三件事：<b>原理</b>、<b>成本</b>、<b>能不能放进灵度</b>。能给 demo 的直接给可玩页面，自己点开试，别只看文字描述。</p>
-<div class="tags"><span>滚动驱动</span><span>鼠标交互</span><span>图片展示</span><span>3D</span><span>字符动画</span><span>按钮动效</span></div>
+  <section class="hero">
+    <h1>信息处理中心：外面刷到的，进来先过三道手</h1>
+    <p class="lead">抖音、公众号、群里转来的东西，一股脑堆在收藏夹里等于没有。这里只干一件事：把外面的信息<b class="k">收进来、判断能不能用、落到站内某一页</b>——每条都写清原理、成本、放在哪，能做成可玩页面的直接给链接。</p>
+    <div class="banner">
+      <canvas id="wv"></canvas>
+      <div class="cap"><b>液态扭曲</b> · 本页横幅就是它：逐行正弦位移重绘，不进工具页，只当进站过渡</div>
+    </div>
+  </section>
 
-<h2>先看这四条 <small>能点开玩的，比写得再细都有用</small></h2>
-<div class="four">
-  <a class="demo" href="./demo/boom.html">
-    <span class="k">01 · SCROLL</span><b>爆炸视图</b>
-    <small>滚动时设备零件拆开带标注，再滚回去合并</small><span class="go">试 →</span>
-  </a>
-  <a class="demo" href="./demo/accordion.html">
-    <span class="k">07 · HOVER</span><b>图片手风琴</b>
-    <small>悬停那张展开、其余让位，图集不挤成网格</small><span class="go">试 →</span>
-  </a>
-  <a class="demo" href="./demo/parallax.html">
-    <span class="k">09 · 3D</span><b>3D 视差</b>
-    <small>鼠标带动倾斜，分层出厚度，可调强度试手感</small><span class="go">试 →</span>
-  </a>
-  <a class="demo" href="./demo/compare.html">
-    <span class="k">02 · DRAG</span><b>前后对比</b>
-    <small>拖分割线切换线框稿与成品，改版差异一眼看见</small><span class="go">试 →</span>
-  </a>
-</div>
-
-<h2>本期清单 · 网站设计师必懂的 10 种特效（第 1 期）<small>作者 Leo边减边设计 · 演示参考 Charles Unemployed</small></h2>
-<table>
-<tr><th>#</th><th>特效</th><th>成本</th><th>灵度怎么用</th><th>demo</th></tr>
-<tr><td class="c">01</td><td><b>爆炸视图</b><br><span style="color:var(--mute);font-size:12px">滚动拆件 + 标注 + 合并</span></td><td class="c"><span class="lv m">中</span></td><td class="maybe">可用：结构说明页、项目介绍、架构图。<b>刷题页不用</b></td><td><a href="./demo/boom.html">可玩</a></td></tr>
-<tr><td class="c">02</td><td><b>前后对比首屏</b><br><span style="color:var(--mute);font-size:12px">拖分割线切换两版</span></td><td class="c"><span class="lv l">低</span></td><td class="yes">可用：改版记录、方案对比</td><td><a href="./demo/compare.html">可玩</a></td></tr>
-<tr><td class="c">03</td><td><b>液态扭曲</b><br><span style="color:var(--mute);font-size:12px">滚动水波扭曲过渡</span></td><td class="c"><span class="lv h">高</span></td><td class="no">不做：吃 GPU、字会糊</td><td>—</td></tr>
-<tr><td class="c">04</td><td><b>毒液按钮</b><br><span style="color:var(--mute);font-size:12px">触手跟随鼠标、联动元素</span></td><td class="c"><span class="lv h">中高</span></td><td class="no">不做：干扰点击，工具页大忌</td><td>—</td></tr>
-<tr><td class="c">05</td><td><b>螺旋画廊</b><br><span style="color:var(--mute);font-size:12px">作品绕标题缓慢旋转</span></td><td class="c"><span class="lv h">中高</span></td><td class="maybe">可选：成果展示页</td><td>—</td></tr>
-<tr><td class="c">06</td><td><b>粒子人像</b><br><span style="color:var(--mute);font-size:12px">照片转 3D 粒子</span></td><td class="c"><span class="lv h">高</span></td><td class="no">不做：要 WebGL + 真人照片</td><td>—</td></tr>
-<tr><td class="c">07</td><td><b>图片手风琴</b><br><span style="color:var(--mute);font-size:12px">悬停展开、其余收缩</span></td><td class="c"><span class="lv l">低</span></td><td class="yes">可用：图集、资料缩略图、章节封面</td><td><a href="./demo/accordion.html">可玩</a></td></tr>
-<tr><td class="c">08</td><td><b>ASCII 动画</b><br><span style="color:var(--mute);font-size:12px">每帧用字符重绘</span></td><td class="c"><span class="lv m">中</span></td><td class="maybe">可选：技术随笔页点缀</td><td>—</td></tr>
-<tr><td class="c">09</td><td><b>3D 视差</b><br><span style="color:var(--mute);font-size:12px">深度分层、跟随鼠标转</span></td><td class="c"><span class="lv m">中</span></td><td class="yes">可用：首屏封面卡，倾斜 ≤ 8°</td><td><a href="./demo/parallax.html">可玩</a></td></tr>
-<tr><td class="c">10</td><td><b>抖动爆炸</b><br><span style="color:var(--mute);font-size:12px">图片打散成点、滚动扩散</span></td><td class="c"><span class="lv h">中高</span></td><td class="no">不做：装饰向，学习流程里没位置</td><td>—</td></tr>
-</table>
-
-<div class="note"><b>没做 demo 的六条不是懒。</b>液态扭曲要 canvas shader、粒子人像要 WebGL + 真人照片、毒液按钮要逐点物理，这三条一旦上站，手机发热、电池掉、读题卡顿，收益却是「好看一下」。灵度的主职是刷题和背诵，这个账不划算。剩下三条（螺旋画廊、ASCII、抖动爆炸）属于展示向，等真有成果页时再单独做，不在工具页出现。</div>
-
-<h2>双轨：哪些页面能动，哪些一条都不加</h2>
-<div class="two">
-  <div class="box tool">
-    <h3>工具页 · 零动效</h3>
-    <p>题库 <code>/b/</code>、一题一址 <code>/q/</code>、知识卷 <code>/p/</code>、背诵台、整卷模拟 <code>/exam/</code></p>
-    <ul>
-      <li>只留 hover 变色、轻微过渡</li>
-      <li>禁止粒子、扭曲、跟随、滚动拆件</li>
-      <li>理由：读题被打断、听题被拖慢、手机发烫</li>
-    </ul>
+  <h2 class="sec">三道手，缺一道这批信息就废了<small>往下滚：三层会依次拉开，看清每层留下什么</small></h2>
+  <div class="stage3" id="s3">
+    <div class="sticky3">
+      <div class="hd3"><span>收</span><span class="bar"><i class="prg"></i></span><span>出</span></div>
+      <div class="step part" data-dx="0" data-dy="-76">
+        <div class="n">STEP 01 · 收</div>
+        <h3>先把外部信息原样收进来</h3>
+        <p>链接、标题、作者、发布时间、为什么当时要存。不许凭印象补，抓不到就标「未解析」。</p>
+        <div class="ex">→ /ref/links/ 链接归档（待数据源）</div>
+      </div>
+      <div class="step part" data-dx="0" data-dy="0">
+        <div class="n">STEP 02 · 处理</div>
+        <h3>判断它值不值得占站内一块地方</h3>
+        <p>四问：原理是什么、实现成本多少、和站内调性合不合、要不要真落地。答不全就不收。</p>
+        <div class="ex">→ /ref/motion/ 逐条评估</div>
+      </div>
+      <div class="step part" data-dx="0" data-dy="76">
+        <div class="n">STEP 03 · 出</div>
+        <h3>落成站内一个能点开的页面</h3>
+        <p>要么是可玩 demo，要么是真实页面里的一处效果；只写在文档里的，等于没做。</p>
+        <div class="ex">→ 本页 10 处落地，见下方对照表</div>
+      </div>
+      <div class="hint3 hint">↓ 继续往下滚</div>
+    </div>
   </div>
-  <div class="box show">
-    <h3>展示页 · 放开试</h3>
-    <p>站点介绍、参考库本身、工作室成果、改版记录</p>
-    <ul>
-      <li>爆炸视图、手风琴、前后对比随便用</li>
-      <li>3D 视差只上首屏，倾斜 ≤ 8°</li>
-      <li>一律带 <code>prefers-reduced-motion</code> 降级</li>
-    </ul>
+
+  <h2 class="sec">处理前 / 处理后<small>同一批素材，过没过手，差别就这么大</small></h2>
+  <div class="ba">
+    <div class="col before">
+      <h4>BEFORE · 收藏夹里</h4>
+      <ul>
+        <li>112 条抖音链接堆在一起</li>
+        <li>只有网址，没有标题</li>
+        <li>记不清当时为什么存</li>
+        <li>想用的时候一条都找不到</li>
+      </ul>
+    </div>
+    <div class="col after">
+      <h4>AFTER · 过完三道手</h4>
+      <ul>
+        <li><b>分类 + 一句话用途</b>：建站 / AI / 效率 / 剪辑 / 思想</li>
+        <li><b>成本标签</b>：低 / 中 / 高，决定做不做</li>
+        <li><b>落地位置</b>：具体到站内哪一页哪一处</li>
+        <li><b>可玩 demo</b>：点开就能试，不看文字描述</li>
+      </ul>
+    </div>
   </div>
-</div>
+  <p class="mini">拖动版在 <a href="./demo/compare.html">前后对比 demo</a>；本页只用它来说明「过手」这件事本身。</p>
 
-<h2>工程纪律 <small>定了就照做，不靠自觉</small></h2>
-<div class="box">
-  <ul>
-    <li><b>零依赖</b>：不引 three.js / GSAP / 任何 CDN，全部原生 CSS + 少量 JS。站是静态页，多一个外部请求就多一个坏掉的理由。</li>
-    <li><b>按页加载</b>：动效脚本只写在需要它的页面里，不做全局注入，不拖累主站首屏。</li>
-    <li><b>降级优先</b>：<code>prefers-reduced-motion: reduce</code> 时全部关掉动效，只留静态结构图。</li>
-    <li><b>先 demo 后上线</b>：所有效果先在这个库里做成独立页跑通、量过体积与帧率，再考虑搬进正式页。</li>
-  </ul>
-</div>
+  <h2 class="sec">栏目轨道<small>五个栏目在转，前面那张就是当前重点</small></h2>
+  <div class="sp" id="sp">
+    <a class="sp-c" data-sp href="./motion/">10 条特效<small>逐条评估</small></a>
+    <a class="sp-c" data-sp href="./demo/boom.html">可玩 demo<small>10 个页面</small></a>
+    <a class="sp-c" data-sp href="./links/">链接归档<small>待数据源</small></a>
+    <a class="sp-c" data-sp href="./notes/">处理规则<small>怎么判断</small></a>
+    <a class="sp-c" data-sp href="../b/">回题库<small>7043 题</small></a>
+  </div>
 
-<h2>后续怎么收 <small>你发链接，我按这五栏记</small></h2>
-<div class="box">
-  <ul>
-    <li><b>基础信息</b>：标题、作者、来源链接、收录日期</li>
-    <li><b>效果描述</b>：一句话说清「滚起来会怎样」</li>
-    <li><b>成本</b>：低 / 中 / 高，标清楚是否要 canvas、WebGL、外部库</li>
-    <li><b>适配判断</b>：能进哪一类页面，或明确写「不进」</li>
-    <li><b>备注</b>：坑点（移动端兼容、性能、无障碍）</li>
-  </ul>
-</div>
+  <h2 class="sec">这一期：Leo《网站设计师必懂的 10 种特效》第 1 期<small>作者 Leo边减边设计 · 演示参考 Charles Unemployed</small></h2>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>#</th><th>特效</th><th>成本</th><th>结论</th><th>用在哪</th></tr>
+    <tr><td>01</td><td>爆炸视图</td><td><span class="tag mid">中</span></td><td>做</td><td>本页「三道手」分段拆解</td></tr>
+    <tr><td>02</td><td>前后对比首屏</td><td><span class="tag">低</span></td><td>做</td><td>本页「处理前/后」＋<a href="./demo/compare.html">demo</a></td></tr>
+    <tr><td>03</td><td>液态扭曲</td><td><span class="tag mid">中</span></td><td>做（限横幅）</td><td>本页顶部横幅</td></tr>
+    <tr><td>04</td><td>毒液按钮</td><td><span class="tag mid">中</span></td><td>做（仅鼠标）</td><td>主站首页「开始刷题」按钮</td></tr>
+    <tr><td>05</td><td>螺旋画廊</td><td><span class="tag mid">中</span></td><td>做</td><td>本页栏目轨道</td></tr>
+    <tr><td>06</td><td>粒子人像</td><td><span class="tag mid">中</span></td><td>做（改字形）</td><td>本页标识块</td></tr>
+    <tr><td>07</td><td>图片手风琴</td><td><span class="tag">低</span></td><td>做</td><td><a href="./demo/accordion.html">demo</a> · 题库目录折叠</td></tr>
+    <tr><td>08</td><td>ASCII 动画</td><td><span class="tag">低</span></td><td>做</td><td>虚练台 <code>/l/</code> 终端标题</td></tr>
+    <tr><td>09</td><td>3D 视差</td><td><span class="tag mid">中</span></td><td>做</td><td>主站首页右栏统计卡</td></tr>
+    <tr><td>10</td><td>抖动爆炸</td><td><span class="tag mid">中</span></td><td>做（收尾）</td><td>本页底部收尾块</td></tr>
+  </table>
+  </div>
+  <p class="mini">逐条的原理、成本、坑与不做的理由，在 <a href="./motion/">10 条特效逐条评估</a>。</p>
 
-<h2>还空着的一块</h2>
-<div class="box">
-  <p><b>抖音链接归档（112 条）还没落进来。</b>那批链接分散在十个会话里，需要按「建站 / AI / 效率 / 剪辑素材 / 思想」分类后再录，格式和上面五栏一致。等那份清单导出来，这一栏就补上——不先编一批假条目占位。</p>
-  <p style="color:var(--mute);font-size:12.5px">分类与入库规则见 <a href="../inbox/">投递说明</a> 同一套思路：先出结构化数据，再上页面。</p>
-</div>
+  <h2 class="sec">已经真的落到页面上的效果<small>不是 demo 里的摆拍——这张表说的是「哪一页正在用」</small></h2>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>效果</th><th>落地页面</th><th>怎么用</th></tr>
+    <tr><td>液态扭曲</td><td><code>/ref/</code> 顶部横幅</td><td>进站一眼，不进任何需要读字的地方</td></tr>
+    <tr><td>爆炸视图</td><td><code>/ref/</code> 三道手</td><td>滚动把「收/处理/出」三层拉开，看清每层产出</td></tr>
+    <tr><td>螺旋画廊</td><td><code>/ref/</code> 栏目轨道</td><td>五个栏目慢转，当前重点自动变大</td></tr>
+    <tr><td>粒子形变</td><td><code>/ref/</code> 标识块</td><td>粒子聚成「灵」字，手指可推开</td></tr>
+    <tr><td>抖动爆炸</td><td><code>/ref/</code> 收尾块</td><td>滚到底，点阵散成光斑，收个尾</td></tr>
+    <tr><td>3D 视差</td><td>主站首页右栏</td><td>四张统计卡随鼠标轻微分层倾斜，闲着不动</td></tr>
+    <tr><td>毒液按钮</td><td>主站首页「开始刷题」</td><td>鼠标靠近伸触手；触屏完全不触发</td></tr>
+    <tr><td>图片手风琴</td><td>题库目录 <code>/b/</code></td><td>点大分类展开，其余让位</td></tr>
+    <tr><td>ASCII 动画</td><td>虚练台 <code>/l/</code></td><td>终端风标题条，字符重绘</td></tr>
+    <tr><td>前后对比</td><td><code>/ref/</code> 处理前/后</td><td>左右两栏对照；可拖版在 demo</td></tr>
+  </table>
+  </div>
 
-<div class="ft">
-  <p>灵度工坊 · 参考库 · 页面全部静态、零外链、可离线打开。动效 demo 源码在 <code>site/ref/demo/</code>，改一行重新构建即可。</p>
-  <p><a href="../">回主站</a> · <a href="../b/">题库</a> · <a href="../exam/">整卷模拟考</a> · <a href="../inbox/">投递说明</a></p>
-</div>
+  <h2 class="sec">本站的标识<small>粒子聚成字，同一套算法换成照片就是视频里的粒子人像</small></h2>
+  <div class="pt">
+    <canvas id="pt"></canvas>
+    <div class="cap"><b>粒子形变</b> · 采样字形像素 → 每个点一个目标位 → 缓动聚合；手指划过会推开</div>
+  </div>
 
+  <h2 class="sec">收尾：滚到底，让它散一次<small>滚动驱动，可逆；不做首屏，首屏要立刻能读</small></h2>
+  <div class="stage4" id="s4">
+    <div class="sticky4"><canvas id="sh"></canvas></div>
+  </div>
+
+  <div class="note">还空着的一块：抖音链接归档 <b>112 条</b>（2026-07-02—2026-12-25，分布在 10 个会话）数据源还没落到本地，页面先占位，<b>不编假条目</b>。拿到清单当天就能填满。</div>
+
+  <footer>
+    <p>灵度工坊 · 参考库 · 覃祖悦（MedianiGray）维护 · 静态页、无追踪、无第三方脚本，整站可离线打开</p>
+    <p><a href="../">回主站</a> · <a href="./motion/">10 条特效逐条评估</a> · <a href="../inbox/">题库投递</a></p>
+  </footer>
 </main>
+
+<script src="./motion-kit.js"></script>
+<script>
+(function () {
+  if (!window.LDMotion) return;
+  var M = window.LDMotion;
+  M.wave(document.getElementById('wv'), { text: '信息处理中心', amp: 7, speed: 1 });
+  M.boom(document.getElementById('s3'));
+  M.spiral(document.getElementById('sp'), { speed: 0.15, rx: 0.30, ry: 0.24 });
+  M.particles(document.getElementById('pt'), { text: '灵', color: '#4FBF98' });
+  M.shatter(document.getElementById('sh'), { stage: document.getElementById('s4'), text: '灵度' });
+})();
+</script>
 </body>
 </html>

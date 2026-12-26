@@ -54,7 +54,7 @@ td code{font-size:12px}
 
 <h1>往灵度工坊投题库 · 三步走</h1>
 <p class="sub">这一页是给「收集题、批量整理题库」的其他人或别的对话看的：照下面出 JSON，跑两条命令，
-就能并进站里，自动生成独立库页 <code>/b/库键/</code>，每题还有自己的地址。当前站内 <b>7044 题 / 23 个库</b>。</p>
+就能并进站里，自动生成独立库页 <code>/b/库键/</code>，每题还有自己的地址。当前站内 <b>7043 题 / 23 个库</b>。</p>
 
 <div class="ok"><b>一句话版本：</b>出一份 JSON，丢进 <code>inbox/</code>，跑
 <code>ingest_inbox.py</code>，再 <code>build_site.py</code>。库键定了就是网址，别用中文。</div>
@@ -146,7 +146,7 @@ git push origin main</pre>
 <tr><td>case</td><td>只能 A–G，不写默认 E（「我的上传」）</td></tr>
 <tr><td>答案</td><td><code>"B"</code> / <code>["B"]</code> / <code>"AB"</code> / <code>"正确"</code> 都认；原卷没答案就 <code>[]</code>，<b>不要编</b></td></tr>
 <tr><td>选项</td><td>不要带 "A." 前缀，脚本会自动剥</td></tr>
-<tr><td>去重</td><td>题干归一化后跟全站 7044 题比一遍，撞车的自动剔掉并报数</td></tr>
+<tr><td>去重</td><td>题干归一化后跟全站 7043 题比一遍，撞车的自动剔掉并报数</td></tr>
 <tr><td>按卷投递</td><td><code>sec</code> 必须是 <code>exam.sections</code> 里的题型名；综合应用一题多空，每空一条题、用 <code>group</code> 归组</td></tr>
 <tr><td>厂商别写死</td><td>三级上机考哪家命令没有权威结论：命令按 H3C / 华为 VRP 通用语法写，或注明「以考点考试环境为准」</td></tr>
 <tr><td>抓包题</td><td>按 Wireshark 显示过滤表达式写；「给现象判原因」比「背过滤器名字」有用</td></tr>
@@ -155,7 +155,7 @@ git push origin main</pre>
 <h2>站内已有的库键（别撞）</h2>
 <div class="chips">
 <span class="chip"><b>netbank</b> 网络赛道 · 省赛题库（数通 DCN · 1507 题</span>
-<span class="chip"><b>ncre3neta</b> 三级网络技术题库·上（选择 1-14 · 1369 题</span>
+<span class="chip"><b>ncre3neta</b> 三级网络技术题库·上（选择 1-14 · 1368 题</span>
 <span class="chip"><b>ncre3netb</b> 三级网络技术题库·下（选择 1401 · 967 题</span>
 <span class="chip"><b>ncre</b> WPS 二级理论题库 · 537 题</span>
 <span class="chip"><b>cloudprov</b> 云赛道 · 省赛题库（含答案） · 459 题</span>

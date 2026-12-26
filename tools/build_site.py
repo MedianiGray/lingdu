@@ -805,6 +805,8 @@ def _m_page(entry, title, sub=None, desc=None):
     d = os.path.join(mroot, sub or entry)
     os.makedirs(d, exist_ok=True)
     p = _re_ent.sub(r'(src|href)="(assets|data|tts)/', r'\1="../../\2/', html)
+    # 首页专用动效块不进派生页（否则 ./ref/ 相对路径在 /m/xx/ 下必断）
+    p = _re_ent.sub(r"<!--MOTION-->.*?<!--/MOTION-->", "", p, flags=_re_ent.S)
     p = p.replace("<title>灵度工坊 · 题库与期末</title>", "<title>%s · 灵度工坊</title>" % title)
     p = (p.replace('href="manifest.webmanifest"', 'href="../../manifest.webmanifest"')
           .replace('href="icon.svg"', 'href="../../icon.svg"')
@@ -988,3 +990,61 @@ try:
     _rf.main()
 except Exception as _e:
     print("build_ref 跳过：", _e)
+
+# ---- 首页收尾（2026-12-26）：注入动效脚本 + 用最新 bank.js 填真实题量 ----
+def _finish_index():
+    import json as _j
+    _DOCS = os.path.join(ROOT, "docs")
+    p = os.path.join(_DOCS, "index.html")
+    if not os.path.exists(p):
+        return
+    s = open(p, encoding="utf-8").read()
+    six = tot = 0
+    try:
+        bj = _j.loads(open(os.path.join(_DOCS, "data", "bank.js"), encoding="utf-8")
+                      .read().split("=", 1)[1].rstrip().rstrip(";"))
+        banks = bj.get("banks", {})
+        tot = int(bj.get("count") or sum(int(v.get("n") or 0) for v in banks.values()))
+
+        def _case(k, v):
+            c = (v.get("case") or "").upper()[:1]
+            if c:
+                return c
+            if k == "netbank":
+                return "D"
+            if k == "basesw":
+                return "C"
+            if k.startswith("cloud"):
+                return "B"
+            return "E"
+        six = sum(int(v.get("n") or 0) for k, v in banks.items() if _case(k, v) in "ABCDFG")
+    except Exception as e:
+        print("首页题量回填跳过：", e)
+    s = s.replace("__SIX__", str(six or "")).replace("__TOTAL__", str(tot or ""))
+    if "ref/motion-kit.js" not in s:
+        s = s.replace("</body>", MOTION_HTML + "</body>", 1)
+    open(p, "w", encoding="utf-8", newline="\n").write(s)
+
+
+MOTION_HTML = """
+<script src="./ref/motion-kit.js"></script>
+<script>
+(function(){
+  if (!window.LDMotion) return;
+  var M = window.LDMotion;
+  /* 3D 视差：首页右栏四张统计卡随鼠标分层倾斜，闲着自动停帧 */
+  var hr = document.querySelector('.hero-r');
+  if (hr) { hr.style.transformStyle = 'preserve-3d'; M.tilt(hr, {amt: 7}); }
+  /* 毒液按钮：只给首屏第一颗按钮，且只在有鼠标的设备上 */
+  if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var first = document.querySelector('.hero-tags a');
+    if (first) M.venom(first, {reach: 120});
+  }
+})();
+</script>
+"""
+
+try:
+    _finish_index()
+except Exception as _e:
+    print("首页收尾跳过：", _e)

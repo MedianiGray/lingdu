@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>毒液按钮 · 动效 demo｜灵度参考库</title>
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>
+:root{--bg:#0E1412;--ink:#E4EDE8;--sub:#8FA69C;--line:#22302B;--g:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--g);text-decoration:none}
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:rgba(14,20,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd a.bk{border:1px solid #2C3D37;border-radius:999px;padding:5px 12px;font-size:13px;color:#B7CCC3;flex:none;white-space:nowrap}
+.hd .ttl{font-size:14px;font-weight:600;color:#D6E6DE;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .tag{margin-left:auto;font-size:11.5px;color:var(--g);border:1px solid #2A5445;border-radius:999px;padding:3px 9px;flex:none;white-space:nowrap}
+@media (max-width:520px){
+  .hd{gap:8px;padding:10px 12px}
+  .hd a.bk{font-size:12.5px;padding:5px 10px}
+  .hd .ttl{font-size:13px}
+  .hd .tag{font-size:11px;padding:3px 8px}
+}
+.stage{padding:22px 14px 8px;max-width:1000px;margin:0 auto}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0B1210}
+canvas{display:block;width:100%}
+.txt{max-width:760px;margin:0 auto;padding:26px 20px 90px}
+h1{font-size:23px;line-height:1.4;margin:0 0 6px}
+.lead{color:var(--sub);font-size:13.5px;margin:0 0 16px}
+h2{font-size:15px;margin:24px 0 8px;color:#CFE3DA}
+p{font-size:13.5px;color:#B7C9C1;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:#7E9A8E;font-weight:600;font-size:12px;background:#131C19}
+td code{background:#16221E;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11.5px;color:#9CC3B5}
+.note{border-left:3px solid #2A6B57;background:#121C18;padding:10px 14px;font-size:13px;color:#A9C0B6;border-radius:0 8px 8px 0;margin:14px 0}
+.mini{font-size:12px;color:#7E9A8E;margin-top:8px}
+
+.vs-wrap{position:relative;padding:96px 20px;display:flex;flex-direction:column;align-items:center;gap:20px;
+  border:1px solid var(--line);border-radius:16px;background:#0B1210;overflow:hidden}
+.vs-btn{border:0;border-radius:999px;padding:15px 32px;font-size:15px;font-weight:700;color:#0C1B16;
+  background:linear-gradient(135deg,#4FBF98,#7FD5B7);cursor:pointer;box-shadow:0 10px 30px rgba(79,191,152,.25)}
+.vs-side{font-size:12.5px;color:#8FA69C;opacity:.4;transition:opacity .3s,transform .3s}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <a class="bk" href="../">← 参考库</a>
+  <span class="ttl">毒液按钮 · Venom Button</span>
+  <span class="tag">鼠标靠近</span>
+</div>
+<div class="stage">
+  <div class="vs-wrap" id="wrap">
+    <button class="vs-btn" id="btn">开始刷题 →</button>
+    <span class="vs-side" id="side">旁边这句也跟着变</span>
+  </div>
+  <p class="mini">把鼠标移到按钮附近（不用点），触手会伸过来；移开就缩回去。</p>
+</div>
+<main class="txt">
+  <h1>毒液按钮：鼠标还没到，按钮先伸手</h1>
+  <p class="lead">触手是一条 SVG 二次贝塞尔曲线：起点锁按钮中心，终点跟鼠标走，控制点沿法线方向偏一点，就有了弯。线宽和模糊随距离衰减，近处粗、远处细。</p>
+
+  <h2>实现要点</h2>
+  <table>
+    <tr><th>项</th><th>做法</th></tr>
+    <tr><td>原理</td><td><code>&lt;path d="M… Q… …"&gt;</code> + <code>stroke-width</code> 随距离变化，<code>filter:blur</code> 做粘稠感</td></tr>
+    <tr><td>联动</td><td>旁边文字透明度、位移跟着同一个距离系数走，这就是视频里说的「其他元素联动」</td></tr>
+    <tr><td>代价</td><td>只认鼠标，触屏没有「靠近」这回事；所以触屏下必须完全不触发</td></tr>
+    <tr><td>接回站内</td><td>首页首屏第一颗按钮「开始刷题」；移动端自动不启用</td></tr>
+  </table>
+
+  <div class="note">这条最容易做过头。判断标准是：鼠标靠近时能看见，鼠标不动时不闪、不晃眼；扫过屏幕边缘的误触必须没有。</div>
+
+  <p class="mini"><a href="../">← 回参考库</a> · <a href="../motion/">10 条特效逐条评估</a> · 全部零依赖，只调 <code>motion-kit.js</code> 里的一个函数。</p>
+</main>
+
+<script src="../motion-kit.js"></script>
+<script>
+var b=document.getElementById('btn'),w=document.getElementById('wrap'),s=document.getElementById('side');
+LDMotion.venom(b,{reach:160});
+addEventListener('pointermove',function(e){
+  var r=b.getBoundingClientRect(), d=Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2));
+  var k=Math.max(0,1-d/260);
+  s.style.opacity=(0.35+k*0.65).toFixed(2);
+  s.style.transform='translateX('+(k*6).toFixed(1)+'px)';
+},{passive:true});
+</script>
+</body>
+</html>
