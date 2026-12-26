@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同心环时间轴 · 动效 demo｜灵度参考库</title>
+<meta name="description" content="同心圆环时间轴：一个环一年，环上按构成切扇区，由内向外读时间。用于展示"逐年构成变化"，例如某类题在三年题量中的占比。零依赖，数据可替换。">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>
+:root{--bg:#0E1412;--ink:#E4EDE8;--sub:#8FA69C;--line:#22302B;--g:#4FBF98;
+  --pur:#7C63C9;--pur2:#B39CEC;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--g);text-decoration:none}
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:rgba(14,20,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd a.bk{border:1px solid #2C3D37;border-radius:999px;padding:5px 12px;font-size:13px;color:#B7CCC3}
+.hd .ttl{font-size:14px;font-weight:600;color:#D6E6DE}
+.hd .tag{margin-left:auto;font-size:11.5px;color:var(--g);border:1px solid #2A5445;border-radius:999px;padding:3px 9px}
+
+.stage{max-width:960px;margin:0 auto;padding:26px 16px 8px}
+.lede{color:var(--sub);font-size:13.5px;margin:0 0 4px;max-width:56em}
+.wrap{position:relative;margin:6px auto 0;width:min(560px,92vw)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ring{cursor:pointer;transition:opacity .32s cubic-bezier(.2,.8,.2,1)}
+svg[data-focus="0"] .ring:not([data-i="0"]),
+svg[data-focus="1"] .ring:not([data-i="1"]),
+svg[data-focus="2"] .ring:not([data-i="2"]){opacity:.42}
+svg[data-focus="-1"] .ring{opacity:1}
+.yr{font:600 15px/1 var(--mono);fill:#CFE3DA;letter-spacing:.04em}
+.yr.on{fill:#fff}
+.ctr-n{font:700 46px/1 var(--mono);fill:#fff;letter-spacing:-.02em}
+.ctr-l{font:400 12px/1 var(--mono);fill:#9FB6AC;letter-spacing:.16em}
+.ctr-v{font:600 15px/1 -apple-system,"PingFang SC",sans-serif;fill:var(--pur2)}
+.foot{max-width:960px;margin:0 auto;padding:4px 16px 44px;color:var(--sub);font-size:12.5px}
+.foot p{margin:10px 0}
+.foot b{color:#CFE3DA;font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hint{font-family:var(--mono);font-size:11.5px;color:#6E8479;margin-top:14px}
+@media (prefers-reduced-motion:reduce){.ring{transition:none}}
+</style>
+</head>
+<body>
+<div class="hd">
+  <a class="bk" href="../">← 参考库</a>
+  <span class="ttl">同心环时间轴</span>
+  <span class="tag">demo · 零依赖</span>
+</div>
+
+<div class="stage">
+  <p class="lede">一个环读一年，由内向外就是时间往前走；环上按构成切扇区，扇区上的细丝照搬原图那种"很多条线挤成一束"的质感。
+  点环或按 ← → 切年。数据换掉即可复用到任何"逐年构成变化"的场合。</p>
+
+  <div class="wrap">
+    <svg id="svg" viewBox="0 0 560 528" data-focus="-1" role="img" aria-label="三年间嘻哈说唱在某平台听歌报告中的占比：2024 年 50%，2025 年 68%，2026 年 74%">
+      <defs>
+        <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8E75DC"/><stop offset="1" stop-color="#5B45A8"/>
+        </linearGradient>
+        <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#39463F"/><stop offset="1" stop-color="#2A3531"/>
+        </linearGradient>
+      </defs>
+      <g id="rings"></g>
+      <g id="labels"></g>
+      <text id="cn" class="ctr-n" x="280" y="264" text-anchor="middle">74<tspan font-size="22">%</tspan></text>
+      <text id="cl" class="ctr-l" x="280" y="288" text-anchor="middle">嘻哈说唱</text>
+      <text id="cv" class="ctr-v" x="280" y="310" text-anchor="middle">2026</text>
+    </svg>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:linear-gradient(135deg,#8E75DC,#5B45A8)"></i>嘻哈说唱</span>
+    <span><i style="background:#39463F;border:1px solid #4A5A52"></i>其余曲风合计（R&B / J-POP / 欧美流行 / House / K-POP / 民谣）</span>
+  </div>
+  <p class="hint">↑ ← → 切年 · 原图另有各曲风单独百分比，但单年归位不可辨，这里只画能确定的"嘻哈 vs 其余"</p>
+</div>
+
+<div class="foot">
+  <p><b>数据出处</b>：抖音图文作品 <code>7723492246473418981</code>（作者 Yz，2026-12-26 14:14 发布，配文"说唱是对的"），图是该平台 2026 年度听歌报告的"十年曲风进化史"页。
+  年份与占比逐字读自原图：2024 嘻哈说唱 50%、2025 68%、2026 74%；页脚另写"华语流行不在统计范围内哦~"、"短短 3 年里已经尝试了 6 种最爱曲风"。</p>
+  <p><b>这个 demo 只借形式，不搬结论</b>：原图那张"十年"其实只列了三年环，标题与内容不符；这条记录在 <a href="../links/">链接归档</a> 里，判断挂审核台。
+  换成站内数据只需要改下面这段数组。</p>
+  <p><b>可复用处</b>：某类题在三年题量中的占比、某模块在一学期里的构成变化、班会视频里"某一项逐年上升"的片头。</p>
+</div>
+
+<script>
+(function(){
+  var STILL = new URLSearchParams(location.search).get('still')==='1'
+    || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // ↓↓↓ 换数据只改这一行：{年份: 主项占比}
+  var DATA = [{y:2024,v:50},{y:2025,v:68},{y:2026,v:74}];
+  var CX=280, CY=268, IN=64, TH=40, GAP=12;   // 内半径、环厚、环间距
+  var svg=document.getElementById('svg'), G=document.getElementById('rings'), L=document.getElementById('labels');
+  var NS='http://www.w3.org/2000/svg';
+
+  function pt(r,a){ return [CX+r*Math.sin(a), CY-r*Math.cos(a)]; }
+  function arc(r0,r1,a0,a1){
+    var large=(a1-a0)>Math.PI?1:0, p0=pt(r1,a0), p1=pt(r1,a1), p2=pt(r0,a1), p3=pt(r0,a0);
+    return 'M'+p0[0]+' '+p0[1]+'A'+r1+' '+r1+' 0 '+large+' 1 '+p1[0]+' '+p1[1]+
+           'L'+p2[0]+' '+p2[1]+'A'+r0+' '+r0+' 0 '+large+' 0 '+p3[0]+' '+p3[1]+'Z';
+  }
+  function el(t,at){ var e=document.createElementNS(NS,t); for(var k in at) e.setAttribute(k,at[k]); return e; }
+
+  DATA.forEach(function(d,i){
+    var r0=IN+i*(TH+GAP), r1=r0+TH;
+    var g=el('g',{class:'ring','data-i':i});
+    var p=d.v/100, a0=-(1-p)*Math.PI, a1=a0+p*Math.PI*2;   // 缺口居中留在正上方
+    g.appendChild(el('circle',{cx:CX,cy:CY,r:(r0+r1)/2,fill:'none',
+      stroke:'#39463F','stroke-width':TH}));
+    g.appendChild(el('circle',{cx:CX,cy:CY,r:(r0+r1)/2,fill:'none',
+      stroke:'#4A5A52','stroke-width':1,opacity:.7}));
+    g.appendChild(el('path',{d:arc(r0,r1,a0,a1),fill:'url(#pg)'}));
+    // 细丝：每 2% 一条径向线，照原图"一束线"的质感
+    for(var q=0;q<d.v;q+=2){
+      var a=a0+q/100*Math.PI*2, q0=pt(r0,a), q1=pt(r1,a);
+      g.appendChild(el('line',{x1:q0[0],y1:q0[1],x2:q1[0],y2:q1[1],
+        stroke:'#C9B8FF','stroke-width':.7,opacity:.22}));
+    }
+    g.addEventListener('mouseenter',function(){ focus(i); });
+    g.addEventListener('click',function(){ focus(i); });
+    G.appendChild(g);
+
+    // 年份标在 12 点方向的左侧
+    var mid=(r0+r1)/2;
+    var t=el('text',{class:'yr','x':CX,'y':CY-mid+6,'text-anchor':'middle','data-i':i});
+    t.textContent=d.y; L.appendChild(t);
+  });
+
+  var focusIdx=-1;
+  function focus(i){
+    focusIdx=i;
+    svg.setAttribute('data-focus',i);
+    var d=DATA[i];
+    document.getElementById('cn').innerHTML=d.v+'<tspan font-size="22">%</tspan>';
+    document.getElementById('cv').textContent=d.y;
+    Array.prototype.forEach.call(L.children,function(t,j){ t.classList.toggle('on',j===i); });
+  }
+  document.getElementById('svg').addEventListener('mouseleave',function(){ /* 保留选中，不闪回 */ });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&e.key!=='ArrowUp') return;
+    e.preventDefault();
+    var next = e.key==='ArrowRight' ? Math.min(DATA.length-1, focusIdx+1)
+             : focusIdx<0 ? DATA.length-1 : Math.max(0, focusIdx-1);
+    focus(next);
+  });
+
+  if(!STILL){
+    Array.prototype.forEach.call(G.children,function(g,i){
+      g.style.opacity=0; g.style.transform='scale(.94)'; g.style.transformOrigin='280px 280px';
+      g.style.transition='opacity .5s cubic-bezier(.2,.8,.2,1) '+(i*90)+'ms, transform .6s cubic-bezier(.2,.8,.2,1) '+(i*90)+'ms';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.style.opacity=''; g.style.transform=''; }); });
+    });
+  } else { focus(DATA.length-1); }
+})();
+</script>
+</body>
+</html>

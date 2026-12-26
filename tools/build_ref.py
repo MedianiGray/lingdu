@@ -32,6 +32,15 @@ def _motion_count():
         return "—"
 
 
+def _demo_count():
+    """可玩 demo 的页面数：数 site/ref/demo/ 下的 html，不写死。"""
+    d = os.path.join(SRC, "demo")
+    try:
+        return str(len([f for f in os.listdir(d) if f.endswith(".html")]))
+    except Exception:
+        return "—"
+
+
 def _esc(s):
     import html
     return html.escape(str(s or ""), quote=True)
@@ -118,7 +127,8 @@ def _stats():
     try:
         d = json.loads(open(p, encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";"))
     except Exception:
-        out = {"COUNT": "—", "BANKS": "—", "WL3": "—", "MOTION_ALL": _motion_count()}
+        out = {"COUNT": "—", "BANKS": "—", "WL3": "—", "MOTION_ALL": _motion_count(),
+               "DEMO_N": _demo_count()}
         out.update(extra)
         return out
     banks = d.get("banks", {})
@@ -126,7 +136,7 @@ def _stats():
     wl3 = sum(int(v.get("n", 0)) for k, v in banks.items()
               if k.startswith("wl3") or k.startswith("ncre3net"))
     out = {"COUNT": str(d.get("count", "—")), "BANKS": str(len(banks)), "WL3": str(wl3),
-           "MOTION_ALL": _motion_count()}
+           "MOTION_ALL": _motion_count(), "DEMO_N": _demo_count()}
     out.update(extra)
     return out
 
