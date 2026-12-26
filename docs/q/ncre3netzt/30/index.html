@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R3的POS接口、OSPF和缺省路由的配置信息
+Router · 填空题 · 灵度工坊</title>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'><meta name="description" content="R3的POS接口、OSPF和缺省路由的配置信息
+Router-R3 #configure terminal
+Router-R3 (config)#
+Router-R3 (config)#interface pos3/0
+Router-R3 ">
+<link rel="stylesheet" href="../../../q/ld.css"></head><body><div class="top"><div class="top-in"><a class="back" href="../../">题库</a><div class="vt">三级网络技术·非选择题库（综合/应用填空）<small>我的上传 · 第 30 / 215 题 · 填空</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><h1>R3的POS接口、OSPF和缺省路由的配置信息
+Router-R3 #configure terminal
+Router-R3 (config)#
+Router-R3 (config)#interface pos3/0
+Router-R3 (config-if)#description To Internet
+Router-R3 (config-if)#bandwidth 2500000
+Router-R3 (config-if)#ip address 195.19.78.5 255.255.255.252
+Router-R3 (config-if)#【6】32
+Router-R3 (config-if)#pos framing sonet
+Router-R3 (config-if)#no ip directed-broadcast
+Router-R3 (config-if)#pos flag 【7】
+Router-R3 (config-if)#no shutdown
+Router-R3 (config-if)#exit
+Router-R3 (config)#router ospf 65
+Router-R3 (config-router)#network 222.98.66.128 【8】 area 0
+Router-R3 (config-router)#redistribute connected metric-type 1 subnets
+Router-R3 (config-router)#area 0 range 222.98.66.128 【9】
+Router-R3 (config-router)#exit
+Router-R3 (config)#ip route 0.0.0.0.0.0 195.19.78.6
+Router-R3 (config)#exit
+Router-R3 #
+R4的静态路由配置信息
+Router-R4 #configure terminal
+Router-R4 (config)#ip route 222.98.66.128 【10】 (缺图)</h1><div class="ansbox"><span class="lb">答案</span><span class="av">答案未收录（可看下面解析）</span></div><p style="color:var(--dim);font-size:.92em;margin-top:1.2em">这道题暂时没有逐题解析。</p><div class="meta">库 <b>三级网络技术·非选择题库（综合/应用填空）</b> · 原卷题号 <b>30</b> · 主题 <b>考试宝原库</b> · 来源标记 <b>crc;
+S1 S0 0;
+0.0.0.127;
+255.255.255.128;
+255.255.255.192 195.19.78.5;</b></div><div class="nav"><a rel="prev" href="../29/">← 上一题</a><span class="mid">30 / 215</span><a rel="next" href="../31/">下一题 →</a></div><a class="next-big" rel="next" href="../31/">下一题 →</a><div class="chips"><a href="../">这一库全部题目</a><a href="../../../b/ncre3netzt/">回站内刷这一库</a><a href="../../">所有题库</a></div><footer><a href="../../">← 回《三级网络技术·非选择题库（综合/应用填空）》题目目录</a> · <a href="../../../">回灵度工坊</a></footer></main>
+<script src="../../../q/ld.js"></script></body></html>

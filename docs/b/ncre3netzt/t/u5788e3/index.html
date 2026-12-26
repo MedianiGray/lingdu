@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>综合题模板 · 三级网络技术·非选择题库（综合/应用填空） · 灵度工坊题库</title><link rel="icon" href="../../../../icon.svg"><style>
+:root{--g:#0E5A46;--bg:#F7F7F4;--line:#E3E3DC;--sub:#6B6B62;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1E1E1A;
+ font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);
+ backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bar .bk{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--card);white-space:nowrap}
+h1{font-size:20px;margin:18px 0 4px;line-height:1.4}
+.crumb{font-size:12.5px;color:var(--sub);padding:12px 0 0}
+.crumb a{border-bottom:1px dotted #BBB}
+.meta{font-size:13px;color:var(--sub);margin:0 0 14px}
+.meta b{color:var(--g)}
+ul.mods{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:9px}
+.ghead{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;font-size:14px}
+.ghead b{font-weight:700;color:var(--g)}
+.ghead span{font-size:12.5px;color:var(--sub)}
+ul.mods a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:12px 14px}
+ul.mods .t{flex:1;min-width:0;font-weight:600}
+ul.mods .n{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+ul.mods .go{color:var(--g)}
+ol.qs{list-style:none;margin:6px 0 0;padding:0}
+ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}
+details>summary{cursor:pointer;padding:12px 14px;font-size:14.5px;line-height:1.6;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary .no{color:var(--sub);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:10px 14px 14px;font-size:14px;line-height:1.7}
+.body ol{margin:6px 0;padding-left:22px}
+.body .ans{margin-top:9px;color:var(--g);font-weight:600}
+.body .tag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);
+ border-radius:6px;padding:1px 6px;margin-right:6px}
+.pager{display:flex;gap:9px;margin-top:18px}
+.pager a{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px}
+.pager a.off{opacity:.4;pointer-events:none}
+footer{margin-top:26px;font-size:12px;color:var(--sub);line-height:1.7}
+</style></head><body><header><div class="bar"><a href="../">← 模块目录</a><span class="bk">三级网络技术·非选择题库（综合/应用填空）</span><a href="../../">本库刷题</a></div></header><div class="wrap"><div class="crumb"><a href="../../../../">灵度工坊</a> / <a href="../../../../b/">题库</a> / <a href="../../../../b/ncre3netzt/">三级网络技术·非选择题库（综合/应用填空）</a> / <a href="../../../../b/ncre3netzt/t/">模块</a> / 综合题模板</div><h1>综合题模板</h1><p class="meta">三级网络技术·非选择题库（综合/应用填空） · 共 <b>12</b> 题（点题干展开答案）</p><ol class="qs"><li><details><summary><span class="no">32</span>在三层交换机上创建 VLAN 20、命名 sales，并把 f0/5 划入：
+Switch(config)# vlan 【1】
+Switch(config-vlan)# name 【2】
+Switch(config)# interface f0/5
+Switch(config-if)# switchport mode 【3】
+Switch(config-if)# switchport 【4】 vlan 20</summary><div class="body"><div class="ans">答案：【1】20 【2】sales 【3】access 【4】access</div><a href="../../../../q/ncre3netzt/32/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">33</span>把 f0/24 配成 Trunk，只允许 VLAN 10、20 通过，本征 VLAN 设为 99：
+Switch(config)# interface f0/24
+Switch(config-if)# switchport mode 【1】
+Switch(config-if)# switchport trunk encapsulation 【2】
+Switch(config-if)# switchport trunk allowed vlan 【3】
+Switch(config-if)# switchport trunk native vlan 【4】</summary><div class="body"><div class="ans">答案：【1】trunk 【2】dot1q 【3】10,20 【4】99</div><a href="../../../../q/ncre3netzt/33/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">34</span>把 VLAN 10 的根桥固定在本交换机，收敛用快速生成树：
+Switch(config)# spanning-tree mode 【1】
+Switch(config)# spanning-tree vlan 10 root 【2】</summary><div class="body"><div class="ans">答案：【1】rapid-pvst 【2】primary</div><a href="../../../../q/ncre3netzt/34/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">35</span>限制 f0/8 只允许 1 台主机接入，MAC 自动学习固化，违例直接关端口：
+Switch(config-if)# switchport port-security
+Switch(config-if)# switchport port-security 【1】 1
+Switch(config-if)# switchport port-security mac-address 【2】
+Switch(config-if)# switchport port-security violation 【3】</summary><div class="body"><div class="ans">答案：【1】maximum 【2】sticky 【3】shutdown</div><a href="../../../../q/ncre3netzt/35/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">36</span>配置 RIPv2，通告 202.113.64.0/24 与 10.1.0.0/16，关闭自动汇总：
+Router(config)# router rip
+Router(config-router)# version 【1】
+Router(config-router)# network 【2】
+Router(config-router)# network 10.0.0.0
+Router(config-router)# 【3】</summary><div class="body"><div class="ans">答案：【1】2 【2】202.113.64.0 【3】no auto-summary</div><a href="../../../../q/ncre3netzt/36/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">37</span>配置 OSPF 进程 1，router-id 1.1.1.1，把 192.168.1.0/24 宣告进区域 0：
+Router(config)# router ospf 【1】
+Router(config-router)# router-id 【2】
+Router(config-router)# network 192.168.1.0 【3】 area 【4】</summary><div class="body"><div class="ans">答案：【1】1 【2】1.1.1.1 【3】0.0.0.255 【4】0</div><a href="../../../../q/ncre3netzt/37/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">38</span>写一条默认路由，下一跳 202.113.64.2：
+Router(config)# ip route 【1】 【2】 【3】</summary><div class="body"><div class="ans">答案：【1】0.0.0.0 【2】0.0.0.0 【3】202.113.64.2</div><a href="../../../../q/ncre3netzt/38/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">39</span>建 DHCP 地址池 office，网段 192.168.10.0/24，网关 192.168.10.1，租期 3 天：
+Router(config)# ip dhcp 【1】 LAN
+Router(dhcp-config)# network 192.168.10.0 【2】
+Router(dhcp-config)# default-router 【3】
+Router(dhcp-config)# lease 【4】</summary><div class="body"><div class="ans">答案：【1】pool 【2】255.255.255.0 【3】192.168.10.1 【4】3</div><a href="../../../../q/ncre3netzt/39/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">40</span>只允许 192.168.1.0/24 访问服务器 202.113.64.3 的 Web 服务，其余拒绝：
+Router(config)# access-list 100 【1】 tcp 192.168.1.0 0.0.0.255 host 202.113.64.3 eq 【2】
+Router(config)# access-list 100 【3】 ip any any</summary><div class="body"><div class="ans">答案：【1】permit 【2】80 【3】deny</div><a href="../../../../q/ncre3netzt/40/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">41</span>让内网 192.168.1.0/24 通过 s0/0 的公有地址上网（PAT）：
+Router(config)# access-list 1 permit 192.168.1.0 【1】
+Router(config)# ip nat inside source list 1 interface s0/0 【2】</summary><div class="body"><div class="ans">答案：【1】0.0.0.255 【2】overload</div><a href="../../../../q/ncre3netzt/41/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">42</span>192.168.15.133/29 的子网掩码是【1】，网络地址是【2】，可用地址范围是【3】~【4】。</summary><div class="body"><div class="ans">答案：【1】255.255.255.248 【2】192.168.15.128 【3】192.168.15.129 【4】192.168.15.134</div><a href="../../../../q/ncre3netzt/42/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">43</span>地址块 10.10.0.0/16 要划分 60 个子网，至少借【1】位，子网掩码为【2】。
+enable / configure terminal / hostname X
+show running-config | show ip route | show vlan brief | show interfaces trunk
+show ip ospf neighbor | show ip nat translations | show mac address-table
+copy running-config startup-config
+vlan N / name X / switchport mode access|trunk / switchport access vlan N
+spanning-tree mode rapid-pvst / spanning-tree vlan N root primary
+ip address A M / no shutdown / clock rate 64000
+ip route 0.0.0.0 0.0.0.0 NEXT
+router rip / version 2 / network 主类网段 / no auto-summary
+router ospf 1 / router-id X / network NET WILDCARD area 0
+ip dhcp excluded-address A B / ip dhcp pool P / network / default-router / dns-server / lease D H M
+access-list 1-99 permit SRC WILDCARD / access-list 100-199 permit tcp ... eq PORT
+ip access-group N in|out
+ip nat inside|outside / ip nat inside source list N interface S overload
+interface tunnel 0 / tunnel source / tunnel destination</summary><div class="body"><div class="ans">答案：【1】6（2^6=64≥60） 【2】255.255.252.0（/22）</div><a href="../../../../q/ncre3netzt/43/"><span class="tag">单题一址</span></a></div></details></li></ol><div class="pager"><a class="" href="../u81c689/">← 考试宝原库</a><a class="" href="../uddec10/">网络号长度最多 →</a></div><footer>题号与本库刷题页一致；要计时整卷，去 <a href="../../../../exam/"><u>整卷模拟考</u></a>。</footer></div></body></html>
