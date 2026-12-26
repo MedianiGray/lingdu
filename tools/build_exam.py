@@ -40,6 +40,33 @@ SPECS = [
 
 RET = "../../"
 
+def _cmd_spec(sid, letter, sk, note):
+    return {
+        "id": sid,
+        "title": "三级网络技术 · 模拟卷 %s（配置与排错 · 非真题）" % letter,
+        "sub": "结构同真题，题全部取自「配置与排错」专库第 %d–%d 题：交换机/路由器命令判断 + 抓包与排障判读。" % (sk + 1, sk + 40),
+        "code": "NCRE-3-NT",
+        "kind": "mock",
+        "minutes": 120,
+        "pass": 60,
+        "note": note,
+        "sections": [
+            {"name": "单项选择题", "score": 40, "want": 40, "skip": sk, "types": ["s"], "pool": ["wl3-cmd", "wl3-fill"]},
+            {"name": "填空题", "score": 40, "want": 40, "skip": sk, "types": ["f"], "pool": ["wl3-cmd", "wl3-fill"]},
+            {"name": "综合应用题", "score": 20, "want": 5, "skip": 3 + (0 if sid == "wl3-d" else 1),
+             "types": ["f"], "pool": ["wl3-big", "wl3demo"]},
+        ],
+    }
+
+
+SPECS_D = _cmd_spec("wl3-d", "D", 40,
+                    "卷 D 取配置与排错库第 41–80 题，与卷 A/B/C 不重题；命令按 H3C / VRP 通用语法，"
+                    "回显以考点考试环境为准，抓包按 Wireshark 显示过滤。")
+SPECS_E = _cmd_spec("wl3-e", "E", 80,
+                    "卷 E 取配置与排错库第 81–120 题，与前四卷不重题；题目偏路由协议、生成树收敛、"
+                    "DHCP/ARP 防护、IPv6 与性能指标。")
+
+
 # 卷 C：换成「配置与排错」池，和卷 A/B 不重题，专练 H/I 两章。
 SPECS_C = {
     "id": "wl3-c",
@@ -296,7 +323,7 @@ def main():
             "items": items,
         })
 
-    for spec in [SPECS_B, SPECS_C]:
+    for spec in [SPECS_B, SPECS_C, SPECS_D, SPECS_E]:
         secs = pick(by_bank, spec)
         items = normalize_scores(secs)
         total = sum(sc for _n, sc, _p, _nt in secs if _p)
