@@ -112,6 +112,12 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 <div class="card"><h3>三、结账用一个数量级，不写评论</h3><p>朝堂问「衔来多少颗」，先报一亿，紧接一句「她就他娘的衔来了一颗」。荣誉与实际贡献的差，一个数字就说完，不需要任何形容词。自己要摆落差时也照这个办：给两个数，别加判断。</p></div>
 <div class="card"><h3>四、诚实不等于诚实的作用</h3><p>全片她一句谎没撒，「真就一家」是字面真话。诚实被保住的同时被当成了杠杆——第一次换来三颗石头，最后一次换来整片东海。评价一个说法是否可信，和解一个说法被用来干什么，是两件事。</p></div>
 
+<h2>角色、作品、权利声明，三样分开记</h2>
+<p class="mini">判据来自抖音作品 <code>7723115350056815898</code>（✨美妃✨）：一个持续运营的 AI 角色，一面墙、一个对手、43 秒斗舞。站内可玩版是 <a href="../demo/frame.html">画框越界</a>。</p>
+<div class="card"><h3>一、角色是资产，作品是消耗</h3><p>同一个角色换场景、换对手、换动作，就能持续产出——这是资产；单条片子看完就过去，这是消耗。看这类账号先分清两样：哪些是攒下来的（人设、语汇、形象），哪些是一次性烧掉的（这条的具体编排）。搬的时候只搬前者。</p></div>
+<div class="card"><h3>二、「版权已登记」是自述，不是登记</h3><p>作者签名写「原创Ai角色|美妃 | 著作版权已登记」，没给登记号、没给机构、没给证书图。按自述引，注明「作者自述」，不当成已核事实。这类声明在鼓励二创与阻止搬运之间摇摆，读的时候按作者的态度看，别按法律状态看。</p></div>
+<div class="card"><h3>三、次元差靠画框，不靠特效</h3><p>让 2D 角色进 3D 场景，低成本做法是把画框当成一个真实物件：先让角色被框裁住（<code>clip-path</code>／<code>overflow</code>），再让局部越出来。观众读到的不是「特效」，是「她从画里出来了」。这条比任何粒子、辉光都省，也更像讲故事。</p></div>
+
 <h2>交接作业单：换人接手也照这张表做</h2>
 <p class="mini">2026-12-26 体检后的结论：118 条里只有第 113–118 走完四步，其余 112 条停在「收」。下面是接手时的做法，<b>只补两批，不铺开</b>——其余条目是留档性质，补解读是浪费。</p>
 <table>
@@ -136,6 +142,7 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 <table>
   <tr><th>环节</th><th>做法</th><th>为什么</th></tr>
   <tr><td>推送前</td><td>先 <code>git fetch origin main</code> 再 <code>git rebase origin/main</code></td><td>2026-12-26 撞过两次 non-fast-forward：另一个会话在同时推同一个仓库</td></tr>
+  <tr><td>收到链接</td><td>先按短链或作品号在 <code>links.json</code>、<code>review.json</code> 里查一遍，再决定做什么</td><td>同一条链接会被两个会话各自收到。已收过就只补增量（独立复核、口径修正、缺口），不重建 demo、不改别人的收录缘由</td></tr>
   <tr><td>变基后</td><td>必须重跑 <code>python3 tools/build_ref.py</code> 再提交</td><td>rebase 可能带回对方的页面改动，不重建就是旧产物</td></tr>
   <tr><td>提交前</td><td>看 <code>git status</code>：只允许 links.json、review.json 与三个 docs 页变化</td><td>多出来的文件说明误改，停下查</td></tr>
   <tr><td>上线后</td><td>用作品键与 R 编号 curl 线上页，命中才算完</td><td>Pages 有延迟，本地绿不等于线上绿</td></tr>
