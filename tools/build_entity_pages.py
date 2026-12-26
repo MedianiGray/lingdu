@@ -387,6 +387,15 @@ def build_packs():
             h.append("</ul>")
         if pk.get("raw"):
             pass
+        # 包里除了文件清单，还常常要交代"先看哪几份""跳转页要用哪个码"，
+        # 这类成组的短表就放在 sections 里：{"h": 小标题, "rows": [[左, 右], ...]}
+        for sec in pk.get("sections") or []:
+            if not sec.get("rows"):
+                continue
+            h.append('<h3>%s</h3><ul class="files">' % inline(sec.get("h") or ""))
+            for r in sec["rows"]:
+                h.append('<li><b>%s</b><span>%s</span></li>' % (inline(str(r[0])), inline(str(r[1]))))
+            h.append("</ul>")
         h.append('<div class="chips"><a href="../">所有云盘分享</a><a href="../../m/cloud/">回站内看</a></div>')
         h.append('<footer><a href="../">← 回云盘分享清单</a> · <a href="../../">回灵度工坊</a></footer></main>')
         write(os.path.join(out_root, pid, "index.html"),
