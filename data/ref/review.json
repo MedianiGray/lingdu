@@ -1014,6 +1014,78 @@
    "text": "去向：留，作「科普怎么把硬内容讲成人话」的样本。手法是把基因组映射到程序员熟悉的失效模式上——技术债、硬链接、NULL、抄图辅助线、KPI——每处映射都不是装饰，都对应真实机制（重复序列确似无用的拷贝、假基因确似被注释掉的旧代码）。可作 R38 判例页第四例，类型是「事实准、类比准、唯缺另一侧」。",
    "basis": "去向与归类属判断档，只能由本人定。",
    "st": "pending"
+  },
+  {
+   "id": "R113",
+   "src": "XMenG（KVX_2WEiTDg）",
+   "page": "/ref/links/ 022",
+   "tier": "事实",
+   "text": "抓取：21.4 秒、1920×1080，赞 219589、评 25889、转 25735、藏 36453；抽 7 帧＋本地转写。**转写只出「抖音」两字，全片无口播**，内容为夜间街道单人对镜 shuffle（Melbourne shuffle / hardstyle）舞步，全程一镜到底。",
+   "basis": "分享页元信息、抽帧拼图、本地 sherpa-onnx 转写。",
+   "st": "ok"
+  },
+  {
+   "id": "R114",
+   "src": "XMenG（KVX_2WEiTDg）",
+   "page": "/ref/links/ 022",
+   "tier": "推论",
+   "text": "画面的「快」不是动作快，是五个条件叠出来的：①**低机位仰拍**，腿在画面里占比大、步幅被放大；②**广角近拍**，边缘拉伸把位移也放大；③**快门拖影**，脚与手留残影，视觉上补出速度；④**夜景高对比**，主体亮、背景暗，轮廓不糊；⑤**纯白上衣**在暗场里直接当视觉锚，眼睛被钉在一个点上，背景流动感反而更强。这五条与舞者水平无关，是可复用的拍法。文案「白皮」片内无解释，按画面推断指白色着装造型（属推论，不作事实）。",
+   "basis": "抽帧构图观察（机位、焦段畸变、拖影、明暗关系）；文案用语无片内定义。",
+   "st": "ok"
+  },
+  {
+   "id": "R115",
+   "src": "XMenG（KVX_2WEiTDg）",
+   "page": "/ref/links/ 022",
+   "tier": "判断",
+   "text": "去向：留，但只作**拍法样本**，不作内容样本。它对 /ref/motion/ 那套判据是一个反例式的补强：这条片的冲击力没有任何一个来自「特效」，全部来自机位、光影、服装对比——即效果由场景与条件决定，不由效果名决定。要给站内「动效判断」页补一条实证案例，就用它。是否采纳属判断档。",
+   "basis": "去向属判断档，只能由本人定。",
+   "st": "pending"
+  },
+  {
+   "id": "R116",
+   "src": "妙脆角（rIaQsRk48jU）",
+   "page": "/ref/links/ 023",
+   "tier": "事实",
+   "text": "抓取：65.1 秒、1080×1920，赞 12、评 0、转 4、藏 5；抽 23 帧＋本地转写。结构为口播＋终端录屏＋一张跨工具配置对照表。对照表所列：OpenCode→AGENTS.md／opencode.json；Antigravity→.antigravity/agents.md；Claude→CLAUDE.md；Gemini CLI→GEMINI.md／.gemini/settings.json；Cursor→.cursor/rules；Codex→AGENTS.md／.codex/；末列统一标「不支持直接覆盖」（指 Hook 层无法由规则文件覆盖）。",
+   "basis": "抽帧 OCR 与片内 25–45 秒表格；各工具官方文档配置名逐一比对。",
+   "st": "ok"
+  },
+  {
+   "id": "R117",
+   "src": "妙脆角（rIaQsRk48jU）",
+   "page": "/ref/links/ 023",
+   "tier": "事实",
+   "text": "口播的三条主干均属实：①**Codex CLI 确为 OpenAI 开源**（openai/codex，Apache-2.0，Rust 编写，2025-04 建仓，2026-11 约 13.3 万 star，发布频率每周数次，npm 包 @openai/codex 最新 0.180.0）。②**AGENTS.md 是跨工具事实标准**（agents.md 规格），除 Codex 外被 Cursor、Copilot、Amp、Jules、Gemini CLI、Windsurf、Cline、Aider、Zed 读取。③**沙箱与审批**：Codex 的 sandbox_mode 恰为三值 read-only／workspace-write（默认断网）／danger-full-access，配合审批策略，越权动作被拦。分层规则亦真：指令链为一份全局文件＋从项目根到子目录逐层文件。",
+   "basis": "npm @openai/codex 页面（Apache-2.0、0.180.0）；openai/codex README 与 developers.openai.com/codex；agents.md 规格与第三方指南（koromo、TestMu）；仓库活跃度（TechLogHub，2026-11）。",
+   "st": "ok"
+  },
+  {
+   "id": "R118",
+   "src": "妙脆角（rIaQsRk48jU）",
+   "page": "/ref/links/ 023",
+   "tier": "事实",
+   "text": "三处需校准：①「Codex 是开源的」只对**客户端**成立，**模型不开源**——CLI 走 OpenAI 托管模型（ChatGPT 订阅或 API key）。若据此以为模型也可自托管，就错了一层。②片中「先装好 Node 环境」只对应 npm 安装路线；官方首选是原生安装脚本（curl chatgpt.com/codex/install.sh、Windows PowerShell 一行），另有 Homebrew 与 GitHub Release 二进制，**不需要 Node**。③分层规则漏了上限：Codex 的指令链在 **32 KiB 处截断**，规则写太长会被砍掉尾部。",
+   "basis": "TestMu 指南（「Open source covers the client, not the models」；AGENTS.md 链 32 KiB 截断）；npm README 安装段（原生脚本/npm/brew/二进制四路）。",
+   "st": "ok"
+  },
+  {
+   "id": "R119",
+   "src": "妙脆角（rIaQsRk48jU）",
+   "page": "/ref/links/ 023",
+   "tier": "推论",
+   "text": "这条最该被抄出来的一层口播没说透：**AGENTS.md 是跨工具标准，不是 Codex 专属**。片内对照表自己已经列了六家各自的文件名，却没有把结论说出来——同一份 AGENTS.md 可以同时喂给 Codex、OpenCode、Cursor、Gemini CLI；而 CLAUDE.md、GEMINI.md、.cursor/rules 各是各的方言。对同时在用多个编码 agent 的人来说，正确的做法是：**把项目规矩写成 AGENTS.md 作为单一事实源，其余方言文件只做指向**（或在各自文件里只写差异）。这样换工具不用重写规矩，规矩也不会分叉。",
+   "basis": "对照表所列各工具规则文件名互不相同；agents.md 规格被多工具共同支持。",
+   "st": "ok"
+  },
+  {
+   "id": "R120",
+   "src": "妙脆角（rIaQsRk48jU）",
+   "page": "/ref/links/ 023",
+   "tier": "判断",
+   "text": "去向：留，且可径直拿去做。三个动作：①在 lingdu 仓库根写一份 AGENTS.md（技术栈＝纯静态站；构建＝python3 tools/build_ref.py；禁令＝不许动 docs 以外手写、不许 ASCII 双引号包中文、推送前必跑 build 比对 git status）；②把只读优先写进规矩——先 read-only／workspace-write 跑，看清 diff 再放开；③危险命令列禁令，与既有的「可追溯可回滚」要求一致。片中「先解读模式，几天再放开权限」与官方「任务前后建 git checkpoint」是同一条纪律。是否落地属判断档。",
+   "basis": "去向与落地属判断档，只能由本人定；与站内既有工序纪律自洽。",
+   "st": "pending"
   }
  ]
 }
