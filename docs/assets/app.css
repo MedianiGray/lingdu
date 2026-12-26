@@ -1729,6 +1729,9 @@
     .hero-r .hstat:nth-child(3){animation-delay:.26s}
     .hero-r .hstat:nth-child(4){animation-delay:.33s}
   }
+  /* 点了「静止」：首屏入场也不播，跟 canvas 那套同一个开关 */
+  .ld-still .hero .ver,.ld-still .hero h1,.ld-still .hero .hero-lead,
+  .ld-still .hero .hero-tags,.ld-still .hero .byline,.ld-still .hero-r .hstat{animation:none}
   /* 触屏按压反馈：手指按下就缩一点，抬起来弹回（≤160ms，只给反馈不拖节奏） */
   @media (pointer:coarse){
     .hero-tags a:active,.hstat:active,.case-entry:active,.pcell:active{transform:scale(.975)}

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
-<link rel="stylesheet" href="assets/app.css?v=0256c9a95847">
+<link rel="stylesheet" href="assets/app.css?v=1ee5ec9f610f">
 </head>
 <body data-view="plat">
 
@@ -1464,6 +1464,8 @@
 
   if (!window.LDMotion) return;
   var M = window.LDMotion;
+  /* 静止开关与 CSS 入场对齐：判成静止时把首屏入场也关掉，别只关 canvas 那半 */
+  if (M.isStill()) document.documentElement.classList.add('ld-still');
   var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
   /* 3D 视差：首页右栏四张统计卡随鼠标分层倾斜，闲着自动停帧 */
   var hr = document.querySelector('.hero-r');
