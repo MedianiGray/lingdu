@@ -192,8 +192,8 @@
    "src": "6C•8•Y9（y6VG0hJq_yk）",
    "page": "/ref/links/ 004",
    "tier": "推论",
-   "text": "仓库真，画面却真不了也假不了：arjun988/blender-skills 约 9.6k star，自述 94 个 Blender 技能、面向 Cursor / Claude Code / Kiro / Codex，说明这是 Coding Agent 生态里的技能包，被拿来当了豆包工作的演示素材；但“场景是 AI 建的”这点，画面只能证明有人打开了 Blender，不能证明建造过程。",
-   "basis": "GitHub 仓库检索结果＋17 帧里没有建模操作过程（无提示词、无视口操作、无对话窗口）。",
+   "text": "仓库真，画面却真不了也假不了：arjun988/blender-skills（MIT，2026-07 建库，约 9.6k star，94 个技能）面向 Cursor / Claude Code / Kiro / Codex，是 Coding Agent 生态里的技能包，被拿来当了豆包工作的演示素材。它还缺一环：技能包只写“怎么做”，真正动手要靠另一个项目 Blender MCP（约 3.3 万 star，MIT）。视频用一句口令把这两件事压成了一件。至于“场景是 AI 建的”，画面只能证明有人打开了 Blender，不能证明建造过程。",
+   "basis": "GitHub 仓库检索与三方介绍（94/95 个技能、MIT、依赖 Blender MCP）＋17 帧里没有建模操作过程（无提示词、无视口操作、无对话窗口）。",
    "st": "ok"
   },
   {
