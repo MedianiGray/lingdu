@@ -1,19 +1,19 @@
 {
- "at": "2026-12-27T04:23:35+08:00",
- "trigger": "local",
+ "at": "2026-12-26T20:38:11+00:00",
+ "trigger": "push",
  "scheduled": false,
- "run_id": "",
- "run_url": "",
- "sha": "",
+ "run_id": "52005353985",
+ "run_url": "https://github.com/MedianiGray/lingdu/actions/runs/52005353985",
+ "sha": "9a7a81f37e2a",
  "collected": {
-  "count": 72,
+  "count": 76,
   "fresh": 65,
   "sources_ok": 5,
   "sources_bad": 1
  },
  "db": {
   "state": "skipped",
-  "want": 72,
+  "want": 76,
   "written": 0,
   "detail": "no-credentials：没配 SUPABASE_URL / SUPABASE_SERVICE_KEY"
  }
