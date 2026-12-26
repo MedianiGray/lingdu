@@ -974,3 +974,10 @@ try:
     _bx.main()
 except Exception as _e:
     print("build_exam 跳过：", _e)
+
+# ---- 投稿说明页（2026-12-26）：把 inbox 投递契约发成一条稳定网址，给别的对话看 ----
+try:
+    import build_inbox_page as _ib
+    _ib.main()
+except Exception as _e:
+    print("build_inbox_page 跳过：", _e)
