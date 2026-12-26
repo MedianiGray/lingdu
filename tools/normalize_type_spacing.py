@@ -162,13 +162,14 @@ def do_css(apply, ledger, css_path=CSS):
     text = css_path.read_text(encoding="utf-8")
     text = TOKEN_BLOCK_RE.sub("\n", TOKEN_BLOCK_OLD_RE.sub("\n", text))
     new = normalize_css(text, ledger)
-    new = TOKEN_BLOCK + new
+    new = TOKEN_BLOCK.lstrip("\n") + new.lstrip("\n")   # 幂等：不留叠加的空行
     if not apply:
         return
-    bak = css_path.with_name(css_path.name + ".bak-before-normalize")
-    if not bak.exists():
-        bak.write_text(css_path.read_text(encoding="utf-8"), encoding="utf-8")
-        print(f"备份 -> {bak}")
+    if not NO_BAK:
+        bak = css_path.with_name(css_path.name + ".bak-before-normalize")
+        if not bak.exists():
+            bak.write_text(css_path.read_text(encoding="utf-8"), encoding="utf-8")
+            print(f"备份 -> {bak}")
     css_path.write_text(new, encoding="utf-8")
     print(f"已写入 {css_path}（{len(new)/1024:.1f} KB）")
 
@@ -206,9 +207,10 @@ def do_html(apply, ledger, only=None, base=DOCS):
                 new = new.replace("</head>", tok + "</head>", 1)
             else:
                 new = tok + new
-        bak = p.with_name(p.name + ".bak-before-normalize")
-        if not bak.exists():
-            bak.write_text(raw, encoding="utf-8")
+        if not NO_BAK:
+            bak = p.with_name(p.name + ".bak-before-normalize")
+            if not bak.exists():
+                bak.write_text(raw, encoding="utf-8")
         p.write_text(new, encoding="utf-8")
     print(f"\n内联样式受影响页面：{touched} 页" + ("（已写入）" if apply else "（干跑未写）"))
 
