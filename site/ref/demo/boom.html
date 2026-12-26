@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爆炸视图 · 动效 demo｜灵度参考库</title>
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>
+:root{--bg:#0E1412;--ink:#E4EDE8;--sub:#8FA69C;--line:#22302B;--g:#4FBF98;--g2:#2A6B57;
+  --part:#16302A;--part2:#1E4A3C;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--g);text-decoration:none}
+.hd{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:rgba(14,20,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd a.bk{border:1px solid #2C3D37;border-radius:999px;padding:5px 12px;font-size:13px;color:#B7CCC3}
+.hd .ttl{font-size:14px;font-weight:600;color:#D6E6DE}
+.hd .tag{margin-left:auto;font-size:11.5px;color:var(--g);border:1px solid #2A5445;border-radius:999px;padding:3px 9px}
+
+.stage{height:300vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+svg{width:min(430px,96vw);height:auto;display:block}
+.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12.5px;color:#6E877D;
+  letter-spacing:.4px;transition:opacity .3s}
+.bar{position:absolute;top:58px;left:50%;transform:translateX(-50%);width:min(360px,72vw);height:2px;
+  background:#1B2723;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2A6B57,#4FBF98)}
+
+.part{transition:none}
+.part text{font-family:var(--mono);font-size:10.5px;fill:#9CC3B5;opacity:0;letter-spacing:.2px}
+.part text.hi{fill:var(--g)}
+
+.txt{max-width:760px;margin:0 auto;padding:44px 20px 90px}
+h1{font-size:24px;line-height:1.4;margin:0 0 6px}
+.lead{color:var(--sub);font-size:13.5px;margin:0 0 22px}
+h2{font-size:15px;margin:26px 0 8px;color:#CFE3DA}
+p{font-size:13.5px;color:#B7C9C1;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{color:#7E9A8E;font-weight:600;font-size:12px;background:#131C19}
+td code{background:#16221E;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11.5px;color:#9CC3B5}
+.note{border-left:3px solid var(--g2);background:#121C18;padding:10px 14px;font-size:13px;color:#A9C0B6;border-radius:0 8px 8px 0;margin:14px 0}
+@media (prefers-reduced-motion: reduce){.stage{height:auto}.sticky{position:relative;height:auto;padding:70px 0 10px}.hint{display:none}}
+
+@media (max-width:520px){
+  .hd{gap:8px;padding:10px 12px}
+  .hd a.bk{flex:none;white-space:nowrap;font-size:12.5px;padding:5px 10px}
+  .hd .ttl{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .hd .tag{flex:none;font-size:11px;padding:3px 8px;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <a class="bk" href="../">← 参考库</a>
+  <span class="ttl">爆炸视图 · Exploded View</span>
+  <span class="tag">滚动驱动</span>
+</div>
+
+<section class="stage" id="stage">
+  <div class="sticky">
+    <div class="bar"><i id="prg"></i></div>
+    <svg viewBox="170 10 364 560" role="img" aria-label="网络设备爆炸视图：上下滚动时上盖、内部组件、端口面板依次拉开并标注，再滚回去合并">
+      <!-- 上盖 + 指示灯条 -->
+      <g class="part" data-dx="0" data-dy="-78">
+        <rect x="196" y="150" width="308" height="24" rx="7" fill="#1E4A3C" stroke="#2E6656"/>
+        <rect x="212" y="159" width="118" height="5" rx="2.5" fill="#4FBF98" opacity=".92"/>
+        <rect x="340" y="159" width="9" height="5" rx="2.5" fill="#7FD5B7" opacity=".5"/>
+        <rect x="357" y="159" width="9" height="5" rx="2.5" fill="#7FD5B7" opacity=".3"/>
+        <text x="350" y="194" text-anchor="middle">上盖 · 指示灯条</text>
+      </g>
+
+      <!-- 机箱主体 -->
+      <g class="part" data-dx="0" data-dy="0">
+        <rect x="196" y="182" width="308" height="126" rx="10" fill="#16302A" stroke="#2A4A3F"/>
+        <rect x="208" y="194" width="284" height="102" rx="6" fill="#101B18" stroke="#1E332C"/>
+        <text x="350" y="296" text-anchor="middle">机箱主体</text>
+      </g>
+
+      <!-- 内部组件：主板 / 电源 / 风扇 / 上行模块 -->
+      <g class="part" data-dx="0" data-dy="150">
+        <rect x="214" y="204" width="166" height="82" rx="5" fill="#1B3A31" stroke="#2E6656"/>
+        <g fill="#2A6B57" opacity=".9">
+          <rect x="222" y="212" width="38" height="22" rx="3"/>
+          <rect x="266" y="212" width="24" height="22" rx="3"/>
+          <rect x="296" y="212" width="52" height="14" rx="3"/>
+          <rect x="222" y="244" width="76" height="9" rx="3"/>
+          <rect x="222" y="260" width="120" height="7" rx="3"/>
+        </g>
+        <rect x="222" y="212" width="38" height="22" rx="3" fill="#244F42" stroke="#377A65"/>
+        <circle cx="330" cy="232" r="24" fill="#12211C" stroke="#2E6656"/>
+        <g stroke="#4FBF98" stroke-width="2" fill="none" opacity=".75">
+          <path d="M330 214 a18 18 0 0 1 15 27"/>
+          <path d="M330 250 a18 18 0 0 1 -15 -27"/>
+        </g>
+        <circle cx="330" cy="232" r="3.5" fill="#4FBF98"/>
+        <rect x="396" y="210" width="58" height="30" rx="4" fill="#244F42" stroke="#4FBF98" stroke-width="1.2"/>
+        <rect x="403" y="217" width="16" height="11" rx="2" fill="#0F1B17" stroke="#7FD5B7"/>
+        <rect x="425" y="217" width="16" height="11" rx="2" fill="#0F1B17" stroke="#7FD5B7"/>
+        <text x="350" y="322" text-anchor="middle">内部组件 · 主板 / 电源 / 风扇 / 上行</text>
+      </g>
+
+      <!-- 端口面板 -->
+      <g class="part" data-dx="0" data-dy="196">
+        <rect x="196" y="288" width="308" height="30" rx="5" fill="#1B3A31" stroke="#2E6656"/>
+        <g fill="#0D1714" stroke="#3E8C74" stroke-width="1">
+          <rect x="208" y="296" width="26" height="14" rx="2"/>
+          <rect x="240" y="296" width="26" height="14" rx="2"/>
+          <rect x="272" y="296" width="26" height="14" rx="2"/>
+          <rect x="304" y="296" width="26" height="14" rx="2"/>
+          <rect x="336" y="296" width="26" height="14" rx="2"/>
+          <rect x="368" y="296" width="26" height="14" rx="2"/>
+          <rect x="400" y="296" width="26" height="14" rx="2"/>
+          <rect x="432" y="296" width="26" height="14" rx="2"/>
+        </g>
+        <text x="350" y="338" text-anchor="middle">端口面板 · 8 口</text>
+      </g>
+    </svg>
+    <div class="hint" id="hint">↓ 向下滚动，看它拆开</div>
+  </div>
+</section>
+
+<main class="txt">
+  <h1>爆炸视图：把结构讲清楚，而不是把页面弄花</h1>
+  <p class="lead">这个 demo 用一台北向网络设备当例子：向下滚动时顶盖、主板、电源、风扇、上行模块、端口面板沿各自的轴散开并出现标注，继续滚动会合回原样。零依赖，纯 SVG + 滚动进度。</p>
+
+  <h2>为什么挑它</h2>
+  <p>结构类内容（设备组成、系统分层、页面模块）用一段文字永远讲不干净，用爆炸视图一眼就够。它不消耗 GPU，只是 <code>transform: translate()</code>，手机上一样稳。</p>
+
+  <h2>实现要点</h2>
+  <table>
+    <tr><th>项</th><th>做法</th></tr>
+    <tr><td>触发</td><td>外层 <code>.stage</code> 给 300vh 高度，内层 sticky 一屏；用 <code>(scrollY - top) / (height - vh)</code> 算 0→1 进度</td></tr>
+    <tr><td>拆 / 合</td><td>进度做三角波：<code>p&lt;0.5</code> 时 <code>e=p/0.5</code>，之后 <code>e=(1-p)/0.5</code>，中间是全开状态</td></tr>
+    <tr><td>零件位移</td><td>每个 <code>&lt;g data-dx data-dy&gt;</code> 写自己的拆解向量，JS 只写一个 <code>transform:translate()</code></td></tr>
+    <tr><td>标注</td><td>文字放在零件组里，跟零件一起走；透明度跟拆开量绑定，不用画引导线也不会错位</td></tr>
+    <tr><td>降级</td><td><code>prefers-reduced-motion</code> 时取消 sticky，直接把整机静态图放平，不给任何位移</td></tr>
+  </table>
+
+  <div class="note">这个特效只适合「介绍页 / 结构说明页」。题库、背诵、听题这些工具页一律不加：滚一下页面零件就散，会把注意力从题上拽走。</div>
+
+  <p><a href="../">← 回参考库</a> · <a href="./accordion.html">图片手风琴 →</a></p>
+</main>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var prg = document.getElementById('prg');
+  var hint = document.getElementById('hint');
+  var parts = [].slice.call(document.querySelectorAll('.part'));
+  parts.forEach(function(g){
+    var t = g.querySelector('text');
+    g._tx = t || null;
+    g._dx = parseFloat(g.getAttribute('data-dx')) || 0;
+    g._dy = parseFloat(g.getAttribute('data-dy')) || 0;
+  });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false;
+
+  function smooth(x){ return x*x*(3-2*x); }
+
+  function paint(){
+    ticking = false;
+    if (reduce) return;
+    var r = stage.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var total = stage.offsetHeight - vh;
+    var passed = -r.top;
+    var p = total > 0 ? Math.min(1, Math.max(0, passed / total)) : 0;
+    var e = p < 0.5 ? p / 0.5 : (1 - p) / 0.5;
+    e = smooth(Math.min(1, Math.max(0, e)));
+    parts.forEach(function(g){
+      var x = (g._dx * e).toFixed(1), y = (g._dy * e).toFixed(1);
+      g.setAttribute('transform', 'translate(' + x + ',' + y + ')');
+      if (g._tx) g._tx.style.opacity = (e * 0.98).toFixed(2);
+    });
+    prg.style.width = (p * 100).toFixed(1) + '%';
+    hint.style.opacity = p > 0.06 ? 0 : 1;
+  }
+
+  function onScroll(){
+    if (!ticking){ ticking = true; requestAnimationFrame(paint); }
+  }
+
+  if (reduce){
+    // 静态：全部摊开并显示标注，作为一张结构图
+    parts.forEach(function(g){
+      g.setAttribute('transform', 'translate(' + g._dx + ',' + g._dy + ')');
+      if (g._tx) g._tx.style.opacity = 1;
+    });
+    prg.style.width = '100%';
+  } else {
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    paint();
+  }
+})();
+</script>
+</body>
+</html>

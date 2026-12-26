@@ -981,3 +981,10 @@ try:
     _ib.main()
 except Exception as _e:
     print("build_inbox_page 跳过：", _e)
+
+# ---- 参考库子站（2026-12-26）：site/ref/ → docs/ref/，页面里的题量占位符换成真实值 ----
+try:
+    import build_ref as _rf
+    _rf.main()
+except Exception as _e:
+    print("build_ref 跳过：", _e)

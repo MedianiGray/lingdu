@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参考库 · 动效与创意｜灵度工坊</title>
+<meta name="description" content="灵度参考库：收集网页动效、交互方案与创意参考，逐条评估成本、能不能放进灵度，能给 demo 的直接给可玩页面。">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>
+:root{--bg:#F7F7F4;--card:#FFF;--ink:#15191C;--sub:#5B6166;--mute:#8B9096;--line:#E3E4E0;
+  --brand:#0E5A46;--soft:#EDF6F2;--amber:#6D5410;--amberbg:#FDF7E8;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--brand);text-decoration:none}
+.hd{position:sticky;top:0;z-index:20;background:rgba(247,247,244,.94);backdrop-filter:saturate(1.6) blur(10px);
+  border-bottom:1px solid var(--line)}
+.hd .in{max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
+.hd a.bk{border:1px solid #CFDCD5;background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--brand)}
+.hd .ttl{font-size:14.5px;font-weight:600;color:#294A3E}
+.hd .n{margin-left:auto;font-size:12px;color:var(--mute)}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 90px}
+
+h1{font-size:29px;line-height:1.32;margin:8px 0 8px;letter-spacing:-.6px}
+.lead{color:var(--sub);font-size:14px;max-width:62ch;margin:0 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
+.tags span{font-size:12px;color:#2C5347;background:var(--soft);border:1px solid #CFE3D8;border-radius:999px;padding:4px 11px}
+
+h2{font-size:18px;margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:9px}
+h2 small{font-size:11.5px;color:var(--mute);font-weight:400}
+
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}
+.demo{display:block;background:#0F1A16;border-radius:14px;padding:16px 15px 14px;color:#E4EDE8;
+  border:1px solid #1E332C;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.demo:hover{transform:translateY(-2px);border-color:#3E8C74}
+.demo .k{font-family:var(--mono);font-size:10.5px;color:#4FBF98;letter-spacing:.8px}
+.demo b{display:block;font-size:16px;margin:6px 0 4px;color:#EDF6F2}
+.demo small{display:block;font-size:11.5px;color:#8FA69C;line-height:1.6}
+.demo .go{position:absolute;right:12px;bottom:10px;font-size:11px;color:#0E1412;background:#4FBF98;
+  border-radius:999px;padding:2px 8px}
+.demo.dis{background:#111815;border-style:dashed}
+.demo.dis .go{background:#2A3B35;color:#7E9A8E}
+
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden;
+  border:1px solid var(--line)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#FBFBF9;font-size:11.5px;color:var(--sub);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.c{white-space:nowrap;font-family:var(--mono);font-size:11.5px}
+.lv{display:inline-block;font-size:11px;border-radius:5px;padding:1px 6px;font-family:var(--mono)}
+.lv.l{background:#EAF4EE;color:#22684F}
+.lv.m{background:#FDF5E4;color:#7A5C12}
+.lv.h{background:#FBEEED;color:#8A312C}
+.yes{color:#22684F;font-weight:600}
+.no{color:#8A312C}
+.maybe{color:#7A5C12}
+td a{white-space:nowrap}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box h3{margin:0 0 6px;font-size:14.5px}
+.box p{margin:6px 0;font-size:13px;color:var(--sub)}
+.box ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--sub)}
+.box li{margin:4px 0}
+.tool{border-left:3px solid #8A312C}
+.show{border-left:3px solid var(--brand)}
+
+.note{border-left:3px solid #A98A2C;background:var(--amberbg);padding:11px 14px;font-size:13px;color:var(--amber);border-radius:0 8px 8px 0;margin:14px 0}
+.ft{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+@media (max-width:640px){
+  h1{font-size:24px}
+  .two{grid-template-columns:1fr}
+  table{font-size:12.5px}
+  th,td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+
+<header class="hd"><div class="in">
+  <a class="bk" href="../">← 主站</a>
+  <span class="ttl">参考库 · 动效与创意</span>
+  <span class="n">2026-12-26 起</span>
+</div></header>
+
+<main class="wrap">
+
+<h1>参考库：刷到的东西，先评估能不能用，再谈好不好看</h1>
+<p class="lead">这里收网页动效、交互方案、创意参考。每条都写清三件事：<b>原理</b>、<b>成本</b>、<b>能不能放进灵度</b>。能给 demo 的直接给可玩页面，自己点开试，别只看文字描述。</p>
+<div class="tags"><span>滚动驱动</span><span>鼠标交互</span><span>图片展示</span><span>3D</span><span>字符动画</span><span>按钮动效</span></div>
+
+<h2>先看这四条 <small>能点开玩的，比写得再细都有用</small></h2>
+<div class="four">
+  <a class="demo" href="./demo/boom.html">
+    <span class="k">01 · SCROLL</span><b>爆炸视图</b>
+    <small>滚动时设备零件拆开带标注，再滚回去合并</small><span class="go">试 →</span>
+  </a>
+  <a class="demo" href="./demo/accordion.html">
+    <span class="k">07 · HOVER</span><b>图片手风琴</b>
+    <small>悬停那张展开、其余让位，图集不挤成网格</small><span class="go">试 →</span>
+  </a>
+  <a class="demo" href="./demo/parallax.html">
+    <span class="k">09 · 3D</span><b>3D 视差</b>
+    <small>鼠标带动倾斜，分层出厚度，可调强度试手感</small><span class="go">试 →</span>
+  </a>
+  <a class="demo" href="./demo/compare.html">
+    <span class="k">02 · DRAG</span><b>前后对比</b>
+    <small>拖分割线切换线框稿与成品，改版差异一眼看见</small><span class="go">试 →</span>
+  </a>
+</div>
+
+<h2>本期清单 · 网站设计师必懂的 10 种特效（第 1 期）<small>作者 Leo边减边设计 · 演示参考 Charles Unemployed</small></h2>
+<table>
+<tr><th>#</th><th>特效</th><th>成本</th><th>灵度怎么用</th><th>demo</th></tr>
+<tr><td class="c">01</td><td><b>爆炸视图</b><br><span style="color:var(--mute);font-size:12px">滚动拆件 + 标注 + 合并</span></td><td class="c"><span class="lv m">中</span></td><td class="maybe">可用：结构说明页、项目介绍、架构图。<b>刷题页不用</b></td><td><a href="./demo/boom.html">可玩</a></td></tr>
+<tr><td class="c">02</td><td><b>前后对比首屏</b><br><span style="color:var(--mute);font-size:12px">拖分割线切换两版</span></td><td class="c"><span class="lv l">低</span></td><td class="yes">可用：改版记录、方案对比</td><td><a href="./demo/compare.html">可玩</a></td></tr>
+<tr><td class="c">03</td><td><b>液态扭曲</b><br><span style="color:var(--mute);font-size:12px">滚动水波扭曲过渡</span></td><td class="c"><span class="lv h">高</span></td><td class="no">不做：吃 GPU、字会糊</td><td>—</td></tr>
+<tr><td class="c">04</td><td><b>毒液按钮</b><br><span style="color:var(--mute);font-size:12px">触手跟随鼠标、联动元素</span></td><td class="c"><span class="lv h">中高</span></td><td class="no">不做：干扰点击，工具页大忌</td><td>—</td></tr>
+<tr><td class="c">05</td><td><b>螺旋画廊</b><br><span style="color:var(--mute);font-size:12px">作品绕标题缓慢旋转</span></td><td class="c"><span class="lv h">中高</span></td><td class="maybe">可选：成果展示页</td><td>—</td></tr>
+<tr><td class="c">06</td><td><b>粒子人像</b><br><span style="color:var(--mute);font-size:12px">照片转 3D 粒子</span></td><td class="c"><span class="lv h">高</span></td><td class="no">不做：要 WebGL + 真人照片</td><td>—</td></tr>
+<tr><td class="c">07</td><td><b>图片手风琴</b><br><span style="color:var(--mute);font-size:12px">悬停展开、其余收缩</span></td><td class="c"><span class="lv l">低</span></td><td class="yes">可用：图集、资料缩略图、章节封面</td><td><a href="./demo/accordion.html">可玩</a></td></tr>
+<tr><td class="c">08</td><td><b>ASCII 动画</b><br><span style="color:var(--mute);font-size:12px">每帧用字符重绘</span></td><td class="c"><span class="lv m">中</span></td><td class="maybe">可选：技术随笔页点缀</td><td>—</td></tr>
+<tr><td class="c">09</td><td><b>3D 视差</b><br><span style="color:var(--mute);font-size:12px">深度分层、跟随鼠标转</span></td><td class="c"><span class="lv m">中</span></td><td class="yes">可用：首屏封面卡，倾斜 ≤ 8°</td><td><a href="./demo/parallax.html">可玩</a></td></tr>
+<tr><td class="c">10</td><td><b>抖动爆炸</b><br><span style="color:var(--mute);font-size:12px">图片打散成点、滚动扩散</span></td><td class="c"><span class="lv h">中高</span></td><td class="no">不做：装饰向，学习流程里没位置</td><td>—</td></tr>
+</table>
+
+<div class="note"><b>没做 demo 的六条不是懒。</b>液态扭曲要 canvas shader、粒子人像要 WebGL + 真人照片、毒液按钮要逐点物理，这三条一旦上站，手机发热、电池掉、读题卡顿，收益却是「好看一下」。灵度的主职是刷题和背诵，这个账不划算。剩下三条（螺旋画廊、ASCII、抖动爆炸）属于展示向，等真有成果页时再单独做，不在工具页出现。</div>
+
+<h2>双轨：哪些页面能动，哪些一条都不加</h2>
+<div class="two">
+  <div class="box tool">
+    <h3>工具页 · 零动效</h3>
+    <p>题库 <code>/b/</code>、一题一址 <code>/q/</code>、知识卷 <code>/p/</code>、背诵台、整卷模拟 <code>/exam/</code></p>
+    <ul>
+      <li>只留 hover 变色、轻微过渡</li>
+      <li>禁止粒子、扭曲、跟随、滚动拆件</li>
+      <li>理由：读题被打断、听题被拖慢、手机发烫</li>
+    </ul>
+  </div>
+  <div class="box show">
+    <h3>展示页 · 放开试</h3>
+    <p>站点介绍、参考库本身、工作室成果、改版记录</p>
+    <ul>
+      <li>爆炸视图、手风琴、前后对比随便用</li>
+      <li>3D 视差只上首屏，倾斜 ≤ 8°</li>
+      <li>一律带 <code>prefers-reduced-motion</code> 降级</li>
+    </ul>
+  </div>
+</div>
+
+<h2>工程纪律 <small>定了就照做，不靠自觉</small></h2>
+<div class="box">
+  <ul>
+    <li><b>零依赖</b>：不引 three.js / GSAP / 任何 CDN，全部原生 CSS + 少量 JS。站是静态页，多一个外部请求就多一个坏掉的理由。</li>
+    <li><b>按页加载</b>：动效脚本只写在需要它的页面里，不做全局注入，不拖累主站首屏。</li>
+    <li><b>降级优先</b>：<code>prefers-reduced-motion: reduce</code> 时全部关掉动效，只留静态结构图。</li>
+    <li><b>先 demo 后上线</b>：所有效果先在这个库里做成独立页跑通、量过体积与帧率，再考虑搬进正式页。</li>
+  </ul>
+</div>
+
+<h2>后续怎么收 <small>你发链接，我按这五栏记</small></h2>
+<div class="box">
+  <ul>
+    <li><b>基础信息</b>：标题、作者、来源链接、收录日期</li>
+    <li><b>效果描述</b>：一句话说清「滚起来会怎样」</li>
+    <li><b>成本</b>：低 / 中 / 高，标清楚是否要 canvas、WebGL、外部库</li>
+    <li><b>适配判断</b>：能进哪一类页面，或明确写「不进」</li>
+    <li><b>备注</b>：坑点（移动端兼容、性能、无障碍）</li>
+  </ul>
+</div>
+
+<h2>还空着的一块</h2>
+<div class="box">
+  <p><b>抖音链接归档（112 条）还没落进来。</b>那批链接分散在十个会话里，需要按「建站 / AI / 效率 / 剪辑素材 / 思想」分类后再录，格式和上面五栏一致。等那份清单导出来，这一栏就补上——不先编一批假条目占位。</p>
+  <p style="color:var(--mute);font-size:12.5px">分类与入库规则见 <a href="../inbox/">投递说明</a> 同一套思路：先出结构化数据，再上页面。</p>
+</div>
+
+<div class="ft">
+  <p>灵度工坊 · 参考库 · 页面全部静态、零外链、可离线打开。动效 demo 源码在 <code>site/ref/demo/</code>，改一行重新构建即可。</p>
+  <p><a href="../">回主站</a> · <a href="../b/">题库</a> · <a href="../exam/">整卷模拟考</a> · <a href="../inbox/">投递说明</a></p>
+</div>
+
+</main>
+</body>
+</html>

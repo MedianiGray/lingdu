@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 种网站特效 · 逐条评估｜灵度参考库</title>
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>
+:root{--bg:#F7F7F4;--card:#FFF;--ink:#15191C;--sub:#5B6166;--mute:#8B9096;--line:#E3E4E0;
+  --brand:#0E5A46;--soft:#EDF6F2;--amber:#6D5410;--amberbg:#FDF7E8;--warn:#8A312C;--warnbg:#FBF0EF;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--brand);text-decoration:none}
+.hd{position:sticky;top:0;z-index:20;background:rgba(247,247,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .in{max-width:820px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:10px}
+.hd a.bk{border:1px solid #CFDCD5;background:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
+.hd .ttl{font-size:14.5px;font-weight:600;color:#294A3E}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:26px;line-height:1.34;margin:6px 0 8px;letter-spacing:-.4px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--mute);margin-bottom:18px}
+.meta span{background:#EFEEE7;border-radius:999px;padding:3px 10px}
+.lead{color:var(--sub);font-size:14px;margin:0 0 8px}
+
+h2{font-size:17px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h2 small{font-size:11.5px;color:var(--mute);font-weight:400;margin-left:6px}
+h3{font-size:15.5px;margin:0 0 4px}
+.idx{font-family:var(--mono);font-size:11px;color:var(--brand);background:var(--soft);border:1px solid #CFE3D8;
+  border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:2px}
+
+.item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin:11px 0}
+.item .row{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:13.2px;margin:6px 0;align-items:baseline}
+.item .row b{font-size:11.5px;color:var(--mute);font-weight:600}
+.item .row p{margin:0;color:var(--sub)}
+.tag{display:inline-block;font-size:11px;border-radius:5px;padding:1px 7px;font-family:var(--mono)}
+.tag.l{background:#EAF4EE;color:#22684F}
+.tag.m{background:#FDF5E4;color:#7A5C12}
+.tag.h{background:#FBEEED;color:#8A312C}
+.tag.ok{background:#EAF4EE;color:#22684F;font-weight:600}
+.tag.no{background:#FBEEED;color:#8A312C;font-weight:600}
+.tag.mid{background:#FDF5E4;color:#7A5C12;font-weight:600}
+.demo-link{display:inline-block;margin-top:8px;background:#0E5A46;color:#fff;border-radius:999px;
+  padding:4px 13px;font-size:12px}
+.note{border-left:3px solid #A98A2C;background:var(--amberbg);padding:10px 14px;font-size:13px;color:var(--amber);border-radius:0 8px 8px 0;margin:16px 0}
+.warn{border-left:3px solid var(--warn);background:var(--warnbg);padding:10px 14px;font-size:13px;color:var(--warn);border-radius:0 8px 8px 0;margin:16px 0}
+.ft{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+code{background:#F1F3F1;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:12px}
+@media (max-width:600px){.item .row{grid-template-columns:1fr;gap:2px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+
+<header class="hd"><div class="in">
+  <a class="bk" href="../">← 参考库</a>
+  <span class="ttl">10 种网站特效 · 逐条评估</span>
+</div></header>
+
+<main class="wrap">
+
+<h1>网站设计师必懂的 10 种特效（第 1 期）：逐条过一遍</h1>
+<div class="meta"><span>作者 Leo边减边设计</span><span>演示参考 Charles Unemployed</span><span>收录 2026-12-26</span><span>4 条已做可玩 demo</span></div>
+<p class="lead">这份清单不是「照着做一遍」，而是逐条判断「值不值得放进灵度」。判断依据三条：读题时会不会打断人、手机上会不会掉帧发烫、做出来的东西有没有人真的用。</p>
+
+<h2>能点开玩的四条 <small>先看效果再读评估</small></h2>
+
+<div class="item">
+  <h3><span class="idx">01</span>爆炸视图 <span class="tag m">成本 中</span> <span class="tag mid">可用 · 结构页</span></h3>
+  <div class="row"><b>原文</b><p>向下滚动时，产品组件被拆分成带标注的零件，之后再合并回去，适合展示产品结构。</p></div>
+  <div class="row"><b>原理</b><p>外层给长滚动区（200–300vh）+ 内层 sticky；用滚动进度算 0→1，再做三角波得到「拆开→合回」；每个零件一个位移向量，标注跟在零件组里一起走。</p></div>
+  <div class="row"><b>适配</b><p>结构说明、项目介绍、架构图很合适。<b>刷题页绝对不用</b>：滚一下零件就散，注意力从题上被拽走。</p></div>
+  <a class="demo-link" href="../demo/boom.html">打开 demo →</a>
+</div>
+
+<div class="item">
+  <h3><span class="idx">02</span>前后对比首屏 <span class="tag l">成本 低</span> <span class="tag ok">可用 · 改版记录</span></h3>
+  <div class="row"><b>原文</b><p>拖动分割线，就能在设计稿和成品首屏之间切换，直观展示改版前后的差异。</p></div>
+  <div class="row"><b>原理</b><p>两层同尺寸内容叠放，各用 <code>clip-path:inset()</code> 裁一半；一个铺满的透明 <code>input[type=range]</code> 当交互层写 CSS 变量。</p></div>
+  <div class="row"><b>适配</b><p>改版记录、方案 A/B 对比、调色前后。成本最低、收益最直接的一条，值得做成可分享的独立页。</p></div>
+  <a class="demo-link" href="../demo/compare.html">打开 demo →</a>
+</div>
+
+<div class="item">
+  <h3><span class="idx">07</span>图片手风琴 <span class="tag l">成本 低</span> <span class="tag ok">可用 · 图集与封面</span></h3>
+  <div class="row"><b>原文</b><p>鼠标悬停在某张图片上时，该图片会展开，其他图片会收缩让位，适合展示多组图片。</p></div>
+  <div class="row"><b>原理</b><p><code>display:flex</code> + 每张 <code>flex-grow</code> 变化，弹性曲线过渡；文字默认隐藏，激活才淡入；手机切成纵向按高度过渡。</p></div>
+  <div class="row"><b>适配</b><p>图集、资料缩略图、成果展示都合适，不吃性能。唯一注意：别放在需要精确点击的列表里，手一抖就展开。</p></div>
+  <a class="demo-link" href="../demo/accordion.html">打开 demo →</a>
+</div>
+
+<div class="item">
+  <h3><span class="idx">09</span>3D 视差 <span class="tag m">成本 中</span> <span class="tag ok">可用 · 首屏封面</span></h3>
+  <div class="row"><b>原文</b><p>利用深度图将平面内容转化为 3D 效果，画面会跟随鼠标转动，增强空间感。</p></div>
+  <div class="row"><b>原理</b><p>舞台给 <code>perspective</code>，卡片 <code>preserve-3d</code>；鼠标归一化后映射成 <code>rotateX/rotateY</code>；内部每层给不同 <code>translateZ</code>，位移差就形成视差。原文的「深度图」要先用模型估深度再分片，这里用「结构自带分层」替代，省掉生成深度图那一步。</p></div>
+  <div class="row"><b>适配</b><p>只上首屏封面卡，倾斜 ≤ 8°，正文区不动。demo 里给了强度滑块，自己试到「开始难受」的那个度数，就知道边界在哪。</p></div>
+  <a class="demo-link" href="../demo/parallax.html">打开 demo →</a>
+</div>
+
+<h2>评估后不做的六条 <small>不是做不到，是不划算</small></h2>
+
+<div class="item">
+  <h3><span class="idx">03</span>液态扭曲 <span class="tag h">成本 高</span> <span class="tag no">不做</span></h3>
+  <div class="row"><b>原文</b><p>页面向下滚动时，画面会像水波一样扭曲晃动，自然过渡到下一屏内容。</p></div>
+  <div class="row"><b>不做的理由</b><p>要 canvas/WebGL 做位移贴图，滚动时持续重绘整屏。手机上帧率掉到 30 以下、发热明显，文字在扭曲时还会糊。宣传落地页勉强可以，学习站完全不划算。</p></div>
+</div>
+
+<div class="item">
+  <h3><span class="idx">04</span>毒液按钮 <span class="tag h">成本 中高</span> <span class="tag no">不做</span></h3>
+  <div class="row"><b>原文</b><p>鼠标靠近按钮时，会有类似触手的效果跟随鼠标移动，页面其他元素也会联动变化。</p></div>
+  <div class="row"><b>不做的理由</b><p>按钮是要被准确点到的东西，旁边有东西跟着鼠标动，点击精度和心情都会变差。而且触屏上根本没有「靠近」这个状态，等于只在电脑上能看到。</p></div>
+</div>
+
+<div class="item">
+  <h3><span class="idx">05</span>螺旋画廊 <span class="tag h">成本 中高</span> <span class="tag mid">暂缓</span></h3>
+  <div class="row"><b>原文</b><p>作品不采用传统的格子排列，而是围绕标题缓慢旋转，呈现出动态的视觉效果。</p></div>
+  <div class="row"><b>暂缓的理由</b><p>要真实 3D 排布（CSS 3D 或 Three），内容少时好看、内容多时变成转盘卡顿。等真有工作室成果页、作品数在 8–20 张之间时再做，现在做出来是空的。</p></div>
+</div>
+
+<div class="item">
+  <h3><span class="idx">06</span>粒子人像 <span class="tag h">成本 高</span> <span class="tag no">不做</span></h3>
+  <div class="row"><b>原文</b><p>人像照片会转化为 3D 动态粒子效果，可随交互产生变化。</p></div>
+  <div class="row"><b>不做的理由</b><p>要 WebGL + 一张真人照片 + 灰度采样。整站定位是静态、无追踪、可离线打开，塞一张真人封面和这三条都冲突；性能也是整站最贵的一个。</p></div>
+</div>
+
+<div class="item">
+  <h3><span class="idx">08</span>ASCII 动画 <span class="tag m">成本 中</span> <span class="tag mid">可选 · 随笔页</span></h3>
+  <div class="row"><b>原文</b><p>每一帧画面都用字符重绘，呈现出复古的字符动画效果。</p></div>
+  <div class="row"><b>评估</b><p>技术上就是把一帧画面降采样成字符网格，用 <code>&lt;pre&gt;</code> 循环刷。放在技术随笔页当装饰可以，做进刷题流程没有意义：字符密度会影响阅读节奏。要做得像样，字体必须是等宽，行列数还要跟着屏宽算。</p></div>
+</div>
+
+<div class="item">
+  <h3><span class="idx">10</span>抖动爆炸 <span class="tag h">成本 中高</span> <span class="tag no">不做</span></h3>
+  <div class="row"><b>原文</b><p>图片以微小的点呈现，滚动时会像爆炸一样扩散成光效，视觉冲击力强。</p></div>
+  <div class="row"><b>不做的理由</b><p>本质是几千个点做位置动画，要么 canvas 逐帧画、要么几千个 DOM 节点。视觉冲击确实强，但它是「封面 + 收尾」用的烟花，学习流程里没有它的位置。</p></div>
+</div>
+
+<div class="note"><b>一句话总结这份清单：</b>10 条里真正适合工具站的只有 4 条（爆炸视图、前后对比、图片手风琴、3D 视差），而且都只用在展示页。剩下 6 条的共同问题是「用整屏的性能换一次视觉冲击」，跟「读得清、点得准、开得快」是反着的。</div>
+
+<div class="ft">
+  <p>评估标准：可读性 &gt; 加载速度 &gt; 稳定可用 &gt; 视觉装饰。所有 demo 零依赖、可离线、带 <code>prefers-reduced-motion</code> 降级。</p>
+  <p><a href="../">回参考库</a> · <a href="../../">回主站</a></p>
+</div>
+
+</main>
+</body>
+</html>
