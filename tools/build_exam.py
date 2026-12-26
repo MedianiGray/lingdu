@@ -23,7 +23,7 @@ SPECS = [
     {
         "id": "wl3-a",
         "title": "三级网络技术 · 模拟卷 A（组卷 · 非真题）",
-        "sub": "按 2025 版大纲 40 / 40 / 20 组卷：单选题、填空题、综合应用题三节分数对齐满分 100。",
+        "sub": "按 2025 版大纲 40 / 40 / 20 组卷：单选题、填空题、综合应用题三节分数对齐满分 100；综合应用取规划型大题（给地址块与主机数定掩码）。",
         "code": "NCRE-3-NT",
         "kind": "mock",
         "minutes": 120,
@@ -40,11 +40,12 @@ SPECS = [
 
 RET = "../../"
 
-def _cmd_spec(sid, letter, sk, note, bigskip=3):
+def _cmd_spec(sid, letter, sk, note, bigskip=3, bigtxt=""):
     return {
         "id": sid,
         "title": "三级网络技术 · 模拟卷 %s（配置与排错 · 非真题）" % letter,
-        "sub": "结构同真题，题全部取自「配置与排错」专库第 %d–%d 题：交换机/路由器命令判断 + 抓包与排障判读。" % (sk + 1, sk + 40),
+        "sub": "结构同真题，题全部取自「配置与排错」专库第 %d–%d 题：交换机/路由器命令判断 + 抓包与排障判读%s。"
+               % (sk + 1, sk + 40, ("；综合应用取 " + bigtxt) if bigtxt else ""),
         "code": "NCRE-3-NT",
         "kind": "mock",
         "minutes": 120,
@@ -62,11 +63,11 @@ def _cmd_spec(sid, letter, sk, note, bigskip=3):
 SPECS_D = _cmd_spec("wl3-d", "D", 40,
                     "卷 D 取配置与排错库第 41–80 题，与卷 A/B/C 不重题；综合应用取 OSPF 单区域配置题；"
                     "命令按 H3C / VRP 通用语法，回显以考点考试环境为准，抓包按 Wireshark 显示过滤。",
-                    bigskip=17)
+                    bigskip=17, bigtxt="OSPF 单区域配置题")
 SPECS_E = _cmd_spec("wl3-e", "E", 80,
                     "卷 E 取配置与排错库第 81–120 题，与前四卷不重题；综合应用取 NAT Server 对外发布题；"
                     "题目偏路由协议、生成树收敛、DHCP/ARP 防护、IPv6 与性能指标。",
-                    bigskip=19)
+                    bigskip=19, bigtxt="NAT Server 对外发布题")
 
 
 # 卷 C：换成「配置与排错」池，和卷 A/B 不重题，专练 H/I 两章。
