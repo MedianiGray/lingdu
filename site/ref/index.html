@@ -116,7 +116,7 @@ footer a{color:var(--brand)}
 <div class="hd">
   <a class="bk" href="../">← 主站</a>
   <span class="ttl">参考库 · 信息处理中心</span>
-  <span class="tag">收 → 处理 → 出</span>
+  <span class="tag" id="stillHost">收 → 处理 → 出</span>
 </div>
 
 <main class="wrap">
@@ -125,7 +125,7 @@ footer a{color:var(--brand)}
     <h1>信息处理中心：外面刷到的，进来先过三道手</h1>
     <p class="lead">抖音、公众号、群里转来的东西，一股脑堆在收藏夹里等于没有。这里只干一件事：把外面的信息<b class="k">收进来、判断能不能用、落到站内某一页</b>——每条都写清原理、成本、放在哪，能做成可玩页面的直接给链接。</p>
     <div class="banner">
-      <canvas id="wv"></canvas>
+      <canvas id="wv" role="img" aria-label="液态扭曲横幅：装饰性画面，正文内容不依赖它"></canvas>
       <div class="cap"><b>液态扭曲</b> · 本页横幅就是它：逐行正弦位移重绘，不进工具页，只当进站过渡</div>
     </div>
   </section>
@@ -253,13 +253,13 @@ footer a{color:var(--brand)}
 
   <h2 class="sec">本站的标识<small>粒子聚成字，同一套算法换成照片就是视频里的粒子人像</small></h2>
   <div class="pt">
-    <canvas id="pt"></canvas>
+    <canvas id="pt" role="img" aria-label="粒子聚成「灵」字的标识画面"></canvas>
     <div class="cap"><b>粒子形变</b> · 采样字形像素 → 每个点一个目标位 → 缓动聚合；手指划过会推开</div>
   </div>
 
   <h2 class="sec">收尾：滚到底，让它散一次<small>滚动驱动，可逆；不做首屏，首屏要立刻能读</small></h2>
   <div class="stage4" id="s4">
-    <div class="sticky4"><canvas id="sh"></canvas></div>
+    <div class="sticky4"><canvas id="sh" role="img" aria-label="滚动到底时点阵散开的光效，装饰性"></canvas></div>
   </div>
 
   <div class="note">还空着的一块：抖音链接归档 <b>112 条</b>（2026-07-02—2026-12-25，分布在 10 个会话）数据源还没落到本地，页面先占位，<b>不编假条目</b>。拿到清单当天就能填满。</div>
@@ -288,6 +288,8 @@ footer a{color:var(--brand)}
   var bn = document.querySelector('.banner');
   if (bn) M.grain(bn, { alpha: .05 });
   M.reveal(document.querySelectorAll('.fam'), { stagger: 55, y: 18 });
+  var sh = document.getElementById('stillHost');
+  if (sh) { sh.textContent = ''; M.switchUI(sh); }
 })();
 </script>
 </body>

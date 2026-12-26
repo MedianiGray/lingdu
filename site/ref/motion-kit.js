@@ -16,9 +16,46 @@
 (function () {
   'use strict';
   var K = {};
-  function reduce() {
-    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
+
+  /* 静止判定（2026 口径）：以下任一成立就整页不动——
+   * 1) URL 带 ?still=1；2) 访客点过「静止」并存了记忆；3) 系统开了减少动画；
+   * 4) 设备明显吃紧（≤2 核或 ≤1GB 内存）。动效是附加层，缺了信息照样读全。 */
+  var STILL = (function () {
+    try {
+      if (/[?&]still=1/.test(location.search)) return true;
+      var v = localStorage.getItem('ld-still');
+      if (v === '1') return true;
+      if (v === '0') return false;
+    } catch (e) {}
+    try {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    } catch (e) {}
+    var hc = navigator.hardwareConcurrency || 8, dm = navigator.deviceMemory || 8;
+    if (hc <= 2 || dm <= 1) return true;   /* 真正吃紧才自动降级：4 核机、多数中端手机仍可动 */
+    return false;
+  })();
+
+  function reduce() { return STILL; }
+  K.isStill = function () { return STILL; };
+  K.setStill = function (on) {
+    try { localStorage.setItem('ld-still', on ? '1' : '0'); } catch (e) {}
+    var u = location.pathname + location.hash;
+    location.replace(on ? (u + (u.indexOf('?') < 0 ? '?' : '&') + 'still=1') : u);
+  };
+  /* 标准开关：放在页头，一个按钮，写着当前状态 */
+  K.switchUI = function (host) {
+    if (!host) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    var short = window.innerWidth < 560;
+    b.textContent = STILL ? (short ? '静止' : '静止 · 点开始动') : (short ? '动态' : '动态 · 点静止');
+    b.title = STILL ? '当前为静态版：点一下开启动效' : '当前为动态版：点一下改成静态';
+    b.setAttribute('aria-pressed', STILL ? 'true' : 'false');
+    b.style.cssText = 'font:600 11.5px/1 -apple-system,"PingFang SC",sans-serif;color:#0E5A46;' +
+      'border:1px solid #BFD8CD;background:#fff;border-radius:999px;padding:5px 10px;cursor:pointer';
+    b.onclick = function () { K.setStill(!STILL); };
+    host.appendChild(b);
+  };
   function dpr() { return Math.min(window.devicePixelRatio || 1, 2); }
 
   function fit(cv) {
@@ -104,6 +141,7 @@
 
   /* ---------- 04 毒液按钮：鼠标靠近时触手跟随 ---------- */
   K.venom = function (btn, opt) {
+    if (reduce()) return;   /* 静止：一个触手都不伸 */
     opt = opt || {};
     var reach = opt.reach || 150, color = opt.color || '#4FBF98';
     var box = btn.parentNode, svg, path, core, blob;
@@ -506,7 +544,7 @@
 
   /* ---------- 14 顶栏收起：下滚隐藏、上滚立刻回来 ---------- */
   K.bar = function (hd, opt) {
-    if (!hd) return;
+    if (!hd || reduce()) return;
     opt = opt || {};
     var th = opt.threshold || 8, from = opt.from || 150;
     var last = scrollY, hid = false, ticking = false;
@@ -527,6 +565,7 @@
 
   /* ---------- 15 点击涟漪：从按下的位置扩散一圈 ---------- */
   K.ripple = function (target, opt) {
+    if (reduce()) return;
     opt = opt || {};
     var color = opt.color || 'rgba(79,191,152,.42)';
     var list = (typeof target === 'string') ? [].slice.call(document.querySelectorAll(target)) : [].slice.call(target);
@@ -637,6 +676,68 @@
     addEventListener('resize', upd);
     upd();
     return { update: upd };
+  };
+
+  /* ---------- 19 逐句演透：长文按句点亮，滚到哪句亮哪句 ---------- */
+  K.sentence = function (root, opt) {
+    opt = opt || {};
+    if (reduce()) return;
+    var line = (opt.line == null ? 0.58 : opt.line);
+    var dim = (opt.dim == null ? 0.28 : opt.dim);
+    var cap = opt.max || 1400;
+    var spans = [];
+    var blocks = [].slice.call(root.querySelectorAll(opt.sel || 'p,li'));
+    function addSent(frag, text) {
+      var sp = document.createElement('span');
+      sp.className = 'ld-sent';
+      sp.textContent = text;
+      sp.style.cssText = 'opacity:' + dim + ';transition:opacity .38s ease';
+      frag.appendChild(sp);
+      spans.push(sp);
+    }
+    for (var i = 0; i < blocks.length && spans.length < cap; i++) {
+      var b = blocks[i];
+      if (b.children.length) continue;                  // 含标签的段落跳过，不动原结构
+      var txt = b.textContent || '';
+      if (txt.length < 8) continue;
+      var parts = txt.split(/([。！？；!?;])/);           // 保留标点，一个字符都不删
+      var frag = document.createDocumentFragment(), buf = '';
+      for (var j = 0; j < parts.length; j++) {
+        buf += parts[j];
+        if (j % 2 === 1) { addSent(frag, buf); buf = ''; }
+      }
+      if (buf) addSent(frag, buf);
+      b.textContent = '';
+      b.appendChild(frag);
+    }
+    if (!spans.length) return;
+    var raf = 0;
+    function upd() {
+      raf = 0;
+      var ly = innerHeight * line;
+      for (var k = 0; k < spans.length; k++) {
+        var r = spans[k].getBoundingClientRect();
+        if (r.top < ly) { if (spans[k].style.opacity !== '1') spans[k].style.opacity = '1'; }
+        else if (r.top > ly + 40) { if (spans[k].style.opacity !== String(dim)) spans[k].style.opacity = String(dim); }
+      }
+    }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd);
+    upd();
+    return { update: upd, count: spans.length };
+  };
+
+  /* ---------- 20 竖纹玻璃：细竖线纹理 + 内高光，纯静态不进帧 ---------- */
+  K.glaze = function (host, opt) {
+    if (!host) return;
+    opt = opt || {};
+    var step = opt.step || 7, ink = opt.ink || '14,90,70';
+    host.style.backgroundImage =
+      'repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 1px,rgba(255,255,255,0) 1px ' + step + 'px),' +
+      'linear-gradient(180deg,rgba(255,255,255,.72),rgba(' + ink + ',.05))';
+    host.style.border = '1px solid rgba(' + ink + ',.14)';
+    host.style.borderRadius = opt.radius || '14px';
+    host.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.95),0 1px 3px rgba(' + ink + ',.07)';
   };
 
   window.LDMotion = K;

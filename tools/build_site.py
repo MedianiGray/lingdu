@@ -1048,6 +1048,8 @@ MOTION_HTML = """
   if (ht) M.ripple(ht.querySelectorAll('a'), {color: 'rgba(79,191,152,.34)'});
   /* 顶栏收起：下滚让位、上滚立刻回来（长页读文时最有用） */
   M.bar(document.querySelector('.hd'));
+  /* 静止开关：这份页面的动效可以一键摘掉，信息不依赖它 */
+  M.switchUI(document.querySelector('.hd-act'));
   /* 数字滚动：四张统计卡的数字各自从 0 滚上来（等 app.js 写完真实值再起） */
   setTimeout(function () {
     var bs = document.querySelectorAll('.hstat b');

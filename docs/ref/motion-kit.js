@@ -16,9 +16,46 @@
 (function () {
   'use strict';
   var K = {};
-  function reduce() {
-    return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
+
+  /* 静止判定（2026 口径）：以下任一成立就整页不动——
+   * 1) URL 带 ?still=1；2) 访客点过「静止」并存了记忆；3) 系统开了减少动画；
+   * 4) 设备明显吃紧（≤2 核或 ≤1GB 内存）。动效是附加层，缺了信息照样读全。 */
+  var STILL = (function () {
+    try {
+      if (/[?&]still=1/.test(location.search)) return true;
+      var v = localStorage.getItem('ld-still');
+      if (v === '1') return true;
+      if (v === '0') return false;
+    } catch (e) {}
+    try {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    } catch (e) {}
+    var hc = navigator.hardwareConcurrency || 8, dm = navigator.deviceMemory || 8;
+    if (hc <= 2 || dm <= 1) return true;   /* 真正吃紧才自动降级：4 核机、多数中端手机仍可动 */
+    return false;
+  })();
+
+  function reduce() { return STILL; }
+  K.isStill = function () { return STILL; };
+  K.setStill = function (on) {
+    try { localStorage.setItem('ld-still', on ? '1' : '0'); } catch (e) {}
+    var u = location.pathname + location.hash;
+    location.replace(on ? (u + (u.indexOf('?') < 0 ? '?' : '&') + 'still=1') : u);
+  };
+  /* 标准开关：放在页头，一个按钮，写着当前状态 */
+  K.switchUI = function (host) {
+    if (!host) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    var short = window.innerWidth < 560;
+    b.textContent = STILL ? (short ? '静止' : '静止 · 点开始动') : (short ? '动态' : '动态 · 点静止');
+    b.title = STILL ? '当前为静态版：点一下开启动效' : '当前为动态版：点一下改成静态';
+    b.setAttribute('aria-pressed', STILL ? 'true' : 'false');
+    b.style.cssText = 'font:600 11.5px/1 -apple-system,"PingFang SC",sans-serif;color:#0E5A46;' +
+      'border:1px solid #BFD8CD;background:#fff;border-radius:999px;padding:5px 10px;cursor:pointer';
+    b.onclick = function () { K.setStill(!STILL); };
+    host.appendChild(b);
+  };
   function dpr() { return Math.min(window.devicePixelRatio || 1, 2); }
 
   function fit(cv) {
@@ -104,6 +141,7 @@
 
   /* ---------- 04 毒液按钮：鼠标靠近时触手跟随 ---------- */
   K.venom = function (btn, opt) {
+    if (reduce()) return;   /* 静止：一个触手都不伸 */
     opt = opt || {};
     var reach = opt.reach || 150, color = opt.color || '#4FBF98';
     var box = btn.parentNode, svg, path, core, blob;
@@ -506,7 +544,7 @@
 
   /* ---------- 14 顶栏收起：下滚隐藏、上滚立刻回来 ---------- */
   K.bar = function (hd, opt) {
-    if (!hd) return;
+    if (!hd || reduce()) return;
     opt = opt || {};
     var th = opt.threshold || 8, from = opt.from || 150;
     var last = scrollY, hid = false, ticking = false;
@@ -527,6 +565,7 @@
 
   /* ---------- 15 点击涟漪：从按下的位置扩散一圈 ---------- */
   K.ripple = function (target, opt) {
+    if (reduce()) return;
     opt = opt || {};
     var color = opt.color || 'rgba(79,191,152,.42)';
     var list = (typeof target === 'string') ? [].slice.call(document.querySelectorAll(target)) : [].slice.call(target);

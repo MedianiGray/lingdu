@@ -56,21 +56,46 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 <div class="hd">
   <a class="bk" href="../">← 参考库</a>
   <span class="ttl">动效全景 · 8 族 65 条</span>
-  <span class="tag">站内已用 20 条</span>
+  <span class="tag" id="stillHost">静态优先</span>
 </div>
 <div class="wrap">
-<h1>那期视频的 10 条，只是这套谱系里的一小撮</h1>
-<p class="lead">你给的是一期「第 1 期」的选片，10 条都是上镜好看的。真要放进自己的站，得先有全部地形的图：网站动效按「触发方式 + 作用对象」能分成八族、六十来条。这张表每一条都写清原理、成本、站内状态——已经真在哪个页面跑、还是只备着函数、还是判定不做。</p>
+<h1>这个时代不缺「会动」，缺「读完能用」</h1>
+<p class="lead">所以动效该退成<b>结构说明器</b>：默认安静、可一键静止、每一处动都有「不动的等价物」。下面先判时代与用途，再给那张 65 条的地形图——顺序不能反，先看该不该动，再挑怎么动。</p>
+
+<h2 id="era">先判时代：页面在为谁设计<small>同一个效果，放在不同年代，价值是反的</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>以前（大致 2015–2020）</th><th>现在（2026）</th><th>往后 1–3 年</th></tr>
+<tr><td><b>页面为谁设计</b></td><td>为人眼的第一眼</td><td>人眼 + AI 代读同时存在</td><td>人机双读成默认，机器是主要读者之一</td></tr>
+<tr><td><b>动效的任务</b></td><td>吸引、炫技、证明技术</td><td>说明结构、标示状态、给反馈</td><td>同上，但必须可被摘除而不丢信息</td></tr>
+<tr><td><b>成本卡在哪</b></td><td>带宽与首屏加载</td><td>电量、低配设备、注意力</td><td>能耗、可存档、可打印</td></tr>
+<tr><td><b>失败长什么样</b></td><td>卡顿、白屏</td><td>读不完、抓不到内容</td><td>机器读不懂、人关不掉</td></tr>
+</table></div>
+<p class="mini">这一栏是判断，不是统计：依据是现在页面同时被浏览器和 AI 读取、系统级「减少动画」已成标准、低配设备仍是常态这三件可核的事。</p>
+
+<h2 id="pick">再挑用途：别按「效果名」选，按「要它干什么」选<small>65 条里真用得上的，就这五类</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>用途</th><th>该不该动</th><th>现在该用什么</th><th>别用什么</th></tr>
+<tr><td><b>说明结构</b>（收→处理→出这类）</td><td><span class="tag on">该动</span></td><td>滚动驱动的分段拆解、描线、粘性分屏</td><td>粒子、极光、星空</td></tr>
+<tr><td><b>引导注意</b>（首屏入口）</td><td><span class="tag mid">少动</span></td><td>磁吸、点击涟漪、数字滚动（只跑一次）</td><td>循环粒子、跑马灯</td></tr>
+<tr><td><b>给反馈</b>（点击 / 提交 / 答对）</td><td><span class="tag on">该动，且要短</span></td><td>涟漪、按钮内加载、心跳，≤400ms</td><td>纸屑、长转场、整页切换</td></tr>
+<tr><td><b>装饰氛围</b>（展示页 / 入口页）</td><td><span class="tag">可以动</span></td><td>液态扭曲、噪点、粒子形变</td><td>放进刷题、背诵、知识点页</td></tr>
+<tr><td><b>读字处</b>（刷题 / 背诵 / 知识点）</td><td><span class="tag no">一律不动</span></td><td>无</td><td>任何持续动效</td></tr>
+</table></div>
+
+<div class="note"><b>往后再加码的三件事，现在就得做，晚做要返工：</b><br>
+1. <b>信息不能只活在 canvas 里。</b>AI 代读、屏读、打印都读不到画布——每张图旁边必须有文本等价物，数据必须写在 HTML 里。<br>
+2. <b>动效必须能被一键摘除。</b>本站已做：地址加 <code>?still=1</code>、页头「静止」开关、记住选择，三选一即整页不动。<br>
+3. <b>降级要自动。</b>系统开了「减少动画」、或设备 ≤2 核 / ≤1GB 内存，直接按静态渲染，不询问。</div>
 
 <div class="kt">
   <div><b>10</b><span>那期视频条数（第 1 期）</span></div>
   <div><b>65</b><span>全景谱系条数 · 8 族</span></div>
   <div><b>20</b><span>已经在站内真实页面跑起来</span></div>
 </div>
-<p class="mini">数据来源交叉了三家公开谱系（组件库分类表、动效检索站、60+ 动效灵感库），去重合并后按本站用得上的口径重排。不是凭印象凑数。</p>
+<p class="mini">那期视频是「第 1 期」的选片，10 条都是上镜好看的。下面的谱系是地形图，用来判断「还该不该加」，不是待办清单。数据来源交叉了三家公开谱系（组件库分类表、动效检索站、60+ 动效灵感库），去重合并后按本站口径重排。</p>
 
 <div class="nav8">
-  <a href="#text">A 文字 12</a><a href="#enter">B 入场 6</a><a href="#scroll">C 滚动 9</a><a href="#hover">D 悬停 11</a>
+  <a href="#era">判时代</a><a href="#pick">挑用途</a><a href="#text">A 文字 12</a><a href="#enter">B 入场 6</a><a href="#scroll">C 滚动 9</a><a href="#hover">D 悬停 11</a>
   <a href="#click">E 点击 8</a><a href="#layout">F 布局 5</a><a href="#bg">G 背景 9</a><a href="#state">H 状态 5</a>
 </div>
 
@@ -216,6 +241,8 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
   if (!window.LDMotion) return;
   var M = window.LDMotion;
   M.bar(document.querySelector('.hd'), {from: 240});
+  var sh = document.getElementById('stillHost');
+  if (sh) { sh.textContent = ''; M.switchUI(sh); }
 })();
 </script>
 </body>
