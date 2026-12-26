@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>能力矩阵 · 谁有手</title>
+<style>
+  :root{
+    --ink:#0f1b16; --paper:#f7f4ee; --red:#a8232a; --green:#0E5A46;
+    --line:#d9d2c4; --mute:#6d7b73;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:44px 20px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:var(--sp-7);margin-bottom:var(--sp-8)}
+  h1{margin:0 0 8px;font-size:26px;line-height:var(--lh-2);letter-spacing:.3px}
+  .lede{margin:0;color:#3d4a43;font-size:var(--fs-4)}
+  .lede b{color:var(--ink)}
+  .src{margin:var(--sp-6) 0 0;font-size:var(--fs-2);color:var(--mute)}
+  .src b{color:var(--ink);font-weight:var(--fw-2)}
+  h2.sec{font-size:var(--fs-5);margin:34px 0 var(--sp-5);letter-spacing:.2px}
+  h2.sec small{display:block;font-size:var(--fs-2);color:var(--mute);font-weight:var(--fw-1);margin-top:var(--sp-1)}
+
+  /* 矩阵 */
+  .mx{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px}
+  .matrix{width:100%;border-collapse:collapse;font-size:var(--fs-3)}
+  .matrix th,.matrix td{padding:var(--sp-4) var(--sp-3);border-bottom:1px solid #e6dfd1;text-align:center;white-space:nowrap}
+  .matrix th:first-child,.matrix td:first-child{text-align:left;padding-left:0}
+  .matrix th{font-size:var(--fs-2);color:var(--mute);font-weight:var(--fw-2);letter-spacing:.4px}
+  .matrix tr.me td{border-bottom:2px solid var(--ink);background:#fbf8f1}
+  .matrix td.who{font-weight:var(--fw-2)}
+  .matrix td.who small{display:block;font-weight:var(--fw-1);color:var(--mute);font-size:var(--fs-2)}
+  .sss{color:var(--green);font-weight:var(--fw-3);letter-spacing:.5px}
+  .none{color:#b9b1a1}
+  .has{color:var(--red);font-weight:var(--fw-3)}
+
+  /* 卡片：点一下只出建议 */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5);margin-top:var(--sp-6)}
+  .card{border:1px solid var(--line);border-radius:14px;padding:var(--sp-6);background:#fffdf8;cursor:pointer;
+        transition:border-color .25s,transform .25s,box-shadow .25s;text-align:left;font:inherit;color:inherit}
+  .card:hover{border-color:#b9b1a1}
+  .card[aria-pressed="true"]{border-color:var(--green);box-shadow:0 2px 0 rgba(14,90,70,.12)}
+  .card .nm{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-4)}
+  .card .nm b{font-size:var(--fs-4)}
+  .card .nm span{font-size:var(--fs-2);color:var(--mute)}
+  .card .say{margin:var(--sp-5) 0 0;font-size:var(--fs-3);color:#2c3833;min-height:44px}
+  .card .say.off{color:var(--mute)}
+  .card .lim{margin:var(--sp-5) 0 0;font-size:var(--fs-2);color:#9c2229}
+
+  /* 队列 */
+  .queue{margin-top:var(--sp-8);border-top:1px solid var(--line);padding-top:var(--sp-6)}
+  .queue ol{margin:var(--sp-4) 0 0;padding-left:22px}
+  .queue li{font-size:var(--fs-3);margin-bottom:var(--sp-4);color:#2c3833}
+  .queue li .from{color:var(--mute);font-size:var(--fs-2)}
+  .queue li .st{display:inline-block;margin-left:var(--sp-3);font-size:var(--fs-1);letter-spacing:.5px;
+                border:1px solid #f0c2c2;background:#fdf0f0;color:#9c2229;border-radius:20px;padding:0 8px}
+  .queue .empty{color:var(--mute);font-size:var(--fs-3);margin:var(--sp-4) 0 0}
+  .meter{margin-top:var(--sp-6);font-size:var(--fs-2);color:var(--mute)}
+  .bar{height:6px;background:#e6dfd1;border-radius:6px;margin-top:var(--sp-2);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .45s ease}
+
+  /* 辞职 */
+  .quit{margin:var(--sp-8) 0 0;display:flex;gap:var(--sp-5);align-items:center;flex-wrap:wrap}
+  .quit button{font:inherit;font-size:var(--fs-3);padding:var(--sp-5) var(--sp-7);border-radius:10px;
+               border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+  .quit button:hover{background:#1c2f26}
+  .quit .hint{font-size:var(--fs-2);color:var(--mute)}
+
+  /* 驳回 */
+  .mask{position:fixed;inset:0;background:rgba(15,27,22,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+  .mask.on{display:flex}
+  .dlg{background:#fffdf8;border:1px solid var(--line);border-radius:16px;max-width:380px;width:100%;padding:22px;
+       box-shadow:0 18px 50px rgba(15,27,22,.22)}
+  .dlg .tag{font-size:var(--fs-1);letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
+  .dlg h3{margin:var(--sp-3) 0 var(--sp-5);font-size:var(--fs-5);color:var(--red)}
+  .dlg p{margin:0;font-size:var(--fs-3);color:#2c3833}
+  .dlg p em{font-style:normal;color:var(--red);font-weight:var(--fw-2)}
+  .dlg .row{display:flex;gap:var(--sp-4);margin-top:var(--sp-6)}
+  .dlg .row button{flex:1;font:inherit;font-size:var(--fs-3);padding:var(--sp-5);border-radius:10px;cursor:pointer;border:1px solid var(--line);background:#fff}
+  .dlg .row button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  /* 复用 */
+  .reuse{margin-top:38px;border-top:1px solid var(--line);padding-top:var(--sp-8)}
+  .reuse h2{font-size:var(--fs-4);margin:0 0 12px}
+  .reuse table{width:100%;border-collapse:collapse;font-size:var(--fs-3)}
+  .reuse th,.reuse td{text-align:left;padding:var(--sp-4) var(--sp-4) var(--sp-4) 0;border-bottom:1px solid #e8e2d6;vertical-align:top}
+  .reuse th{font-weight:var(--fw-2);color:var(--mute);font-size:var(--fs-2);letter-spacing:.5px}
+  code{font:13px ui-monospace,Menlo,monospace;background:#efe9dd;padding:var(--sp-1) var(--sp-2);border-radius:4px}
+  footer{margin-top:34px;font-size:var(--fs-2);color:var(--mute);line-height:var(--lh-6)}
+  @media (max-width:560px){
+    h1{font-size:21px}
+    .cards{grid-template-columns:1fr}
+    .matrix{font-size:var(--fs-1);table-layout:fixed}
+    .matrix th,.matrix td{padding:var(--sp-2) 2px;font-size:var(--fs-1)}
+    .matrix th:nth-child(2),.matrix td:nth-child(2){display:none}   /* 「岗」列让位给双手·双脚 */
+    .matrix td.who small{display:none}
+    .matrix td.who{font-size:var(--fs-2)}
+  }
+</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>能力矩阵 · 谁有手</h1>
+  <p class="lede">四个模型智力全到 <span class="sss">SSS</span>，可「双手双脚」那一栏全是 <span class="none">无</span>。<br>这不是吐槽，是一张组织图：<b>能力越强，越只能停在建议里；能动手的那个，就成了唯一要动手的那个。</b></p>
+  <p class="src">拆自抖音作品 <b>7723601410625564883</b>《一人公司，就是真正干活的永远只有一个人吗》（CHARIES琛，102.9 秒 · 360×640 · 全片无配音，靠界面字幕叙事）。矩阵与驳回话术按我抽的 32 帧（3.2–102.7 秒）还原，原片「智力／文案／设计／编程」四列与「双手／双脚」两列照录。</p>
+</header>
+
+<h2 class="sec">一 · 成员能力检测<small>点一张卡，它只会交给你一条建议</small></h2>
+
+<div class="mx"><table class="matrix" id="matrix">
+  <tr><th>成员</th><th>岗</th><th>智力</th><th>文案</th><th>设计</th><th>编程</th><th>双手</th><th>双脚</th></tr>
+  <tr><td class="who">ChatGPT</td><td>战略顾问</td><td class="sss">SSS</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">无</td><td class="none">无</td></tr>
+  <tr><td class="who">Claude</td><td>文案顾问</td><td class="none">—</td><td class="sss">SSS</td><td class="none">—</td><td class="none">—</td><td class="none">无</td><td class="none">无</td></tr>
+  <tr><td class="who">Gemini</td><td>视觉顾问</td><td class="none">—</td><td class="none">—</td><td class="sss">SSS</td><td class="none">—</td><td class="none">无</td><td class="none">无</td></tr>
+  <tr><td class="who">Codex</td><td>技术顾问</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="sss">SSS</td><td class="none">无</td><td class="none">无</td></tr>
+  <tr class="me"><td class="who">你<small>创始人兼首席执行官</small></td><td>唯一执行人员</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="has">有</td><td class="has">有</td></tr>
+</table></div>
+
+<div class="cards" id="cards">
+  <button class="card" data-k="gpt" aria-pressed="false">
+    <span class="nm"><b>ChatGPT</b><span>战略顾问 · 智力 SSS</span></span>
+    <p class="say off">点一下，听它会说什么。</p>
+    <p class="lim">双手 无 · 双脚 无</p>
+  </button>
+  <button class="card" data-k="claude" aria-pressed="false">
+    <span class="nm"><b>Claude</b><span>文案顾问 · 文案 SSS</span></span>
+    <p class="say off">点一下，听它会说什么。</p>
+    <p class="lim">双手 无 · 双脚 无</p>
+  </button>
+  <button class="card" data-k="gemini" aria-pressed="false">
+    <span class="nm"><b>Gemini</b><span>视觉顾问 · 设计 SSS</span></span>
+    <p class="say off">点一下，听它会说什么。</p>
+    <p class="lim">双手 无 · 双脚 无</p>
+  </button>
+  <button class="card" data-k="codex" aria-pressed="false">
+    <span class="nm"><b>Codex</b><span>技术顾问 · 编程 SSS</span></span>
+    <p class="say off">点一下，听它会说什么。</p>
+    <p class="lim">双手 无 · 双脚 无</p>
+  </button>
+</div>
+
+<div class="queue">
+  <h2 class="sec">二 · 待执行队列<small>每条建议都要落到一双手上才成立</small></h2>
+  <ol id="todo"><li class="empty" style="list-style:none;margin-left:-22px">队列空着。四个顾问都还没开口——它们的建议全靠你点出来。</li></ol>
+  <div class="meter">
+    <span id="mtext">今日工作量 0% · 体力值 100%</span>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</div>
+
+<div class="quit">
+  <button id="quit">提交辞职</button>
+  <span class="hint">公司只有一个员工能动手，你以为会批？</span>
+</div>
+
+<div class="mask" id="mask">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+    <div class="tag" id="dtag">人事审批</div>
+    <h3 id="dtitle">辞职申请失败</h3>
+    <p id="dbody">您是本公司的<em>唯一</em>具备物理执行能力的员工。</p>
+    <div class="row">
+      <button id="btnWork" class="pri">继续工作</button>
+      <button id="btnOT">加班</button>
+    </div>
+  </div>
+</div>
+
+<div class="reuse">
+  <h2>这套矩阵怎么换到自己的事上</h2>
+  <table>
+    <tr><th>原片里的位置</th><th>换成什么</th></tr>
+    <tr><td>四列能力全 SSS</td><td>你手里每个工具／模型的强项，只填它真能做的</td></tr>
+    <tr><td><b>双手 · 双脚 两列</b></td><td><b>关键在这两列：谁能改真实文件、签真实合同、按真实快门、承担真实后果</b></td></tr>
+    <tr><td>建议进队列</td><td>它给的方案不叫完成，只叫待办；入队即计工作量，落到谁头上写清楚</td></tr>
+    <tr><td>辞职驳回</td><td>唯一能动手的人没有退出权。这是「一人公司」真正的成本，不在工具费里</td></tr>
+  </table>
+  <p style="font-size:var(--fs-3);color:var(--mute);margin-top:var(--sp-6)">用法：给任何一个多智能体方案画这张表，先填「双手／双脚」两列。填完全是无的，它只能当顾问；只有一行的这两列有值，那个人就自动成了瓶颈——不管他名片上印的是什么。</p>
+</div>
+
+<footer>
+  <div>交互：点四张卡各得一条建议并入队；点「提交辞职」看驳回；驳回弹窗里点「加班」会受理。加 <code>?still=1</code> 或系统开了「减少动态效果」，四条建议与队列直接给满，弹窗不自动开。</div>
+  <div>成本：低（纯 CSS + 约 60 行原生 JS，无第三方库）· 站内位置：<code>/ref/demo/solo.html</code> · 对应 <code>/ref/motion/</code> F 族 51C</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var STILL = /[?&]still=1/.test(location.search)
+           || (function(){ try{return localStorage.getItem('ld-still')==='1'}catch(e){return false} })()
+           || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var SAY = {
+    gpt:    '建议把选题收窄到「一个人＋四个模型」这一个冲突上，其余全砍掉。',
+    claude: '文案别解释，让界面说话：把「双手双脚」那一栏加粗，结论就不必写。',
+    gemini: '视觉走深底＋单一荧光强调色，卡片圆角 14，不要渐变，不要立体投影。',
+    codex:  '技术上四十行原生 JS 足够，别上框架；弹窗用一层 div 加遮罩，别引组件库。'
+  };
+  var NAME = {gpt:'ChatGPT', claude:'Claude', gemini:'Gemini', codex:'Codex'};
+  var ORDER = ['gpt','claude','gemini','codex'];
+  var queue = [];
+
+  var todo = document.getElementById('todo');
+  var mtext = document.getElementById('mtext');
+  var bar = document.getElementById('bar');
+  var mask = document.getElementById('mask');
+  var dtag = document.getElementById('dtag');
+  var dtitle = document.getElementById('dtitle');
+  var dbody = document.getElementById('dbody');
+
+  function render(){
+    if(!queue.length){
+      todo.innerHTML = '<li class="empty" style="list-style:none;margin-left:-22px">队列空着。四个顾问都还没开口——它们的建议全靠你点出来。</li>';
+    } else {
+      todo.innerHTML = queue.map(function(k){
+        return '<li><span class="from">'+NAME[k]+' · 建议</span><br>'+SAY[k]+
+               '<span class="st">等你动手</span></li>';
+      }).join('');
+    }
+    var pct = Math.round(queue.length/4*100);
+    mtext.textContent = '今日工作量 '+pct+'% · 体力值 '+(100-pct)+'%';
+    bar.style.width = pct+'%';
+  }
+
+  function press(k){
+    var card = document.querySelector('.card[data-k="'+k+'"]');
+    if(queue.indexOf(k)>=0){
+      queue = queue.filter(function(x){return x!==k;});
+      card.setAttribute('aria-pressed','false');
+      card.querySelector('.say').className='say off';
+      card.querySelector('.say').textContent='点一下，听它会说什么。';
+    } else {
+      queue.push(k);
+      card.setAttribute('aria-pressed','true');
+      card.querySelector('.say').className='say';
+      card.querySelector('.say').textContent='「'+SAY[k]+'」';
+    }
+    render();
+  }
+
+  [].forEach.call(document.querySelectorAll('.card'), function(c){
+    c.addEventListener('click', function(){ press(c.getAttribute('data-k')); });
+  });
+
+  function openQuit(){
+    dtag.textContent='人事审批';
+    dtitle.textContent='辞职申请失败';
+    dtitle.style.color='var(--red)';
+    dbody.innerHTML='您是本公司的<em>唯一</em>具备物理执行能力的员工。';
+    document.getElementById('btnWork').textContent='继续工作';
+    document.getElementById('btnOT').textContent='加班';
+    mask.classList.add('on');
+  }
+  document.getElementById('quit').addEventListener('click', openQuit);
+  document.getElementById('btnWork').addEventListener('click', function(){ mask.classList.remove('on'); });
+  document.getElementById('btnOT').addEventListener('click', function(){
+    dtag.textContent='已受理';
+    dtitle.textContent='今日工作量 149%';
+    dtitle.style.color='var(--green)';
+    dbody.innerHTML='加班已排进今天。<em>明天那 51%</em>也一并提前做完了——公司没有第二个能动手的人。';
+    document.getElementById('btnWork').textContent='继续工作';
+    document.getElementById('btnOT').textContent='再加班';
+  });
+  mask.addEventListener('click', function(e){ if(e.target===mask) mask.classList.remove('on'); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') mask.classList.remove('on'); });
+
+  if(STILL){
+    ORDER.forEach(function(k){
+      var card = document.querySelector('.card[data-k="'+k+'"]');
+      card.setAttribute('aria-pressed','true');
+      card.querySelector('.say').className='say';
+      card.querySelector('.say').textContent='「'+SAY[k]+'」';
+      queue.push(k);
+    });
+    render();
+    document.querySelector('.quit').insertAdjacentHTML('beforeend',
+      '<span class="hint" style="color:#9c2229">（静态终态：四条建议已入队，辞职仍会被驳回）</span>');
+    return;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
