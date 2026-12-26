@@ -18,6 +18,7 @@
   python tools/postbuild_polish.py --apply
 """
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +31,35 @@ STEPS = [
     ["tools/normalize_type_spacing.py", "--html"],
     ["tools/inject_a11y.py"],
 ]
+
+
+def sync_kit(apply=True):
+    """站内底稿目录（site/<子平台>/ → docs/<子平台>/）整棵镜像。
+
+    页面规范这类「自己也用同一套做法」的子页，必须和源码目录逐字节一致，
+    否则下一轮 build_* 一跑就丢；这里做成幂等镜像，不留 .bak。
+    """
+    src_root = ROOT / "site"
+    dst_root = ROOT / "docs"
+    subs = ["kit"]
+    n = 0
+    for sub in subs:
+        src = src_root / sub
+        if not src.is_dir():
+            continue
+        dst = dst_root / sub
+        if not apply:
+            print(f"[kit] 待镜像：{src} -> {dst}")
+            continue
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(src, dst)
+        for p in dst.rglob("*"):
+            if p.is_file():
+                n += 1
+    if apply:
+        print(f"[kit] 子页已镜像：{n} 个文件")
+    return True
 
 
 def polish(apply=True, quiet=True):
@@ -47,6 +77,7 @@ def polish(apply=True, quiet=True):
             print(r.stdout.strip()[-600:])
     if ok and quiet:
         print("[polish] 字号/间距/字重/行高已收敛，无障碍兜底已补齐")
+    sync_kit(apply=apply)
     return ok
 
 
