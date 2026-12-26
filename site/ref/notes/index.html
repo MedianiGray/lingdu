@@ -100,6 +100,36 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 <div class="card"><h3>三、标题党与模板要指明</h3><p>标题里的「天塌了」这类话是点击话术，视觉模板与文案模板是形式，不是事实。这三样都要单独说清，不能混进结论里。</p></div>
 </div>
 
+<h2>交接作业单：换人接手也照这张表做</h2>
+<p class="mini">2026-12-26 体检后的结论：118 条里只有第 113–118 走完四步，其余 112 条停在「收」。下面是接手时的做法，<b>只补两批，不铺开</b>——其余条目是留档性质，补解读是浪费。</p>
+<table>
+  <tr><th>批次</th><th>范围</th><th>产出物</th></tr>
+  <tr><td>批一 · 动效</td><td>第 36、52–64 条（共 14 条，vibe coding 与网页动效）</td><td>与 <a href="../motion/">/ref/motion/</a> 那 67 条合成一张外部参照表：站内清单放左，外部片子放右，一条对一条</td></tr>
+  <tr><td>批二 · 口播</td><td>第 1–35 条（带货口播 / 舞台剧同赛道）</td><td>一份拆解：钩子怎么起、卖点怎么排、镜头怎么切，各举三条实例</td></tr>
+</table>
+
+<h2>每条怎么写回去</h2>
+<div class="card"><h3>字段</h3><p><code>t</code> 用作品真标题，超过 70 字截断加「…」；<code>a</code> 用作者昵称；<code>w</code> 按这个顺序写：<b>时长、尺寸、赞评转藏 → 画面或口播要点 → 核验结果 → 去向</b>；<code>k</code> 只写去向三元（形式可借 · 做法可借 · 题材只看不跟），不写理由。</p></div>
+<div class="card"><h3>改法</h3><p><code>w</code> 里原有的收录缘由<b>只能追加、不能删改</b>——那句是当时的动机，删了就再也还原不出来。已经标了「补解析」的，不要重复追加同一段。</p></div>
+<div class="card"><h3>审核台</h3><p>每条片子出两条：事实项（抓取与回核）标 <code>ok</code>，去向项标 <code>pending</code>。去向只能本人定，不许代签。</p></div>
+
+<h2>五条不许</h2>
+<div class="card"><h3>一、不猜</h3><p>取不到作者就写「账号主页分享（非单条作品）」，不许按标题反推人名。</p></div>
+<div class="card"><h3>二、不混档</h3><p>推断不写成事实，媒体给的帽子（比如「中国 AI 教父」）必须点明是帽子。</p></div>
+<div class="card"><h3>三、不动别人的东西</h3><p>不删条目、不改别人的收录缘由、不合并没确认的重复；重复的只加一句「与第 N 条同作品」。</p></div>
+<div class="card"><h3>四、不先问后做</h3><p>能自己核的自己去核，卡在登录、密钥、实名、付费才交回本人。</p></div>
+<div class="card"><h3>五、不拿「已收」当「已处理」</h3><p>标题作者齐了只算收；没过核验、没写去向的，一律算没处理。</p></div>
+
+<h2>工序纪律（两个会话并行推同一个仓库，必看）</h2>
+<table>
+  <tr><th>环节</th><th>做法</th><th>为什么</th></tr>
+  <tr><td>推送前</td><td>先 <code>git fetch origin main</code> 再 <code>git rebase origin/main</code></td><td>2026-12-26 撞过两次 non-fast-forward：另一个会话在同时推同一个仓库</td></tr>
+  <tr><td>变基后</td><td>必须重跑 <code>python3 tools/build_ref.py</code> 再提交</td><td>rebase 可能带回对方的页面改动，不重建就是旧产物</td></tr>
+  <tr><td>提交前</td><td>看 <code>git status</code>：只允许 links.json、review.json 与三个 docs 页变化</td><td>多出来的文件说明误改，停下查</td></tr>
+  <tr><td>上线后</td><td>用作品键与 R 编号 curl 线上页，命中才算完</td><td>Pages 有延迟，本地绿不等于线上绿</td></tr>
+</table>
+
+
 <footer class="wrap"><p class="mini">灵度工坊 · 参考库 · 静态页、无追踪、无第三方脚本 · <a href="../">回参考库</a></p></footer>
 </body>
 </html>
