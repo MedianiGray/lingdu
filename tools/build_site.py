@@ -1116,3 +1116,17 @@ try:
     _finish_volpages()
 except Exception as _e:
     print("长文页动效跳过：", _e)
+
+# ---- 接口台子站（2026-12-26）：入口、契约、资料摊一页，顺手补导航链 ----
+try:
+    import build_ports as _bp
+    _bp.main()
+except Exception as _e:
+    print("build_ports 跳过：", _e)
+
+# ---- 参考库子站（2026-12-26）：site/ref/ → docs/ref/，页面里的题量占位符换成真实值 ----
+try:
+    import build_ref as _rf
+    _rf.main()
+except Exception as _e:
+    print("build_ref 跳过：", _e)

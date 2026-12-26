@@ -375,6 +375,24 @@ python -X utf8 tools/net_topo_parse.py <topo 目录> data/net-topo.json   # 解�
 python -X utf8 tools/build_net.py                                        # 生成 docs/net.html
 ```
 
+## 接口台（2026-12-26）
+
+[`docs/ports/`](docs/ports/) 是一页把**全站对外的东西摊开**的索引：32 条页面入口、10 条数据契约、11 组资料存档，每条都能点开看它连着的文件。起因是有入口只在仓库里、界面点不到（`/sprint.html` 区赛冲刺表、`/inbox/` 投稿契约两处此前首页没有链），有资料建好了却没在页面上露面。
+
+口径写死在同一套脚本里，可复跑、可对账：
+
+- **入口可达**：`docs/index.html` 里有没有指向它的 href；没有就是 `orphan`。
+- **资料被引用**：文件名（或它所在目录路径）有没有出现在 `site/**` 源码与各入口页正文里。
+- **发布状态**：`data/` 与 `docs/data/` 对账，只在仓库里、没搬进产物的单独一行列清。
+
+页面交互按「给反馈才动、读字处不动」做：行入场只跑一次（≤260ms）、检索 110ms 防抖、抽屉 280ms、复制反馈 1.2s 回落；`?still=1`、`prefers-reduced-motion`、低配机（≤2 核 / ≤1GB）自动静止，顶栏还有一枚手动开关存 `localStorage`。`?sel=/m/wps/` 可直达某一条并展开它连着的资料。
+
+```bash
+python -X utf8 tools/build_ports.py     # site/ports/ → docs/ports/，并给首页与模块页补导航链
+```
+
+`build_site.py` 末尾会自动调它，所以全量构建不会把导航改回去。云库里 `data/wps/<id>.json` 这类按节点 id 命名的文件，会用 `data/wps/library.json` 的 `id → 名称 + kdocs 地址` 映射还原成「第 01 套 / WPS表格.xlsx」这样能认的名字。
+
 ## 免责与边界
 
 完整条款见 [DISCLAIMER.md](DISCLAIMER.md)，这里只留要点的三句：
