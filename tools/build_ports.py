@@ -19,6 +19,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -216,6 +217,24 @@ def build_file_index():
 
 
 def boot_time():
+    """页面上的「构建于」时刻。
+
+    必须可复现：同一份源码重建出来的字节要一样，否则逐字节比对永远报差异，
+    「产物出自源码」这句话就没法当证据。取法按优先级：
+      1. 环境变量 LINGDU_BOOT（手动钉住，验构建时用）
+      2. 当前 commit 的提交时刻（正常情况就是这个，跟 HEAD 里的产物自然对齐）
+      3. 本地时钟（还没提交过、或不在 git 仓库里时的兜底）
+    """
+    env = os.environ.get("LINGDU_BOOT", "").strip()
+    if env:
+        return env
+    try:
+        r = subprocess.run(["git", "log", "-1", "--format=%cd", "--date=format:%Y-%m-%d %H:%M"],
+                           cwd=ROOT, capture_output=True, text=True, timeout=5)
+        if r.returncode == 0 and r.stdout.strip():
+            return r.stdout.strip()
+    except Exception:
+        pass
     return time.strftime("%Y-%m-%d %H:%M", time.localtime())
 
 
