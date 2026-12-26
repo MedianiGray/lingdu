@@ -1401,8 +1401,6 @@
 
 <script>if(!window.__LD_ENTRY_MOD__){window.__LD_ENTRY_MOD__={"mod": "volumes", "vol": "hist-gangyao"};}</script>
 
-<!--ldvol-motion-->
-<script src="../../ref/motion-kit.js"></script>
 <script>
 (function(){
   if (!window.LDMotion) return;
@@ -1411,6 +1409,36 @@
   var root = document.querySelector('main') || document.body;
   /* 阅读追踪：段落随阅读线由暗转亮，读完保持亮 */
   M.sweep(root, {line: 0.60, dim: 0.62});
+})();
+</script>
+
+<script>
+(function(){
+  if (!window.LDMotion) return;
+  var M = window.LDMotion;
+  M.bar(document.querySelector('.hd'), {from: 220});
+  var root = document.querySelector('main') || document.body;
+  M.sentence(root, {line: 0.58, dim: 0.28});
+  ['.hero-r', '.coursenav', '.note'].forEach(function(sel){
+    var el = document.querySelector(sel);
+    if (el) M.glaze(el, {});
+  });
+})();
+</script>
+
+<!--ldvol-motion:v2-->
+<script src="../../ref/motion-kit.js"></script>
+<script>
+(function(){
+  if (!window.LDMotion) return;
+  var M = window.LDMotion;
+  M.bar(document.querySelector('.hd'), {from: 220});
+  var root = document.querySelector('main') || document.body;
+  M.sentence(root, {line: 0.58, dim: 0.28});
+  ['.hero-r', '.coursenav', '.note'].forEach(function(sel){
+    var el = document.querySelector(sel);
+    if (el) M.glaze(el, {});
+  });
 })();
 </script>
 </body>

@@ -716,13 +716,23 @@
       raf = 0;
       var ly = innerHeight * line;
       for (var k = 0; k < spans.length; k++) {
-        var r = spans[k].getBoundingClientRect();
-        if (r.top < ly) { if (spans[k].style.opacity !== '1') spans[k].style.opacity = '1'; }
-        else if (r.top > ly + 40) { if (spans[k].style.opacity !== String(dim)) spans[k].style.opacity = String(dim); }
+        var s = spans[k];
+        if (s.offsetParent === null) continue;          // 所在区块没显示，先不动
+        var r = s.getBoundingClientRect();
+        if (!r.width && !r.height) continue;            // 隐藏容器量出 0，别当成「在阅读线上方」
+        if (r.top < ly) { if (s.style.opacity !== '1') s.style.opacity = '1'; }
+        else if (r.top > ly + 40) { if (s.style.opacity !== String(dim)) s.style.opacity = String(dim); }
       }
     }
     addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     addEventListener('resize', upd);
+    /* 本站的卷页是分节切换（hidden/class 变），切完要按新位置重算，否则整节一次全亮 */
+    if (window.MutationObserver) {
+      try {
+        new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(upd); })
+          .observe(root, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+      } catch (e) {}
+    }
     upd();
     return { update: upd, count: spans.length };
   };

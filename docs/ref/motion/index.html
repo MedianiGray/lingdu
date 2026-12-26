@@ -87,19 +87,19 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 2. <b>动效必须能被一键摘除。</b>本站已做：地址加 <code>?still=1</code>、页头「静止」开关、记住选择，三选一即整页不动。<br>
 3. <b>降级要自动。</b>系统开了「减少动画」、或设备 ≤2 核 / ≤1GB 内存，直接按静态渲染，不询问。</div>
 
-<div class="kt">
+<div class="kt" id="ktGlaze">
   <div><b>10</b><span>那期视频条数（第 1 期）</span></div>
-  <div><b>65</b><span>全景谱系条数 · 8 族</span></div>
-  <div><b>20</b><span>已经在站内真实页面跑起来</span></div>
+  <div><b>67</b><span>全景谱系条数 · 8 族</span></div>
+  <div><b>22</b><span>已经在站内真实页面跑起来</span></div>
 </div>
-<p class="mini">那期视频是「第 1 期」的选片，10 条都是上镜好看的。下面的谱系是地形图，用来判断「还该不该加」，不是待办清单。数据来源交叉了三家公开谱系（组件库分类表、动效检索站、60+ 动效灵感库），去重合并后按本站口径重排。</p>
+<p class="mini">那期视频是「第 1 期」的选片，10 条都是上镜好看的。下面的谱系是地形图，用来判断「还该不该加」，不是待办清单。数据来源交叉了三家公开谱系（组件库分类表、动效检索站、60+ 动效灵感库），再加 2026-12-26 那条长虹竖纹玻璃补的 2 条，去重合并后按本站口径重排。</p>
 
 <div class="nav8">
   <a href="#era">判时代</a><a href="#pick">挑用途</a><a href="#text">A 文字 12</a><a href="#enter">B 入场 6</a><a href="#scroll">C 滚动 9</a><a href="#hover">D 悬停 11</a>
   <a href="#click">E 点击 8</a><a href="#layout">F 布局 5</a><a href="#bg">G 背景 9</a><a href="#state">H 状态 5</a>
 </div>
 
-<h2 id="text">A · 文字动效（12）<small>触发最常见、最省成本的一族；也是题库站唯一敢放开的一族</small></h2>
+<h2 id="text">A · 文字动效（13）<small>触发最常见、最省成本的一族；也是题库站唯一敢放开的一族</small></h2>
 <div class="tbl-wrap"><table>
 <tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
 <tr><td class="n">01</td><td>逐行升起</td><td>每行在遮罩下方从下往上顶出</td><td><span class="tag mid">低</span></td><td>未用 · 长文标题可试</td></tr>
@@ -114,6 +114,7 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 <tr><td class="n">10</td><td>逐词点亮</td><td>段落随阅读线由暗转亮</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> 长文页 <code>/m/vol-*/</code></td></tr>
 <tr><td class="n">11</td><td>词轮换</td><td>同一个位置轮流换词</td><td><span class="tag mid">低</span></td><td>未用 · 首屏副标题可选</td></tr>
 <tr><td class="n">12</td><td>ASCII 重绘</td><td>整屏用字符重画，带波纹</td><td><span class="tag mid">低</span></td><td><span class="tag on">已用</span> 虚练台 <code>/l/</code> 标题条</td></tr>
+<tr><td class="n">12A</td><td>逐句演透</td><td>长文按句切分，滚到哪句亮哪句，读完定格</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> 评估页 <code>/ref/think/</code>（主落点）+ 长文页 <code>/m/vol-*/</code> 分节内（12-26 起，替掉按段点亮）</td></tr>
 </table></div>
 
 <h2 id="enter">B · 入场与转场（6）<small>决定「第一次看见」的质感；静态站最容易踩的是转场那一条</small></h2>
@@ -180,7 +181,7 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 <tr><td class="n">51</td><td>网格重排</td><td>筛选时卡片飞向新位置</td><td><span class="tag mid">高</span></td><td><span class="tag no">不做</span> 搜索要即时，飞格子会拖慢</td></tr>
 </table></div>
 
-<h2 id="bg">G · 背景装饰（9）<small>成本最低、最容易被滥用的一族；本站只在展示页和横幅放</small></h2>
+<h2 id="bg">G · 背景装饰（10）<small>成本最低、最容易被滥用的一族；本站只在展示页和横幅放</small></h2>
 <div class="tbl-wrap"><table>
 <tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
 <tr><td class="n">52</td><td>液态扭曲</td><td>逐行正弦位移重绘画面</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 顶部横幅</td></tr>
@@ -192,6 +193,7 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 <tr><td class="n">58</td><td>漂浮图形</td><td>小图形各自上下浮动</td><td><span class="tag">低</span></td><td>未用</td></tr>
 <tr><td class="n">59</td><td>边框流光</td><td>光带绕边框跑一圈</td><td><span class="tag mid">低</span></td><td>未用 · 新功能入口可用</td></tr>
 <tr><td class="n">60</td><td>点阵感应</td><td>点阵按指针距离亮起</td><td><span class="tag mid">中</span></td><td>未用</td></tr>
+<tr><td class="n">60A</td><td>竖纹玻璃</td><td>细竖线纹理 + 顶部内高光，纯静态 CSS，不进帧</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> 长文页卷首信息卡 <code>/m/vol-*/</code> + 本页统计卡</td></tr>
 </table></div>
 
 <h2 id="state">H · 加载与状态（5）<small>最不显眼但最影响「这站靠不靠谱」的一族</small></h2>
@@ -227,10 +229,10 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 <b>04 环形进度</b>（H 族）：背诵台的分段进度环，一眼知道还剩多少。<br>
 <b>05 裁切揭示</b>（B 族）：长文页每节标题的进场，替代现在直白的跳转感。
 </div>
-<p class="mini">这五条都写进了待办，但我不会为了「凑满 65」而硬做——工具页（刷题、背题、读知识点）的纪律是：要读字的地方不加持续动效。上面不做的那几条，理由都写在表里。</p>
+<p class="mini">这五条都写进了待办，但我不会为了「凑满 67」而硬做——工具页（刷题、背题、读知识点）的纪律是：要读字的地方不加持续动效。上面不做的那几条，理由都写在表里。</p>
 
 <h2>函数在哪<small>一条效果一个函数，页面引一行就调</small></h2>
-<div class="note">全部在 <code>site/ref/motion-kit.js</code>：boom / wave / spiral / particles / ascii / shatter / tilt / venom / count / reveal / sweep / bar / ripple / mag / grain / draw，共 16 个函数，零依赖。全部在系统「减少动画」时降级成静态一帧；指针类在触屏上完全不触发。</div>
+<div class="note">全部在 <code>site/ref/motion-kit.js</code>：boom / wave / spiral / particles / ascii / shatter / tilt / venom / count / reveal / sweep / bar / ripple / mag / grain / draw / sentence / glaze，共 18 个函数，零依赖。全部在系统「减少动画」时降级成静态一帧；指针类在触屏上完全不触发。</div>
 
 <p class="mini" style="margin-top:22px"><a href="../">← 回参考库首页</a> · <a href="../links/">链接归档</a> · <a href="../notes/">处理规则</a></p>
 </div>
@@ -243,6 +245,9 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
   M.bar(document.querySelector('.hd'), {from: 240});
   var sh = document.getElementById('stillHost');
   if (sh) { sh.textContent = ''; M.switchUI(sh); }
+  /* 60A 竖纹玻璃：统计卡是这条效果在站内的第二个落点 */
+  var kg = document.getElementById('ktGlaze');
+  if (kg) M.glaze(kg, {step: 6});
 })();
 </script>
 </body>

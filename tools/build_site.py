@@ -1062,7 +1062,7 @@ MOTION_HTML = """
 # ---- 长文页动效（2026-12-26）：docs/m/vol-*/ 阅读追踪 + 顶栏收起 ----
 # 这些页可能由别的会话直接写进 docs，源不在本仓库，所以按产物幂等注入。
 VOL_MOTION_HTML = """
-<!--ldvol-motion-->
+<!--ldvol-motion:v2-->
 <script src="%(root)sref/motion-kit.js"></script>
 <script>
 (function(){
@@ -1070,22 +1070,34 @@ VOL_MOTION_HTML = """
   var M = window.LDMotion;
   M.bar(document.querySelector('.hd'), {from: 220});
   var root = document.querySelector('main') || document.body;
-  /* 阅读追踪：段落随阅读线由暗转亮，读完保持亮 */
-  M.sweep(root, {line: 0.60, dim: 0.62});
+  /* 逐句演透：段落按句切分，滚到哪句亮哪句（上一版是按段点亮，颗粒太粗） */
+  M.sentence(root, {line: 0.58, dim: 0.28});
+  /* 竖纹玻璃：卷首信息卡与目录块 */
+  ['.hero-r', '.coursenav', '.note'].forEach(function(sel){
+    var el = document.querySelector(sel);
+    if (el) M.glaze(el, {});
+  });
 })();
 </script>
 """
 
+_LDVOL_RE = __import__("re").compile(r"<!--ldvol-motion[^>]*-->[\s\S]*?</script>\s*", __import__("re").I)
 
-def _finish_volpages():
+
+def _finish_volpages(force=False):
     import glob as _g
     _DOCS = os.path.join(ROOT, "docs")
     n = 0
     for p in sorted(_g.glob(os.path.join(_DOCS, "m", "vol-*", "index.html"))):
         try:
             s = open(p, encoding="utf-8").read()
-            if "ldvol-motion" in s or "</body>" not in s:
+            if "</body>" not in s:
                 continue
+            has = "ldvol-motion" in s
+            if has and "ldvol-motion:v2" in s and not force:
+                continue
+            if has:                       # 剥离旧版再插，保证可重复执行
+                s = _LDVOL_RE.sub("", s)
             s = s.replace("</body>", (VOL_MOTION_HTML % {"root": "../../"}) + "</body>", 1)
             open(p, "w", encoding="utf-8", newline="\n").write(s)
             n += 1

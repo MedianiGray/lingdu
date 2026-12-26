@@ -678,5 +678,77 @@
     return { update: upd };
   };
 
+  /* ---------- 19 逐句演透：长文按句点亮，滚到哪句亮哪句 ---------- */
+  K.sentence = function (root, opt) {
+    opt = opt || {};
+    if (reduce()) return;
+    var line = (opt.line == null ? 0.58 : opt.line);
+    var dim = (opt.dim == null ? 0.28 : opt.dim);
+    var cap = opt.max || 1400;
+    var spans = [];
+    var blocks = [].slice.call(root.querySelectorAll(opt.sel || 'p,li'));
+    function addSent(frag, text) {
+      var sp = document.createElement('span');
+      sp.className = 'ld-sent';
+      sp.textContent = text;
+      sp.style.cssText = 'opacity:' + dim + ';transition:opacity .38s ease';
+      frag.appendChild(sp);
+      spans.push(sp);
+    }
+    for (var i = 0; i < blocks.length && spans.length < cap; i++) {
+      var b = blocks[i];
+      if (b.children.length) continue;                  // 含标签的段落跳过，不动原结构
+      var txt = b.textContent || '';
+      if (txt.length < 8) continue;
+      var parts = txt.split(/([。！？；!?;])/);           // 保留标点，一个字符都不删
+      var frag = document.createDocumentFragment(), buf = '';
+      for (var j = 0; j < parts.length; j++) {
+        buf += parts[j];
+        if (j % 2 === 1) { addSent(frag, buf); buf = ''; }
+      }
+      if (buf) addSent(frag, buf);
+      b.textContent = '';
+      b.appendChild(frag);
+    }
+    if (!spans.length) return;
+    var raf = 0;
+    function upd() {
+      raf = 0;
+      var ly = innerHeight * line;
+      for (var k = 0; k < spans.length; k++) {
+        var s = spans[k];
+        if (s.offsetParent === null) continue;          // 所在区块没显示，先不动
+        var r = s.getBoundingClientRect();
+        if (!r.width && !r.height) continue;            // 隐藏容器量出 0，别当成「在阅读线上方」
+        if (r.top < ly) { if (s.style.opacity !== '1') s.style.opacity = '1'; }
+        else if (r.top > ly + 40) { if (s.style.opacity !== String(dim)) s.style.opacity = String(dim); }
+      }
+    }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd);
+    /* 本站的卷页是分节切换（hidden/class 变），切完要按新位置重算，否则整节一次全亮 */
+    if (window.MutationObserver) {
+      try {
+        new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(upd); })
+          .observe(root, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+      } catch (e) {}
+    }
+    upd();
+    return { update: upd, count: spans.length };
+  };
+
+  /* ---------- 20 竖纹玻璃：细竖线纹理 + 内高光，纯静态不进帧 ---------- */
+  K.glaze = function (host, opt) {
+    if (!host) return;
+    opt = opt || {};
+    var step = opt.step || 7, ink = opt.ink || '14,90,70';
+    host.style.backgroundImage =
+      'repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 1px,rgba(255,255,255,0) 1px ' + step + 'px),' +
+      'linear-gradient(180deg,rgba(255,255,255,.72),rgba(' + ink + ',.05))';
+    host.style.border = '1px solid rgba(' + ink + ',.14)';
+    host.style.borderRadius = opt.radius || '14px';
+    host.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.95),0 1px 3px rgba(' + ink + ',.07)';
+  };
+
   window.LDMotion = K;
 })();

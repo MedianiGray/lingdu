@@ -155,6 +155,8 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
   M.bar(document.querySelector('.hd'), {from: 260});
   var h = document.getElementById('stillHost');
   if (h) { h.textContent = ''; M.switchUI(h); }
+  /* 12A 逐句演透：这页是散文式评估，滚到哪句读哪句，读完定格不闪 */
+  M.sentence(document.querySelector('main') || document.body, {line: 0.60, dim: 0.34});
 })();
 </script>
 </body>
