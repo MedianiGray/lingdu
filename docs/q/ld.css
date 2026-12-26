@@ -10,6 +10,8 @@
 
 
 
+
+
 *{box-sizing:border-box}
 :root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--card:#fff;--accent:#0E5A46;--mark:#0E5A46}
 html[data-theme="dark"]{--bg:#14171A;--fg:#E8EAEC;--dim:#9AA2AA;--line:#2A2F33;--card:#1B1F22;--accent:#7FCDB4;--mark:#7FCDB4}
