@@ -17,85 +17,85 @@ a{color:inherit;text-decoration:none}
 /* 顶部 */
 .top{position:sticky;top:0;z-index:9;background:rgba(247,247,244,.94);
 backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
-.top .in{max-width:760px;margin:0 auto;padding:8px 14px 8px}
-.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub)}
-.crumb a{color:var(--g);font-weight:600}
+.top .in{max-width:760px;margin:0 auto;padding:var(--sp-4) var(--sp-6) var(--sp-4)}
+.crumb{display:flex;align-items:center;gap:var(--sp-3);font-size:var(--fs-2);color:var(--sub)}
+.crumb a{color:var(--g);font-weight:var(--fw-2)}
 .crumb i{font-style:normal;opacity:.5}
-h1{display:flex;align-items:baseline;gap:9px;margin:3px 0 8px;font-size:20px;letter-spacing:-.3px}
-h1 em{font-style:normal;font-size:12.5px;font-weight:500;color:var(--sub);letter-spacing:0}
+h1{display:flex;align-items:baseline;gap:var(--sp-4);margin:var(--sp-1) 0 8px;font-size:var(--fs-6);letter-spacing:-.3px}
+h1 em{font-style:normal;font-size:var(--fs-2);font-weight:var(--fw-1);color:var(--sub);letter-spacing:0}
 
 /* 搜索框 */
-.sbox{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;background:var(--card);
+.sbox{display:flex;align-items:center;gap:var(--sp-4);height:44px;padding:0 12px;background:var(--card);
 border:1px solid var(--line);border-radius:13px;box-shadow:0 1px 2px rgba(20,30,25,.04)}
-.sbox .ic{font-size:15px;color:var(--sub)}
-.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15.5px;color:var(--ink)}
+.sbox .ic{font-size:var(--fs-4);color:var(--sub)}
+.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:var(--fs-4);color:var(--ink)}
 .sbox input::placeholder{color:#9AA39D}
 .sbox .clr{display:none;width:24px;height:24px;border:0;border-radius:50%;background:#E8EAE6;
-color:var(--sub);font-size:15px;line-height:1;cursor:pointer}
+color:var(--sub);font-size:var(--fs-4);line-height:1;cursor:pointer}
 .sbox.has .clr{display:block}
 
 /* 分类 chips */
-.chips{display:flex;flex-wrap:wrap;gap:7px;padding:9px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-3);padding:var(--sp-4) 0 2px}
 .chip{flex:0 0 auto;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;
 background:var(--card);color:var(--sub);font:500 13px/28px inherit;cursor:pointer;white-space:nowrap}
-.chip i{font-style:normal;opacity:.55;font-size:12px;margin-left:2px}
+.chip i{font-style:normal;opacity:.55;font-size:var(--fs-2);margin-left:var(--sp-1)}
 .chip.on{background:var(--g);border-color:var(--g);color:#fff}
 .chip.on i{opacity:.75}
 
 /* 分组 */
-main{padding-top:14px}
+main{padding-top:var(--sp-6)}
 .grp{margin:0 0 15px}
-.gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 3px 7px}
-.gh b{font-size:14px;font-weight:700;color:var(--g2);letter-spacing:.1px}
-.gh span{font-size:12px;color:var(--sub)}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-5);padding:0 3px 7px}
+.gh b{font-size:var(--fs-3);font-weight:var(--fw-3);color:var(--g2);letter-spacing:.1px}
+.gh span{font-size:var(--fs-2);color:var(--sub)}
 .grp ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);
 border-radius:15px;overflow:hidden}
 .grp li+li{border-top:1px solid var(--line)}
-.grp li a{display:flex;align-items:center;gap:10px;padding:13px 14px;min-height:52px}
+.grp li a{display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-6) var(--sp-6);min-height:52px}
 .grp li a:active{background:var(--soft)}
-.t{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.35;
+.t{flex:1;min-width:0;font-size:var(--fs-4);font-weight:var(--fw-2);line-height:var(--lh-2);
 overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.meta{flex:0 0 auto;font-size:12.5px;color:var(--sub);text-align:right}
-.meta b{font-weight:700;color:var(--g);font-size:13.5px}
-.go{flex:0 0 auto;color:#B7BEB9;font-size:15px}
+.meta{flex:0 0 auto;font-size:var(--fs-2);color:var(--sub);text-align:right}
+.meta b{font-weight:var(--fw-3);color:var(--g);font-size:var(--fs-3)}
+.go{flex:0 0 auto;color:#B7BEB9;font-size:var(--fs-4)}
 /* 库内模块入口：大分类下面的小模块目录（2026-12-26）*/
 .grp li{display:flex;align-items:center}
 .grp li>a:first-child{flex:1;min-width:0}
-.grp li a.mod{flex:0 0 auto;margin:0 10px 0 0;padding:4px 9px;border:1px solid var(--line);
- border-radius:999px;font-size:12px;color:var(--g);min-height:0;gap:0;background:#fff}
+.grp li a.mod{flex:0 0 auto;margin:0 10px 0 0;padding:var(--sp-2) var(--sp-4);border:1px solid var(--line);
+ border-radius:999px;font-size:var(--fs-2);color:var(--g);min-height:0;gap:0;background:#fff}
 .grp li a.mod:active{background:var(--soft)}
 .grp li a:active .go{color:var(--g)}
 
 /* 长文复习卷 */
-.sep{display:flex;align-items:center;gap:10px;margin:20px 2px 11px;color:var(--sub);font-size:12.5px}
+.sep{display:flex;align-items:center;gap:var(--sp-5);margin:var(--sp-8) var(--sp-1) var(--sp-5);color:var(--sub);font-size:var(--fs-2)}
 .sep:before,.sep:after{content:"";height:1px;background:var(--line);flex:1}
 .rev ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
 .rev li+li{border-top:1px solid var(--line)}
-.rev li a{display:flex;align-items:center;gap:10px;padding:13px 14px}
+.rev li a{display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-6) var(--sp-6)}
 .rev li a:active{background:var(--soft)}
-.rev .t{font-weight:600;font-size:15px}
+.rev .t{font-weight:var(--fw-2);font-size:var(--fs-4)}
 
 /* 空状态 / 页脚 */
-.empty{display:none;padding:34px 10px;text-align:center;color:var(--sub);font-size:14px}
-.empty b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
-.foot{margin:22px 0 0;text-align:center;font-size:13px;color:var(--sub)}
-.foot a{display:inline-block;margin:10px 0 0;padding:11px 22px;border-radius:12px;
-background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:600}
+.empty{display:none;padding:34px 10px;text-align:center;color:var(--sub);font-size:var(--fs-3)}
+.empty b{display:block;font-size:var(--fs-4);color:var(--ink);margin-bottom:var(--sp-2)}
+.foot{margin:22px 0 0;text-align:center;font-size:var(--fs-3);color:var(--sub)}
+.foot a{display:inline-block;margin:var(--sp-5) 0 0;padding:var(--sp-5) 22px;border-radius:12px;
+background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:var(--fw-2)}
 .hide{display:none!important}
 @media (max-width:520px){
-  .chip{height:27px;padding:0 9px;font-size:12.5px;line-height:25px}
+  .chip{height:27px;padding:0 9px;font-size:var(--fs-2);line-height:25px}
   .chip i{display:none}
-  .chips{gap:6px}
+  .chips{gap:var(--sp-3)}
 /* 大分类折叠（图片手风琴的功能版，2026-12-26）：点标题收起，再点别的就单开一组 */
 .gh{cursor:pointer;user-select:none;-webkit-user-select:none}
-.gh b::before{content:'▾';display:inline-block;width:14px;margin-right:4px;font-size:11px;
+.gh b::before{content:'▾';display:inline-block;width:14px;margin-right:var(--sp-2);font-size:var(--fs-1);
   color:var(--sub);transition:transform .22s ease;transform-origin:50% 45%}
 .grp.fold .gh b::before{transform:rotate(-90deg)}
 .grp ul{transition:opacity .2s ease}
 .grp.fold ul,.grp.fold li{display:none}
-.gh .foldtip{font-size:11px;color:var(--mute)}
-  .gh b{font-size:13.5px}
-  .t{font-size:14.5px}
+.gh .foldtip{font-size:var(--fs-1);color:var(--mute)}
+  .gh b{font-size:var(--fs-3)}
+  .t{font-size:var(--fs-4)}
 }
 @media (min-width:680px){
   .grp ul{display:grid;grid-template-columns:1fr 1fr}
@@ -110,6 +110,17 @@ background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:6
   .sbox .clr{background:#2A3430;color:#9AA69F}
 }
 </style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head>
 <body>
 <div class="top"><div class="in">

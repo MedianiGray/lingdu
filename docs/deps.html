@@ -9,8 +9,19 @@
 <meta name="theme-color" content="#0E5A46">
 <link rel="stylesheet" href="./assets/course.css">
 <style>
-  .mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--sub,#555)}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:var(--fs-2);color:var(--sub,#555)}
   .card table.fix td{vertical-align:top}
+</style>
+<style id="lingdu-tokens">
+body{line-height:var(--lh-4)}
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
 </style>
 </head>
 <body>
@@ -58,7 +69,7 @@
   <th style="text-align:right">引用</th><th>行号（前 6 处）</th></tr></thead><tbody><tr><td><code>ld.final.v1</code></td><td>platform.js</td><td style="text-align:right">1</td><td class="mono">platform.js:600</td></tr><tr><td><code>ld.labmode</code></td><td>vrp.js</td><td style="text-align:right">2</td><td class="mono">vrp.js:1647, vrp.js:1673</td></tr><tr><td><code>ld.py.v1</code></td><td>platform.js、pylab.js、vrp.js</td><td style="text-align:right">3</td><td class="mono">platform.js:31, pylab.js:10, vrp.js:1610</td></tr><tr><td><code>ld.syl.v1</code></td><td>platform.js</td><td style="text-align:right">1</td><td class="mono">platform.js:766</td></tr><tr><td><code>ld.vrp.v2</code></td><td>platform.js、vrp.js</td><td style="text-align:right">2</td><td class="mono">platform.js:23, vrp.js:11</td></tr><tr><td><code>ld.wps2d.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">app.js:5792</td></tr><tr><td><code>tikuHub.cloud.v1</code></td><td>app.js</td><td style="text-align:right">5</td><td class="mono">app.js:591, app.js:3747, app.js:3759, app.js:3860, app.js:3928</td></tr><tr><td><code>tikuHub.extra.v1</code></td><td>app.js</td><td style="text-align:right">2</td><td class="mono">app.js:1625, app.js:1633</td></tr><tr><td><code>tikuHub.hd.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">app.js:1588</td></tr><tr><td><code>tikuHub.lab.v1</code></td><td>platform.js、vrp.js</td><td style="text-align:right">2</td><td class="mono">platform.js:9, vrp.js:1593</td></tr><tr><td><code>tikuHub.mock.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">app.js:4838</td></tr><tr><td><code>tikuHub.platform.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">app.js:508</td></tr><tr><td><code>tikuHub.set.v1</code></td><td>app.js</td><td style="text-align:right">3</td><td class="mono">app.js:3747, app.js:3862, app.js:3930</td></tr><tr><td><code>tikuHub.set.v2</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">app.js:34</td></tr><tr><td><code>tikuHub.sync.v1</code></td><td>app.js</td><td style="text-align:right">1</td><td class="mono">app.js:3713</td></tr><tr><td><code>tikuHub.v2</code></td><td>app.js</td><td style="text-align:right">4</td><td class="mono">app.js:33, app.js:3747, app.js:3858, app.js:3926</td></tr><tr><td><code>tikuHub.vol.v1</code></td><td>app.js</td><td style="text-align:right">4</td><td class="mono">app.js:3471, app.js:3747, app.js:3859, app.js:3927</td></tr><tr><td><code>tikuHub.volLocal.v1</code></td><td>app.js</td><td style="text-align:right">4</td><td class="mono">app.js:3509, app.js:3747, app.js:3861, app.js:3929</td></tr></tbody></table>
   <div class="tip">这张表是把 <code>localStorage</code> 的键名从代码里抓出来对行号，不是靠回忆。
   动态拼出来的键（下面这几个前缀 + 后缀）扫不到字面量，单独列出，改的时候要连拼接处一起改。</div>
-  <p class="mono" style="margin:4px 0">ld.wps2d.…</p></div>
+  <p class="mono" style="margin:var(--sp-2) 0">ld.wps2d.…</p></div>
 
   <h2>04 同名函数 <small>包在各自的 IIFE 里所以不报错，但同一件事被写了两遍以上</small></h2>
   <div class="card"><table class="fix"><thead><tr><th>函数</th>

@@ -14,11 +14,11 @@
        font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
        -webkit-font-smoothing:antialiased}
   .wrap{max-width:760px;margin:0 auto;padding:44px 20px 80px}
-  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:8px}
-  h1{margin:0 0 8px;font-size:26px;line-height:1.35;letter-spacing:.3px}
-  .lede{margin:0;color:#3d4a43;font-size:15px}
-  .src{margin:14px 0 0;font-size:12.5px;color:var(--mute)}
-  .src b{color:var(--ink);font-weight:600}
+  header{border-bottom:2px solid var(--ink);padding-bottom:var(--sp-7);margin-bottom:var(--sp-4)}
+  h1{margin:0 0 8px;font-size:26px;line-height:var(--lh-2);letter-spacing:.3px}
+  .lede{margin:0;color:#3d4a43;font-size:var(--fs-4)}
+  .src{margin:var(--sp-6) 0 0;font-size:var(--fs-2);color:var(--mute)}
+  .src b{color:var(--ink);font-weight:var(--fw-2)}
 
   /* 链条 */
   .chain{margin-top:34px;position:relative}
@@ -28,33 +28,43 @@
   .dot{position:absolute;left:10px;top:5px;width:20px;height:20px;border-radius:50%;
        border:2px solid var(--line);background:var(--paper);transition:.45s}
   .node.on .dot{border-color:var(--red);background:var(--red);box-shadow:0 0 0 5px rgba(168,35,42,.12)}
-  .node h2{margin:0 0 10px;font-size:17px}
-  .node h2 small{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:3px;letter-spacing:.2px}
-  .q{border-left:3px solid var(--red);padding:2px 0 2px 12px;color:#7d1a20;font-size:15px;margin:0 0 8px}
-  .a{margin:0 0 8px;font-size:14.5px;color:#2c3833}
-  .v{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
+  .node h2{margin:0 0 10px;font-size:var(--fs-5)}
+  .node h2 small{display:block;font-size:var(--fs-2);color:var(--mute);font-weight:var(--fw-1);margin-top:var(--sp-1);letter-spacing:.2px}
+  .q{border-left:3px solid var(--red);padding:var(--sp-1) 0 2px 12px;color:#7d1a20;font-size:var(--fs-4);margin:0 0 8px}
+  .a{margin:0 0 8px;font-size:var(--fs-4);color:#2c3833}
+  .v{display:inline-block;font-size:var(--fs-2);padding:var(--sp-1) var(--sp-4);border-radius:20px;border:1px solid var(--line);color:var(--mute)}
   .v.ok{border-color:#9dd3bf;background:#eef8f4;color:#0b6b52}
   .v.no{border-color:#f0c2c2;background:#fdf0f0;color:#9c2229}
 
   /* 结算 */
   .pay{margin:26px 0 0;padding:26px 22px;background:#101a15;color:#f3efe6;border-radius:14px;text-align:center}
-  .pay .cap{font-size:12.5px;letter-spacing:2px;color:#8fa89b;text-transform:uppercase}
-  .num{font:700 54px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px;margin:10px 0 4px;
+  .pay .cap{font-size:var(--fs-2);letter-spacing:2px;color:#8fa89b;text-transform:uppercase}
+  .num{font:700 54px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px;margin:var(--sp-5) 0 4px;
        font-variant-numeric:tabular-nums;transition:color .4s}
   .num.hit{color:#ff8a7a}
-  .num .unit{font-size:15px;font-weight:400;color:#8fa89b;margin-left:7px;letter-spacing:0}
-  .pay p{margin:10px 0 0;font-size:14px;color:#c9d6cf}
-  .pay .punch{font-size:19px;color:#fff;margin-top:14px;line-height:1.6}
+  .num .unit{font-size:var(--fs-4);font-weight:var(--fw-1);color:#8fa89b;margin-left:var(--sp-3);letter-spacing:0}
+  .pay p{margin:var(--sp-5) 0 0;font-size:var(--fs-3);color:#c9d6cf}
+  .pay .punch{font-size:var(--fs-6);color:#fff;margin-top:var(--sp-6);line-height:var(--lh-4)}
 
   /* 复用 */
-  .reuse{margin-top:36px;border-top:1px solid var(--line);padding-top:20px}
-  .reuse h2{font-size:16px;margin:0 0 12px}
-  .reuse table{width:100%;border-collapse:collapse;font-size:13.5px}
-  .reuse th,.reuse td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid #e8e2d6;vertical-align:top}
-  .reuse th{font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.5px}
-  code{font:13px ui-monospace,Menlo,monospace;background:#efe9dd;padding:1px 5px;border-radius:4px}
-  footer{margin-top:34px;font-size:12px;color:var(--mute);line-height:1.9}
+  .reuse{margin-top:36px;border-top:1px solid var(--line);padding-top:var(--sp-8)}
+  .reuse h2{font-size:var(--fs-4);margin:0 0 12px}
+  .reuse table{width:100%;border-collapse:collapse;font-size:var(--fs-3)}
+  .reuse th,.reuse td{text-align:left;padding:var(--sp-4) var(--sp-4) var(--sp-4) 0;border-bottom:1px solid #e8e2d6;vertical-align:top}
+  .reuse th{font-weight:var(--fw-2);color:var(--mute);font-size:var(--fs-2);letter-spacing:.5px}
+  code{font:13px ui-monospace,Menlo,monospace;background:#efe9dd;padding:var(--sp-1) var(--sp-2);border-radius:4px}
+  footer{margin-top:34px;font-size:var(--fs-2);color:var(--mute);line-height:var(--lh-6)}
   @media (max-width:520px){.num{font-size:40px}h1{font-size:21px}}
+</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
 </style>
 </head>
 <body>
@@ -118,7 +128,7 @@
     <tr><td>字面成立 / 实质击穿</td><td>这一环的判定。<b>这是全篇唯一的判断位，其余都是事实</b></td></tr>
     <tr><td>一亿 → 一</td><td>账面对比实际的落差，用一个数字收尾，不写评论</td></tr>
   </table>
-  <p style="font-size:13px;color:var(--mute);margin-top:12px">例子：题库站「错题必须订正」这条规矩，字面成立的方式可以是不看解析只抄答案；「每天刷 50 题」可以是连点选择不读题。链子搭起来，漏洞自己会说话。</p>
+  <p style="font-size:var(--fs-3);color:var(--mute);margin-top:var(--sp-6)">例子：题库站「错题必须订正」这条规矩，字面成立的方式可以是不看解析只抄答案；「每天刷 50 题」可以是连点选择不读题。链子搭起来，漏洞自己会说话。</p>
 </div>
 
 <footer>
@@ -146,7 +156,7 @@
     numEl.textContent = '1';
     numEl.classList.add('hit');
     document.getElementById('punch').insertAdjacentHTML('afterend',
-      '<p style="font-size:13px;color:#8fa89b;margin-top:8px">（静态终态：一亿 → 一）</p>');
+      '<p style="font-size:var(--fs-3);color:#8fa89b;margin-top:var(--sp-4)">（静态终态：一亿 → 一）</p>');
     return;
   }
 

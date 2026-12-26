@@ -13,15 +13,26 @@ html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:24px}
 .wrap{width:100%;max-width:520px}
 .code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
-h1{font-size:26px;line-height:1.3;margin:10px 0 8px;letter-spacing:-.01em}
-p{margin:0 0 18px;color:var(--sub);font-size:15px}
-ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px}
-a.go{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;transition:border-color .15s,transform .15s}
+h1{font-size:26px;line-height:var(--lh-2);margin:var(--sp-5) 0 8px;letter-spacing:-.01em}
+p{margin:0 0 18px;color:var(--sub);font-size:var(--fs-4)}
+ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:var(--sp-4)}
+a.go{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-6);padding:var(--sp-6) var(--sp-6);background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:var(--fs-4);transition:border-color .15s,transform .15s}
 a.go:hover{border-color:var(--g);transform:translateY(-1px)}
-a.go small{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
-.foot{font-size:13px;color:var(--mute)}
+a.go small{color:var(--mute);font-size:var(--fs-2);font-variant-numeric:tabular-nums}
+.foot{font-size:var(--fs-3);color:var(--mute)}
 .foot a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
 </style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head><body>
 <div class="wrap">
   <div class="code">404 · not found</div>

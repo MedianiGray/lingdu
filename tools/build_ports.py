@@ -590,3 +590,15 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# ---- 生成之后收尾：样式收敛 + 无障碍兜底（保证产物与源码同一条流水线）----
+def _polish():
+    try:
+        import postbuild_polish as _pb
+        _pb.polish(apply=True)
+    except Exception as _e:
+        print("postbuild_polish 跳过：", _e)
+
+
+if __name__ == "__main__":
+    _polish()

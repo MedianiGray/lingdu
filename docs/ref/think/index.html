@@ -14,20 +14,20 @@ html,body{margin:0;background:var(--bg);color:var(--ink);
   font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-decoration:none}
 .wrap{max-width:820px;margin:0 auto;padding:0 18px 70px}
-.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;
+.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-5) var(--sp-6);
   background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hd a.bk{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--sub);
+.hd a.bk{border:1px solid var(--line);border-radius:999px;padding:var(--sp-2) var(--sp-6);font-size:var(--fs-3);color:var(--sub);
   flex:none;white-space:nowrap;background:#fff}
-.hd .ttl{font-size:14px;font-weight:650;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hd .tag{margin-left:auto;font-size:11.5px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;
-  padding:3px 9px;flex:none;white-space:nowrap;background:#fff}
-h1{font-size:clamp(22px,5.8vw,28px);line-height:1.34;margin:22px 0 8px;letter-spacing:-.02em}
-.lead{color:var(--sub);font-size:14px;margin:0 0 6px;max-width:40em}
-h2{font-size:16.5px;margin:34px 0 4px;scroll-margin-top:64px}
-h2 small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin-top:3px}
-h3{font-size:14.5px;margin:18px 0 4px}
-p{margin:8px 0}
-.items{margin:10px 0 0;padding:0;list-style:none}
+.hd .ttl{font-size:var(--fs-3);font-weight:var(--fw-2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .tag{margin-left:auto;font-size:var(--fs-1);color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;
+  padding:var(--sp-1) var(--sp-4);flex:none;white-space:nowrap;background:#fff}
+h1{font-size:clamp(22px,5.8vw,28px);line-height:var(--lh-2);margin:22px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--sub);font-size:var(--fs-3);margin:0 0 6px;max-width:40em}
+h2{font-size:var(--fs-5);margin:34px 0 4px;scroll-margin-top:64px}
+h2 small{display:block;font-size:var(--fs-2);color:var(--mute);font-weight:var(--fw-1);margin-top:var(--sp-1)}
+h3{font-size:var(--fs-4);margin:var(--sp-7) 0 4px}
+p{margin:var(--sp-4) 0}
+.items{margin:var(--sp-5) 0 0;padding:0;list-style:none}
 .items.c1{counter-reset:it 0}
 .items.c1 li{counter-increment:it}
 .items.c2{counter-reset:it 4}
@@ -36,34 +36,45 @@ p{margin:8px 0}
 .items.c3 li{counter-increment:it}
 .items.c4{counter-reset:it 10}
 .items.c4 li{counter-increment:it}
-.items li{position:relative;padding:9px 0 9px 44px;border-bottom:1px dashed #E4EDE8;
-  font-size:14.5px;line-height:1.7}
+.items li{position:relative;padding:var(--sp-4) 0 9px 44px;border-bottom:1px dashed #E4EDE8;
+  font-size:var(--fs-4);line-height:var(--lh-5)}
 .items li:last-child{border-bottom:0}
 .items li::before{content:counter(it);position:absolute;left:0;top:12px;width:26px;text-align:right;
   font:600 12px/1.5 var(--mono);color:#9AB3A8}
-.items b{font-weight:650;color:#123D31}
+.items b{font-weight:var(--fw-2);color:#123D31}
 .items i{font-style:normal;color:#7F9189;margin:0 8px}
-blockquote{margin:10px 0;padding:9px 14px;border-left:3px solid #9ED5BF;background:#F2F8F5;
-  border-radius:0 10px 10px 0;font-size:13.5px;color:#2F5145}
-.note{border-left:3px solid var(--brand2);background:#EFF7F3;padding:11px 14px;font-size:13px;color:#436053;
-  border-radius:0 10px 10px 0;margin:14px 0}
-.warn{border-left:3px solid #C98B7A;background:#FBF2EF;padding:11px 14px;font-size:13px;color:#7A4A3C;
-  border-radius:0 10px 10px 0;margin:14px 0}
-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0;background:#fff;
+blockquote{margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-6);border-left:3px solid #9ED5BF;background:#F2F8F5;
+  border-radius:0 10px 10px 0;font-size:var(--fs-3);color:#2F5145}
+.note{border-left:3px solid var(--brand2);background:#EFF7F3;padding:var(--sp-5) var(--sp-6);font-size:var(--fs-3);color:#436053;
+  border-radius:0 10px 10px 0;margin:var(--sp-6) 0}
+.warn{border-left:3px solid #C98B7A;background:#FBF2EF;padding:var(--sp-5) var(--sp-6);font-size:var(--fs-3);color:#7A4A3C;
+  border-radius:0 10px 10px 0;margin:var(--sp-6) 0}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-2);margin:var(--sp-5) 0;background:#fff;
   border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#F0F5F2;color:#4F665C;font-weight:600;font-size:11.5px;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:var(--sp-4) var(--sp-5);text-align:left;vertical-align:top}
+th{background:#F0F5F2;color:#4F665C;font-weight:var(--fw-2);font-size:var(--fs-1);white-space:nowrap}
 tr:last-child td{border-bottom:0}
-td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11px;color:#2C6353}
-.mini{font-size:12px;color:var(--mute)}
-.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid #BFD8CD;
-  color:var(--brand);background:#F2F8F5;white-space:nowrap;font-weight:600}
+td code{background:#EEF4F1;border-radius:4px;padding:var(--sp-1) var(--sp-2);font-family:var(--mono);font-size:var(--fs-1);color:#2C6353}
+.mini{font-size:var(--fs-2);color:var(--mute)}
+.tag{display:inline-block;font-size:var(--fs-1);padding:var(--sp-1) var(--sp-3);border-radius:999px;border:1px solid #BFD8CD;
+  color:var(--brand);background:#F2F8F5;white-space:nowrap;font-weight:var(--fw-2)}
 .tag.t{color:#7A5C2E;border-color:#E0D5B8;background:#FBF7EC}
 .tag.j{color:#9B5B4F;border-color:#E3C9C4;background:#FBF1EF}
-@media (max-width:520px){ .hd{gap:8px;padding:10px 12px} .hd a.bk{font-size:12.5px;padding:5px 10px}
-  .hd .ttl{font-size:13px} .hd .tag{font-size:11px;padding:3px 8px}
-  .items li{font-size:14px;padding-left:36px} }
+@media (max-width:520px){ .hd{gap:var(--sp-4);padding:var(--sp-5) var(--sp-6)} .hd a.bk{font-size:var(--fs-2);padding:var(--sp-2) var(--sp-5)}
+  .hd .ttl{font-size:var(--fs-3)} .hd .tag{font-size:var(--fs-1);padding:var(--sp-1) var(--sp-4)}
+  .items li{font-size:var(--fs-3);padding-left:36px} }
 </style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head>
 <body>
 
@@ -144,7 +155,7 @@ td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--m
 <div class="warn"><b>没做的一件：</b>那 7 条 DeepSeek 分享链接我<b>没有打开读</b>。所以凡涉及 2025 年那些对话，一律算转述——「一至三共十条有出处」这句我只能照记，不能替你背书。<span class="tag t">转述</span></div>
 
 <p class="mini">上一版按「四模型 + 一个魂」排，已作废；以本页十四条为准。作废原因是这页开头那句：一次只用一个分类标准。</p>
-<p class="mini" style="margin-top:18px"><a href="../">← 回参考库</a> · <a href="../motion/">动效全景</a> · <a href="../notes/">处理规则</a></p>
+<p class="mini" style="margin-top:var(--sp-7)"><a href="../">← 回参考库</a> · <a href="../motion/">动效全景</a> · <a href="../notes/">处理规则</a></p>
 </div>
 
 <script src="../motion-kit.js"></script>

@@ -8,6 +8,16 @@
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><path d="M8 22h16M11 16h10M14 10h4" stroke="%23fff" stroke-width="2.4" stroke-linecap="round"/></svg>'>
 <link rel="stylesheet" href="./assets/course.css">
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -585,14 +595,14 @@ display ap all</pre>
         <li>OSPF 单区域：<code>ospf 1</code> / <code>area 0</code> / <code>network</code></li>
         <li>综合：新 VLAN 接进聚合口与 OSPF</li>
       </ol>
-      <p style="margin-top:12px"><a class="bk-go" href="./m/lab-vrp/">进虚练台开练（16 关）→</a></p>
+      <p style="margin-top:var(--sp-6)"><a class="bk-go" href="./m/lab-vrp/">进虚练台开练（16 关）→</a></p>
     </div>
     <div class="card">
       <h3 style="margin-top:0">为什么按这个顺序练</h3>
-      <p style="font-size:13.5px;color:var(--sub)">期末配置题的错误九成出在头三步：VLAN 没建、口没划、trunk 没放通。前 8 关把这几个动作练成肌肉记忆，后 8 关接着上聚合、单臂、浮动路由、DHCP、ACL、NAT、OSPF——正好是第 13 章综合题的零件。</p>
-      <p style="font-size:13.5px;color:var(--sub)">判分看的是设备状态（VLAN 表、接口 pvid、trunk 允许列表、路由表、地址池、ACL 规则），不是你敲了哪行字；改错会判不过。换关会自动回到用户视图，省得你手动 <code>quit</code>。</p>
-      <p style="font-size:13.5px;color:var(--sub)">练完回 <a href="./b/">网络赛道题库</a>做选择判断，两边考点是同一套。</p>
-      <p style="font-size:13.5px;color:var(--sub)"><b>和国家平台对齐的三件事</b>：每关按判分点赋分（10 分制，缺哪个点写清楚，不是过/不过）；能导出实验报告（关卡明细 + 得分 + 参考命令）；能一键把本关脚本搬到 eNSP 真机做（给型号和连线）。没做的是 3D 场景和拖拽拓扑——那是国家虚拟仿真课程那类大工程的活，这里只保期末用得上的一段。</p>
+      <p style="font-size:var(--fs-3);color:var(--sub)">期末配置题的错误九成出在头三步：VLAN 没建、口没划、trunk 没放通。前 8 关把这几个动作练成肌肉记忆，后 8 关接着上聚合、单臂、浮动路由、DHCP、ACL、NAT、OSPF——正好是第 13 章综合题的零件。</p>
+      <p style="font-size:var(--fs-3);color:var(--sub)">判分看的是设备状态（VLAN 表、接口 pvid、trunk 允许列表、路由表、地址池、ACL 规则），不是你敲了哪行字；改错会判不过。换关会自动回到用户视图，省得你手动 <code>quit</code>。</p>
+      <p style="font-size:var(--fs-3);color:var(--sub)">练完回 <a href="./b/">网络赛道题库</a>做选择判断，两边考点是同一套。</p>
+      <p style="font-size:var(--fs-3);color:var(--sub)"><b>和国家平台对齐的三件事</b>：每关按判分点赋分（10 分制，缺哪个点写清楚，不是过/不过）；能导出实验报告（关卡明细 + 得分 + 参考命令）；能一键把本关脚本搬到 eNSP 真机做（给型号和连线）。没做的是 3D 场景和拖拽拓扑——那是国家虚拟仿真课程那类大工程的活，这里只保期末用得上的一段。</p>
     </div>
   </div>
 
@@ -606,7 +616,7 @@ display ap all</pre>
     <span class="meta">第 7 章 · 7.2 / 7.7 · 2 台交换机 + 2 台 PC</span>
   </summary>
   <div class="tbody">
-    <div class="svgwrap" style="padding:12px 14px"><pre style="margin:0;background:none;color:var(--ink);font-size:12px;line-height:1.55">        SW1 (优先级 4096，想让它当根)
+    <div class="svgwrap" style="padding:var(--sp-6) var(--sp-6)"><pre style="margin:0;background:none;color:var(--ink);font-size:var(--fs-2);line-height:var(--lh-4)">        SW1 (优先级 4096，想让它当根)
         /        \
    GE0/0/1      GE0/0/2
       /            \
@@ -630,7 +640,7 @@ display ap all</pre>
     <span class="meta">第 8 章 · 8.4.2 二层旁挂 / 8.4.3 三层旁挂 · 1 台 AC + 1 台交换机 + 1 台 AP + 1 台 STA</span>
   </summary>
   <div class="tbody">
-    <div class="svgwrap" style="padding:12px 14px"><pre style="margin:0;background:none;color:var(--ink);font-size:12px;line-height:1.55">     AC (旁挂)
+    <div class="svgwrap" style="padding:var(--sp-6) var(--sp-6)"><pre style="margin:0;background:none;color:var(--ink);font-size:var(--fs-2);line-height:var(--lh-4)">     AC (旁挂)
        |  GE0/0/1  trunk: 放通 100 101
     SW1 GE0/0/1
        |  GE0/0/2  trunk: pvid 100, 放通 100 101
@@ -654,7 +664,7 @@ display ap all</pre>
     <span class="meta">第 9 章 · 9.2 / 9.5 · 1 台 PPPoE Server（AR）+ 1 台客户端（AR）</span>
   </summary>
   <div class="tbody">
-    <div class="svgwrap" style="padding:12px 14px"><pre style="margin:0;background:none;color:var(--ink);font-size:12px;line-height:1.55">  AR1 (Server)  GE0/0/0 --------- GE0/0/0  AR2 (Client)
+    <div class="svgwrap" style="padding:var(--sp-6) var(--sp-6)"><pre style="margin:0;background:none;color:var(--ink);font-size:var(--fs-2);line-height:var(--lh-4)">  AR1 (Server)  GE0/0/0 --------- GE0/0/0  AR2 (Client)
    10.10.10.1/24                         Dialer1: ip address ppp-negotiate
    地址池 10.10.10.10-10.10.10.20</pre></div>
     <b class="lb">逐台配置顺序</b>
@@ -673,7 +683,7 @@ display ap all</pre>
     <span class="meta">第 12 章 · 12.3 · 2 台 AR 对等体 + 两侧内网</span>
   </summary>
   <div class="tbody">
-    <div class="svgwrap" style="padding:12px 14px"><pre style="margin:0;background:none;color:var(--ink);font-size:12px;line-height:1.55"> 内网 192.168.10.0/24 --- AR1 ====公网 202.1.1.0/24==== AR2 --- 内网 192.168.20.0/24
+    <div class="svgwrap" style="padding:var(--sp-6) var(--sp-6)"><pre style="margin:0;background:none;color:var(--ink);font-size:var(--fs-2);line-height:var(--lh-4)"> 内网 192.168.10.0/24 --- AR1 ====公网 202.1.1.0/24==== AR2 --- 内网 192.168.20.0/24
                           202.1.1.1                202.1.1.2
 AR1：acl 3000 放 10 段 → 20 段；公网口应用 ipsec policy
 AR2：acl 3000 放 20 段 → 10 段（镜像）</pre></div>
@@ -689,9 +699,9 @@ AR2：acl 3000 放 20 段 → 10 段（镜像）</pre></div>
 
   <h2>07 题库分布 <small>1507 题，按题型和知识点分</small></h2>
   <div class="card">
-    <p class="mono" style="font-size:13px">单选 543 · 多选 554 · 判断 402 · 填空 8　｜　PC × 45、AR2220 × 33、S3700 × 13、S5700 × 9、AR1220 × 5、Server × 5</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><div class="pill"><b>583</b>其他考点</div><div class="pill"><b>452</b>路由与交换</div><div class="pill"><b>244</b>网络安全</div><div class="pill"><b>228</b>无线 WLAN</div></div>
-    <p style="margin-top:12px"><a href="./b/">去题库做网络赛道 →</a></p>
+    <p class="mono" style="font-size:var(--fs-3)">单选 543 · 多选 554 · 判断 402 · 填空 8　｜　PC × 45、AR2220 × 33、S3700 × 13、S5700 × 9、AR1220 × 5、Server × 5</p>
+    <div style="display:flex;gap:var(--sp-5);flex-wrap:wrap;margin-top:var(--sp-5)"><div class="pill"><b>583</b>其他考点</div><div class="pill"><b>452</b>路由与交换</div><div class="pill"><b>244</b>网络安全</div><div class="pill"><b>228</b>无线 WLAN</div></div>
+    <p style="margin-top:var(--sp-6)"><a href="./b/">去题库做网络赛道 →</a></p>
   </div>
 
   <h2>08 缺口清单 <small>哪些已经有了，哪些还缺</small></h2>
