@@ -28,7 +28,7 @@ SPECS = [
         "kind": "mock",
         "minutes": 120,
         "pass": 60,
-        "note": "这份卷的结构与真题同构：单选 40 题、填空 40 空、综合应用 1 道大题（2 空），共 100 分、120 分钟。"
+        "note": "这份卷的结构与真题同构：单选 40 题、填空 40 空、综合应用 1 道大题（5 空 × 4 分），共 100 分、120 分钟。"
                 "题目来自站内「卷结构样板」与「模块基础题」，全部不是真题原题，练的是时间分配、手算与答题节奏。",
         "sections": [
             {"name": "单项选择题", "score": 40, "want": 40, "types": ["s"], "pool": ["wl3demo", "wl3-fill"]},
@@ -40,7 +40,7 @@ SPECS = [
 
 RET = "../../"
 
-def _cmd_spec(sid, letter, sk, note):
+def _cmd_spec(sid, letter, sk, note, bigskip=3):
     return {
         "id": sid,
         "title": "三级网络技术 · 模拟卷 %s（配置与排错 · 非真题）" % letter,
@@ -53,25 +53,27 @@ def _cmd_spec(sid, letter, sk, note):
         "sections": [
             {"name": "单项选择题", "score": 40, "want": 40, "skip": sk, "types": ["s"], "pool": ["wl3-cmd", "wl3-fill"]},
             {"name": "填空题", "score": 40, "want": 40, "skip": sk, "types": ["f"], "pool": ["wl3-cmd", "wl3-fill"]},
-            {"name": "综合应用题", "score": 20, "want": 5, "skip": 3 + (0 if sid == "wl3-d" else 1),
+            {"name": "综合应用题", "score": 20, "want": 5, "skip": bigskip,
              "types": ["f"], "pool": ["wl3-big", "wl3demo"]},
         ],
     }
 
 
 SPECS_D = _cmd_spec("wl3-d", "D", 40,
-                    "卷 D 取配置与排错库第 41–80 题，与卷 A/B/C 不重题；命令按 H3C / VRP 通用语法，"
-                    "回显以考点考试环境为准，抓包按 Wireshark 显示过滤。")
+                    "卷 D 取配置与排错库第 41–80 题，与卷 A/B/C 不重题；综合应用取 OSPF 单区域配置题；"
+                    "命令按 H3C / VRP 通用语法，回显以考点考试环境为准，抓包按 Wireshark 显示过滤。",
+                    bigskip=17)
 SPECS_E = _cmd_spec("wl3-e", "E", 80,
-                    "卷 E 取配置与排错库第 81–120 题，与前四卷不重题；题目偏路由协议、生成树收敛、"
-                    "DHCP/ARP 防护、IPv6 与性能指标。")
+                    "卷 E 取配置与排错库第 81–120 题，与前四卷不重题；综合应用取 NAT Server 对外发布题；"
+                    "题目偏路由协议、生成树收敛、DHCP/ARP 防护、IPv6 与性能指标。",
+                    bigskip=19)
 
 
 # 卷 C：换成「配置与排错」池，和卷 A/B 不重题，专练 H/I 两章。
 SPECS_C = {
     "id": "wl3-c",
     "title": "三级网络技术 · 模拟卷 C（配置与排错 · 非真题）",
-    "sub": "结构与真题同构，题目全部来自「配置与排错」专库：交换机/路由器命令判断 + 抓包与排障判读。",
+    "sub": "结构与真题同构，题目全部来自「配置与排错」专库；综合应用取 VLAN 与 Trunk 配置题。",
     "code": "NCRE-3-NT",
     "kind": "mock",
     "minutes": 120,
@@ -81,7 +83,7 @@ SPECS_C = {
     "sections": [
         {"name": "单项选择题", "score": 40, "want": 40, "skip": 0, "types": ["s"], "pool": ["wl3-cmd", "wl3-fill"]},
         {"name": "填空题", "score": 40, "want": 40, "skip": 0, "types": ["f"], "pool": ["wl3-cmd", "wl3-fill"]},
-        {"name": "综合应用题", "score": 20, "want": 5, "skip": 2, "types": ["f"], "pool": ["wl3-big", "wl3demo"]},
+        {"name": "综合应用题", "score": 20, "want": 5, "skip": 14, "types": ["f"], "pool": ["wl3-big", "wl3demo"]},
     ],
 }
 
@@ -89,7 +91,7 @@ SPECS_C = {
 SPECS_B = {
     "id": "wl3-b",
     "title": "三级网络技术 · 模拟卷 B（组卷 · 非真题）",
-    "sub": "与卷 A 同一题库池、题不重复：选择题从第 41 题起，填空题从第 41 空起，综合应用取第 2 道大题。",
+    "sub": "与卷 A 同一题库池、题不重复：选择题从第 41 题起，填空题从第 41 空起；综合应用取反算型大题（给 IP 加掩码反推网络号）。",
     "code": "NCRE-3-NT",
     "kind": "mock",
     "minutes": 120,
@@ -99,7 +101,7 @@ SPECS_B = {
     "sections": [
         {"name": "单项选择题", "score": 40, "want": 40, "skip": 40, "types": ["s"], "pool": ["wl3demo", "wl3-fill"]},
         {"name": "填空题", "score": 40, "want": 40, "skip": 40, "types": ["f"], "pool": ["wl3-fill", "wl3demo"]},
-        {"name": "综合应用题", "score": 20, "want": 5, "skip": 1, "types": ["f"], "pool": ["wl3-big", "wl3demo"]},
+        {"name": "综合应用题", "score": 20, "want": 5, "skip": 9, "types": ["f"], "pool": ["wl3-big", "wl3demo"]},
     ],
 }
 
@@ -136,7 +138,7 @@ def pick(payload_by_bank, spec):
             ordered = ordered[_skip:]     # 卷 B 取第 2 道大题
             picked = []
             for g in ordered:
-                if len(picked) + len(groups[g]) > sec["want"] + 2:
+                if len(picked) + len(groups[g]) > sec["want"]:
                     break
                 picked.extend(groups[g])
         else:
