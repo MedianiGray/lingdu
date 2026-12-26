@@ -39,7 +39,8 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-API = "https://api.github.com"
+# 允许指向镜像/自建端点，也方便用本地 mock 把流程跑一遍（见 tools/UPLOAD.md）
+API = os.environ.get("GITHUB_API", "https://api.github.com").rstrip("/")
 UA = "lingdu-gh-api-push/1.0"
 
 

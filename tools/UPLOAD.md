@@ -104,7 +104,11 @@ python3 tools/build_verify.py --site all   # 连主站一起验（慢）
 
 ## 现状
 
-- 通道 A：可用，本轮全部提交走的是它。
-- 通道 B：脚本就绪，未实测通过 —— 需要一个有 repo 写权限的 PAT（`ghp_` 或 `github_pat_` 开头）。
-  拿到后 `export GITHUB_TOKEN=...` 再跑 `--dry-run` 即验证。
+- 通道 A：可用，本轮全部提交走的是它（`e34f46fe..a367dcab`）。
+- 通道 B：脚本流程**已用本地 mock 验过**（`python3 tools/selftest_gh_api.py` 与 `--race`）：
+  正常路径依次走通 blob（base64）→ tree（`base_tree` + 改动项）→ commit（parent 指 base）→ 更新 ref；
+  抢写路径在「写前重取 ref 发现变了」时中止，不建 commit、不动 ref。真仓库还没跑过，
+  差一个 `repo` 写权限的 PAT（`ghp_` 或 `github_pat_` 开头）。拿到后 `export GITHUB_TOKEN=...`
+  再 `--dry-run` 一遍即可。
 - `gh` 已装但未登录；`~/.netrc`、`~/.git-credentials`、`~/.config/gh/hosts.yml` 均不存在。
+- 环境里的 `GITHUB_TOKEN` 是坏的（401 `Bad credentials`），脚本遇到 401 会直接说明而不是重试。
