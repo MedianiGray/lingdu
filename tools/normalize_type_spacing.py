@@ -19,12 +19,14 @@
   python tools/normalize_type_spacing.py --html --apply         # 写入内联样式（每个文件留 .bak-*）
 """
 import argparse
+import os
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+NO_BAK = bool(os.environ.get("NO_STYLE_BAK"))   # 构建流水线里不留备份（备份不该进产物目录）
 CSS = ROOT / "docs" / "assets" / "app.css"
 DOCS = ROOT / "docs"
 
@@ -50,7 +52,7 @@ TOKEN_BLOCK = """/* ===== 字号/间距/字重/行高档位（由 tools/normaliz
 }
 """
 
-TOKEN_BLOCK_RE = re.compile(r"\n?/\* ===== 字号/间距/字重/行高档位.*?\n\}\n", re.S)
+TOKEN_BLOCK_RE = re.compile(r"(?:/\* ===== 字号/间距/字重/行高档位.*?\n\}\n?\s*)+", re.S)
 TOKEN_BLOCK_OLD_RE = re.compile(r"\n?/\* ===== 字号与间距档位.*?\n\}\n", re.S)
 
 FS_RE = re.compile(r"font-size:\s*([0-9]+(?:\.[0-9]+)?)px")

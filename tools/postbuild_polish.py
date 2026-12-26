@@ -32,6 +32,7 @@ STEPS = [
 
 
 def polish(apply=True, quiet=True):
+    os.environ["NO_STYLE_BAK"] = "1"     # 产物目录不留 .bak，免得污染构建比对
     apply_flag = "--apply" if apply else "--dry-run"
     ok = True
     for step in STEPS:
