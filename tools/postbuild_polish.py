@@ -17,6 +17,7 @@
   python tools/postbuild_polish.py            # 干跑，只报账
   python tools/postbuild_polish.py --apply
 """
+import os
 import subprocess
 import sys
 from pathlib import Path
