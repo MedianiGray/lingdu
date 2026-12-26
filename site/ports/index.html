@@ -40,7 +40,12 @@ code,.mono{font-family:var(--mono);font-size:12.5px}
 .btnq[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
 
 /* ---------- 头部 ---------- */
-.hero{padding:64px 0 8px}
+.hero{padding:40px 0 8px}
+.crumb{display:flex;align-items:center;gap:8px;margin:0 0 26px;font-size:12.5px;color:var(--mute)}
+.crumb a{color:var(--sub)}
+.crumb a:hover{color:var(--brand)}
+.crumb i{font-style:normal;color:#C6CCC7}
+.crumb b{font-weight:500;color:var(--ink)}
 .kick{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--brand);
   text-transform:uppercase;margin:0 0 18px}
 h1{font-size:clamp(25px,3.5vw,35px);line-height:1.42;margin:0 0 20px;letter-spacing:-.01em;
@@ -85,6 +90,28 @@ h1{font-size:clamp(25px,3.5vw,35px);line-height:1.42;margin:0 0 20px;letter-spac
 .sub .lnk:hover{border-bottom-style:solid}
 .sub .grow{margin-left:auto}
 
+/* ---------- 已选条件 / 最近看过 ---------- */
+.selrow[hidden], .recent[hidden]{display:none!important}
+.selrow{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--line-2)}
+.sel-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mute);
+  text-transform:uppercase;flex:none;padding-top:4px}
+.sel-tags{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+.seltag{display:inline-flex;align-items:baseline;gap:8px;background:var(--brand-soft);
+  color:#0B4A39;border:1px solid #D3E2D9;border-radius:6px;padding:5px 6px 5px 11px;
+  font-size:12.5px;line-height:1.4}
+.seltag em{font-style:normal;color:var(--mute);font-size:11.5px;margin-right:2px}
+.seltag button{border:0;background:none;color:#0B4A39;font-size:16px;line-height:1;
+  padding:0 3px;cursor:pointer;opacity:.55}
+.seltag button:hover{opacity:1}
+.selrow .lnk{background:none;border:0;font:inherit;font-size:12.5px;color:var(--sub);
+  cursor:pointer;padding:4px 0;border-bottom:1px dashed #C9CFC9}
+.recent{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:12px;
+  font-size:12.5px;color:var(--mute)}
+.recent .sel-k{padding-top:0}
+.recent a{color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:1px}
+.recent a:hover{color:var(--brand);border-color:#A6C6B6}
+
 /* ---------- 列表 ---------- */
 main{padding-bottom:140px}
 .sec{margin:60px 0 0}
@@ -116,6 +143,10 @@ main{padding-bottom:140px}
 .row .nm i{display:block;font-style:normal;font-size:13px;line-height:1.65;color:var(--sub);
   margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .nm mark{background:#DCEFE4;color:#084C3A;border-radius:3px;padding:0 1px}
+.row .nm .stt{font-style:normal;font-size:11.5px;margin-left:9px;padding:1px 7px;border-radius:4px;
+  border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.row .nm .stt.y{color:#8A6116;background:#FBF3E2}
+.row .nm .stt.r{color:#8E3226;background:#FAEDEA}
 .row .pth{grid-area:pth;font-family:var(--mono);font-size:11.5px;color:var(--mute);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
 .row .cnt{grid-area:cnt;font-family:var(--mono);font-size:11.5px;color:var(--mute);text-align:right;
@@ -170,11 +201,22 @@ main{padding-bottom:140px}
 .more{display:block;width:100%;margin-top:10px;font:inherit;font-size:12.5px;padding:12px;
   border:1px dashed var(--line);background:#FCFCFA;border-radius:10px;color:var(--sub);cursor:pointer}
 .more:hover{background:#F7F9F6}
+.morebox{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:10px}
+.morebox .more{flex:1 1 220px;margin-top:0}
+.morebox .more.all{flex:0 0 auto;border-style:solid;color:var(--brand);background:#fff}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
 .tag{font-size:11.5px;padding:4px 9px;border-radius:999px;background:#F3F5F2;color:var(--sub);
   border:1px solid var(--line-2)}
 .tag.y{background:#FBF3E3;color:var(--y);border-color:#EFE0C4}
 .tag.r{background:#FBEDEA;color:var(--r);border-color:#F0D6D0}
+
+/* 抽屉里的元数据表：字段名定宽、值换行，不挤 */
+.meta{margin:0 0 6px;border-top:1px solid var(--line-2)}
+.meta>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;
+  padding:10px 0;border-bottom:1px solid var(--line-2)}
+.meta dt{font-size:12px;color:var(--mute);line-height:1.9}
+.meta dd{margin:0;font-size:13px;color:var(--ink);line-height:1.9;min-width:0;overflow-wrap:anywhere}
+.meta dd .tag{margin-right:6px}
 
 /* ---------- 底部 ---------- */
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 52px;
@@ -254,6 +296,7 @@ body[data-anim="on"] .list.swap{animation:swapIn .18s var(--ease) both}
 <main>
   <div class="wrap">
     <section class="hero">
+      <nav class="crumb" aria-label="你在哪"><a href="../">首页</a><i>›</i><a href="../m/">全部页面</a><i>›</i><b>接口台</b></nav>
       <p class="kick">Port · 接口台</p>
       <h1>站上每道门、每份契约、每摞原始资料，各有一条能点的地址</h1>
       <p class="lede">这一页把平台对外的东西一次摊开：<b>页面入口</b>（点开就到的门）、<b>数据契约</b>（别的对话或脚本往里投东西要照的格式）、<b>资料存档</b>（支撑上面这些的原始文件）。每条都标了状态：哪些首页已经点得到，哪些此前只在仓库里躺着。</p>
@@ -287,6 +330,12 @@ body[data-anim="on"] .list.swap{animation:swapIn .18s var(--ease) both}
           <button class="lnk" id="resetBtn" type="button">清空条件</button>
           <span class="grow" id="tip">点一行看它连着的资料 · <code>/</code> 定位检索 · <code>Esc</code> 收起</span>
         </div>
+        <div class="selrow" id="selRow" hidden>
+          <span class="sel-k">当前条件</span>
+          <div class="sel-tags" id="selTags"></div>
+          <button class="lnk" id="selClear" type="button">清除全部</button>
+        </div>
+        <div class="recent" id="recent" hidden></div>
       </div>
     </div>
 
@@ -388,10 +437,13 @@ window.__PORTS__ = __PORTS_JSON__;
     var st = ST[it.state] || ["", ""];
     var cnt = it.kind === "file" ? kb(it.size||0)
             : (it.files && it.files.length ? it.files.length + " 份" : (it.count || "—"));
+    /* 状态不能只靠颜色：不是在首页的，把话直接写在旁边 */
+    var stt = (it.state === "live" || it.state === "used") ? ""
+            : '<span class="stt ' + (it.state === "orphan" ? "y" : "r") + '">' + esc(st[0]) + '</span>';
     return '<article class="row in" data-i="' + i + '" data-k="' + it.kind + '" tabindex="0" ' +
       'role="button" aria-label="' + esc(it.name) + '">' +
       '<span class="bg">' + (KIND[it.kind]||["·"])[0] + '</span>' +
-      '<div class="nm"><b>' + hl(it.name, kws) + '</b><i>' + hl(it.note || "", kws) + '</i></div>' +
+      '<div class="nm"><b>' + hl(it.name, kws) + '</b><i>' + hl(it.note || "", kws) + stt + '</i></div>' +
       '<code class="pth">' + hl(it.path, kws) + '</code>' +
       '<span class="cnt">' + esc(cnt) + '</span>' +
       '<span class="dot" data-s="' + it.state + '" title="' + esc(st[0]) + '"></span>' +
@@ -450,6 +502,8 @@ window.__PORTS__ = __PORTS_JSON__;
     box.innerHTML = html;
     document.getElementById("meta").textContent =
       "命中 " + hits.length + " / " + ITEMS.length + " 条" + (S.q ? "（" + S.q + "）" : "");
+    renderSel();
+    drawRecent();
     /* 入场只跑一次：行按 8ms 递增，最多 260ms 收尾 */
     if(anim){
       var rows = box.querySelectorAll(".row.in");
@@ -485,38 +539,51 @@ window.__PORTS__ = __PORTS_JSON__;
     host.innerHTML = slice.map(function(f){ return fileRow(f); }).join("");
     var rest = fs.length - slice.length;
     if(rest > 0){
-      host.innerHTML += '<button class="more" type="button" id="moreFiles">还有 ' + rest +
-        ' 份没列出 · 继续看（' + (shownFiles + PAGE > fs.length ? fs.length : shownFiles + PAGE) + ' / ' + fs.length + '）</button>';
+      host.innerHTML += '<div class="morebox"><button class="more" type="button" id="moreFiles">还有 ' + rest +
+        ' 份没列出 · 继续看（已看 ' + slice.length + ' / ' + fs.length + '）</button>' +
+        '<button class="more all" type="button" id="allFiles">一次看全部 ' + fs.length + ' 份</button></div>';
       document.getElementById("moreFiles").addEventListener("click", function(){
         shownFiles += PAGE; drawFiles();
+      });
+      document.getElementById("allFiles").addEventListener("click", function(){
+        shownFiles = fs.length; drawFiles();
       });
     }
   }
   function open(i){
     var it = ITEMS[i]; if(!it) return;
     curItem = it; S.sel = i; shownFiles = PAGE;
+    pushRecent(it);
     var st = ST[it.state] || ["", ""];
     document.getElementById("dwK").textContent = (KIND[it.kind]||["·"])[0];
     document.getElementById("dwT").textContent = it.name;
     document.getElementById("dwS").textContent = (KIND[it.kind]||["",""])[1] + " · " + st[0];
-    var h = "";
-    if(it.note) h += '<p class="dw-note">' + esc(it.note) + '</p>';
+    var fs = it.files || [];
+    var totalMb = fs.length ? (fs.reduce(function(a,f){return a + f.s;},0)/1048576).toFixed(1) + " MB" : "—";
     var tags = (it.tags||[]).slice();
     if(it.state === "orphan") tags.push("__y|首页还没有它的链");
     if(it.state === "hidden") tags.push("__r|站内源码没引用它");
-    if(tags.length) h += '<div class="tags">' + tags.map(function(t){
-      var cls = "", label = t;
-      if(t.indexOf("__r|") === 0){ cls = " r"; label = t.slice(4); }
-      else if(t.indexOf("__y|") === 0){ cls = " y"; label = t.slice(4); }
-      return '<span class="tag' + cls + '">' + esc(label) + '</span>';
-    }).join("") + '</div>';
+    /* 标记里跟「状态」重复的丢掉，别同一句话写两遍 */
+    tags = tags.filter(function(t){ return t.replace(/^__[yr]\|/, "").indexOf(st[0]) < 0; });
+    var h = "";
+    if(it.note) h += '<p class="dw-note">' + esc(it.note) + '</p>';
+    /* 元数据先行：跟国家法规库那样，进来先把这条是什么、能不能到、连着多少料说清 */
+    h += '<dl class="meta">' +
+      '<div><dt>类型</dt><dd>' + esc((KIND[it.kind]||["","—"])[1]) + '</dd></div>' +
+      '<div><dt>状态</dt><dd>' + esc(st[0]) + '</dd></div>' +
+      '<div><dt>连着的资料</dt><dd>' + (fs.length ? fs.length + ' 份 · ' + totalMb : '不落文件') + '</dd></div>' +
+      (tags.length ? '<div><dt>标记</dt><dd>' + tags.map(function(t){
+        var cls = "", label = t;
+        if(t.indexOf("__r|") === 0){ cls = " r"; label = t.slice(4); }
+        else if(t.indexOf("__y|") === 0){ cls = " y"; label = t.slice(4); }
+        return '<span class="tag' + cls + '">' + esc(label) + '</span>';
+      }).join("") + '</dd></div>' : '') +
+      '</dl>';
     h += '<h4>地址</h4><div class="dw-addr"><code id="addr">' + esc(it.path) + '</code>' +
       '<button type="button" id="cp1">复制</button>' +
       '<a class="dw-act" href="' + esc(it.href || it.path) + '"' + (it.ext ? ' target="_blank" rel="noopener"' : '') + '>打开</a></div>';
     if(it.body) h += '<h4>说明</h4><p class="dw-note">' + it.body + '</p>';
-    var fs = it.files || [];
-    h += '<h4>连着的资料' + (fs.length ? '（' + fs.length + ' 份 · ' +
-      (fs.reduce(function(a,f){return a + f.s;},0)/1048576).toFixed(1) + ' MB）' : '') + '</h4>';
+    h += '<h4>连着的资料' + (fs.length ? '（' + fs.length + ' 份 · ' + totalMb + '）' : '') + '</h4>';
     if(fs.length){
       h += '<div class="files" id="fileBox"></div>';
     } else {
@@ -557,6 +624,64 @@ window.__PORTS__ = __PORTS_JSON__;
       try{ document.execCommand("copy"); }catch(e){}
       document.body.removeChild(ta); done();
     }
+  }
+
+  /* ---------- 已选条件：批量应用后一次性回显，可单个摘掉 ---------- */
+  function kLabel(k){
+    var b = document.querySelector('.chip[data-k="' + k + '"]');
+    if(!b) return k;
+    return b.childNodes[0].textContent.trim();
+  }
+  function renderSel(){
+    var row = document.getElementById("selRow");
+    var box = document.getElementById("selTags");
+    if(!row || !box) return;
+    var t = [];
+    if(S.q) t.push({k:"q", n:"关键词", v:S.q});
+    if(S.k && S.k !== "all") t.push({k:"k", n:"类型", v:kLabel(S.k)});
+    if(!t.length){ row.hidden = true; box.innerHTML = ""; return; }
+    row.hidden = false;
+    box.innerHTML = t.map(function(x){
+      return '<span class="seltag"><em>' + x.n + '</em>' + esc(x.v) +
+        '<button type="button" data-clr="' + x.k + '" aria-label="去掉这个条件">×</button></span>';
+    }).join("");
+  }
+  function applyChip(k){
+    S.k = k;
+    Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"), function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-k") === k ? "true" : "false");
+    });
+  }
+  document.getElementById("selTags").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-clr]"); if(!b) return;
+    if(b.getAttribute("data-clr") === "q"){ S.q = ""; qEl.value = ""; }
+    else applyChip("all");
+    render();
+  });
+  document.getElementById("selClear").addEventListener("click", function(){
+    S.q = ""; qEl.value = ""; applyChip("all"); render(); qEl.focus();
+  });
+
+  /* ---------- 最近看过：本机记 5 条，不联网 ---------- */
+  var RK = "ld.ports.recent";
+  function readRecent(){
+    try{ var a = JSON.parse(localStorage.getItem(RK) || "[]"); return Object.prototype.toString.call(a) === "[object Array]" ? a : []; }
+    catch(e){ return []; }
+  }
+  function drawRecent(){
+    var host = document.getElementById("recent"); if(!host) return;
+    var a = readRecent();
+    if(!a.length || S.q || (S.k && S.k !== "all")){ host.hidden = true; host.innerHTML = ""; return; }
+    host.hidden = false;
+    host.innerHTML = '<span class="sel-k">最近看过</span>' + a.map(function(x){
+      return '<a href="' + esc(x.h || x.p) + '">' + esc(x.n) + '</a>';
+    }).join("");
+  }
+  function pushRecent(it){
+    var a = readRecent().filter(function(x){ return x.p !== it.path; });
+    a.unshift({n:it.name, p:it.path, h:it.href || it.path});
+    try{ localStorage.setItem(RK, JSON.stringify(a.slice(0, 5))); }catch(e){}
+    drawRecent();
   }
 
   /* ---------- 事件 ---------- */
