@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-27T04:23:35+08:00",
+ "trigger": "local",
+ "scheduled": false,
+ "run_id": "",
+ "run_url": "",
+ "sha": "",
+ "collected": {
+  "count": 72,
+  "fresh": 65,
+  "sources_ok": 5,
+  "sources_bad": 1
+ },
+ "db": {
+  "state": "skipped",
+  "want": 72,
+  "written": 0,
+  "detail": "no-credentials：没配 SUPABASE_URL / SUPABASE_SERVICE_KEY"
+ }
+}

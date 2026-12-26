@@ -1,0 +1,85 @@
+name: live-collect
+
+# 定时抓公开源 → 规范化 → 重建采集台页面 → 有变化才提交（提交即触发 Pages 部署）
+# 只读公开 RSS / API；数据库那一步只在配了密钥时才执行，没配就如实跳过、不报成功
+on:
+  schedule:
+    # 每小时一次（UTC :17，北京时间 +8）。GitHub cron 在高峰会延迟几分钟到十几分钟，属正常
+    - cron: "17 * * * *"
+  workflow_dispatch:        # 手动跑一次，用来验证改动
+  push:
+    paths:                  # 改了源清单/采集器/入库脚本，顺手跑一次，别等到下个整点
+      - "data/live/sources.json"
+      - "data/live/schema.sql"
+      - "tools/live_collect.py"
+      - "tools/live_to_db.py"
+      - "tools/build_live.py"
+      - ".github/workflows/live.yml"
+
+permissions:
+  contents: write           # 需要回写 feed.json / run.json 与页面
+
+concurrency:
+  group: live-collect
+  cancel-in-progress: false # 上一轮没跑完就不叠着跑
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 抓取（纯标准库，无 pip 依赖）
+        run: python3 tools/live_collect.py
+
+      # 入库：没有密钥就跳过（脚本自己会写 skipped），有密钥但写失败则整步失败、不静默
+      - name: 入库（配了 SUPABASE_* 才写）
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 tools/live_to_db.py --status data/live/db.json
+
+      # 运行证据：谁触发的、run id、采集条数、入库结果。页面顶部直接读它
+      - name: 记运行证据
+        if: always()
+        run: python3 tools/live_runlog.py
+
+      # 只重建这一页：build_live.py 同时写 site/ref/live 与 docs/ref/live
+      # （整站 build_ref 要遍历七千多页做排版收敛，定时任务用不上，还容易改到别人的文件）
+      - name: 重建采集台页面
+        run: python3 tools/build_live.py
+
+      - name: 只有内容真变了才提交
+        run: |
+          set -e
+          git config user.name  "live-collect[bot]"
+          git config user.email "live-collect@users.noreply.github.com"
+          TRACKED="data/live/feed.json data/live/run.json site/ref/live/index.html docs/ref/live/index.html"
+          if git diff --quiet -- $TRACKED; then
+            echo "这轮没有变化，不提交"
+            exit 0
+          fi
+          n=$(python3 -c "import json;d=json.load(open('data/live/feed.json',encoding='utf-8'));print(d['count'])")
+          f=$(python3 -c "import json;d=json.load(open('data/live/feed.json',encoding='utf-8'));print(d['fresh'])")
+          db=$(python3 -c "import json;print(json.load(open('data/live/run.json',encoding='utf-8'))['db']['state'])")
+          git add $TRACKED
+          git commit -q -m "采集：本轮新增 ${f} 条，库内 ${n} 条，入库 ${db}（自动）"
+          # 并发纪律：先 fetch + rebase 再推，绝不硬推；rebase 带回对方改动就重建这一页再补进同一个提交
+          git fetch origin main
+          if ! git rebase --autostash origin/main; then
+            echo "rebase 冲突，本轮放弃推送（数据已在上面这步生成，下一轮再来）"
+            git rebase --abort || true
+            exit 0
+          fi
+          python3 tools/build_live.py
+          if ! git diff --quiet -- $TRACKED; then
+            git add $TRACKED
+            git commit -q --amend --no-edit
+          fi
+          git push
