@@ -101,6 +101,21 @@ APIS = [
     ("参考库动效接入", "../ref/",
      "site/ref/motion-kit.js 零依赖：一效果一函数，reduced-motion 全降级；接入点写在各页的真实位置上，不只放在 demo 里。",
      [], [], ["零依赖", "可摘除"]),
+    ("知识卷分型收纳", "../p/",
+     "一份材料按题型（选择 / 填空 / 判断 / 简答 / 案例）拆成条目，一条一址；data/passage/ 下按型分文件，构建时生成段落页。",
+     ["passage"], [], ["分型", "一节一址"]),
+    ("期末冲刺三科", "../m/final/",
+     "Linux · Python · 华为路由与交换三科的冲刺页读 final.json 与 final-quiz.json；题目与讲义分两份，页面只读不写。",
+     ["final.json", "final-quiz.json"], [], ["三科合页"]),
+    ("教学大纲考点映射", "../m/syllabus/",
+     "三份大纲（ICT / AI 安全 / HCIP）各一个 JSON，章节 → 考点 → 站内条目三级对应；改大纲只换 JSON，不重排页面。",
+     ["syllabus-ict.json", "syllabus-aisec.json", "syllabus-hcip.json"], [], ["章节→考点"]),
+    ("云盘资料包", "../m/cloud/",
+     "每个资料包一条元信息（来源、体积、抓取时刻），正文抽成站内页；一包一址，原始二进制不搬进站。",
+     ["cloud", "cloud-space.json", "cloud-space-src.json"], [], ["一包一址"]),
+    ("机构原文存档", "../m/vendors/",
+     "3 家机构、每条资料一页；原文二进制留在 data/vendors/raw/，正文抽成文本进站，出处与抓取时刻一起记。",
+     ["vendors"], [], ["原文存档", "出处可核"]),
 ]
 
 # 这些放在 /ports/ 里展示、需要说明「为什么不落文件」
@@ -147,6 +162,36 @@ def html_pages(rel):
     if not os.path.isdir(p):
         return 0
     return sum(1 for _dp, _dn, fs in os.walk(p) for f in fs if f.endswith(".html"))
+
+
+def dir_stat(docpath):
+    """一道门背后实际发布了什么：多少页、多大、按一级子目录拆开。
+
+    量的是 docs/ 里真能点到的 html，不猜、不按仓库源算。
+    单页入口（net.html 这种）就是它自己那一页。
+    """
+    p = os.path.join(DOCS, docpath.replace("/", os.sep))
+    base = os.path.dirname(p) if docpath.endswith("index.html") else p
+    if not os.path.isdir(base):
+        if os.path.isfile(p):
+            return {"pages": 1, "kb": round(os.path.getsize(p) / 1024.0, 1), "top": []}
+        return {"pages": 0, "kb": 0, "top": []}
+    pages = 0
+    size = 0
+    sub = {}
+    for dp, _dn, fs in os.walk(base):
+        for f in fs:
+            if not f.endswith(".html"):
+                continue
+            ap = os.path.join(dp, f)
+            pages += 1
+            size += os.path.getsize(ap)
+            rel = os.path.relpath(ap, base).replace(os.sep, "/")
+            key = rel.split("/")[0] if "/" in rel else "(本级)"
+            sub[key] = sub.get(key, 0) + 1
+    top = sorted(sub.items(), key=lambda kv: (-kv[1], kv[0]))
+    return {"pages": pages, "kb": round(size / 1024.0, 1),
+            "top": [{"n": k, "p": v} for k, v in top[:5]]}
 
 
 def wps_labels():
@@ -291,6 +336,7 @@ def main():
             "note": note or desc,
             "state": "live" if linked(docpath, href) else "orphan",
             "files": uniq,
+            "reads": list(dirs),          # 这道门读哪几个数据面，卡片上直接露出来
             "tags": ["首页可达" if linked(docpath, href) else "首页无链"],
         }
         if docpath in WAS_ORPHAN:
@@ -300,6 +346,11 @@ def main():
         if n:
             it["count"] = "%d 页" % n
             it["tags"].append("%d 页" % n)
+        # 门背后的实际内容：页数、体积、一级子目录 —— 卡片上直接露出来，不用点开
+        c = dir_stat(docpath)
+        it["content"] = c
+        if c["pages"] and not n:
+            it["count"] = "%d 页" % c["pages"]
         if not uniq:
             it["noFiles"] = NO_FILE.get(name, "内容在别的页面里，这一条不单独存文件。")
         items.append(it)
@@ -417,11 +468,24 @@ def main():
     n_src = sum(1 for _dp, _dn, fs in os.walk(DATA_SRC) for _f in fs)
     n_unpub = len(src_only)
     n_notyet = len(WAS_ORPHAN) + n_hid_files + n_unpub
+    n_html = sum(1 for _dp, _dn, fs in os.walk(DOCS) for _f in fs if _f.endswith(".html"))
+    n_html_kb = 0
+    for _dp, _dn, fs in os.walk(DOCS):
+        for _f in fs:
+            if _f.endswith(".html"):
+                try:
+                    n_html_kb += os.path.getsize(os.path.join(_dp, _f))
+                except OSError:
+                    pass
+    n_pub_kb = sum(f["s"] for f in files) / 1024.0
 
     payload = {
         "build": "",
         "stats": {"pages": n_page, "apis": n_api, "files": n_file_dir,
-                  "hidden": n_unpub},
+                  "hidden": n_unpub,
+                  "pub": n_pub, "src": n_unpub, "html": n_html,
+                  "htmlMB": round(n_html_kb / 1048576.0, 1),
+                  "pubMB": round(n_pub_kb / 1024.0, 1)},
         "items": items,
     }
     payload["build"] = (
