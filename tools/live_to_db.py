@@ -28,7 +28,9 @@ import ssl
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+
+CST = timezone(timedelta(hours=8))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED = os.path.join(ROOT, "data", "live", "feed.json")
@@ -38,7 +40,7 @@ TIMEOUT = 25
 
 
 def now():
-    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    return datetime.now(CST).isoformat(timespec="seconds")
 
 
 def row_of(it):

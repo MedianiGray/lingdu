@@ -14,7 +14,9 @@
 
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+
+CST = timezone(timedelta(hours=8))  # 站点读者在北京时间；别让 runner 用 UTC 写
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED = os.path.join(ROOT, "data", "live", "feed.json")
@@ -39,7 +41,7 @@ def main():
 
     srcs = feed.get("sources") or []
     rec = {
-        "at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
+        "at": datetime.now(CST).isoformat(timespec="seconds"),
         "trigger": event,
         "scheduled": event == "schedule",
         "run_id": run_id,

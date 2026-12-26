@@ -10,7 +10,7 @@
 import html
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED = os.path.join(ROOT, "data", "live", "feed.json")
@@ -67,6 +67,9 @@ def fmt_at(s):
     t = s.replace("Z", "+00:00")
     try:
         d = datetime.fromisoformat(t)
+        # 站点读者都在北京时间：带时区的一律换算过来再显示，免得 runner 用 UTC 写、页面照着印
+        if d.tzinfo is not None:
+            d = d.astimezone(timezone(timedelta(hours=8)))
         if (d.hour, d.minute) == (0, 0):
             return d.strftime("%m-%d")
         return d.strftime("%m-%d %H:%M")
@@ -112,10 +115,10 @@ def runbar_html(run):
                 '入库 <b>%s</b>。这条是 Actions 的 schedule 触发，不是本机手动跑的。</div>') % (
             e(when), link, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db)))
     trig = e(run.get("trigger") or "local")
-    return ('<div class="runbar warn">最近一次运行是 <b>%s</b>（触发方式 %s，<b>不是定时任务</b>）：'
-            '这份数据是手动跑的，<b>不能当成「定时抓取」</b>。源 %d 正常 %d 异常 · 入库 <b>%s</b>。'
+    return ('<div class="runbar warn">最近一次运行是 <b>%s</b> %s（触发方式 %s，<b>不是定时任务</b>）：'
+            '这一轮不是 cron 跑出来的，<b>别当成「定时抓取」</b>。源 %d 正常 %d 异常 · 入库 <b>%s</b>。'
             '等 cron 跑过一轮，这里会换成 schedule 的那一条。</div>') % (
-        e(when), trig, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db)))
+        e(when), link, trig, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db)))
 
 
 def main():
