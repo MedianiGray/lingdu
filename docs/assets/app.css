@@ -1688,10 +1688,50 @@
 
   /* ---------- 平台层：模块卡 ---------- */
   .mnav{display:none}
+  /* 手机导航（2026-12-27 改）：不再一条横滚 22 个药丸，改成「4 个主入口 + 全部抽屉」，
+     一屏只占一行，其余按 学/料/记/课 四组收进抽屉，点开是网格不是长条。 */
   @media (max-width:860px){
-    .mnav{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-top:1px solid var(--line-2);background:#fff;-webkit-overflow-scrolling:touch}
-    .mnav a{flex:0 0 auto;font-size:12.5px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:4px 12px;background:var(--bg)}
-    .mnav a:first-child{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+    .mnav{display:block;padding:7px 14px 0;border-top:1px solid var(--line-2);background:#fff}
+    .mnav-core{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:6px;padding-bottom:7px}
+    .mnav-core a,.mnav-more{display:flex;align-items:center;justify-content:center;height:32px;
+      font-size:12.5px;line-height:1;color:var(--sub);text-decoration:none;border:1px solid var(--line);
+      border-radius:9px;background:var(--bg);transition:transform .12s ease,border-color .16s,color .16s,background .16s}
+    .mnav-core a:first-child{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+    .mnav-core a:active,.mnav-more:active{transform:scale(.95)}
+    .mnav-more{font-family:inherit;gap:4px;padding:0 9px;color:var(--brand);border-color:var(--ok-border);background:#fff;cursor:pointer}
+    .mnav-more i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-left:1px}
+    .mnav-more b{font-weight:400;display:inline-block;transition:transform .22s ease}
+    .mnav-more[aria-expanded="true"] b{transform:rotate(180deg)}
+    .mnav-panel{display:grid;gap:9px;padding:9px 0 11px;border-top:1px dashed var(--line-2);animation:mnIn .24s ease both}
+    .mnav-panel[hidden]{display:none}
+    @keyframes mnIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    .mn-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:center}
+    .mn-t{grid-column:1/-1;font:500 10.5px/1 var(--mono);color:var(--mute);letter-spacing:.14em;padding-left:1px}
+    .mn-g a{display:flex;align-items:center;justify-content:center;height:29px;font-size:12px;
+      text-decoration:none;color:var(--sub);border:1px solid var(--line);border-radius:8px;background:var(--card)}
+    .mn-g a:active{transform:scale(.95);border-color:var(--brand);color:var(--brand)}
+  }
+  /* 顶栏阅读进度：一条细线贴在视口顶，滚多少推多少；顶栏收起时它还在，读长节也知道还剩多少 */
+  .hd-prog{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;overflow:hidden;pointer-events:none}
+  .hd-prog b{display:block;height:100%;width:0;background:var(--brand);opacity:.82;transition:width .12s linear}
+  @media (prefers-reduced-motion:reduce){.hd-prog{display:none}}
+  /* 首屏一次性入场（只跑一次，不循环）：先读标题再读正文的顺序 */
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes ldUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .hero .ver,.hero h1,.hero .hero-lead,.hero .hero-tags,.hero .byline,
+    .hero-r .hstat{animation:ldUp .52s cubic-bezier(.2,.7,.2,1) both}
+    .hero h1{animation-delay:.05s}
+    .hero .hero-lead{animation-delay:.11s}
+    .hero .hero-tags{animation-delay:.17s}
+    .hero .byline{animation-delay:.23s}
+    .hero-r .hstat:nth-child(1){animation-delay:.12s}
+    .hero-r .hstat:nth-child(2){animation-delay:.19s}
+    .hero-r .hstat:nth-child(3){animation-delay:.26s}
+    .hero-r .hstat:nth-child(4){animation-delay:.33s}
+  }
+  /* 触屏按压反馈：手指按下就缩一点，抬起来弹回（≤160ms，只给反馈不拖节奏） */
+  @media (pointer:coarse){
+    .hero-tags a:active,.hstat:active,.case-entry:active,.pcell:active{transform:scale(.975)}
   }
   /* ---------- 期末冲刺 ---------- */
   .fintabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}

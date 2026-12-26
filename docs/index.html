@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">题</text></svg>'>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"灵度工坊","url":"https://medianigray.github.io/lingdu/","inLanguage":"zh-CN","author":{"@type":"Person","name":"覃祖悦","alternateName":"MedianiGray"}}</script>
-<link rel="stylesheet" href="assets/app.css?v=75a564e90a">
+<link rel="stylesheet" href="assets/app.css?v=0256c9a95847">
 </head>
 <body data-view="plat">
 
@@ -88,30 +88,48 @@
     </div>
   </div>
   <div class="mnav" id="mnav">
-    <a href="./m/plat/">平台</a>
-    <a href="./b/">题库</a>
-    <a href="./ref/">参考库</a>
-    <a href="./ref/links/">链接归档</a>
-    <a href="./ref/review/">审核台</a>
-    <a href="./s/">网安</a>
-    <a href="./m/final/">期末</a>
-    <a href="./m/cloud/">云盘</a>
-    <a href="./m/vendors/">机构</a>
-    <a href="./net.html">网络</a>
-    <a href="./linux.html">Linux</a>
-    <a href="./python.html">Python</a>
-    <a href="./ai31.html">3+1</a>
-    <a href="./ledger.html">台账</a>
-    <a href="./l/">虚练台</a>
-    <a href="./m/resources/">资料库</a>
-    <a href="./m/wps/">云库</a>
-    <a href="./m/notes/">记录</a>
-    <a href="./m/method/">背题法</a>
-    <a href="./p/">知识卷</a>
-    <a href="./m/volumes/">复习卷</a>
-    <a href="./m/import/">导入</a>
+    <div class="mnav-core">
+      <a href="./m/plat/">平台</a>
+      <a href="./b/">题库</a>
+      <a href="./s/">网安</a>
+      <a href="./l/">虚练台</a>
+      <button class="mnav-more" id="mnavMore" type="button" aria-expanded="false" aria-controls="mnavPanel">全部<i id="mnavN">18</i><b>⌄</b></button>
+    </div>
+    <div class="mnav-panel" id="mnavPanel" hidden>
+      <div class="mn-g">
+        <span class="mn-t">学</span>
+        <a href="./p/">知识卷</a>
+        <a href="./m/final/">期末</a>
+        <a href="./m/volumes/">复习卷</a>
+        <a href="./m/method/">背题法</a>
+      </div>
+      <div class="mn-g">
+        <span class="mn-t">料</span>
+        <a href="./m/cloud/">云盘</a>
+        <a href="./m/wps/">云库</a>
+        <a href="./m/resources/">资料库</a>
+        <a href="./m/vendors/">机构</a>
+      </div>
+      <div class="mn-g">
+        <span class="mn-t">记</span>
+        <a href="./ref/">参考库</a>
+        <a href="./ref/links/">链接归档</a>
+        <a href="./ref/review/">审核台</a>
+        <a href="./m/notes/">记录</a>
+        <a href="./ledger.html">台账</a>
+      </div>
+      <div class="mn-g">
+        <span class="mn-t">课</span>
+        <a href="./net.html">网络</a>
+        <a href="./linux.html">Linux</a>
+        <a href="./python.html">Python</a>
+        <a href="./ai31.html">3+1</a>
+        <a href="./m/import/">导入</a>
+      </div>
+    </div>
   </div>
 </header>
+<i class="hd-prog" id="hdProg" aria-hidden="true"><b></b></i>
 
 <main id="top">
   <div class="wrap">
@@ -1409,9 +1427,41 @@
 </script>
 
 
-<script src="./ref/motion-kit.js"></script>
+<script src="./ref/motion-kit.js?v=b0f53044e337"></script>
 <script>
 (function(){
+  /* 手机导航抽屉：4 个主入口 + 「全部」。条数由实际链接算，不写死 */
+  var mb = document.getElementById('mnavMore'), mp = document.getElementById('mnavPanel');
+  if (mb && mp) {
+    var ni = document.getElementById('mnavN');
+    if (ni) ni.textContent = mp.querySelectorAll('a').length;
+    var openPanel = function (v) {
+      mp.hidden = !v;
+      mb.setAttribute('aria-expanded', v ? 'true' : 'false');
+    };
+    mb.addEventListener('click', function (e) { e.stopPropagation(); openPanel(mp.hidden); });
+    mp.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) openPanel(false); });
+    document.addEventListener('click', function (e) {
+      if (!mp.hidden && e.target !== mb && !mb.contains(e.target)) openPanel(false);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mp.hidden) openPanel(false); });
+    addEventListener('resize', function () { if (innerWidth > 860 && !mp.hidden) openPanel(false); });
+  }
+  /* 顶栏阅读进度：细线一条，滚多少推多少，读长节时知道还剩多少 */
+  var pr = document.querySelector('#hdProg b');
+  if (pr) {
+    var pk = 0;
+    var pUpd = function () {
+      pk = 0;
+      var h = document.documentElement.scrollHeight - innerHeight;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      pr.style.width = (h > 60 ? Math.min(100, Math.max(0, y / h * 100)) : 0) + '%';
+    };
+    addEventListener('scroll', function () { if (!pk) pk = requestAnimationFrame(pUpd); }, { passive: true });
+    addEventListener('resize', pUpd);
+    pUpd();
+  }
+
   if (!window.LDMotion) return;
   var M = window.LDMotion;
   var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -1426,7 +1476,7 @@
     /* 磁吸：整组入口按钮，指针靠近被吸过去、离开弹回 */
     M.mag(ht, {strength: .24, reach: 64});
   }
-  /* 点击涟漪：首屏入口按钮 */
+  /* 点击涟漪：首屏入口按钮（手机点按也能看到，不靠鼠标） */
   if (ht) M.ripple(ht.querySelectorAll('a'), {color: 'rgba(79,191,152,.34)'});
   /* 顶栏收起：下滚让位、上滚立刻回来（长页读文时最有用） */
   M.bar(document.querySelector('.hd'));
@@ -1437,6 +1487,32 @@
     var bs = document.querySelectorAll('.hstat b');
     for (var i = 0; i < bs.length; i++) M.count(bs[i], {dur: 1100});
   }, 260);
+
+  /* 分节进场：切到哪一节，节头、卡片、表格错峰浮上来；同一块只跑一次。
+     首页是 data-view 切换的分节结构，不是一条长滚动，所以换节要重新认一遍。 */
+  function rvIn(root) {
+    if (!root) return;
+    var sel = '.sec-h,.coursenav,.sec-stat,.know-entry,.lib,.home-dash,.mapentry,.collect-stat,.extra-toggle';
+    var els = root.querySelectorAll(sel), batch = [], i, e;
+    for (i = 0; i < els.length; i++) {
+      e = els[i];
+      if (e.dataset.rv) continue;
+      if (!e.getClientRects().length) continue;
+      e.dataset.rv = '1';
+      batch.push(e);
+    }
+    if (batch.length) M.reveal(batch, {stagger: 54, y: 18});
+  }
+  var curSec = document.querySelector('section.sec.act') || document.getElementById('plat');
+  rvIn(curSec);
+  if (window.MutationObserver) {
+    try {
+      new MutationObserver(function () {
+        var s = document.querySelector('section.sec.act');
+        if (s && s !== curSec) { curSec = s; rvIn(s); }
+      }).observe(document.body, {attributes: true, attributeFilter: ['data-view', 'class']});
+    } catch (e) {}
+  }
 })();
 </script>
 </body>
