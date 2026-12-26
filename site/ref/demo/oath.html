@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>誓约漏洞链 · 规矩只约束动作，不约束目的</title>
+<style>
+  :root{
+    --ink:#0f1b16; --paper:#f7f4ee; --red:#a8232a; --green:#0E5A46;
+    --line:#d9d2c4; --mute:#6d7b73;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:44px 20px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:8px}
+  h1{margin:0 0 8px;font-size:26px;line-height:1.35;letter-spacing:.3px}
+  .lede{margin:0;color:#3d4a43;font-size:15px}
+  .src{margin:14px 0 0;font-size:12.5px;color:var(--mute)}
+  .src b{color:var(--ink);font-weight:600}
+
+  /* 链条 */
+  .chain{margin-top:34px;position:relative}
+  .chain::before{content:"";position:absolute;left:19px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .node{position:relative;padding:0 0 30px 52px;opacity:.34;transition:opacity .5s ease,transform .5s ease;transform:translateY(8px)}
+  .node.on{opacity:1;transform:none}
+  .dot{position:absolute;left:10px;top:5px;width:20px;height:20px;border-radius:50%;
+       border:2px solid var(--line);background:var(--paper);transition:.45s}
+  .node.on .dot{border-color:var(--red);background:var(--red);box-shadow:0 0 0 5px rgba(168,35,42,.12)}
+  .node h2{margin:0 0 10px;font-size:17px}
+  .node h2 small{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:3px;letter-spacing:.2px}
+  .q{border-left:3px solid var(--red);padding:2px 0 2px 12px;color:#7d1a20;font-size:15px;margin:0 0 8px}
+  .a{margin:0 0 8px;font-size:14.5px;color:#2c3833}
+  .v{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
+  .v.ok{border-color:#9dd3bf;background:#eef8f4;color:#0b6b52}
+  .v.no{border-color:#f0c2c2;background:#fdf0f0;color:#9c2229}
+
+  /* 结算 */
+  .pay{margin:26px 0 0;padding:26px 22px;background:#101a15;color:#f3efe6;border-radius:14px;text-align:center}
+  .pay .cap{font-size:12.5px;letter-spacing:2px;color:#8fa89b;text-transform:uppercase}
+  .num{font:700 54px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px;margin:10px 0 4px;
+       font-variant-numeric:tabular-nums;transition:color .4s}
+  .num.hit{color:#ff8a7a}
+  .num .unit{font-size:15px;font-weight:400;color:#8fa89b;margin-left:7px;letter-spacing:0}
+  .pay p{margin:10px 0 0;font-size:14px;color:#c9d6cf}
+  .pay .punch{font-size:19px;color:#fff;margin-top:14px;line-height:1.6}
+
+  /* 复用 */
+  .reuse{margin-top:36px;border-top:1px solid var(--line);padding-top:20px}
+  .reuse h2{font-size:16px;margin:0 0 12px}
+  .reuse table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .reuse th,.reuse td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid #e8e2d6;vertical-align:top}
+  .reuse th{font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.5px}
+  code{font:13px ui-monospace,Menlo,monospace;background:#efe9dd;padding:1px 5px;border-radius:4px}
+  footer{margin-top:34px;font-size:12px;color:var(--mute);line-height:1.9}
+  @media (max-width:520px){.num{font-size:40px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>誓约漏洞链</h1>
+  <p class="lede">五条规矩，五遍同一个动作：<b>她一次都没违约，可每一次都更接近目的。</b>规矩约束的全是「动作」，从头到尾没碰过「目的」。</p>
+  <p class="src">拆自抖音作品 <b>7723575139745679807</b>《爷爷，您今天忙吗？》（幻辰叙 HuanChen，221.4 秒 · 640×360 · 标注 #AI动画 #国风动画）。台词按我抓到的 ASR 转写引用，原片为动画配音、非字幕原文。</p>
+</header>
+
+<div class="chain" id="chain">
+
+  <div class="node">
+    <span class="dot"></span>
+    <h2>一 · 第一条规矩<small>约束对象：一颗石头</small></h2>
+    <p class="q">「从今往后你不许再往爷爷这条河里扔一颗石头。」</p>
+    <p class="a">她发誓答应。转头开始扔<b>木头</b>——不是石头。</p>
+    <p><span class="v ok">字面成立</span>　河神自己点破的是物理无效（「木头是会浮起来的，你就是扔一万根也填不了海」），不是违约。</p>
+  </div>
+
+  <div class="node">
+    <span class="dot"></span>
+    <h2>二 · 规矩升级<small>约束对象：一切投掷动作</small></h2>
+    <p class="q">「往后你这两只小爪子什么都不许再往河里扔了。」</p>
+    <p class="a">她于是不再扔——改成<b>拿金银树枝雇人填海</b>。</p>
+    <p><span class="v ok">字面成立</span>　规矩管的是「扔」，不是「让谁去填」。她被禁的是手，不是钱包。</p>
+  </div>
+
+  <div class="node">
+    <span class="dot"></span>
+    <h2>三 · 规矩再升级<small>约束对象：预算规模</small></h2>
+    <p class="q">「这么多金子你能把整个村子都雇来。」</p>
+    <p class="a">她只雇了<b>一户人家</b>。河神还在笑：「这傻丫头花那么多金子就雇了这么个老头？」</p>
+    <p><span class="v ok">字面成立</span>　她的原话是「我没骗你吧，真就一家」——这确实是一句真话。</p>
+  </div>
+
+  <div class="node">
+    <span class="dot"></span>
+    <h2>四 · 这一户是谁<small>约束对象：一户 = 无限</small></h2>
+    <p class="q">「我死了，还有我儿子。」「儿子死了，还有孙子。」「无穷匮也。」</p>
+    <p class="a">那户人家的老头，乡亲都叫他<b>愚公</b>。一次性的金子，换成了永不终止的人力。三条规矩全数合规，目的达成了。</p>
+    <p><span class="v no">实质击穿</span>　每一关都过了字面，可海真被填平了，而填海的不是她。</p>
+  </div>
+
+</div>
+
+<div class="pay" id="pay">
+  <div class="cap">朝堂结账 · 精卫衔来多少颗石头</div>
+  <div class="num"><span id="num">100,000,000</span><small class="unit">颗</small></div>
+  <p>先报的是这个数，紧接着自己改口：</p>
+  <p class="punch" id="punch">「她就他娘的衔来了一颗！」</p>
+</div>
+
+<div class="reuse">
+  <h2>这套链子怎么换到自己的站上</h2>
+  <table>
+    <tr><th>原片里的位置</th><th>换成什么</th></tr>
+    <tr><td>规矩原文（引号那句）</td><td>你写下的规则、考核指标、准入门槛——照抄，一个字不改</td></tr>
+    <tr><td>她做了什么</td><td>真实发生的做法，只写动作，不写动机</td></tr>
+    <tr><td>字面成立 / 实质击穿</td><td>这一环的判定。<b>这是全篇唯一的判断位，其余都是事实</b></td></tr>
+    <tr><td>一亿 → 一</td><td>账面对比实际的落差，用一个数字收尾，不写评论</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--mute);margin-top:12px">例子：题库站「错题必须订正」这条规矩，字面成立的方式可以是不看解析只抄答案；「每天刷 50 题」可以是连点选择不读题。链子搭起来，漏洞自己会说话。</p>
+</div>
+
+<footer>
+  <div>交互：滚动点亮四关，滚到结账区数字从一亿塌到一。加 <code>?still=1</code> 或系统开了「减少动态效果」，直接给终态。</div>
+  <div>成本：中（纯 CSS + 一次 rAF，无第三方库）· 站内位置：<code>/ref/demo/oath.html</code> · 对应 <code>/ref/motion/</code> F 族 51B</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var STILL = /[?&]still=1/.test(location.search)
+           || (function(){ try{return localStorage.getItem('ld-still')==='1'}catch(e){return false} })()
+           || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var nodes = [].slice.call(document.querySelectorAll('.node'));
+  var numEl = document.getElementById('num');
+  var pay   = document.getElementById('pay');
+  var TARGET = 1, START = 100000000;
+
+  function fmt(n){ return n.toLocaleString('en-US'); }
+
+  if(STILL){
+    nodes.forEach(function(n){ n.classList.add('on'); });
+    numEl.textContent = '1';
+    numEl.classList.add('hit');
+    document.getElementById('punch').insertAdjacentHTML('afterend',
+      '<p style="font-size:13px;color:#8fa89b;margin-top:8px">（静态终态：一亿 → 一）</p>');
+    return;
+  }
+
+  // 关卡点亮
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    },{rootMargin:'-12% 0px -18% 0px'});
+    nodes.forEach(function(n){ io.observe(n); });
+  } else {
+    nodes.forEach(function(n){ n.classList.add('on'); });
+  }
+
+  // 数字塌缩：进到结账区才演，只演一次
+  var played = false;
+  function collapse(){
+    if(played) return; played = true;
+    var t0 = performance.now(), DUR = 2200;
+    function step(t){
+      var p = Math.min(1,(t-t0)/DUR);
+      // easeInOutExpo：前段几乎不动，最后急坠
+      var e = p===0?0:(p===1?1:(p<.5 ? Math.pow(2,20*p-10)/2 : (2-Math.pow(2,-20*p+10))/2));
+      var v = Math.round(START - (START-TARGET)*e);
+      numEl.textContent = fmt(v);
+      if(p>0.92) numEl.classList.add('hit');
+      if(p<1) requestAnimationFrame(step);
+      else { numEl.textContent = fmt(TARGET); }
+    }
+    requestAnimationFrame(step);
+  }
+
+  if('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ collapse(); io2.disconnect(); } });
+    },{threshold:.45});
+    io2.observe(pay);
+  } else {
+    collapse();
+  }
+})();
+</script>
+</body>
+</html>
