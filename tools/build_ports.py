@@ -468,15 +468,21 @@ def main():
     n_src = sum(1 for _dp, _dn, fs in os.walk(DATA_SRC) for _f in fs)
     n_unpub = len(src_only)
     n_notyet = len(WAS_ORPHAN) + n_hid_files + n_unpub
-    n_html = sum(1 for _dp, _dn, fs in os.walk(DOCS) for _f in fs if _f.endswith(".html"))
+    n_html = 0
     n_html_kb = 0
     for _dp, _dn, fs in os.walk(DOCS):
         for _f in fs:
-            if _f.endswith(".html"):
-                try:
-                    n_html_kb += os.path.getsize(os.path.join(_dp, _f))
-                except OSError:
-                    pass
+            if not _f.endswith(".html"):
+                continue
+            _ap = os.path.join(_dp, _f)
+            # 不把自己算进去：这页每改一次体积就变，统计里带上它会自己追自己，构建永远不收敛
+            if os.path.abspath(_ap) == os.path.abspath(OUT):
+                continue
+            n_html += 1
+            try:
+                n_html_kb += os.path.getsize(_ap)
+            except OSError:
+                pass
     n_pub_kb = sum(f["s"] for f in files) / 1024.0
 
     payload = {

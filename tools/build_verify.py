@@ -102,7 +102,8 @@ def main():
                 for fn in files:
                     p = os.path.relpath(os.path.join(dirpath, fn), ROOT)
                     cur = open(os.path.join(ROOT, p), "rb").read()
-                    base = head_bytes(p)
+                    # git 认正斜杠：Windows 上 relpath 给的是反斜杠，直接塞给 git show 会取不到
+                    base = head_bytes(p.replace(os.sep, "/"))
                     if base is None:
                         diff.append((p, "新增", len(cur)))
                     elif base == cur:
