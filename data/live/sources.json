@@ -1,5 +1,5 @@
 {
-  "note": "定时采集源清单。加一条就多抓一类；字段必须齐：id / name / url / type / limit。type 只有 rss、hn、gh、govcn 四种，都按仓库里的 tools/live_collect.py 认。url 里写 {since} 会替换成「N 天前」的日期。",
+  "note": "定时采集源清单。加一条就多抓一类；字段必须齐：id / name / url / type / limit。type 只有 rss、hn、gh、govcn 四种，都按仓库里的 tools/live_collect.py 认。url 里写 {since} 会替换成「N 天前」的日期。加源前先 curl 一遍看有没有 <item>——返回 HTML 的（如 36kr/feed）是反爬，别加。",
   "sources": [
     {
       "id": "hn",
@@ -41,6 +41,27 @@
       "name": "GitHub · 近期活跃高星",
       "url": "https://api.github.com/search/repositories?q=stars:%3E200+pushed:%3E{since}&sort=stars&order=desc&per_page=10",
       "type": "gh",
+      "limit": 10
+    },
+    {
+      "id": "cnworld",
+      "name": "中国新闻网 · 国际",
+      "url": "https://www.chinanews.com.cn/rss/world.xml",
+      "type": "rss",
+      "limit": 10
+    },
+    {
+      "id": "cnfinance",
+      "name": "中国新闻网 · 财经",
+      "url": "https://www.chinanews.com.cn/rss/finance.xml",
+      "type": "rss",
+      "limit": 10
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家 · 科技资讯",
+      "url": "https://www.ithome.com/rss/",
+      "type": "rss",
       "limit": 10
     }
   ]
