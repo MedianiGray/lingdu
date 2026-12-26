@@ -56,34 +56,47 @@ def _links_block():
     cat_n = Counter(r.get("c", "待分类") for r in rows)
 
     body = []
+    used_n = 0
     for i, r in enumerate(rows, 1):
         title = (r.get("t") or "").strip()
         url = r.get("u", "")
         acct = (r.get("a") or "").strip()
         why = (r.get("w") or "").strip()
         used = (r.get("k") or "").strip()
+        is_used = used.startswith("已用") or used.startswith("形式已用")
         parsed = bool(title) and "仅链接" not in title
         if not parsed:
             title = "未解析标题 · " + url.replace("https://", "").replace("http://", "")
-        cls = "on" if used.startswith("已用") else "wait"
+        if is_used:
+            used_n += 1
+        cls = "on" if is_used else "wait"
         hay = " ".join([title, acct, why, used, r.get("c", "")]).lower()
         body.append(
-            '<li class="lk" data-c="%s" data-s="%s">'
+            '<li class="lk" data-c="%s" data-s="%s" data-u="%s" data-p="%s">'
             '<div class="lk-h"><span class="no">%03d</span>'
             '<a href="%s" target="_blank" rel="noopener">%s</a></div>'
             '<div class="lk-m"><span class="dt">%s</span>%s'
             '<span class="tag">%s</span><span class="tag %s">%s</span>%s</div>'
             '%s</li>'
-            % (_esc(r.get("c", "")), _esc(hay), i, _esc(url), _esc(title), _esc(r.get("d", "")),
+            % (_esc(r.get("c", "")), _esc(hay), "1" if is_used else "", "" if parsed else "1",
+               i, _esc(url), _esc(title), _esc(r.get("d", "")),
                ('<span class="who">%s</span>' % _esc(acct)) if acct else "",
                _esc(r.get("c", "")), cls, _esc(used or "未标"),
                # 「已用」是我下的判断，不是可核事实：一律挂待审标，等审核台过一遍
-               '<span class="tag mid">判断·待审</span>'
-               if (used.startswith("已用") or used.startswith("形式已用")) else "",
+               '<span class="tag mid">判断·待审</span>' if is_used else "",
                ('<p class="lk-w"><i>当时为什么存：</i>%s</p>' % _esc(why)) if why else "")
         )
 
+    unparsed = 0
+    for r in rows:
+        t = (r.get("t") or "").strip()
+        if "仅链接" in t or not t:
+            unparsed += 1
+
     chips = ['<button class="chip" data-c="" aria-pressed="true">全部<b>%d</b></button>' % len(rows)]
+    # 快筛：状态两个，与类别是 AND 关系，各自单选（再点一次取消）
+    chips.append('<button class="chip f" data-f="used" aria-pressed="false">已用<b>%d</b></button>' % used_n)
+    chips.append('<button class="chip f" data-f="raw" aria-pressed="false">未解析<b>%d</b></button>' % unparsed)
     for k, v in cat_n.most_common():
         chips.append('<button class="chip" data-c="%s" aria-pressed="false">%s<b>%d</b></button>'
                      % (_esc(k), _esc(k), v))
@@ -92,7 +105,6 @@ def _links_block():
     span = "—"
     if ds:
         span = "%s → %s" % (min(ds)[5:], max(ds)[5:])
-    unparsed = sum(1 for r in rows if "仅链接" in (r.get("t") or "") or not (r.get("t") or "").strip())
 
     return {"LINKS_BODY": "\n".join(body), "CAT_BAR": "\n    ".join(chips),
             "LINKS_N": str(len(rows)), "LINKS_SPAN": span, "LINKS_UNPARSED": str(unparsed)}

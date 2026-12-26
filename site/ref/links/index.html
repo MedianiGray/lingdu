@@ -31,11 +31,19 @@ h2 small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin
 .kt b{display:block;font-size:19px;line-height:1.2;color:var(--brand)}
 .kt span{font-size:11.5px;color:var(--mute)}
 .bar{position:sticky;top:53px;z-index:20;background:linear-gradient(#F7FAF8 72%,rgba(247,250,248,0));
-  padding:10px 0 12px;margin:18px 0 0}
-.search{display:flex;gap:8px;margin-bottom:9px}
-.search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 12px;
-  font-family:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
-.search input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(79,191,152,.15)}
+  padding:9px 0 11px;margin:16px 0 0}
+.tb{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.sf{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;background:#fff;
+  padding:6px 11px;width:252px;max-width:100%;transition:width .2s ease,border-color .2s,box-shadow .2s}
+.sf:focus-within{width:100%;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(79,191,152,.14)}
+.sf svg{width:14px;height:14px;flex:none;color:var(--mute)}
+.sf input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:13.5px;
+  color:var(--ink);padding:1px 0}
+.sf input::-webkit-search-cancel-button{display:none}
+.sf .x{border:0;background:transparent;color:var(--mute);font-size:16px;line-height:1;cursor:pointer;padding:0 1px;flex:none}
+.sf .x[hidden]{display:none}
+.cnt{margin-left:auto;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+mark{background:#DFF3E9;color:inherit;border-radius:3px;padding:0 1px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;
@@ -43,6 +51,8 @@ h2 small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin
 .chip b{font-weight:600;color:var(--brand);margin-left:4px;font-variant-numeric:tabular-nums}
 .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
 .chip[aria-pressed="true"] b{color:#C9EBD8}
+.chip.f{border-style:dashed}
+.chip.f[aria-pressed="true"]{border-style:solid}
 ol.list{list-style:none;margin:8px 0 0;padding:0}
 .lk{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin:9px 0}
 .lk-h{font-size:14.5px;font-weight:600;line-height:1.45;display:flex;gap:7px}
@@ -64,7 +74,7 @@ ol.list{list-style:none;margin:8px 0 0;padding:0}
   border-radius:0 10px 10px 0;margin:14px 0}
 .mini{font-size:12px;color:var(--mute)}
 footer{padding:30px 0 60px;color:var(--mute);font-size:12.5px}
-@media (max-width:560px){ .kt{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .kt{grid-template-columns:repeat(2,1fr)} .sf{width:100%} .cnt{display:none} }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -73,6 +83,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:12.5px}
 <div class="hd">
   <a class="bk" href="../">← 参考库</a>
   <span class="ttl">链接归档</span>
+  <a class="bk" href="../review/">审核台</a>
   <span class="tag">{{LINKS_N}} 条</span>
 </div>
 
@@ -88,10 +99,15 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:12.5px}
 </div>
 
 <div class="bar">
-  <div class="search">
-    <input id="q" type="search" placeholder="搜标题、作者、当时为什么存…" aria-label="搜索链接">
+  <div class="tb">
+    <label class="sf" for="q">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4"/><path d="M12.8 12.8L17 17"/></svg>
+      <input id="q" type="search" placeholder="搜标题 / 作者 / 存的理由" aria-label="搜索链接" autocomplete="off">
+      <button class="x" id="qx" type="button" hidden aria-label="清空搜索">×</button>
+    </label>
+    <span class="cnt" id="cnt">{{LINKS_N}} 条</span>
   </div>
-  <div class="chips" id="chips" role="group" aria-label="按类别筛选">
+  <div class="chips" id="chips" role="group" aria-label="按用途类别与状态筛选">
     {{CAT_BAR}}
   </div>
 </div>
@@ -113,28 +129,75 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:12.5px}
 (function(){
   var list = document.getElementById('list'),
       q = document.getElementById('q'),
+      qx = document.getElementById('qx'),
+      cnt = document.getElementById('cnt'),
       chips = document.getElementById('chips'),
       empty = document.getElementById('empty'),
       items = [].slice.call(list.children),
-      cat = '';
+      total = items.length,
+      cat = '', filt = '';
+
+  /* 标题原文先存起来：高亮会重写 innerHTML，存过才不越描越花 */
+  items.forEach(function(li){
+    var a = li.querySelector('.lk-h a');
+    if (a) a.setAttribute('data-raw', a.textContent);
+  });
+  function esc(s){
+    return s.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; });
+  }
+  function paintTitle(a, terms){
+    var raw = a.getAttribute('data-raw') || '';
+    if (!terms.length) { a.innerHTML = esc(raw); return; }
+    var out = esc(raw);
+    terms.forEach(function(w){
+      var safe = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      out = out.replace(new RegExp('(' + safe + ')', 'gi'), '<mark>$1</mark>');
+    });
+    a.innerHTML = out;
+  }
   function apply(){
-    var k = (q.value || '').trim().toLowerCase(), n = 0;
+    var terms = (q.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
     items.forEach(function(li){
+      var hay = li.getAttribute('data-s') || '';
       var okC = !cat || li.getAttribute('data-c') === cat;
-      var okK = !k || (li.getAttribute('data-s') || '').indexOf(k) >= 0;
-      var show = okC && okK;
+      var okF = !filt || (filt === 'used' ? li.getAttribute('data-u') === '1'
+                                          : li.getAttribute('data-p') === '1');
+      var okK = terms.every(function(w){ return hay.indexOf(w) >= 0; });
+      var show = okC && okF && okK;
       li.style.display = show ? '' : 'none';
+      /* 不显示的条目也把高亮还原：否则下次筛出来还挂着上一轮的红框 */
+      paintTitle(li.querySelector('.lk-h a'), show ? terms : []);
       if (show) n++;
     });
     empty.classList.toggle('on', n === 0);
+    cnt.textContent = (n === total) ? (total + ' 条') : (n + ' / ' + total + ' 条');
+    qx.hidden = !q.value;
   }
   q.addEventListener('input', apply);
+  qx.addEventListener('click', function(){ q.value = ''; q.focus(); apply(); });
   chips.addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if (!b) return;
-    [].forEach.call(chips.children, function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
-    cat = b.getAttribute('data-c') || '';
+    var f = b.getAttribute('data-f');
+    if (f) {
+      filt = (filt === f) ? '' : f;
+      [].forEach.call(chips.querySelectorAll('.chip[data-f]'), function(c){
+        c.setAttribute('aria-pressed', c.getAttribute('data-f') === filt ? 'true' : 'false');
+      });
+    } else {
+      cat = b.getAttribute('data-c') || '';
+      [].forEach.call(chips.querySelectorAll('.chip:not([data-f])'), function(c){
+        c.setAttribute('aria-pressed', c === b ? 'true' : 'false');
+      });
+    }
     apply();
   });
+  /* 键盘：/ 直接搜，Esc 清空并收起 */
+  document.addEventListener('keydown', function(e){
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); q.focus(); }
+    else if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; q.blur(); apply(); }
+  });
+  apply();
 })();
 </script>
 </body>

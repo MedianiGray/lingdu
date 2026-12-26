@@ -32,6 +32,7 @@
       <a href="../../s/">网安</a>
       <a href="../../p/">知识卷</a>
       <a href="../../l/">虚练台</a>
+      <a href="../../ref/">参考库</a>
       <a href="../../m/notes/">记录</a>
       <div class="more" id="moreBox">
         <button class="more-b" id="moreBtn" type="button" aria-expanded="false">更多 ⌄</button>
@@ -69,7 +70,9 @@
             <a href="../../python.html">Python</a>
             <a href="../../ai31.html">3+1</a>
             <a href="../../ledger.html">台账</a>
-            <a href="../../ref/">参考库 · 动效</a>
+            <a href="../../ref/">参考库 · 素材与动效</a>
+            <a href="../../ref/links/">抖音链接归档 113 条</a>
+            <a href="../../ref/review/">解析结论审核台</a>
             <a href="../../m/">全部页面</a>
           </div>
         </div>
@@ -82,9 +85,12 @@
   </div>
   <div class="mnav" id="mnav">
     <a href="../../m/plat/">平台</a>
-    <a href="../../m/final/">期末</a>
     <a href="../../b/">题库</a>
+    <a href="../../ref/">参考库</a>
+    <a href="../../ref/links/">链接归档</a>
+    <a href="../../ref/review/">审核台</a>
     <a href="../../s/">网安</a>
+    <a href="../../m/final/">期末</a>
     <a href="../../m/cloud/">云盘</a>
     <a href="../../m/vendors/">机构</a>
     <a href="../../net.html">网络</a>
@@ -1401,31 +1407,6 @@
 
 <script>if(!window.__LD_ENTRY_MOD__){window.__LD_ENTRY_MOD__={"mod": "volumes", "vol": "wl3-exam"};}</script>
 
-<script>
-(function(){
-  if (!window.LDMotion) return;
-  var M = window.LDMotion;
-  M.bar(document.querySelector('.hd'), {from: 220});
-  var root = document.querySelector('main') || document.body;
-  /* 阅读追踪：段落随阅读线由暗转亮，读完保持亮 */
-  M.sweep(root, {line: 0.60, dim: 0.62});
-})();
-</script>
-
-<script>
-(function(){
-  if (!window.LDMotion) return;
-  var M = window.LDMotion;
-  M.bar(document.querySelector('.hd'), {from: 220});
-  var root = document.querySelector('main') || document.body;
-  M.sentence(root, {line: 0.58, dim: 0.28});
-  ['.hero-r', '.coursenav', '.note'].forEach(function(sel){
-    var el = document.querySelector(sel);
-    if (el) M.glaze(el, {});
-  });
-})();
-</script>
-
 <!--ldvol-motion:v2-->
 <script src="../../ref/motion-kit.js"></script>
 <script>
@@ -1434,7 +1415,9 @@
   var M = window.LDMotion;
   M.bar(document.querySelector('.hd'), {from: 220});
   var root = document.querySelector('main') || document.body;
+  /* 逐句演透：段落按句切分，滚到哪句亮哪句（上一版是按段点亮，颗粒太粗） */
   M.sentence(root, {line: 0.58, dim: 0.28});
+  /* 竖纹玻璃：卷首信息卡与目录块 */
   ['.hero-r', '.coursenav', '.note'].forEach(function(sel){
     var el = document.querySelector(sel);
     if (el) M.glaze(el, {});
