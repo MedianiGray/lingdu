@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思维模型出生档案 · 三档交底版｜灵度参考库</title>
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>
+:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--card:#FFF;
+  --brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.78 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 70px}
+.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd a.bk{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--sub);
+  flex:none;white-space:nowrap;background:#fff}
+.hd .ttl{font-size:14px;font-weight:650;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .tag{margin-left:auto;font-size:11.5px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;
+  padding:3px 9px;flex:none;white-space:nowrap;background:#fff}
+h1{font-size:clamp(22px,5.8vw,29px);line-height:1.34;margin:22px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--sub);font-size:14px;margin:0 0 16px;max-width:40em}
+h2{font-size:16.5px;margin:32px 0 8px;scroll-margin-top:64px}
+h2 small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin-top:3px}
+h3{font-size:14.5px;margin:18px 0 4px}
+p{margin:8px 0}
+blockquote{margin:10px 0;padding:9px 14px;border-left:3px solid #9ED5BF;background:#F2F8F5;
+  border-radius:0 10px 10px 0;font-size:13.5px;color:#2F5145}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:10px 0}
+.card h3{margin:0 0 5px;font-size:14.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card p{font-size:13px;color:var(--sub);margin:5px 0 0}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid #BFD8CD;
+  color:var(--brand);background:#F2F8F5;white-space:nowrap;font-weight:600}
+.tag.t{color:#7A5C2E;border-color:#E0D5B8;background:#FBF7EC}
+.tag.i{color:#4A5C7A;border-color:#C6D3E3;background:#F1F5FA}
+.tag.j{color:#9B5B4F;border-color:#E3C9C4;background:#FBF1EF}
+.tag.off{color:#8A9C94;border-color:#DCE6E0;background:#F5F8F6;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0;background:#fff;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F0F5F2;color:#4F665C;font-weight:600;font-size:11.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11px;color:#2C6353}
+.note{border-left:3px solid var(--brand2);background:#EFF7F3;padding:11px 14px;font-size:13px;color:#436053;
+  border-radius:0 10px 10px 0;margin:14px 0}
+.warn{border-left:3px solid #C98B7A;background:#FBF2EF;padding:11px 14px;font-size:13px;color:#7A4A3C;
+  border-radius:0 10px 10px 0;margin:14px 0}
+.mini{font-size:12px;color:var(--mute)}
+.toc{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 2px}
+.toc a{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;color:#365C4E}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0;font-size:13.5px}
+@media (max-width:520px){ .hd{gap:8px;padding:10px 12px} .hd a.bk{font-size:12.5px;padding:5px 10px}
+  .hd .ttl{font-size:13px} .hd .tag{font-size:11px;padding:3px 8px} th,td{padding:7px 8px} li{font-size:13px} }
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <a class="bk" href="../">← 参考库</a>
+  <span class="ttl">思维模型出生档案</span>
+  <span class="tag">三档交底</span>
+</div>
+<div class="wrap">
+<h1>思维模型出生档案：一份按三档交底的整理</h1>
+<p class="lead">整理自 2026-12-26 那场「思维模型与超越思想的探讨」。这份档案跟别的整理不一样——它先把「哪些是真看到的、哪些是别人转述的」摆在最前面，因为那场对话最疼的一下，正是把一个转述的摘要当成了自己的历史。</p>
+
+<div class="toc">
+  <a href="#src">0 来源与边界</a><a href="#base">1 地基</a><a href="#patch">2 补丁</a>
+  <a href="#edge">3 边界</a><a href="#veto">4 否决链</a><a href="#born">5 怎么长出来的</a>
+  <a href="#next">6 接续三条</a><a href="#self">7 本站自审</a><a href="#todo">8 待核清单</a>
+</div>
+
+<h2 id="src">0 · 来源与边界<small>先划清「我凭什么这么说」，后面每一段才有意义</small></h2>
+<table>
+<tr><th>档</th><th>记号</th><th>含义</th><th>本页哪些属于这档</th></tr>
+<tr><td><b>可核事实</b></td><td><span class="tag">ⓕ</span></td><td>我实际读到、你能自己复核的原文</td><td>本会话 5 轮问答的原话与日期；7 条 DeepSeek 分享链接本身的存在</td></tr>
+<tr><td><b>转述</b></td><td><span class="tag t">ⓣ</span></td><td>会话里被这样讲，但我没核到原始材料</td><td>2025-08 的 76 问、2025-09→11 的 75 问、2026-02→03 的 148 问、约 154 万字符、2026-12-14 那条「系统论与辩证发展」的结论</td></tr>
+<tr><td><b>我的推论</b></td><td><span class="tag i">ⓘ</span></td><td>从已有材料推出来的解释，不冒充事实</td><td>「模型是你否掉总结式答案之后被逼出来的形状」等四条形成机制</td></tr>
+<tr><td><b>价值判断</b></td><td><span class="tag j">ⓙ</span></td><td>取舍与主张，本来就带立场</td><td>三个硬伤、淘汰清单、接续三条、本站自审结论</td></tr>
+</table>
+
+<div class="warn"><b>最要紧的一条边界：</b>那 7 条 DeepSeek 分享链接我这次<b>没有直接打开读</b>。所以凡涉及「2025 年那些对话里你说了什么」的内容，本页一律标 <span class="tag t">ⓣ</span>——它来自另一个会话的转述，而那个会话自己已经承认过：把注入的画像摘要当成历史讲，是错的。这份档案不重复那个错。<span class="tag">ⓕ</span></div>
+
+<h2 id="base">1 · 地基：四个模型 + 一个魂<small>这套东西本来的样子，别改动它</small></h2>
+<table>
+<tr><th>模型</th><th>公式</th><th>它能回答</th><th>它回答不了</th></tr>
+<tr><td><b>辩证破局</b></td><td>认知困境 → 解构二元对立 → 找到更高维的「一体」 → 实践破局</td><td>卡在二选一时怎么办</td><td>那个「一体」是真的更高，还是自我感觉良好</td></tr>
+<tr><td><b>主体性建构</b></td><td>被动接受 → 清醒觉察 → 主动选择 → 持续塑造</td><td>怎么不被外部定义</td><td>客观条件根本不允许时怎么办</td></tr>
+<tr><td><b>认知—行动循环</b></td><td>目标设定 → 实践试错 → 评估反思 → 动态优化</td><td>想不清楚怎么起步</td><td>什么时候该停下来</td></tr>
+<tr><td><b>意义升维</b></td><td>具体问题 → 抽象规律 → 哲学内核 → 价值共鸣</td><td>这事为什么值得做</td><td>值得做但做不起时怎么办</td></tr>
+</table>
+<p>四条串起来是一条完整链路：<b>破局 → 立我 → 做事 → 赋义</b>。顺序不固定，可以倒着走——很多时候是先被意义打动，再回头重塑主体，再拆矛盾，最后落地。<span class="tag t">ⓣ</span></p>
+<p>总魂是一个词：<b>超越</b>。四层——超越二元对立、超越被动接受、超越功利计算、超越表象感知。<span class="tag t">ⓣ</span></p>
+
+<h2 id="patch">2 · 补丁层：四个陷阱<small>第二轮加上的防滥用条款，比模型本体更实用</small></h2>
+<div class="card">
+  <h3>① 辩证破局最容易被做成和稀泥<span class="tag t">ⓣ</span></h3>
+  <p>「第三选择」不等于「折中」。折中是两边各让一步；升维是立一个新目标，让原来的对立不再是核心矛盾。判据：换完之后，原来那个二选一还重要吗？还重要，就是折中。</p>
+</div>
+<div class="card">
+  <h3>② 主体性不等于对抗全世界<span class="tag t">ⓣ</span></h3>
+  <p>原话是「可以接纳现实，但不被现实定义」。外部条件是材料，不是成品。判据：我是拒绝了这个条件，还是拒绝了被这个条件定义？</p>
+</div>
+<div class="card">
+  <h3>③ 循环有两个反向的坑<span class="tag t">ⓣ</span></h3>
+  <p>只反思不行动，卡在「评估反思」变成思想内耗；只行动不复盘，重复踩同一个坑。补丁是小步试错优先于完美认知——循环本身就是认知来源。</p>
+</div>
+<div class="card">
+  <h3>④ 升维不能拿宏大消解具体的苦<span class="tag t">ⓣ</span></h3>
+  <p>「赋能农业文明」讲得再漂亮，也不能用来说明棚里的作物为什么没长好。先看见具体的难，再谈宏大共鸣。</p>
+</div>
+<blockquote>一句总修正：<b>超越 ≠ 否定，而是容纳且不被支配。</b>看见矛盾、接纳信息、承认功利、充分看表象，然后再谈穿过去。<span class="tag t">ⓣ</span></blockquote>
+
+<h2 id="edge">3 · 边界：三个硬伤<small>价值判断，不是史实；但按体系自身结构看，它们成立</small></h2>
+<div class="note"><b>写法交代：</b>上一版这里写的是「这一年的实践证明了它有这三个硬伤」。那是把判断讲成了史实——我没核过那一年的原始记录。现在改成：<b>以这套体系自身的结构看，它存在这三个缺口。</b><span class="tag j">ⓙ</span></div>
+<ol>
+<li><b>四个模型全在头脑内部闭环，没有一条接外部证据。</b>谁来判你找到的「一体」是真的更高？体系自己判不了自己。</li>
+<li><b>「向上之力」是纯垂直矢量，没有水平分量。</b>只有向上，遇阻就只能硬闯；缺的是「从哪条缝进去」。</li>
+<li><b>它只有解释权，没有否决权。</b>它只会把你的活儿讲得更有意义，不会告诉你「这事该停」。一个只让你往前冲的体系是危险的。</li>
+</ol>
+<p>配套的一组对比：<b>火 = 超越 = 垂直</b>，回答「为什么值得」；<b>水 = 就势 = 水平</b>，回答「从哪进去」。活法是交替不是统一：<b>定方向用火，走路用水。</b>火还要算燃料账——超越要核成本，不然升维就是空转。<span class="tag j">ⓙ</span></p>
+
+<h2 id="veto">4 · 否决链：三问<small>这是目前整条线里最硬的一层，因为它能否决</small></h2>
+<p>一个方案要成立，先过三问，缺一条就否掉——<b>三问都过，再谈「为什么值得做」</b>。顺序不能反。<span class="tag t">ⓣ</span></p>
+<table>
+<tr><th>问</th><th>问什么</th><th>过了是什么样</th><th>没过是什么样</th></tr>
+<tr><td><b>1 结构变了吗</b></td><td>不是参数变了、不是规模变大了</td><td>层次或关系真的换了</td><td><b>换皮</b>：外壳新、骨架旧</td></tr>
+<tr><td><b>2 熵转给谁了</b></td><td>多出来的维护工序落在谁头上</td><td>总量下降了</td><td><b>熵转移</b>：内部指标全优，成本转给别人</td></tr>
+<tr><td><b>3 我不在场它还跑吗</b></td><td>离开你这个维护者，它还成立吗</td><td>静态的、自洽的，照跑</td><td><b>人肉稳态</b>：一个人拼命撑出的有序，看着像自稳，直到他毕业</td></tr>
+</table>
+<p>还有一条反向的错误，容易被忽略：<b>层级不是越高越好。</b>45 人、无预算、一年一换届的班，硬上复杂结构是 over-engineering——它是伪升级的镜像错误，而且失败得更贵。<span class="tag t">ⓣ</span></p>
+
+<h2 id="born">5 · 它是怎么在你身上长出来的<small>我的推论，依据是那场会话对分工的描述</small></h2>
+<div class="card">
+  <h3>① 那批对话里，你做的是判断，不是展开<span class="tag i">ⓘ</span></h3>
+  <p>若是「投链接 + 现成摘要 + 偶尔一句继续」，那模型就不是你推出来的，而是从你顺手挑的素材里筛出来的形状。</p>
+</div>
+<div class="card">
+  <h3>② 模型从你的否定里长出来<span class="tag t">ⓣ</span> → <span class="tag i">ⓘ</span></h3>
+  <p>会话里记下的一句评稿原话是「<b>一体两面，没有抓住一体</b>」。这五个字，就是后来「找到更高维的一体」的雏形——不是事后总结的规律，是先有的审稿标准。</p>
+</div>
+<div class="card">
+  <h3>③ 名字来自素材库，不来自哲学书<span class="tag i">ⓘ</span></h3>
+  <p>寒窑赋、美盲、遗传宿命、莱安娜、意会超越认知——这些是短视频里的结论，被重新命名、归类、压缩成模型。</p>
+</div>
+<div class="card">
+  <h3>④ 材料是结论，不是事件<span class="tag i">ⓘ</span></h3>
+  <p>结论可以重新组合，但不能用来检验。这就是它长期停在文档层面的实际原因：<b>它没有经过事件的检验。</b></p>
+</div>
+<p class="mini">这四条里，②的前半句是转述（我没核到原始对话），后半句是我的推论；①③④都是推论。它们可以错，但方向可验：给它配原件，如果配不上，就是推论不成立。</p>
+
+<h2 id="next">6 · 接续三条<small>按顺序，别再往后加名字</small></h2>
+<ol>
+<li><b>不要再造第五、第六个模型。</b>四个模型加三问已经够用很久。继续造名字，就是自己说过的「换皮」。<span class="tag j">ⓙ</span></li>
+<li><b>把审稿标准转成自审清单，只套在自己的产物上。</b>门户、题库站、宣传片、AI 链路，逐条过三问。<span class="tag j">ⓙ</span></li>
+<li><b>给每个模型配一个「原件」。</b>不是例子——是你亲手做过、有日期、有结果的事件。没有原件的模型只是修辞，有原件才是判据。<span class="tag j">ⓙ</span></li>
+</ol>
+<div class="note"><b>原件登记表（空着，等你填，我不编）：</b>四个模型里目前只有「意义升维」称得上有一件（修网络 → 回乡镇），另外三件要么是借来的例子，要么还没落成事件。填法是三列：<code>哪天</code> / <code>当时卡在哪</code> / <code>结果如何</code>。三列缺一列就不算原件。</div>
+
+<h2 id="self">7 · 拿本站自己过一遍三问<small>不拿它审自己的东西，这套东西就还是修辞</small></h2>
+<table>
+<tr><th>站内模块</th><th>1 结构变了吗</th><th>2 熵转给谁</th><th>3 不在场还跑吗</th><th>结论</th></tr>
+<tr><td>题库站 <code>/</code></td><td>变了：题库 / 卷 / 知识点 / 虚练四层，不是一列链接</td><td>录题成本在我这里，不转移给同学</td><td>纯静态，照跑</td><td>过</td></tr>
+<tr><td>班级门户</td><td>骨架有了，但内容靠人喂</td><td><b>落在班委身上</b></td><td><b>我不在场就空</b></td><td>不过——已在偏好里判过：不主动要素材</td></tr>
+<tr><td>动效谱系 <code>/ref/motion/</code></td><td>变了：从「10 条」变成 8 族 65 条的分类骨架</td><td>函数复用，新增一条不再加维护工序</td><td>静态页，照跑</td><td>过</td></tr>
+<tr><td>本页</td><td>变了：先分档再讲内容，跟普通整理不同</td><td>无新增维护工序</td><td>静态页，照跑</td><td>过</td></tr>
+</table>
+<p class="mini">这张表是价值判断的应用，不是事实陈述；但它能被执行——哪一行不过，就说明那块该收手。</p>
+
+<h2 id="todo">8 · 待核清单<small>把「我没读」明写在页面上，比藏在心里安全</small></h2>
+<ul>
+<li>7 条 DeepSeek 分享链接：<b>未读</b>。要读需要能打开这些链接的通道，读完之后本页所有 <span class="tag t">ⓣ</span> 才能升级成 <span class="tag">ⓕ</span>。</li>
+<li>2025-08 的 76 问 / 2025-09→11 的 75 问 / 2026-02→03 的 148 问、约 154 万字符：<b>均为转述数字</b>，我没核。</li>
+<li>2026-12-14「系统论与辩证发展：升级的本质」那条：转述，但它的结论（三形态、超系统熵）与本页第 4 节一致，可用。</li>
+<li>「你的格局太小了」「一体两面，没有抓住一体」两句：会话里记为你的原话，未核原始对话。</li>
+</ul>
+
+<h2>一句话落点</h2>
+<blockquote>这条线一直在进步，它缺的不是新模型，是把模型从别人的结论里，<b>搬回你自己做过的事上</b>。所以这份档案最重要的不是前面七节，是第 6 节那张空着的原件登记表。<span class="tag j">ⓙ</span></blockquote>
+
+<p class="mini" style="margin-top:22px"><a href="../">← 回参考库</a> · <a href="../motion/">动效全景</a> · <a href="../notes/">处理规则</a> · <a href="../links/">链接归档</a></p>
+</div>
+
+<script src="../motion-kit.js"></script>
+<script>
+(function () {
+  if (!window.LDMotion) return;
+  window.LDMotion.bar(document.querySelector('.hd'), {from: 260});
+})();
+</script>
+</body>
+</html>
