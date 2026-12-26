@@ -433,12 +433,20 @@
     }
     function kick() { if (!raf) raf = requestAnimationFrame(apply); }
     function move(e) {
+      /* 触屏：只有按下拖着才跟随，单纯上下滑页不跟着乱转 */
+      if (e.pointerType === 'touch' && !pressed) return;
       var r = el.getBoundingClientRect();
       tx = -((e.clientY - r.top) / r.height - 0.5) * 2 * amt;
       ty = ((e.clientX - r.left) / r.width - 0.5) * 2 * amt;
     }
+    var pressed = false;
+    el.addEventListener('pointerdown', function () { pressed = true; });
     el.addEventListener('pointermove', function (e) { move(e); kick(); });
     el.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+    /* 触屏没有 pointerleave：松手、手势被打断都回正，别卡在斜着的状态 */
+    function release() { pressed = false; tx = 0; ty = 0; kick(); }
+    el.addEventListener('pointerup', release);
+    el.addEventListener('pointercancel', release);
     if (reduce()) { el.style.transform = 'none'; return; }
     kick();
     return { stop: function () { cancelAnimationFrame(raf); } };
