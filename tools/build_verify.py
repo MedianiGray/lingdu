@@ -78,10 +78,16 @@ def main():
         raise SystemExit("不认识的 --site：%s（可选 ref / ports / site / all）" % ",".join(bad))
 
     # 0) 环境：docs/ 必须干净，否则比出来的差异分不清来源
-    dirty = sh("git", "status", "--porcelain", "--", "docs").stdout.strip()
-    if dirty:
+    #    这里用 git diff（读内容）而不是 git status --porcelain：
+    #    Windows 上刚写过一遍的文件索引里的 mtime 会显得「可疑」，
+    #    status 会先把它们报成 M，实际字节一模一样，白拦一次。
+    sh("git", "update-index", "-q", "--refresh")
+    dirty = sh("git", "diff", "--name-only", "--", "docs").stdout.strip()
+    untracked = sh("git", "ls-files", "--others", "--exclude-standard", "--", "docs").stdout.strip()
+    if dirty or untracked:
         print("docs/ 有未提交的改动，先处理再验（否则差异分不清是谁的）：")
-        print("\n".join("  " + l for l in dirty.splitlines()[:20]))
+        for l in (dirty.splitlines() + ["（新增）" + u for u in untracked.splitlines()])[:20]:
+            print("  " + l)
         return 2
 
     report = {}

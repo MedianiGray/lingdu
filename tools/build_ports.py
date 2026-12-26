@@ -164,6 +164,17 @@ def html_pages(rel):
     return sum(1 for _dp, _dn, fs in os.walk(p) for f in fs if f.endswith(".html"))
 
 
+def fsize(p):
+    """文件的「内容字节数」：把 CRLF 归一成 LF 再算。
+
+    为什么不用 getsize：同一份源码在 Windows 上检出/写盘是 CRLF，在 Linux 上是 LF，
+    一起算进体积就会差出「行数」那么多字节，页面上的 MB 数跟着平台漂，
+    构建也就不收敛（只是差得小，容易被当成没事）。归一之后两边数字一致。
+    """
+    b = open(p, "rb").read()
+    return len(b) - b.count(b"\r\n")
+
+
 def dir_stat(docpath):
     """一道门背后实际发布了什么：多少页、多大、按一级子目录拆开。
 
@@ -174,7 +185,7 @@ def dir_stat(docpath):
     base = os.path.dirname(p) if docpath.endswith("index.html") else p
     if not os.path.isdir(base):
         if os.path.isfile(p):
-            return {"pages": 1, "kb": round(os.path.getsize(p) / 1024.0, 1), "top": []}
+            return {"pages": 1, "kb": round(fsize(p) / 1024.0, 1), "top": []}
         return {"pages": 0, "kb": 0, "top": []}
     pages = 0
     size = 0
@@ -185,7 +196,7 @@ def dir_stat(docpath):
                 continue
             ap = os.path.join(dp, f)
             pages += 1
-            size += os.path.getsize(ap)
+            size += fsize(ap)
             rel = os.path.relpath(ap, base).replace(os.sep, "/")
             key = rel.split("/")[0] if "/" in rel else "(本级)"
             sub[key] = sub.get(key, 0) + 1
@@ -480,7 +491,7 @@ def main():
                 continue
             n_html += 1
             try:
-                n_html_kb += os.path.getsize(_ap)
+                n_html_kb += fsize(_ap)
             except OSError:
                 pass
     n_pub_kb = sum(f["s"] for f in files) / 1024.0
