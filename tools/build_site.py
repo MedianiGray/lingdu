@@ -1032,19 +1032,73 @@ MOTION_HTML = """
 (function(){
   if (!window.LDMotion) return;
   var M = window.LDMotion;
+  var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
   /* 3D 视差：首页右栏四张统计卡随鼠标分层倾斜，闲着自动停帧 */
   var hr = document.querySelector('.hero-r');
   if (hr) { hr.style.transformStyle = 'preserve-3d'; M.tilt(hr, {amt: 7}); }
-  /* 毒液按钮：只给首屏第一颗按钮，且只在有鼠标的设备上 */
-  if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    var first = document.querySelector('.hero-tags a');
+  var ht = document.querySelector('.hero-tags');
+  if (fine && ht) {
+    /* 毒液按钮：只给首屏第一颗按钮 */
+    var first = ht.querySelector('a');
     if (first) M.venom(first, {reach: 120});
+    /* 磁吸：整组入口按钮，指针靠近被吸过去、离开弹回 */
+    M.mag(ht, {strength: .24, reach: 64});
   }
+  /* 点击涟漪：首屏入口按钮 */
+  if (ht) M.ripple(ht.querySelectorAll('a'), {color: 'rgba(79,191,152,.34)'});
+  /* 顶栏收起：下滚让位、上滚立刻回来（长页读文时最有用） */
+  M.bar(document.querySelector('.hd'));
+  /* 数字滚动：四张统计卡的数字各自从 0 滚上来（等 app.js 写完真实值再起） */
+  setTimeout(function () {
+    var bs = document.querySelectorAll('.hstat b');
+    for (var i = 0; i < bs.length; i++) M.count(bs[i], {dur: 1100});
+  }, 260);
 })();
 </script>
 """
+
+# ---- 长文页动效（2026-12-26）：docs/m/vol-*/ 阅读追踪 + 顶栏收起 ----
+# 这些页可能由别的会话直接写进 docs，源不在本仓库，所以按产物幂等注入。
+VOL_MOTION_HTML = """
+<!--ldvol-motion-->
+<script src="%(root)sref/motion-kit.js"></script>
+<script>
+(function(){
+  if (!window.LDMotion) return;
+  var M = window.LDMotion;
+  M.bar(document.querySelector('.hd'), {from: 220});
+  var root = document.querySelector('main') || document.body;
+  /* 阅读追踪：段落随阅读线由暗转亮，读完保持亮 */
+  M.sweep(root, {line: 0.60, dim: 0.62});
+})();
+</script>
+"""
+
+
+def _finish_volpages():
+    import glob as _g
+    _DOCS = os.path.join(ROOT, "docs")
+    n = 0
+    for p in sorted(_g.glob(os.path.join(_DOCS, "m", "vol-*", "index.html"))):
+        try:
+            s = open(p, encoding="utf-8").read()
+            if "ldvol-motion" in s or "</body>" not in s:
+                continue
+            s = s.replace("</body>", (VOL_MOTION_HTML % {"root": "../../"}) + "</body>", 1)
+            open(p, "w", encoding="utf-8", newline="\n").write(s)
+            n += 1
+        except Exception as e:
+            print("长文页动效跳过", p, e)
+    if n:
+        print("长文页动效注入：%d 页（docs/m/vol-*）" % n)
+
 
 try:
     _finish_index()
 except Exception as _e:
     print("首页收尾跳过：", _e)
+
+try:
+    _finish_volpages()
+except Exception as _e:
+    print("长文页动效跳过：", _e)

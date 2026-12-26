@@ -406,5 +406,238 @@
     return { stop: function () { cancelAnimationFrame(raf); } };
   };
 
+  /* ---------- 11 数字滚动：进视口时从 0 滚到目标值 ---------- */
+  K.count = function (el, opt) {
+    opt = opt || {};
+    var dur = opt.dur || 900;
+    var txt = (el.textContent || '').trim();
+    var m = txt.match(/^([^\d]*)([\d,]+)(.*)$/);
+    if (!m) return;
+    var pre = m[1], num = parseFloat(m[2].replace(/,/g, '')), suf = m[3];
+    function fmt(v) { return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    if (reduce()) { el.textContent = pre + fmt(num) + suf; return; }
+    el.textContent = pre + '0' + suf;
+    var done = false;
+    function run() {
+      if (done) return; done = true;
+      var t0 = performance.now();
+      function step(now) {
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = pre + fmt(num * e) + suf;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = pre + fmt(num) + suf;
+      }
+      requestAnimationFrame(step);
+    }
+    if (!('IntersectionObserver' in window)) { run(); return { play: run }; }
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        if (es[i].isIntersecting) { run(); io.disconnect(); break; }
+      }
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return { play: run };
+  };
+
+  /* ---------- 12 滚动显现：元素进场错峰浮现（一次性，不重复） ---------- */
+  K.reveal = function (target, opt) {
+    opt = opt || {};
+    var list = (typeof target === 'string') ? [].slice.call(document.querySelectorAll(target)) : [].slice.call(target);
+    if (!list.length) return;
+    var d = (opt.stagger == null ? 46 : opt.stagger), y = (opt.y == null ? 16 : opt.y);
+    var i, el;
+    for (i = 0; i < list.length; i++) {
+      el = list[i];
+      if (reduce() || !('IntersectionObserver' in window)) continue;
+      if (!el.getClientRects().length) continue;   // 折叠/隐藏的先不动，展开后再按需处理
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(' + y + 'px)';
+      el.style.transition = 'opacity .46s ease, transform .58s cubic-bezier(.2,.7,.2,1)';
+    }
+    if (reduce() || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      var n = 0;
+      for (var k = 0; k < es.length; k++) {
+        if (!es[k].isIntersecting) continue;
+        var node = es[k].target;
+        io.unobserve(node);
+        (function (node, delay) {
+          setTimeout(function () { node.style.opacity = '1'; node.style.transform = 'none'; }, delay * d);
+        })(node, n++);
+      }
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    for (i = 0; i < list.length; i++) io.observe(list[i]);
+  };
+
+  /* ---------- 13 阅读追踪：段落随阅读线由暗转亮，读完保持亮 ---------- */
+  K.sweep = function (root, opt) {
+    opt = opt || {};
+    var line = (opt.line == null ? 0.62 : opt.line);   // 阅读线在视口高度的位置
+    var dim = (opt.dim == null ? 0.42 : opt.dim);
+    var blocks = [].slice.call(root.querySelectorAll('p,li,h2,h3,blockquote,td'));
+    if (!blocks.length) return;
+    if (reduce()) return;
+    var i, b;
+    for (i = 0; i < blocks.length; i++) {
+      b = blocks[i];
+      if (b.querySelector('pre,table,canvas,svg,img,a.img')) continue;  // 代码块、表格、图不动
+      if ((b.textContent || '').length < 12) continue;
+      b.style.transition = 'opacity .3s ease';
+      b.style.opacity = String(dim);
+    }
+    var raf = 0;
+    function upd() {
+      raf = 0;
+      var ly = innerHeight * line;
+      for (var k = 0; k < blocks.length; k++) {
+        var el = blocks[k];
+        if (!el.style.transition) continue;
+        var r = el.getBoundingClientRect();
+        if (r.top < ly) el.style.opacity = '1';
+        else if (r.top > ly + 60) el.style.opacity = String(dim);
+      }
+    }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd);
+    upd();
+    return { update: upd };
+  };
+
+  /* ---------- 14 顶栏收起：下滚隐藏、上滚立刻回来 ---------- */
+  K.bar = function (hd, opt) {
+    if (!hd) return;
+    opt = opt || {};
+    var th = opt.threshold || 8, from = opt.from || 150;
+    var last = scrollY, hid = false, ticking = false;
+    hd.style.transition = 'transform .3s cubic-bezier(.2,.7,.2,1)';
+    hd.style.willChange = 'transform';
+    function upd() {
+      ticking = false;
+      var y = scrollY, dy = y - last;
+      if (Math.abs(dy) < th) return;
+      if (dy > 0 && y > from && !hid) { hid = true; hd.style.transform = 'translateY(-100%)'; }
+      else if (dy < 0 && hid) { hid = false; hd.style.transform = 'none'; }
+      last = y;
+    }
+    addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(upd); }
+    }, { passive: true });
+  };
+
+  /* ---------- 15 点击涟漪：从按下的位置扩散一圈 ---------- */
+  K.ripple = function (target, opt) {
+    opt = opt || {};
+    var color = opt.color || 'rgba(79,191,152,.42)';
+    var list = (typeof target === 'string') ? [].slice.call(document.querySelectorAll(target)) : [].slice.call(target);
+    for (var i = 0; i < list.length; i++) (function (el) {
+      var cs = getComputedStyle(el);
+      if (cs.position === 'static') el.style.position = 'relative';
+      el.style.overflow = 'hidden';
+      el.addEventListener('pointerdown', function (e) {
+        var r = el.getBoundingClientRect();
+        var s = document.createElement('span');
+        var size = Math.max(r.width, r.height) * 2;
+        s.style.cssText = 'position:absolute;border-radius:50%;pointer-events:none;background:' + color +
+          ';width:' + size + 'px;height:' + size + 'px;left:' + (e.clientX - r.left - size / 2) +
+          'px;top:' + (e.clientY - r.top - size / 2) + 'px;transform:scale(0);opacity:.9;' +
+          'transition:transform .52s ease-out,opacity .52s ease-out;z-index:0';
+        el.appendChild(s);
+        requestAnimationFrame(function () { s.style.transform = 'scale(1)'; s.style.opacity = '0'; });
+        setTimeout(function () { s.remove(); }, 560);
+      });
+    })(list[i]);
+  };
+
+  /* ---------- 16 磁吸：指针靠近按钮，按钮被吸过去，离开弹回 ---------- */
+  K.mag = function (box, opt) {
+    opt = opt || {};
+    var str = (opt.strength == null ? 0.30 : opt.strength), R = (opt.reach == null ? 90 : opt.reach);
+    if (reduce() || !(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches)) return;
+    var items = [].slice.call(box.querySelectorAll(opt.items || 'a,button'));
+    function reset(el) {
+      el.style.transition = 'transform .5s cubic-bezier(.34,1.56,.64,1)';
+      el.style.transform = 'none';
+    }
+    items.forEach(function (el) {
+      el.addEventListener('pointerenter', function () {
+        el.style.transition = 'transform .16s ease-out';
+      });
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var dx = e.clientX - cx, dy = e.clientY - cy;
+        var dist = Math.hypot(dx, dy) || 1;
+        if (dist > R + Math.max(r.width, r.height) / 2) return;
+        el.style.transform = 'translate(' + (dx * str).toFixed(1) + 'px,' + (dy * str).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { reset(el); });
+    });
+  };
+
+  /* ---------- 17 噪点叠层：细颗粒轻抖，8fps 省电 ---------- */
+  K.grain = function (host, opt) {
+    opt = opt || {};
+    var alpha = (opt.alpha == null ? 0.05 : opt.alpha);
+    var cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:' +
+      alpha + ';mix-blend-mode:overlay;z-index:1';
+    var cs = getComputedStyle(host);
+    if (cs.position === 'static') host.style.position = 'relative';
+    host.appendChild(cv);
+    var w = 160, h = 160;
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d'), raf = 0, last = 0;
+    function paint(now) {
+      raf = requestAnimationFrame(paint);
+      if (now - last < 120) return;
+      last = now;
+      var img = ctx.createImageData(w, h), d = img.data;
+      for (var i = 0; i < d.length; i += 4) {
+        var v = (Math.random() * 255) | 0;
+        d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    if (reduce()) { ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, w, h); return; }
+    raf = requestAnimationFrame(paint);
+    return { stop: function () { cancelAnimationFrame(raf); cv.remove(); } };
+  };
+
+  /* ---------- 18 描线绘制：滚动进度驱动 SVG stroke-dashoffset ---------- */
+  K.draw = function (svg, opt) {
+    opt = opt || {};
+    var paths = [].slice.call(svg.querySelectorAll('path,line,polyline,circle'));
+    if (!paths.length) return;
+    var lens = [];
+    paths.forEach(function (p) {
+      var L = 0;
+      try { L = p.getTotalLength ? p.getTotalLength() : 240; } catch (e) { L = 240; }
+      lens.push(L);
+      p.style.strokeDasharray = L + ' ' + L;
+      p.style.strokeDashoffset = reduce() ? 0 : L;
+    });
+    if (reduce()) return;
+    var raf = 0;
+    function upd() {
+      raf = 0;
+      var r = svg.getBoundingClientRect();
+      var total = innerHeight * 0.85;
+      var p = Math.min(1, Math.max(0, (total - r.top) / (total - 60)));
+      p = p * p * (3 - 2 * p);
+      for (var i = 0; i < paths.length; i++) {
+        var seg = opt.stagger ? 0.12 : 0;
+        var span = Math.max(0.25, 1 - seg * (paths.length - 1));
+        var pi = Math.min(1, Math.max(0, (p - i * seg) / span));
+        paths[i].style.strokeDashoffset = (lens[i] * (1 - pi)).toFixed(1);
+      }
+    }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener('resize', upd);
+    upd();
+    return { update: upd };
+  };
+
   window.LDMotion = K;
 })();

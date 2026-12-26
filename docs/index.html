@@ -1404,14 +1404,27 @@
 (function(){
   if (!window.LDMotion) return;
   var M = window.LDMotion;
+  var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
   /* 3D 视差：首页右栏四张统计卡随鼠标分层倾斜，闲着自动停帧 */
   var hr = document.querySelector('.hero-r');
   if (hr) { hr.style.transformStyle = 'preserve-3d'; M.tilt(hr, {amt: 7}); }
-  /* 毒液按钮：只给首屏第一颗按钮，且只在有鼠标的设备上 */
-  if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    var first = document.querySelector('.hero-tags a');
+  var ht = document.querySelector('.hero-tags');
+  if (fine && ht) {
+    /* 毒液按钮：只给首屏第一颗按钮 */
+    var first = ht.querySelector('a');
     if (first) M.venom(first, {reach: 120});
+    /* 磁吸：整组入口按钮，指针靠近被吸过去、离开弹回 */
+    M.mag(ht, {strength: .24, reach: 64});
   }
+  /* 点击涟漪：首屏入口按钮 */
+  if (ht) M.ripple(ht.querySelectorAll('a'), {color: 'rgba(79,191,152,.34)'});
+  /* 顶栏收起：下滚让位、上滚立刻回来（长页读文时最有用） */
+  M.bar(document.querySelector('.hd'));
+  /* 数字滚动：四张统计卡的数字各自从 0 滚上来（等 app.js 写完真实值再起） */
+  setTimeout(function () {
+    var bs = document.querySelectorAll('.hstat b');
+    for (var i = 0; i < bs.length; i++) M.count(bs[i], {dur: 1100});
+  }, 260);
 })();
 </script>
 </body>

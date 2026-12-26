@@ -181,12 +181,32 @@ footer a{color:var(--brand)}
 
   <h2 class="sec">栏目轨道<small>五个栏目在转，前面那张就是当前重点</small></h2>
   <div class="sp" id="sp">
-    <a class="sp-c" data-sp href="./motion/">10 条特效<small>逐条评估</small></a>
+    <a class="sp-c" data-sp href="./motion/">动效全景<small>65 条 · 8 族</small></a>
     <a class="sp-c" data-sp href="./demo/boom.html">可玩 demo<small>10 个页面</small></a>
     <a class="sp-c" data-sp href="./links/">链接归档<small>待数据源</small></a>
     <a class="sp-c" data-sp href="./notes/">处理规则<small>怎么判断</small></a>
     <a class="sp-c" data-sp href="../b/">回题库<small>7043 题</small></a>
   </div>
+
+  <h2 class="sec">不止那 10 种：网站动效全景 <b>65</b> 条，分 8 族<small>那期视频是「第 1 期」，只挑了 10 个上镜的；真正能用的是一整套谱系</small></h2>
+  <div class="flowwrap" style="position:relative;margin:8px 0 4px">
+    <svg id="fx" viewBox="0 0 640 110" fill="none" aria-hidden="true" style="width:100%;height:auto;display:block">
+      <path d="M24 84 C 110 84, 118 26, 210 26 S 300 84, 392 84 S 520 34, 616 34" stroke="#4FBF98" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="24" cy="84" r="6" stroke="#4FBF98" stroke-width="2.4"/><circle cx="210" cy="26" r="6" stroke="#4FBF98" stroke-width="2.4"/><circle cx="392" cy="84" r="6" stroke="#4FBF98" stroke-width="2.4"/><circle cx="616" cy="34" r="6" stroke="#4FBF98" stroke-width="2.4"/>
+    </svg>
+    <div class="cap" style="font-size:12.5px;color:#5a6b64;margin-top:-2px">这条线是滚出来的：<b>描线绘制</b>（stroke-dashoffset 跟着滚动进度走）——第 21 条，本轮新落地</div>
+  </div>
+  <div class="fams" id="fams" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px">
+    <a class="fam" href="./motion/#text" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">A · 文字动效</b><span style="font-size:12px;color:#65766e">12 条 · 已落地 3（数字滚动 / 逐词点亮 / ASCII）</span></a>
+    <a class="fam" href="./motion/#enter" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">B · 入场与转场</b><span style="font-size:12px;color:#65766e">6 条 · 已落地 1（错峰入场）</span></a>
+    <a class="fam" href="./motion/#scroll" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">C · 滚动驱动</b><span style="font-size:12px;color:#65766e">9 条 · 已落地 5（含顶栏收起 / 描线）</span></a>
+    <a class="fam" href="./motion/#hover" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">D · 悬停与指针</b><span style="font-size:12px;color:#65766e">11 条 · 已落地 3（倾斜 / 磁吸 / 毒液）</span></a>
+    <a class="fam" href="./motion/#click" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">E · 点击与反馈</b><span style="font-size:12px;color:#65766e">8 条 · 已落地 2（折叠 / 涟漪）</span></a>
+    <a class="fam" href="./motion/#layout" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">F · 布局叙事</b><span style="font-size:12px;color:#65766e">5 条 · 已落地 2（分段拆解 / 前后对比）</span></a>
+    <a class="fam" href="./motion/#bg" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">G · 背景装饰</b><span style="font-size:12px;color:#65766e">9 条 · 已落地 3（粒子 / 液态 / 噪点）</span></a>
+    <a class="fam" href="./motion/#state" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">H · 加载与状态</b><span style="font-size:12px;color:#65766e">5 条 · 已落地 1（404 空态）</span></a>
+  </div>
+  <p class="mini">全景表逐条列原理、成本、站内状态和不做的理由：<a href="./motion/">动效全景 65 条</a>。那期视频的 10 条在里面只占 A/D/E/F/G 五族的十个格子。</p>
 
   <h2 class="sec">这一期：Leo《网站设计师必懂的 10 种特效》第 1 期<small>作者 Leo边减边设计 · 演示参考 Charles Unemployed</small></h2>
   <div class="tbl-wrap">
@@ -220,6 +240,13 @@ footer a{color:var(--brand)}
     <tr><td>图片手风琴</td><td>题库目录 <code>/b/</code></td><td>点大分类展开，其余让位</td></tr>
     <tr><td>ASCII 动画</td><td>虚练台 <code>/l/</code></td><td>终端风标题条，字符重绘</td></tr>
     <tr><td>前后对比</td><td><code>/ref/</code> 处理前/后</td><td>左右两栏对照；可拖版在 demo</td></tr>
+    <tr><td><b>数字滚动</b></td><td>主站首页四张统计卡</td><td>进视口从 0 滚到真实题量，数字自己在动</td></tr>
+    <tr><td><b>磁吸</b></td><td>主站首页入口按钮群</td><td>指针靠近被吸过去，离开过冲弹回</td></tr>
+    <tr><td><b>点击涟漪</b></td><td>主站首页入口按钮</td><td>按下从落点扩散一圈绿光</td></tr>
+    <tr><td><b>顶栏收起</b></td><td>全站长页（首页 / 长文页）</td><td>下滚让位给内容，上滚立刻回来</td></tr>
+    <tr><td><b>逐词点亮</b></td><td>长文页 <code>/m/vol-*/</code></td><td>段落随阅读线由暗转亮，读完保持亮</td></tr>
+    <tr><td><b>描线绘制</b></td><td>本页谱系示意图</td><td>滚动进度驱动 stroke-dashoffset，线跟着滚出来</td></tr>
+    <tr><td><b>噪点叠层</b></td><td>本页横幅</td><td>5% 颗粒以 8fps 轻抖，不烧电</td></tr>
   </table>
   </div>
 
@@ -252,6 +279,12 @@ footer a{color:var(--brand)}
   M.spiral(document.getElementById('sp'), { speed: 0.15, rx: 0.30, ry: 0.24 });
   M.particles(document.getElementById('pt'), { text: '灵', color: '#4FBF98' });
   M.shatter(document.getElementById('sh'), { stage: document.getElementById('s4'), text: '灵度' });
+  /* 本轮新增：描线绘制 / 噪点叠层 / 族卡错峰入场 */
+  var fx = document.getElementById('fx');
+  if (fx) M.draw(fx, { stagger: true });
+  var bn = document.querySelector('.banner');
+  if (bn) M.grain(bn, { alpha: .05 });
+  M.reveal(document.querySelectorAll('.fam'), { stagger: 55, y: 18 });
 })();
 </script>
 </body>

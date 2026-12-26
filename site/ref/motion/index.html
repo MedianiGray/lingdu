@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>10 种特效 · 逐条评估｜灵度参考库</title>
+<title>动效全景 65 条 · 8 族｜灵度参考库</title>
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>
@@ -13,7 +13,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);
   font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-decoration:none}
-.wrap{max-width:880px;margin:0 auto;padding:0 18px 70px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 70px}
 .hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;
   background:rgba(247,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd a.bk{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--sub);
@@ -22,101 +22,201 @@ a{color:var(--brand);text-decoration:none}
 .hd .tag{margin-left:auto;font-size:11.5px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;
   padding:3px 9px;flex:none;white-space:nowrap;background:#fff}
 h1{font-size:clamp(21px,5.6vw,28px);line-height:1.35;margin:22px 0 10px;letter-spacing:-.02em}
-.lead{color:var(--sub);font-size:14px;margin:0 0 18px;max-width:38em}
-h2{font-size:16px;margin:30px 0 6px}
+.lead{color:var(--sub);font-size:14px;margin:0 0 16px;max-width:40em}
+h2{font-size:16.5px;margin:30px 0 6px;scroll-margin-top:64px}
 h2 small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin-top:3px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:10px 0}
-.card h3{margin:0 0 4px;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.card h3 .no{font:600 11px/1 var(--mono);color:var(--brand2);letter-spacing:.1em}
-.card p{margin:4px 0 0;font-size:13px;color:var(--sub)}
-.card .row{margin-top:7px;font-size:12px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kt{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.kt div{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.kt b{display:block;font-size:22px;line-height:1.2;color:var(--brand)}
+.kt span{font-size:12px;color:var(--mute)}
 .tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid #BFD8CD;
   color:var(--brand);background:#F2F8F5;white-space:nowrap}
 .tag.no{border-color:#E3C9C4;color:#9B5B4F;background:#FBF1EF}
 .tag.mid{border-color:#E0D5B8;color:#8A7240;background:#FBF7EC}
-.tag.dark{border-color:#2E6656;color:#8ED9BC;background:#0E2A22}
-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0;background:#fff;
+.tag.on{border-color:#9ED5BF;color:#0B4A38;background:#E7F6EF;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0 4px;background:#fff;
   border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:#F0F5F2;color:#4F665C;font-weight:600;font-size:11.5px;white-space:nowrap}
 tr:last-child td{border-bottom:0}
+td.n{font:600 11px/1.6 var(--mono);color:#8A9C94;width:30px}
 td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11px;color:#2C6353}
 .tbl-wrap{overflow-x:auto}
 .note{border-left:3px solid var(--brand2);background:#EFF7F3;padding:11px 14px;font-size:13px;color:#436053;
   border-radius:0 10px 10px 0;margin:14px 0}
 .mini{font-size:12px;color:var(--mute)}
+.nav8{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+.nav8 a{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;color:#365C4E}
 @media (max-width:520px){ .hd{gap:8px;padding:10px 12px} .hd a.bk{font-size:12.5px;padding:5px 10px}
-  .hd .ttl{font-size:13px} .hd .tag{font-size:11px;padding:3px 8px} }
+  .hd .ttl{font-size:13px} .hd .tag{font-size:11px;padding:3px 8px} th,td{padding:7px 8px} }
 </style>
 </head>
 <body>
 
 <div class="hd">
   <a class="bk" href="../">← 参考库</a>
-  <span class="ttl">10 种特效 · 逐条评估</span>
-  <span class="tag">10 / 10 已落地</span>
+  <span class="ttl">动效全景 · 8 族 65 条</span>
+  <span class="tag">站内已用 20 条</span>
 </div>
 <div class="wrap">
-<h1>10 种特效，10 条都做了——但做的范围不一样</h1>
-<p class="lead">视频里是十种「可以让网站很炫」的效果。站里不是照搬：每一条先问三件事——原理是什么、成本多高、放在哪不会碍事。结论是十条全部落地，但有的只在横幅、有的只在收尾、有的只在鼠标设备上出现。</p>
+<h1>那期视频的 10 条，只是这套谱系里的一小撮</h1>
+<p class="lead">你给的是一期「第 1 期」的选片，10 条都是上镜好看的。真要放进自己的站，得先有全部地形的图：网站动效按「触发方式 + 作用对象」能分成八族、六十来条。这张表每一条都写清原理、成本、站内状态——已经真在哪个页面跑、还是只备着函数、还是判定不做。</p>
 
-<div class="note"><b>分档原则：</b>要读字的地方（刷题、背诵、知识点）一律不加复杂动效；进站第一眼、栏目导航、收尾这几种「看」的位置放开。所以你能看到效果的地方，都不是正在读题的地方。</div>
+<div class="kt">
+  <div><b>10</b><span>那期视频条数（第 1 期）</span></div>
+  <div><b>65</b><span>全景谱系条数 · 8 族</span></div>
+  <div><b>20</b><span>已经在站内真实页面跑起来</span></div>
+</div>
+<p class="mini">数据来源交叉了三家公开谱系（组件库分类表、动效检索站、60+ 动效灵感库），去重合并后按本站用得上的口径重排。不是凭印象凑数。</p>
 
-<h2>逐条</h2>
-<div class="card">
-  <h3><span class="no">01</span>爆炸视图<span class="tag mid">成本 中</span><span class="tag">做</span></h3>
-  <p>滚动时把组件拆成带标注的零件，再合回去</p>
-  <div class="row"><span>用在哪：本页「三道手」把收/处理/出三层拉开</span><a href="../demo/boom.html">打开 demo →</a></div>
-</div><div class="card">
-  <h3><span class="no">02</span>前后对比首屏<span class="tag ">成本 低</span><span class="tag">做</span></h3>
-  <p>拖分割线，在设计稿和成品之间切换</p>
-  <div class="row"><span>用在哪：本页处理前/后两栏；可拖版在 demo</span><a href="../demo/compare.html">打开 demo →</a></div>
-</div><div class="card">
-  <h3><span class="no">03</span>液态扭曲<span class="tag mid">成本 中</span><span class="tag">做（限横幅）</span></h3>
-  <p>整屏像水波一样扭曲，过渡到下一屏</p>
-  <div class="row"><span>用在哪：参考库顶部横幅；工具页禁止</span><a href="../demo/wave.html">打开 demo →</a></div>
-</div><div class="card">
-  <h3><span class="no">04</span>毒液按钮<span class="tag mid">成本 中</span><span class="tag">做（仅鼠标）</span></h3>
-  <p>鼠标靠近，触手跟随，其他元素联动</p>
-  <div class="row"><span>用在哪：主站首页第一颗按钮；触屏不触发</span><a href="../demo/venom.html">打开 demo →</a></div>
-</div><div class="card">
-  <h3><span class="no">05</span>螺旋画廊<span class="tag mid">成本 中</span><span class="tag">做</span></h3>
-  <p>作品绕中心缓慢旋转，不是格子排列</p>
-  <div class="row"><span>用在哪：参考库栏目轨道；题库目录仍用列表</span><a href="../demo/spiral.html">打开 demo →</a></div>
-</div><div class="card">
-  <h3><span class="no">06</span>粒子人像<span class="tag mid">成本 中</span><span class="tag">做（改字形）</span></h3>
-  <p>人像转成 3D 粒子，随交互变化</p>
-  <div class="row"><span>用在哪：参考库标识块；真人版要深度图，没做</span><a href="../demo/particles.html">打开 demo →</a></div>
-</div><div class="card">
-  <h3><span class="no">07</span>图片手风琴<span class="tag ">成本 低</span><span class="tag">做</span></h3>
-  <p>悬停那张展开，其余收缩让位</p>
-  <div class="row"><span>用在哪：题库目录 /b/ 大分类折叠；本 demo</span><a href="../demo/accordion.html">打开 demo →</a></div>
-</div><div class="card">
-  <h3><span class="no">08</span>ASCII 动画<span class="tag ">成本 低</span><span class="tag">做</span></h3>
-  <p>每帧用字符重绘，复古终端感</p>
-  <div class="row"><span>用在哪：虚练台 /l/ 标题条；本 demo</span><a href="../demo/ascii.html">打开 demo →</a></div>
-</div><div class="card">
-  <h3><span class="no">09</span>3D 视差<span class="tag mid">成本 中</span><span class="tag">做</span></h3>
-  <p>深度图让平面有厚度，随鼠标转动</p>
-  <div class="row"><span>用在哪：主站首页右栏统计卡；本 demo</span><a href="../demo/parallax.html">打开 demo →</a></div>
-</div><div class="card">
-  <h3><span class="no">10</span>抖动爆炸<span class="tag mid">成本 中</span><span class="tag">做（收尾）</span></h3>
-  <p>图打散成小点，滚动时扩散成光效</p>
-  <div class="row"><span>用在哪：参考库底部收尾块；不做首屏</span><a href="../demo/shatter.html">打开 demo →</a></div>
+<div class="nav8">
+  <a href="#text">A 文字 12</a><a href="#enter">B 入场 6</a><a href="#scroll">C 滚动 9</a><a href="#hover">D 悬停 11</a>
+  <a href="#click">E 点击 8</a><a href="#layout">F 布局 5</a><a href="#bg">G 背景 9</a><a href="#state">H 状态 5</a>
 </div>
 
-<h2>没做满的三处，说清原因<small>不是漏了，是判断</small></h2>
-<table>
-  <tr><th>项</th><th>视频原版</th><th>站里怎么做</th><th>为什么</th></tr>
-  <tr><td>粒子人像</td><td>真人照片 → 3D 体积粒子</td><td>字形采样 → 2D 粒子聚合</td><td>3D 体积粒子要 WebGL + 深度估计，与「静态、可离线、不追踪」冲突；效果核心（散开再聚）保留了</td></tr>
-  <tr><td>液态扭曲</td><td>整屏重绘后切板块</td><td>横幅局部逐行位移</td><td>整屏重绘在手机上掉帧，文字还会发虚</td></tr>
-  <tr><td>毒液按钮</td><td>全站按钮都跟手</td><td>只在首页第一颗按钮、只认鼠标</td><td>触屏没有「靠近」，全站都跟手会干扰点击</td></tr>
-</table>
+<h2 id="text">A · 文字动效（12）<small>触发最常见、最省成本的一族；也是题库站唯一敢放开的一族</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
+<tr><td class="n">01</td><td>逐行升起</td><td>每行在遮罩下方从下往上顶出</td><td><span class="tag mid">低</span></td><td>未用 · 长文标题可试</td></tr>
+<tr><td class="n">02</td><td>打字机</td><td>逐字追加，末尾带光标</td><td><span class="tag mid">低</span></td><td>未用 · 与终端页气质合</td></tr>
+<tr><td class="n">03</td><td>乱码解密</td><td>先刷随机字，再逐位定格成真字</td><td><span class="tag mid">低</span></td><td>未用 · 题目卡出现时可用</td></tr>
+<tr><td class="n">04</td><td>金属扫光</td><td>渐变高光横扫文字表面</td><td><span class="tag mid">低</span></td><td>未用 · 首屏标题可选</td></tr>
+<tr><td class="n">05</td><td>数字滚动</td><td>从 0 缓动到目标值</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> 主站首页四张统计卡</td></tr>
+<tr><td class="n">06</td><td>下划线生长</td><td>悬停时下划线从左向右伸展</td><td><span class="tag">低</span></td><td>未用 · 正文链接可用</td></tr>
+<tr><td class="n">07</td><td>手绘圈注</td><td>SVG 路径模拟笔迹把重点圈住</td><td><span class="tag mid">中</span></td><td>未用 · 知识点页可试</td></tr>
+<tr><td class="n">08</td><td>跑马灯</td><td>整条内容无缝循环横移</td><td><span class="tag">低</span></td><td>未用 · 公告条可用</td></tr>
+<tr><td class="n">09</td><td>故障闪字</td><td>切片错位 + 短暂抖动</td><td><span class="tag mid">中</span></td><td><span class="tag no">不做</span> 干扰读题，且气质旧</td></tr>
+<tr><td class="n">10</td><td>逐词点亮</td><td>段落随阅读线由暗转亮</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> 长文页 <code>/m/vol-*/</code></td></tr>
+<tr><td class="n">11</td><td>词轮换</td><td>同一个位置轮流换词</td><td><span class="tag mid">低</span></td><td>未用 · 首屏副标题可选</td></tr>
+<tr><td class="n">12</td><td>ASCII 重绘</td><td>整屏用字符重画，带波纹</td><td><span class="tag mid">低</span></td><td><span class="tag on">已用</span> 虚练台 <code>/l/</code> 标题条</td></tr>
+</table></div>
 
-<h2>想自己动手改</h2>
-<p class="mini">全部效果在 <code>site/ref/motion-kit.js</code> 里，一个效果一个函数，页面按需调一行；<code>prefers-reduced-motion</code> 打开时全部降级成静态一帧。不放第三方库，不全局加载。</p>
+<h2 id="enter">B · 入场与转场（6）<small>决定「第一次看见」的质感；静态站最容易踩的是转场那一条</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
+<tr><td class="n">13</td><td>错峰入场</td><td>一组元素按序延后浮现</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 八族卡片</td></tr>
+<tr><td class="n">14</td><td>模糊转清</td><td>filter:blur 从糊到清</td><td><span class="tag">低</span></td><td>未用 · 首屏可用</td></tr>
+<tr><td class="n">15</td><td>缩放进场</td><td>略小且透明 → 原尺寸</td><td><span class="tag">低</span></td><td>未用</td></tr>
+<tr><td class="n">16</td><td>过冲弹入</td><td>先冲过再弹回</td><td><span class="tag">低</span></td><td>已用在磁吸回弹，未单独用</td></tr>
+<tr><td class="n">17</td><td>裁切揭示</td><td>clip-path 从一侧揭开</td><td><span class="tag mid">中</span></td><td>未用 · 图多时可用</td></tr>
+<tr><td class="n">18</td><td>页面切换</td><td>两屏交叉滑动过渡</td><td><span class="tag mid">中</span></td><td><span class="tag no">不做</span> 静态站无路由中转，且拖慢返回</td></tr>
+</table></div>
+
+<h2 id="scroll">C · 滚动驱动（9）<small>本站用得最多的一族：滚动进度就是时间轴，用户自己控节奏</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
+<tr><td class="n">19</td><td>滚动视差</td><td>远景比前景移动慢，制造纵深</td><td><span class="tag mid">中</span></td><td><span class="tag mid">demo</span> 未进真实页</td></tr>
+<tr><td class="n">20</td><td>阅读进度条</td><td>顶部细条按滚动比例填充</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 三道手进度条</td></tr>
+<tr><td class="n">21</td><td>顶栏收起</td><td>下滚隐藏、上滚回来</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> 主站首页 + 长文页</td></tr>
+<tr><td class="n">22</td><td>描线绘制</td><td>stroke-dashoffset 跟着滚动走</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 谱系示意图</td></tr>
+<tr><td class="n">23</td><td>卡片堆叠</td><td>滚动时卡片逐张叠住</td><td><span class="tag mid">中</span></td><td>未用 · 六例介绍可用</td></tr>
+<tr><td class="n">24</td><td>横向画廊</td><td>竖滚转换成横移</td><td><span class="tag mid">中</span></td><td>未用 · 手机端易与翻页冲突</td></tr>
+<tr><td class="n">25</td><td>粘性分屏</td><td>一侧 sticky 固定，另一侧流动</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 三道手</td></tr>
+<tr><td class="n">26</td><td>固定与擦洗</td><td>滚到某段锁住，进度比例驱动动画</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> 爆炸视图 / 抖动爆炸</td></tr>
+<tr><td class="n">27</td><td>滚动缩放</td><td>图片随进度放大或缩小</td><td><span class="tag mid">低</span></td><td>未用 · 站内图少</td></tr>
+</table></div>
+
+<h2 id="hover">D · 悬停与指针（11）<small>只在有鼠标的设备上跑，触屏一律不触发——这是本站的硬纪律</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
+<tr><td class="n">28</td><td>上浮</td><td>悬停时轻微抬起并加阴影</td><td><span class="tag">低</span></td><td>已有 CSS hover，非动效</td></tr>
+<tr><td class="n">29</td><td>聚光</td><td>指针周围一圈高光</td><td><span class="tag mid">低</span></td><td>未用</td></tr>
+<tr><td class="n">30</td><td>放大镜</td><td>指针附近圆形放大局部</td><td><span class="tag mid">中</span></td><td>未用 · 拓扑图可试</td></tr>
+<tr><td class="n">31</td><td>聚焦虚化</td><td>指到哪张，其余变暗变糊</td><td><span class="tag">低</span></td><td>未用 · 库目录可试</td></tr>
+<tr><td class="n">32</td><td>3D 倾斜</td><td>按指针位置做透视旋转</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> 主站首页统计卡</td></tr>
+<tr><td class="n">33</td><td>磁吸</td><td>靠近时元素被吸向指针，离开弹回</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> 主站首页按钮群</td></tr>
+<tr><td class="n">34</td><td>光标跟随（触手）</td><td>SVG 曲线从按钮伸出追指针</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> 首页「开始刷题」毒液按钮</td></tr>
+<tr><td class="n">35</td><td>光标跟随（光圈）</td><td>小圆环延迟跟随指针</td><td><span class="tag">低</span></td><td>未用 · 只适合展示页</td></tr>
+<tr><td class="n">36</td><td>光标拖尾</td><td>轨迹点渐隐成尾迹</td><td><span class="tag mid">中</span></td><td>未用</td></tr>
+<tr><td class="n">37</td><td>图片拖尾</td><td>移动时留下图片残影</td><td><span class="tag mid">高</span></td><td><span class="tag no">不做</span> 站内图少，纯炫技</td></tr>
+<tr><td class="n">38</td><td>方向感知滑入</td><td>覆盖层按指针进入方向展开</td><td><span class="tag mid">中</span></td><td>未用 · 族卡可选</td></tr>
+</table></div>
+
+<h2 id="click">E · 点击与反馈（8）<small>反馈越短越好；超过 400ms 就会被当成卡</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
+<tr><td class="n">39</td><td>折叠展开</td><td>点标题展开/收起，高度过渡</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> 题库目录 <code>/b/</code></td></tr>
+<tr><td class="n">40</td><td>点击涟漪</td><td>从落点扩散一圈</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> 主站首页按钮</td></tr>
+<tr><td class="n">41</td><td>卡片翻转</td><td>绕竖轴翻到背面</td><td><span class="tag mid">中</span></td><td>未用 · 背诵卡可试</td></tr>
+<tr><td class="n">42</td><td>页签指示条</td><td>指示条滑到当前页签</td><td><span class="tag">低</span></td><td>未用 · 例详情可试</td></tr>
+<tr><td class="n">43</td><td>纸屑</td><td>点击时撒彩色碎片</td><td><span class="tag mid">中</span></td><td>未用 · 交卷满分时可用</td></tr>
+<tr><td class="n">44</td><td>心跳/确认</td><td>图标过冲放大后回位</td><td><span class="tag">低</span></td><td>未用 · 答对反馈可试</td></tr>
+<tr><td class="n">45</td><td>拖拽排序</td><td>按住拖动，其余让位</td><td><span class="tag mid">高</span></td><td><span class="tag no">不做</span> 题库顺序不该由拖拽决定</td></tr>
+<tr><td class="n">46</td><td>浮层通知</td><td>角落弹出提示条</td><td><span class="tag">低</span></td><td>站内已有轻提示，非动效</td></tr>
+</table></div>
+
+<h2 id="layout">F · 布局叙事（5）<small>这类效果不靠动画，靠「页面自己讲结构」</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
+<tr><td class="n">47</td><td>分段拆解</td><td>把整体拆成零件再合回</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 三道手 / demo 爆炸视图</td></tr>
+<tr><td class="n">48</td><td>前后对比</td><td>一条分割线拖出改版差异</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 处理前/后 + demo</td></tr>
+<tr><td class="n">49</td><td>便当网格</td><td>非对称格子错峰入场</td><td><span class="tag mid">中</span></td><td>未用 · 首页模板块可试</td></tr>
+<tr><td class="n">50</td><td>堆叠面板</td><td>面板错位叠放，点击置顶</td><td><span class="tag mid">中</span></td><td>未用</td></tr>
+<tr><td class="n">51</td><td>网格重排</td><td>筛选时卡片飞向新位置</td><td><span class="tag mid">高</span></td><td><span class="tag no">不做</span> 搜索要即时，飞格子会拖慢</td></tr>
+</table></div>
+
+<h2 id="bg">G · 背景装饰（9）<small>成本最低、最容易被滥用的一族；本站只在展示页和横幅放</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
+<tr><td class="n">52</td><td>液态扭曲</td><td>逐行正弦位移重绘画面</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 顶部横幅</td></tr>
+<tr><td class="n">53</td><td>粒子形变</td><td>采样字形/图片像素，聚合又推开</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 标识块</td></tr>
+<tr><td class="n">54</td><td>噪点叠层</td><td>细颗粒半透明覆盖并轻抖</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> <code>/ref/</code> 横幅叠层</td></tr>
+<tr><td class="n">55</td><td>渐变流动</td><td>多色渐变缓慢位移</td><td><span class="tag">低</span></td><td>未用</td></tr>
+<tr><td class="n">56</td><td>极光</td><td>几团模糊彩色光带漂移</td><td><span class="tag mid">中</span></td><td>未用</td></tr>
+<tr><td class="n">57</td><td>流体色块</td><td>圆块边缘持续变形旋转</td><td><span class="tag mid">中</span></td><td>未用</td></tr>
+<tr><td class="n">58</td><td>漂浮图形</td><td>小图形各自上下浮动</td><td><span class="tag">低</span></td><td>未用</td></tr>
+<tr><td class="n">59</td><td>边框流光</td><td>光带绕边框跑一圈</td><td><span class="tag mid">低</span></td><td>未用 · 新功能入口可用</td></tr>
+<tr><td class="n">60</td><td>点阵感应</td><td>点阵按指针距离亮起</td><td><span class="tag mid">中</span></td><td>未用</td></tr>
+</table></div>
+
+<h2 id="state">H · 加载与状态（5）<small>最不显眼但最影响「这站靠不靠谱」的一族</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
+<tr><td class="n">61</td><td>骨架占位</td><td>先用灰块占位再换真内容</td><td><span class="tag">低</span></td><td>未用 · 搜索可试</td></tr>
+<tr><td class="n">62</td><td>三点跳动</td><td>三个点依次跳</td><td><span class="tag">低</span></td><td>未用</td></tr>
+<tr><td class="n">63</td><td>按钮内加载</td><td>按钮里转圈，防重复点</td><td><span class="tag">低</span></td><td>未用 · 上传投递可试</td></tr>
+<tr><td class="n">64</td><td>环形进度</td><td>圆环按百分比推进</td><td><span class="tag">低</span></td><td>未用 · 背诵进度可试</td></tr>
+<tr><td class="n">65</td><td>空态与错误态</td><td>没内容/出错时给人话</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> <code>404.html</code> 全站错误页</td></tr>
+</table></div>
+
+<h2>那期视频的 10 条，各自落在哪一格<small>同一批效果，放进谱系才知道它属于哪族、还缺什么</small></h2>
+<div class="tbl-wrap"><table>
+<tr><th>视频里的叫法</th><th>谱系编号</th><th>族</th><th>站内落地</th></tr>
+<tr><td>爆炸视图</td><td>47 分段拆解</td><td>F 布局</td><td><code>/ref/</code> 三道手 + <a href="../demo/boom.html">demo</a></td></tr>
+<tr><td>前后对比首屏</td><td>48 前后对比</td><td>F 布局</td><td><code>/ref/</code> 处理前/后 + <a href="../demo/compare.html">demo</a></td></tr>
+<tr><td>液态扭曲</td><td>52 液态扭曲</td><td>G 背景</td><td><code>/ref/</code> 横幅 + <a href="../demo/wave.html">demo</a></td></tr>
+<tr><td>毒液按钮</td><td>34 光标跟随（触手）</td><td>D 悬停</td><td>首页「开始刷题」+ <a href="../demo/venom.html">demo</a></td></tr>
+<tr><td>螺旋画廊</td><td>—（本谱系未收，属三维排布）</td><td>—</td><td><code>/ref/</code> 栏目轨道 + <a href="../demo/spiral.html">demo</a></td></tr>
+<tr><td>粒子人像</td><td>53 粒子形变</td><td>G 背景</td><td><code>/ref/</code> 标识块（改字形）+ <a href="../demo/particles.html">demo</a></td></tr>
+<tr><td>图片手风琴</td><td>39 折叠展开</td><td>E 点击</td><td>题库目录 <code>/b/</code> + <a href="../demo/accordion.html">demo</a></td></tr>
+<tr><td>ASCII 动画</td><td>12 ASCII 重绘</td><td>A 文字</td><td>虚练台 <code>/l/</code> + <a href="../demo/ascii.html">demo</a></td></tr>
+<tr><td>3D 视差</td><td>32 3D 倾斜</td><td>D 悬停</td><td>首页统计卡 + <a href="../demo/parallax.html">demo</a></td></tr>
+<tr><td>抖动爆炸</td><td>26 固定与擦洗</td><td>C 滚动</td><td><code>/ref/</code> 收尾块 + <a href="../demo/shatter.html">demo</a></td></tr>
+</table></div>
+
+<h2>还差什么：能补、值得补的几条<small>不是「全都要做」，是「按站内需求排优先级」</small></h2>
+<div class="note">
+<b>01 乱码解密</b>（A 族）：题目卡出现时先刷乱码再定格，成本低、跟「从资料里解出答案」的语义对得上，最适合题库场景。<br>
+<b>02 聚焦虚化</b>（D 族）：题库目录 23 个库，指到哪个亮哪个，比现在的全亮更好扫。<br>
+<b>03 卡片翻转</b>（E 族）：背诵卡翻面，比现在的点一下换文字更像「背」。<br>
+<b>04 环形进度</b>（H 族）：背诵台的分段进度环，一眼知道还剩多少。<br>
+<b>05 裁切揭示</b>（B 族）：长文页每节标题的进场，替代现在直白的跳转感。
+</div>
+<p class="mini">这五条都写进了待办，但我不会为了「凑满 65」而硬做——工具页（刷题、背题、读知识点）的纪律是：要读字的地方不加持续动效。上面不做的那几条，理由都写在表里。</p>
+
+<h2>函数在哪<small>一条效果一个函数，页面引一行就调</small></h2>
+<div class="note">全部在 <code>site/ref/motion-kit.js</code>：boom / wave / spiral / particles / ascii / shatter / tilt / venom / count / reveal / sweep / bar / ripple / mag / grain / draw，共 16 个函数，零依赖。全部在系统「减少动画」时降级成静态一帧；指针类在触屏上完全不触发。</div>
+
+<p class="mini" style="margin-top:22px"><a href="../">← 回参考库首页</a> · <a href="../links/">链接归档</a> · <a href="../notes/">处理规则</a></p>
 </div>
 
-<footer class="wrap"><p class="mini">灵度工坊 · 参考库 · 静态页、无追踪、无第三方脚本 · <a href="../">回参考库</a></p></footer>
+<script src="../motion-kit.js"></script>
+<script>
+(function () {
+  if (!window.LDMotion) return;
+  var M = window.LDMotion;
+  M.bar(document.querySelector('.hd'), {from: 240});
+})();
+</script>
 </body>
 </html>

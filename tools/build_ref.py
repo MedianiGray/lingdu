@@ -22,18 +22,29 @@ DOCS = os.path.join(ROOT, "docs")
 OUT = os.path.join(DOCS, "ref")
 
 
+def _motion_count():
+    """动效全景的条数：数 motion 页里带编号的行，不写死，免得改表忘了改数。"""
+    p = os.path.join(SRC, "motion", "index.html")
+    try:
+        s = open(p, encoding="utf-8").read()
+        return str(s.count('class="n"'))
+    except Exception:
+        return "—"
+
+
 def _stats():
     """站内真实题量：总数、库数、三级小计。"""
     p = os.path.join(DOCS, "data", "bank.js")
     try:
         d = json.loads(open(p, encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";"))
     except Exception:
-        return {"COUNT": "—", "BANKS": "—", "WL3": "—"}
+        return {"COUNT": "—", "BANKS": "—", "WL3": "—", "MOTION_ALL": _motion_count()}
     banks = d.get("banks", {})
     # 三级网络技术 = 原有 wl3-* 库 + 另一会话推来的 ncre3net* 真题派生库
     wl3 = sum(int(v.get("n", 0)) for k, v in banks.items()
               if k.startswith("wl3") or k.startswith("ncre3net"))
-    return {"COUNT": str(d.get("count", "—")), "BANKS": str(len(banks)), "WL3": str(wl3)}
+    return {"COUNT": str(d.get("count", "—")), "BANKS": str(len(banks)), "WL3": str(wl3),
+            "MOTION_ALL": _motion_count()}
 
 
 def main():
