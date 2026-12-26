@@ -95,7 +95,7 @@ def main():
                 return 2
 
         # 1) 逐文件比
-        same, meta_only, diff = 0, [], []
+        same, meta_only, eol_only, diff = 0, [], [], []
         for scope in SCOPES[k]:
             full = os.path.join(ROOT, scope)
             for dirpath, _, files in os.walk(full):
@@ -106,9 +106,16 @@ def main():
                     base = head_bytes(p.replace(os.sep, "/"))
                     if base is None:
                         diff.append((p, "新增", len(cur)))
-                    elif base == cur:
+                        continue
+                    if base == cur:
                         same += 1
-                    elif META.sub(b"<TIME>", base) == META.sub(b"<TIME>", cur):
+                        continue
+                    # Windows 上脚本写文件会把 \n 变 \r\n（一行多 1 字节），
+                    # 提交时 git 又归一回去。这种差异不是内容差异，单列一栏，别混进漂移里。
+                    if base.replace(b"\r\n", b"\n") == cur.replace(b"\r\n", b"\n"):
+                        eol_only.append(p)
+                    elif META.sub(b"<TIME>", base.replace(b"\r\n", b"\n")) == \
+                            META.sub(b"<TIME>", cur.replace(b"\r\n", b"\n")):
                         meta_only.append((p, len(cur) - len(base)))
                     else:
                         diff.append((p, "改动", len(cur) - len(base)))
@@ -116,16 +123,18 @@ def main():
         gone = sh("git", "ls-files", "--deleted", "--", *SCOPES[k]).stdout.split()
         for p in gone:
             diff.append((p, "删除", 0))
-        report[k] = (same, meta_only, diff)
+        report[k] = (same, meta_only, eol_only, diff)
 
     # 2) 汇总
     print("\n" + "=" * 62)
     total_diff = 0
-    for k, (same, meta_only, diff) in report.items():
-        print("[%s] 逐字节一致 %d 个文件，仅元数据行不同 %d 个，内容差异 %d 个"
-              % (k, same, len(meta_only), len(diff)))
+    for k, (same, meta_only, eol_only, diff) in report.items():
+        print("[%s] 逐字节一致 %d 个文件，仅元数据行不同 %d 个，仅换行符不同 %d 个，内容差异 %d 个"
+              % (k, same, len(meta_only), len(eol_only), len(diff)))
         for p, dn in meta_only:
             print("   元数据 %+9d B  %s  （只有「构建于 <时刻>」这行不同）" % (dn, p))
+        for p in eol_only:
+            print("   换行符          %s  （CRLF/LF 之差，git 归一后无差异）" % p)
         for p, kind, dn in diff:
             print("   %-4s %+9d B  %s" % (kind, dn, p))
         total_diff += len(diff)
