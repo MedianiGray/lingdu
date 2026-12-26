@@ -72,11 +72,14 @@ def _links_block():
             '<div class="lk-h"><span class="no">%03d</span>'
             '<a href="%s" target="_blank" rel="noopener">%s</a></div>'
             '<div class="lk-m"><span class="dt">%s</span>%s'
-            '<span class="tag">%s</span><span class="tag %s">%s</span></div>'
+            '<span class="tag">%s</span><span class="tag %s">%s</span>%s</div>'
             '%s</li>'
             % (_esc(r.get("c", "")), _esc(hay), i, _esc(url), _esc(title), _esc(r.get("d", "")),
                ('<span class="who">%s</span>' % _esc(acct)) if acct else "",
                _esc(r.get("c", "")), cls, _esc(used or "未标"),
+               # 「已用」是我下的判断，不是可核事实：一律挂待审标，等审核台过一遍
+               '<span class="tag mid">判断·待审</span>'
+               if (used.startswith("已用") or used.startswith("形式已用")) else "",
                ('<p class="lk-w"><i>当时为什么存：</i>%s</p>' % _esc(why)) if why else "")
         )
 
@@ -98,6 +101,7 @@ def _links_block():
 def _stats():
     """站内真实题量：总数、库数、三级小计；外加链接归档的渲染块。"""
     extra = _links_block()
+    extra.update(_review())
     p = os.path.join(DOCS, "data", "bank.js")
     try:
         d = json.loads(open(p, encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";"))
@@ -115,8 +119,53 @@ def _stats():
     return out
 
 
+def _review():
+    """审核台账 data/ref/review.json → 审核台条目的 HTML 与计数。
+
+    闸门口径：事实层对得上源就直接上，不占审核工夫；推论与判断必须标「待审」，
+    审过（ok）才算定稿。页面上的按钮只把状态存本地 localStorage，不回写仓库。
+    """
+    p = os.path.join(ROOT, "data", "ref", "review.json")
+    try:
+        d = json.loads(open(p, encoding="utf-8").read())
+        items = d.get("items", [])
+    except Exception:
+        return {"REVIEW_BODY": '<div class="rv"><p>审核台账还没生成（data/ref/review.json 读不到）。</p></div>',
+                "REVIEW_N": "0", "REVIEW_PENDING": "0"}
+
+    order = {"判断": 0, "推论": 1, "事实": 2}
+    items = sorted(items, key=lambda x: (order.get(x.get("tier", ""), 9), x.get("id", "")))
+    rows, pend = [], 0
+    for it in items:
+        st = it.get("st", "pending")
+        if st == "pending":
+            pend += 1
+        tier = it.get("tier", "推论")
+        cls = {"事实": "", "推论": "mid", "判断": "no"}.get(tier, "mid")
+        stat = {"ok": '<span class="tag">已核</span>',
+                "revise": '<span class="tag mid">要改</span>',
+                "drop": '<span class="tag no">撤掉</span>'}.get(st, '<span class="tag mid">待审</span>')
+        rows.append(
+            '<div class="rv" id="rv-%s" data-id="%s">'
+            '<div class="rv-h"><span class="id">%s</span><span class="tag %s">%s</span>%s'
+            '<span class="src">%s</span><span class="pg">%s</span></div>'
+            '<p>%s</p>'
+            '<div class="basis">依据：%s</div>'
+            '<div class="act">'
+            '<button type="button" data-st="ok" aria-pressed="false">过</button>'
+            '<button type="button" data-st="revise" aria-pressed="false">要改</button>'
+            '<button type="button" data-st="drop" aria-pressed="false">撤掉</button>'
+            '<input type="text" placeholder="批注（一句就够）" aria-label="批注">'
+            '</div></div>'
+            % (_esc(it.get("id", "")), _esc(it.get("id", "")), _esc(it.get("id", "")),
+               cls, _esc(tier), stat, _esc(it.get("src", "")), _esc(it.get("page", "")),
+               _esc(it.get("text", "")), _esc(it.get("basis", ""))))
+    return {"REVIEW_BODY": "\n".join(rows), "REVIEW_N": str(len(items)), "REVIEW_PENDING": str(pend)}
+
+
 def main():
     if not os.path.isdir(SRC):
+
         print("build_ref 跳过：没有 site/ref/")
         return
     st = _stats()

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>审核台｜灵度参考库</title>
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>
+:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--card:#FFF;
+  --brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 80px}
+.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(247,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd a.bk{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--sub);
+  flex:none;white-space:nowrap;background:#fff}
+.hd .ttl{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .cnt{margin-left:auto;font-size:11.5px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;
+  padding:3px 9px;background:#fff;white-space:nowrap}
+h1{font-size:clamp(21px,5.4vw,28px);line-height:1.35;margin:22px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--sub);font-size:14px;margin:0 0 8px;max-width:40em}
+.gate{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:14px 0 6px}
+.gate b{color:var(--brand)}
+.gate ol{margin:8px 0 0;padding-left:20px;font-size:13px;color:var(--sub)}
+.gate li{margin:3px 0}
+h2{font-size:16px;margin:28px 0 8px}
+h2 small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin-top:3px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:11px 0;
+  transition:border-color .2s,box-shadow .2s}
+.rv.ok{border-color:#9FD3BE;box-shadow:0 0 0 3px #EAF6F0 inset}
+.rv.revise{border-color:#E0D5B8}
+.rv.drop{border-color:#E3C9C4;opacity:.72}
+.rv-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rv-h .id{font:600 11px/1 var(--mono);color:var(--brand2);letter-spacing:.1em}
+.rv-h .src{font-size:12px;color:var(--mute)}
+.rv-h .pg{margin-left:auto;font:11.5px/1 var(--mono);color:var(--mute);white-space:nowrap}
+.rv p{margin:7px 0 0;font-size:13.5px}
+.rv .basis{margin-top:6px;font-size:12.5px;color:var(--sub);border-left:2px solid var(--line);padding-left:9px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid #BFD8CD;
+  color:var(--brand);background:#F2F8F5;white-space:nowrap}
+.tag.mid{border-color:#E0D5B8;color:#8A7240;background:#FBF7EC}
+.tag.no{border-color:#E3C9C4;color:#9B5B4F;background:#FBF1EF}
+.act{display:flex;gap:7px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.act button{font:inherit;font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--sub);cursor:pointer}
+.act button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.act input{flex:1 1 200px;min-width:140px;font:inherit;font-size:12.5px;padding:4px 10px;border-radius:8px;
+  border:1px solid var(--line);background:#FBFDFC;color:var(--ink)}
+.out{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.out textarea{width:100%;min-height:120px;font:12px/1.6 var(--mono);border:1px solid var(--line);
+  border-radius:9px;padding:9px;background:#FBFDFC;color:var(--ink);resize:vertical}
+.out .row{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.out button{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid var(--brand);
+  background:var(--brand);color:#fff;cursor:pointer}
+.out .hint{font-size:12px;color:var(--mute)}
+footer{margin-top:26px;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="hd">
+  <a class="bk" href="../">← 参考库</a>
+  <span class="ttl">审核台</span>
+  <span class="cnt">8 条 · 待审 5</span>
+</div>
+<div class="wrap">
+<h1>解析结论，先过你这一关</h1>
+<p class="lead">这页只放我写的<strong>推论</strong>和<strong>判断</strong>——视频里怎么做的、仓库里是多少，这类事实对得上源就直接上，不占你的工夫。</p>
+
+<div class="gate">
+  <b>过闸四条</b>（从「思维模型与超越思想的探讨」那条线落下来的口径）
+  <ol>
+    <li><b>三档分标</b>：可核事实 / 我的推论 / 价值判断，不混在一句里。</li>
+    <li><b>事实先对源</b>：视频说法与仓库、原文不一致的，并列写出来，不替任何一边圆场。</li>
+    <li><b>拆三样归置</b>：题材（对象）、做法（可复用的方法）、形式（视觉与文案模板）分开决定，不捆在一起。</li>
+    <li><b>给最小验证</b>：说得出验哪三件事、过了才留；说不出就是空话，不进站。</li>
+  </ol>
+</div>
+
+<h2>待审清单<small>点「过 / 改 / 撤」，要补充就写一句批注；全在本地，不上传</small></h2>
+<div id="rvList"><div class="rv" id="rv-R5" data-id="R5"><div class="rv-h"><span class="id">R5</span><span class="tag no">判断</span><span class="tag mid">待审</span><span class="src">长虹竖纹玻璃</span><span class="pg">/ref/links/ 001 · /ref/motion/ 12A·60A · /ref/think/</span></div><p>拆成三样分开归置：形式（竖纹玻璃质感、逐句演透）已做进站；做法（一句话装开源项目并出流程的口令格式）记下当模板；题材（在手机上装 GVoice-Air）暂不动，要旧机实测三条——喊话是否真被截走、音量键是否真放行、无障碍被杀是否真拉回——三条都过才留。</p><div class="basis">依据：形式已在 /ref/motion/ 与 /m/vol-*/ 真跑；题材属系统级改造，要无障碍与 WRITE_SECURE_SETTINGS，风险自担。</div><div class="act"><button type="button" data-st="ok" aria-pressed="false">过</button><button type="button" data-st="revise" aria-pressed="false">要改</button><button type="button" data-st="drop" aria-pressed="false">撤掉</button><input type="text" placeholder="批注（一句就够）" aria-label="批注"></div></div>
+<div class="rv" id="rv-R6" data-id="R6"><div class="rv-h"><span class="id">R6</span><span class="tag no">判断</span><span class="tag mid">待审</span><span class="src">113 条抖音素材</span><span class="pg">/ref/links/</span></div><p>六类按「当时为什么存」分（建站与前端 / 效率工具 / AI 与大模型 / 剪辑素材·创意·Linux / 带货口播·舞台剧 / 思想与心性），不按平台或主题分。</p><div class="basis">依据：分类标准只用一个：存它的用处。换成按主题分，同一视频会同时落两三格。</div><div class="act"><button type="button" data-st="ok" aria-pressed="false">过</button><button type="button" data-st="revise" aria-pressed="false">要改</button><button type="button" data-st="drop" aria-pressed="false">撤掉</button><input type="text" placeholder="批注（一句就够）" aria-label="批注"></div></div>
+<div class="rv" id="rv-R7" data-id="R7"><div class="rv-h"><span class="id">R7</span><span class="tag no">判断</span><span class="tag mid">待审</span><span class="src">113 条抖音素材</span><span class="pg">/ref/links/</span></div><p>18 条原始口令里只有数字 ID 或模板文案，页面照实标「未解析」，不替原作者编标题。</p><div class="basis">依据：编出来的标题会被当成事实传下去，比空着更坏。</div><div class="act"><button type="button" data-st="ok" aria-pressed="false">过</button><button type="button" data-st="revise" aria-pressed="false">要改</button><button type="button" data-st="drop" aria-pressed="false">撤掉</button><input type="text" placeholder="批注（一句就够）" aria-label="批注"></div></div>
+<div class="rv" id="rv-R8" data-id="R8"><div class="rv-h"><span class="id">R8</span><span class="tag no">判断</span><span class="tag mid">待审</span><span class="src">本轮回话</span><span class="pg">/ref/notes/ · /ref/review/</span></div><p>往后所有视频解析的阐述：事实层对得上源就上；推论与判断先落在这张审核台，你标过「过/改/撤」才进对外页面，未审的只以「待审」面貌出现，不用定稿口吻。</p><div class="basis">依据：你说的：解析的阐述要审过才能上传，或先做足应有的内容处理。</div><div class="act"><button type="button" data-st="ok" aria-pressed="false">过</button><button type="button" data-st="revise" aria-pressed="false">要改</button><button type="button" data-st="drop" aria-pressed="false">撤掉</button><input type="text" placeholder="批注（一句就够）" aria-label="批注"></div></div>
+<div class="rv" id="rv-R4" data-id="R4"><div class="rv-h"><span class="id">R4</span><span class="tag mid">推论</span><span class="tag mid">待审</span><span class="src">长虹竖纹玻璃</span><span class="pg">/ref/links/ 001 · /ref/motion/ 12A·60A</span></div><p>这条不是技术评测，是豆包工作的演示片：开源项目只是题材，「长虹竖纹玻璃」是视觉模板，「逐句演透」是文案模板，真正的卖点在最后 6 秒——一句话让 AI 下载 GitHub 项目并给出安装配置流程。</p><div class="basis">依据：结尾 6 秒的画面字幕与 #豆包工作 标签；标题里「天塌了」是点击话术。</div><div class="act"><button type="button" data-st="ok" aria-pressed="false">过</button><button type="button" data-st="revise" aria-pressed="false">要改</button><button type="button" data-st="drop" aria-pressed="false">撤掉</button><input type="text" placeholder="批注（一句就够）" aria-label="批注"></div></div>
+<div class="rv" id="rv-R1" data-id="R1"><div class="rv-h"><span class="id">R1</span><span class="tag ">事实</span><span class="tag">已核</span><span class="src">长虹竖纹玻璃（fqTJaoRvbQQ）</span><span class="pg">/ref/links/ 001</span></div><p>短链解析到 iesdouyin 作品 7723466423608493476，32.9 秒、640×360，作者 の荔枝冻^🍨；ASR 只返回标题、无口播音轨，改用每秒 1 帧抽 16 帧还原画面信息。</p><div class="basis">依据：解析结果与抽帧文件都在，可复核。</div><div class="act"><button type="button" data-st="ok" aria-pressed="false">过</button><button type="button" data-st="revise" aria-pressed="false">要改</button><button type="button" data-st="drop" aria-pressed="false">撤掉</button><input type="text" placeholder="批注（一句就够）" aria-label="批注"></div></div>
+<div class="rv" id="rv-R2" data-id="R2"><div class="rv-h"><span class="id">R2</span><span class="tag ">事实</span><span class="tag">已核</span><span class="src">长虹竖纹玻璃</span><span class="pg">/ref/links/ 001</span></div><p>视频说 226KB；仓库现版 v2.0.0 的 APK 实测 267,528 字节（≈261KB）。226KB 是旧版数字。</p><div class="basis">依据：github.com/ken-0819/GVoice-Air 现版包体实测。</div><div class="act"><button type="button" data-st="ok" aria-pressed="false">过</button><button type="button" data-st="revise" aria-pressed="false">要改</button><button type="button" data-st="drop" aria-pressed="false">撤掉</button><input type="text" placeholder="批注（一句就够）" aria-label="批注"></div></div>
+<div class="rv" id="rv-R3" data-id="R3"><div class="rv-h"><span class="id">R3</span><span class="tag ">事实</span><span class="tag">已核</span><span class="src">长虹竖纹玻璃</span><span class="pg">/ref/links/ 001</span></div><p>「免 Root」说全了要捆 Shizuku（无线调试）；只用纯免 Root，一键设默认助理、force-stop、强开无障碍这几步做不了。</p><div class="basis">依据：仓库 README 与权限说明。</div><div class="act"><button type="button" data-st="ok" aria-pressed="false">过</button><button type="button" data-st="revise" aria-pressed="false">要改</button><button type="button" data-st="drop" aria-pressed="false">撤掉</button><input type="text" placeholder="批注（一句就够）" aria-label="批注"></div></div></div>
+
+<div class="out">
+  <div style="font-size:13.5px;font-weight:650;margin-bottom:6px">审完导出</div>
+  <textarea id="outBox" readonly placeholder="点下面的按钮，把你的批注打包成一段文本"></textarea>
+  <div class="row">
+    <button id="btnOut">生成批注</button>
+    <button id="btnCopy" style="background:#fff;color:var(--brand)">复制</button>
+    <span class="hint">复制后发我，我按批注落库并改页面；没标的我按「待审」留着。</span>
+  </div>
+</div>
+
+<footer>灵度工坊 · 参考库 · 审核记录只存在你这台设备的 localStorage，页面本身无追踪、无第三方脚本。</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = 'ld-rv-';
+  var box = document.getElementById('outBox');
+
+  function state(id) {
+    try { return JSON.parse(localStorage.getItem(KEY + id) || '{}'); } catch (e) { return {}; }
+  }
+  function save(id, st, note) {
+    var o = state(id);
+    if (st !== undefined) o.st = st;
+    if (note !== undefined) o.note = note;
+    try { localStorage.setItem(KEY + id, JSON.stringify(o)); } catch (e) {}
+    paint(id);
+  }
+  function paint(id) {
+    var card = document.getElementById('rv-' + id);
+    if (!card) return;
+    var o = state(id), st = o.st || '';
+    card.className = 'rv' + (st === 'ok' ? ' ok' : st === 'revise' ? ' revise' : st === 'drop' ? ' drop' : '');
+    [].forEach.call(card.querySelectorAll('button[data-st]'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.st === st ? 'true' : 'false');
+    });
+    var inp = card.querySelector('input');
+    if (inp && document.activeElement !== inp && o.note) inp.value = o.note;
+  }
+
+  [].forEach.call(document.querySelectorAll('.rv'), function (card) {
+    var id = card.dataset.id;
+    [].forEach.call(card.querySelectorAll('button[data-st]'), function (b) {
+      b.onclick = function () {
+        var cur = (state(id).st || '');
+        save(id, cur === b.dataset.st ? '' : b.dataset.st);
+      };
+    });
+    var inp = card.querySelector('input');
+    if (inp) inp.oninput = function () { save(id, undefined, inp.value); };
+    paint(id);
+  });
+
+  document.getElementById('btnOut').onclick = function () {
+    var rows = [];
+    [].forEach.call(document.querySelectorAll('.rv'), function (card) {
+      var o = state(card.dataset.id);
+      if (!o.st && !o.note) return;
+      rows.push(card.dataset.id + '\t' + (o.st || '未定') + '\t' + (o.note || ''));
+    });
+    box.value = rows.length ? rows.join('\n') : '（还没标任何一条）';
+  };
+  document.getElementById('btnCopy').onclick = function () {
+    if (!box.value) document.getElementById('btnOut').click();
+    box.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    if (navigator.clipboard) { navigator.clipboard.writeText(box.value).catch(function () {}); }
+  };
+})();
+</script>
+</body>
+</html>
