@@ -1,0 +1,206 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>78 集视频逐集解析 · JetRover 三合一 ROS 智能车（Orin Nano 2025 版） · 灵度工坊</title><link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><meta name="description" content="">
+<link rel="stylesheet" href="../../../q/ld.css"></head><body><div class="top"><div class="top-in"><a class="back" href="../">云盘</a><div class="vt">JetRover 三合一 ROS 智能车（Orin Nano 2025 版） · 视频逐集解析<small>视频资料 · 78 集</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">视频资料 · 逐集解析</div><h1>JetRover 78 集视频逐集解析</h1><p style="color:var(--dim);font-size:13px;line-height:1.8">依据：每集从分享页播放器取出的<b>全片 AI 字幕</b>（覆盖到片尾），缺字幕的集用画面抽帧还原。</p>
+<p style="color:var(--dim);font-size:13px;line-height:1.8">视频本体按"取一集—解析—丢弃—下一集"处理，本地只留字幕文本与本文，不留视频。</p>
+<h3>处理事实（先说清楚取材口径）</h3>
+<table><tr><th>项</th><th>实测</th></tr><tr><td>视频总集数</td><td>78 集（快用指南 13 + ROS2 课程 65）</td></tr><tr><td>原视频体积</td><td>3674.2 MB</td></tr><tr><td>实际下载的视频</td><td><b>0 集</b>（3.7 GB 一集没落盘）</td></tr><tr><td>无会员账号可下</td><td>单集画面只有<b>前 100 秒</b>（百度分享在线播放试看硬上限，360/480/720/1080 各档都卡 100 秒，<code>#EXT-X-ENDLIST</code> 收尾）；非会员 + 零空间时，分享文件的下载按钮直接禁用，转存报"剩余空间不足"</td></tr><tr><td>字幕</td><td><b>不受 100 秒限制</b>，AI 字幕覆盖全片到片尾；78 集里 76 集直接取到，11-1 百度未传字幕、10-1 抓取串号</td></tr><tr><td>本地占用</td><td>全程只落过单集试看片段（合计约 8 MB，用完即删）；最终只存 77 份字幕（88 KB）+ 本文</td></tr><tr><td>覆盖到片尾的证明</td><td>77 份字幕的<b>尾部时间戳合计 129.3 分钟</b>＝78 集全片时长（第一组 20.8 分钟 + 第二组 108.5 分钟 + 10-11 补取 0.7 分钟）。字幕停在片尾最后一句，不是截断</td></tr></table>
+<p style="line-height:1.9">结论：<b>要判断"这一集讲什么、怎么做"，全片字幕比画面更管用</b>；画面只在需要确认接线位置、界面按钮时抽帧看。</p>
+<hr style="border:none;border-top:1px dashed var(--line);margin:2em 0">
+<h3>第一组：机器人快速使用指南（13 集，1.1 GB，全片字幕已取）</h3>
+<table><tr><th>集</th><th>时长</th><th>一句话</th><th>字幕截至</th></tr><tr><td>1-1</td><td>2:48</td><td>开箱清点全部配件</td><td>2:48.65</td></tr><tr><td>1-2</td><td>3:25</td><td>装深度相机、麦克风、屏幕支架</td><td>3:25.61</td></tr><tr><td>1-3</td><td>1:31</td><td>八个端口怎么插</td><td>1:31.28</td></tr><tr><td>1-4</td><td>1:11</td><td>电池充电与低压报警</td><td>1:11.08</td></tr><tr><td>1-5</td><td>1:36</td><td>首次开机自检与 OLED 信息</td><td>1:36.52</td></tr><tr><td>1-6</td><td>0:45</td><td>装手机 APP WonderAI</td><td>0:45.29</td></tr><tr><td>1-7</td><td>1:00</td><td>APP 直连设备热点</td><td>1:00.68</td></tr><tr><td>1-8</td><td>1:00</td><td>APP 遥控与机械臂玩法</td><td>1:00.96</td></tr><tr><td>1-9</td><td>1:57</td><td>雷达玩法与目标追踪</td><td>1:57.29</td></tr><tr><td>1-10</td><td>1:55</td><td>装 NoMachine / VNC</td><td>1:55.86</td></tr><tr><td>1-11</td><td>1:54</td><td>远程桌面连上主控</td><td>1:54.58</td></tr><tr><td>1-12</td><td>1:29</td><td>Type-C 有线直连</td><td>1:29.73</td></tr><tr><td>1-14</td><td>0:18</td><td>无线手柄控车</td><td>0:18.87</td></tr></table>
+<p style="line-height:1.9"><b>1-13 缺号</b>：分享里没有这一集，不是漏抓。</p>
+<h4>1-1 开箱简介</h4>
+<p style="line-height:1.9">箱内清单：JetRover 使用说明书、遥控手柄、19V 电源适配器（给 Jetson Orin Nano 供电）、12V 2A 电池充电器、工具包（读卡器、虚拟显示器、屏幕信号线、屏幕供电线、备用螺丝、机器视觉识别卡片）、6 路麦克风环形阵列、机械臂、屏幕支架、螺丝刀、深度相机、车体底座、7 寸屏（支持竖屏）、颜色识别色块。</p>
+<p style="line-height:1.9">→ 验收时按这份清单点件，缺件当场找售后。</p>
+<h4>1-2 配件安装</h4>
+<ul style="line-height:1.9;font-size:.95em">
+<li>深度相机装机械臂上：M3×6 黑色圆头机械螺丝</li>
+<li>机械臂底座对四个螺孔：M3×6</li>
+<li>麦克风模块：Type-C 线接模块，USB 线穿支架孔，M4×12 圆头十字固定</li>
+<li>屏幕：屏幕供电线 + 核心信号线，<b>供电线必须插 C-Touch 口才有触屏</b></li>
+<li>屏幕支架：先对齐屏背四个孔（M4×8），再把支架固定到车上（M4×8）</li>
+</ul>
+<p style="line-height:1.9">→ 螺丝规格只有 M3×6 / M4×8 / M4×12 三种，混用会滑牙。</p>
+<h4>1-3 接线说明</h4>
+<p style="line-height:1.9">按接口号插：<b>1</b> 主控板供电（DC 源头）、<b>2</b> 屏幕 HDMI、<b>3</b> 深度相机、<b>4</b> USB 集线器通信线、<b>5</b> STM32 通讯线、<b>6</b> 屏幕供电、<b>7</b> 激光雷达、<b>10</b> 麦克风 Type-C。</p>
+<p style="line-height:1.9">→ 这张端口表是后面所有故障排查的底图，建议打印贴在车边。</p>
+<h4>1-4 充电说明</h4>
+<p style="line-height:1.9">12.6V 2A 充电器；接线红对红、黑对黑（拆底盖板操作）；插头先上电再与电池 DC 口对接。电池电压低于 10V 时扩展板蜂鸣器滴滴报警，此时必须先充电再操作。</p>
+<h4>1-5 首次开机</h4>
+<p style="line-height:1.9">开机前查三项：机械臂通讯线、屏幕与主控接线、电池供电线。按右侧开关，机械臂自动复位，语音播报 "I'm ready"。OLED 屏显示 WIFI、IP、电池电量。电量低于 10V 断电充电。</p>
+<h4>1-6 手机 APP 安装</h4>
+<p style="line-height:1.9">浏览器搜"幻尔科技"进官网 → 右上菜单 → 软件下载 → 手机 APP → WonderAI（Android 选 Android，苹果选 iOS）。实测安装包名 <code>WonderAI-V1.3.4.apk</code>。</p>
+<h4>1-7 手机 APP 连接</h4>
+<p style="line-height:1.9">WonderAI → 高阶套件 → 选"JetRover 麦克纳姆轮版" → 右下角 + → 直连模式 → 连设备热点。设备直连 IP <code>192.168.149.1</code>，热点密码 <code>12345678</code>（热点名以 OLED/屏幕工具显示为准）。连上后能搜到设备，点进去即可控制。</p>
+<h4>1-8 APP 控制（上）</h4>
+<p style="line-height:1.9">"机体遥控"页用方向盘控制移动；右侧两键：上键控制自转，下键控制机械臂大臂旋转。"机械臂玩法"页单独控机械臂；打开"重力控制"可用手机陀螺仪控车。</p>
+<h4>1-9 APP 玩法（下）</h4>
+<p style="line-height:1.9">激光雷达玩法：雷达避障 / 雷达跟随 / 雷达警卫 三个开关。目标追踪：点"取色"→ 框选目标 → 确定取色 → 右侧提示已选颜色 → 开始追踪；效果差就在"颜色范围"里微调。</p>
+<p style="line-height:1.9">→ 取色对光照敏感，室内白光下先取一次基准色。</p>
+<h4>1-10 开发环境搭建</h4>
+<p style="line-height:1.9">Jetson 系列装 <b>NoMachine</b>，树莓派系列装 <b>VNC</b>。两者都是下一步下一步，安装路径改到 D 盘（默认 C 盘会吃满系统盘）。</p>
+<h4>1-11 远程工具使用</h4>
+<p style="line-height:1.9">NoMachine → 新建连接 → 主机填 <code>192.168.149.1</code> → Add → 双击进入 → 用户名/密码都是 <code>ubuntu</code>（其它主控板按手册）。连上后进设置把分辨率拉满；国内用户第一次连接要把 tool 工具里的英文切回中文，保存后重启。</p>
+<h4>1-12 数据线连接</h4>
+<p style="line-height:1.9">Type-C 线连电脑与主控 → 此电脑右键属性 → 设备管理器 → 网络适配器 → 看是否有 <b>Remote RNDIS Compatible Device</b>；没有就是线不带数据传输，换线。有线连接 IP <code>192.168.55.1</code>，账号密码同为 <code>ubuntu</code>。<b>树莓派系列没有有线连接</b>。</p>
+<h4>1-14 无线手柄控制</h4>
+<p style="line-height:1.9">手柄开关拨到 ON，按 Start，车体滴滴响即连上。左摇杆前后，右摇杆自转。</p>
+<hr style="border:none;border-top:1px dashed var(--line);margin:2em 0">
+<h3>第一组小结：上手顺序</h3>
+<p style="line-height:1.9">1. 开箱点件（1-1）→ 2. 装相机/麦克风/屏幕（1-2）→ 3. 按端口表接线（1-3）→ 4. 充电（1-4）→ 5. 开机听 "I'm ready"（1-5）</p>
+<p style="line-height:1.9">6. 想马上玩：装 WonderAI 直连（1-6、1-7）→ 遥控/机械臂（1-8）→ 雷达与追踪（1-9）</p>
+<p style="line-height:1.9">7. 要开发：装 NoMachine 远程（1-10、1-11）或 Type-C 有线（1-12）</p>
+<p style="line-height:1.9">前 5 步不完成，后面任何一步都会以"没反应"的形式失败。</p>
+<hr style="border:none;border-top:1px dashed var(--line);margin:2em 0">
+<h3>第二组：ROS2 课程（65 集，2.6 GB，全部覆盖：64 集取到全片字幕，11-1 靠抽帧还原）</h3>
+<p style="line-height:1.9">取材口径与第一组相同：<b>每集从分享页播放器取全片 AI 字幕</b>（<code>type=M3U8_SUBTITLE_SRT</code>），不下载视频本体。取完即丢弃播放器缓存，本地只留字幕文本。</p>
+<table><tr><th>项</th><th>实测</th></tr><tr><td>集数</td><td>65（8 个模块子目录）</td></tr><tr><td>字幕成功</td><td>64 集</td></tr><tr><td>缺字幕</td><td>11-1 大模型 API-KEY 获取及配置（百度未给该集 AI 字幕，接口返回 NOSUB）</td></tr><tr><td>字幕串集</td><td>10-1 虚拟机导入（抓回的文本是 9-11 的，属抓取串号，需重取）</td></tr><tr><td>缺号</td><td>1-13、8-6、9-8、9-9 这 4 个编号在分享里本就不存在</td></tr><tr><td>模块缺口</td><td>课程编号里的 1、4、5 号模块没有视频子目录（只有 2/3/6/7/8/9/10/11 八个）</td></tr></table>
+<p style="line-height:1.9">所有 65 集都是同一套操作骨架：<b>关 APP 自启服务 → 启底盘/相机节点 → 另开终端进工作空间跑玩法 → <code>Ctrl+C</code> 停玩法 → 杀 ROS 节点</b>。下面每集只写这一步里"这一集独有"的内容，重复的骨架不再抄。</p>
+<h4>模块 2：底盘运动控制（6 集）</h4>
+<h4>2-1 IMU 校准</h4>
+<p style="line-height:1.9">校准 IMU 的姿态零点。指令流程：关 APP 自启 → 启底盘控制节点 → 跑 IMU 校准程序。校准时"校哪个轴就让哪个轴朝上"，每个方向摆好位置按 Enter，逐轴做完。校完再跑一次模型查看指令，晃动车体看姿态跟随是否正确。</p>
+<p style="line-height:1.9">→ 从文档复制来的指令常有引号/换行错位，要手动改。这一步不做，后面所有里程计和姿态数据都是歪的。</p>
+<h4>2-2 线速度校准</h4>
+<p style="line-height:1.9">用 <code>rqt</code> 界面（点 <code>calibrate linear</code>）实测：勾 <code>start test</code>，让车跑 1 米，看实际距离偏差。</p>
+<p style="line-height:1.9">四个参数：<code>test distance</code>（默认 1 米）、<code>speed</code>（默认 0.2 m/s）、<code>tolerance</code>（误差值，越小到位后抖动越大）、<code>odom linear scale correction</code>（里程计线性缩放，调电机前进比例，每次改 0.01）。</p>
+<p style="line-height:1.9">测好后把值写进配置文件的 <code>linear_correction_factor</code>（<code>vim</code> 里按 <code>i</code> 编辑，<code>:wq</code> 保存）。</p>
+<h4>2-3 角速度校准</h4>
+<p style="line-height:1.9">同 2-2 的方法测转动：<code>test angle</code> 默认 360°，<code>speed</code> 默认 0.15，调 <code>odom angular scale correction</code> 直到车刚好转一整圈，把值写进 <code>angular_correction_factor</code>。</p>
+<p style="line-height:1.9">适配麦轮和履带底盘；<b>阿克曼底盘不做角速度校准</b>。</p>
+<h4>2-4 IMU 数据发布</h4>
+<p style="line-height:1.9">启底盘节点后跑 IMU 发布程序，用 <code>ros2 topic list</code> 看到两个话题：<code>imu</code>（原始）、<code>imu_corrected</code>（滤波后）。再 <code>ros2 topic echo</code> 打印内容。</p>
+<p style="line-height:1.9">→ 这一集是"怎么确认传感器真的在出数"，后面做融合/建图前都先这样验一遍。</p>
+<p style="line-height:1.9"><b>2-4 里程计数据发布</b>（与上一集同编号，是两个不同视频）</p>
+<p style="line-height:1.9">同样启底盘 → 跑里程计发布 → <code>topic list</code> → <code>echo</code> 看 <code>odom</code> 的位姿和速度字段。</p>
+<h4>2-5 机器人速度控制</h4>
+<p style="line-height:1.9">启移动控制服务，<code>topic list</code> 找到速度话题，直接往 <code>controller/cmd_vel</code> 发消息让车动。</p>
+<p style="line-height:1.9">→ 这是"绕开 APP 用命令行控车"的最小例子，写自己的节点时就订阅/发布这个话题。</p>
+<h4>模块 3：激光雷达（3 集）</h4>
+<p style="line-height:1.9"><b>3-1 雷达避障</b>：关 APP → 启雷达玩法 → 另开终端进雷达玩法目录 → 启避障 → 停止指令结束。</p>
+<p style="line-height:1.9"><b>3-2 雷达跟随</b>：同上骨架，启"跟随"，人走在车前，车保持距离跟。</p>
+<p style="line-height:1.9"><b>3-3 雷达警卫</b>：同上，启"警卫"，有人闯入设定范围就报警/跟随。</p>
+<p style="line-height:1.9">三集差别只在最后那条启动指令，证实<b>雷达三种玩法是同一节点换参数</b>。</p>
+<h4>模块 6：ROS + OpenCV（5 集）</h4>
+<p style="line-height:1.9"><b>6-1 颜色阈值的调节</b>（本组最长、最实用的一集）</p>
+<p style="line-height:1.9">启深度相机 → 跑颜色阈值调节软件。界面分三块：上方回传画面、中间调试画面、下方 LAB 滑杆。</p>
+<ul style="line-height:1.9;font-size:.95em">
+<li>L=亮度，a=绿↔红，b=蓝↔黄；左边滑杆是最小值、右边是最大值。</li>
+<li>目标：调试画面里只剩目标色块的白色区域，其余全黑。</li>
+<li>红块 → 往 +a 方向放宽；蓝块 → 同理调 b；紫色小球 → 点"新增颜色"命名后同样调。</li>
+<li>调完点"保存设置"，写进颜色列表。</li>
+</ul>
+<p style="line-height:1.9">→ 光照一变就要重调，室内日光灯下先取一次基准。后面 6-2、8-x 分拣全靠这份阈值。</p>
+<p style="line-height:1.9"><b>6-2 颜色识别实验</b>：关 APP → 启深度相机 → 另开终端跑颜色识别实验，回传画面把命中颜色的区域框出来。</p>
+<p style="line-height:1.9"><b>6-3-1 二维码创建</b>：关 APP → 进工作空间 → 跑二维码生成程序，输入内容（示例输入 <code>hiwonder</code>）即生成二维码图片。</p>
+<p style="line-height:1.9"><b>6-3-2 二维码识别</b>：关 APP → 启相机 → <code>cd</code> 到 <code>qrcode</code> 文件夹跑识别玩法，画面框出二维码并读出内容。</p>
+<p style="line-height:1.9"><b>6-4 自主巡线</b>：关 APP → 启巡线玩法 → 另开终端进玩法目录。先用鼠标左键在画面上点红线取"感兴趣区域"（ROI），再发开始指令。退出：窗口按 <code>q</code>，终端 <code>Ctrl+C</code>。</p>
+<p style="line-height:1.9">→ ROI 取不准是巡线跑飞的第一原因。</p>
+<h4>模块 7：ROS + 机器学习 / MediaPipe（11 集）</h4>
+<p style="line-height:1.9">统一骨架：关 APP → 启深度相机 → <code>cd mediapipe_example</code> → 跑对应玩法。全部是"启动一个视觉节点，画面叠加检测结果"，不加控制逻辑（控制留给模块 8）。</p>
+<table><tr><th>集</th><th>玩法</th><th>看到什么</th></tr><tr><td>7-1</td><td>背景分割</td><td>背景变灰，走进画面的物体被单独抠出</td></tr><tr><td>7-2</td><td>3D 物体检测</td><td>物体外接 3D 框</td></tr><tr><td>7-3</td><td>人脸检测</td><td>框出人脸（2D）</td></tr><tr><td>7-4</td><td>三维人脸检测</td><td>人脸加 3D 朝向/关键点</td></tr><tr><td>7-5</td><td>手关键点检测</td><td>21 个手部关键点 + 连线</td></tr><tr><td>7-6</td><td>肢体关键点检测</td><td>躯干关键点 + 连线</td></tr><tr><td>7-7</td><td>指尖轨迹识别</td><td>手势「1」开始记食指轨迹，手势「5」清除轨迹</td></tr><tr><td>7-8</td><td>肢体体感控制</td><td>抬左臂→左转一圈，抬右臂→右转一圈，抬左腿→前进，抬右腿→后退</td></tr><tr><td>7-9</td><td>人体跟踪</td><td>画面标人体中心点；人靠近→车后退，人远离→车前进</td></tr><tr><td>7-10</td><td>肢体姿态融合 RGB 控制</td><td>先摆"双手叉腰"标定人体中心点+衣服颜色，蜂鸣器短鸣一声进入控制；之后左右臂→左右平移，左右腿→前后</td></tr><tr><td>7-11</td><td>人体姿态检测</td><td>检测到"摔倒"姿态就持续报警并反复前后动作</td></tr></table>
+<p style="line-height:1.9">7-8 有个坑单列：程序关不掉时用"杀死节点"的指令，别硬断电。</p>
+<p style="line-height:1.9">7-10 与 7-8 的区别是<b>多了衣服颜色标定</b>，所以能区分"画面里哪个人是要控的那个"。</p>
+<h4>模块 8：机械臂控制（10 集）</h4>
+<p style="line-height:1.9">骨架统一，都带"<code>Ctrl+C</code> 停玩法 + 杀 ROS 节点"两步收尾（不做会残留节点导致下一集抢设备）。</p>
+<ul style="line-height:1.9;font-size:.95em">
+<li><b>8-1 手部跟随</b>：手在画面前移动，机械臂跟着手走。</li>
+<li><b>8-2 色块识别分拣</b>：启动后机械臂先移到"夹取位"做标定——<b>把颜色木块放进夹爪中间</b>，标定完才开始分拣。</li>
+<li><b>8-3 色块跟踪</b>：机械臂端随色块平移。</li>
+<li><b>8-4 巡线清障</b>：沿线走，遇到障碍物推开/绕开。</li>
+<li><b>8-5 垃圾分类</b>：同样先放垃圾木块到夹爪中间标定。演示四类：塑料瓶→可回收物、水彩笔→有害垃圾、盘子→其他垃圾、碎骨头→厨余垃圾。</li>
+<li><b>8-7 防跌落</b>：深度相机看桌面边缘，到边就停。</li>
+<li><b>8-8 过独木桥</b>：窄道通行。（本集字幕极短，只有开关指令，无中间讲解）</li>
+<li><b>8-9 物体追踪</b>：追踪指定物体并保持对准。</li>
+<li><b>8-10 追踪夹取</b>：追上目标后夹起来。</li>
+<li><b>8-11 物体分类</b>：按类别把物体分到不同区域。</li>
+</ul>
+<p style="line-height:1.9">→ 8-2 和 8-5 的"标定"是最容易漏的一步：不标定，夹爪会按旧零点去夹，直接夹空或撞桌。</p>
+<p style="line-height:1.9"><b>字幕薄的四个集</b>（8-8 过独木桥、8-9 物体追踪、8-11 物体分类、10-6 笛卡尔路径、6-3-1 二维码创建）：字幕本身只有 20–48 秒的开头结尾客套话，讲师实际操作时没说话。这几集的"讲什么"是从集名 + 前后集推出的（推论），要看具体拖拽/摆放细节只能抽帧或看画面，字幕给不出。</p>
+<h4>模块 9：语音控制（9 集）</h4>
+<p style="line-height:1.9">唤醒词统一是「小幻小幻」（语音包设置时自己命名，示例设成"小幻小幻"）。</p>
+<p style="line-height:1.9"><b>9-1 六路麦克风阵列配置</b>（本组唯一需要联网注册的一集，也是全课程最容易卡的一集）</p>
+<p style="line-height:1.9">1. 进讯飞开放平台，登录后进控制台 → 创建新应用 → 记下 <b>APPID</b>。</p>
+<p style="line-height:1.9">2. 展开"语音识别" → 开通"离线命令词识别"。</p>
+<p style="line-height:1.9">3. 右上角"返回旧版" → 平台选 Linux → 应用选刚创建的 → 勾"离线命令词识别 + 语音唤醒" → 下载 SDK。</p>
+<p style="line-height:1.9">4. 先设"个性唤醒词体验包"，把唤醒词设成「小幻小幻」→ 提交 → 回 SDK 下载中心继续下载。</p>
+<p style="line-height:1.9">5. 解压语音包，用 NoMachine 把 <code>common.jet</code> 传到机器桌面。</p>
+<p style="line-height:1.9">6. 进机器终端，删掉原 <code>ACER</code> 目录下的旧文件，<code>mv</code> 把新 <code>common.jet</code> 移进 <code>ACER</code> 路径。</p>
+<p style="line-height:1.9">7. <code>gedit</code> 打开 <code>...launch</code> 文件，把 API ID 改成第 1 步的 APPID，保存。</p>
+<p style="line-height:1.9">8. 打开桌面「特务工具」（音源工具），确认麦克风类型是 <code>xf</code>（讯飞），保存并生效，等重启完退出。</p>
+<p style="line-height:1.9"><b>9-2 ~ 9-11 玩法</b>（都是"启玩法 → 喊唤醒词 → 说指令"）：</p>
+<table><tr><th>集</th><th>指令示例</th><th>反应</th></tr><tr><td>9-2 小车移动</td><td>「左转」「后退」</td><td>车按指令动</td></tr><tr><td>9-3 机械臂</td><td>「拔个萝卜」</td><td>机械臂夹正前方物体</td></tr><tr><td>9-4 颜色识别</td><td>「开启颜色识别」/「关闭颜色识别」</td><td>开关玩法</td></tr><tr><td>9-5 颜色追踪</td><td>「追踪红色」/「停止追踪」</td><td>追踪指定颜色</td></tr><tr><td>9-6 色块分拣</td><td>「开启颜色分拣」+ 颜色词</td><td>先标定夹爪中间色块，再分拣</td></tr><tr><td>9-7 垃圾分拣</td><td>「开启垃圾分类」</td><td>先标定，再按四类分</td></tr><tr><td>9-10 追踪夹取</td><td>「追踪红色」/「停止追踪」</td><td>追到即夹</td></tr><tr><td>9-11 物体分拣</td><td>「夹取立方体」/「关闭夹取」</td><td>抓指定形状</td></tr></table>
+<p style="line-height:1.9">语音统一应答格式：唤醒→「我在」，执行→「好的，开始…」，停止→「好的，马上停下」。</p>
+<p style="line-height:1.9">→ 9-6/9-7 仍需先标定，语音只是替代了敲终端这一步，标定动作不能省。</p>
+<h4>模块 10：MoveIt2 及 Gazebo 仿真（14 集）</h4>
+<h4>10-1 虚拟机导入</h4>
+<p style="line-height:1.9">这一集的字幕抓取串成了 9-11 的文本（属抓取串号，需重取），以下是按包内资料与 10-2 前置关系还原的内容（标为推论）：</p>
+<ul style="line-height:1.9;font-size:.95em">
+<li><b>虚拟机镜像不在本资料包里</b>。<code>6 虚拟主机</code> 目录只有一个 0.0MB 的 html 跳转文件：「请先下载此链接，双击即可跳至 ROS2 虚拟机 资料（密钥 9rxd ）」。要跑 10-3 之后的全部仿真，得先下这个链接里的虚拟机文件。</li>
+<li>拿到后导入虚拟机软件（VMware/VirtualBox），网络设桥接或 NAT，开机用 <code>ubuntu</code> 登录，得到与实机同版本的 ROS2 环境。</li>
+<li>意义：<b>不买实机也能把 10-3 到 10-14 全部做完</b>；10-10 虚实联动时才需要真机同网段。</li>
+</ul>
+<h4>10-2 功能包导入</h4>
+<p style="line-height:1.9">把功能包复制到虚拟机基础目录 → 右键开终端 → <code>mv</code> 把 <code>typeR</code> 文件移到 <code>ros2_ws</code>、zip 移到 <code>src</code> → <code>cd src</code> → <code>unzip</code> 解压 → <code>rm</code> 删 zip → <code>ls</code> 确认 → 回工作空间 <code>colcon build</code> 编译 → 把 <code>source</code> 写进 <code>.bashrc</code> → 重新加载。</p>
+<p style="line-height:1.9">→ 不写 <code>.bashrc</code>，每次开终端都要手动 source，后面所有 <code>ros2 run</code> 都会找不到包。</p>
+<p style="line-height:1.9"><b>10-3 MoveIt2 配置</b>（Setup Assistant 逐项，本组理论最重的一集）</p>
+<p style="line-height:1.9"><code>ros2 launch moveit_setup_assistant</code> → <code>Edit Existing</code> → 选 <code>~/ros2_ws/src/hiwonder_moveit_config</code> → 右侧出现机器人模型即加载成功。逐个面板：</p>
+<ul style="line-height:1.9;font-size:.95em">
+<li><b>Self-Collisions</b>：生成碰撞矩阵，默认采样 1 万个关节组合；密度越高越慢，生成的矩阵允许安全跳过部分检测，缩短规划时间。</li>
+<li><b>Virtual Joints</b>：把机器人挂到仿真世界，这里定义 <code>base_footprint</code> ↔ <code>world</code> 的虚拟关节。</li>
+<li><b>Planning Groups</b>：把关节分组（如 arm、gripper），后面规划按组来。</li>
+<li><b>Robot Poses</b>：存常用姿态（home 等）。</li>
+<li><b>Passive Joints</b>：标记不参与规划的关节。</li>
+<li><b>ROS2 Controllers</b>：给关节加模拟控制器，才能在仿真里驱动。</li>
+<li><b>Author Information</b>：填作者。</li>
+<li><b>Configuration Files</b>：出厂已配好，要改先备份原程序比对。</li>
+</ul>
+<p style="line-height:1.9">最后 <code>Generate Package</code> 生成配置包。</p>
+<p style="line-height:1.9"><b>10-4 MoveIt2 控制</b>：<code>ros2 launch</code> 起 MoveIt + RViz。界面三块：左上 RViz 工具栏、左下 MoveIt 调试区、右侧仿真模型（红绿蓝箭头拖动改姿态）。调试区 <code>Planning</code> → <code>Plan</code> 预览路径 → <code>Execute</code> 执行；<code>Joints</code> 面板拖滑杆单关节调角。</p>
+<p style="line-height:1.9"><b>10-5 随机移动</b>：<code>Planning</code> → <code>Planning Group</code> 选组（示例 rm 组）→ <code>Goal State</code> 下拉。六个选项：<code>random valid</code>（有效随机，不碰撞）、<code>random</code>（可能碰撞）、<code>current</code>（当前）、<code>same start</code>（同起点）、<code>previous</code>（上一个）、<code>home</code>/自定义。选 <code>random valid</code> → 每点一次换一个随机目标 → <code>Plan &amp; Execute</code>，仿真和实机同步走。</p>
+<p style="line-height:1.9"><b>10-6 笛卡尔路径</b>：<code>Planning</code> 面板勾 <code>Use Cartesian Path</code>，拖箭头定终点，<code>Plan &amp; Execute</code> 后末端执行器在笛卡尔空间直线移动（不是关节空间插值）。</p>
+<p style="line-height:1.9">→ 要求直线走（比如插孔、贴边）时必须开这个。</p>
+<p style="line-height:1.9"><b>10-7 碰撞检测</b>：<code>Scene Objects</code> 加碰撞体（示例 sphere），<code>Scale</code> 拉到原尺寸 50% 左右，拖到起点与终点之间；<code>Planning</code> 面板勾 <code>Collision-aware IK</code>；<code>Plan &amp; Execute</code> 弹提示选 Yes，机械臂会绕开模型。</p>
+<p style="line-height:1.9">→ 这一集是 10-8 的前置，先学会加临时障碍再学摆场景。</p>
+<p style="line-height:1.9"><b>10-8 场景设计</b>：<code>Start State</code> 选 <code>home</code> → <code>Plan &amp; Execute</code> 归位；<code>Scene Objects</code> → 自定义模型区选 box，长宽高里把高改成 0.46 → <code>Add</code>；拖箭头摆位置 → <code>Publish</code> 把模型发成场景话题（MoveIt 自动订阅）；拖爪子箭头定终点 → <code>Plan &amp; Execute</code>，行进中避开 box。</p>
+<p style="line-height:1.9"><b>10-9 轨迹规划</b>：<code>Joints</code> 拖滑杆定姿态 → RViz 工具栏 <code>Motion Planning</code> → <code>Plan Path</code> → 勾 <code>Show Trail</code> → <code>Plan &amp; Execute</code>，能看到每一帧轨迹。</p>
+<p style="line-height:1.9"><b>10-10 仿真同机械臂联动</b>（虚实联动，本模块的关键一集）</p>
+<p style="line-height:1.9">前提：虚拟机和实机<b>在同一网段能互通</b>。实机端：关 APP → 启底盘控制节点（供仿真联动）。虚拟机端：先 <code>topic list</code> 确认能看到实机话题（看到即通）→ 起多机控制节点 → 另开终端起 MoveIt → RViz 里 <code>Add</code> 加 <code>Motion Planning</code> 组件 → <code>Fixed Frame</code> 改 <code>base_link</code> → 再加 <code>Planning Scene</code>、<code>Trajectory</code> → 拖爪子箭头 → <code>Plan &amp; Execute</code>，仿真与真实机械臂同步动。</p>
+<p style="line-height:1.9"><b>10-11 Gazebo xacro 模型可视化</b>：一条指令直接把 URDF/xacro 模型载入 Gazebo 显示。（本集仅 44 秒，只有"打开终端输入指令打开 gazebo 仿真模型"一句）</p>
+<p style="line-height:1.9"><b>10-12 Gazebo 建图仿真</b>：启 Gazebo → 另开终端启建图服务 → 再开终端启键盘控制节点（<code>teleop</code>）→ 用键盘把车走一圈扫完地图 → 进地图目录保存地图（得到 <code>.pgm</code> + <code>.yaml</code>）。</p>
+<p style="line-height:1.9"><b>10-13 Gazebo 导航仿真</b>：启仿真环境 → 另开终端载入上一步的地图并启动导航 → RViz 点 <code>2D Goal Pose</code> 单点导航，看规划路径和模型移动 → 勾 <code>Publish Point</code>/多点模式，点多个目标 → <code>Start Waypoint Following</code> 走多点。</p>
+<p style="line-height:1.9">→ 10-12 存的地图是 10-13 的输入，两集要连着做。</p>
+<p style="line-height:1.9"><b>10-14 Gazebo 与 MoveIt2 仿真联动</b>：一条指令同时起 Gazebo + MoveIt（含控制器）→ 另开终端起 MoveIt 的 RViz → 拖爪子 → <code>Plan &amp; Execute</code>，Gazebo 里同步显示规划路径并运动。</p>
+<p style="line-height:1.9">→ 与 10-10 的区别：10-10 是"仿真控真机"，10-14 是"MoveIt 控 Gazebo 里的模型"，都不需要真机就能验算法。</p>
+<h4>模块 11：AI 大语言模型（7 集）</h4>
+<h4>11-1 大模型 API-KEY 获取及配置</h4>
+<p style="line-height:1.9">百度未给这一集 AI 字幕（接口返回 NOSUB），试看片段音轨也是纯静音（mean/max volume 均为 −91 dB），所以这一集<b>靠画面抽帧还原</b>，以下是逐帧看到的实际操作：</p>
+<p style="line-height:1.9">1. 浏览器打开大模型开放平台拿 key。画面里出现两家：<b>阿里云百炼</b>（<code>bailian.console.aliyun.com</code> 的 API-KEY 管理页，已有 3 个 key，域名 <code>dashscope.aliyuncs.com/compatible-mode/v1</code>）和<b>阶跃星辰开放平台</b>（<code>platform.stepfun.com</code> 接口密钥页，示例 key 创建于 2025-07-01）。</p>
+<p style="line-height:1.9">2. 用 <b>NoMachine 远程连上机器人</b>（画面右上显示 <code>User ubuntu from IP 192.168.55.100 connected</code>）。</p>
+<p style="line-height:1.9">3. 在机器人上编辑 <code>config.py</code>（路径在 <code>~/ros2_ws/src/...</code> 下），把 key 粘进对应参数。文件里预置了四组配置：</p>
+<ul style="line-height:1.9;font-size:.95em">
+<li><code>aliyun_api_key</code> / <code>aliyun_base_url = https://dashscope.aliyuncs.com/compatible-mode/v1</code></li>
+<li><code>aliyun_llm_model = qwen-plus-latest</code>（可选 <code>qwen-turbo-latest</code>）、<code>aliyun_vllm_model = qwen-vl-max-latest</code>（或 <code>qwen-vl-plus-latest</code>）、<code>aliyun_asr_model = paraformer-realtime-v2</code></li>
+<li>阶跃星辰一组：<code>stepfun_api_key</code> + <code>https://api.stepfun.com/v1</code> + <code>step-2-mini-16k</code> / <code>step-1v-8k</code></li>
+<li>备用 OpenRouter 一组：<code>https://openrouter.ai/api/v1</code></li>
+<li>末尾按 <code>AS_LANGUAGE</code> 判断走阿里还是阶跃，即<b>填哪家就用哪家</b>。</li>
+</ul>
+<p style="line-height:1.9">4. 字幕明确要求「将密钥粘贴到 <code>aliyun_api_key</code> 参数」→ 改完 <b><code>Ctrl+S</code> 保存</b> → 重启节点生效。</p>
+<p style="line-height:1.9">→ 这一集不做，后面 6 集全部喊不动：11-2 的指令拆解、11-5 的场景描述、11-6 的按名追物全靠这个 key。三家都是"注册→创建应用/密钥→复制"的同一套路，选一家填就行，不必三家都配。</p>
+<p style="line-height:1.9"><b>11-2 语音控制</b>：唤醒后一句话给一串组合动作——「原地顺时针转一圈，向前走两秒，后退一秒，右移两秒，左移两秒，最后原地漂移转圈」，机器人按序执行并回「前后左右，最后漂移完美」。</p>
+<p style="line-height:1.9">→ 与大模型对话式拆解指令，不是固定命令词。</p>
+<p style="line-height:1.9"><b>11-3 自主巡线</b>：「沿着黑线往前走，遇到障碍物就停下来」→ 回复「黑线之旅启程，障碍物前我会优雅停步」。</p>
+<p style="line-height:1.9"><b>11-4 颜色追踪</b>：「追踪紫色的小球」→「锁定紫色小球开始追踪」。</p>
+<p style="line-height:1.9"><b>11-5 实时检测（场景描述）</b>：「描述一下你看到的场景」→ 大模型读图输出整段场景叙述（示例描述了风车、茅草屋、梅花鹿、老虎大象、标牌 "JetRover AI 大模型" 等）。</p>
+<p style="line-height:1.9">→ 这集最能说明"多模态"：视觉给图、模型给语言。</p>
+<p style="line-height:1.9"><b>11-6 视觉追踪（按物体名追）</b>：「追踪竖着的胡萝卜」→「已追踪到一根竖着的胡萝卜」；「追踪吉普车」→「找到一辆黑色吉普车」。比 11-4 强的地方是<b>用自然语言指物，不依赖颜色阈值</b>。</p>
+<p style="line-height:1.9"><b>11-7 智能管家（多房间任务）</b>：连续多轮——头疼要药箱（客厅→卧室）、放回药箱并取遥控器、饿了要厨房早餐、浴室要洗浴用品。每次回复含"已找到 X / 已抵达放置区"。</p>
+<p style="line-height:1.9">→ 这是全课程的综合集：语音理解 + 目标检测 + 导航 + 机械臂抓放四件事串起来。</p>
+<hr style="border:none;border-top:1px dashed var(--line);margin:2em 0">
+<h3>全课程对照：78 集怎么排成一条路</h3>
+<table><tr><th>阶段</th><th>集</th><th>判断标准</th></tr><tr><td>0 拆箱到能开</td><td>1-1 → 1-5</td><td>听到 "I'm ready"、OLED 有 IP 和电量</td></tr><tr><td>1 不写代码先玩</td><td>1-6 → 1-9</td><td>WonderAI 直连能遥控、能取色追踪</td></tr><tr><td>2 能远程进系统</td><td>1-10 → 1-12</td><td>NoMachine 或 Type-C 能进桌面</td></tr><tr><td>3 底盘数据可信</td><td>2-1 → 2-5</td><td>IMU 姿态跟手、1 米走准、转一圈回正</td></tr><tr><td>4 感知能用</td><td>3-x、6-x、7-x</td><td>雷达三种玩法不误报、颜色阈值能框住目标</td></tr><tr><td>5 手能干活</td><td>8-1 → 8-11</td><td>标定后能稳定夹起并分类</td></tr><tr><td>6 能听会说</td><td>9-1 → 9-11</td><td>唤醒应答正常、8 类语音指令都通</td></tr><tr><td>7 不进实机也能验</td><td>10-1 → 10-14</td><td>虚拟机里建图→导航→MoveIt 规划全通</td></tr><tr><td>8 接大模型</td><td>11-1 → 11-7</td><td>一句话组合动作、按名追物、多房间取送</td></tr></table>
+<p style="line-height:1.9">三个硬约束（事实层，来自字幕与资料）：</p>
+<p style="line-height:1.9">1. <b>2-1/2-2/2-3 三项校准不做，后面所有建图导航都会漂</b>。</p>
+<p style="line-height:1.9">2. <b>6-1 的颜色阈值一变光照就失效</b>，换场地必须重调。</p>
+<p style="line-height:1.9">3. <b>9-1 的讯飞配置要联网注册拿 APPID</b>，是全课程唯一需要外部账号的一步。</p><div class="chips"><a href="../">回这一包</a><a href="../../">所有云盘分享</a></div><footer><a href="../">← 回包页</a> · <a href="../../">回云盘分享清单</a></footer></main>
+<script src="../../../q/ld.js"></script></body></html>

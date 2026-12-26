@@ -349,6 +349,80 @@ def build_syllabus():
 
 
 # ---------------------------------------------------------------- 云盘：一包一址
+def md2html(md):
+    """把一份 md 落成页内 HTML：只认这份文档里实际用到的语法。
+
+    认：# 标题、| 表格、- 列表、> 引注、--- 分隔、空行分段；行内交给 inline()
+    （它处理 `code` 与 **粗体**）。不做嵌套，够用就行。
+    """
+    out, inul, i = [], False, 0
+    lines = md.split("\n")
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s:
+            if inul:
+                out.append("</ul>")
+                inul = False
+            i += 1
+            continue
+        if s.startswith("|"):
+            if inul:
+                out.append("</ul>")
+                inul = False
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
+                i += 1
+            body = [r for r in rows if not all(re.fullmatch(r":?-{2,}:?", c) for c in r)]
+            if body:
+                t = ["<table>"]
+                for k, r in enumerate(body):
+                    tag = "th" if k == 0 else "td"
+                    t.append("<tr>%s</tr>" % "".join("<%s>%s</%s>" % (tag, inline(c), tag) for c in r))
+                t.append("</table>")
+                out.append("".join(t))
+            continue
+        if s == "---":
+            if inul:
+                out.append("</ul>")
+                inul = False
+            out.append('<hr style="border:none;border-top:1px dashed var(--line);margin:2em 0">')
+            i += 1
+            continue
+        m = re.match(r"^(#{1,4})\s+(.*)$", s)
+        if m:
+            if inul:
+                out.append("</ul>")
+                inul = False
+            lv = len(m.group(1))
+            tag = "h3" if lv <= 2 else "h4"
+            out.append("<%s>%s</%s>" % (tag, inline(m.group(2)), tag))
+            i += 1
+            continue
+        if s.startswith("- "):
+            if not inul:
+                out.append('<ul style="line-height:1.9;font-size:.95em">')
+                inul = True
+            out.append("<li>%s</li>" % inline(s[2:]))
+            i += 1
+            continue
+        if s.startswith(">"):
+            if inul:
+                out.append("</ul>")
+                inul = False
+            out.append('<p style="color:var(--dim);font-size:13px;line-height:1.8">%s</p>' % inline(s.lstrip("> ")))
+            i += 1
+            continue
+        if inul:
+            out.append("</ul>")
+            inul = False
+        out.append('<p style="line-height:1.9">%s</p>' % inline(s))
+        i += 1
+    if inul:
+        out.append("</ul>")
+    return "\n".join(out)
+
+
 def build_packs():
     p = os.path.join(DATA, "resources", "xpan.json")
     if not os.path.exists(p):
@@ -396,10 +470,25 @@ def build_packs():
             for r in sec["rows"]:
                 h.append('<li><b>%s</b><span>%s</span></li>' % (inline(str(r[0])), inline(str(r[1]))))
             h.append("</ul>")
+        vm = pk.get("videos_md")
+        if vm:
+            h.append('<p class="sub" style="font-size:13px"><a href="videos/">→ 78 集视频逐集解析</a>'
+                     '<span style="color:var(--dim)"> · 全片字幕逐集还原，不下载视频也能看每集讲什么</span></p>')
         h.append('<div class="chips"><a href="../">所有云盘分享</a><a href="../../m/cloud/">回站内看</a></div>')
         h.append('<footer><a href="../">← 回云盘分享清单</a> · <a href="../../">回灵度工坊</a></footer></main>')
         write(os.path.join(out_root, pid, "index.html"),
               page("../../", "%s · 云盘分享 · 灵度工坊" % (pk.get("name") or pid), "".join(h)))
+        if vm:
+            p2 = vm if os.path.isabs(vm) else os.path.join(ROOT, vm)
+            if os.path.exists(p2):
+                md = io.open(p2, encoding="utf-8", errors="replace").read()
+                body = (top("../../../", "../", "云盘", "%s · 视频逐集解析" % (pk.get("name") or pid), "视频资料 · 78 集") +
+                        '<main><div class="no">视频资料 · 逐集解析</div><h1>JetRover 78 集视频逐集解析</h1>'
+                        + md2html(md) +
+                        '<div class="chips"><a href="../">回这一包</a><a href="../../">所有云盘分享</a></div>'
+                        '<footer><a href="../">← 回包页</a> · <a href="../../">回云盘分享清单</a></footer></main>')
+                write(os.path.join(out_root, pid, "videos", "index.html"),
+                      page("../../../", "78 集视频逐集解析 · %s · 灵度工坊" % (pk.get("name") or pid), body))
         rows.append((pid, pk.get("name") or pid, PLAT.get(pk.get("platform"), ""), len(files)))
 
     lst = "".join('<li><a href="%s/"><i>%d 项</i>%s<em>%s</em></a></li>' % (i, n, esc(nm), esc(pl))

@@ -296,6 +296,7 @@
   },
   {
    "id": "07",
+   "videos_md": "data/resources/xpan-raw/07-videos.md",
    "raw": "data/resources/xpan-raw/07-jetrover.txt",
    "name": "JetRover 三合一 ROS 智能车（Orin Nano 2025 版）",
    "platform": "baidu",
