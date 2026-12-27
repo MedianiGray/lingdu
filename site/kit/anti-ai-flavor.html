@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>页面去 AI 味七条 · 范式页</title>
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
   --ink:#e9edf3;         /* 主文字 */
@@ -82,10 +83,10 @@ h4{margin:0 0 6px;font-size:15px;font-weight:600}
 .bar .v{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
 .src{margin-top:var(--s2);color:var(--ink-3);font-size:12px}
 
-/* 滚动揭示：服务阅读顺序，不是表演 */
-.reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bar .t i{transition:none}}
+/* 滚动揭示：服务阅读顺序，不是表演；无脚本时默认可见，脚本接管才隐藏 */
+html.js .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}.bar .t i{transition:none}}
 
 /* 表格：同字段才用表 */
 table{width:100%;border-collapse:collapse;font-size:14px}
