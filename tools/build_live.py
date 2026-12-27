@@ -219,6 +219,32 @@ def db_text(db):
     return "没跑"
 
 
+def runhist_html(run):
+    """把最近几轮的时刻、触发方式、间隔摊开：cron 排每小时不等于真每小时，这段给的是实测。"""
+    hs = [h for h in (run.get("history") or []) if h.get("at")][-8:]
+    if len(hs) < 2:
+        return ""
+    lbl = {"schedule": "定时", "push": "推送", "workflow_dispatch": "手动", "local": "本机"}
+    parts, prev = [], None
+    for h in hs:
+        try:
+            t = datetime.fromisoformat(h["at"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        cur = "%s %s" % (t.strftime("%m-%d %H:%M"), lbl.get(h.get("trigger") or "", h.get("trigger") or "?"))
+        if prev is not None:
+            gap = (t - prev).total_seconds() / 3600.0
+            if gap * 60 < 1:      # 同一分钟的重跑不算一轮
+                continue
+            cur += "（隔 %.1f 小时）" % gap
+        parts.append(cur)
+        prev = t
+    if len(parts) < 2:
+        return ""
+    return ('<div class="runbar sub">排程写的是每小时（cron <code>17,47 * * * *</code>），'
+            '但 GitHub 免费排程会延迟也会跳，实际最近几轮：%s。这段来自 <code>data/live/run.json</code> 的 history，不是估的。</div>') % " · ".join(parts)
+
+
 def runbar_html(run):
     if run is None:
         return ('<div class="runbar warn">还没有运行记录：这一页是构建时读 <code>data/live/feed.json</code> 生成的，'
@@ -233,12 +259,12 @@ def runbar_html(run):
     if run.get("scheduled"):
         return ('<div class="runbar ok">最近一次<b>定时</b>运行 <b>%s</b> %s · 源 %d 正常 %d 异常 · '
                 '入库 <b>%s</b>。这条是 Actions 的 schedule 触发，不是本机手动跑的。</div>') % (
-            e(when), link, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db)))
+            e(when), link, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db))) + runhist_html(run)
     trig = e(run.get("trigger") or "local")
     return ('<div class="runbar warn">最近一次运行是 <b>%s</b> %s（触发方式 %s，<b>不是定时任务</b>）：'
             '这一轮不是 cron 跑出来的，<b>别当成「定时抓取」</b>。源 %d 正常 %d 异常 · 入库 <b>%s</b>。'
             '等 cron 跑过一轮，这里会换成 schedule 的那一条。</div>') % (
-        e(when), link, trig, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db)))
+        e(when), link, trig, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db))) + runhist_html(run)
 
 
 def main():
@@ -250,8 +276,12 @@ def main():
     built = fmt_at(f.get("built", ""))
     bad = [s for s in srcs if s.get("st") not in ("ok",)] 
 
+    # 主题与「距你」一次性算好：按钮上的数字和每条 data-track 必须同源，
+    # 否则按钮写 24、点进去 35（摘要参与判定，按钮却没传摘要），看着就是坏的。
+    cal = [classify(it.get("t"), it.get("a"), it.get("s"), it.get("w") or "") for it in items]
+
     rows = []
-    for it in items:
+    for idx, it in enumerate(items):
         k = it.get("k") or []
         if k:
             kk = "、".join(e(x) for x in k)
@@ -259,7 +289,7 @@ def main():
         else:
             kline = '<div class="lk">去向：待定（本人定，机器不代签）</div>'
         w = it.get("w") or ""
-        tr, rel, use = classify(it.get("t"), it.get("a"), it.get("s"), it.get("w") or "")
+        tr, rel, use = cal[idx]
         tags = ('<i class="trk t-%s">%s</i><i class="rel r-%s">%s</i>' % (
             tr, TRACK_NAME[tr], rel, use))
         rows.append(
@@ -285,9 +315,8 @@ def main():
 
     # 主题轨：按「跟你哪条线有关」分，不按媒体名分
     trk_cnt = {}
-    for i in items:
-        k = classify(i.get("t"), i.get("a"), i.get("s"))[0]
-        trk_cnt[k] = trk_cnt.get(k, 0) + 1
+    for tr, _rel, _use in cal:
+        trk_cnt[tr] = trk_cnt.get(tr, 0) + 1
     trk_btns = ['<button class="on" data-t="">全部主题 %d</button>' % len(items)]
     for k, name, _kws in TRACKS:
         trk_btns.append('<button data-t="%s">%s %d</button>' % (k, name, trk_cnt.get(k, 0)))
@@ -316,7 +345,7 @@ def main():
 <main>
 <h1>实时采集台</h1>
 <p>这一页只做第一步：<b>收</b>。按小时抓几个公开源，把标题、来源、时间、摘要照录取回，一条不改、一句不评。去向（形式可借 / 做法可借 / 题材只看不跟）空着，等本人定，机器不代签。顶上那条是你的未读账：比上次多了几条、亮「新」的是哪几条，只记在你本机浏览器，不上传、不跨设备。</p>
-<div class="meta-bar"><span>数据生成 <b>%s</b></span><span>库内 <b>%d</b> 条</span><span>本轮新增 <b>%d</b> 条</span><span>源 <b>%d</b> 个</span></div>
+<div class="meta-bar"><span>数据生成 <b>%s</b></span><span>库内 <b>%d</b> 条</span><span>本轮新增 <b>%d</b> 条 / 抓到 <b>%d</b> 条</span><span>源 <b>%d</b> 个</span></div>
 <div class="newbar" id="newbar" hidden></div>
 <div class="pick" id="pick" hidden></div>
 %s
@@ -462,7 +491,7 @@ def main():
 })();
 </script>
 </body>
-</html>""" % (CSS, built or "还没跑过", f.get("count", len(items)), f.get("fresh", 0), len(srcs),
+</html>""" % (CSS, built or "还没跑过", f.get("count", len(items)), f.get("added", f.get("fresh", 0)), f.get("fresh", 0), len(srcs),
               runbar_html(load_run()), warn, "".join(src_rows), "".join(src_btns),
               "".join(trk_btns), "".join(rows))
 
