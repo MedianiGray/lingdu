@@ -1,21 +1,21 @@
 {
- "at": "2026-12-28T01:06:42+08:00",
- "trigger": "push",
- "scheduled": false,
- "run_id": "52142368247",
- "run_url": "https://github.com/MedianiGray/lingdu/actions/runs/52142368247",
- "sha": "860eb4cd5483",
+ "at": "2026-12-28T04:42:56+08:00",
+ "trigger": "schedule",
+ "scheduled": true,
+ "run_id": "52168620749",
+ "run_url": "https://github.com/MedianiGray/lingdu/actions/runs/52168620749",
+ "sha": "e08d6f2a13e7",
  "collected": {
-  "count": 340,
+  "count": 345,
   "fresh": 115,
-  "added": 0,
+  "added": 5,
   "sources_ok": 10,
   "sources_bad": 1
  },
  "db": {
   "state": "ok",
-  "want": 340,
-  "written": 340,
+  "want": 345,
+  "written": 345,
   "detail": ""
  },
  "history": [
@@ -57,6 +57,27 @@
     "state": "ok",
     "want": 340,
     "written": 340,
+    "detail": ""
+   }
+  },
+  {
+   "at": "2026-12-28T04:42:56+08:00",
+   "trigger": "schedule",
+   "scheduled": true,
+   "run_id": "52168620749",
+   "run_url": "https://github.com/MedianiGray/lingdu/actions/runs/52168620749",
+   "sha": "e08d6f2a13e7",
+   "collected": {
+    "count": 345,
+    "fresh": 115,
+    "added": 5,
+    "sources_ok": 10,
+    "sources_bad": 1
+   },
+   "db": {
+    "state": "ok",
+    "want": 345,
+    "written": 345,
     "detail": ""
    }
   }
