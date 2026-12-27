@@ -1,10 +1,10 @@
 {
- "at": "2026-12-27T12:52:03+08:00",
- "trigger": "workflow_dispatch",
+ "at": "2026-12-27T12:53:15+08:00",
+ "trigger": "push",
  "scheduled": false,
- "run_id": "52059158484",
- "run_url": "https://github.com/MedianiGray/lingdu/actions/runs/52059158484",
- "sha": "6ac0c180254e",
+ "run_id": "52059274777",
+ "run_url": "https://github.com/MedianiGray/lingdu/actions/runs/52059274777",
+ "sha": "5f09f60ca026",
  "collected": {
   "count": 198,
   "fresh": 95,
