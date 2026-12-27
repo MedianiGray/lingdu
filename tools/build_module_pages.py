@@ -54,7 +54,7 @@ code{background:rgba(14,90,70,.07);padding:.1em .35em;border-radius:4px;font-siz
 footer{margin-top:34px;padding-top:14px;border-top:1px solid #E7E8E9;color:#6B7280;font-size:12px}
 footer a{color:#0E5A46;text-decoration:none}
 @media(max-width:520px){.wrap{padding:22px 14px 60px}h1{font-size:1.3em}}
-</style></head><body data-module="__MOD__"><div class="wrap">
+</style><style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head><body data-module="__MOD__"><div class="wrap">
 <p class="crumb"><a href="../">全部页面</a> / <a href="../../">灵度工坊</a></p>
 __INNER__
 <footer>本页是「__MOD__」模块的落地页 · <a href="../">全部页面</a> · <a href="../../">回主站</a></footer>
@@ -262,7 +262,13 @@ def build(mroot, counts):
          '<h2>备赛知识卷 · 读过自测</h2>',
          rows([("../p/%s/" % vid, "%d 节" % ls, t, "%d 题 · %s" % (qn, sub))
                for vid, t, sub, ls, qn, _f in PG]),
-         '<a class="btn" href="../../p/">打开「一节一址」总目录 →</a>']))
+         '<a class="btn" href="../../p/">打开「一节一址」总目录 →</a>',
+         '<h2>三卷旧地址</h2>'
+         '<p style="font-size:12.5px;color:#6b7280;line-height:1.7">以前分享出去的 '
+         '<code>/m/vol-hist-gangyao/</code>、<code>/m/vol-wl3-exam/</code>、<code>/m/vol-mao-articles/</code> '
+         '已经并进「一节一址」，从旧链进来会看到一张中转说明页，不会再出现首页副本：'
+         '<a href="vol-hist-gangyao/">史纲</a> · <a href="vol-wl3-exam/">大纲</a> · '
+         '<a href="vol-mao-articles/">毛选</a>。</p>']))
 
     # passage：篇式练习总览
     sizes["passage"] = w(mroot, "passage", page(

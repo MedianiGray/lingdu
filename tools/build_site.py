@@ -839,7 +839,7 @@ li em{font-style:normal;color:#6B7280;font-size:12px}
  border-radius:10px;font-size:14px;text-decoration:none}
 footer{margin-top:36px;color:#6B7280;font-size:12px;border-top:1px solid #E7E8E9;padding-top:14px}
 footer a{color:#0E5A46}
-</style></head><body><div class="wrap">%s</div></body></html>"""
+</style><style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head><body><div class="wrap">%s</div></body></html>"""
 
 
 def _m_raw(sub, title, inner):
