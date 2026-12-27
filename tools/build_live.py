@@ -54,6 +54,19 @@ ul.live .lk{margin-top:5px;font-size:11.5px;color:#A9761F}
 .runbar.warn b{color:#7A2C1B}
 .runbar.ok{border-color:#6FAF8E;background:#F1F8F4;color:#0A4B36}
 .runbar.ok b{color:#0A4B36}
+/* 未读：只记在本机浏览器，每次进来先告诉你「比上次多了什么」 */
+.newbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px;padding:10px 14px;
+  border:1px solid #6FAF8E;border-radius:10px;background:#F1F8F4;color:#0A4B36;font-size:12.5px;line-height:1.7}
+.newbar b{font-weight:600;font-size:14px}
+.newbar button{margin-left:auto;border:1px solid #6FAF8E;background:#fff;color:#0A4B36;border-radius:8px;
+  padding:4px 11px;font:inherit;font-size:12px;cursor:pointer}
+.newbar.quiet{border-color:var(--line);background:var(--card);color:var(--dim)}
+.newbar.quiet button{border-color:var(--line);color:var(--dim);background:transparent}
+ul.live li.isnew{box-shadow:inset 3px 0 0 #0E5A46;padding-left:11px;
+  background:linear-gradient(90deg,rgba(14,90,70,.055),transparent 46%)}
+ul.live li.isnew .lt::after{content:"新";display:inline-block;margin-left:7px;padding:1px 6px;
+  border-radius:999px;background:#0E5A46;color:#fff;font-size:10px;line-height:1.5;vertical-align:2px;
+  font-family:-apple-system,sans-serif}
 """
 
 
@@ -140,9 +153,9 @@ def main():
             kline = '<div class="lk">去向：待定（本人定，机器不代签）</div>'
         w = it.get("w") or ""
         rows.append(
-            '<li data-s="%s"><div class="lt"><a href="%s" target="_blank" rel="noopener">%s</a></div>'
+            '<li data-s="%s" data-at="%s"><div class="lt"><a href="%s" target="_blank" rel="noopener">%s</a></div>'
             '<div class="lm"><i>%s</i><i>%s</i><i>%s</i></div>%s%s</li>' % (
-                e(it.get("s")), e(it.get("u")), e(it.get("t")), e(it.get("a")),
+                e(it.get("s")), e(it.get("at") or ""), e(it.get("u")), e(it.get("t")), e(it.get("a")),
                 fmt_at(it.get("at")), e(it.get("lv") or "事实"),
                 ('<div class="lw">%s</div>' % e(w)) if w else "", kline))
 
@@ -180,8 +193,9 @@ def main():
 <div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div>
 <main>
 <h1>实时采集台</h1>
-<p>这一页只做第一步：<b>收</b>。按小时抓几个公开源，把标题、来源、时间、摘要照录取回，一条不改、一句不评。去向（形式可借 / 做法可借 / 题材只看不跟）空着，等本人定，机器不代签。</p>
+<p>这一页只做第一步：<b>收</b>。按小时抓几个公开源，把标题、来源、时间、摘要照录取回，一条不改、一句不评。去向（形式可借 / 做法可借 / 题材只看不跟）空着，等本人定，机器不代签。顶上那条是你的未读账：比上次多了几条、亮「新」的是哪几条，只记在你本机浏览器，不上传、不跨设备。</p>
 <div class="meta-bar"><span>数据生成 <b>%s</b></span><span>库内 <b>%d</b> 条</span><span>本轮新增 <b>%d</b> 条</span><span>源 <b>%d</b> 个</span></div>
+<div class="newbar" id="newbar" hidden></div>
 %s
 %s
 <h3>源状态</h3>
@@ -203,6 +217,41 @@ def main():
     var f = this.getAttribute('data-f');
     for (var k=0;k<list.length;k++) list[k].hidden = !!f && list[k].getAttribute('data-s') !== f;
   });
+  /* 未读账：上次点「标为已读」的时刻记在本机，此后抓到的都算新。
+   * 只读页面里已渲染的 data-at，不发请求、不上传、不跨设备。 */
+  var KEY = 'ld.live.seen';
+  var bar = document.getElementById('newbar');
+  var lis = [].slice.call(document.querySelectorAll('ul.live li'));
+  function fmt(ms){ var d = new Date(ms), p = function(n){ return (n<10?'0':'')+n; };
+    return (d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+  var last = 0;
+  try { last = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch(e){ last = 0; }
+  var fresh = 0;
+  if (last > 0){
+    for (var m=0;m<lis.length;m++){
+      var ts = Date.parse(lis[m].getAttribute('data-at') || '');
+      if (ts && ts > last) { lis[m].classList.add('isnew'); fresh++; }
+    }
+    bar.className = 'newbar' + (fresh ? '' : ' quiet');
+    bar.innerHTML = fresh
+      ? '距你上次来（' + fmt(last) + '）新增 <b>' + fresh + '</b> 条，已标绿并带「新」。'
+      : '距你上次来（' + fmt(last) + '）没新增：这一轮抓回来的，和上次一样。';
+  } else {
+    bar.className = 'newbar quiet';
+    bar.innerHTML = '第一次打开：下面这些先按整批看。翻完点右边按钮记下此刻，下次进来只亮新增的。';
+  }
+  bar.hidden = false;
+  var mk = document.createElement('button');
+  mk.type = 'button'; mk.textContent = '标为已读';
+  mk.onclick = function(){
+    try { localStorage.setItem(KEY, String(Date.now())); } catch(e){}
+    for (var q=0;q<lis.length;q++) lis[q].classList.remove('isnew');
+    bar.className = 'newbar quiet';
+    bar.innerHTML = '已记下此刻（' + fmt(Date.now()) + '）。往后抓到的，下次进来会标「新」。';
+    if (mk.parentNode) mk.parentNode.removeChild(mk);
+  };
+  bar.appendChild(mk);
+
   if (window.LDMotion) window.LDMotion.reveal('ul.live li', {stagger: 18, y: 10});
 })();
 </script>
