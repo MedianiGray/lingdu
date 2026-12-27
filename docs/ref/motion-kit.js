@@ -758,5 +758,148 @@
     host.style.boxShadow = 'inset 0 1px 0 rgba(255,255,255,.95),0 1px 3px rgba(' + ink + ',.07)';
   };
 
+  /* ---------- 21 3D 卡片轮换：带文字说明的卡片，按选定方式换场 ----------
+   * 用法：LDMotion.deck(root, {mode:'slide'|'cube'|'stack'|'cover', auto:5200})
+   * DOM：root 里 [data-deck-stage] 的子节点按顺序当卡片轮换；不带这个属性就取第一层子元素。
+   * 换场方式运行时可换（setMode），不必重载页面。骨架样式只注入一次，页面只管卡片内容。
+   * 降级：reduce() 时不自动播、不接手势，静态停在当前这张，按钮仍能切——信息不靠动效才读得到。
+   */
+  var DECK_MODES = ['slide', 'cube', 'stack', 'cover'];
+  K.deck = function (root, opt) {
+    if (!root) return;
+    opt = opt || {};
+    var stage = root.querySelector('[data-deck-stage]') || root.firstElementChild;
+    if (!stage) return;
+    var cards = [].slice.call(stage.children);
+    var n = cards.length;
+    if (!n) return;
+    var at = 0, mode = opt.mode || 'slide', auto = opt.auto || 0;
+    var timer = 0, still = reduce();
+
+    if (!document.getElementById('ld-deck-css')) {
+      var css = document.createElement('style');
+      css.id = 'ld-deck-css';
+      css.textContent =
+        '[data-deck]{position:relative;perspective:1100px;perspective-origin:50% 46%;' +
+          '-webkit-perspective:1100px;touch-action:pan-y}\n' +
+        '[data-deck-stage]{position:relative;margin:0;padding:0;list-style:none;' +
+          'transform-style:preserve-3d;-webkit-transform-style:preserve-3d}\n' +
+        '[data-deck-stage]>*{position:absolute;left:0;right:0;top:0;transform-origin:50% 50%;' +
+          'backface-visibility:hidden;-webkit-backface-visibility:hidden;' +
+          'transition:transform .62s cubic-bezier(.22,.61,.36,1),opacity .4s ease;' +
+          'will-change:transform,opacity}\n' +
+        '[data-deck-stage]>*[aria-hidden="true"]{pointer-events:none}\n';
+      document.head.appendChild(css);
+    }
+
+    function wrap(d) {
+      if (opt.loop === false || n < 3) return d;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      return d;
+    }
+
+    function radius() {
+      var w = cards[0].offsetWidth || root.offsetWidth || 360;
+      return Math.max(160, w / 2);
+    }
+
+    function place(el, d) {
+      var far = Math.abs(d), tf, op = 1, r = radius();
+      if (mode === 'cube') {
+        /* 四面围成一个筒：当前面正对，邻面各转 90° 贴在左右 */
+        tf = 'translateZ(-' + r + 'px) rotateY(' + (-d * 90) + 'deg) translateZ(' + r + 'px)';
+        op = far > 1 ? 0 : 1;
+      } else if (mode === 'stack') {
+        /* 叠牌：往后压下去、缩小、变淡，像一摞待翻的卡 */
+        tf = 'translate3d(0,' + (d * 15).toFixed(1) + 'px,' + (-far * 64) + 'px) ' +
+             'scale(' + Math.max(.68, 1 - far * .07).toFixed(3) + ')';
+        op = far > 3 ? 0 : 1;
+      } else if (mode === 'cover') {
+        /* 侧廊：中间正面，两侧斜插进去 */
+        tf = 'translate3d(' + (d * 46).toFixed(1) + '%,0,' + (-far * 130) + 'px) ' +
+             'rotateY(' + (-d * 38).toFixed(1) + 'deg) scale(' + Math.max(.7, 1 - far * .1).toFixed(3) + ')';
+        op = far > 3 ? 0 : 1;
+      } else {
+        /* 滑轨（默认）：整张横移带一点转角 */
+        tf = 'translate3d(' + (d * 104).toFixed(1) + '%,0,' + (-far * 110) + 'px) ' +
+             'rotateY(' + (-d * 10).toFixed(1) + 'deg) scale(' + Math.max(.82, 1 - far * .06).toFixed(3) + ')';
+        op = far > 2 ? 0 : 1;
+      }
+      el.style.transform = tf;
+      el.style.opacity = op;
+      el.style.zIndex = String(100 - far);
+      el.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      if (el.setAttribute && el.hasAttribute('data-deck-card') === false) el.setAttribute('data-deck-card', '');
+    }
+
+    function layout() {
+      for (var i = 0; i < n; i++) place(cards[i], wrap(i - at));
+    }
+
+    function sizeStage() {
+      var h = 0;
+      for (var i = 0; i < n; i++) h = Math.max(h, cards[i].offsetHeight);
+      if (h) { stage.style.height = h + 'px'; root.style.minHeight = h + 'px'; }
+    }
+
+    function go(i) {
+      at = ((i % n) + n) % n;
+      layout();
+      if (typeof opt.onChange === 'function') opt.onChange(at, cards[at]);
+    }
+    function next() { go(at + 1); }
+    function prev() { go(at - 1); }
+
+    function stop() { if (timer) { clearInterval(timer); timer = 0; } }
+    function play() {
+      stop();
+      if (still || !auto) return;
+      timer = setInterval(next, auto);
+    }
+
+    /* 手势：横拖换卡，纵拖一律放给页面滚动；按在链接/按钮上不接 */
+    var px = null, py = 0, lock = '';
+    root.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('a,button,input,select,textarea')) { px = null; return; }
+      px = e.clientX; py = e.clientY; lock = '';
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (px === null) return;
+      var dx = e.clientX - px, dy = e.clientY - py;
+      if (!lock && (Math.abs(dx) > 8 || Math.abs(dy) > 8))
+        lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+    });
+    root.addEventListener('pointerup', function (e) {
+      if (px === null) return;
+      var dx = (e.clientX || 0) - px;
+      px = null;
+      if (lock !== 'x' || Math.abs(dx) < 44) return;
+      if (dx < 0) next(); else prev();
+      play();
+    });
+    root.addEventListener('pointercancel', function () { px = null; });
+
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { next(); play(); }
+      else if (e.key === 'ArrowLeft') { prev(); play(); }
+    });
+
+    sizeStage();
+    layout();
+    play();
+    addEventListener('resize', sizeStage);
+    setTimeout(sizeStage, 280);      /* 卡片里的图/字异步撑高后再量一次 */
+
+    return {
+      go: go, next: next, prev: prev, stop: stop, play: play,
+      setMode: function (m) { if (DECK_MODES.indexOf(m) < 0) return; mode = m; layout(); },
+      getMode: function () { return mode; },
+      index: function () { return at; },
+      count: function () { return n; },
+      resize: sizeStage
+    };
+  };
+
   window.LDMotion = K;
 })();
