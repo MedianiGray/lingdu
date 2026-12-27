@@ -846,7 +846,10 @@ def _m_raw(sub, title, inner):
     """不套首页模板的静态页：/m/ 下这些页原先整页复制首页，标题与正文对不上。"""
     d = os.path.join(mroot, sub)
     os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(M_RAW % (title, inner))
+    out = M_RAW % (title, inner)
+    # 验收要求：每页带 data-module，能和首页一眼分开
+    out = out.replace("<body>", '<body data-module="%s">' % sub, 1)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(out)
     return d
 
 
@@ -884,19 +887,17 @@ def _m_page(entry, title, sub=None, desc=None):
     open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(p)
     return d
 
-for k, nm, ds, ch in MODS:
-    if k == "volumes":
-        continue  # 知识卷改成真静态总览（见下方 _m_raw），不再复制首页
-    ent = {"mod": k}
-    if k == "passage":
-        ent = {"mod": "volumes", "pg": "ict"}
-    _m_page(ent, "%s · %s" % (nm, ds.split("，")[0]), sub=k)
-for sk, sn, sd in LABS:
-    if sk == "wps":
-        # WPS 练习本体在 wps 模块（#wps2 区），独立页直接落到 wps 视图并定位练习
-        _m_page({"mod": "wps", "drill": True}, "%s · 虚练台" % sn, sub="lab-" + sk)
-    else:
-        _m_page({"mod": "lab", "sub": sk}, "%s · 虚练台" % sn, sub="lab-" + sk)
+# 模块页一律写真内容（2026-12-28）：不再把首页整页复制、只换 title 再让前端切视图。
+# 每页 = 模块定位 + 账本真实数字 + 本模块真实子入口，带 data-module 标记；见 tools/build_module_pages.py
+_m_sizes = {}
+try:
+    import build_module_pages as _bmp
+    _m_sizes = _bmp.build(mroot, _led_counts())
+    print("模块页（真内容）：%d 个 · 最大 %d B" % (len(_m_sizes), max(list(_m_sizes.values()) or [0])))
+except Exception as _e:
+    import traceback as _tb_m
+    print("模块页跳过：", _e)
+    _tb_m.print_exc()
 
 # 知识卷每卷一页：打开直接进阅读器
 vol_rows = []
@@ -931,7 +932,6 @@ try:
         vid = v.get("id")
         if not vid:
             continue
-        _m_page({"mod": "volumes", "pg": vid}, v.get("title") or vid, sub="pg-" + vid)
         st = v.get("stats") or {}
         def _ii(x):
             try:
@@ -941,32 +941,6 @@ try:
         pg_rows.append((vid, v.get("title") or vid, _ii(st.get("lessons")), _ii(st.get("questions"))))
 except Exception as e:
     print("篇式练习页跳过:", e)
-
-# /m/volumes/：知识卷总览（真内容 · 页面上不再有一整份首页正文）
-try:
-    import html as _hh
-
-    def _e0(x):
-        return _hh.escape(str(x), quote=False)
-
-    _vrows = "".join(
-        '<li><a href="../../p/%s/"><i>%d %s</i><b>%s</b><em>%s</em></a></li>'
-        % (vid, nch, ("篇" if "长文" in (kl or "") else "章"), _e0(t), _e0(stat))
-        for vid, t, c, kl, nch, stat in vol_rows)
-    _prows = "".join(
-        '<li><a href="../../p/%s/"><i>%d 节</i><b>%s</b><em>%d 题</em></a></li>'
-        % (vid, ls, _e0(t), qn) for vid, t, ls, qn in pg_rows)
-    _vn = len(vol_rows) + len(pg_rows)
-    _vin = ('<h1>知识卷</h1><p class="sub">应知应会三卷 + 备赛知识两卷，每章每节都是能单独分享的地址；'
-            '条目型点一下记「已背」，长文型按段读。进度存本机，与旧的站内阅读器共用同一份。</p>'
-            '<h2>应知应会 · 逐条背</h2><ul>%s</ul>'
-            '<h2>备赛知识卷 · 读过自测</h2><ul>%s</ul>'
-            '<a class="btn" href="../../p/">打开「一节一址」总目录 →</a>'
-            '<footer>本页是静态总览（%d 卷）。原先这里的整页阅读器已并进 <a href="../../p/">/p/</a>，'
-            '不再留两套入口 · <a href="../">回模块目录</a></footer>') % (_vrows, _prows, _vn)
-    _m_raw("volumes", "知识卷 · 长文型与条目型", _vin)
-except Exception as _e:
-    print("知识卷总览跳过：", _e)
 
 # /m/ 总目录
 def _mrow(href, name, meta):

@@ -27,7 +27,6 @@
     var vol=ol.getAttribute('data-vol'), o=vstore(), d=0, n=ol.children.length;
     for(var i=0;i<n;i++){var li=ol.children[i];if(o[vol+':'+li.getAttribute('data-id')]){li.className='on';d++;}}
     var b=document.querySelector('.knbar b'); if(b) b.textContent=d;
-    var t=document.querySelector('.knbar i'); if(t) t.textContent='共 '+n+' 条 · 点一条记「已背」，再点取消';
   }
   document.addEventListener('click',function(e){
     var li=e.target.closest?e.target.closest('ol.kn li'):null; if(!li) return;
