@@ -293,6 +293,24 @@ def top_bar(back_href, back_txt, vol_title, pos_txt):
             % (back_href, back_txt, esc(vol_title), esc(pos_txt)))
 
 
+_CN = "零一二三四五六七八九十"
+
+
+def _cno(no, title, i):
+    """目录左侧编号统一成中文「第X章」；卷首「导言」直接写导言。"""
+    t = (title or "").replace(" ", "").replace("\u3000", "")
+    if "导言" in t or t.startswith("序"):
+        return "导言"
+    m = re.search(r"第\s*([0-9]+|[一二三四五六七八九十]+)\s*章", (no or "") + " " + (title or ""))
+    if not m:
+        return "第 %d 节" % i
+    x = m.group(1)
+    if x.isdigit():
+        n = int(x)
+        return "第%s章" % (_CN[n] if n <= 10 else ("十" + _CN[n - 10] if n < 20 else str(n)))
+    return "第%s章" % x
+
+
 def main():
     idx = json.load(open(os.path.join(SRC, "index.json"), encoding="utf-8"))
     vols = idx["vols"]
@@ -362,16 +380,34 @@ def main():
         vid, vtitle, kind = vd["id"], vd["title"], vd["kind"]
         units = vd["units"]
         lis = []
+        # 有的卷首单元是「导言」，正文第 N 章就落在地址 N+1；明说不让人误认第二章
+        intro_note = ""
+        import re as _re
+        _t0 = _re.sub(r"\s+", "", units[0].get("title") or "") if units else ""
+        if kind != "corpus" and ("导言" in _t0 or _t0.startswith("序")):
+            intro_note = '第一个地址是<b>导言</b>，正文第 N 章对应地址 <code>/%s/(N+1)/</code>。' % esc(vid)
         for i, u in enumerate(units, 1):
             cnt = ("%d 段" % len(u.get("paras") or [])) if kind == "corpus" else ("%d 条" % len(u.get("items") or []))
+            # 左列写真实地址号，右列只有原文没自带章号时才补「第X章」，免得撞两次
+            no = "/%d/" % i
+            raw = (u.get("no") or "").strip()
+            t_show = esc(u.get("title", ""))
+            if kind == "corpus":
+                if raw:
+                    # 毛选卷 units[].no 存的是写作/发表时间，挂在标题后
+                    t_show += '　<i style="font-style:normal;color:#8a8f98;font-size:12px">%s</i>' % esc(raw)
+            elif raw and "导言" not in re.sub(r"[\s　]+", "", u.get("title") or ""):
+                pre = _cno(raw, "", i)
+                if not re.sub(r"\s+", "", u.get("title") or "").startswith(re.sub(r"[\s　]+", "", pre)):
+                    t_show = esc(pre + "　") + t_show
             lis.append('<li><a href="%d/"><i>%s</i>%s<em>%s</em></a></li>'
-                       % (i, esc(u.get("no", "")), esc(u.get("title", "")), cnt))
+                       % (i, esc(no), t_show, cnt))
         vol_page = page(
             "%s · 目录 · 灵度工坊" % vtitle,
             top_bar("../", "总目录", vtitle, "%d 章 · %s" % (len(units), vd["sub"])) +
             '<main class="toc"><h1>%s</h1><p class="sub">%s · 共 %d 章，每章一个独立地址；'
-            '条目点一下记「已背」，进度与站内阅读器共用。</p><ul>%s</ul></main>'
-            % (esc(vtitle), esc(vd["sub"]), len(units), "".join(lis)) +
+            '条目点一下记「已背」，进度与站内阅读器共用。%s</p><ul>%s</ul></main>'
+            % (esc(vtitle), esc(vd["sub"]), len(units), intro_note, "".join(lis)) +
             '<footer>内容来自 <code>data/knowledge/%s.json</code>，按章切分；地址可直接分享。</footer>' % esc(vid),
         )
         write(os.path.join(OUT, vid, "index.html"), vol_page)
