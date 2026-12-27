@@ -357,6 +357,8 @@ def render(m, lib_rows, lab, syl, conflicts):
 <h2>三、待裁决（页面写的 ≠ 账本）</h2>
 %s
 
+<p class="note">站里有多少，看这一页；同一个概念在哪些库、哪些题、哪几段大纲里出现，
+看 <a href="./entities.html">实体索引 →</a>。</p>
 <a class="back" href="../index.html">← 回首页</a>
 </div>
 <script>

@@ -21,6 +21,9 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "passage")
 OUT = os.path.join(ROOT, "docs", "p")
+# 应知应会三卷（三级清单 / 史纲 / 毛选选读）原来只在主站的单页阅读器里能翻，
+# 没有自己的地址；2026-12-27 起并进同一套一节一址，避免"同一批内容两个入口、两套进度"。
+KN = os.path.join(ROOT, "data", "knowledge")
 
 UP3 = "../../../"          # 从 /p/<卷>/<n>/ 回到站点根
 UP2 = "../../"             # 到 /p/
@@ -64,6 +67,17 @@ ol.qs li{margin:.9em 0}
 .ans[open] summary::after{content:" 收起"}
 .ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
 .ans b{color:var(--mark)}
+/* 条目型（应知应会）：一条一行，点一下记"已背"，进度与主站阅读器共用 tikuHub.vol.v1 */
+ol.kn{list-style:none;padding:0;margin:1.1em 0}
+ol.kn li{display:flex;gap:11px;padding:13px 2px 13px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+ol.kn li .n{color:var(--dim);font-size:12px;min-width:18px;padding-top:4px;font-variant-numeric:tabular-nums}
+ol.kn li .tx{flex:1}
+ol.kn li.on .tx{color:var(--dim)}
+ol.kn li.on .n::after{content:"✓";display:block;color:var(--accent);font-size:12px;margin-top:2px}
+ol.kn li:active{background:rgba(127,127,127,.05)}
+.knbar{font-size:12px;color:var(--dim);margin:.2em 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.knbar b{color:var(--accent);font-variant-numeric:tabular-nums}
+.knbar i{font-style:normal;opacity:.8}
 .nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
 .nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
 .nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
@@ -108,6 +122,26 @@ JS = """
     if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
     if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
   });
+  /* 条目勾选：与主站阅读器同一个 store（tikuHub.vol.v1，key 为 卷:条目id，值 {b:背过次数,next:下次复习}）*/
+  var VK='tikuHub.vol.v1';
+  function vstore(){try{return JSON.parse(localStorage.getItem(VK)||'{}')||{}}catch(e){return {}}}
+  function vsave(o){try{localStorage.setItem(VK,JSON.stringify(o))}catch(e){}}
+  function knPaint(){
+    var ol=document.querySelector('ol.kn'); if(!ol) return;
+    var vol=ol.getAttribute('data-vol'), o=vstore(), d=0, n=ol.children.length;
+    for(var i=0;i<n;i++){var li=ol.children[i];if(o[vol+':'+li.getAttribute('data-id')]){li.className='on';d++;}}
+    var b=document.querySelector('.knbar b'); if(b) b.textContent=d;
+  }
+  document.addEventListener('click',function(e){
+    var li=e.target.closest?e.target.closest('ol.kn li'):null; if(!li) return;
+    var ol=li.parentNode, vol=ol.getAttribute('data-vol'), id=li.getAttribute('data-id');
+    if(!vol||!id) return;
+    var o=vstore(), k=vol+':'+id;
+    if(li.className==='on'){delete o[k];li.className='';}
+    else{var r=o[k]||{};r.b=Math.min(9,(r.b||0)+1);r.next=Date.now()+86400000*Math.min(3,r.b);o[k]=r;li.className='on';}
+    vsave(o); knPaint();
+  });
+  knPaint();
 })();
 """
 
@@ -179,6 +213,60 @@ def render_questions(qs):
                   "<p><b>答案 %s</b> · %s</p></details></li>"
                   % ("".join(body), tag.get(kind, ""), esc(ans), inline(q.get("exp", ""))))
     return ('<h3>本节自测 %d 题</h3><ol class="qs">%s</ol>' % (len(qs), "".join(li)))
+
+
+def render_items(items, vid):
+    """条目型：一条一行，行首序号取数据里的 n，点行即记已背。"""
+    li = []
+    for it in items or []:
+        li.append('<li data-id="%s"><span class="n">%s</span><span class="tx">%s</span></li>'
+                  % (esc(it.get("id", "")), esc(str(it.get("n", ""))), inline(it.get("text", ""))))
+    return '<ol class="kn" data-vol="%s">%s</ol>' % (esc(vid), "".join(li))
+
+
+def render_paras(paras):
+    """长文型：短于 24 字且以「一、」这类中文序号开头的段落当小标题。"""
+    out = []
+    for p in paras or []:
+        t = str(p).strip()
+        if not t:
+            continue
+        if len(t) <= 24 and re.match(r"^[（(]?[一二三四五六七八九十]+[、)）]", t):
+            out.append("<h3>%s</h3>" % esc(t))
+        else:
+            out.append("<p>%s</p>" % inline(t))
+    return "\n".join(out)
+
+
+def load_knowledge():
+    """读 data/knowledge：points 型按 section 切，corpus 型按 article 切。"""
+    p = os.path.join(KN, "index.json")
+    if not os.path.exists(p):
+        return []
+    idx = json.load(open(p, encoding="utf-8"))
+    out = []
+    for v in idx.get("volumes") or []:
+        vid = v.get("id")
+        fp = os.path.join(KN, str(vid) + ".json")
+        if not vid or not os.path.exists(fp):
+            continue
+        d = json.load(open(fp, encoding="utf-8"))
+        kind = d.get("kind") or v.get("kind") or "points"
+        if kind == "corpus":
+            units = [{"no": a.get("when") or "", "title": a.get("title") or "",
+                      "paras": a.get("paras") or [], "id": a.get("id") or ""}
+                     for a in (d.get("articles") or [])]
+        else:
+            units = []
+            for i, sec in enumerate(d.get("sections") or []):
+                _t = (sec.get("title") or "").strip()
+                # 卷里原文自带「第一章」这类序号时，行首再写「第 N 章」会跟它打架，留空
+                _no = "" if re.match(r"^第[一二三四五六七八九十百]+章", _t) else ("第 %d 章" % (i + 1))
+                units.append({"no": _no, "title": _t, "items": sec.get("items") or [], "id": sec.get("id") or ""})
+        out.append({"id": vid, "title": d.get("title") or v.get("title") or vid,
+                    "sub": d.get("kindLabel") or v.get("kindLabel") or "", "kind": kind,
+                    "stats": d.get("stats") or v.get("stats") or {}, "units": units})
+    return out
 
 
 def page(title, inner, extra_head=""):
@@ -260,25 +348,79 @@ def main():
                 % (esc(vtitle), esc(L.get("no", "")), esc(L.get("title", "")),
                    render_blocks(L.get("blocks")), render_questions(L.get("questions")),
                    prev_a, n, len(lessons), next_a, next_big) +
-                '<footer><a href="../../">← 回《%s》目录</a> · <a href="%s">回灵度工坊</a></footer>'
-                % (esc(vtitle), UP3)
+                '<footer><a href="../../">← 回卷目录</a> · <a href="%s">回灵度工坊</a></footer>'
+                % UP3
             )
             write(os.path.join(OUT, vid, str(n), "index.html"),
                   page("%s · %s · 灵度工坊" % (L.get("title", ""), vtitle), body))
             total_pages += 1
 
-    # /p/ 总目录
+    # ---- 应知应会三卷：三级清单 / 史纲 / 毛选选读（2026-12-27 并进同一套一节一址）----
+    kn_all = load_knowledge()
+    kn_pages = 0
+    for vd in kn_all:
+        vid, vtitle, kind = vd["id"], vd["title"], vd["kind"]
+        units = vd["units"]
+        lis = []
+        for i, u in enumerate(units, 1):
+            cnt = ("%d 段" % len(u.get("paras") or [])) if kind == "corpus" else ("%d 条" % len(u.get("items") or []))
+            lis.append('<li><a href="%d/"><i>%s</i>%s<em>%s</em></a></li>'
+                       % (i, esc(u.get("no", "")), esc(u.get("title", "")), cnt))
+        vol_page = page(
+            "%s · 目录 · 灵度工坊" % vtitle,
+            top_bar("../", "总目录", vtitle, "%d 章 · %s" % (len(units), vd["sub"])) +
+            '<main class="toc"><h1>%s</h1><p class="sub">%s · 共 %d 章，每章一个独立地址；'
+            '条目点一下记「已背」，进度与站内阅读器共用。</p><ul>%s</ul></main>'
+            % (esc(vtitle), esc(vd["sub"]), len(units), "".join(lis)) +
+            '<footer>内容来自 <code>data/knowledge/%s.json</code>，按章切分；地址可直接分享。</footer>' % esc(vid),
+        )
+        write(os.path.join(OUT, vid, "index.html"), vol_page)
+
+        for i, u in enumerate(units):
+            n = i + 1
+            prev_a = ('<a rel="prev" href="../%d/">← 上一章</a>' % (n - 1)) if n > 1 else '<span class="off" aria-disabled="true">← 上一章</span>'
+            next_a = ('<a rel="next" href="../%d/">下一章 →</a>' % (n + 1)) if n < len(units) else '<span class="off" aria-disabled="true">下一章 →</span>'
+            next_big = ('<a class="next-big" rel="next" href="../%d/">读完这章 · 下一章 →</a>' % (n + 1)) if n < len(units) else ""
+            if kind == "corpus":
+                inner_body = render_paras(u.get("paras"))
+                bar = '<div class="knbar"><i>共 %d 段</i></div>' % len(u.get("paras") or [])
+            else:
+                inner_body = render_items(u.get("items"), vid)
+                bar = '<div class="knbar"><b>0</b> / %d 已背<i>点一条记「已背」，再点取消</i></div>' % len(u.get("items") or [])
+            body = (
+                top_bar("../", "目录", vtitle, "%d / %d" % (n, len(units))) +
+                '<main><div class="no">%s</div><h1>%s</h1>%s%s'
+                '<div class="nav">%s<span class="mid">%d / %d</span>%s</div>%s</main>'
+                % (esc(vtitle) + (" / " + esc(u["no"]) if u.get("no") else ""), esc(u.get("title", "")), bar, inner_body,
+                   prev_a, n, len(units), next_a, next_big) +
+                '<footer><a href="../../">← 回卷目录</a> · <a href="%s">回灵度工坊</a></footer>'
+                % UP3
+            )
+            write(os.path.join(OUT, vid, str(n), "index.html"),
+                  page("%s · %s · 灵度工坊" % (u.get("title", ""), vtitle), body))
+            kn_pages += 1
+
+    # /p/ 总目录：两组分开（备赛知识卷 / 应知应会），不混成一个长列表
     cards = "".join(
         '<li><a href="%s/"><i>%d 节</i>%s<em>%s</em></a></li>' % (x["id"], x["n"], esc(x["title"]), esc(x["sub"]))
         for x in all_vols)
+    kn_cards = "".join(
+        '<li><a href="%s/"><i>%d 章</i>%s<em>%s</em></a></li>'
+        % (v["id"], len(v["units"]), esc(v["title"]), esc(v["sub"])) for v in kn_all)
     pidx = page("知识卷 · 一节一址 · 灵度工坊",
-                top_bar(UP1, "主站", "知识卷", "%d 卷" % len(all_vols)) +
+                top_bar(UP1, "主站", "知识卷", "%d 卷" % (len(all_vols) + len(kn_all))) +
                 '<main class="toc"><h1>知识卷</h1><p class="sub">按节切开的备赛知识库：每节一个地址，能单独分享，'
-                '也能从上一节顺到下一节。字号和夜间模式会记住。</p><ul>%s</ul></main>' % cards +
-                '<footer>共 %d 节。内容与站内「篇式练习」同源，读完就地自测。</footer>' % total_pages)
+                '也能从上一节顺到下一节。字号和夜间模式会记住。</p>'
+                '<h2>备赛知识卷</h2><p class="sub">读完就地自测，题在原卷里。</p><ul>%s</ul>'
+                '<h2>应知应会 · 逐条背</h2><p class="sub">条目型点一下记「已背」；长文型按段读，'
+                '进度与站内阅读器共用（同一份 localStorage）。</p><ul>%s</ul></main>'
+                % (cards, kn_cards) +
+                '<footer>共 %d 个篇目：备赛 %d 节 + 应知应会 %d 章。备赛卷内容与站内「篇式练习」同源。</footer>'
+                % (total_pages + kn_pages, total_pages, kn_pages))
     write(os.path.join(OUT, "index.html"), pidx)
 
-    print("read pages: %d 卷 · %d 节，一址一节 -> docs/p/" % (len(all_vols), total_pages))
+    print("read pages: %d 卷 · %d 节；应知应会 %d 卷 · %d 章，一址一节 -> docs/p/"
+          % (len(all_vols), total_pages, len(kn_all), kn_pages))
 
 
 if __name__ == "__main__":

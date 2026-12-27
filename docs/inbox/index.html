@@ -13,46 +13,36 @@ body{margin:0;background:#F6F5F1;color:#1D1D1B;
 .wrap{max-width:760px;margin:0 auto;padding:0 18px 64px}
 .hd{position:sticky;top:0;z-index:9;background:rgba(246,245,241,.94);backdrop-filter:saturate(1.6) blur(8px);
   border-bottom:1px solid #E4E1D8}
-.hd .in{max-width:760px;margin:0 auto;padding:var(--sp-5) var(--sp-7);display:flex;align-items:center;gap:var(--sp-5)}
-.hd a.bk{display:inline-flex;align-items:center;gap:var(--sp-2);color:#0E5A46;text-decoration:none;font-size:var(--fs-3);
-  border:1px solid #CFDCD5;border-radius:999px;padding:var(--sp-2) var(--sp-6);background:#fff}
-.hd .ttl{font-size:var(--fs-4);font-weight:var(--fw-2);color:#294A3E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-h1{font-size:26px;line-height:var(--lh-2);margin:22px 0 6px;letter-spacing:.2px}
-.sub{color:#6B6A63;font-size:var(--fs-3);margin:0 0 22px}
-h2{font-size:var(--fs-6);margin:34px 0 10px;padding-left:var(--sp-5);border-left:4px solid #0E5A46;line-height:var(--lh-3)}
-h3{font-size:var(--fs-4);margin:22px 0 8px;color:#294A3E}
-p{margin:var(--sp-5) 0}
-.card{background:#fff;border:1px solid #E6E2D8;border-radius:14px;padding:var(--sp-7) var(--sp-7) var(--sp-6);margin:var(--sp-6) 0;
+.hd .in{max-width:760px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:10px}
+.hd a.bk{display:inline-flex;align-items:center;gap:5px;color:#0E5A46;text-decoration:none;font-size:14px;
+  border:1px solid #CFDCD5;border-radius:999px;padding:5px 12px;background:#fff}
+.hd .ttl{font-size:15px;font-weight:600;color:#294A3E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h1{font-size:26px;line-height:1.35;margin:22px 0 6px;letter-spacing:.2px}
+.sub{color:#6B6A63;font-size:14px;margin:0 0 22px}
+h2{font-size:19px;margin:34px 0 10px;padding-left:11px;border-left:4px solid #0E5A46;line-height:1.4}
+h3{font-size:16px;margin:22px 0 8px;color:#294A3E}
+p{margin:10px 0}
+.card{background:#fff;border:1px solid #E6E2D8;border-radius:14px;padding:16px 16px 14px;margin:14px 0;
   box-shadow:0 1px 2px rgba(20,40,30,.04)}
-.step{display:flex;gap:var(--sp-6);align-items:flex-start}
-.num{flex:0 0 30px;height:30px;border-radius:9px;background:#0E5A46;color:#fff;font-weight:var(--fw-3);font-size:var(--fs-4);
+.step{display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:9px;background:#0E5A46;color:#fff;font-weight:700;font-size:15px;
   display:flex;align-items:center;justify-content:center}
-pre{background:#12241D;color:#DCE9E2;border-radius:11px;padding:var(--sp-6) var(--sp-6);overflow-x:auto;font-size:var(--fs-2);
-  line-height:var(--lh-4);margin:var(--sp-5) 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+pre{background:#12241D;color:#DCE9E2;border-radius:11px;padding:13px 14px;overflow-x:auto;font-size:12.5px;
+  line-height:1.62;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   -webkit-overflow-scrolling:touch;white-space:pre}
-code{background:#EDEAE1;border-radius:5px;padding:var(--sp-1) var(--sp-2);font-size:var(--fs-3);
+code{background:#EDEAE1;border-radius:5px;padding:1px 5px;font-size:13px;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-table{width:100%;border-collapse:collapse;margin:var(--sp-6) 0;font-size:var(--fs-3)}
-th,td{border-bottom:1px solid #E6E2D8;padding:var(--sp-4) var(--sp-3);text-align:left;vertical-align:top}
-th{background:#F0EEE6;font-weight:var(--fw-2);color:#3A5A4C;font-size:var(--fs-3)}
-td code{font-size:var(--fs-2)}
-.chips{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin:var(--sp-5) 0 4px}
-.chip{background:#fff;border:1px solid #D8D3C6;border-radius:999px;padding:var(--sp-2) var(--sp-5);font-size:var(--fs-2);color:#3A5A4C}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border-bottom:1px solid #E6E2D8;padding:8px 6px;text-align:left;vertical-align:top}
+th{background:#F0EEE6;font-weight:600;color:#3A5A4C;font-size:13px}
+td code{font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.chip{background:#fff;border:1px solid #D8D3C6;border-radius:999px;padding:4px 11px;font-size:12.5px;color:#3A5A4C}
 .chip b{color:#0E5A46}
-.warn{background:#FFF8E6;border:1px solid #F0DFB4;border-radius:12px;padding:var(--sp-6) var(--sp-6);margin:var(--sp-6) 0;font-size:var(--fs-3)}
-.ok{background:#EDF6F1;border:1px solid #CBE3D6;border-radius:12px;padding:var(--sp-6) var(--sp-6);margin:var(--sp-6) 0;font-size:var(--fs-3)}
-.ft{margin-top:34px;padding-top:var(--sp-7);border-top:1px solid #E4E1D8;color:#7A7970;font-size:var(--fs-3)}
+.warn{background:#FFF8E6;border:1px solid #F0DFB4;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px}
+.ok{background:#EDF6F1;border:1px solid #CBE3D6;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px}
+.ft{margin-top:34px;padding-top:16px;border-top:1px solid #E4E1D8;color:#7A7970;font-size:13px}
 .ft a{color:#0E5A46}
-</style>
-<style id="lingdu-tokens">
-/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
-:root{
-  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
-  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
-  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
-  --fw-1:400; --fw-2:600; --fw-3:700;
-  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
-}
 </style>
 <style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head>
@@ -218,7 +208,7 @@ git push origin main</pre>
 
 <div class="ft">
   <p>灵度工坊 · 题库投递说明 · 内容由构建脚本从真实题库数据生成，题量与库键会随站内变化自动刷新。</p>
-  <p><a href="../b/">回题库目录</a> · <a href="../exam/">整卷模拟考</a> · <a href="../m/vol-wl3-exam/">三级知识卷</a></p>
+  <p><a href="../b/">回题库目录</a> · <a href="../exam/">整卷模拟考</a> · <a href="../p/wl3-exam/">三级知识卷</a></p>
 </div>
 
 </main>

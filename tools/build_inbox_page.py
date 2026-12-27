@@ -240,7 +240,7 @@ def main():
 
 <div class="ft">
   <p>灵度工坊 · 题库投递说明 · 内容由构建脚本从真实题库数据生成，题量与库键会随站内变化自动刷新。</p>
-  <p><a href="../b/">回题库目录</a> · <a href="../exam/">整卷模拟考</a> · <a href="../m/vol-wl3-exam/">三级知识卷</a></p>
+  <p><a href="../b/">回题库目录</a> · <a href="../exam/">整卷模拟考</a> · <a href="../p/wl3-exam/">三级知识卷</a></p>
 </div>
 
 </main>

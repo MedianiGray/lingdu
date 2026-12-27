@@ -60,6 +60,11 @@ def fix_html(s, m):
     s = re.sub(r"([五六七八九十])例\s*·\s*[0-9]{3,5}\s*题",
                lambda _x: "%s例 · %d 题" % (cn, m["bank_total"]), s)
 
+    # 2b) 顶栏版本行：库页与首页模板里还留着 __SIX__ 原样（「六例 · __SIX__ 题」）
+    s = re.sub(r"([五六七八九十])例\s*·\s*__SIX__\s*题",
+               lambda _x: "%s例 · %d 题" % (cn, m["bank_total"]), s)
+    s = s.replace("__SIX__", str(m["bank_total"]))
+
     # 3) 题库统计卡：题量 + 库数
     s = re.sub(r'(<b id="hQ"[^>]*>)[0-9]+(</b><span>题 · )[0-9]+( 个库)',
                lambda _x: "%s%d%s%d%s" % (_x.group(1), m["bank_total"], _x.group(2),

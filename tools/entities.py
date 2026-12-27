@@ -205,7 +205,7 @@ def kn_entries():
     for v in d.get("volumes", []):
         vid = v.get("id")
         body = _j(os.path.join(ROOT, "data", "knowledge", "%s.json" % vid), {}) or {}
-        for sec in body.get("sections", []):
+        for _si, sec in enumerate(body.get("sections", []), 1):
             sec_t = sec.get("title") or ""
             for it in sec.get("items", []):
                 txt = it.get("text") or it.get("t") or ""
@@ -215,7 +215,7 @@ def kn_entries():
                 out.append({"id": "kn:%s/%s" % (vid, it.get("id")), "vol": vid,
                             "volTitle": v.get("title"), "sec": sec_t,
                             "n": it.get("n") or "", "t": txt[:70],
-                            "href": "../m/vol-%s/" % vid,
+                            "href": "../p/%s/%d/" % (vid, _si),
                             "sig": sig(txt[:120])})
     return out
 

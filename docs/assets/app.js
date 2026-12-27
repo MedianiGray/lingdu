@@ -5943,7 +5943,7 @@ window.__BOOT_PLATFORM = function (ctx) {
     Array.prototype.forEach.call(list.querySelectorAll(".s-doc"), function (b) {
       b.addEventListener("click", function () {
         var root = window.__LD_ENTRY_MOD__ ? "../../" : "./";
-        location.href = root + "m/vol-" + b.getAttribute("data-vid") + "/";
+        location.href = root + "p/" + b.getAttribute("data-vid") + "/";
       });
     });
   }
