@@ -55,8 +55,9 @@ def row_of(it):
         "captured_at": it.get("g"),
         "gist": it.get("w"),
         "stance": it.get("lv") or "事实",
-        "state": "pending",
-        # decided_by / decided_at 故意留空：去向由本人签
+        # state 故意不写：表列默认 'pending'，新条目插入时自然是 pending；
+        # 已有条目 upsert 时不能把 state 冲回 pending —— 那等于定时任务每小时擦掉本人的签字
+        # decided_by / decided_at 同样不写：去向只能本人签
     }
 
 
