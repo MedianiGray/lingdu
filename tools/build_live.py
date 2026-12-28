@@ -84,6 +84,28 @@ ul.live .lm i.r-far{color:#9AA8A2;border:1px solid var(--line)}
 .pick .none{font-size:12px;color:#6B8078}
 .fhint{font-size:11.5px;color:var(--dim);line-height:1.75;margin:-2px 0 12px}
 .fhint b{color:var(--fg);font-weight:600}
+/* 多选：勾几条记几条，数字当场加；不勾就还是原来的只看 */
+ul.live li{position:relative;padding:13px 2px 13px 32px}
+ul.live li.isnew{padding-left:34px}
+ul.live .pk{position:absolute;left:2px;top:12px;display:block;width:26px;height:26px;cursor:pointer;z-index:2}
+ul.live .pk input{position:absolute;left:0;top:0;width:26px;height:26px;margin:0;opacity:0;cursor:pointer}
+ul.live .pk i{display:block;width:20px;height:20px;margin:3px;border:1.5px solid #C4CFC9;border-radius:6px;background:#fff}
+ul.live .pk input:focus-visible + i{outline:2px solid #0E5A46;outline-offset:2px}
+ul.live .pk input:checked + i{background:#0E5A46;border-color:#0E5A46;position:relative}
+ul.live .pk input:checked + i::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;
+  border:2px solid #fff;border-top:0;border-left:0;transform:rotate(40deg)}
+ul.live li.pkd .lt a{color:var(--dim)}
+.pkbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:70;display:flex;flex-wrap:wrap;gap:9px;
+  align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:10px 13px;box-shadow:0 8px 26px rgba(20,30,26,.16);font-size:13px;line-height:1.5}
+.pkbar[hidden]{display:none}
+.pkbar .pkn b{font-size:16px;color:#0E5A46}
+.pkbar button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;
+  font:inherit;font-size:12.5px;color:var(--dim);cursor:pointer}
+.pkbar button.go{border-color:#0E5A46;background:#0E5A46;color:#fff}
+.pkbar button:disabled{opacity:.45;cursor:default}
+.pkbar .pks{margin-left:auto;font-size:11.5px;color:var(--dim);font-family:ui-monospace,Consolas,monospace}
+body.has-pk main{padding-bottom:120px}
 """
 
 
@@ -271,6 +293,19 @@ def main():
     if not os.path.exists(FEED):
         raise SystemExit("缺少 data/live/feed.json，先跑 python3 tools/live_collect.py")
     f = json.load(open(FEED, encoding="utf-8"))
+    # 前端能写库的前提是有一个公开的 anon key（RLS 只放行 insert）。
+    # 没有就如实标「未接库」，勾选只记本机，不假装写进去了。
+    pub = {}
+    try:
+        _pp = os.path.join(ROOT, "data", "live", "pub.json")
+        if os.path.exists(_pp):
+            _d = json.load(open(_pp, encoding="utf-8"))
+            if _d.get("url") and _d.get("anon"):
+                pub = {"on": True, "url": _d["url"].rstrip("/"), "key": _d["anon"]}
+    except Exception:
+        pub = {}
+    if not pub:
+        pub = {"on": False}
     items = f.get("items", [])
     srcs = f.get("sources", [])
     built = fmt_at(f.get("built", ""))
@@ -293,10 +328,12 @@ def main():
         tags = ('<i class="trk t-%s">%s</i><i class="rel r-%s">%s</i>' % (
             tr, TRACK_NAME[tr], rel, use))
         rows.append(
-            '<li data-s="%s" data-at="%s" data-track="%s" data-rel="%s">'
+            '<li data-s="%s" data-at="%s" data-track="%s" data-rel="%s" data-id="%s">'
+            '<label class="pk" title="记下这条"><input type="checkbox" data-id="%s" aria-label="记下这条"><i></i></label>'
             '<div class="lt"><a href="%s" target="_blank" rel="noopener">%s</a></div>'
             '<div class="lm"><i>%s</i><i>%s</i><i>%s</i>%s</div>%s%s</li>' % (
-                e(it.get("s")), e(it.get("at") or ""), tr, rel,
+                e(it.get("s")), e(it.get("at") or ""), tr, rel, e(it.get("id")),
+                e(it.get("id")),
                 e(it.get("u")), e(it.get("t")), e(it.get("a")),
                 fmt_at(it.get("at")), e(it.get("lv") or "事实"), tags,
                 ('<div class="lw">%s</div>' % e(w)) if w else "", kline))
@@ -356,11 +393,18 @@ def main():
 <div class="filters" data-kind="src">%s</div>
 <div class="filters" data-kind="track">%s</div>
 <div class="fhint">上一行按媒体分，下一行按「跟你哪条线有关」分，两行能叠着用。主题与「距你」都是<b>机器粗判</b>，判偏了跟我说，别当结论。</div>
+<div class="pkbar" id="pkbar" hidden>
+<span class="pkn">已选 <b id="pknum">0</b> 条</span>
+<button class="go" id="pkgo" type="button">记下来</button>
+<button id="pkclr" type="button">清空</button>
+<span class="pks" id="pks"></span>
+</div>
 <ul class="live">%s</ul>
 <div class="emptybox">这些条目只是被抓回来的公开信息，<b>没有经过核验，也没有写去向</b>。要用请自己回源核对；判断归判断，事实归事实。采集规则写在 <a href="../notes/">处理规则页 · 交接作业单</a>，这一块怎么配、怎么验写在 <a href="how.html">采集台怎么配、怎么验</a>，采集器是仓库里的 <code>tools/live_collect.py</code>，源清单是 <code>data/live/sources.json</code>。入库走 <code>tools/live_to_db.py</code>，表结构见 <code>data/live/schema.sql</code>（<code>public.live_items</code>）：只写「收」到的字段，<code>state</code> 从 <code>pending</code> 起，去向字段机器不写；没配密钥就不写库，上面那块会如实标「未接库」而不是装作写进去了。</div>
 </main>
 <footer>灵度工坊 · 实时采集台 · 静态页、无追踪、无第三方脚本</footer>
 <script src="../../ref/motion-kit.js"></script>
+<script>window.LD_LIVE=%s;</script>
 <script>
 (function(){
   var list = [].slice.call(document.querySelectorAll('ul.live li'));
@@ -490,10 +534,147 @@ def main():
   if (window.LDMotion) window.LDMotion.reveal('ul.live li', {stagger: 18, y: 10});
 })();
 </script>
+<script>
+/* 多选记录：勾几条 → 记下来 → 写库 → 数字加。沿用 Supabase 的标准做法：
+   前台只拿 anon key（RLS 只放行 insert），重复提交靠 (item_id,device) 唯一键走 upsert。 */
+(function(){
+  var C = window.LD_LIVE || {};
+  var ON = !!C.on, SUP = C.url || '', KEY = C.key || '';
+  var bar = document.getElementById('pkbar');
+  if (!bar) return;
+  var num = document.getElementById('pknum');
+  var go = document.getElementById('pkgo');
+  var clr = document.getElementById('pkclr');
+  var st = document.getElementById('pks');
+  var boxes = [].slice.call(document.querySelectorAll('ul.live .pk input'));
+  var picked = {};
+  var DK = 'ld.live.dev', SK = 'ld.live.pick', SD = 'ld.live.saved';
+
+  function dev(){
+    var d = '';
+    try { d = localStorage.getItem(DK) || ''; } catch(e) { d = ''; }
+    if (!d){
+      d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      try { localStorage.setItem(DK, d); } catch(e) {}
+    }
+    return d;
+  }
+  function save(){
+    try { localStorage.setItem(SK, JSON.stringify(Object.keys(picked))); } catch(e) {}
+  }
+  function restore(){
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(SK) || '[]'); } catch(e) { a = []; }
+    (a || []).forEach(function(id){ picked[id] = 1; });
+  }
+  function sync(){
+    boxes.forEach(function(b){
+      if (picked[b.getAttribute('data-id')]) b.checked = true;
+    });
+  }
+  /* 记过的条目：库里记、本机也记一份，刷新才知道哪几条动过（换设备看库里的那份） */
+  function markSaved(ids){
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(SD) || '[]'); } catch(e) { a = []; }
+    ids.forEach(function(id){ if (a.indexOf(id) < 0) a.push(id); });
+    try { localStorage.setItem(SD, JSON.stringify(a)); } catch(e) {}
+    ids.forEach(function(id){
+      var b = document.querySelector('.pk input[data-id="' + id + '"]');
+      if (b && b.parentNode.parentNode) b.parentNode.parentNode.classList.add('pkd');
+    });
+  }
+  function applySaved(){
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(SD) || '[]'); } catch(e) { a = []; }
+    (a || []).forEach(function(id){
+      var b = document.querySelector('.pk input[data-id="' + id + '"]');
+      if (b && b.parentNode.parentNode) b.parentNode.parentNode.classList.add('pkd');
+    });
+  }
+  function paint(){
+    var n = Object.keys(picked).length;
+    num.textContent = n;
+    go.disabled = n === 0;
+    bar.hidden = !(n > 0 || st.textContent);
+    if (n > 0) document.body.classList.add('has-pk');
+    else document.body.classList.remove('has-pk');
+  }
+  function call(path, body, prefer){
+    var h = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'};
+    if (prefer) h['Prefer'] = prefer;
+    return fetch(SUP + '/rest/v1/' + path, {
+      method: 'POST', headers: h,
+      body: body === undefined ? '{}' : JSON.stringify(body)
+    });
+  }
+  function total(){
+    if (!ON) return;
+    call('rpc/live_pick_count').then(function(r){ return r.json(); }).then(function(n){
+      st.textContent = '库里共记 ' + (typeof n === 'number' ? n : 0) + ' 条';
+      paint();
+    }).catch(function(){});
+  }
+  function mine(){
+    if (!ON) return;
+    call('rpc/live_my_picks', {p_device: dev()}).then(function(r){ return r.json(); }).then(function(ids){
+      if (!Array.isArray(ids)) return;
+      ids.forEach(function(id){ picked[id] = 1; });
+      sync(); save(); paint(); markSaved(ids);
+    }).catch(function(){});
+  }
+
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      var id = b.getAttribute('data-id');
+      if (b.checked) picked[id] = 1; else delete picked[id];
+      save(); paint();
+    });
+  });
+  clr.addEventListener('click', function(){
+    picked = {}; boxes.forEach(function(b){ b.checked = false; });
+    save(); paint();
+  });
+  go.addEventListener('click', function(){
+    var ids = Object.keys(picked);
+    if (!ids.length) return;
+    go.disabled = true;
+    if (!ON){
+      st.textContent = '本机记下 ' + ids.length + ' 条（未接库，换设备看不到）';
+      markSaved(ids);
+      picked = {}; boxes.forEach(function(b){ b.checked = false; });
+      save(); paint();
+      return;
+    }
+    var rows = ids.map(function(id){ return {item_id: id, action: 'keep', device: dev()}; });
+    call('live_picks?on_conflict=item_id,device', rows, 'resolution=merge-duplicates,return=minimal')
+      .then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return call('rpc/live_pick_count');
+      })
+      .then(function(r){ return r.json(); })
+      .then(function(n){
+        st.textContent = '这次记了 ' + ids.length + ' 条 · 库里共 ' + (typeof n === 'number' ? n : 0) + ' 条';
+        markSaved(ids);
+        picked = {};
+        boxes.forEach(function(b){ b.checked = false; });
+        save(); paint();
+      })
+      .catch(function(err){
+        st.textContent = '没写进去：' + (err && err.message ? err.message : '网络不通') + '（勾选还在本机）';
+        go.disabled = false; paint();
+      });
+  });
+
+  if (!ON){
+    st.textContent = '未接库：只记在本机浏览器，未上传';
+  }
+  restore(); sync(); applySaved(); paint(); mine(); total();
+})();
+</script>
 </body>
 </html>""" % (CSS, built or "还没跑过", f.get("count", len(items)), f.get("added", f.get("fresh", 0)), f.get("fresh", 0), len(srcs),
               runbar_html(load_run()), warn, "".join(src_rows), "".join(src_btns),
-              "".join(trk_btns), "".join(rows))
+              "".join(trk_btns), "".join(rows), json.dumps(pub, ensure_ascii=False))
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fp:

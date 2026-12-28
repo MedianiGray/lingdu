@@ -76,6 +76,20 @@ table.d th{color:var(--dim);font-weight:500;font-size:12px}
 <tr><td><code>.github/workflows/live.yml</code></td><td>cron <code>17 * * * *</code>；push 前先 fetch + rebase，冲突就放弃这一轮。</td></tr>
 </tbody></table>
 
+<h3>六、选择记录：勾几条就记几条</h3>
+<p>采集台每条左边有个勾选框。<b>勾几条 → 点「记下来」→ 数字加一</b>，记录落到库里，不是只存在这台机器上。做法用的是收藏/打卡类应用最普通的一套，没有自创：</p>
+<ul>
+<li><b>前台只拿公开键</b>：浏览器里放的是 <code>anon public</code>（本来就是公开值），写权限由 RLS 收窄到「只能插入 <code>live_picks</code>」，读别人记录一律不放。</li>
+<li><b>唯一键防重复</b>：<code>unique(item_id, device)</code>，同一条在同台设备反复勾只是更新那一行，不会把数字刷上去；提交时带 <code>Prefer: resolution=merge-duplicates</code> 走 upsert。</li>
+<li><b>计数走函数</b>：<code>live_pick_count()</code> 只回一个总数，<code>live_my_picks(p_device)</code> 只回本机勾过的 id，都不吐整表。</li>
+<li><b>设备身份是本机随机串</b>：存在 <code>localStorage</code> 的 <code>ld.live.dev</code>，不含任何个人信息，换设备就是另一份。</li>
+</ul>
+<table><thead><tr><th>要接上库，两步</th><th>做什么</th></tr></thead><tbody>
+<tr><td>1 · 建表</td><td>Supabase 控制台 → SQL Editor → 粘 <code>data/live/schema-picks.sql</code> 全文 → Run。建表、开 RLS、两个函数、一段自检，整段可重复执行。</td></tr>
+<tr><td>2 · 给页面公开键</td><td>Settings → API → 复制 <code>anon public</code>，写进 <code>data/live/pub.json</code>：<code>{"on":true,"url":"https://paldurlnhwdxtmbzlffo.supabase.co","key":"&lt;anon&gt;"}</code>。构建时注入页面 <code>window.LD_LIVE</code>。</td></tr>
+</tbody></table>
+<p class="note">没填 <code>pub.json</code> 也不报错：页面底部会明写「未接库：只记在本机浏览器」，勾的东西存 <code>localStorage</code>（<code>ld.live.pick</code>）并点亮「已记」，换设备看不到。写失败时提示「没写进去：HTTP xxx」，勾选留在本机不清空——<b>不假装写成功</b>。</p>
+<p>验法：勾 3 条点「记下来」，底部应出现「这次记了 3 条 · 库里共 N 条」；清掉 <code>localStorage</code> 或用另一台设备打开，同一批条目应自动点亮且并入 N。两处对得上，这条链才算通。</p>
 <div class="note">这一页和采集台都遵守同一条：<b>没抓到就写没抓到，没配库就写没配库，本地跑的就写本地跑的</b>。三种说法都能被下一轮的证据替换，含糊的说法换不掉。</div>
 </main>
 <footer>灵度工坊 · 采集台配置与验收</footer>
