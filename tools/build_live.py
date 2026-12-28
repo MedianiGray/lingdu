@@ -104,7 +104,7 @@ ul.live li.pkd .lt a{color:var(--dim)}
   font:inherit;font-size:12.5px;color:var(--dim);cursor:pointer}
 .pkbar button.go{border-color:#0E5A46;background:#0E5A46;color:#fff}
 .pkbar button:disabled{opacity:.45;cursor:default}
-.pkbar .pks{margin-left:auto;font-size:11.5px;color:var(--dim);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pkbar .pks{flex:1 1 100%;min-width:0;text-align:right;font-size:11.5px;color:var(--dim);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.has-pk main{padding-bottom:120px}
 """
 
