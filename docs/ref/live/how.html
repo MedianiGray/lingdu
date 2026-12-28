@@ -8,15 +8,25 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">采</text></svg>'>
 <link rel="stylesheet" href="../../q/ld.css">
 <style>
-ol.steps{padding-left:20px;margin:10px 0}
-ol.steps li{margin:8px 0;line-height:1.85;font-size:14px}
-pre{background:#F6F4EF;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;
-  font-size:12px;line-height:1.7}
-code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
-table.d{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
-table.d th,table.d td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-table.d th{color:var(--dim);font-weight:500;font-size:12px}
-.note{border-left:3px solid #0E5A46;padding:2px 0 2px 12px;margin:14px 0;color:var(--dim);font-size:13px;line-height:1.9}
+ol.steps{padding-left:var(--sp-8);margin:var(--sp-5) 0}
+ol.steps li{margin:var(--sp-4) 0;line-height:var(--lh-6);font-size:var(--fs-3)}
+pre{background:#F6F4EF;border:1px solid var(--line);border-radius:8px;padding:var(--sp-5) var(--sp-6);overflow-x:auto;
+  font-size:var(--fs-2);line-height:var(--lh-5)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:var(--fs-2)}
+table.d{width:100%;border-collapse:collapse;margin:var(--sp-6) 0;font-size:var(--fs-3)}
+table.d th,table.d td{border-bottom:1px solid var(--line);padding:var(--sp-4);text-align:left;vertical-align:top}
+table.d th{color:var(--dim);font-weight:var(--fw-1);font-size:var(--fs-2)}
+.note{border-left:3px solid #0E5A46;padding:var(--sp-1) 0 2px 12px;margin:var(--sp-6) 0;color:var(--dim);font-size:var(--fs-3);line-height:var(--lh-6)}
+</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
 </style>
 </head>
 <body>
@@ -76,20 +86,6 @@ table.d th{color:var(--dim);font-weight:500;font-size:12px}
 <tr><td><code>.github/workflows/live.yml</code></td><td>cron <code>17 * * * *</code>；push 前先 fetch + rebase，冲突就放弃这一轮。</td></tr>
 </tbody></table>
 
-<h3>六、选择记录：勾几条就记几条</h3>
-<p>采集台每条左边有个勾选框。<b>勾几条 → 点「记下来」→ 数字加一</b>，记录落到库里，不是只存在这台机器上。做法用的是收藏/打卡类应用最普通的一套，没有自创：</p>
-<ul>
-<li><b>前台只拿公开键</b>：浏览器里放的是 <code>anon public</code>（本来就是公开值），写权限由 RLS 收窄到「只能插入 <code>live_picks</code>」，读别人记录一律不放。</li>
-<li><b>唯一键防重复</b>：<code>unique(item_id, device)</code>，同一条在同台设备反复勾只是更新那一行，不会把数字刷上去；提交时带 <code>Prefer: resolution=merge-duplicates</code> 走 upsert。</li>
-<li><b>计数走函数</b>：<code>live_pick_count()</code> 只回一个总数，<code>live_my_picks(p_device)</code> 只回本机勾过的 id，都不吐整表。</li>
-<li><b>设备身份是本机随机串</b>：存在 <code>localStorage</code> 的 <code>ld.live.dev</code>，不含任何个人信息，换设备就是另一份。</li>
-</ul>
-<table><thead><tr><th>要接上库，两步</th><th>做什么</th></tr></thead><tbody>
-<tr><td>1 · 建表</td><td>Supabase 控制台 → SQL Editor → 粘 <code>data/live/schema-picks.sql</code> 全文 → Run。建表、开 RLS、两个函数、一段自检，整段可重复执行。</td></tr>
-<tr><td>2 · 给页面公开键</td><td>Settings → API → 复制 <code>anon public</code>，写进 <code>data/live/pub.json</code>：<code>{"on":true,"url":"https://paldurlnhwdxtmbzlffo.supabase.co","key":"&lt;anon&gt;"}</code>。构建时注入页面 <code>window.LD_LIVE</code>。</td></tr>
-</tbody></table>
-<p class="note">没填 <code>pub.json</code> 也不报错：页面底部会明写「未接库：只记在本机浏览器」，勾的东西存 <code>localStorage</code>（<code>ld.live.pick</code>）并点亮「已记」，换设备看不到。写失败时提示「没写进去：HTTP xxx」，勾选留在本机不清空——<b>不假装写成功</b>。</p>
-<p>验法：勾 3 条点「记下来」，底部应出现「这次记了 3 条 · 库里共 N 条」；清掉 <code>localStorage</code> 或用另一台设备打开，同一批条目应自动点亮且并入 N。两处对得上，这条链才算通。</p>
 <div class="note">这一页和采集台都遵守同一条：<b>没抓到就写没抓到，没配库就写没配库，本地跑的就写本地跑的</b>。三种说法都能被下一轮的证据替换，含糊的说法换不掉。</div>
 </main>
 <footer>灵度工坊 · 采集台配置与验收</footer>
