@@ -104,7 +104,7 @@ ul.live li.pkd .lt a{color:var(--dim)}
   font:inherit;font-size:12.5px;color:var(--dim);cursor:pointer}
 .pkbar button.go{border-color:#0E5A46;background:#0E5A46;color:#fff}
 .pkbar button:disabled{opacity:.45;cursor:default}
-.pkbar .pks{margin-left:auto;font-size:11.5px;color:var(--dim);font-family:ui-monospace,Consolas,monospace}
+.pkbar .pks{margin-left:auto;font-size:11.5px;color:var(--dim);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 body.has-pk main{padding-bottom:120px}
 """
 
@@ -666,7 +666,7 @@ def main():
   });
 
   if (!ON){
-    st.textContent = '未接库：只记在本机浏览器，未上传';
+    st.textContent = '未接库 · 只记本机';
   }
   restore(); sync(); applySaved(); paint(); mine(); total();
 })();
