@@ -67,7 +67,7 @@ def build(ent_rows, case_txt, knowledge_stats):
         st = knowledge_stats.get(key) or {}
         cnt = st.get("line") or ""
         rev.append(
-            '<li><a href="../p/%s/">'
+            '<li><a href="../m/vol-%s/">'
             '<span class="t">%s</span>'
             '<span class="meta">%s</span>'
             '<span class="go">→</span></a></li>' % (key, name, cnt or desc))

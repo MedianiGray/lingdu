@@ -18,24 +18,4 @@
     if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
     if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
   });
-  /* 条目勾选：与主站阅读器同一个 store（tikuHub.vol.v1，key 为 卷:条目id，值 {b:背过次数,next:下次复习}）*/
-  var VK='tikuHub.vol.v1';
-  function vstore(){try{return JSON.parse(localStorage.getItem(VK)||'{}')||{}}catch(e){return {}}}
-  function vsave(o){try{localStorage.setItem(VK,JSON.stringify(o))}catch(e){}}
-  function knPaint(){
-    var ol=document.querySelector('ol.kn'); if(!ol) return;
-    var vol=ol.getAttribute('data-vol'), o=vstore(), d=0, n=ol.children.length;
-    for(var i=0;i<n;i++){var li=ol.children[i];if(o[vol+':'+li.getAttribute('data-id')]){li.className='on';d++;}}
-    var b=document.querySelector('.knbar b'); if(b) b.textContent=d;
-  }
-  document.addEventListener('click',function(e){
-    var li=e.target.closest?e.target.closest('ol.kn li'):null; if(!li) return;
-    var ol=li.parentNode, vol=ol.getAttribute('data-vol'), id=li.getAttribute('data-id');
-    if(!vol||!id) return;
-    var o=vstore(), k=vol+':'+id;
-    if(li.className==='on'){delete o[k];li.className='';}
-    else{var r=o[k]||{};r.b=Math.min(9,(r.b||0)+1);r.next=Date.now()+86400000*Math.min(3,r.b);o[k]=r;li.className='on';}
-    vsave(o); knPaint();
-  });
-  knPaint();
 })();

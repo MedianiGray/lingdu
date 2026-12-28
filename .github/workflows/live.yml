@@ -1,21 +1,18 @@
 name: live-collect
 
-# 定时抓公开源 → 规范化 → 入库 → 回灌本人签的去向 → 重建采集台页面 → 有变化才提交（提交即触发 Pages 部署）
-# 只读公开 RSS / API；数据库那两步只在配了密钥时才执行，没配就如实跳过、不报成功
+# 定时抓公开源 → 规范化 → 重建采集台页面 → 有变化才提交（提交即触发 Pages 部署）
+# 只读公开 RSS / API；数据库那一步只在配了密钥时才执行，没配就如实跳过、不报成功
 on:
   schedule:
-    # 每小时两次（UTC :17 与 :47，北京时间 +8）。GitHub 免费排程会延迟、也会整轮跳过，
-    # 实测只排一次时一天常常只真跑三四个小时；补一次命中率明显好一些，仍然不保证准点
+    # 每小时一次（UTC :17，北京时间 +8）。GitHub cron 在高峰会延迟几分钟到十几分钟，属正常
     - cron: "17 * * * *"
-    - cron: "47 * * * *"
   workflow_dispatch:        # 手动跑一次，用来验证改动
   push:
-    paths:                  # 改了源清单/采集器/入库/回灌脚本，顺手跑一次，别等到下个整点
+    paths:                  # 改了源清单/采集器/入库脚本，顺手跑一次，别等到下个整点
       - "data/live/sources.json"
       - "data/live/schema.sql"
       - "tools/live_collect.py"
       - "tools/live_to_db.py"
-      - "tools/live_review_sync.py"
       - "tools/build_live.py"
       - ".github/workflows/live.yml"
 
@@ -48,16 +45,6 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 tools/live_to_db.py --status data/live/db.json
 
-      # 回灌：把本人签过的去向（state <> pending）合进 feed.json，
-      # 页面上的「去向：待定」才会变成「留 · 12-27」/「弃 · 12-27」。
-      # 只读库、只写 k 与来源标记 kv；库里回到 pending 时把脚本写过的 k 收回去。
-      - name: 回灌本人签的去向
-        continue-on-error: true
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: python3 tools/live_review_sync.py
-
       # 运行证据：谁触发的、run id、采集条数、入库结果。页面顶部直接读它
       - name: 记运行证据
         if: always()
@@ -80,11 +67,9 @@ jobs:
           fi
           n=$(python3 -c "import json;d=json.load(open('data/live/feed.json',encoding='utf-8'));print(d['count'])")
           f=$(python3 -c "import json;d=json.load(open('data/live/feed.json',encoding='utf-8'));print(d['fresh'])")
-          a=$(python3 -c "import json;d=json.load(open('data/live/feed.json',encoding='utf-8'));print(d.get('added', d['fresh']))")
           db=$(python3 -c "import json;print(json.load(open('data/live/run.json',encoding='utf-8'))['db']['state'])")
-          k=$(python3 -c "import json;d=json.load(open('data/live/feed.json',encoding='utf-8'));print(sum(1 for i in d['items'] if i.get('k')))")
           git add $TRACKED
-          git commit -q -m "采集：本轮新增 ${a} 条（抓到 ${f} 条），库内 ${n} 条，入库 ${db}，已签去向 ${k} 条（自动）"
+          git commit -q -m "采集：本轮新增 ${f} 条，库内 ${n} 条，入库 ${db}（自动）"
           # 并发纪律：先 fetch + rebase 再推，绝不硬推；rebase 带回对方改动就重建这一页再补进同一个提交
           git fetch origin main
           if ! git rebase --autostash origin/main; then

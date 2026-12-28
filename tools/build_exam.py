@@ -272,7 +272,7 @@ box-shadow:0 1px 2px rgba(20,30,25,.04)}
   __LIST__
   <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px">
     <a class="btn line" href="../b/">回题库目录</a>
-    <a class="btn line" href="../p/wl3-exam/">三级 · 考试模块与上机清单</a>
+    <a class="btn line" href="../m/vol-wl3-exam/">三级 · 考试模块与上机清单</a>
   </div>
 </main>
 </body>

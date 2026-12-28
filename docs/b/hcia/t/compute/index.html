@@ -7,37 +7,47 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
 header{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);
  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.bar .bk{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--card);white-space:nowrap}
-h1{font-size:20px;margin:18px 0 4px;line-height:1.4}
-.crumb{font-size:12.5px;color:var(--sub);padding:12px 0 0}
+.bar{max-width:760px;margin:0 auto;padding:var(--sp-5) var(--sp-7);display:flex;align-items:center;gap:var(--sp-5)}
+.bar .bk{flex:1;min-width:0;font-weight:var(--fw-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{padding:var(--sp-2) var(--sp-5);border:1px solid var(--line);border-radius:999px;font-size:var(--fs-3);background:var(--card);white-space:nowrap}
+h1{font-size:var(--fs-6);margin:var(--sp-7) 0 4px;line-height:var(--lh-3)}
+.crumb{font-size:var(--fs-2);color:var(--sub);padding:var(--sp-6) 0 0}
 .crumb a{border-bottom:1px dotted #BBB}
-.meta{font-size:13px;color:var(--sub);margin:0 0 14px}
+.meta{font-size:var(--fs-3);color:var(--sub);margin:0 0 14px}
 .meta b{color:var(--g)}
-ul.mods{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:9px}
-.ghead{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;font-size:14px}
-.ghead b{font-weight:700;color:var(--g)}
-.ghead span{font-size:12.5px;color:var(--sub)}
-ul.mods a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
- border-radius:13px;padding:12px 14px}
-ul.mods .t{flex:1;min-width:0;font-weight:600}
-ul.mods .n{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+ul.mods{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:grid;gap:var(--sp-4)}
+.ghead{display:flex;align-items:baseline;gap:var(--sp-4);margin:var(--sp-7) 0 2px;font-size:var(--fs-3)}
+.ghead b{font-weight:var(--fw-3);color:var(--g)}
+.ghead span{font-size:var(--fs-2);color:var(--sub)}
+ul.mods a{display:flex;align-items:center;gap:var(--sp-5);background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:var(--sp-6) var(--sp-6)}
+ul.mods .t{flex:1;min-width:0;font-weight:var(--fw-2)}
+ul.mods .n{color:var(--sub);font-size:var(--fs-3);font-variant-numeric:tabular-nums}
 ul.mods .go{color:var(--g)}
-ol.qs{list-style:none;margin:6px 0 0;padding:0}
-ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}
-details>summary{cursor:pointer;padding:12px 14px;font-size:14.5px;line-height:1.6;list-style:none}
+ol.qs{list-style:none;margin:var(--sp-3) 0 0;padding:0}
+ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:var(--sp-4) 0;overflow:hidden}
+details>summary{cursor:pointer;padding:var(--sp-6) var(--sp-6);font-size:var(--fs-4);line-height:var(--lh-4);list-style:none}
 details>summary::-webkit-details-marker{display:none}
-details>summary .no{color:var(--sub);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+details>summary .no{color:var(--sub);font-size:var(--fs-2);margin-right:var(--sp-3);font-variant-numeric:tabular-nums}
 details[open]>summary{border-bottom:1px solid var(--line)}
-.body{padding:10px 14px 14px;font-size:14px;line-height:1.7}
-.body ol{margin:6px 0;padding-left:22px}
-.body .ans{margin-top:9px;color:var(--g);font-weight:600}
-.body .tag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);
- border-radius:6px;padding:1px 6px;margin-right:6px}
-.pager{display:flex;gap:9px;margin-top:18px}
-.pager a{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px}
+.body{padding:var(--sp-5) var(--sp-6) var(--sp-6);font-size:var(--fs-3);line-height:var(--lh-5)}
+.body ol{margin:var(--sp-3) 0;padding-left:22px}
+.body .ans{margin-top:var(--sp-4);color:var(--g);font-weight:var(--fw-2)}
+.body .tag{display:inline-block;font-size:var(--fs-2);color:var(--sub);border:1px solid var(--line);
+ border-radius:6px;padding:var(--sp-1) var(--sp-3);margin-right:var(--sp-3)}
+.pager{display:flex;gap:var(--sp-4);margin-top:var(--sp-7)}
+.pager a{flex:1;text-align:center;padding:var(--sp-5);border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:var(--fs-3)}
 .pager a.off{opacity:.4;pointer-events:none}
-footer{margin-top:26px;font-size:12px;color:var(--sub);line-height:1.7}
-</style><style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+footer{margin-top:26px;font-size:var(--fs-2);color:var(--sub);line-height:var(--lh-5)}
+</style><style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head><body><header><div class="bar"><a href="../">← 模块目录</a><span class="bk">HCIA-AI 2026AI 方向</span><a href="../../">本库刷题</a></div></header><div class="wrap"><div class="crumb"><a href="../../../../">灵度工坊</a> / <a href="../../../../b/">题库</a> / <a href="../../../../b/hcia/">HCIA-AI 2026AI 方向</a> / <a href="../../../../b/hcia/t/">模块</a> / 智算与算力形态</div><h1>智算与算力形态</h1><p class="meta">HCIA-AI 2026AI 方向 · 共 <b>21</b> 题（点题干展开答案）</p><ol class="qs"><li><details><summary><span class="no">21</span>CPU 可以通过提高频率的方式提升AI计算性能。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/21/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">23</span>CPU主要提供通用计算，适合复杂逻辑运算，70%以上的晶体管用于构建算数逻辑单元、缓存Cache和控制单元。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/23/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">75</span>在昇腾 AI处理器中，AI Core的存储控制单元可以完成以下哪些操作？（多选）</summary><div class="body"><ol><li>A．转置</li><li>B．补零</li><li>C．解压缩</li><li>D．Img2Col</li></ol><div class="ans">答案：ABCD</div><a href="../../../../q/hcia/75/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">76</span>昇腾 AI处理器包含AICore模块，这个模块包含以下哪些选项？（多选）</summary><div class="body"><ol><li>A．矩阵计算单元</li><li>B．存储控制单元</li><li>C．指令发射模块</li><li>D．寄存器</li></ol><div class="ans">答案：ABCD</div><a href="../../../../q/hcia/76/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">80</span>昇腾AI处理器只提供了DDR接口，可以外接DDR4内存。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：B</div><a href="../../../../q/hcia/80/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">98</span>同一个模型，训练比推理要求的硬件性能更高。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/98/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">124</span>以下哪个选项是智算的特点？</summary><div class="body"><ol><li>A．高精度</li><li>B．低功耗</li><li>C．大集群</li><li>D．串行计算</li></ol><div class="ans">答案：C</div><a href="../../../../q/hcia/124/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">125</span>关于智算中心和云数据中心，以下哪个选项说法是错误的？</summary><div class="body"><ol><li>A．智算中心芯片以CPU为主</li><li>B．智算中心面向AI典型应用场景，如智能制造、智慧农业等</li><li>C．云数据中心提供混合精度的通用算力</li><li>D．云数据中心架构统一标准，互联互通互操作方便</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/125/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">126</span>以下哪个选项不是智算设备大内存(显存)的作用</summary><div class="body"><ol><li>A．减少模型训练时间</li><li>B．降低模型对算力卡数量的要求</li><li>C．提高模型的准确率</li><li>D．增加模型吞吐量</li></ol><div class="ans">答案：C</div><a href="../../../../q/hcia/126/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">139</span>昇腾AI处理器主要的硬件架构包括以下哪些选项？（多选）</summary><div class="body"><ol><li>A．芯片系统控制CPU</li><li>B．数字视觉预处理模块</li><li>C．AI计算引擎</li><li>D．多层级的片上系统缓存或缓冲区</li></ol><div class="ans">答案：ABCD</div><a href="../../../../q/hcia/139/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">169</span>Atlas系列产品覆盖训练、推理场景，服务器、边缘计算、加速模块等产品形态。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/169/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">178</span>以下哪些场景更需要AI计算而不是通用计算？（多选）</summary><div class="body"><ol><li>A．自然语言处理</li><li>B．图像识别</li><li>C．流体仿真</li><li>D．数据库</li></ol><div class="ans">答案：AB</div><a href="../../../../q/hcia/178/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">203</span>昇腾AI软件栈中，负责异构计算资源调度的是？</summary><div class="body"><ol><li>A．CANN</li><li>B．MindSpore</li><li>C．MindStudio</li><li>D．ModelZoo</li></ol><div class="ans">答案：A</div><a href="../../../../q/hcia/203/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">218</span>昇腾AI处理器可以完成视频编解码、标量计算、矩阵计算等任务，其中负责视频编解码的是以下哪个模块？</summary><div class="body"><ol><li>A．AICPU</li><li>B．DVPP</li><li>C．control CPU</li><li>D．AI Core</li></ol><div class="ans">答案：B</div><a href="../../../../q/hcia/218/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">228</span>以下哪个选项是昇腾AI处理器中 AI Core的标量计算单元可以完成的操作？</summary><div class="body"><ol><li>A．完成向量和标量之间的计算</li><li>B．控制AI Core的运行</li><li>C．完成双向量之间的计算</li><li>D．完成标量之间的计算</li></ol><div class="ans">答案：D</div><a href="../../../../q/hcia/228/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">230</span>昇腾AI处理器的逻辑架构不包括以下哪个选项？</summary><div class="body"><ol><li>A．DVPP</li><li>B．GPU</li><li>C．AI计算引擎</li><li>D．芯片系统控制CPU</li></ol><div class="ans">答案：B</div><a href="../../../../q/hcia/230/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">248</span>昇腾AI处理器中的AICore包含存储控制单元，这个单元可以完成以下哪些操作？（多选）</summary><div class="body"><ol><li>A．补零</li><li>B．图片解码</li><li>C．分支判断</li><li>D．解压缩</li></ol><div class="ans">答案：AD</div><a href="../../../../q/hcia/248/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">281</span>CPU不适合做AI计算的原因是因为单个算术逻辑单元的算力较弱，而 NPU和GPU的较强。</summary><div class="body"><ol><li>A．正确</li><li>B．错误</li></ol><div class="ans">答案：B</div><a href="../../../../q/hcia/281/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">316</span>昇腾AI处理器支持接入以下哪些种类的内存？（多选）</summary><div class="body"><ol><li>A．SSD</li><li>B．DDR</li><li>C．HBM</li><li>D．SATA</li></ol><div class="ans">答案：BC</div><a href="../../../../q/hcia/315/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">328</span>某工程师在Atlas系列硬件上训练模型时，想要提升模型的训练速度，可以选择CANN的以下哪些组件？（多选）</summary><div class="body"><ol><li>A．GE</li><li>B．AOL</li><li>C．MindSDK</li><li>D．AscendCL</li></ol><div class="ans">答案：AB</div><a href="../../../../q/hcia/327/"><span class="tag">单题一址</span></a></div></details></li><li><details><summary><span class="no">333</span>以下哪些选项是华为昇腾硬件产品？（多选）</summary><div class="body"><ol><li>A．Atlas 900PoD</li><li>B．Atlas 8001 A2</li><li>C．Atlas 300I Pro</li><li>D．H100</li></ol><div class="ans">答案：ABC</div><a href="../../../../q/hcia/332/"><span class="tag">单题一址</span></a></div></details></li></ol><div class="pager"><a class="" href="../ml/">← 机器学习基础</a><a class="" href="../vision/">视觉与图像 →</a></div><footer>题号与本库刷题页一致；要计时整卷，去 <a href="../../../../exam/"><u>整卷模拟考</u></a>。</footer></div></body></html>

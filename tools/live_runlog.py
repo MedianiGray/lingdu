@@ -48,30 +48,11 @@ def main():
         "run_url": ("%s/%s/actions/runs/%s" % (server, repo, run_id)) if (repo and run_id) else "",
         "sha": sha[:12],
         "collected": {"count": feed.get("count", 0), "fresh": feed.get("fresh", 0),
-                      "added": feed.get("added", 0),
                       "sources_ok": sum(1 for s in srcs if s.get("st") == "ok"),
                       "sources_bad": sum(1 for s in srcs if s.get("st") not in ("ok",))},
         "db": {"state": db.get("state", "not-run"), "want": db.get("want", 0),
                "written": db.get("written", 0), "detail": db.get("detail", "")},
     }
-    # 只留最后一轮看不出「定时任务准不准」：把最近若干轮一起留下，
-    # 页面才能自己算间隔（实测这是最容易被误判成「没在跑」的地方）。
-    prev = {}
-    if os.path.exists(OUT):
-        try:
-            prev = json.load(open(OUT, encoding="utf-8")) or {}
-        except Exception:
-            prev = {}
-    hist = list(prev.get("history") or [])
-    if not hist and prev.get("at"):
-        hist = [dict((k, v) for k, v in prev.items() if k != "history")]
-    cur = dict(rec)
-    if run_id and hist and hist[-1].get("run_id") == run_id:
-        hist[-1] = cur          # 同一个 run 重跑，替换末条而不是再记一次
-    else:
-        hist.append(cur)
-    rec["history"] = [dict(h) for h in hist[-24:]]
-
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(rec, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(rec, ensure_ascii=False))

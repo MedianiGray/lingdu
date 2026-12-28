@@ -7,37 +7,47 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
 header{position:sticky;top:0;z-index:5;background:rgba(247,247,244,.94);
  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.bar .bk{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--card);white-space:nowrap}
-h1{font-size:20px;margin:18px 0 4px;line-height:1.4}
-.crumb{font-size:12.5px;color:var(--sub);padding:12px 0 0}
+.bar{max-width:760px;margin:0 auto;padding:var(--sp-5) var(--sp-7);display:flex;align-items:center;gap:var(--sp-5)}
+.bar .bk{flex:1;min-width:0;font-weight:var(--fw-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar a{padding:var(--sp-2) var(--sp-5);border:1px solid var(--line);border-radius:999px;font-size:var(--fs-3);background:var(--card);white-space:nowrap}
+h1{font-size:var(--fs-6);margin:var(--sp-7) 0 4px;line-height:var(--lh-3)}
+.crumb{font-size:var(--fs-2);color:var(--sub);padding:var(--sp-6) 0 0}
 .crumb a{border-bottom:1px dotted #BBB}
-.meta{font-size:13px;color:var(--sub);margin:0 0 14px}
+.meta{font-size:var(--fs-3);color:var(--sub);margin:0 0 14px}
 .meta b{color:var(--g)}
-ul.mods{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:9px}
-.ghead{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;font-size:14px}
-.ghead b{font-weight:700;color:var(--g)}
-.ghead span{font-size:12.5px;color:var(--sub)}
-ul.mods a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
- border-radius:13px;padding:12px 14px}
-ul.mods .t{flex:1;min-width:0;font-weight:600}
-ul.mods .n{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+ul.mods{list-style:none;margin:var(--sp-4) 0 0;padding:0;display:grid;gap:var(--sp-4)}
+.ghead{display:flex;align-items:baseline;gap:var(--sp-4);margin:var(--sp-7) 0 2px;font-size:var(--fs-3)}
+.ghead b{font-weight:var(--fw-3);color:var(--g)}
+.ghead span{font-size:var(--fs-2);color:var(--sub)}
+ul.mods a{display:flex;align-items:center;gap:var(--sp-5);background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:var(--sp-6) var(--sp-6)}
+ul.mods .t{flex:1;min-width:0;font-weight:var(--fw-2)}
+ul.mods .n{color:var(--sub);font-size:var(--fs-3);font-variant-numeric:tabular-nums}
 ul.mods .go{color:var(--g)}
-ol.qs{list-style:none;margin:6px 0 0;padding:0}
-ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden}
-details>summary{cursor:pointer;padding:12px 14px;font-size:14.5px;line-height:1.6;list-style:none}
+ol.qs{list-style:none;margin:var(--sp-3) 0 0;padding:0}
+ol.qs>li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:var(--sp-4) 0;overflow:hidden}
+details>summary{cursor:pointer;padding:var(--sp-6) var(--sp-6);font-size:var(--fs-4);line-height:var(--lh-4);list-style:none}
 details>summary::-webkit-details-marker{display:none}
-details>summary .no{color:var(--sub);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+details>summary .no{color:var(--sub);font-size:var(--fs-2);margin-right:var(--sp-3);font-variant-numeric:tabular-nums}
 details[open]>summary{border-bottom:1px solid var(--line)}
-.body{padding:10px 14px 14px;font-size:14px;line-height:1.7}
-.body ol{margin:6px 0;padding-left:22px}
-.body .ans{margin-top:9px;color:var(--g);font-weight:600}
-.body .tag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);
- border-radius:6px;padding:1px 6px;margin-right:6px}
-.pager{display:flex;gap:9px;margin-top:18px}
-.pager a{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:14px}
+.body{padding:var(--sp-5) var(--sp-6) var(--sp-6);font-size:var(--fs-3);line-height:var(--lh-5)}
+.body ol{margin:var(--sp-3) 0;padding-left:22px}
+.body .ans{margin-top:var(--sp-4);color:var(--g);font-weight:var(--fw-2)}
+.body .tag{display:inline-block;font-size:var(--fs-2);color:var(--sub);border:1px solid var(--line);
+ border-radius:6px;padding:var(--sp-1) var(--sp-3);margin-right:var(--sp-3)}
+.pager{display:flex;gap:var(--sp-4);margin-top:var(--sp-7)}
+.pager a{flex:1;text-align:center;padding:var(--sp-5);border:1px solid var(--line);border-radius:11px;background:var(--card);font-size:var(--fs-3)}
 .pager a.off{opacity:.4;pointer-events:none}
-footer{margin-top:26px;font-size:12px;color:var(--sub);line-height:1.7}
-</style><style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+footer{margin-top:26px;font-size:var(--fs-2);color:var(--sub);line-height:var(--lh-5)}
+</style><style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head><body><header><div class="bar"><a href="../../">← 题库</a><span class="bk">三级网络技术·非选择题库（综合/应用填空）</span><a href="../">本库刷题</a></div></header><div class="wrap"><div class="crumb"><a href="../../../">灵度工坊</a> / <a href="../../../b/">题库</a> / <a href="../../../b/ncre3netzt/">三级网络技术·非选择题库（综合/应用填空）</a> / <a href="../../../b/ncre3netzt/t/">模块</a></div><h1>三级网络技术·非选择题库（综合/应用填空） · 模块目录</h1><p class="meta">按知识点切成 <b>49</b> 块，共 <b>215</b> 题；一块一页，哪块练过、哪块还空着，看一眼就知道。</p><ul class="mods"><li><a href="./u80a05c/"><span class="t">地址类别</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u6cfe2b/"><span class="t">网络地址</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u20d9fc/"><span class="t">直接广播地址</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./ue4af06/"><span class="t">主机号</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u4e2e98/"><span class="t">子网内第一个可用 IP</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u031f93/"><span class="t">POS 接口 crc 参数</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./uc88a65/"><span class="t">OSPF network 命令（反掩码）</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./uf2a5eb/"><span class="t">area 0 range（正掩码）</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u0cc212/"><span class="t">DHCP 排除地址命令</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u9f505b/"><span class="t">DHCP 租期（天 时 分）</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./udbf8e0/"><span class="t">第 2 条报文类型</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u3875db/"><span class="t">目的 MAC 地址</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u56c424/"><span class="t">IP 层目的地址</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./ubaef04/"><span class="t">承载该报文的传输层协议</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u34e36e/"><span class="t">报文里的服务器 IP</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./udac2b2/"><span class="t">该主机网络号最长位数</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./ue06208/"><span class="t">①处协议</span><span class="n">2 题 · 填空 2</span><span class="go">→</span></a></li><li><a href="./u137b43/"><span class="t">②处域名</span><span class="n">2 题 · 填空 2</span><span class="go">→</span></a></li><li><a href="./ud238e8/"><span class="t">DNS 服务器 IP</span><span class="n">5 题 · 填空 5</span><span class="go">→</span></a></li><li><a href="./uc85959/"><span class="t">主机执行的命令</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./route-aggregate/"><span class="t">路由聚合</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./uca2c4c/"><span class="t">流量监听</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./subnet/"><span class="t">子网划分</span><span class="n">3 题 · 填空 3</span><span class="go">→</span></a></li><li><a href="./u81c689/"><span class="t">考试宝原库</span><span class="n">6 题 · 填空 6</span><span class="go">→</span></a></li><li><a href="./u5788e3/"><span class="t">综合题模板</span><span class="n">12 题 · 填空 12</span><span class="go">→</span></a></li><li><a href="./uddec10/"><span class="t">网络号长度最多</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./ufe0f32/"><span class="t">执行的命令</span><span class="n">3 题 · 填空 3</span><span class="go">→</span></a></li><li><a href="./ubdcb22/"><span class="t">该 URL</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u48573f/"><span class="t">②处（ACK 值）</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u085b88/"><span class="t">③处（协议号）</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u1fcaef/"><span class="t">主机 IP</span><span class="n">2 题 · 填空 2</span><span class="go">→</span></a></li><li><a href="./u04920f/"><span class="t">②处协议</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u41c462/"><span class="t">③处源地址</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u2071af/"><span class="t">④处域名</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u7d7875/"><span class="t">主机 MAC</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u61a70d/"><span class="t">www.12306.cn 的 IP</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./uceb75f-u9902e8/"><span class="t">综合题3·DHCP报文四步走</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./uceb75f-u980665/"><span class="t">综合题3·DHCP报文续约</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./uceb75f-u178975/"><span class="t">综合题3·DHCP报文五步走</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u722a4b-u67c51d/"><span class="t">综合题2·交换机VLAN配置</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u722a4b-uac8095/"><span class="t">综合题2·DHCP地址池配置</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li><li><a href="./u31ab82/"><span class="t">路由聚合+子网划分</span><span class="n">2 题 · 填空 2</span><span class="go">→</span></a></li><li><a href="./u92d070/"><span class="t">IP 地址计算与子网划分</span><span class="n">34 题 · 填空 34</span><span class="go">→</span></a></li><li><a href="./u1b0705/"><span class="t">抓包分析</span><span class="n">73 题 · 填空 73</span><span class="go">→</span></a></li><li><a href="./u3a58bd/"><span class="t">DHCP 地址池配置</span><span class="n">4 题 · 填空 4</span><span class="go">→</span></a></li><li><a href="./u0e3406/"><span class="t">路由聚合与路由表</span><span class="n">19 题 · 填空 19</span><span class="go">→</span></a></li><li><a href="./ud8506b/"><span class="t">ACL 与防火墙</span><span class="n">10 题 · 填空 10</span><span class="go">→</span></a></li><li><a href="./u4664a1/"><span class="t">抓包小题</span><span class="n">4 题 · 填空 4</span><span class="go">→</span></a></li><li><a href="./u86aa8c/"><span class="t">综合题综合</span><span class="n">1 题 · 填空 1</span><span class="go">→</span></a></li></ul><footer>题目来自本库的 topic 字段；要按题型刷、要计时、要听题，回 <a href="../"><u>本库刷题页</u></a>。答案默认收起，先自己想再看。</footer></div></body></html>

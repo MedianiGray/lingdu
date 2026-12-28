@@ -334,16 +334,10 @@ def main():
     keep.sort(key=lambda x: x.get("ts", 0), reverse=True)
     keep = keep[:KEEP_MAX]
 
-    # fresh = 本轮抓到几条（源里当前就这些）；added = 其中库里原先没有的。
-    # 两个数常被混着读：页面写「新增」却给抓取数，会让人以为每小时进一百多条。
-    old_ids = set(i.get("id") for i in (old.get("items") or []))
-    added = sum(1 for i in got if i.get("id") not in old_ids)
-
     feed = {
         "built": iso(now()),
         "count": len(keep),
         "fresh": len(got),
-        "added": added,
         "sources": status,
         "items": keep,
     }

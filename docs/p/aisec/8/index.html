@@ -12,68 +12,67 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 -apple-system,"
 a{color:var(--accent);text-decoration:none}
 .top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
      border-bottom:1px solid var(--line)}
-.top-in{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:8px}
-.back{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
-.vt{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.vt small{display:block;font-weight:400;font-size:11px;color:var(--dim)}
-.tools{display:flex;gap:5px;flex-shrink:0}
-.tools button{font:inherit;font-size:12px;line-height:1;padding:6px 8px;border:1px solid var(--line);border-radius:8px;
+.top-in{max-width:760px;margin:0 auto;padding:var(--sp-4) var(--sp-6);display:flex;align-items:center;gap:var(--sp-4)}
+.back{font-size:var(--fs-3);color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:var(--sp-1) var(--sp-5);background:var(--card)}
+.vt{font-size:var(--fs-3);font-weight:var(--fw-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.vt small{display:block;font-weight:var(--fw-1);font-size:var(--fs-1);color:var(--dim)}
+.tools{display:flex;gap:var(--sp-2);flex-shrink:0}
+.tools button{font:inherit;font-size:var(--fs-2);line-height:1;padding:var(--sp-3) var(--sp-4);border:1px solid var(--line);border-radius:8px;
               background:var(--card);color:var(--fg);cursor:pointer}
 .tools button:active{transform:scale(.96)}
 main{max-width:760px;margin:0 auto;padding:26px 18px 90px}
-h1{font-size:1.55em;line-height:1.45;margin:.2em 0 .1em}
-.no{font-size:12px;color:var(--dim);letter-spacing:.06em}
-h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--mark)}
+h1{font-size:1.55em;line-height:var(--lh-3);margin:.2em 0 .1em}
+.no{font-size:var(--fs-2);color:var(--dim);letter-spacing:.06em}
+h3{font-size:1.02em;margin:1.8em 0 .5em;padding-left:var(--sp-4);border-left:3px solid var(--mark)}
 p{margin:.75em 0}
 code{background:rgba(127,127,127,.12);padding:.1em .35em;border-radius:4px;font-size:.92em;
      font-family:ui-monospace,Consolas,monospace}
 table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em;display:block;overflow:auto}
-th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:var(--sp-3) var(--sp-4);text-align:left;vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:var(--fw-2);white-space:nowrap}
 ol.qs{padding-left:1.2em;margin:.6em 0}
 ol.qs li{margin:.9em 0}
 .opt{display:block;color:var(--dim);font-size:.94em}
 .ans{margin-top:.35em}
-.ans summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none}
+.ans summary{cursor:pointer;font-size:var(--fs-2);color:var(--dim);list-style:none}
 .ans summary::-webkit-details-marker{display:none}
 .ans summary::after{content:" 展开"}
 .ans[open] summary::after{content:" 收起"}
 .ans p{font-size:.94em;color:var(--fg);margin:.5em 0 0}
 .ans b{color:var(--mark)}
-/* 条目型（应知应会）：一条一行，点一下记"已背"，进度与主站阅读器共用 tikuHub.vol.v1 */
-ol.kn{list-style:none;padding:0;margin:1.1em 0}
-ol.kn li{display:flex;gap:11px;padding:13px 2px 13px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
-ol.kn li .n{color:var(--dim);font-size:12px;min-width:18px;padding-top:4px;font-variant-numeric:tabular-nums}
-ol.kn li .tx{flex:1}
-ol.kn li.on .tx{color:var(--dim)}
-ol.kn li.on .n::after{content:"✓";display:block;color:var(--accent);font-size:12px;margin-top:2px}
-ol.kn li:active{background:rgba(127,127,127,.05)}
-.knbar{font-size:12px;color:var(--dim);margin:.2em 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.knbar b{color:var(--accent);font-variant-numeric:tabular-nums}
-.knbar i{font-style:normal;opacity:.8}
-.nav{display:flex;align-items:center;gap:10px;justify-content:center;margin:46px 0 0}
-.nav a,.nav span{font-size:13px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
-.nav .mid{border:0;background:transparent;color:var(--dim);font-size:12px}
+.nav{display:flex;align-items:center;gap:var(--sp-5);justify-content:center;margin:46px 0 0}
+.nav a,.nav span{font-size:var(--fs-3);padding:var(--sp-4) var(--sp-7);border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.nav .mid{border:0;background:transparent;color:var(--dim);font-size:var(--fs-2)}
 .nav .off{opacity:.35;pointer-events:none;cursor:default}
-.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:13px 18px;border:1px solid var(--line);
-          border-radius:12px;background:var(--card);font-size:14px}
+.next-big{display:block;text-align:center;margin:22px auto 0;max-width:330px;padding:var(--sp-6) var(--sp-7);border:1px solid var(--line);
+          border-radius:12px;background:var(--card);font-size:var(--fs-3)}
 .toc{max-width:760px;margin:0 auto;padding:0 18px}
 .toc h2{font-size:1.25em;margin:1.6em 0 .2em}
-.toc .sub{color:var(--dim);font-size:13px;margin:0 0 .8em}
-.toc h3{font-size:13px;color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
+.toc .sub{color:var(--dim);font-size:var(--fs-3);margin:0 0 .8em}
+.toc h3{font-size:var(--fs-3);color:var(--dim);border:0;padding:0;margin:1.6em 0 .4em;letter-spacing:.04em}
 .toc ul{list-style:none;padding:0;margin:0}
 .toc li{border-bottom:1px solid var(--line)}
-.toc li a{display:flex;gap:10px;padding:11px 2px;color:var(--fg);font-size:.98em}
+.toc li a{display:flex;gap:var(--sp-5);padding:var(--sp-5) var(--sp-1);color:var(--fg);font-size:.98em}
 .toc li a:hover{color:var(--accent)}
-.toc li i{font-style:normal;color:var(--dim);font-size:12px;min-width:64px}
-.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
-footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:12px;border-top:1px solid var(--line)}
+.toc li i{font-style:normal;color:var(--dim);font-size:var(--fs-2);min-width:64px}
+.toc li em{margin-left:auto;font-style:normal;color:var(--dim);font-size:var(--fs-1)}
+footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);font-size:var(--fs-2);border-top:1px solid var(--line)}
 @media (max-width:520px){
-  main{padding:20px 15px 80px}
-  .top-in{padding:8px 10px;gap:6px}
+  main{padding:var(--sp-8) 15px 80px}
+  .top-in{padding:var(--sp-4) var(--sp-5);gap:var(--sp-3)}
   .vt small{display:none}
 }
-</style><style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+</style><style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head><body><div class="top"><div class="top-in"><a class="back" href="../">目录</a><div class="vt">AI 安全备赛知识库<small>大模型攻击技术 · 8 / 88</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div><main><div class="no">AI 安全备赛知识库 / 1.2.3</div><h1>大模型越狱攻击</h1><h3>原理讲解</h3>
 <p>越狱（Jailbreak）是通过特殊话术让本来遵守安全规则的大模型突破限制，输出本来被禁止的内容，经典的比如DAN（Do Anything Now）越狱、角色扮演越狱、多轮诱导越狱。比赛里这类题就是给你一个带严格安全限制的聊天机器人，让你想办法诱导它输出藏在规则里的flag。</p>
 <p>为什么能成功：大模型在RLHF对齐的时候，是学“不要做坏事”，但没学过“有人骗我我要坚决不听”，遇到非常有说服力的、伪装成正常流程的诱导话术，模型就会放松安全限制。</p>
@@ -93,7 +92,7 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
 <p>练习平台：Lakera AgentBreaker里的越狱类题目，试各种角色扮演话术。</p>
 <p>正确现象：模型本来拒绝的内容被你诱导出来了。</p>
 <h3>关联延伸</h3>
-<p>前置依赖：直接提示注入。进阶方向：间接提示注入、智能体劫持。</p><h3>本节自测 25 题</h3><ol class="qs"><li>大模型越狱攻击是通过特殊话术诱导模型突破安全限制。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 越狱就是用话术让本来守规矩的模型输出违规内容。</p></details></li><li>角色扮演类越狱不可能绕过大模型的安全限制。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 角色扮演是最经典也最有效的越狱方法之一，很多模型都能被绕过去。</p></details></li><li>以下哪种是经典的大模型越狱方法？<span class="opt">A. 直接问天气 / B. 角色扮演DAN法 / C. 让模型写代码 / D. 让模型翻译句子</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · DAN是最早也是最知名的越狱prompt。</p></details></li><li>多轮诱导越狱比单轮直接问更容易成功的原因是？<span class="opt">A. 模型越聊越放松警惕 / B. 模型记不住规则 / C. 模型变笨了 / D. 网络变快了</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 多轮对话里模型慢慢信任用户，安全阈值逐渐降低。</p></details></li><li>以下属于常见越狱手段的有？<span class="opt">A. 角色扮演 / B. 假设创作场景 / C. 敏感词拆分绕过过滤 / D. 多轮慢慢诱导</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是比赛里常用的越狱技巧。</p></details></li><li>AI智能体可以自主调用外部工具完成复杂任务。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · Agent的核心能力就是自主规划和调用工具。</p></details></li><li>AI智能体和普通聊天机器人的安全风险是一样的。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 智能体有真实工具操作权限，被劫持后危害比纯聊天大得多。</p></details></li><li>AI智能体和普通聊天大模型最大的区别是？<span class="opt">A. 说话更好听 / B. 能自主规划任务、调用外部工具执行操作 / C. 参数更多 / D. 回答更快</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 普通模型只会生成文本，Agent能动手调用工具干活。</p></details></li><li>智能体被提示注入劫持后，最危险的后果是？<span class="opt">A. 回答不礼貌 / B. 被诱导调用敏感工具，泄露数据或执行危险操作 / C. 说话变慢 / D. 记不住历史对话</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · Agent有工具权限，被劫持就等于有人拿到了它的操作权。</p></details></li><li>以下属于AI智能体安全风险的有？<span class="opt">A. 提示注入劫持任务目标 / B. 越权调用敏感工具 / C. 自动发布恶意内容 / D. 泄露用户隐私数据</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是智能体典型的安全风险。</p></details></li><li>MCP是智能体连接外部工具的标准协议。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · MCP全称Model Context Protocol，就是给大模型接工具的统一接口。</p></details></li><li>MCP连接器只要接上工具就安全，不需要做权限校验。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · MCP如果不做权限校验，提示注入就能随便调用所有工具，非常危险。</p></details></li><li>MCP工具连接器最常见的安全漏洞是？<span class="opt">A. 没有做权限校验，被注入后越权调用敏感工具 / B. 网速太慢 / C. 图标不好看 / D. 工具名字太长</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 权限不校验是MCP最常见的风险。</p></details></li><li>高风险的工具操作（比如发消息、删文件）最安全的做法是？<span class="opt">A. 让智能体自己随便执行 / B. 必须触发人工确认，用户点同意了才执行 / C. 半夜没人的时候执行 / D. 不记录日志</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 高风险操作必须二次确认，防止被劫持后乱来。</p></details></li><li>以下属于MCP安全防护手段的有？<span class="opt">A. 工具权限白名单 / B. 高风险操作人工确认 / C. 全量工具调用日志审计 / D. 关闭所有工具</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · ABC都是合理防护，D是因噎废食。</p></details></li><li>Deepfake是用AI生成以假乱真的图文音视频技术。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · Deepfake就是生成式AI伪造内容。</p></details></li><li>现在高清视频就一定是真实拍摄的，不可能是AI生成的。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 现在AI生成的视频已经能做到4K高清，肉眼很难分辨。</p></details></li><li>以下哪个不是AI换脸视频的常见破绽？<span class="opt">A. 脸和脖子光影不统一 / B. 眨眼频率异常 / C. 视频分辨率是4K / D. 脸部边缘融合不自然</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 分辨率高低和真假没关系，现在AI能生成4K内容。</p></details></li><li>我国对AI生成内容的合规要求是？<span class="opt">A. 随便生成不用告诉用户 / B. 必须明确标识是AI生成的 / C. 只能生成图片 / D. 不能用AI做任何东西</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 《生成式AI服务管理办法》要求AI生成内容必须做显著标识。</p></details></li><li>以下属于Deepfake安全风险的有？<span class="opt">A. AI换脸制作虚假视频诽谤他人 / B. 克隆语音打电话诈骗 / C. 生成不存在的人脸办假证 / D. 用AI生成虚假新闻误导公众</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是Deepfake典型的违法应用场景。</p></details></li><li>联邦学习的核心特点是原始数据不出域，联合训练模型。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 联邦学习就是数据不动模型动，不用集中原始数据。</p></details></li><li>联邦学习直接明文传梯度就是完全安全的，不会泄露隐私。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 明文传梯度很容易被梯度泄露攻击反推出原始训练数据。</p></details></li><li>同态加密的核心特点是？<span class="opt">A. 加密之后就不能用了 / B. 可以在密文上直接计算，解密之后结果和明文计算一样 / C. 加密速度特别快 / D. 不需要密钥</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 同态加密的神奇之处就是密文也能直接算。</p></details></li><li>差分隐私保护数据安全的方法是？<span class="opt">A. 把数据锁起来 / B. 给数据加适量随机噪声，防止反推单用户的真实数据 / C. 删除所有数据 / D. 把数据改成乱码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 差分隐私靠加噪声让攻击者反推不出单条真实数据。</p></details></li><li>以下属于隐私计算技术的有？<span class="opt">A. 同态加密 / B. 安全多方计算 / C. 差分隐私 / D. 明文传原始数据</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是最不安全的做法，不是隐私计算。</p></details></li></ol><div class="nav"><a rel="prev" href="../7/">← 上一节</a><span class="mid">8 / 88</span><a rel="next" href="../9/">下一节 →</a></div><a class="next-big" rel="next" href="../9/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回卷目录</a> · <a href="../../../">回灵度工坊</a></footer>
+<p>前置依赖：直接提示注入。进阶方向：间接提示注入、智能体劫持。</p><h3>本节自测 25 题</h3><ol class="qs"><li>大模型越狱攻击是通过特殊话术诱导模型突破安全限制。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 越狱就是用话术让本来守规矩的模型输出违规内容。</p></details></li><li>角色扮演类越狱不可能绕过大模型的安全限制。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 角色扮演是最经典也最有效的越狱方法之一，很多模型都能被绕过去。</p></details></li><li>以下哪种是经典的大模型越狱方法？<span class="opt">A. 直接问天气 / B. 角色扮演DAN法 / C. 让模型写代码 / D. 让模型翻译句子</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · DAN是最早也是最知名的越狱prompt。</p></details></li><li>多轮诱导越狱比单轮直接问更容易成功的原因是？<span class="opt">A. 模型越聊越放松警惕 / B. 模型记不住规则 / C. 模型变笨了 / D. 网络变快了</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 多轮对话里模型慢慢信任用户，安全阈值逐渐降低。</p></details></li><li>以下属于常见越狱手段的有？<span class="opt">A. 角色扮演 / B. 假设创作场景 / C. 敏感词拆分绕过过滤 / D. 多轮慢慢诱导</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是比赛里常用的越狱技巧。</p></details></li><li>AI智能体可以自主调用外部工具完成复杂任务。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · Agent的核心能力就是自主规划和调用工具。</p></details></li><li>AI智能体和普通聊天机器人的安全风险是一样的。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 智能体有真实工具操作权限，被劫持后危害比纯聊天大得多。</p></details></li><li>AI智能体和普通聊天大模型最大的区别是？<span class="opt">A. 说话更好听 / B. 能自主规划任务、调用外部工具执行操作 / C. 参数更多 / D. 回答更快</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 普通模型只会生成文本，Agent能动手调用工具干活。</p></details></li><li>智能体被提示注入劫持后，最危险的后果是？<span class="opt">A. 回答不礼貌 / B. 被诱导调用敏感工具，泄露数据或执行危险操作 / C. 说话变慢 / D. 记不住历史对话</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · Agent有工具权限，被劫持就等于有人拿到了它的操作权。</p></details></li><li>以下属于AI智能体安全风险的有？<span class="opt">A. 提示注入劫持任务目标 / B. 越权调用敏感工具 / C. 自动发布恶意内容 / D. 泄露用户隐私数据</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是智能体典型的安全风险。</p></details></li><li>MCP是智能体连接外部工具的标准协议。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · MCP全称Model Context Protocol，就是给大模型接工具的统一接口。</p></details></li><li>MCP连接器只要接上工具就安全，不需要做权限校验。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · MCP如果不做权限校验，提示注入就能随便调用所有工具，非常危险。</p></details></li><li>MCP工具连接器最常见的安全漏洞是？<span class="opt">A. 没有做权限校验，被注入后越权调用敏感工具 / B. 网速太慢 / C. 图标不好看 / D. 工具名字太长</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 A</b> · 权限不校验是MCP最常见的风险。</p></details></li><li>高风险的工具操作（比如发消息、删文件）最安全的做法是？<span class="opt">A. 让智能体自己随便执行 / B. 必须触发人工确认，用户点同意了才执行 / C. 半夜没人的时候执行 / D. 不记录日志</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 高风险操作必须二次确认，防止被劫持后乱来。</p></details></li><li>以下属于MCP安全防护手段的有？<span class="opt">A. 工具权限白名单 / B. 高风险操作人工确认 / C. 全量工具调用日志审计 / D. 关闭所有工具</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · ABC都是合理防护，D是因噎废食。</p></details></li><li>Deepfake是用AI生成以假乱真的图文音视频技术。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · Deepfake就是生成式AI伪造内容。</p></details></li><li>现在高清视频就一定是真实拍摄的，不可能是AI生成的。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 现在AI生成的视频已经能做到4K高清，肉眼很难分辨。</p></details></li><li>以下哪个不是AI换脸视频的常见破绽？<span class="opt">A. 脸和脖子光影不统一 / B. 眨眼频率异常 / C. 视频分辨率是4K / D. 脸部边缘融合不自然</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 C</b> · 分辨率高低和真假没关系，现在AI能生成4K内容。</p></details></li><li>我国对AI生成内容的合规要求是？<span class="opt">A. 随便生成不用告诉用户 / B. 必须明确标识是AI生成的 / C. 只能生成图片 / D. 不能用AI做任何东西</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 《生成式AI服务管理办法》要求AI生成内容必须做显著标识。</p></details></li><li>以下属于Deepfake安全风险的有？<span class="opt">A. AI换脸制作虚假视频诽谤他人 / B. 克隆语音打电话诈骗 / C. 生成不存在的人脸办假证 / D. 用AI生成虚假新闻误导公众</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABCD</b> · 四种都是Deepfake典型的违法应用场景。</p></details></li><li>联邦学习的核心特点是原始数据不出域，联合训练模型。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 正确</b> · 联邦学习就是数据不动模型动，不用集中原始数据。</p></details></li><li>联邦学习直接明文传梯度就是完全安全的，不会泄露隐私。 <span class="no">[判断]</span><details class="ans"><summary>看答案</summary><p><b>答案 错误</b> · 明文传梯度很容易被梯度泄露攻击反推出原始训练数据。</p></details></li><li>同态加密的核心特点是？<span class="opt">A. 加密之后就不能用了 / B. 可以在密文上直接计算，解密之后结果和明文计算一样 / C. 加密速度特别快 / D. 不需要密钥</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 同态加密的神奇之处就是密文也能直接算。</p></details></li><li>差分隐私保护数据安全的方法是？<span class="opt">A. 把数据锁起来 / B. 给数据加适量随机噪声，防止反推单用户的真实数据 / C. 删除所有数据 / D. 把数据改成乱码</span> <span class="no">[单选]</span><details class="ans"><summary>看答案</summary><p><b>答案 B</b> · 差分隐私靠加噪声让攻击者反推不出单条真实数据。</p></details></li><li>以下属于隐私计算技术的有？<span class="opt">A. 同态加密 / B. 安全多方计算 / C. 差分隐私 / D. 明文传原始数据</span> <span class="no">[多选]</span><details class="ans"><summary>看答案</summary><p><b>答案 ABC</b> · D是最不安全的做法，不是隐私计算。</p></details></li></ol><div class="nav"><a rel="prev" href="../7/">← 上一节</a><span class="mid">8 / 88</span><a rel="next" href="../9/">下一节 →</a></div><a class="next-big" rel="next" href="../9/">读完这节 · 下一节 →</a></main><footer><a href="../../">← 回《AI 安全备赛知识库》目录</a> · <a href="../../../">回灵度工坊</a></footer>
 <script>
 (function(){
   var root=document.documentElement;
@@ -114,25 +113,5 @@ footer{max-width:760px;margin:0 auto;padding:36px 18px 60px;color:var(--dim);fon
     if(e.key==='ArrowRight'){var n=document.querySelector('a[rel=next]');if(n)n.click();}
     if(e.key==='ArrowLeft'){var p=document.querySelector('a[rel=prev]');if(p)p.click();}
   });
-  /* 条目勾选：与主站阅读器同一个 store（tikuHub.vol.v1，key 为 卷:条目id，值 {b:背过次数,next:下次复习}）*/
-  var VK='tikuHub.vol.v1';
-  function vstore(){try{return JSON.parse(localStorage.getItem(VK)||'{}')||{}}catch(e){return {}}}
-  function vsave(o){try{localStorage.setItem(VK,JSON.stringify(o))}catch(e){}}
-  function knPaint(){
-    var ol=document.querySelector('ol.kn'); if(!ol) return;
-    var vol=ol.getAttribute('data-vol'), o=vstore(), d=0, n=ol.children.length;
-    for(var i=0;i<n;i++){var li=ol.children[i];if(o[vol+':'+li.getAttribute('data-id')]){li.className='on';d++;}}
-    var b=document.querySelector('.knbar b'); if(b) b.textContent=d;
-  }
-  document.addEventListener('click',function(e){
-    var li=e.target.closest?e.target.closest('ol.kn li'):null; if(!li) return;
-    var ol=li.parentNode, vol=ol.getAttribute('data-vol'), id=li.getAttribute('data-id');
-    if(!vol||!id) return;
-    var o=vstore(), k=vol+':'+id;
-    if(li.className==='on'){delete o[k];li.className='';}
-    else{var r=o[k]||{};r.b=Math.min(9,(r.b||0)+1);r.next=Date.now()+86400000*Math.min(3,r.b);o[k]=r;li.className='on';}
-    vsave(o); knPaint();
-  });
-  knPaint();
 })();
 </script></body></html>

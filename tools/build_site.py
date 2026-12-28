@@ -773,7 +773,7 @@ except Exception as _e:  # 模块页挂了不影响主站
 # 虚练台的四个子模式、知识卷的每一卷也各有自己的页。首页顶栏"更多"里有总目录 /m/。
 MODS = [
     ("plat", "平台概览", "站点定位、能力与入口", "站"),
-    ("bank", "题库", "按库刷 · 按段刷 · 按章听", "库"),
+    ("bank", "题库", "六例 14 库，按库刷、按段刷", "库"),
     ("security", "网安大纲", "网盾大师课 V7.0 全量节点，可勾进度", "安"),
     ("cloud", "云盘资料", "班级云库里的网盘分享清单，带提取码", "盘"),
     ("vendors", "机构资料", "网盾 / 360 智榜样 / 众元，公开页各存一份", "构"),
@@ -801,69 +801,6 @@ if os.path.isdir(mroot):
     _sh_ent.rmtree(mroot)
 os.makedirs(mroot)
 
-_LED_CACHE = [None]
-
-
-def _led_counts():
-    """账本值取一次缓存住：_m_page 会被调三十几次，不能每次都扫盘。"""
-    if _LED_CACHE[0] is None:
-        try:
-            import ledger as _L0
-            _LED_CACHE[0] = _L0.measure()[0]
-        except Exception:
-            _LED_CACHE[0] = {}
-    return _LED_CACHE[0]
-
-
-_CN = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六", 7: "七", 8: "八", 9: "九", 10: "十"}
-
-M_RAW = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>%s · 灵度工坊</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#FCFCFA;color:#15191C;
- font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:34px 20px 80px}
-h1{font-size:1.5em;line-height:1.4;margin:.1em 0 .3em}
-.sub{color:#6B7280;font-size:13px;margin:0 0 1.3em}
-h2{font-size:13px;color:#6B7280;font-weight:600;letter-spacing:.04em;margin:2.2em 0 .5em}
-ul{list-style:none;padding:0;margin:0}
-li{border-bottom:1px solid #E7E8E9}
-li a{display:flex;gap:12px;align-items:baseline;padding:14px 2px;color:#15191C;text-decoration:none}
-li a:hover{color:#0E5A46}
-li i{font-style:normal;color:#6B7280;font-size:12px;min-width:62px;font-variant-numeric:tabular-nums}
-li b{font-weight:600;flex:1;font-size:15px}
-li em{font-style:normal;color:#6B7280;font-size:12px}
-.btn{display:inline-block;margin-top:20px;padding:11px 22px;background:#0E5A46;color:#fff;
- border-radius:10px;font-size:14px;text-decoration:none}
-footer{margin-top:36px;color:#6B7280;font-size:12px;border-top:1px solid #E7E8E9;padding-top:14px}
-footer a{color:#0E5A46}
-</style><style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style></head><body><div class="wrap">%s</div></body></html>"""
-
-
-def _m_raw(sub, title, inner):
-    """不套首页模板的静态页：/m/ 下这些页原先整页复制首页，标题与正文对不上。"""
-    d = os.path.join(mroot, sub)
-    os.makedirs(d, exist_ok=True)
-    out = M_RAW % (title, inner)
-    # 验收要求：每页带 data-module，能和首页一眼分开
-    out = out.replace("<body>", '<body data-module="%s">' % sub, 1)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(out)
-    return d
-
-
-def _m_redir(sub, title, to, n, stat):
-    """旧地址不 404：一句话说明并给新入口，不再复制首页正文。"""
-    inner = ('<h1>%s</h1><p class="sub">这卷原来是一整页，读起来没法单独分享某一章。'
-             '现在并进「一节一址」：%s，每章一个地址，条目点一下记「已背」。</p>'
-             '<ul><li><a href="%s"><i>%d 章</i><b>进这卷目录</b><em>%s</em></a></li></ul>'
-             '<a class="btn" href="%s">打开目录 →</a>'
-             '<footer>本页只为保留旧地址 · <a href="../../p/">全部知识卷</a> · '
-             '<a href="../">回模块目录</a></footer>') % (title, stat, to, n, stat, to)
-    return _m_raw(sub, title, inner)
-
-
 def _m_page(entry, title, sub=None, desc=None):
     d = os.path.join(mroot, sub or entry)
     os.makedirs(d, exist_ok=True)
@@ -871,11 +808,6 @@ def _m_page(entry, title, sub=None, desc=None):
     # 首页专用动效块不进派生页（否则 ./ref/ 相对路径在 /m/xx/ 下必断）
     p = _re_ent.sub(r"<!--MOTION-->.*?<!--/MOTION-->", "", p, flags=_re_ent.S)
     p = p.replace("<title>灵度工坊 · 题库与期末</title>", "<title>%s · 灵度工坊</title>" % title)
-    _c0 = _led_counts()
-    _tot0 = str(_c0.get("bank_total") or "")
-    if _tot0:
-        p = (p.replace("__SIX__", _tot0).replace("__TOTAL__", _tot0)
-              .replace("六例 ·", _CN.get(_c0.get("cases"), "七") + "例 ·"))
     p = (p.replace('href="manifest.webmanifest"', 'href="../../manifest.webmanifest"')
           .replace('href="icon.svg"', 'href="../../icon.svg"')
           .replace('href="./', 'href="../../'))
@@ -887,17 +819,17 @@ def _m_page(entry, title, sub=None, desc=None):
     open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(p)
     return d
 
-# 模块页一律写真内容（2026-12-28）：不再把首页整页复制、只换 title 再让前端切视图。
-# 每页 = 模块定位 + 账本真实数字 + 本模块真实子入口，带 data-module 标记；见 tools/build_module_pages.py
-_m_sizes = {}
-try:
-    import build_module_pages as _bmp
-    _m_sizes = _bmp.build(mroot, _led_counts())
-    print("模块页（真内容）：%d 个 · 最大 %d B" % (len(_m_sizes), max(list(_m_sizes.values()) or [0])))
-except Exception as _e:
-    import traceback as _tb_m
-    print("模块页跳过：", _e)
-    _tb_m.print_exc()
+for k, nm, ds, ch in MODS:
+    ent = {"mod": k}
+    if k == "passage":
+        ent = {"mod": "volumes", "pg": "ict"}
+    _m_page(ent, "%s · %s" % (nm, ds.split("，")[0]), sub=k)
+for sk, sn, sd in LABS:
+    if sk == "wps":
+        # WPS 练习本体在 wps 模块（#wps2 区），独立页直接落到 wps 视图并定位练习
+        _m_page({"mod": "wps", "drill": True}, "%s · 虚练台" % sn, sub="lab-" + sk)
+    else:
+        _m_page({"mod": "lab", "sub": sk}, "%s · 虚练台" % sn, sub="lab-" + sk)
 
 # 知识卷每卷一页：打开直接进阅读器
 vol_rows = []
@@ -907,20 +839,9 @@ try:
         vid = v.get("id")
         if not vid:
             continue
+        _m_page({"mod": "volumes", "vol": vid}, v.get("title") or vid, sub="vol-" + vid)
         st = v.get("stats") or {}
-        def _i(x):
-            try:
-                return int(x or 0)
-            except Exception:
-                return 0
-        if (v.get("kind") or "") == "corpus":
-            nch = _i(st.get("articles"))
-            stat = "%d 篇 · %d 段 · %d 字" % (nch, _i(st.get("paras")), _i(st.get("chars")))
-        else:
-            nch = _i(st.get("sections"))
-            stat = "%d 章 · %d 条 · %d 字" % (nch, _i(st.get("items")), _i(st.get("chars")))
-        vol_rows.append((vid, v.get("title") or vid, st.get("chars") or 0, v.get("kindLabel") or "", nch, stat))
-        _m_redir("vol-" + vid, v.get("title") or vid, "../../p/%s/" % vid, nch, stat)
+        vol_rows.append((vid, v.get("title") or vid, st.get("chars") or 0, v.get("kindLabel") or ""))
 except Exception as e:
     print("知识卷页跳过:", e)
 
@@ -932,13 +853,9 @@ try:
         vid = v.get("id")
         if not vid:
             continue
+        _m_page({"mod": "volumes", "pg": vid}, v.get("title") or vid, sub="pg-" + vid)
         st = v.get("stats") or {}
-        def _ii(x):
-            try:
-                return int(x or 0)
-            except Exception:
-                return 0
-        pg_rows.append((vid, v.get("title") or vid, _ii(st.get("lessons")), _ii(st.get("questions"))))
+        pg_rows.append((vid, v.get("title") or vid, st.get("lessons") or 0, st.get("questions") or 0))
 except Exception as e:
     print("篇式练习页跳过:", e)
 
@@ -948,7 +865,7 @@ def _mrow(href, name, meta):
 
 g_mod = "".join(_mrow(k, "<i>%s</i>%s" % (ch, nm), ds) for k, nm, ds, ch in MODS)
 g_lab = "".join(_mrow("lab-" + sk, sn, sd) for sk, sn, sd in LABS)
-g_vol = "".join(_mrow("../p/" + vid, t, "%s · %s" % (kl, stat)) for vid, t, c, kl, nch, stat in vol_rows)
+g_vol = "".join(_mrow("vol-" + vid, t, "%s 字 · %s" % (c, kl)) for vid, t, c, kl in vol_rows)
 g_pg = "".join(_mrow("pg-" + vid, t, "%s 节 · %s 题" % (ls, qn)) for vid, t, ls, qn in pg_rows)
 g_bank = "".join(_mrow("../b/" + k, b.get("name") or k, "%s 题" % (b.get("n") or 0))
                  for k, b in (payload.get("banks") or {}).items() if (b.get("n") or 0))
@@ -956,24 +873,14 @@ g_course = "".join(
     '<li><a href="../%s"><b>%s</b><span>专题页</span></a></li>' % (h, n)
     for h, n in [("net.html", "网络"), ("linux.html", "Linux"), ("python.html", "Python"),
                  ("ai31.html", "3+1"), ("ledger.html", "台账")])
-# 口径账本值（构建期现算，页面不手写数字；见 tools/ledger.py）
-try:
-    import ledger as _LED
-    _CNT = _LED.measure()[0]
-except Exception as _e:
-    print("账本取值跳过：", _e)
-    _CNT = {}
-
 # 逐条地址：每条内容自己一页（题库每题、大纲每模块、云盘每包、机构每页、虚练每关、知识卷每节）
 g_ent = "".join(_mrow(h, t, s) for h, t, s in [
     ("../q", "题库 · 一题一址", "%d 题，每题一页" % len(allq)),
-    ("../p", "知识卷 · 一节一址", "备赛卷 + 应知应会，每章每节一个地址"),
-    ("../s", "大纲 · 一模块一址", "%d 卷 · %d 条" % (_CNT.get("syl_vols", 0), _CNT.get("syl_items", 0))),
+    ("../p", "知识卷 · 一节一址", "181 节，每节一页"),
+    ("../s", "大纲 · 一模块一址", "3 卷 9 个模块"),
     ("../x", "云盘 · 一包一址", "6 包，提取码与清单"),
     ("../v", "机构 · 一页一址", "3 家 18 页原文"),
-    ("../l", "虚练 · 一关一址", "%d 关，要求与参考命令" % _CNT.get("lab_levels", 0)),
-    ("../claims", "口径账本 · 一个数一账", "站里每个数字的唯一归口，与页面逐项对账"),
-    ("../claims/entities.html", "实体索引 · 一个概念一处查", "题 / 考点 / 大纲 / 应知应会 / 资料 同一 ID 空间"),
+    ("../l", "虚练 · 一关一址", "32 关，要求与参考命令"),
 ])
 
 idx = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -1118,17 +1025,6 @@ def _finish_index():
         s = s.replace("</body>", MOTION_HTML + "</body>", 1)
     open(p, "w", encoding="utf-8", newline="\n").write(s)
 
-    # ---- 口径账本收尾（2026-12-27）：页面上的数字一律由账本填，不在页面里手写 ----
-    try:
-        import ledger as _lg
-        import ledger_apply as _la
-        _la.main()
-        _lg.build()
-        import entities as _en
-        _en.build()
-    except Exception as _e:
-        print("口径账本收尾跳过：", _e)
-
 
 MOTION_HTML = """
 <script src="./ref/motion-kit.js"></script>
@@ -1197,8 +1093,6 @@ def _finish_volpages(force=False):
             s = open(p, encoding="utf-8").read()
             if "</body>" not in s:
                 continue
-            if len(s) < 12000 or "readerOv" not in s:
-                continue  # 中转页/总览页不是阅读页，跳过
             has = "ldvol-motion" in s
             if has and "ldvol-motion:v2" in s and not force:
                 continue
