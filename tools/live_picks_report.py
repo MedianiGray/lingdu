@@ -33,6 +33,13 @@ def _conf():
             url = (json.load(open(pub, encoding="utf-8")).get("url") or "").rstrip("/")
         except Exception:
             pass
+    anon = ""
+    pub2 = os.path.join(ROOT, "data", "live", "pub.json")
+    if os.path.exists(pub2):
+        try:
+            anon = (json.load(open(pub2, encoding="utf-8")).get("anon") or "")
+        except Exception:
+            pass
     key = ""
     for k in ("SUPABASE_SERVICE_KEY", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_KEY"):
         if os.environ.get(k):
@@ -49,7 +56,7 @@ def _conf():
                         url = v.rstrip("/")
                     if k in ("SUPABASE_SERVICE_KEY", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_KEY"):
                         key = v
-    return url, key
+    return url, key, anon
 
 
 def _get(url, key, path):
@@ -79,7 +86,7 @@ def _day(s):
 
 
 def build():
-    url, key = _conf()
+    url, key, _anon = _conf()
     if not (url and key):
         return 0, "构建环境没拿到服务端密钥，这一页只能显示空壳"
     try:
@@ -92,7 +99,7 @@ def build():
     return (picks, items), ""
 
 
-def render(picks, items, note_msg):
+def render(picks, items, note_msg, cfg="{}"):
     by_id = {it["id"]: it for it in items}
     rows = []
     for p in picks:
@@ -185,7 +192,62 @@ footer code{color:#9aa08f}
 </header>
 <div class="sum">%(chips)s</div>
 %(daybars)s
-<main>%(body)s</main>
+<main id="mine">%(body)s</main>
+<script>window.LD_LIVE=%(cfg)s;</script>
+<script>
+/* 渐进增强：清单函数已建好（03-live-picks-organize.sql）时，本设备记过的条目即时读出来，
+   不用等下一次构建；函数还没建或读不到，就保持上面这份构建时生成的静态版本，不报错、不装死。 */
+(function(){
+  var C = window.LD_LIVE || {};
+  if (!C.on || !C.url) return;
+  var dev = '';
+  try { dev = localStorage.getItem('ld.live.dev') || ''; } catch(e) { return; }
+  if (!dev) return;
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function pad(n){ return n<10 ? '0'+n : ''+n; }
+  function tm(s){
+    if (!s) return '';
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return String(s).slice(0,16);
+    return pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  fetch(C.url+'/rest/v1/rpc/live_my_picks_full', {
+    method:'POST',
+    headers:{'apikey':C.key,'Authorization':'Bearer '+C.key,'Content-Type':'application/json'},
+    body:JSON.stringify({p_device:dev})
+  }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(rows){
+      if (!Array.isArray(rows) || !rows.length) return;
+      var bySrc = {}, order = [];
+      rows.forEach(function(r){
+        var k = r.src_name || '未知来源';
+        if (!bySrc[k]) { bySrc[k] = []; order.push(k); }
+        bySrc[k].push(r);
+      });
+      var h = '';
+      order.forEach(function(k){
+        h += '<section class="grp"><h2>'+esc(k)+' <span>'+bySrc[k].length+'</span></h2><ol>';
+        bySrc[k].forEach(function(r){
+          var title = esc(r.title || '(库里已找不到这条)');
+          var head = r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+title+'</a>' : title;
+          var meta = [tm(r.published_at), esc(r.stance || ''), '记于 '+tm(r.picked_at)]
+                     .filter(function(x){ return !!x; }).join(' · ');
+          h += '<li><h3>'+head+'</h3><p class="meta">'+meta+'</p>'
+             + (r.gist ? '<p class="gist">'+esc(String(r.gist).slice(0,160))+'</p>' : '')
+             + (r.note ? '<p class="note">备注：'+esc(r.note)+'</p>' : '')
+             + '</li>';
+        });
+        h += '</ol></section>';
+      });
+      var box = document.getElementById('mine');
+      if (box) box.innerHTML = h;
+      var tot = document.querySelector('header h1 b');
+      if (tot) tot.textContent = rows.length;
+    })
+    .catch(function(){ /* 读不到就保持静态版本，不打扰 */ });
+})();
+</script>
 <footer>
 数据来源 <code>live_picks</code> join <code>live_items</code>（统一大库）· 生成于 %(now)s%(note)s
 </footer>
@@ -197,17 +259,20 @@ footer code{color:#9aa08f}
         "body": "".join(body),
         "now": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
         "note": ("｜<b style='color:#d08a5a'>" + html.escape(note_msg) + "</b>") if note_msg else "",
+        "cfg": cfg,
     }
 
 
 def main():
+    url, key, anon = _conf()
+    cfg = json.dumps({"on": bool(url and anon), "url": url, "key": anon}, ensure_ascii=False)
     got, msg = build()
     if got:
         picks, items = got
-        out = render(picks, items, "")
+        out = render(picks, items, "", cfg)
         print("清单 %d 条（库内 live_picks）-> docs/ref/live/picks.html" % len(picks))
     else:
-        out = render([], [], msg)
+        out = render([], [], msg, cfg)
         print("降级出页：%s" % msg)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(out)

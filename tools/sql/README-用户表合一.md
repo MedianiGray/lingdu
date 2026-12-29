@@ -67,3 +67,27 @@ commit;
 
 - `blog.ensure_profile()` 用的是 `auth.uid()`，函数体里若写了 `insert into blog_profiles ... on conflict`，脚本第 7 步会把目标改写成 `public.profiles`（真表支持 upsert）。若改写后仍报错，看 `_ddl_backup` 里的原文手工调整。
 - `profiles` 原有的 RLS 策略**不动**。安全投影视图走 definer 权限、只出安全列，不因为合表而放开敏感列。
+
+
+---
+
+## 顺带第 3 步：勾选记录的整理层（`03-live-picks-organize.sql`）
+
+用户表合一之后，同一个 SQL Editor 里把 `03-live-picks-organize.sql` 也跑一遍（幂等）：
+
+- `live_picks` 加两个索引：按条目反查「谁记了」、按设备取「我记了什么」（后者决定清单页快慢）。
+- 建 `live_my_picks_full(p_device)`：只返回**这一台设备**的清单，join 上 `live_items` 的内容。
+  不动 `live_picks` 的 RLS —— anon 仍然读不到全表，只能通过这个函数看自己的。
+- 建 `v_live_picks_by_src` / `v_live_picks_daily` 两个聚合视图，看「哪些源真的被用」「哪些日子断了」。
+
+跑完之后，`/ref/live/picks.html` 不必等下一次构建就能即时读出自己记的条目。
+**没跑也不影响**：那一页会自动退回「构建时生成的静态版本」，不报错、不装死。
+
+## 三步跑的顺序
+
+1. `01-inspect.sql` —— 只读体检，先看清现状，不改任何东西。
+2. `02-merge-users.sql` —— 用户表合一 + 补 service_role 权限。
+3. `03-live-picks-organize.sql` —— 勾选记录的整理层。
+
+三个文件都能重复跑（幂等），但**必须按顺序**：第 2 步之前先把第 1 步的 report 看一眼，尤其是
+「blog_profiles 与 profiles 的 id 有交集」那几行，交集如果是 0，说明两套账号根本没共用人，合一就是纯并表。
