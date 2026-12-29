@@ -66,6 +66,16 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
         run: python3 tools/live_to_db.py --status data/live/db.json
 
+      # 线上曾出现：入库那步 written=345/ok，重建那步却报「密钥为空」→ 页面显示 338 条快照、库里其实 838。
+      # 同一份 workflow 同一个 secret 表达式，两步表现不一致，这个坑不再钻：
+      # 在确实拿得到密钥的这里，先把库内全量落成 data/live/from_db.json，重建那步优先读它。
+      - name: 导出库内全量（给重建那步兜底）
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+        run: python3 tools/live_export_db.py
+
       # 运行证据：谁触发的、run id、采集条数、入库结果。页面顶部直接读它
       - name: 记运行证据
         if: always()

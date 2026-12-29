@@ -329,37 +329,8 @@ def _iso_cn(s):
         return s
 
 
-def fetch_db(pub, limit=600):
-    """页面数据源以统一大库 public.live_items 为准（feed.json 只是快照，会被回退/截断）。
-    返回 (items, total)；拿不到就 (None, 0)，调用方如实退回快照并标注，不装作读到了。"""
-    key = _svc_key()
-    base = (pub.get("url") or os.environ.get("SUPABASE_URL") or "").rstrip("/")
-    if not key:
-        return None, 0, "构建环境没拿到服务端密钥（SUPABASE_SERVICE_KEY 为空）"
-    if not base:
-        return None, 0, "缺库地址（pub.json 没 url，环境也没有 SUPABASE_URL）"
-    hdr = {"apikey": key, "Authorization": "Bearer " + key,
-           "Prefer": "count=exact", "Accept": "application/json"}
-    q = (base + "/rest/v1/live_items?select=id,src,src_name,title,url,published_at,"
-         "captured_at,gist,stance,state&order=captured_at.desc&limit=%d" % limit)
-    try:
-        req = urllib.request.Request(q, headers=hdr)
-        with urllib.request.urlopen(req, timeout=25) as r:
-            rows = json.loads(r.read().decode("utf-8"))
-            cr = r.headers.get("Content-Range") or ""
-    except Exception as ex:
-        # 失败原因带回页面（meta 里直接写），不靠 Actions 日志才发现
-        msg = str(ex)
-        code = getattr(ex, "code", "")
-        if code:
-            msg = "HTTP %s %s" % (code, msg)
-        print("读库失败，退回 feed.json 快照：%s" % msg)
-        return None, 0, msg
-    total = 0
-    if "/" in cr:
-        t = cr.rsplit("/", 1)[-1].strip()
-        if t.isdigit():
-            total = int(t)
+def _rows_to_items(rows):
+    """把 REST 原始行（或 from_db.json 里的同样结构）转成页面内部条目。"""
     items = []
     for d in rows:
         at = _iso_cn(d.get("published_at"))
@@ -383,7 +354,71 @@ def fetch_db(pub, limit=600):
             "st": d.get("state") or "pending",
             "ts": ts,
         })
-    return items, (total or len(items)), ""
+    return items
+
+
+def fetch_db(pub, limit=600):
+    """三级取数，逐级如实标注来源：
+       ① HTTP 直读统一大库 public.live_items
+       ② 同一次运行里「入库」之后导出的 data/live/from_db.json（Actions 里重建那步拿不到密钥时的兜底）
+       ③ 都没有就返回 None，调用方退回 feed.json 快照
+    返回 (items, total, err, tag)。"""
+    key = _svc_key()
+    base = (pub.get("url") or os.environ.get("SUPABASE_URL") or "").rstrip("/")
+    err = ""
+    if key and base:
+        hdr = {"apikey": key, "Authorization": "Bearer " + key,
+               "Prefer": "count=exact", "Accept": "application/json"}
+        q = (base + "/rest/v1/live_items?select=id,src,src_name,title,url,published_at,"
+             "captured_at,gist,stance,state&order=captured_at.desc&limit=%d" % limit)
+        try:
+            req = urllib.request.Request(q, headers=hdr)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                rows = json.loads(r.read().decode("utf-8"))
+                cr = r.headers.get("Content-Range") or ""
+            total = 0
+            if "/" in cr:
+                t = cr.rsplit("/", 1)[-1].strip()
+                if t.isdigit():
+                    total = int(t)
+            items = _rows_to_items(rows)
+            return items, (total or len(items)), "", "统一大库 live_items"
+        except Exception as ex:
+            msg = str(ex)
+            code = getattr(ex, "code", "")
+            if code:
+                msg = "HTTP %s %s" % (code, msg)
+            err = msg
+            print("读库失败，看同轮导出文件：%s" % msg)
+    elif not key:
+        err = "构建环境没拿到服务端密钥（SUPABASE_SERVICE_KEY 为空）"
+        print("没密钥，看同轮导出文件")
+    else:
+        err = "缺库地址"
+        print("缺库地址，看同轮导出文件")
+
+    # ② 同轮导出文件：由 tools/live_export_db.py 在「入库」之后写出（那一步确实拿得到密钥）
+    fp = os.path.join(ROOT, "data", "live", "from_db.json")
+    if os.path.exists(fp):
+        try:
+            doc = json.load(open(fp, encoding="utf-8"))
+            at = doc.get("at") or ""
+            age = 1e9
+            if at:
+                _a = datetime.fromisoformat(at)
+                if _a.tzinfo is None:
+                    _a = _a.replace(tzinfo=timezone(timedelta(hours=8)))
+                age = (datetime.now(timezone(timedelta(hours=8))) - _a).total_seconds() / 60.0
+            if age <= 360:
+                rows = (doc.get("items") or [])[:limit]
+                items = _rows_to_items(rows)
+                total = int(doc.get("total") or len(items))
+                print("用同轮导出文件 from_db.json：%d 条（%.0f 分钟前导出）" % (len(items), age))
+                return items, total, "", "统一大库 live_items（本轮导出）"
+            err += "；导出文件已过期 %.0f 分钟" % age
+        except Exception as ex2:
+            err += "；导出文件不可用：%s" % ex2
+    return None, 0, err or "读库失败"
 
 
 def main():
@@ -410,11 +445,11 @@ def main():
 
     # 数据源：以统一大库 public.live_items 为准；库读不到才退回 feed.json 快照，并在页面上如实标明是哪一种。
     # 这么做是因为 feed.json 是仓库文件，会被别的自动提交截断（曾从 414 掉到 207），而库里的行数不会。
-    db_items, db_total, db_err = fetch_db(pub)
+    db_items, db_total, db_err, db_tag = fetch_db(pub)
     srcmode = "本地快照 feed.json"
     if db_items:
         items = db_items
-        srcmode = "统一大库 live_items"
+        srcmode = db_tag or "统一大库 live_items"
     elif db_err:
         srcmode = "本地快照 feed.json（读库失败：%s）" % db_err
     if db_total <= 0:
