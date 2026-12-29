@@ -801,35 +801,132 @@ if os.path.isdir(mroot):
     _sh_ent.rmtree(mroot)
 os.makedirs(mroot)
 
+def _esc(s):
+    """本文件里 html 是首页正文那串内容（不是模块），所以转义自己写。"""
+    return (str(s if s is not None else "").replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+_M_CSS = (
+    'body{margin:0;background:#0E5A46;color:#fff;font:15px/1.65 -apple-system,'
+    '"Segoe UI","Microsoft YaHei",sans-serif}'
+    '.w{max-width:660px;margin:0 auto;padding:24px 18px 40px}'
+    'a.bk{color:#fff;opacity:.7;font-size:13px;text-decoration:none}'
+    'h1{font-size:20px;margin:14px 0 6px}p.o{opacity:.78;font-size:13.5px;margin:0 0 16px}'
+    'a.k{display:block;padding:13px 16px;border-radius:12px;background:rgba(255,255,255,.1);'
+    'color:#fff;text-decoration:none;margin:8px 0}'
+    'a.k b{display:block;font-weight:600}a.k span{font-size:12px;opacity:.72}'
+    'a.k.p{background:#fff;color:#0E5A46}'
+    'h2{font-size:12px;letter-spacing:.08em;opacity:.62;margin:22px 0 6px;font-family:Consolas,monospace}'
+    'ul{margin:0;padding-left:18px;font-size:13.5px;opacity:.85}li{margin:4px 0}'
+    'footer{margin-top:26px;font-size:12px;opacity:.55}'
+)
+
+# 每个模块自己的「逐条地址」入口：只放跟这个模块直接相关的，不做全站导航堆叠
+_M_EXTRA = {
+    "bank": [("../b/", "题库目录 · 每库一页", "按库分组看"),
+             ("../q", "一题一址", "每题一条独立网址")],
+    "final": [("../b/", "题库目录", "期末卷在里面"),
+              ("../q", "一题一址", "逐题带解析")],
+    "security": [("../s", "大纲 · 一模块一址", "3 卷 9 个模块")],
+    "cloud": [("../x", "云盘 · 一包一址", "提取码与清单")],
+    "vendors": [("../v", "机构 · 一页一址", "公开页原文各存一份")],
+    "volumes": [("../p", "知识卷 · 一节一址", "每章每节独立网址")],
+    "passage": [("../p", "篇式练习 · 一节一址", "读完就地自测")],
+    "lab": [("../l", "虚练 · 一关一址", "要求与参考命令")],
+    "notes": [("../q", "题库 · 一题一址", "做题记录跟着题目走")],
+    "wps": [("../l", "虚练 · 一关一址", "WPS 操作题按步骤判分")],
+}
+
+
 def _m_page(entry, title, sub=None, desc=None):
-    d = os.path.join(mroot, sub or entry)
+    """每模块一条独立网址：这一页是**该模块的自有页**，不是把首页整页复制过来改个 title。
+
+    判真伪的三条（构建后跑 tools/verify_m_pages.py 核）：
+      · 体积 < 8KB；· 与首页正文重合率≈0；· 带 data-module="<模块>" 标记。
+    旧做法（整页复制首页 + 注入 __LD_ENTRY_MOD__）体量仍是首页的 75KB，分享出去
+    对方只看得到首页那套文案，看不出这是哪个模块 —— 所以这里改成自有一页，
+    再用一个显式按钮把人送回主站对应视图（../../#<模块>）。
+    """
+    mod = entry.get("mod") or "plat"
+    vol = entry.get("vol") or entry.get("pg") or ""
+    d = os.path.join(mroot, sub or mod)
     os.makedirs(d, exist_ok=True)
-    p = _re_ent.sub(r'(src|href)="(assets|data|tts)/', r'\1="../../\2/', html)
-    # 首页专用动效块不进派生页（否则 ./ref/ 相对路径在 /m/xx/ 下必断）
-    p = _re_ent.sub(r"<!--MOTION-->.*?<!--/MOTION-->", "", p, flags=_re_ent.S)
-    p = p.replace("<title>灵度工坊 · 题库与期末</title>", "<title>%s · 灵度工坊</title>" % title)
-    p = (p.replace('href="manifest.webmanifest"', 'href="../../manifest.webmanifest"')
-          .replace('href="icon.svg"', 'href="../../icon.svg"')
-          .replace('href="./', 'href="../../'))
-    ent = json.dumps(entry, ensure_ascii=False)
-    p = p.replace('<script src="../../assets/app.js',
-                  '<script>window.__LD_ENTRY_MOD__=%s;</script>\n<script src="../../assets/app.js' % ent, 1)
-    p = p.replace("</body>",
-                  '<script>if(!window.__LD_ENTRY_MOD__){window.__LD_ENTRY_MOD__=%s;}</script>\n</body>' % ent)
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(p)
+    nm = title.split(" · ")[0]
+    txt = desc or title
+
+    if vol:
+        main_href = "../p/%s/1/" % vol
+        main_txt = "从第一节开始读"
+        main_sub = "%s · 逐节阅读页" % vol
+    else:
+        main_href = "../../#%s" % mod
+        main_txt = "进入「%s」" % nm
+        main_sub = "主站里对应的模块视图（同一份进度，同一台设备的记录）"
+
+    extra = "".join('<a class="k" href="%s"><b>%s</b><span>%s</span></a>' % (h, _esc(t2), _esc(s2))
+                    for h, t2, s2 in _M_EXTRA.get(mod, []))
+    page = (
+        '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>%s · 灵度工坊</title>'
+        '<meta name="description" content="%s">'
+        '<style>%s</style></head>'
+        '<body data-module="%s" data-page="m-%s"><div class="w">'
+        '<a class="bk" href="../">← 全部页面</a>'
+        '<h1>%s</h1><p class="o">%s</p>'
+        '<a class="k p" href="%s"><b>%s</b><span>%s</span></a>'
+        '%s'
+        '<h2>这一页是什么</h2>'
+        '<ul><li>这是「%s」模块自己的页，打开就是它的说明与入口，不是首页副本。</li>'
+        '<li>下面这些入口都是独立网址，可以直接复制分享，不用带 #。</li>'
+        '<li>真实内容与进度在主站；这一页只负责说清这个模块能做什么、从哪进。</li></ul>'
+        '<footer>灵度工坊 · %s</footer></div></body></html>'
+    ) % (
+        _esc(title), _esc(txt), _M_CSS, _esc(mod), _esc(sub or mod),
+        _esc(nm), _esc(txt), main_href, _esc(main_txt), _esc(main_sub), extra,
+        _esc(nm), _esc(nm),
+    )
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(page)
     return d
+
+_bs = payload.get("banks") or {}
+_nb = len([1 for b in _bs.values() if (b.get("n") or 0)])
+_nq = sum((b.get("n") or 0) for b in _bs.values())
+_MOD_DESC = {
+    "plat": "站点定位与入口：四例入口、六个模块、逐条地址。这一页说清整站在做什么、从哪进。",
+    "bank": "%d 个题库、共 %d 题；每库一页、每题一址，按库刷或按段刷，答完就地看解析。" % (_nb, _nq),
+    "security": "网盾大师课 V7.0 的全量节点，可勾进度；进度只存这台设备的浏览器，换设备要自己导出。",
+    "cloud": "班级云库里的网盘分享清单，带提取码；每包一条独立网址，不只有一张总表。",
+    "vendors": "网盾 / 360 智榜样 / 众元 三家机构的公开页各存一份原文，一页一址。",
+    "volumes": "长文型与条目型知识卷，按章按节读；每卷、每节都有自己的网址。",
+    "passage": "一节知识点读完就地自测，题就从这一节里出。",
+    "lab": "四套练习台合在一个入口：文件与权限、网络命令、脚本、操作题。判分看的是命令执行后的输出，不是选项点对点错。",
+    "notes": "本机做题记录、正确率与错题清单；数据只存在这台设备，不上传、不跨设备。",
+    "final": "期末卷与套题：整卷计时做，做完看逐题对错。",
+    "syllabus": "课程大纲对照：教学进度与考纲节点怎么对上。",
+    "resources": "课件、链接与文档汇总，一处找齐。",
+    "wps": "WPS 与云文档入口；操作题在虚练台里按步骤做、按结果判分。",
+    "method": "背题的节奏与方法：先把题量摊平，再按天回看，不靠一口气刷完。",
+    "import": "上传题库、生成独立库页的工具入口；导入后每库每题目动成页。",
+    "legal": "来源、版权与免责说明：哪些是公开转载、哪些是自己写的，分开讲。",
+}
 
 for k, nm, ds, ch in MODS:
     ent = {"mod": k}
     if k == "passage":
         ent = {"mod": "volumes", "pg": "ict"}
-    _m_page(ent, "%s · %s" % (nm, ds.split("，")[0]), sub=k)
+    _m_page(ent, "%s · %s" % (nm, ds.split("，")[0]), sub=k, desc=_MOD_DESC.get(k, ds))
 for sk, sn, sd in LABS:
+    _labout = {"linux": "8 关文件与权限，命令敲对了才过。",
+               "vrp": "16 关真机同款命令，按配置结果判分。",
+               "py": "8 关脚本练习，跑通输出才算过。",
+               "wps": "41 题按步骤做，按结果判分。"}.get(sk, sd)
     if sk == "wps":
         # WPS 练习本体在 wps 模块（#wps2 区），独立页直接落到 wps 视图并定位练习
-        _m_page({"mod": "wps", "drill": True}, "%s · 虚练台" % sn, sub="lab-" + sk)
+        _m_page({"mod": "wps", "drill": True}, "%s · 虚练台" % sn, sub="lab-" + sk, desc=_labout)
     else:
-        _m_page({"mod": "lab", "sub": sk}, "%s · 虚练台" % sn, sub="lab-" + sk)
+        _m_page({"mod": "lab", "sub": sk}, "%s · 虚练台" % sn, sub="lab-" + sk, desc=_labout)
 
 # 知识卷每卷一页：打开直接进阅读器
 vol_rows = []
@@ -839,8 +936,14 @@ try:
         vid = v.get("id")
         if not vid:
             continue
-        _m_page({"mod": "volumes", "vol": vid}, v.get("title") or vid, sub="vol-" + vid)
         st = v.get("stats") or {}
+        _vd = "%s 字 · %s" % (st.get("chars") or 0, v.get("kindLabel") or "知识卷")
+        if st.get("sections"):
+            _vd += " · %d 章" % st["sections"]
+        elif st.get("articles"):
+            _vd += " · %d 篇" % st["articles"]
+        _vd += "；从第一节起逐节读，每节一条独立网址。"
+        _m_page({"mod": "volumes", "vol": vid}, v.get("title") or vid, sub="vol-" + vid, desc=_vd)
         vol_rows.append((vid, v.get("title") or vid, st.get("chars") or 0, v.get("kindLabel") or ""))
 except Exception as e:
     print("知识卷页跳过:", e)
@@ -853,8 +956,10 @@ try:
         vid = v.get("id")
         if not vid:
             continue
-        _m_page({"mod": "volumes", "pg": vid}, v.get("title") or vid, sub="pg-" + vid)
         st = v.get("stats") or {}
+        _m_page({"mod": "volumes", "pg": vid}, v.get("title") or vid, sub="pg-" + vid,
+                desc="%d 节 · %d 题；一节读完就地自测，标记只存这台设备。" % (
+                    st.get("lessons") or 0, st.get("questions") or 0))
         pg_rows.append((vid, v.get("title") or vid, st.get("lessons") or 0, st.get("questions") or 0))
 except Exception as e:
     print("篇式练习页跳过:", e)
