@@ -168,7 +168,8 @@ begin
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname in ('blog','public')
       and p.prokind = 'f'
-      and (p.proname like '%profile%')
+      and p.proname <> 'blog_profiles_write'     -- 刚建的那个写转发函数既不用改，也不能被改名
+      and (p.proname like '%profile%' or p.proname in ('is_admin','is_super_admin'))
   loop
     body := r.def;
     body := replace(body, 'blog.blog_profiles', 'public.profiles');
