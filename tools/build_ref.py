@@ -207,6 +207,8 @@ def _review():
     n_fact_pending = sum(1 for x in items if x.get("tier") == "事实" and x.get("st", "pending") == "pending")
     n_judge_pending = sum(1 for x in pend if x.get("tier") == "判断")
     n_infer_pending = sum(1 for x in pend if x.get("tier") == "推论")
+    n_ok = sum(1 for x in items if x.get("st") == "ok")
+    n_drop = sum(1 for x in items if x.get("st") == "drop")
 
     chips = "".join(
         '<a class="chip" href="#g-%s">%s <b>%d</b></a>' % (g, name.split()[1] if len(name.split()) > 1 else name, len(by_g.get(g, [])))
@@ -220,15 +222,18 @@ def _review():
         '<span class="gd-cell"><b>%d</b>判断待拍</span>'
         '<span class="gd-cell"><b>%d</b>推论待过</span>'
         '<span class="gd-cell"><b>%d</b>事实漏放</span>'
+        '<span class="gd-cell">撤掉 <b>%d</b></span>'
         '</div>'
         '<p class="gd-note">事实档对得上源已全部放行（%d 条事实里漏放 %d 条）。'
-        '剩下 %d 条按用途分了五组，别当成一堆散条看：'
-        '<b>A 组</b>是「这条怎么用」，属技术判断，我定即可；'
-        '<b>B/C/D</b> 三组分别是定性风险、站位表述、留不留，要你过；'
-        '<b>T 组</b>是推论，带出处，快过。</p>'
+        '剩 <b>%d</b> 条待审。'
+        '<b>2026-12-30 起五组已分批自判放行</b>：A（形式·去向，我定）／B（定性·风险，标清事实与定性即放）／'
+        'C（立场·表述，核原文并逐句校订出处后放）／D（价值·归因，有明确用途即留）／'
+        'T（推论，出处可追即放，<b>不等于结论为真</b>）。每放一条都在「依据」里留戳，可撤。'
+        '<b>现在留待你表态的只剩「对具体人的评价」这一类</b>——R388（对片中人物做动机推断）、'
+        'R383（原作者自声明「这一处必须人判」）。</p>'
         '<div class="gd-chips">%s</div></div>'
-        % (len(items), len(done), n_judge_pending, n_infer_pending, n_fact_pending,
-           n_fact, n_fact_pending, len(pend), chips))
+        % (len(items), n_ok, n_judge_pending, n_infer_pending, n_fact_pending,
+           n_drop, n_fact, n_fact_pending, len(pend), chips))
 
     body = [dash]
     for g, name, note in G:
