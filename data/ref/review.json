@@ -3642,6 +3642,33 @@
    "text": "**先说这条为什么值得信：它把仓库截图放上去了。** 六个项目，每个都给地址、都给页面截图（README、architecture.md、目录树、代码块），观众能自己顺着地址去核。**这是「截图当证据」的正确用法**——与那些只念稿、不给入口、不给页面的工具片正好相反。我按图里的地址逐个查了 api.github.com，**六个仓库全部存在、全部在 2026-12-25 之后有推送（都是活跃项目）、描述与片中说的一致**。这是本库里唯一一条「六个项目全部核实通过」的素材。**六个项目里，只有一个该你马上用：Orca。** 不是因为它星最多（22 万星），是因为它解决的那个问题正是你现在天天吃的亏——**「独立工作树隔离」**。你和另一条并行线在同一个 `/home/user/work/tiku-hub` 上抢写，共享同一个 `.git` 和同一个工作区，所以才会出现「我取号 R409、它顶成 R413、我再顶成 R429」这种连环撞车，也才会出现「build 五分钟、push 必被拒」的循环。**根子不在取号策略，在于两个人共用一个工作树。** Orca 的做法是：每个 bot 一个独立的 git worktree（独立的目录、独立的分支视图），任务拆开并行改，最后集中逐行审查再合。**这就是你要的那个隔离层，而且不必装 Orca 才能拿到它——`git worktree add` 是 git 自带的**，一个仓库可以同时挂多个工作目录、各自检出不同分支，互不干扰。Orca 只是把这件事做成了带手机端的成品。**先学它的做法，再决定要不要装它的产品。****Orca 的一个数字要正视：220,749 星配 15,123 个未关 issue。**这个比例不正常（一般项目星与 issue 比在几十比一），说明它要么用户量极大、要么有大量讨论帖和求功能帖积压。**星多不等于好用，先看 issue 里的人在抱怨什么。**它语言是 TypeScript、MIT 许可，「用自己的订阅跑一队 bot」——意味着你得自己有 Claude Code／Codex 这类订阅，它不替你付钱。**其余五个，按「能不用」排序**：**wondelai/skills（4,519 星，Shell，MIT，11 个 issue）——可用，但要看清它是什么。** 它是「把知名书籍的方法做成 67 个 agent skill，其中 14 个是带项目的 guided 演练」。**方法来自书，不是原创方法论**；价值在于把书里的流程落成可执行的文件，省掉你自己拆书这一步。你的 Skill 体系已经在跑，可以先抽它两三个 skill 对照写法，不必整套引进。**lusor-ai/lusor（2,755 星，TypeScript，MIT，15 个 issue）——值得留意，先别急着上。** 官方定位已经不只是「本机 adb 操控」，而是「在云上规模化部署真 iPhone 与 Android」。片里演示的是本机通道（Wi-Fi adb／USB、iOS 走 idb）。**这条对你的意义是：真机操控不必靠截图坐标猜，可以读界面控件树再按快照点**——这正是你一直说的「结构化接口优先、截图坐标兜底」，它把前者做成了产品。**thisnick/agent-wechat（4,052 星，Rust，MIT，71 个 issue，1,754 个 fork）——能看，别拿真号试。** fork 数与星数之比 0.43，异常高，通常意味着「很多人 fork 回去自己改才用得成」。**它的风险是明确的：第三方客户端接入微信，违反平台协议，有封号风险。**这片子做对了一件事——字幕直接打「建议只用测试号」，README 也给「不需要真号、先跑内置样例」的路径。**这个提示比功能本身重要。****Agent-Reach（128,974 星，Python，MIT，305 个 issue）——它自己写着「zero API fees」，这句话就是它的风险说明书。** 一个 CLI 读 Twitter／Reddit／YouTube／Bilibili／小红书而不付 API 费，走的是抓取通道；**抓取这些平台内容通常违反各平台服务条款，且会随平台改版随时失效**（所以它才有 305 个 open issue，大多是「XX 平台又不行了」）。它对你不是不能用的工具，是**「随时会坏」的工具**——别把关键流程挂在它上面。**Decepticon（28,623 星，Python，**Apache-2.0**，109 个 issue）——这是六个里唯一要划红线的。** 仓库自己的描述是「**Autonomous Hacking Agent for Red Team**」，片中标题写「协调授权安全测试与蓝队调查」，**「授权」两个字是它的合法边界，不是它的功能边界**。它是攻击工具：10 个按 kill chain（侦察／利用／后渗透／漏洞研究／域与云与智能合约／逆向／分析）分组的 agent，配双网络沙箱隔离。**用于自己的靶场、CTF、有书面授权的渗透测试，是正当的；用于任何没有授权的东西，就是违法的。** 这条界限不清楚的人不要碰它。它对你专业方向（网络工程）有价值的部分是**那套双网络隔离的架构设计**——管理面与打击面分开，这个思路本身可以学，不必跑它的攻击链。**最后记一个反差**：这条是本库里数据最惨的一条（0 赞 1 评），也是核验最实的一条（六仓库全真、全活跃）。**工具类内容的宿命就是这样——它不制造情绪，所以不传播；但它能省你的时间，所以值得存。**这跟你那些 13 万赞的情绪片正好是一枚硬币的两面。",
    "basis": "16 帧画面（第 1、3、5、7、9、11、13、15、16 帧）；六个仓库地址、片中要点句为帧内直读；六个仓库的 stars／forks／language／license／pushed_at／open_issues 为 2026-12-29 GitHub API 实测值；「Independent worktree isolation 能解决当前撞车」为我的推论（依据 git worktree 机制与片内所述功能）；「抓取平台内容有条款与失效风险」「Decepticon 为攻击工具须限授权使用」为我的判断；未实际安装运行任何一项，功能可用性未验证。",
    "st": "pending"
+  },
+  {
+   "id": "R465",
+   "src": "道可道Science（WIdIpE0oSmQ）",
+   "page": "/ref/links/#072 比哥德尔更深处：柴廷不完备与计算不可约",
+   "tier": "事实",
+   "text": "**柴廷不完备与 Calude & Jürgensen 2005 的原话，逐字核对如下**。**柴廷 1974 年定理形式**（Calude 讲义）：「对每一个有限指定、可靠、一致、足以形式化算术的理论，存在正常数 M，使得任何形如『H(x) > m』的句子在该理论中不可证，除非 m < M；而存在无穷多个 m > M 的真句子『H(x) > m』，每一个都不可证。」**Calude & Jürgensen 2005（Advances in Applied Mathematics 35(1)，DOI 10.1016/j.aam.2004.10.003）原话**：「**the probability that a true sentence of length n is provable in the theory tends to zero when n tends to infinity, while the probability that a sentence of length n is true is strictly positive.**」**因此视频画面「随着命题长度趋于无穷，真命题中可被证明的比例趋向于 0」逐字准确。** **但口播换算成「99% 以上的数学定理无法通过公理系统证明」——这是解释性换算，非定理结论**：「趋近于 0」是 n→∞ 的极限陈述，**不等于「当前 99% 的定理证不出来」**。**画面严谨，口播放大。**",
+   "basis": "Calude《Is complexity a source of incompleteness?》aam.pdf 与 arXiv math/0408144；ACM DL 摘要；Calude 讲义 incomplet_beamHandout.pdf（柴廷定理形式）；画面 s2 字卡直读。",
+   "st": "pending"
+  },
+  {
+   "id": "R466",
+   "src": "道可道Science（WIdIpE0oSmQ）",
+   "page": "/ref/links/#072 比哥德尔更深处：柴廷不完备与计算不可约",
+   "tier": "事实",
+   "text": "**阿诺尔德那段：大意全对，年份错，一句归属存疑**。**原文出自 1997-03-07 巴黎 Palais de Découverte 演讲《On teaching mathematics》，不是 1998 年。** 原话：**「Mathematics is a part of physics. Physics is an experimental science, a part of natural science. Mathematics is the part of physics where experiments are cheap.」**（视频此句引对）；原文续：**「In the middle of the twentieth century it was attempted to divide physics and mathematics. The consequences turned out to be catastrophic. Whole generations of mathematicians grew up without knowing half of their science and, of course, in total ignorance of any other sciences.」**——**视频「培养出一代只会玩公理游戏，既不会算也不会用的人」是意译；原文更狠的是「既不懂本学科的另一半，也完全不懂任何其他科学」**。**但「证明之于数学就像拼写之于诗歌——必要，但不是诗本身」一句，未核到是阿诺尔德原文**，视频归给阿诺尔德，**归属存疑，不能当引文用**。 **另：数学分支数量核得极准**——**MSC2020 共 63 个两位数大类、529 个三位数分类、6,022 个五位数分类**，**视频「5,000 到 1 万」正落在 6,022 上**；「千分之一达博士水平」为比喻非数据（6,022×0.1%≈6）。**沃尔夫勒姆的计算不可约全程未点名**：**Wolfram《A New Kind of Science》(2002) p.739「no substantial shortcut is available」，最经典例子即三邻域 rule 30**，与视频「由上方三个格子决定」完全对应。",
+   "basis": "Arnold《On teaching mathematics》原文（Inria 存档，1997-03-07）；腾讯新闻中文译本 2023-08-15；msc2020.org 官方统计；arXiv 2406.10274；Wolfram MathWorld／wolframscience.com p.745；《A New Kind of Science》ch12-sec6。",
+   "st": "pending"
+  },
+  {
+   "id": "R467",
+   "src": "道可道Science（WIdIpE0oSmQ）",
+   "page": "/ref/links/#072 比哥德尔更深处：柴廷不完备与计算不可约",
+   "tier": "判断",
+   "text": "**这是全库论证最完整的一条，也是唯一一条「给出可反驳判决」的科普**——**它不只讲知识，它下了一个可以被证伪的判断（数学将转向计算中心主义）。** **而它 55,469 赞与 063（AI 证 BSD，赞 17）之间的 3,263 倍差距，修正了我一直低估的那一维**：**063 给的是「事实」（你得先知道 BSD 是什么才有感觉），072 给的是「判决」（数学最大瓶颈不是证明，你只需要觉得有道理就能转述）**——**事实要求前置知识，判决不要求；判决还自带六个可单独说出去的子判断。** **所以「门槛越低扩散越广」要改写成**：**门槛低不只是「简单」，更准确是「不需要前置知识就能产生立场」——072 门槛很高（听懂柴廷不易），但它的结论不需要听懂也能站队。** **一处分寸**：**「99%」是这条最容易被拿走、也最容易被证伪的部分**——**定理说「命题越来越长时可证比例趋于 0」，不是「现在 99% 证不出来」**。**前者是趋势，后者是控诉**；而这条片子画面给的是趋势、口播给的是控诉，两者在同一条视频里并存。归「AI 与大模型」。",
+   "basis": "由 063／072 两条「给事实 vs 给判决」的传播效率直接对照得出；「门槛」定义修正为我据本条与 066／070 的差异归纳；「趋势／控诉」之别由画面字卡与口播原句比对。",
+   "st": "pending"
   }
  ]
 }
