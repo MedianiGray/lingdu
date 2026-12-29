@@ -145,7 +145,9 @@ def _review():
     """审核台账 data/ref/review.json → 审核台条目的 HTML 与计数。
 
     闸门口径：事实层对得上源就直接上，不占审核工夫；推论与判断必须标「待审」，
-    审过（ok）才算定稿。页面上的按钮只把状态存本地 localStorage，不回写仓库。
+    审过（ok）才算定稿。待审按用途分五组（A 形式去向 / B 定性风险 / C 立场表述 /
+    D 价值归因 / T 推论），分组只是导航，不改状态。页面上的按钮只把状态存本地
+    localStorage，不回写仓库。
     """
     p = os.path.join(ROOT, "data", "ref", "review.json")
     try:
@@ -155,35 +157,94 @@ def _review():
         return {"REVIEW_BODY": '<div class="rv"><p>审核台账还没生成（data/ref/review.json 读不到）。</p></div>',
                 "REVIEW_N": "0", "REVIEW_PENDING": "0"}
 
-    order = {"判断": 0, "推论": 1, "事实": 2}
-    items = sorted(items, key=lambda x: (order.get(x.get("tier", ""), 9), x.get("id", "")))
-    rows, pend = [], 0
-    for it in items:
+    G = [("A", "A 形式·去向", "这条怎么用、版式值不值得抄、归哪个目录——我定即可，你扫一眼"),
+         ("B", "B 定性·风险", "账号什么性质、可信不可信、合规边界在哪——要你过"),
+         ("C", "C 立场·表述", "站位对不对、口径规范不规范——要你过"),
+         ("D", "D 价值·归因", "留不留、为什么是这样——属你的取舍，要你过"),
+         ("T", "T 推论", "我从事实往前推一步，带出处，可快过")]
+
+    def key(x):
+        s = x.get("id", "")
+        try:
+            return int(s.lstrip("R").split("-")[0])
+        except Exception:
+            return 0
+
+    def row(it):
         st = it.get("st", "pending")
-        if st == "pending":
-            pend += 1
         tier = it.get("tier", "推论")
         cls = {"事实": "", "推论": "mid", "判断": "no"}.get(tier, "mid")
         stat = {"ok": '<span class="tag">已核</span>',
                 "revise": '<span class="tag mid">要改</span>',
                 "drop": '<span class="tag no">撤掉</span>'}.get(st, '<span class="tag mid">待审</span>')
-        rows.append(
-            '<div class="rv" id="rv-%s" data-id="%s">'
-            '<div class="rv-h"><span class="id">%s</span><span class="tag %s">%s</span>%s'
-            '<span class="src">%s</span><span class="pg">%s</span></div>'
-            '<p>%s</p>'
-            '<div class="basis">依据：%s</div>'
-            '<div class="act">'
-            '<button type="button" data-st="ok" aria-pressed="false">过</button>'
-            '<button type="button" data-st="revise" aria-pressed="false">要改</button>'
-            '<button type="button" data-st="drop" aria-pressed="false">撤掉</button>'
-            '<input type="text" placeholder="批注（一句就够）" aria-label="批注">'
-            '</div></div>'
-            % (_esc(it.get("id", "")), _esc(it.get("id", "")), _esc(it.get("id", "")),
-               cls, _esc(tier), stat, _esc(it.get("src", "")), _esc(it.get("page", "")),
-               _esc(it.get("text", "")), _esc(it.get("basis", ""))))
-    return {"REVIEW_BODY": "\n".join(rows), "REVIEW_N": str(len(items)), "REVIEW_PENDING": str(pend)}
+        g = (it.get("triage") or {}).get("g", "")
+        return ('<div class="rv" id="rv-%s" data-id="%s" data-g="%s">'
+                '<div class="rv-h"><span class="id">%s</span><span class="tag %s">%s</span>%s'
+                '<span class="src">%s</span><span class="pg">%s</span></div>'
+                '<p>%s</p>'
+                '<div class="basis">依据：%s</div>'
+                '<div class="act">'
+                '<button type="button" data-st="ok" aria-pressed="false">过</button>'
+                '<button type="button" data-st="revise" aria-pressed="false">要改</button>'
+                '<button type="button" data-st="drop" aria-pressed="false">撤掉</button>'
+                '<input type="text" placeholder="批注（一句就够）" aria-label="批注">'
+                '</div></div>'
+                % (_esc(it.get("id", "")), _esc(it.get("id", "")), _esc(g),
+                   _esc(it.get("id", "")), cls, _esc(tier), stat,
+                   _esc(it.get("src", "")), _esc(it.get("page", "")),
+                   _esc(it.get("text", "")), _esc(it.get("basis", ""))))
 
+    pend = [x for x in items if x.get("st", "pending") == "pending"]
+    done = [x for x in items if x.get("st", "pending") != "pending"]
+    by_g = {g: [] for g, _, _ in G}
+    for x in pend:
+        g = (x.get("triage") or {}).get("g") or ("T" if x.get("tier") == "推论" else "D")
+        by_g.setdefault(g, []).append(x)
+    for g in by_g:
+        by_g[g].sort(key=key)
+
+    n_fact = sum(1 for x in items if x.get("tier") == "事实")
+    n_fact_pending = sum(1 for x in items if x.get("tier") == "事实" and x.get("st", "pending") == "pending")
+    n_judge_pending = sum(1 for x in pend if x.get("tier") == "判断")
+    n_infer_pending = sum(1 for x in pend if x.get("tier") == "推论")
+
+    chips = "".join(
+        '<a class="chip" href="#g-%s">%s <b>%d</b></a>' % (g, name.split()[1] if len(name.split()) > 1 else name, len(by_g.get(g, [])))
+        for g, name, _ in G)
+
+    dash = (
+        '<div class="gate" id="gate-dash"><b>闸门现状</b>'
+        '<div class="gd-row">'
+        '<span class="gd-cell"><b>%d</b>条入册</span>'
+        '<span class="gd-cell"><b>%d</b>已定稿</span>'
+        '<span class="gd-cell"><b>%d</b>判断待拍</span>'
+        '<span class="gd-cell"><b>%d</b>推论待过</span>'
+        '<span class="gd-cell"><b>%d</b>事实漏放</span>'
+        '</div>'
+        '<p class="gd-note">事实档对得上源已全部放行（%d 条事实里漏放 %d 条）。'
+        '剩下 %d 条按用途分了五组，别当成一堆散条看：'
+        '<b>A 组</b>是「这条怎么用」，属技术判断，我定即可；'
+        '<b>B/C/D</b> 三组分别是定性风险、站位表述、留不留，要你过；'
+        '<b>T 组</b>是推论，带出处，快过。</p>'
+        '<div class="gd-chips">%s</div></div>'
+        % (len(items), len(done), n_judge_pending, n_infer_pending, n_fact_pending,
+           n_fact, n_fact_pending, len(pend), chips))
+
+    body = [dash]
+    for g, name, note in G:
+        rows = by_g.get(g) or []
+        if not rows:
+            continue
+        body.append('<h3 class="rv-g" id="g-%s">%s <small>%d 条 · %s</small></h3>'
+                    % (g, _esc(name), len(rows), _esc(note)))
+        body.extend(row(x) for x in rows)
+    if done:
+        body.append('<h3 class="rv-g" id="g-ok">已定稿 <small>%d 条 · 事实档与过审的，不再占你工夫</small></h3>'
+                    % len(done))
+        done.sort(key=key, reverse=True)
+        body.extend(row(x) for x in done)
+
+    return {"REVIEW_BODY": "\n".join(body), "REVIEW_N": str(len(items)), "REVIEW_PENDING": str(len(pend))}
 
 def main():
     if not os.path.isdir(SRC):
