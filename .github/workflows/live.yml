@@ -4,8 +4,10 @@ name: live-collect
 # 只读公开 RSS / API；数据库那一步只在配了密钥时才执行，没配就如实跳过、不报成功
 on:
   schedule:
-    # 每小时一次（UTC :17，北京时间 +8）。GitHub cron 在高峰会延迟几分钟到十几分钟，属正常
-    - cron: "17 * * * *"
+    # 每 20 分钟一次（不是每小时）：GitHub 免费计划的 schedule 会被成片跳过——
+    # 实测每小时一次的 cron 在两天里只成功落成 8 个小时桶（应 48 个），页面因此出现 3–4 小时断流。
+    # 密到 20 分钟，等于每小时有 3 次命中机会；无变化时最后一步不提交，不会制造空提交噪音。
+    - cron: "*/20 * * * *"
   workflow_dispatch:        # 手动跑一次，用来验证改动
   push:
     paths:                  # 改了源清单/采集器/入库脚本，顺手跑一次，别等到下个整点
@@ -15,6 +17,10 @@ on:
       - "tools/live_to_db.py"
       - "tools/build_live.py"
       - ".github/workflows/live.yml"
+      # 寄生触发：仓库里其它自动任务（如 ref(pages) 重建）一提交，就顺带刷一次采集；
+      # 明确排除本任务自己的产物目录，避免自激循环。
+      - "docs/ref/**"
+      - "!docs/ref/live/**"
 
 permissions:
   contents: write           # 需要回写 feed.json / run.json 与页面
@@ -37,9 +43,9 @@ jobs:
       - name: 抓取（纯标准库，无 pip 依赖）
         run: python3 tools/live_collect.py
 
-      # 入库：没有密钥就跳过（脚本自己会写 skipped），有密钥但写失败则整步失败、不静默
+      # 入库：没有密钥就跳过（脚本自己会写 skipped）；有密钥但写失败就让这一步真红，
+      # 别再用 continue-on-error 吞掉——入库失败却显示绿，是最难查的那类"功能有问题"。
       - name: 入库（配了 SUPABASE_* 才写）
-        continue-on-error: true
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
@@ -53,6 +59,9 @@ jobs:
       # 只重建这一页：build_live.py 同时写 site/ref/live 与 docs/ref/live
       # （整站 build_ref 要遍历七千多页做排版收敛，定时任务用不上，还容易改到别人的文件）
       - name: 重建采集台页面
+        # if: always() —— 即使入库那步红了，页面也要重建：重建时会如实写「读库失败：…」，
+      # 而不是让线上停在上一版看起来正常的数据上。
+        if: always()
         # 这里必须带上密钥：页面数据源以统一大库为准，构建时要读 public.live_items 全量；
         # 不带就只有 feed.json 快照，页面会如实标「本地快照」而不是装作读了库。
         env:

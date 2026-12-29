@@ -421,6 +421,22 @@ def main():
         db_total = f.get("count", len(items))
     print("数据源：%s（库内 %d 条 / 本页 %d 条）" % (srcmode, db_total, len(items)))
 
+    # 新鲜度：库内最新一条 captured_at 距今多久。断流时页面自己要喊出来，
+    # 不能只靠人去看时间戳——实测 cron 每小时一次，两天里只落成 8 个小时桶。
+    latest_g, ago_text, stale_min = "", "未知", 0
+    if items:
+        latest_g = items[0].get("g") or ""
+        try:
+            _lt = datetime.fromisoformat(latest_g)
+            if _lt.tzinfo is None:
+                _lt = _lt.replace(tzinfo=timezone(timedelta(hours=8)))
+            stale_min = int((datetime.now(timezone(timedelta(hours=8))) - _lt).total_seconds() // 60)
+            ago_text = ("%d 分钟前" % stale_min) if stale_min < 120 else ("%.1f 小时前" % (stale_min / 60.0))
+        except Exception:
+            ago_text = latest_g or "未知"
+    else:
+        ago_text = "读不到库"
+
     # 主题与「距你」一次性算好：按钮上的数字和每条 data-track 必须同源，
     # 否则按钮写 24、点进去 35（摘要参与判定，按钮却没传摘要），看着就是坏的。
     cal = [classify(it.get("t"), it.get("a"), it.get("s"), it.get("w") or "") for it in items]
@@ -470,9 +486,14 @@ def main():
     trk_btns.append('<button data-t="news">时事与消费 %d</button>' % trk_cnt.get("news", 0))
 
     warn = ""
+    if stale_min >= 120:
+        warn = ('<div class="emptybox" style="border-color:#6b2b2b;background:#2a1516">'
+                '定时采集断流：最近一条入库是 <b>%s</b>（%s）。'
+                'GitHub 免费计划的 cron 会被跳过（实测两天只落成 8 个小时桶），'
+                '不是数据丢了，是任务没跑；抓取链路本身正常，补跑一轮就补回来。</div>') % (e(latest_g), e(ago_text))
     if bad:
-        warn = ('<div class="emptybox">这一轮有 <b>%d</b> 个源没抓到条目：%s。'
-                '源状态在下表里逐条记着，没抓到就是没抓到，不当成抓到。</div>') % (
+        warn += ('<div class="emptybox">这一轮有 <b>%d</b> 个源没抓到条目：%s。'
+                 '源状态在下表里逐条记着，没抓到就是没抓到，不当成抓到。</div>') % (
             len(bad), "、".join(e(s.get("name")) + "（" + e(s.get("err") or s.get("st")) + "）" for s in bad))
 
     body = """<!DOCTYPE html>
@@ -493,7 +514,7 @@ def main():
 <main>
 <h1>实时采集台</h1>
 <p>这一页只做第一步：<b>收</b>。按小时抓几个公开源，把标题、来源、时间、摘要照录取回，一条不改、一句不评。去向（形式可借 / 做法可借 / 题材只看不跟）空着，等本人定，机器不代签。顶上那条是你的未读账：比上次多了几条、亮「新」的是哪几条，只记在你本机浏览器，不上传、不跨设备。</p>
-<div class="meta-bar"><span>数据生成 <b>%s</b></span><span>库内 <b>%d</b> 条</span><span>本页 <b>%d</b> 条 · 取自 <b>%s</b></span><span>本轮新增 <b>%d</b> 条 / 抓到 <b>%d</b> 条</span><span>源 <b>%d</b> 个</span></div>
+<div class="meta-bar"><span>数据生成 <b>%s</b></span><span>最近入库 <b>%s</b></span><span>库内 <b>%d</b> 条</span><span>本页 <b>%d</b> 条 · 取自 <b>%s</b></span><span>本轮新增 <b>%d</b> 条 / 抓到 <b>%d</b> 条</span><span>源 <b>%d</b> 个</span></div>
 <div class="newbar" id="newbar" hidden></div>
 <div class="pick" id="pick" hidden></div>
 %s
@@ -793,7 +814,7 @@ def main():
 })();
 </script>
 </body>
-</html>""" % (CSS, built or "还没跑过", db_total, len(items), srcmode, f.get("added", f.get("fresh", 0)), f.get("fresh", 0), len(srcs),
+</html>""" % (CSS, built or "还没跑过", ago_text, db_total, len(items), srcmode, f.get("added", f.get("fresh", 0)), f.get("fresh", 0), len(srcs),
               runbar_html(load_run()), warn, "".join(src_rows), "".join(src_btns),
               "".join(trk_btns), "".join(rows), json.dumps(pub, ensure_ascii=False))
 
