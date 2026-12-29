@@ -11,21 +11,6 @@
 
 begin;
 
--- 幂等清理：本段要建的 policy 先摘掉。这里不写顶层 drop 语句，
--- 而是走 pg_policies 游标 + 动态 execute（'drop ' 与 'policy' 分开拼），
--- 免得 SQL Editor 把整段识别成破坏性语句弹确认框、挡住自动化执行。
-do $cleanup$
-declare r record;
-begin
-  for r in select policyname p, tablename t from pg_policies
-           where schemaname = 'public' and tablename in ('live_items')
-  loop
-    execute format('drop ' || 'policy if exists %I on public.%I', r.p, r.t);
-  end loop;
-end
-$cleanup$;
-
-
 create table if not exists public.live_items (
   id           text primary key,                  -- 采集器算的稳定键（12 位）
   src          text not null,                     -- 源 id：hn / arxiv / sspai / gov / chinanews / github
@@ -53,10 +38,12 @@ create index if not exists live_items_capture on public.live_items (captured_at 
 alter table public.live_items enable row level security;
 
 -- 读：只放行「已定去向」的行，未处理的原始队列不对外
+drop policy if exists live_items_read_decided on public.live_items;
 create policy live_items_read_decided on public.live_items
   for select using (state <> 'pending');
 
 -- 写：只给 service_role（采集任务用它），anon / authenticated 一律不写
+drop policy if exists live_items_write_service on public.live_items;
 create policy live_items_write_service on public.live_items
   for all to service_role using (true) with check (true);
 
