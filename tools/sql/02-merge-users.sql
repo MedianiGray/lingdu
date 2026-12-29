@@ -43,11 +43,34 @@ begin
     alter table public.profiles alter column email drop not null;
   end if;
 end $$;
--- username 唯一（博客侧语义），空值不参与唯一
+-- ---------------------------------------------------------------- 1.5
+-- 建唯一索引前必须先消歧：两个不同 id 撞同一个用户名，会让整段 DDL 事务报错回滚。
+-- 处理原则：保留最早的那个，后来的清空用户名（数据不丢，只是放弃重名，notice 留痕）。
 do $$
+declare r record; n int := 0; dup int;
 begin
-  if not exists (select 1 from pg_indexes where schemaname='public' and indexname='profiles_username_key') then
-    create unique index profiles_username_key on public.profiles (lower(username)) where username is not null;
+  if exists (select 1 from information_schema.tables
+             where table_schema='public' and table_name='blog_profiles' and table_type='BASE TABLE') then
+    for r in
+      select id, username from (
+        select id, username,
+               row_number() over (partition by lower(username) order by created_at nulls last, id) as rn
+        from public.blog_profiles
+        where username is not null
+      ) t where rn > 1
+    loop
+      update public.blog_profiles set username = null where id = r.id;
+      raise notice '用户名重复，已置空：id=% 原用户名=%', r.id, r.username;
+      n := n + 1;
+    end loop;
+    raise notice 'blog_profiles 内重名消歧 % 条', n;
+  end if;
+  -- profiles 侧（补列后一般是全 NULL）也查一遍，有重名就明说出来，不静默失败
+  select count(*) into dup from (
+    select lower(username) from public.profiles where username is not null
+    group by 1 having count(*) > 1) d;
+  if dup > 0 then
+    raise notice '注意：profiles 内已有 % 组重名，将在建唯一索引时报错，需人工处理', dup;
   end if;
 end $$;
 
@@ -76,6 +99,16 @@ begin
   end if;
 end $$;
 
+-- ---------------------------------------------------------------- 2.5
+-- 搬到 profiles 之后再建唯一索引（顺序不能反：先建索引再搬迁，撞名会直接炸）
+do $$
+begin
+  if not exists (select 1 from pg_indexes where schemaname='public' and indexname='profiles_username_key') then
+    create unique index profiles_username_key on public.profiles (lower(username)) where username is not null;
+    raise notice '已建唯一索引 profiles_username_key';
+  end if;
+end $$;
+
 -- ---------------------------------------------------------------- 3
 -- 外键重定向：所有引用 blog_profiles 的 FK 改指 profiles（先删后建，保住原 on delete 行为）
 do $$
@@ -91,6 +124,7 @@ begin
       execute format('alter table %s drop constraint %I', r.tbl, r.conname);
       ddl := regexp_replace(r.def, 'REFERENCES\s+public\.blog_profiles', 'REFERENCES public.profiles');
       ddl := regexp_replace(ddl, 'REFERENCES\s+blog_profiles', 'REFERENCES public.profiles');
+      ddl := regexp_replace(ddl, 'REFERENCES\s+"?blog_profiles"?', 'REFERENCES public.profiles');
       execute format('alter table %s add constraint %I %s', r.tbl, r.conname, ddl);
       raise notice 'FK 重定向: % -> profiles', r.conname;
     end loop;
@@ -187,7 +221,7 @@ end $$;
 
 -- ---------------------------------------------------------------- 8
 -- blog schema 旧地址跟随（原来指基表，改名后要指过来）
-drop view if exists blog.profiles;
+drop view if exists blog.profiles cascade;
 create view blog.profiles with (security_invoker = true) as
 select * from public.blog_profiles;
 grant select on blog.profiles to anon, authenticated, service_role;
