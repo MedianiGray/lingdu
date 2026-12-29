@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# 重建触发 2026-12-29T13:5x：ref(pages) 那类旧模板重建会把本页砍回 63KB 无勾选版，
+# 这里改一行让 Actions 走一次 v2 构建，产物与守卫都会把状态拉回真版本。
 # -*- coding: utf-8 -*-
 """把 data/live/feed.json 渲染成 site/ref/live/index.html，同时直出 docs/ref/live/index.html。
 
