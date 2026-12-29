@@ -368,12 +368,21 @@ body.has-pk main{padding-bottom:120px}
       return;
     }
     var rows = ids.map(function(id){ return {item_id: id, action: 'keep', device: dev()}; });
-    call('live_picks?on_conflict=item_id,device', rows, 'resolution=ignore-duplicates,return=minimal')
+    // 只做纯 INSERT：本库 RLS 只给 insert，upsert（merge/ignore-duplicates）在 Postgres
+    // 侧会撞 RLS 被拒；重复靠 (item_id,device) 唯一键返回 409，碰 409 就逐条补一遍，
+    // 已记过的当成功跳过——效果与幂等 upsert 一致，但只用到 insert 权限。
+    function once(row){
+      return call('live_picks', row).then(function(x){
+        if (!x.ok && x.status !== 409) throw new Error('HTTP ' + x.status);
+      });
+    }
+    call('live_picks', rows)
       .then(function(r){
-        // 201=新写入；409=这条本机早就记过（唯一键 (item_id,device) 已存在），都算成功
-        if (!r.ok && r.status !== 409) throw new Error('HTTP ' + r.status);
-        return call('rpc/live_pick_count');
+        if (r.ok) return null;
+        if (r.status !== 409) throw new Error('HTTP ' + r.status);
+        return Promise.all(rows.map(once));
       })
+      .then(function(){ return call('rpc/live_pick_count'); })
       .then(function(r){ return r.json(); })
       .then(function(n){
         st.textContent = '这次记了 ' + ids.length + ' 条 · 库里共 ' + (typeof n === 'number' ? n : 0) + ' 条';
