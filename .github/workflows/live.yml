@@ -55,6 +55,20 @@ jobs:
       - name: 重建采集台页面
         run: python3 tools/build_live.py
 
+      # 防回退守卫：仓库里只要出现「旧副本全量覆盖」，这里立刻红，别等线上少功能才发现
+      - name: 版本守卫（采集台 v2）
+        run: |
+          set -e
+          n=$(wc -l < tools/build_live.py)
+          if [ "$n" -lt 500 ]; then
+            echo "::error::tools/build_live.py 只有 $n 行（v2 应 ≥500），疑似被旧副本覆盖"
+            exit 1
+          fi
+          grep -q "build-live:v2" docs/ref/live/index.html || { echo "::error::产物缺 <!-- build-live:v2 --> 版本标记"; exit 1; }
+          grep -q "function once(row)" docs/ref/live/index.html || { echo "::error::产物缺接库写入函数 once(row)"; exit 1; }
+          test -s data/live/pub.json || { echo "::error::data/live/pub.json 缺失，页面会退回「未接库」"; exit 1; }
+          echo "守卫通过：build_live.py ${n} 行；产物含 v2 标记与 once(row)；pub.json 在位"
+
       - name: 只有内容真变了才提交
         run: |
           set -e

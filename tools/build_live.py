@@ -2,6 +2,11 @@
 # -*- coding: utf-8 -*-
 """把 data/live/feed.json 渲染成 site/ref/live/index.html，同时直出 docs/ref/live/index.html。
 
+【版本】build-live v2 —— 带多选、直落 Supabase 统一大库（public.live_picks）。
+  判真伪的三条硬标记：本文件 ≥500 行；产物含 `<!-- build-live:v2`；
+  产物含 `function once(row)`（RLS 只给 INSERT，upsert 会被拒，重复走 409 逐条补）。
+  任何一条不成立，就是被旧副本盖回去了。
+
 页面只呈现 feed.json 里已有的东西，不在这里补任何判断：
   · 事实项：标题、来源、时间、摘要 —— 照 feed.json 原样出，页面上不重写；
   · 去向项：k 为空就显示「待定」，不替本人填。
@@ -10,6 +15,7 @@
 import html
 import json
 import os
+import urllib.request
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,7 +60,149 @@ ul.live .lk{margin-top:5px;font-size:11.5px;color:#A9761F}
 .runbar.warn b{color:#7A2C1B}
 .runbar.ok{border-color:#6FAF8E;background:#F1F8F4;color:#0A4B36}
 .runbar.ok b{color:#0A4B36}
+/* 未读：只记在本机浏览器，每次进来先告诉你「比上次多了什么」 */
+.newbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px;padding:10px 14px;
+  border:1px solid #6FAF8E;border-radius:10px;background:#F1F8F4;color:#0A4B36;font-size:12.5px;line-height:1.7}
+.newbar b{font-weight:600;font-size:14px}
+.newbar button{margin-left:auto;border:1px solid #6FAF8E;background:#fff;color:#0A4B36;border-radius:8px;
+  padding:4px 11px;font:inherit;font-size:12px;cursor:pointer}
+.newbar.quiet{border-color:var(--line);background:var(--card);color:var(--dim)}
+.newbar.quiet button{border-color:var(--line);color:var(--dim);background:transparent}
+ul.live li.isnew{box-shadow:inset 3px 0 0 #0E5A46;padding-left:11px;
+  background:linear-gradient(90deg,rgba(14,90,70,.055),transparent 46%)}
+ul.live li.isnew .lt::after{content:"新";display:inline-block;margin-left:7px;padding:1px 6px;
+  border-radius:999px;background:#0E5A46;color:#fff;font-size:10px;line-height:1.5;vertical-align:2px;
+  font-family:-apple-system,sans-serif}
+/* 主题与距离的粗标：机器初判，判错了信息也不丢，全量流一条不少 */
+ul.live .lm i.trk{border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--dim)}
+ul.live .lm i.rel{border-radius:999px;padding:1px 7px}
+ul.live .lm i.r-near{background:rgba(14,90,70,.1);color:#0A4B36;border:1px solid #9CC7B4}
+ul.live .lm i.r-mid{background:rgba(169,118,31,.1);color:#8A6118;border:1px solid #D9C49A}
+ul.live .lm i.r-far{color:#9AA8A2;border:1px solid var(--line)}
+.pick{border:1px solid #9CC7B4;border-radius:12px;padding:12px 14px;margin:12px 0 4px;background:#F5FBF8}
+.pick h3{margin:0 0 4px;font-size:13.5px;color:#0A4B36}
+.pick .phint{font-size:11.5px;color:#5C7A6C;margin:0 0 8px;line-height:1.7}
+.pick ul{list-style:none;margin:0;padding:0}
+.pick li{padding:6px 0;border-top:1px solid #DCEAE3;font-size:13.5px;line-height:1.6}
+.pick li:first-child{border-top:0;padding-top:0}
+.pick li a{color:#12211C}
+.pick .pm{display:block;font-size:11px;color:#6B8078;font-family:ui-monospace,Consolas,monospace;margin-top:2px}
+.pick .none{font-size:12px;color:#6B8078}
+.fhint{font-size:11.5px;color:var(--dim);line-height:1.75;margin:-2px 0 12px}
+.fhint b{color:var(--fg);font-weight:600}
+/* 多选：勾几条记几条，数字当场加；不勾就还是原来的只看 */
+ul.live li{position:relative;padding:13px 2px 13px 32px}
+ul.live li.isnew{padding-left:34px}
+ul.live .pk{position:absolute;left:2px;top:12px;display:block;width:26px;height:26px;cursor:pointer;z-index:2}
+ul.live .pk input{position:absolute;left:0;top:0;width:26px;height:26px;margin:0;opacity:0;cursor:pointer}
+ul.live .pk i{display:block;width:20px;height:20px;margin:3px;border:1.5px solid #C4CFC9;border-radius:6px;background:#fff}
+ul.live .pk input:focus-visible + i{outline:2px solid #0E5A46;outline-offset:2px}
+ul.live .pk input:checked + i{background:#0E5A46;border-color:#0E5A46;position:relative}
+ul.live .pk input:checked + i::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;
+  border:2px solid #fff;border-top:0;border-left:0;transform:rotate(40deg)}
+ul.live li.pkd .lt a{color:var(--dim)}
+.pkbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:70;display:flex;flex-wrap:wrap;gap:9px;
+  align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:10px 13px;box-shadow:0 8px 26px rgba(20,30,26,.16);font-size:13px;line-height:1.5}
+.pkbar[hidden]{display:none}
+.pkbar .pkn b{font-size:16px;color:#0E5A46}
+.pkbar button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;
+  font:inherit;font-size:12.5px;color:var(--dim);cursor:pointer}
+.pkbar button.go{border-color:#0E5A46;background:#0E5A46;color:#fff}
+.pkbar button:disabled{opacity:.45;cursor:default}
+.pkbar .pks{flex:1 1 100%;min-width:0;text-align:right;font-size:11.5px;color:var(--dim);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.has-pk main{padding-bottom:120px}
 """
+
+
+# ---- 粗分类：机器初判，不是结论 ----------------------------------------
+# 用途只有一个：把「跟你有关的」从几百条里挑出来摆在最上面。
+# 判错了不丢信息——下面全量流一条不少；页面上一律标「机器初判·可改」。
+# 标题常常只是个名字（GitHub 仓库名、周刊期号、英文短句），所以摘要也要看。
+import re as _re
+
+TRACKS = [
+    ("net", "网络与安全",
+     ["路由", "交换", "协议", "防火墙", "渗透", "漏洞", "攻防", "运维", "数据中心", "光网", "带宽",
+      "网安", "网关", "抓包", "网段", "子网", "网络",
+      "network", "protocol", "router", "switch", "dns", "tcp", "ipv6", "vpn", "firewall",
+      "security", "exploit", "vulnerability", "cve", "bandwidth", "packet", "subnet", "5g"]),
+    ("ai", "AI 与大模型",
+     ["大模型", "智能体", "推理", "微调", "多模态", "算力", "神经网络", "训练", "芯片",
+      "ai", "llm", "gpt", "claude", "deepseek", "agent", "neural", "inference",
+      "gpu", "dataset", "transformer", "prompt"]),
+    ("web", "建站与前端",
+     ["前端", "静态站", "浏览器", "渲染", "性能优化", "网页", "排版", "响应式",
+      "web", "browser", "css", "javascript", "react", "vue", "html", "frontend",
+      "static site", "layout", "dom"]),
+    ("dev", "开源与开发",
+     ["开源", "仓库", "框架", "编程", "代码", "插件", "命令行", "终端",
+      "open source", "github", "repo", "framework", "cli", "npm", "docker", "linux",
+      "compiler", "library", "rust", "golang", "python", "typescript", "sdk"]),
+    ("policy", "政策与公共",
+     ["政策", "国务院", "通知", "意见", "规划", "条例", "办法", "监管", "试点", "统计",
+      "部署", "乡村", "振兴", "农业", "政府",
+      "policy", "government", "regulation", "ministry"]),
+    ("media", "内容与剪辑",
+     ["视频", "剪辑", "拍摄", "镜头", "字幕", "配音", "直播", "短视频", "纪录片",
+      "video", "editing", "camera", "subtitle", "podcast"]),
+]
+TRACK_NAME = dict((k, n) for k, n, _ in TRACKS)
+TRACK_NAME["news"] = "时事与消费"
+
+# 「跟你近」：落到你手头在办的事上（题库、站点、网络工程、备考、政策、开源）
+REL_NEAR = ["网络工程", "题库", "学习", "考试", "备考", "静态站", "github pages", "站点",
+            "网页", "自动化", "脚本", "命令行", "终端", "linux", "ai 工具", "大模型",
+            "agent", "工作流", "广西", "乡村", "振兴", "政策", "协议", "路由", "交换",
+            "安全", "漏洞", "网安", "带宽", "开源"]
+REL_MID = ["开源", "github", "框架", "插件", "浏览器", "前端", "后端", "鸿蒙", "系统",
+           "芯片", "算力", "服务器", "云", "数据库", "接口", "api", "编程", "代码",
+           "python", "javascript", "docker", "linux", "ai", "model", "gpu"]
+
+
+def _hit(txt, kws):
+    low = txt.lower()
+    for w in kws:
+        if all(ord(c) < 128 for c in w):
+            if _re.search(r"(?<![a-z0-9])" + _re.escape(w) + r"(?![a-z0-9])", low):
+                return True
+        elif w in txt:
+            return True
+    return False
+
+
+# 强词：标题里出现就算「跟你近」，这是唯一能进顶上那块的口径
+REL_STRONG = ["题库", "学习", "考试", "备考", "静态站", "github pages", "网络工程", "路由",
+              "交换", "协议", "网安", "漏洞", "安全", "政策", "开源", "大模型", "agent",
+              "广西", "乡村", "振兴", "自动化", "工作流", "linux", "命令行", "终端"]
+
+
+def classify(t, a, s, w=""):
+    """返回 (轨道, 距离, 一句话用法)。全是粗判，页面上标「机器初判」。
+    先看标题；标题没信息（仓库名、期号、英文短句）才看摘要——摘要泛词多，只降级用作兜底。"""
+    title = " ".join([t or "", a or ""])
+    body = (w or "")[:280]
+    low_t = title.lower()
+    low_b = (title + " " + body).lower()
+    track = "news"
+    for k, _n, kws in TRACKS:
+        if _hit(title, kws):
+            track = k
+            break
+    if track == "news" and body:
+        for k, _n, kws in TRACKS:
+            if _hit(body, kws):
+                track = k
+                break
+    strong = sum(1 for x in REL_STRONG if x.lower() in low_t)
+    soft = sum(1 for x in REL_STRONG if x.lower() in low_b)
+    if strong >= 1:
+        rel = "near"
+    elif soft >= 1 or _hit(title, REL_MID) or track in ("net", "ai", "web", "dev", "policy"):
+        rel = "mid"
+    else:
+        rel = "far"
+    return track, rel, {"near": "可看做法", "mid": "可借形式", "far": "常识储备"}[rel]
 
 
 def e(s):
@@ -99,6 +247,32 @@ def db_text(db):
     return "没跑"
 
 
+def runhist_html(run):
+    """把最近几轮的时刻、触发方式、间隔摊开：cron 排每小时不等于真每小时，这段给的是实测。"""
+    hs = [h for h in (run.get("history") or []) if h.get("at")][-8:]
+    if len(hs) < 2:
+        return ""
+    lbl = {"schedule": "定时", "push": "推送", "workflow_dispatch": "手动", "local": "本机"}
+    parts, prev = [], None
+    for h in hs:
+        try:
+            t = datetime.fromisoformat(h["at"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        cur = "%s %s" % (t.strftime("%m-%d %H:%M"), lbl.get(h.get("trigger") or "", h.get("trigger") or "?"))
+        if prev is not None:
+            gap = (t - prev).total_seconds() / 3600.0
+            if gap * 60 < 1:      # 同一分钟的重跑不算一轮
+                continue
+            cur += "（隔 %.1f 小时）" % gap
+        parts.append(cur)
+        prev = t
+    if len(parts) < 2:
+        return ""
+    return ('<div class="runbar sub">排程写的是每小时（cron <code>17,47 * * * *</code>），'
+            '但 GitHub 免费排程会延迟也会跳，实际最近几轮：%s。这段来自 <code>data/live/run.json</code> 的 history，不是估的。</div>') % " · ".join(parts)
+
+
 def runbar_html(run):
     if run is None:
         return ('<div class="runbar warn">还没有运行记录：这一页是构建时读 <code>data/live/feed.json</code> 生成的，'
@@ -113,25 +287,135 @@ def runbar_html(run):
     if run.get("scheduled"):
         return ('<div class="runbar ok">最近一次<b>定时</b>运行 <b>%s</b> %s · 源 %d 正常 %d 异常 · '
                 '入库 <b>%s</b>。这条是 Actions 的 schedule 触发，不是本机手动跑的。</div>') % (
-            e(when), link, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db)))
+            e(when), link, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db))) + runhist_html(run)
     trig = e(run.get("trigger") or "local")
     return ('<div class="runbar warn">最近一次运行是 <b>%s</b> %s（触发方式 %s，<b>不是定时任务</b>）：'
             '这一轮不是 cron 跑出来的，<b>别当成「定时抓取」</b>。源 %d 正常 %d 异常 · 入库 <b>%s</b>。'
             '等 cron 跑过一轮，这里会换成 schedule 的那一条。</div>') % (
-        e(when), link, trig, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db)))
+        e(when), link, trig, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db))) + runhist_html(run)
+
+
+def _svc_key():
+    """只给构建用的服务端密钥：环境变量优先（Actions secrets），其次本机 review.env。
+    这个 key 只用来「读全量」，绝不写进页面；页面下发的永远只有 anon。"""
+    k = (os.environ.get("SUPABASE_SERVICE_KEY") or "").strip()
+    if k:
+        return k
+    for p in (r"C:\Users\35342\Doubao\实时采集审核台\review.env",
+              os.path.expanduser("~/Doubao/实时采集审核台/review.env")):
+        try:
+            if os.path.exists(p):
+                for ln in open(p, encoding="utf-8", errors="ignore"):
+                    if ln.strip().startswith("SUPABASE_SERVICE_KEY="):
+                        return ln.split("=", 1)[1].strip()
+        except Exception:
+            continue
+    return ""
+
+
+def _iso_cn(s):
+    """库里的 timestamptz 是 UTC，页面按 +08:00 显示，否则时间会整体差 8 小时。"""
+    if not s:
+        return ""
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+    except Exception:
+        return s
+
+
+def fetch_db(pub, limit=600):
+    """页面数据源以统一大库 public.live_items 为准（feed.json 只是快照，会被回退/截断）。
+    返回 (items, total)；拿不到就 (None, 0)，调用方如实退回快照并标注，不装作读到了。"""
+    if not pub.get("on"):
+        return None, 0
+    key = _svc_key()
+    if not key:
+        return None, 0
+    base = pub["url"]
+    hdr = {"apikey": key, "Authorization": "Bearer " + key, "Prefer": "count=exact"}
+    q = (base + "/rest/v1/live_items?select=id,src,src_name,title,url,published_at,"
+         "captured_at,gist,stance,state&order=captured_at.desc&limit=%d" % limit)
+    try:
+        req = urllib.request.Request(q, headers=dict(hdr, **{"Range-Unit": "items", "Range": "0-%d" % (limit - 1)}))
+        with urllib.request.urlopen(req, timeout=25) as r:
+            rows = json.loads(r.read().decode("utf-8"))
+            cr = r.headers.get("Content-Range") or ""
+    except Exception as ex:
+        print("读库失败，退回 feed.json 快照：%s" % ex)
+        return None, 0
+    total = 0
+    if "/" in cr:
+        t = cr.rsplit("/", 1)[-1].strip()
+        if t.isdigit():
+            total = int(t)
+    items = []
+    for d in rows:
+        at = _iso_cn(d.get("published_at"))
+        g = _iso_cn(d.get("captured_at"))
+        ts = 0
+        try:
+            ts = int(datetime.fromisoformat(g).timestamp()) if g else 0
+        except Exception:
+            ts = 0
+        items.append({
+            "id": d.get("id") or "",
+            "t": d.get("title") or "",
+            "a": d.get("src_name") or d.get("src") or "",
+            "s": d.get("src") or "",
+            "u": d.get("url") or "",
+            "at": at,
+            "g": g,
+            "w": d.get("gist") or "",
+            "k": [],
+            "lv": d.get("stance") or "事实",
+            "st": d.get("state") or "pending",
+            "ts": ts,
+        })
+    return items, (total or len(items))
 
 
 def main():
     if not os.path.exists(FEED):
         raise SystemExit("缺少 data/live/feed.json，先跑 python3 tools/live_collect.py")
     f = json.load(open(FEED, encoding="utf-8"))
+    # 前端能写库的前提是有一个公开的 anon key（RLS 只放行 insert）。
+    # 没有就如实标「未接库」，勾选只记本机，不假装写进去了。
+    pub = {}
+    try:
+        _pp = os.path.join(ROOT, "data", "live", "pub.json")
+        if os.path.exists(_pp):
+            _d = json.load(open(_pp, encoding="utf-8"))
+            if _d.get("url") and _d.get("anon"):
+                pub = {"on": True, "url": _d["url"].rstrip("/"), "key": _d["anon"]}
+    except Exception:
+        pub = {}
+    if not pub:
+        pub = {"on": False}
     items = f.get("items", [])
     srcs = f.get("sources", [])
     built = fmt_at(f.get("built", ""))
     bad = [s for s in srcs if s.get("st") not in ("ok",)] 
 
+    # 数据源：以统一大库 public.live_items 为准；库读不到才退回 feed.json 快照，并在页面上如实标明是哪一种。
+    # 这么做是因为 feed.json 是仓库文件，会被别的自动提交截断（曾从 414 掉到 207），而库里的行数不会。
+    db_items, db_total = fetch_db(pub)
+    srcmode = "本地快照 feed.json"
+    if db_items:
+        items = db_items
+        srcmode = "统一大库 live_items"
+    if db_total <= 0:
+        db_total = f.get("count", len(items))
+    print("数据源：%s（库内 %d 条 / 本页 %d 条）" % (srcmode, db_total, len(items)))
+
+    # 主题与「距你」一次性算好：按钮上的数字和每条 data-track 必须同源，
+    # 否则按钮写 24、点进去 35（摘要参与判定，按钮却没传摘要），看着就是坏的。
+    cal = [classify(it.get("t"), it.get("a"), it.get("s"), it.get("w") or "") for it in items]
+
     rows = []
-    for it in items:
+    for idx, it in enumerate(items):
         k = it.get("k") or []
         if k:
             kk = "、".join(e(x) for x in k)
@@ -139,11 +423,18 @@ def main():
         else:
             kline = '<div class="lk">去向：待定（本人定，机器不代签）</div>'
         w = it.get("w") or ""
+        tr, rel, use = cal[idx]
+        tags = ('<i class="trk t-%s">%s</i><i class="rel r-%s">%s</i>' % (
+            tr, TRACK_NAME[tr], rel, use))
         rows.append(
-            '<li data-s="%s"><div class="lt"><a href="%s" target="_blank" rel="noopener">%s</a></div>'
-            '<div class="lm"><i>%s</i><i>%s</i><i>%s</i></div>%s%s</li>' % (
-                e(it.get("s")), e(it.get("u")), e(it.get("t")), e(it.get("a")),
-                fmt_at(it.get("at")), e(it.get("lv") or "事实"),
+            '<li data-s="%s" data-at="%s" data-track="%s" data-rel="%s" data-id="%s">'
+            '<label class="pk" title="记下这条"><input type="checkbox" data-id="%s" aria-label="记下这条"><i></i></label>'
+            '<div class="lt"><a href="%s" target="_blank" rel="noopener">%s</a></div>'
+            '<div class="lm"><i>%s</i><i>%s</i><i>%s</i>%s</div>%s%s</li>' % (
+                e(it.get("s")), e(it.get("at") or ""), tr, rel, e(it.get("id")),
+                e(it.get("id")),
+                e(it.get("u")), e(it.get("t")), e(it.get("a")),
+                fmt_at(it.get("at")), e(it.get("lv") or "事实"), tags,
                 ('<div class="lw">%s</div>' % e(w)) if w else "", kline))
 
     src_rows = []
@@ -158,6 +449,15 @@ def main():
         n = sum(1 for i in items if i.get("s") == s.get("id"))
         src_btns.append('<button data-f="%s">%s %d</button>' % (e(s.get("id")), e(s.get("name")), n))
 
+    # 主题轨：按「跟你哪条线有关」分，不按媒体名分
+    trk_cnt = {}
+    for tr, _rel, _use in cal:
+        trk_cnt[tr] = trk_cnt.get(tr, 0) + 1
+    trk_btns = ['<button class="on" data-t="">全部主题 %d</button>' % len(items)]
+    for k, name, _kws in TRACKS:
+        trk_btns.append('<button data-t="%s">%s %d</button>' % (k, name, trk_cnt.get(k, 0)))
+    trk_btns.append('<button data-t="news">时事与消费 %d</button>' % trk_cnt.get("news", 0))
+
     warn = ""
     if bad:
         warn = ('<div class="emptybox">这一轮有 <b>%d</b> 个源没抓到条目：%s。'
@@ -168,6 +468,7 @@ def main():
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<!-- build-live:v2 · 多选落库版（纯 INSERT + 409 逐条补），本注释被回退时应立即发现 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>实时采集台 · 只收不判 · 灵度工坊</title>
 <meta name="description" content="灵度工坊实时采集台：按小时定时抓取公开源，只记事实（标题、来源、时间、摘要），去向留给人定。">
@@ -180,35 +481,310 @@ def main():
 <div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div>
 <main>
 <h1>实时采集台</h1>
-<p>这一页只做第一步：<b>收</b>。按小时抓几个公开源，把标题、来源、时间、摘要照录取回，一条不改、一句不评。去向（形式可借 / 做法可借 / 题材只看不跟）空着，等本人定，机器不代签。</p>
-<div class="meta-bar"><span>数据生成 <b>%s</b></span><span>库内 <b>%d</b> 条</span><span>本轮新增 <b>%d</b> 条</span><span>源 <b>%d</b> 个</span></div>
+<p>这一页只做第一步：<b>收</b>。按小时抓几个公开源，把标题、来源、时间、摘要照录取回，一条不改、一句不评。去向（形式可借 / 做法可借 / 题材只看不跟）空着，等本人定，机器不代签。顶上那条是你的未读账：比上次多了几条、亮「新」的是哪几条，只记在你本机浏览器，不上传、不跨设备。</p>
+<div class="meta-bar"><span>数据生成 <b>%s</b></span><span>库内 <b>%d</b> 条</span><span>本页 <b>%d</b> 条 · 取自 <b>%s</b></span><span>本轮新增 <b>%d</b> 条 / 抓到 <b>%d</b> 条</span><span>源 <b>%d</b> 个</span></div>
+<div class="newbar" id="newbar" hidden></div>
+<div class="pick" id="pick" hidden></div>
 %s
 %s
 <h3>源状态</h3>
 <table class="srcs"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>源</th><th>状态</th><th>条数</th><th>说明</th></tr></thead><tbody>%s</tbody></table>
 <h3>条目</h3>
-<div class="filters">%s</div>
+<div class="filters" data-kind="src">%s</div>
+<div class="filters" data-kind="track">%s</div>
+<div class="fhint">上一行按媒体分，下一行按「跟你哪条线有关」分，两行能叠着用。主题与「距你」都是<b>机器粗判</b>，判偏了跟我说，别当结论。</div>
+<div class="pkbar" id="pkbar" hidden>
+<span class="pkn">已选 <b id="pknum">0</b> 条</span>
+<button class="go" id="pkgo" type="button">记下来</button>
+<button id="pkclr" type="button">清空</button>
+<span class="pks" id="pks"></span>
+</div>
 <ul class="live">%s</ul>
 <div class="emptybox">这些条目只是被抓回来的公开信息，<b>没有经过核验，也没有写去向</b>。要用请自己回源核对；判断归判断，事实归事实。采集规则写在 <a href="../notes/">处理规则页 · 交接作业单</a>，这一块怎么配、怎么验写在 <a href="how.html">采集台怎么配、怎么验</a>，采集器是仓库里的 <code>tools/live_collect.py</code>，源清单是 <code>data/live/sources.json</code>。入库走 <code>tools/live_to_db.py</code>，表结构见 <code>data/live/schema.sql</code>（<code>public.live_items</code>）：只写「收」到的字段，<code>state</code> 从 <code>pending</code> 起，去向字段机器不写；没配密钥就不写库，上面那块会如实标「未接库」而不是装作写进去了。</div>
 </main>
 <footer>灵度工坊 · 实时采集台 · 静态页、无追踪、无第三方脚本</footer>
 <script src="../../ref/motion-kit.js"></script>
+<script>window.LD_LIVE=%s;</script>
 <script>
 (function(){
-  var list = document.querySelectorAll('ul.live li');
-  var btns = document.querySelectorAll('.filters button');
-  for (var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
-    for (var j=0;j<btns.length;j++) btns[j].classList.remove('on');
-    this.classList.add('on');
-    var f = this.getAttribute('data-f');
-    for (var k=0;k<list.length;k++) list[k].hidden = !!f && list[k].getAttribute('data-s') !== f;
-  });
+  var list = [].slice.call(document.querySelectorAll('ul.live li'));
+  var groups = document.querySelectorAll('.filters');
+  var bar = document.getElementById('newbar');
+  var pick = document.getElementById('pick');
+  var KEY = 'ld.live.seen';
+  var state = { s: '', t: '' };
+
+  function fmt(ms){ var d = new Date(ms), p = function(n){ return (n<10?'0':'')+n; };
+    return (d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+
+  var last = 0;
+  try { last = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch(e){ last = 0; }
+
+  function visible(){ return list.filter(function(l){ return !l.hidden; }); }
+
+  /* 两行筛选可叠加：媒体 × 主题 */
+  function apply(){
+    for (var k=0;k<list.length;k++){
+      var li = list[k];
+      var okS = !state.s || li.getAttribute('data-s') === state.s;
+      var okT = !state.t || li.getAttribute('data-track') === state.t;
+      li.hidden = !(okS && okT);
+    }
+    recount();
+  }
+
+  for (var g=0; g<groups.length; g++){
+    (function(box){
+      var kind = box.getAttribute('data-kind') === 'track' ? 't' : 's';
+      box.addEventListener('click', function(e){
+        var b = e.target.closest('button');
+        if (!b) return;
+        var bs = box.querySelectorAll('button');
+        for (var j=0;j<bs.length;j++) bs[j].classList.remove('on');
+        b.classList.add('on');
+        state[kind] = b.getAttribute(kind === 't' ? 'data-t' : 'data-f') || '';
+        apply();
+      });
+    })(groups[g]);
+  }
+
+  /* 未读账：只算「当前筛选下看得见的那批」，筛了就跟着变 */
+  function recount(){
+    var vis = visible(), fresh = 0;
+    for (var i=0;i<vis.length;i++){
+      var ts = Date.parse(vis[i].getAttribute('data-at') || '');
+      if (last > 0 && ts && ts > last) fresh++;
+    }
+    if (last <= 0){
+      bar.className = 'newbar quiet';
+      bar.innerHTML = '第一次打开：下面这些先按整批看。翻完点右边按钮记下此刻，下次进来只亮新增的。';
+    } else {
+      bar.className = 'newbar' + (fresh ? '' : ' quiet');
+      bar.innerHTML = fresh
+        ? '当前这 ' + vis.length + ' 条里，距你上次来（' + fmt(last) + '）新增 <b>' + fresh + '</b> 条。'
+        : '当前这 ' + vis.length + ' 条里没有新的：这一轮抓回来的，和上次一样。';
+    }
+    bar.hidden = false;
+    var old = bar.querySelector('button');
+    if (old) old.parentNode.removeChild(old);
+    var mk = document.createElement('button');
+    mk.type = 'button'; mk.textContent = '标为已读';
+    mk.onclick = function(){
+      try { localStorage.setItem(KEY, String(Date.now())); } catch(e){}
+      for (var q=0;q<list.length;q++) list[q].classList.remove('isnew');
+      last = Date.now();
+      recount();
+    };
+    bar.appendChild(mk);
+    buildPick();
+  }
+
+  /* 顶上一小块：只放「跟你近」的，最多 8 条；没有就说没有，不拿远的凑数 */
+  function buildPick(){
+    if (!pick) return;
+    pick.hidden = false;
+    var near = list.filter(function(l){ return l.getAttribute('data-rel') === 'near'; });
+    var show = [];
+    if (last > 0){
+      for (var i=0;i<near.length;i++){
+        var ts = Date.parse(near[i].getAttribute('data-at') || '');
+        if (ts && ts > last) show.push(near[i]);
+      }
+    } else {
+      show = near;
+    }
+    show = show.slice(0, 8);
+    var freshAll = 0;
+    for (var z=0;z<list.length;z++){
+      var tz = Date.parse(list[z].getAttribute('data-at') || '');
+      if (last > 0 && tz && tz > last) freshAll++;
+    }
+    var html = '<h3>' + (last > 0
+      ? '这次新增 ' + freshAll + ' 条，其中跟你最近的 ' + show.length + ' 条'
+      : '先看跟你最近的 ' + show.length + ' 条') + '</h3>' +
+      '<p class="phint">按你手头在办的事粗筛：题库、站点、网络工程、备考、政策。机器初判，判偏了不是事实。</p>';
+    if (!show.length){
+      html += '<p class="none">' + (last > 0 ? '这一轮没有跟你近的新条目，往下翻全量。' : '暂时没有命中「跟你近」的，往下翻全量。') + '</p>';
+    } else {
+      html += '<ul>';
+      for (var m=0;m<show.length;m++){
+        var a = show[m].querySelector('.lt a');
+        var mo = show[m].querySelector('.lm');
+        var meta = '';
+        if (mo){
+          var ps = [], is = mo.querySelectorAll('i');
+          for (var q=0;q<is.length;q++) ps.push(is[q].textContent.trim());
+          meta = ps.join(' · ');
+        }
+        html += '<li><a href="' + a.getAttribute('href') + '" target="_blank" rel="noopener">' +
+                a.textContent + '</a><span class="pm">' + meta + '</span></li>';
+      }
+      html += '</ul>';
+    }
+    pick.innerHTML = html;
+  }
+
+  for (var n=0;n<list.length;n++){
+    var t0 = Date.parse(list[n].getAttribute('data-at') || '');
+    if (last > 0 && t0 && t0 > last) list[n].classList.add('isnew');
+  }
+
+  apply();
+
   if (window.LDMotion) window.LDMotion.reveal('ul.live li', {stagger: 18, y: 10});
 })();
 </script>
+<script>
+/* 多选记录：勾几条 → 记下来 → 写库 → 数字加。沿用 Supabase 的标准做法：
+   前台只拿 anon key（RLS 只放行 insert），重复提交靠 (item_id,device) 唯一键走 upsert。 */
+(function(){
+  var C = window.LD_LIVE || {};
+  var ON = !!C.on, SUP = C.url || '', KEY = C.key || '';
+  var bar = document.getElementById('pkbar');
+  if (!bar) return;
+  var num = document.getElementById('pknum');
+  var go = document.getElementById('pkgo');
+  var clr = document.getElementById('pkclr');
+  var st = document.getElementById('pks');
+  var boxes = [].slice.call(document.querySelectorAll('ul.live .pk input'));
+  var picked = {};
+  var DK = 'ld.live.dev', SK = 'ld.live.pick', SD = 'ld.live.saved';
+
+  function dev(){
+    var d = '';
+    try { d = localStorage.getItem(DK) || ''; } catch(e) { d = ''; }
+    if (!d){
+      d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      try { localStorage.setItem(DK, d); } catch(e) {}
+    }
+    return d;
+  }
+  function save(){
+    try { localStorage.setItem(SK, JSON.stringify(Object.keys(picked))); } catch(e) {}
+  }
+  function restore(){
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(SK) || '[]'); } catch(e) { a = []; }
+    (a || []).forEach(function(id){ picked[id] = 1; });
+  }
+  function sync(){
+    boxes.forEach(function(b){
+      if (picked[b.getAttribute('data-id')]) b.checked = true;
+    });
+  }
+  /* 记过的条目：库里记、本机也记一份，刷新才知道哪几条动过（换设备看库里的那份） */
+  function markSaved(ids){
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(SD) || '[]'); } catch(e) { a = []; }
+    ids.forEach(function(id){ if (a.indexOf(id) < 0) a.push(id); });
+    try { localStorage.setItem(SD, JSON.stringify(a)); } catch(e) {}
+    ids.forEach(function(id){
+      var b = document.querySelector('.pk input[data-id="' + id + '"]');
+      if (b && b.parentNode.parentNode) b.parentNode.parentNode.classList.add('pkd');
+    });
+  }
+  function applySaved(){
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(SD) || '[]'); } catch(e) { a = []; }
+    (a || []).forEach(function(id){
+      var b = document.querySelector('.pk input[data-id="' + id + '"]');
+      if (b && b.parentNode.parentNode) b.parentNode.parentNode.classList.add('pkd');
+    });
+  }
+  function paint(){
+    var n = Object.keys(picked).length;
+    num.textContent = n;
+    go.disabled = n === 0;
+    bar.hidden = !(n > 0 || st.textContent);
+    if (n > 0) document.body.classList.add('has-pk');
+    else document.body.classList.remove('has-pk');
+  }
+  function call(path, body, prefer){
+    var h = {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'};
+    if (prefer) h['Prefer'] = prefer;
+    return fetch(SUP + '/rest/v1/' + path, {
+      method: 'POST', headers: h,
+      body: body === undefined ? '{}' : JSON.stringify(body)
+    });
+  }
+  function total(){
+    if (!ON) return;
+    call('rpc/live_pick_count').then(function(r){ return r.json(); }).then(function(n){
+      st.textContent = '库里共记 ' + (typeof n === 'number' ? n : 0) + ' 条';
+      paint();
+    }).catch(function(){});
+  }
+  function mine(){
+    if (!ON) return;
+    call('rpc/live_my_picks', {p_device: dev()}).then(function(r){ return r.json(); }).then(function(ids){
+      if (!Array.isArray(ids)) return;
+      ids.forEach(function(id){ picked[id] = 1; });
+      sync(); save(); paint(); markSaved(ids);
+    }).catch(function(){});
+  }
+
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      var id = b.getAttribute('data-id');
+      if (b.checked) picked[id] = 1; else delete picked[id];
+      save(); paint();
+    });
+  });
+  clr.addEventListener('click', function(){
+    picked = {}; boxes.forEach(function(b){ b.checked = false; });
+    save(); paint();
+  });
+  go.addEventListener('click', function(){
+    var ids = Object.keys(picked);
+    if (!ids.length) return;
+    go.disabled = true;
+    if (!ON){
+      st.textContent = '本机记下 ' + ids.length + ' 条（未接库，换设备看不到）';
+      markSaved(ids);
+      picked = {}; boxes.forEach(function(b){ b.checked = false; });
+      save(); paint();
+      return;
+    }
+    var rows = ids.map(function(id){ return {item_id: id, action: 'keep', device: dev()}; });
+    // 只做纯 INSERT：本库 RLS 只给 insert，upsert（merge/ignore-duplicates）在 Postgres
+    // 侧会撞 RLS 被拒；重复靠 (item_id,device) 唯一键返回 409，碰 409 就逐条补一遍，
+    // 已记过的当成功跳过——效果与幂等 upsert 一致，但只用到 insert 权限。
+    function once(row){
+      return call('live_picks', row).then(function(x){
+        if (!x.ok && x.status !== 409) throw new Error('HTTP ' + x.status);
+      });
+    }
+    call('live_picks', rows)
+      .then(function(r){
+        if (r.ok) return null;
+        if (r.status !== 409) throw new Error('HTTP ' + r.status);
+        return Promise.all(rows.map(once));
+      })
+      .then(function(){ return call('rpc/live_pick_count'); })
+      .then(function(r){ return r.json(); })
+      .then(function(n){
+        st.textContent = '这次记了 ' + ids.length + ' 条 · 库里共 ' + (typeof n === 'number' ? n : 0) + ' 条';
+        markSaved(ids);
+        picked = {};
+        boxes.forEach(function(b){ b.checked = false; });
+        save(); paint();
+      })
+      .catch(function(err){
+        st.textContent = '没写进去：' + (err && err.message ? err.message : '网络不通') + '（勾选还在本机）';
+        go.disabled = false; paint();
+      });
+  });
+
+  if (!ON){
+    st.textContent = '未接库 · 只记本机';
+  }
+  restore(); sync(); applySaved(); paint(); mine(); total();
+})();
+</script>
 </body>
-</html>""" % (CSS, built or "还没跑过", f.get("count", len(items)), f.get("fresh", 0), len(srcs),
-              runbar_html(load_run()), warn, "".join(src_rows), "".join(src_btns), "".join(rows))
+</html>""" % (CSS, built or "还没跑过", db_total, len(items), srcmode, f.get("added", f.get("fresh", 0)), f.get("fresh", 0), len(srcs),
+              runbar_html(load_run()), warn, "".join(src_rows), "".join(src_btns),
+              "".join(trk_btns), "".join(rows), json.dumps(pub, ensure_ascii=False))
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fp:
