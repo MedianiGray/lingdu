@@ -53,6 +53,11 @@ jobs:
       # 只重建这一页：build_live.py 同时写 site/ref/live 与 docs/ref/live
       # （整站 build_ref 要遍历七千多页做排版收敛，定时任务用不上，还容易改到别人的文件）
       - name: 重建采集台页面
+        # 这里必须带上密钥：页面数据源以统一大库为准，构建时要读 public.live_items 全量；
+        # 不带就只有 feed.json 快照，页面会如实标「本地快照」而不是装作读了库。
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python3 tools/build_live.py
 
       # 防回退守卫：仓库里只要出现「旧副本全量覆盖」，这里立刻红，别等线上少功能才发现

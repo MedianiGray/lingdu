@@ -329,12 +329,10 @@ def _iso_cn(s):
 def fetch_db(pub, limit=600):
     """页面数据源以统一大库 public.live_items 为准（feed.json 只是快照，会被回退/截断）。
     返回 (items, total)；拿不到就 (None, 0)，调用方如实退回快照并标注，不装作读到了。"""
-    if not pub.get("on"):
-        return None, 0
     key = _svc_key()
-    if not key:
+    base = (pub.get("url") or os.environ.get("SUPABASE_URL") or "").rstrip("/")
+    if not key or not base:
         return None, 0
-    base = pub["url"]
     hdr = {"apikey": key, "Authorization": "Bearer " + key, "Prefer": "count=exact"}
     q = (base + "/rest/v1/live_items?select=id,src,src_name,title,url,published_at,"
          "captured_at,gist,stance,state&order=captured_at.desc&limit=%d" % limit)
