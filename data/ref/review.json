@@ -3282,6 +3282,42 @@
    "text": "**这是全库「证据密度」最高、也是「时间尺度」最错的一条**：每句话都去挂原始界面（Clay／MIT／GitHub／Quanta），然后加了一个自己编的数（两年）——**而那个数恰好是标题**。**它的落点「当老师彻底跟不上学生的思路」，前提被丘成桐正面否掉：老师不是跟不上，是学生一次交了太多页；真正的问题不是「看不懂」，是「太多」与「没整理」——而这恰好是五天就解决掉的。** **真正的信号不是「人类看不懂」，是「人类不必看原文也能用」**：48 项机器校验通过、98% 冗余被砍、可读版在路上。**数学共同体的判断标准正在从「人能读懂」换成「机器能核验 + 人能提炼」。** **这条最该记住的不是那个荒诞画面，而是它无意中露出来的一格：Clay 官网上写着「仅 1 题解」——七道悬了 26 年，今年一口气来了两道。** 归「AI 与大模型」。",
    "basis": "由 48 项核验、Sernau 五天精简、丘成桐「并非问题」三处可核口径归纳；「不必看原文也能用」属我的推论；归类为取舍。",
    "st": "pending"
+  },
+  {
+   "id": "R425",
+   "src": "安枫的叶（4cHxRJZhSOY）",
+   "page": "/ref/links/#064 安枫的叶《耗费两年半》",
+   "tier": "事实",
+   "text": "**「Python 是接口、C++ 是引擎」成立且有官方背书**：**PyTorch 论文原文即「most of PyTorch is written in C++」「An efficient C++ core」**；GitHub 官方语言统计 **Python 64%、C++ 28.4%、CUDA 2.6%**；PyTorch 中可见的 `torch._C` 只是 **49 KB 加载器**，真正实体是 **235 MB 编译代码**；排除 `third_party/` 后约 **570K 行 Python、800K 行 C++、390K 行 C++ 头、110K 行 CUDA**——**视频的「PyTorch 128 万行 C++」与「800K＋390K＝119 万行」高度吻合**。**但「纯手工打造」是修辞**：现代 PyTorch 核心大量由 **torchgen 代码生成＋模板＋CUDA kernel** 构成。",
+   "basis": "PyTorch 论文 §5.1「An efficient C++ core」；GitHub 语言统计（StartUp Beat 引）；Factory 开源 wiki 语言构成；tensor.khalilli.ai 对 `torch._C` 49 KB / 235 MB 的实测；PyShine 对仓库 22,000 文件、4,400 头文件与源文件的统计。",
+   "st": "pending"
+  },
+  {
+   "id": "R426",
+   "src": "安枫的叶（4cHxRJZhSOY）",
+   "page": "/ref/links/#064 安枫的叶《耗费两年半》",
+   "tier": "推论",
+   "text": "**「C/C++ 是唯一引擎」这个说法在 2026 年要修**：**Mojo 已到 1.3.0**（1.0 于 2026-08 开源编译器，Apache 2.0，MLIR 底座，Rust 式所有权，可用 Python 式语法写 CPU/GPU kernel）；**Triton 在 2026 年的一次 release 大幅扩展了硬件可达范围**；**Meta 的 TLX（2026-11-10）以 warp-group 级编排把 Triton 推进生产负载**；而 **vLLM／SGLang／FlashInfer 在运行时按 shape 在 Triton kernel、CUTLASS kernel 与 vendor 库之间调度**——**「语言是 per-kernel 决策，不是 per-project 决策」**。**换句话说：引擎盖下不再是「一台 V8」，是一个会换发动机的舱。** CUDA 仍是最深、最久经战火的那台，但门票在换。",
+   "basis": "Mojo FAQ 与 AI Wiki（1.0／1.2／1.3 时间线）；Meta Engineering 2026-11-10 TLX 发布；Blackwell kernels 笔记「四个层次与 per-kernel 决策」；explainx 2026-08 Mojo 对比表。",
+   "st": "pending"
+  },
+  {
+   "id": "R427",
+   "src": "安枫的叶（4cHxRJZhSOY）",
+   "page": "/ref/links/#064 安枫的叶《耗费两年半》",
+   "tier": "判断",
+   "text": "**全片最硬的一句是「AI 时代，记忆规则已无壁垒，洞察底层才是核心」**——**大模型能记住所有语法，记不住「为什么这个语法存在」**；而它给的那个例子极准：**「What does std::move do? It casts its argument to an rvalue reference.」是教材的标准错答——说了「做什么」，没说「为什么需要」。** **最好的论证在最后**：同一个 **dangling pointer** 在 Documentation（undefined behavior）、Compiler 警告、Code review 三处说同一句话——**「The same words, everywhere」**——**懂一个概念，三处同时读得懂，这是「体系化」唯一可验证的形态。** **但它缺了最关键的一格：没说「所以我该从哪开始」。** 三年半的活，缺一个「今天打开就能跑的第一行代码」。",
+   "basis": "由 std::move 与 dangling pointer 两处画面论证归纳；「缺第一行代码」属我的推论。",
+   "st": "pending"
+  },
+  {
+   "id": "R428",
+   "src": "安枫的叶（4cHxRJZhSOY）",
+   "page": "/ref/links/#064 安枫的叶《耗费两年半》",
+   "tier": "判断",
+   "text": "**它不是内容差，是「品类与场不匹配」，而且错在前 90 秒。** 191 秒横屏＋前 90 秒讲「为什么该学 C++」——**这是劝服，不是给货**。它最该放前面的东西（128 万行、`loss.backward()` 的真实调用栈、冰山、dangling pointer 三处同词）全在第二分钟之后。**「耗费两年半」这个标题在 B 站是钩子，在抖音是负担**——抖音用户不知道这人是谁，两年半对他们是无效信息。**教程类在抖音是死品类，它的归宿是 B 站＋GitHub＋站内搜索；抖音是漏斗顶，不是漏斗底。** 3 个赞／2 个收藏，与它的制作量不成比例。**新开第九格「编程与教程」**（现有八格无教程位）。",
+   "basis": "由完播结构、标题语境、平台属性三项归纳；归类为新开格，属取舍。",
+   "st": "pending"
   }
  ]
 }
