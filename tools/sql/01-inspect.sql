@@ -21,6 +21,20 @@ with cols as (
   select 'DATA profiles '||count(*)||' rows: '||coalesce(string_agg(coalesce(email,'-')||'/'||coalesce(display_name,'-'),' ; '),'-') as line from public.profiles
   union all
   select 'DATA blog_profiles '||count(*)||' rows: '||coalesce(string_agg(coalesce(username,'-')||'/'||coalesce(role,'-'),' ; '),'-') from public.blog_profiles
+  union all
+  -- 两表 id 交集：交集为 0 说明两套账号从来没共用人，合一就是纯并表；不为 0 说明是同一批人，合并要按 id 覆盖取值
+  select 'OVERLAP id in both = '||(
+    select count(*) from (
+      select id from public.blog_profiles intersect select id from public.profiles
+    ) x)||' ; blog-only = '||(
+    select count(*) from public.blog_profiles where id not in (select id from public.profiles))||' ; profiles-only = '||(
+    select count(*) from public.profiles where id not in (select id from public.blog_profiles))
+  union all
+  -- 重名：不同 id 撞同一个用户名，会让唯一索引建不起来，先在这里看清有几组
+  select 'DUPUSER lower(username) dup groups = '||(
+    select count(*) from (
+      select lower(username) from public.blog_profiles where username is not null
+      group by 1 having count(*) > 1) d)
 ), svc as (
   select 'SVCNOSELECT '||coalesce(string_agg(t.table_name,','),'(none)') as line
   from information_schema.tables t
