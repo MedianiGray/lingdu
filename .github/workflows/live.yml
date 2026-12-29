@@ -43,12 +43,27 @@ jobs:
       - name: 抓取（纯标准库，无 pip 依赖）
         run: python3 tools/live_collect.py
 
+      # 页面能不能显示库里的真实条数，全看这一步拿没拿到服务端密钥。
+      # 线上曾出现「库内 338 / 取自本地快照 / 读库失败：密钥为空」——入库那步拿得到、重建那步拿不到，
+      # 说明 secret 名对不上或没配。这里显式自检 + 三名字回退，缺就红，别再让页面悄悄退化成快照。
+      - name: 密钥自检（缺了就别往下走）
+        env:
+          K: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+          U: ${{ secrets.SUPABASE_URL }}
+        run: |
+          if [ -z "$U" ]; then echo "::error::仓库缺 SUPABASE_URL secret"; exit 1; fi
+          if [ -z "$K" ]; then
+            echo "::error::没有任何可用的服务端密钥（SUPABASE_SERVICE_KEY / SUPABASE_SERVICE_ROLE_KEY / SUPABASE_KEY 全空），页面只能退回本地快照"
+            exit 1
+          fi
+          echo "密钥就位：长度 ${#K}；URL 长度 ${#U}"
+
       # 入库：没有密钥就跳过（脚本自己会写 skipped）；有密钥但写失败就让这一步真红，
       # 别再用 continue-on-error 吞掉——入库失败却显示绿，是最难查的那类"功能有问题"。
       - name: 入库（配了 SUPABASE_* 才写）
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
         run: python3 tools/live_to_db.py --status data/live/db.json
 
       # 运行证据：谁触发的、run id、采集条数、入库结果。页面顶部直接读它
@@ -66,7 +81,7 @@ jobs:
         # 不带就只有 feed.json 快照，页面会如实标「本地快照」而不是装作读了库。
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
         run: python3 tools/build_live.py
 
       # 防回退守卫：仓库里只要出现「旧副本全量覆盖」，这里立刻红，别等线上少功能才发现
@@ -97,7 +112,9 @@ jobs:
           f=$(python3 -c "import json;d=json.load(open('data/live/feed.json',encoding='utf-8'));print(d['fresh'])")
           db=$(python3 -c "import json;print(json.load(open('data/live/run.json',encoding='utf-8'))['db']['state'])")
           git add $TRACKED
-          git commit -q -m "采集：本轮新增 ${f} 条，库内 ${n} 条，入库 ${db}（自动）"
+          # 措辞纪律：${n} 是 feed.json 快照的累计条数，不是库里的行数（库会比它多），
+          # 别写成「库内 N 条」——那会让人拿快照数当库数，核账时对不上。
+          git commit -q -m "采集：本轮新增 ${f} 条，快照累计 ${n} 条，入库 ${db}（自动）"
           # 并发纪律：先 fetch + rebase 再推，绝不硬推；rebase 带回对方改动就重建这一页再补进同一个提交
           git fetch origin main
           if ! git rebase --autostash origin/main; then
