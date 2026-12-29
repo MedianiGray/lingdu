@@ -550,6 +550,7 @@ def main():
 <h1>实时采集台</h1>
 <p>这一页只做第一步：<b>收</b>。按小时抓几个公开源，把标题、来源、时间、摘要照录取回，一条不改、一句不评。去向（形式可借 / 做法可借 / 题材只看不跟）空着，等本人定，机器不代签。顶上那条是你的未读账：比上次多了几条、亮「新」的是哪几条，只记在你本机浏览器，不上传、不跨设备。</p>
 <div class="meta-bar"><span>数据生成 <b>%s</b></span><span>最近入库 <b>%s</b></span><span>库内 <b>%d</b> 条</span><span>本页 <b>%d</b> 条 · 取自 <b>%s</b></span><span>本轮新增 <b>%d</b> 条 / 抓到 <b>%d</b> 条</span><span>源 <b>%d</b> 个</span></div>
+<p style="font-size:13px;margin:8px 0 0"><a href="picks.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">我记下的清单 →</a> <span style="color:var(--dim)">勾完点「记下来」的都进那一页，按来源分组、能点回原文；那一页每次构建刷新一次</span></p>
 <div class="newbar" id="newbar" hidden></div>
 <div class="pick" id="pick" hidden></div>
 %s
