@@ -300,7 +300,8 @@ def runbar_html(run):
 def _svc_key():
     """只给构建用的服务端密钥：环境变量优先（Actions secrets），其次本机 review.env。
     这个 key 只用来「读全量」，绝不写进页面；页面下发的永远只有 anon。"""
-    k = (os.environ.get("SUPABASE_SERVICE_KEY") or "").strip()
+    k = (os.environ.get("SUPABASE_SERVICE_KEY") or os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+         or os.environ.get("SUPABASE_KEY") or "").strip()
     if k:
         return k
     for p in (r"C:\Users\35342\Doubao\实时采集审核台\review.env",
@@ -333,19 +334,27 @@ def fetch_db(pub, limit=600):
     返回 (items, total)；拿不到就 (None, 0)，调用方如实退回快照并标注，不装作读到了。"""
     key = _svc_key()
     base = (pub.get("url") or os.environ.get("SUPABASE_URL") or "").rstrip("/")
-    if not key or not base:
-        return None, 0
-    hdr = {"apikey": key, "Authorization": "Bearer " + key, "Prefer": "count=exact"}
+    if not key:
+        return None, 0, "构建环境没拿到服务端密钥（SUPABASE_SERVICE_KEY 为空）"
+    if not base:
+        return None, 0, "缺库地址（pub.json 没 url，环境也没有 SUPABASE_URL）"
+    hdr = {"apikey": key, "Authorization": "Bearer " + key,
+           "Prefer": "count=exact", "Accept": "application/json"}
     q = (base + "/rest/v1/live_items?select=id,src,src_name,title,url,published_at,"
          "captured_at,gist,stance,state&order=captured_at.desc&limit=%d" % limit)
     try:
-        req = urllib.request.Request(q, headers=dict(hdr, **{"Range-Unit": "items", "Range": "0-%d" % (limit - 1)}))
+        req = urllib.request.Request(q, headers=hdr)
         with urllib.request.urlopen(req, timeout=25) as r:
             rows = json.loads(r.read().decode("utf-8"))
             cr = r.headers.get("Content-Range") or ""
     except Exception as ex:
-        print("读库失败，退回 feed.json 快照：%s" % ex)
-        return None, 0
+        # 失败原因带回页面（meta 里直接写），不靠 Actions 日志才发现
+        msg = str(ex)
+        code = getattr(ex, "code", "")
+        if code:
+            msg = "HTTP %s %s" % (code, msg)
+        print("读库失败，退回 feed.json 快照：%s" % msg)
+        return None, 0, msg
     total = 0
     if "/" in cr:
         t = cr.rsplit("/", 1)[-1].strip()
@@ -374,7 +383,7 @@ def fetch_db(pub, limit=600):
             "st": d.get("state") or "pending",
             "ts": ts,
         })
-    return items, (total or len(items))
+    return items, (total or len(items)), ""
 
 
 def main():
@@ -401,11 +410,13 @@ def main():
 
     # 数据源：以统一大库 public.live_items 为准；库读不到才退回 feed.json 快照，并在页面上如实标明是哪一种。
     # 这么做是因为 feed.json 是仓库文件，会被别的自动提交截断（曾从 414 掉到 207），而库里的行数不会。
-    db_items, db_total = fetch_db(pub)
+    db_items, db_total, db_err = fetch_db(pub)
     srcmode = "本地快照 feed.json"
     if db_items:
         items = db_items
         srcmode = "统一大库 live_items"
+    elif db_err:
+        srcmode = "本地快照 feed.json（读库失败：%s）" % db_err
     if db_total <= 0:
         db_total = f.get("count", len(items))
     print("数据源：%s（库内 %d 条 / 本页 %d 条）" % (srcmode, db_total, len(items)))
