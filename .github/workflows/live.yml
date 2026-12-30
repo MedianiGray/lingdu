@@ -138,7 +138,7 @@ jobs:
           set -e
           git config user.name  "live-collect[bot]"
           git config user.email "live-collect@users.noreply.github.com"
-          TRACKED="data/live/feed.json data/live/run.json site/live/index.html docs/live/index.html docs/live/picks.html docs/ref/live/index.html docs/ref/live/picks.html docs/ref/live/how.html"
+          TRACKED="data/live/feed.json data/live/run.json site/live/index.html docs/live/index.html docs/live/picks.html docs/live/all.html docs/ref/live/index.html docs/ref/live/picks.html docs/ref/live/how.html"
           # 独立页是新文件（untracked），git diff 看不见它们；不另查一遍 status，
           # 首轮 1400+ 页就永远提交不上去，页面在本地生成了、线上却一条都点不开。
           NEWP="$(git status --porcelain -- docs/live/i | head -1)"

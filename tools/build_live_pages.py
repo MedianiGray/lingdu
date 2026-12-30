@@ -206,6 +206,72 @@ def page_head_hash(body):
     return head[i + 7:j].strip()
 
 
+ALL_TMPL = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- h:%(hash)s · 由 tools/build_live_pages.py 生成，勿手改 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全部记录 · %(n)d 条 · 实时采集台</title>
+<meta name="description" content="实时采集台全部 %(n)d 条记录的索引，每条一个独立地址。">
+<link rel="stylesheet" href="../q/ld.css">
+<style>
+body{margin:0;background:#fbfcfb;color:#16211d;font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:22px;margin:0 0 8px}
+.sub{font-size:13px;color:#5f7169;margin:0 0 18px}
+.sub a{color:#0E5A46;text-decoration:none;border-bottom:1px dotted #dfe6e2}
+h3{font-size:14px;margin:22px 0 8px;color:#5f7169;font-weight:600;border-bottom:1px solid #dfe6e2;padding-bottom:6px}
+h3 span{font-weight:400;color:#8a9a93;margin-left:6px}
+ol.al{margin:0;padding-left:20px}
+ol.al li{margin:5px 0;font-size:14.5px}
+ol.al li a{color:#16211d;text-decoration:none;border-bottom:1px solid transparent}
+ol.al li a:hover{border-bottom-color:#bcd8cd}
+ol.al li i{font-style:normal;color:#8a9a93;font-size:12.5px;margin-left:8px}
+.note{font-size:13px;color:#5f7169;border-top:1px dashed #dfe6e2;margin-top:28px;padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>全部记录 · %(n)d 条</h1>
+<p class="sub"><a href="./">← 回采集台</a> · 每条一个独立地址，点标题进它自己的页；按抓取日分组，新的在上。</p>
+%(body)s
+<div class="note">这一页只做导航：只列标题与来源，摘要与原文在各条自己的页上。索引随每次构建重算，条目增减会自动反映。</div>
+</div>
+</body>
+</html>
+"""
+
+
+def write_all(rows):
+    """全量索引 all.html：列表页只印发 40 条，这页负责「找得到全部」。
+    只放标题与来源，不放摘要——1400+ 条一旦带摘要会涨到几百 KB，反而违背了首屏瘦身的初衷。"""
+    out = os.path.join(ROOT, "docs", "live", "all.html")
+    by_day = {}
+    order = []
+    for d in rows:
+        day = iso_cn(d.get("captured_at"))[:10] or "未标注日期"
+        if day not in by_day:
+            by_day[day] = []
+            order.append(day)
+        by_day[day].append(d)
+    parts = []
+    for day in order:
+        ds = by_day[day]
+        parts.append('<h3>%s <span>%d 条</span></h3><ol class="al">' % (esc(day), len(ds)))
+        for d in ds:
+            parts.append('<li><a href="i/%s/">%s</a><i>%s</i></li>' % (
+                esc(d["id"]), esc(d.get("title") or "(无标题)"), esc(d.get("src_name") or d.get("src") or "")))
+        parts.append("</ol>")
+    body = "".join(parts)
+    h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:12]
+    txt = ALL_TMPL % {"hash": h, "n": len(rows), "body": body}
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8", newline="\n") as fp:
+        fp.write(txt)
+    return out, len(txt)
+
+
 def main():
     force = "--force" in sys.argv
     rows, srcmode = fetch_all()
@@ -288,6 +354,9 @@ def main():
 
     print("写好 %d 页，跳过 %d 页（内容未变），清掉孤儿 %d 个" % (made, skipped, gone))
     print("地址形态：/live/i/<记录编号>/ （共 %d 条）" % len(keep))
+
+    ap, asize = write_all(rows)
+    print("全量索引 %s（%d 字节，%d 条）" % (os.path.relpath(ap, ROOT), asize, len(rows)))
 
 
 if __name__ == "__main__":
