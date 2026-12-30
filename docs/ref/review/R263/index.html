@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R263 · **延迟口径要分清自测与官方，片中未混淆但容易被当成同源｜灵度参考库</title>
+<title>R263 · 延迟口径要分清自测与官方，片中未混淆但容易被当成同源：①｜灵度参考库</title>
 <meta name="description" content="延迟口径要分清自测与官方，片中未混淆但容易被当成同源：①片中「首包最快 28 毫秒」（MOSS-TTS-Nano）与 Breeze 的 81 ms 都是作者在 Apple M5／16 GB 上按按钮到首帧波形的自测，作者自己标了「首包按按钮">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R263</span><span class="tag">推论</span></header>
 <article>
 <div class="meta"><b>R263</b><span>推论</span><span>已核</span></div>
-<h1>**延迟口径要分清自测与官方，片中未混淆但容易被当成同源**：①片中「首包最快 28 毫秒」（MOSS-TTS-Nano…</h1>
+<h1>延迟口径要分清自测与官方，片中未混淆但容易被当成同源：①片中「首包最快 28 毫秒」（MOSS-TTS-Nano）与 B</h1>
 <p><strong>延迟口径要分清自测与官方，片中未混淆但容易被当成同源</strong>：①片中「首包最快 28 毫秒」（MOSS-TTS-Nano）与 Breeze 的 81 ms 都是<strong>作者在 Apple M5／16 GB 上按按钮到首帧波形的自测</strong>，作者自己标了「首包按按钮后统计·不含播放延迟」、「按波形估算·未计音频设备延迟」；②官方数并非如此——Breeze TTS 2 官方为 <strong>p50 127.2 ms / p95 159.3 ms（NVIDIA H100）</strong>，另有「预热快路径下低于 40 ms」的乐观口径；Qwen3-TTS 官方 12Hz 首包 <strong>97 ms</strong>。片中「原版 164 ms」无官方对应值，但与 Breeze 官方 p95 159.3 ms 同量级，可自圆其说。③<strong>83 ms 与 81 ms 不是矛盾</strong>：81 ms 是中位数，83 ms 是其中一次单次实测（画面另外标注「首包 83 ms + 开头约 20 ms 静音」，即人耳听到出声约 0.1 秒）。④「Mac M5 16 GB」成立——M5 于 2025-10-15 随 14 英寸 MacBook Pro／iPad Pro／Vision Pro 发布，2026-03-03 出 M5 Pro／M5 Max。</p>
 <div class="basis">依据：breezeblue.ai/breeze-tts-2（p50/p95）、theapplied.co/models/breezeblue-breeze-tts-2（&lt;40ms 预热路径）、qwen.ai/blog?id=qwen3tts-0115、arxiv 2601.15621（97ms）、apple.com.cn/newsroom 2025-10-15 与 2026-03-03 两篇。</div>
 <p class="src">来源：小柳有辙（aWYL5DPnXXA）</p>

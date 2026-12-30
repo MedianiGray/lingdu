@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R275 · **这条片子四段讲的是同一件事的四次**：把一个原本绑在｜灵度参考库</title>
+<title>R275 · 这条片子四段讲的是同一件事的四次：把一个原本绑在「整条连｜灵度参考库</title>
 <meta name="description" content="这条片子四段讲的是同一件事的四次：把一个原本绑在「整条连接」上的约束，下放到「单个流」「单个包」「单次身份」上。①TCP 的「一条连接即一条有序字节流」使丢包代价全局化，QUIC 把顺序下放到流，代价局部化；②TCP 与 TLS 分属两层各">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R275</span><span class="tag">判断</span></header>
 <article>
 <div class="meta"><b>R275</b><span>判断</span><span>已核</span></div>
-<h1>**这条片子四段讲的是同一件事的四次**：把一个原本绑在「整条连接」上的约束，下放到「单个流」「单个包」「单次身份」上。…</h1>
+<h1>这条片子四段讲的是同一件事的四次：把一个原本绑在「整条连接」上的约束，下放到「单个流」「单个包」「单次身份」上。①TCP</h1>
 <p><strong>这条片子四段讲的是同一件事的四次</strong>：把一个原本绑在「整条连接」上的约束，下放到「单个流」「单个包」「单次身份」上。①TCP 的「一条连接即一条有序字节流」使丢包代价全局化，QUIC 把顺序下放到流，代价局部化；②TCP 与 TLS 分属两层各需一个 RTT，QUIC 合并不只是变快，是取消了一层不必要的边界；③TCP 以 IP+端口认连接（身份即位置），QUIC 以与位置无关的 Connection ID 认连接（位置可变、身份不变）；④TCP 序号明文源于「网络设备可信」的旧假设，QUIC 加密序号源于「设备不可信」的新假设——<strong>这是信任模型变了，不是加密变强了</strong>。因此：<strong>它优化的不是速度，是失败的传播范围</strong>。推论是收益与网络质量成反比——越干净越无失败可传播，收益越小，这与「稳定的内网没那么明显」及采用率一年内由 21.6% 降至 19.8% 互相印证。代价则一律下移：复杂度进用户态、UDP 被部分企业网与移动网封禁或限速、0-RTT 的重放风险由应用自己承担。</p>
 <div class="basis">依据：RFC 9000 §9／RFC 9001 §5.3、§9.2／RFC 9114 与上述采用率、丢包实测数据综合判断。</div>
 <p class="src">来源：佑佑（0hclun9PIAs）</p>

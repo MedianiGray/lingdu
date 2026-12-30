@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R337 · **「千亿参数」 遮住了最关键的一个字：激活**。GLM｜灵度参考库</title>
+<title>R337 · 「千亿参数」 遮住了最关键的一个字：激活。GLM-5.2｜灵度参考库</title>
 <meta name="description" content="「千亿参数」 遮住了最关键的一个字：激活。GLM-5.2 官方标签是 744B-A40B——总参 7440 亿，每 token 只激活约 400 亿（256 个路由专家里取 8 个 + 1 个共享专家），实际 checkpoint 约 75">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R337</span><span class="tag">事实</span></header>
 <article>
 <div class="meta"><b>R337</b><span>事实</span><span>已核</span></div>
-<h1>**「千亿参数」 遮住了最关键的一个字：激活**。GLM-5.2 官方标签是 **744B-A40B**——总参 744…</h1>
+<h1>「千亿参数」 遮住了最关键的一个字：激活。GLM-5.2 官方标签是 744B-A40B——总参 7440 亿，每 to</h1>
 <p><strong>「千亿参数」 遮住了最关键的一个字：激活</strong>。GLM-5.2 官方标签是 <strong>744B-A40B</strong>——总参 7440 亿，<strong>每 token 只激活约 400 亿</strong>（256 个路由专家里取 8 个 + 1 个共享专家），实际 checkpoint 约 753.3B（含约 9.95B 的 MTP 层）。也就是说：屏幕上写的 744B 是<strong>存储账</strong>，每生成一个字真正参与计算的是 40B，占总参 <strong>5.4%</strong>。「能跑」 与「好用」 的分野就在这个数上——存储按 744B 算，算力按 40B 算，<strong>中间那 95% 之所以可以睡在硬盘上，完全依赖 MoE 的路由稀疏性</strong>。全片 30 秒，一次没有出现「激活参数」四个字。</p>
 <div class="basis">依据：Z.ai 官方标签 744B-A40B（glm-ai.chat、aiwiki.ai/wiki/glm_5_2、SGLang cookbook）；256 路由专家取 8 + 1 共享见 SGLang 文档与 cs395t 讲义第 5 讲 MoE 表。</div>
 <p class="src">来源：骋风算力（C-ARQzTEm_U）</p>

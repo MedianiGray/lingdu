@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R561</span><span class="tag">判断</span></header>
 <article>
 <div class="meta"><b>R561</b><span>判断</span><span>已核</span><span>A 形式·去向</span></div>
-<h1>三处须打折：①「Rust 重构一切」是标题党——Obscura 系从零写的引擎而非重构，且并非纯 Rust 渲染，JS …</h1>
+<h1>三处须打折：①「Rust 重构一切」是标题党——Obscura 系从零写的引擎而非重构，且并非纯 Rust 渲染，JS </h1>
 <p>三处须打折：①「Rust 重构一切」是标题党——Obscura 系从零写的引擎而非重构，且并非纯 Rust 渲染，JS 依赖 V8（C++）经 deno_core 嵌入，仅渲染层为自研 Rust，当作「Rust 替代 Chrome」会误判工程量；②基准数字为 README 自报且视频未给条件——README 对比表为静态 HTML 51ms vs Chrome 约 500ms、JS+XHR+fetch 84ms vs 约 800ms、动态脚本 78ms vs 约 700ms，另图称爬 997 页 Obscura 4.67s／Blood Browser 5.94s／Lightpanda 7.40s／Chrome 35.70s，但 README 自述完整基准套件在独立仓库 obscura-benchmark；第三方评测（Wavect、MrKeyoor）指出其为部分 CDP 实现而非完整 CDP、迁移有已知差异、渲染为自研故像素级不保证、WebGL 仅 Linux 且需 opt-in，故「比 Chrome 快」只在抓取截图与 HTML 提取场景成立；③「30MB 内存」未见一手出处——二手报道称开发者声称可低至 30MB，但 README 中可核者为 Docker 镜像约 57MB 压缩、distroless 无 shell、以 uid 65532 运行，故记为二手转述。</p>
 <div class="basis">依据：三处折价基于 README 原文与第三方评测对照；「只在特定场景成立」为我的判断。｜闸门 2026-12-30：A 组自判放行，可撤</div>
 <p class="src">来源：7725020187212298483</p>

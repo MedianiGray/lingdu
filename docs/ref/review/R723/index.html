@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R723</span><span class="tag">T1</span></header>
 <article>
 <div class="meta"><b>R723</b><span>T1</span><span>已核</span><span>图与实测是否一致 数字验尸</span></div>
-<h1>全片最硬的一段是第 380 秒的 Wireshark 抓包，它是真证据不是示意：No.433 服务器返回 227 Ent…</h1>
+<h1>全片最硬的一段是第 380 秒的 Wireshark 抓包，它是真证据不是示意：No.433 服务器返回 227 Ent</h1>
 <p>全片最硬的一段是第 380 秒的 Wireshark 抓包，它是真证据不是示意：No.433 服务器返回 227 Entering Passive Mode (112,16,69,217,78,170)，详情窗解析 Passive IP address 112.16.69.217 / Passive port 20138 / Passive IP NAT True；No.435-436 客户端 62032 → 20138 [SYN]/[SYN,ACK] 真的连上了公网那个端口；No.439 服务器回 150 Opening BINARY mode data connection for &#x27;file list&#x27;；No.441-443 FTP-DATA 1460/1176 bytes (PASV)。完整时序跑通：227 → 客户端 SYN 到数据端口 → 150 → 传数据 → 226。而 Wireshark 自标的 Passive IP NAT: True 相当于现场盖章「服务器填的是 NAT 后的公网地址」。</p>
 <div class="basis">依据：第 380 秒抓包画面逐号读取；端口 20138 = 78×256+170 自验</div>
 <p class="src">来源：/ref/links/ 作品 7725032190800083577（萧興霖-网络安全）</p>

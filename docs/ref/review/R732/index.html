@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R732</span><span class="tag">T1</span></header>
 <article>
 <div class="meta"><b>R732</b><span>T1</span><span>已核</span><span>开工门槛与验收门槛 AI 协作的搬运成本</span></div>
-<h1>技术底座是真的，这个坑是 Three.js 最经典的一个：mergeVertices 只在所有属性完全相同时才合并顶点，…</h1>
+<h1>技术底座是真的，这个坑是 Three.js 最经典的一个：mergeVertices 只在所有属性完全相同时才合并顶点，</h1>
 <p>技术底座是真的，这个坑是 Three.js 最经典的一个：mergeVertices 只在所有属性完全相同时才合并顶点，同位置两顶点若法线不同就合不上，几何体留重复顶点，光照出硬边/缝合线。所以必须先删 normal 让顶点焊上，焊完再 computeVertexNormals() 重算平滑法线。three.js 核心维护者 Mugen87 在官方论坛亲口答过同一句：「You have to delete the existing normal attribute before merging vertices. After that computeVertexNormals() should work as expected.」故 ChatGPT 第 7 帧「得先合并顶点，再重算法线」答对了，是对的那一半。</p>
 <div class="basis">依据：three.js 官方论坛 discourse.threejs.org 相关帖（Mugen87 回答、computeVertexNormals leaves seam、get smooth mesh of the obj）+ blog.axiome.dev《Indexed geometry in Three.js》</div>
 <p class="src">来源：/ref/links/ 作品 7725017811316558163（Beyondever）</p>

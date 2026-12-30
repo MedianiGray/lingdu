@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R191 · **画面里满地黑白棋盘格，是 UE 的默认材质 Worl｜灵度参考库</title>
+<title>R191 · 画面里满地黑白棋盘格，是 UE 的默认材质 WorldG｜灵度参考库</title>
 <meta name="description" content="画面里满地黑白棋盘格，是 UE 的默认材质 WorldGridMaterial——当网格未赋予材质、或材质的 Usage 标志与用法不匹配时，引擎就回退到它。Epic 官方文档原话： If you do not have the appro">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R191</span><span class="tag">事实</span></header>
 <article>
 <div class="meta"><b>R191</b><span>事实</span><span>已核</span></div>
-<h1>**画面里满地黑白棋盘格，是 UE 的默认材质 WorldGridMaterial**——当网格未赋予材质、或材质的 U…</h1>
+<h1>画面里满地黑白棋盘格，是 UE 的默认材质 WorldGridMaterial——当网格未赋予材质、或材质的 Usage</h1>
 <p><strong>画面里满地黑白棋盘格，是 UE 的默认材质 WorldGridMaterial</strong>——当网格未赋予材质、或材质的 Usage 标志与用法不匹配时，引擎就回退到它。Epic 官方文档原话：*If you do not have the appropriate usage flag set, the default world grid material will be used in-game instead*。所以这两段演示<strong>是在一个没做任何材质、没有场景的空白测试关卡里直接播放特效</strong>。技术上这说明：作品是「单体特效」（Niagara 粒子＋材质），<strong>不含场景整合、不含性能预算、不含 LOD 与移动端适配</strong>。对教特效这件事本身这不构成问题（做特效不需要场景），但作为「学员作品展示」，它展示的水平线就是「粒子漂亮、场景为零」。</p>
 <div class="basis">依据：Epic 官方文档《Unreal Engine Material Properties》（默认 world grid material 的回退说明）；Epic 开发者社区关于 WorldGridMaterial 的说明；画面逐帧。</div>
 <p class="src">来源：第九联盟课程咨询（KuGJN5xcSk8）</p>

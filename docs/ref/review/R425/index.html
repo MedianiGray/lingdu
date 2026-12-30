@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R425 · **「Python 是接口、C++ 是引擎」成立且有官方｜灵度参考库</title>
+<title>R425 · 「Python 是接口、C++ 是引擎」成立且有官方背书｜灵度参考库</title>
 <meta name="description" content="「Python 是接口、C++ 是引擎」成立且有官方背书：PyTorch 论文原文即「most of PyTorch is written in C++」「An efficient C++ core」；GitHub 官方语言统计 Pytho">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R425</span><span class="tag">事实</span></header>
 <article>
 <div class="meta"><b>R425</b><span>事实</span><span>已核</span></div>
-<h1>**「Python 是接口、C++ 是引擎」成立且有官方背书**：**PyTorch 论文原文即「most of PyT…</h1>
+<h1>「Python 是接口、C++ 是引擎」成立且有官方背书：PyTorch 论文原文即「most of PyTorch i</h1>
 <p><strong>「Python 是接口、C++ 是引擎」成立且有官方背书</strong>：<strong>PyTorch 论文原文即「most of PyTorch is written in C++」「An efficient C++ core」</strong>；GitHub 官方语言统计 <strong>Python 64%、C++ 28.4%、CUDA 2.6%</strong>；PyTorch 中可见的 <code>torch._C</code> 只是 <strong>49 KB 加载器</strong>，真正实体是 <strong>235 MB 编译代码</strong>；排除 <code>third_party/</code> 后约 <strong>570K 行 Python、800K 行 C++、390K 行 C++ 头、110K 行 CUDA</strong>——<strong>视频的「PyTorch 128 万行 C++」与「800K＋390K＝119 万行」高度吻合</strong>。<strong>但「纯手工打造」是修辞</strong>：现代 PyTorch 核心大量由 <strong>torchgen 代码生成＋模板＋CUDA kernel</strong> 构成。</p>
 <div class="basis">依据：PyTorch 论文 §5.1「An efficient C++ core」；GitHub 语言统计（StartUp Beat 引）；Factory 开源 wiki 语言构成；tensor.khalilli.ai 对 `torch._C` 49 KB / 235 MB 的实测；PyShine 对仓库 22,000 文件、4,400 头文件与源文件的统计。｜闸门 2026-12-29：事实档按本页口径放行（对得上源即上，不占审核工夫）</div>
 <p class="src">来源：安枫的叶（4cHxRJZhSOY）</p>

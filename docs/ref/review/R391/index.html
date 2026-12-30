@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R391 · **一处致命错：FW_B 的 policy4 源目没对调｜灵度参考库</title>
+<title>R391 · 一处致命错：FW_B 的 policy4 源目没对调。 ｜灵度参考库</title>
 <meta name="description" content="一处致命错：FW_B 的 policy4 源目没对调。 三重证据链——f/088 policy3（出方向）FW_B 写 1.1.5.1→1.1.3.1 正确、字幕写「源目换两公网口地址」；f/090 policy4（入方向）FW_A 已改成">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R391</span><span class="tag">事实</span></header>
 <article>
 <div class="meta"><b>R391</b><span>事实</span><span>已核</span></div>
-<h1>**一处致命错：FW_B 的 policy4 源目没对调。** 三重证据链——`f/088` policy3（出方向）F…</h1>
+<h1>一处致命错：FW_B 的 policy4 源目没对调。 三重证据链——f/088 policy3（出方向）FW_B 写 </h1>
 <p><strong>一处致命错：FW_B 的 policy4 源目没对调。</strong> 三重证据链——<code>f/088</code> policy3（出方向）FW_B 写 <code>1.1.5.1→1.1.3.1</code> 正确、字幕写「源目换两公网口地址」；<code>f/090</code> policy4（入方向）<strong>FW_A 已改成 <code>1.1.5.1→1.1.3.1</code>，FW_B 原样照抄还是 <code>1.1.5.1→1.1.3.1</code></strong>，而字幕正写着「源目方向对调」。<strong>后果</strong>：该策略在 FW_B 永远命中不了（从 untrust 进来的源是 <code>1.1.3.1</code>），而 untrust→local 默认拒绝→<strong>IKE 第一阶段建不起来，报错只显示协商超时，完全不指向这一行</strong>。<strong>定级：物料错，不是知识错</strong>——FW_A 那栏改对了，说明作者懂。</p>
 <div class="basis">依据：三帧画面逐字比对＋字幕对照；后果按华为域间默认策略推演。｜闸门 2026-12-29：事实档按本页口径放行（对得上源即上，不占审核工夫）</div>
 <p class="src">来源：网络刀锋（-vT9efqtiEE）</p>

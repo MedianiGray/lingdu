@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R572</span><span class="tag">推论</span></header>
 <article>
 <div class="meta"><b>R572</b><span>推论</span><span>已核</span><span>T 推论·过闸</span></div>
-<h1>要害与判据：①一键开 root SSH 方向是反的——脚本把「root＋密码」这条路打开，而 PermitRootLog…</h1>
+<h1>要害与判据：①一键开 root SSH 方向是反的——脚本把「root＋密码」这条路打开，而 PermitRootLog</h1>
 <p>要害与判据：①一键开 root SSH 方向是反的——脚本把「root＋密码」这条路打开，而 PermitRootLogin 默认 prohibit-password、Kali 默认禁 root、sshd 默认不启用，三重默认本为防此；root 为每台 Linux 皆存在的用户名，攻击者无需猜账号，开着密码认证的 root SSH 只要可达，认证日志数小时内即被扫满，非因被针对而因全网地址空间持续扫描；正确方向为 PermitRootLogin no 并改用普通账号登录后 sudo（留下审计痕迹），或保 root 则 prohibit-password 且仅挂密钥，同时置 PasswordAuthentication no 并一并关闭 KbdInteractiveAuthentication（只关前者是常见漏洞，键盘交互仍可经 PAM 索要密码），辅以 AllowUsers/AllowGroups 限定范围，虚拟机走 NAT 不桥接，22 端口永不映射公网。②比配置更该警惕的是它示范的习惯——换源、开 root、开 SSH 三件事全用一键脚本以 root 运行；在网安行业，此习惯本身即最大攻击面，供应链投毒最爱「一键脚本」入口，教此习惯者同时是卖课方，非谓其必然投毒，而是此习惯一旦养成，受害者不会知道自己何时中招。③判据：能用不等于配好了——一键脚本让机器能连上，未让机器配安全，二者在终端输出里几乎同形（皆为 [OK]）；与库内「形式正确不等于语义正确」同构：形式是「sshd 起来、能登录」，意图是「这台机器是安全的」，脚本只保证了前者。④数据不可作判据（发布 1.5 小时赞 2），但可记结构性观察：此类资料库引流号非靠单条爆款获客，而靠量大、垂直、长视频铺搜索权重与推荐池，单条数据难看属正常，不能以单条数据评价其影响。</p>
 <div class="basis">依据：加固清单为通用安全实践，据 sshd_config 官方默认值与运维硬化通行做法；「同形 [OK]」为我的判据归纳；引流号获客模式为推论。｜闸门 2026-12-30：T 组放行＝出处可追、可作参考，不等于结论为真</div>
 <p class="src">来源：7725015623167790386</p>

@@ -422,7 +422,7 @@ def _gen_record_pages():
         if g:
             meta.append("<span>%s %s</span>" % (_esc(g), _esc(gn)))
         art = ['<div class="meta">%s</div>' % "".join(meta),
-               "<h1>%s</h1>" % _esc((it.get("text") or "")[:60] + ("…" if len(it.get("text") or "") > 60 else "")),
+               "<h1>%s</h1>" % _plain(it.get("text"), 60),
                _md_html(it.get("text")),
                '<div class="basis">依据：%s</div>' % _esc(it.get("basis", ""))]
         if it.get("src"):
@@ -439,7 +439,7 @@ def _gen_record_pages():
         od = os.path.join(OUT, "review", rid)
         os.makedirs(od, exist_ok=True)
         open(os.path.join(od, "index.html"), "w", encoding="utf-8", newline="\n").write(
-            _page("%s · %s｜灵度参考库" % (_esc(rid), _esc((it.get("text") or "").strip()[:28])),
+            _page("%s · %s｜灵度参考库" % (_esc(rid), _plain(it.get("text"), 28)),
                   _plain(it.get("text")) or _esc(rid), body))
         made += 1
 

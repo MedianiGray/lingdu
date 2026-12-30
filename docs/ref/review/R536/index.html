@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R536 · **两处须纠正，其中一处是标签级硬错。** **①标签 ｜灵度参考库</title>
+<title>R536 · 两处须纠正，其中一处是标签级硬错。 ①标签 开源工具 里｜灵度参考库</title>
 <meta name="description" content="两处须纠正，其中一处是标签级硬错。 ①标签 开源工具 里的 Remotion 不是开源。 官方 FAQ 原话：「Remotion is source-available software, but it is not open source">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R536</span><span class="tag">事实</span></header>
 <article>
 <div class="meta"><b>R536</b><span>事实</span><span>待审</span></div>
-<h1>**两处须纠正，其中一处是标签级硬错。** **①标签 `#开源工具` 里的 Remotion 不是开源。** **官方…</h1>
+<h1>两处须纠正，其中一处是标签级硬错。 ①标签 开源工具 里的 Remotion 不是开源。 官方 FAQ 原话：「Remo</h1>
 <p><strong>两处须纠正，其中一处是标签级硬错。</strong> <strong>①标签 <code>#开源工具</code> 里的 Remotion 不是开源。</strong> <strong>官方 FAQ 原话：「Remotion is source-available software, but it is not open source software according to the Open Source Initiative&#x27;s Open Source Definition」。</strong> <strong>双轨许可明确：个人、3 人及以下团队、非营利组织可用免费许可（含商用）；4 人及以上（v5.0 起明确把承包商、自由职业者、创始人计入 headcount）须买 Company License</strong>——Creators 档 25 美元/人/月，Automators 档 0.01 美元/次渲染、最低 100 美元/月。 <strong>八个里七个真是开源</strong>（Three.js／Anime.js／Tween.js 皆 MIT，Ammo.js 为 zlib，tsl-textures 为 MIT，SuperCollider 为 GPL-3.0，FFmpeg 为 LGPL／GPL），<strong>只有 Remotion 是 source-available。</strong> <strong>这不是抠字眼：Remotion 恰是八格里唯一「个人免费、公司要钱」的一个，也正是商用最容易踩坑的一格——把它归进「开源」，等于把唯一需要看许可证的那格的风险提示抹掉了。</strong> <strong>②Ammo.js 的两条缺点都对，但漏了最硬的一条，而漏掉的正是它自己描述的那个痛点的真因。</strong> <strong>「包体偏重」准确</strong>：Ammo（Bullet 2.x，Emscripten <strong>asm.js</strong>）约 <strong>1.95 MB</strong>，Rapier（Rust→WASM）约 <strong>600 KB</strong>。 <strong>但它说「对参数敏感，开球快 1% 结局就全变，得反复试跑」——这不是参数问题，是不确定性。</strong> <strong>同类方案官方对比表把 Ammo 明确标为 Deterministic: No、Rapier 标为 Yes；Rapier 的卖点之一正是「有一个在不同机器上结果精确重复的构建」。</strong> <strong>同一份输入换台机器跑出不同结果，调参调不出来。所以「反复试跑」的真正解法不是更小心地调参，是换确定性引擎。</strong> <strong>③「Three.js 不管动作编排」过绝对</strong>：Three.js 自带 AnimationMixer／AnimationClip／KeyframeTrack，关键帧与骨骼动画是核心能力之一；它真正没有的是物理，以及做「几十个零件排时间线、错开几十毫秒」时不如 anime.js／Tween.js 的 timeline 顺手。意思对，说法该收。</p>
 <div class="basis">依据：remotion.dev/docs/license/faq 原文（source-available 而非 open source、免费许可三条件）；remotion.dev/pricing 与 github LICENSE.md（$25/人/月、$0.01/次渲染 $100 起、3 人门槛）；remotion.dev/docs/terms 与 docs/license/5-0-changes（4 人及以上须 Company License、承包商与创始人计入 headcount，2026-12-25 更新）；orillusion.com 官方对比表与 npm `@orillusion/physics-rapier` 页（Ammo ~1.95MB asm.js／Rapier ~600KB WASM、Deterministic No/Yes、无公开 raycast API 与角色控制器）；paprika3d.com 2026-12-10（three.js 自身无物理、Rapier 有跨机器精确重复构建、ammo.js 与 Jolt 一并列为 C++ 编到 web 的大引擎）。</div>
 <p class="src">来源：比高Astra（taFaLV3eGA4）</p>

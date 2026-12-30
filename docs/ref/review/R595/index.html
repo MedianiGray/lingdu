@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R595 · **仓库数据精确，三个分数在本机原样复现，唯「三句全对」｜灵度参考库</title>
+<title>R595 · 仓库数据精确，三个分数在本机原样复现，唯「三句全对」经不｜灵度参考库</title>
 <meta name="description" content="仓库数据精确，三个分数在本机原样复现，唯「三句全对」经不起反证。 仓库：视频标「2026-12-29 核对 170,499 星」，第三方多快照咬合——RepositoryStats 2026-12-26 为 170,296（fork 35,">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R595</span><span class="tag">事实</span></header>
 <article>
 <div class="meta"><b>R595</b><span>事实</span><span>待审</span></div>
-<h1>**仓库数据精确，三个分数在本机原样复现，唯「三句全对」经不起反证。** **仓库：**视频标「2026-12-29 核…</h1>
+<h1>仓库数据精确，三个分数在本机原样复现，唯「三句全对」经不起反证。 仓库：视频标「2026-12-29 核对 170,49</h1>
 <p><strong>仓库数据精确，三个分数在本机原样复现，唯「三句全对」经不起反证。</strong> <strong>仓库：</strong>视频标「2026-12-29 核对 170,499 星」，第三方多快照咬合——RepositoryStats 2026-12-26 为 <strong>170,296</strong>（fork 35,603、Apache-2.0、全站第 54、99 百分位）；GStars 记 12-28 为 <strong>170,459</strong>、12-02 为 169,547；PyPI 12-11 为 169,969；GitHub 组织页 12-10 标「170k stars」；GhTrends 12-13 为 169,785。<strong>170,499 落在 12-28 的 170,459 与 12-29 当天增量之间。Apache 2.0 为框架许可证，准确。</strong> <strong>复现：</strong>在本机（Linux VM）装 <code>torch 2.14.1+cpu</code> + <code>transformers 5.27.1</code>，用同一模型全名 <code>distilbert-base-uncased-finetuned-sst-2-english</code>、同三句话，<strong>输出完全相同的三个结果</strong>：<code>I love this little duck…</code> → <strong>POSITIVE 0.9998</strong>；<code>The update broke everything…</code> → <strong>NEGATIVE 0.9992</strong>；<code>The movie was not bad at all.</code> → <strong>POSITIVE 0.9980</strong>。<strong>一条视频给出的三组数字在另一台机器原样复现，是核验记录里独一份的「可复现证据」。</strong>（耗时差异属机器性能：本机首次加载 20.34 秒、推理 0.328 秒；视频报 45.65/46.66 秒与 0.64 秒。） <strong>反证：</strong>同模型再喂六句——<code>not good at all</code> → NEGATIVE 0.9998（对）；<code>The food was not terrible</code> → POSITIVE 0.9906（对）；<code>This is not a bad movie, but it is not good either</code> → NEGATIVE 0.9995（对）；<code>It was not bad, honestly it was great</code> → POSITIVE 0.9998（对）；<code>hardly worth the money</code> → NEGATIVE 0.9998（对）；<strong><code>I can&#x27;t say I enjoyed it</code> → POSITIVE 0.8120（错，语义为「我说不上喜欢」，属负面）</strong>。<strong>故「连 not bad at all 也没被骗」真实可复现，但「not bad at all 判对」不等于「懂否定」</strong>：distilbert 为 2019 年 66M 参数、SST-2 微调小模型，<strong>能处理简单否定（not / hardly / not bad），处理不了委婉否定与从句否定</strong>；<strong>它挑的三句恰好全在模型舒适区</strong>。 <strong>一处自不一致：</strong>同一件「首次下载模型」在不同页报 45.65 秒与 46.66 秒，两数不同（两次运行或口误），说明这两处非同一次实测。</p>
 <div class="basis">依据：ghtrends.dev 2026-12-13（169,785、Apache-2.0、README 定位为 text/vision/audio/video/multimodal 的模型定义框架、v5.11.0）；repositorystats.com 2026-12-26（170,296、fork 35,603、apache-2.0、排名 #54/99 百分位、899 open PR）；gstars.dev 2026-12-02/28（170,459@12-28、169,547、Apache 2.0 含专利授权）；pypi.org/project/transformers/5.27.1 2026-12-11（169,969、Apache 2.0、release 12-11）；github.com/orgs/huggingface 2026-12-10（170k stars、Apache License 2.0）；**本机实测**（torch 2.14.1+cpu / transformers 5.27.1 / distilbert-base-uncased-finetuned-sst-2-english，三句复现 0.9998/0.9992/0.9980，六句反证含 `I can&#x27;t say I enjoyed it`→POSITIVE 0.8120）。</div>
 <p class="src">来源：咕咕嘎嘎？！（9nlpRZ5Tr7s）</p>

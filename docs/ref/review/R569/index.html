@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R569</span><span class="tag">事实</span></header>
 <article>
 <div class="meta"><b>R569</b><span>事实</span><span>已核</span><span>A 形式·去向</span></div>
-<h1>视频里的一键脚本输出逐行读明：「[INFO] 已备份: /etc/ssh/sshd_config」「[INFO] 正在重…</h1>
+<h1>视频里的一键脚本输出逐行读明：「[INFO] 已备份: /etc/ssh/sshd_config」「[INFO] 正在重</h1>
 <p>视频里的一键脚本输出逐行读明：「[INFO] 已备份: /etc/ssh/sshd_config」「[INFO] 正在重启ssh服务 ...」「[OK] 已重启ssh服务」「[OK] 已启用ROOT用户SSH登录」「[INFO] 请使用 ssh root@&lt;ip&gt; 连接」。提示语未提及密钥，故所走为密码认证。对照官方默认值：sshd_config 的 PermitRootLogin 默认 prohibit-password（允许 root 但仅限密钥），PasswordAuthentication 默认 yes；Kali 官方文档 grep 结果为被注释的「#PermitRootLogin prohibit-password」，且 Kali 出于安全考虑默认禁用 root 账号、sshd 默认不启用。故该脚本等于一次解除三重默认。</p>
 <div class="basis">依据：脚本输出据终端帧放大逐行读取；默认值据 Debian manpages sshd_config(5) 与 kali.org/docs/general-use/enabling-root/ 官方页；「未提密钥＝密码认证」为我据提示语的判断，与默认 PasswordAuthentication yes 一致。｜事实档放行</div>
 <p class="src">来源：7725015623167790386</p>

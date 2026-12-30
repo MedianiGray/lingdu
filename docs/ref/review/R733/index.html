@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R733</span><span class="tag">T1</span></header>
 <article>
 <div class="meta"><b>R733</b><span>T1</span><span>已核</span><span>开工门槛与验收门槛 AI 协作的搬运成本</span></div>
-<h1>但它漏了另一半：uv 也得删。mergeVertices 同样会因 UV 不同而拒绝合并，官方论坛与 BufferGeo…</h1>
+<h1>但它漏了另一半：uv 也得删。mergeVertices 同样会因 UV 不同而拒绝合并，官方论坛与 BufferGeo</h1>
 <p>但它漏了另一半：uv 也得删。mergeVertices 同样会因 UV 不同而拒绝合并，官方论坛与 BufferGeometryUtils 的常规写法是 deleteAttribute(&#x27;normal&#x27;) + deleteAttribute(&#x27;uv&#x27;) 两条一起删，否则顶点仍焊不上、缝合线还在。这一半掉在地上没人捡，正是「两个 AI 互相推」的必然产物：没有人对完整方案负责。后果很具体——Three.js 的 ExtrudeGeometry 默认带 UV，照这三行改完看似「好了一点」，缝合线会留在原地，而你不知道为什么，因为 AI 已经说过「这样就行」。</p>
 <div class="basis">依据：同上前述 three.js 论坛帖（明确要求同时删 uv）+ BufferGeometryUtils 常规写法；ExtrudeGeometry 默认生成 uv 属性</div>
 <p class="src">来源：/ref/links/ 作品 7725017811316558163（Beyondever）</p>

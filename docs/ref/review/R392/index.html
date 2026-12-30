@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R392 · **它漏的四个坑全是「通了之后才出事」那一类**：①**｜灵度参考库</title>
+<title>R392 · 它漏的四个坑全是「通了之后才出事」那一类：①MTU/MS｜灵度参考库</title>
 <meta name="description" content="它漏的四个坑全是「通了之后才出事」那一类：①MTU/MSS（头号杀手）——华为官方表 ESP 缺省 +56、AH 24、GRE 24、NAT-T 8、L2TP 12、PPPoE 8；官方算例「新增开销 80 字节→大于 1420 的报文封装">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R392</span><span class="tag">事实</span></header>
 <article>
 <div class="meta"><b>R392</b><span>事实</span><span>已核</span></div>
-<h1>**它漏的四个坑全是「通了之后才出事」那一类**：①**MTU/MSS（头号杀手）**——华为官方表 ESP 缺省 +5…</h1>
+<h1>它漏的四个坑全是「通了之后才出事」那一类：①MTU/MSS（头号杀手）——华为官方表 ESP 缺省 +56、AH 24、</h1>
 <p><strong>它漏的四个坑全是「通了之后才出事」那一类</strong>：①<strong>MTU/MSS（头号杀手）</strong>——华为官方表 ESP 缺省 +56、AH 24、GRE 24、NAT-T 8、L2TP 12、PPPoE 8；官方算例「新增开销 80 字节→大于 1420 的报文封装后超 1500 要分片→CPU 巨增」；天翼云公式「用户 MTU ≤ min{公网口 MTU, 路径 MTU} − 101」；阿里云推荐 1399 且不支持分片重组；<strong>MSS 只在 SYN/SYN-ACK 协商一次取小值，ICMP 被拦则 PMTUD 黑洞→「小包通、大包卡」</strong>——而这条视频的验收标准恰恰是 ping 通（默认 32 字节），<strong>是最不可靠的那根线</strong>。②DPD 死对端检测。③SA lifetime（华为默认 IKE 86400s、IPSec 3600s，两端不一致会周期性断流）。④Phase 2 的 PFS。<strong>最大缺口是国密</strong>：<strong>GM/T 0022—2023 规定 SM2 用于实体鉴别/签名/数字信封、SM4 用于密钥交换加密与报文加密（CBC 或 GCM）、SM3 用于完整性校验</strong>；《商用密码管理条例》（国务院令第 760 号）第三十九条要求关基的密码算法/协议/密钥管理通过密码管理部门审查鉴定；《密评办法》要求重要系统每年至少一次、未通过须改造、<strong>改造期间不得投入运行</strong>。</p>
 <div class="basis">依据：华为 MTU 官方表、天翼云／阿里云文档、GM/T 0022—2023、《商用密码管理条例》、密评办法原文。｜闸门 2026-12-29：事实档按本页口径放行（对得上源即上，不占审核工夫）</div>
 <p class="src">来源：网络刀锋（-vT9efqtiEE）</p>

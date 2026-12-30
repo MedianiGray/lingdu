@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R336 · **「最低 8000 兆内存就能运行 GLM」 这个数偏｜灵度参考库</title>
+<title>R336 · 「最低 8000 兆内存就能运行 GLM」 这个数偏低。｜灵度参考库</title>
 <meta name="description" content="「最低 8000 兆内存就能运行 GLM」 这个数偏低。GLM-5.2 经 int4 处理后权重约 372GB，量子位口径是最低 16GB、推荐 24GB 左右 RAM，作者 Vincenzo Fornaro 最初的开发机是 12 核 CP">
 <meta name="theme-color" content="#0E5A46">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
@@ -14,7 +14,7 @@
 <header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R336</span><span class="tag">事实</span></header>
 <article>
 <div class="meta"><b>R336</b><span>事实</span><span>已核</span></div>
-<h1>**「最低 8000 兆内存就能运行 GLM」 这个数偏低**。GLM-5.2 经 int4 处理后权重约 372GB，…</h1>
+<h1>「最低 8000 兆内存就能运行 GLM」 这个数偏低。GLM-5.2 经 int4 处理后权重约 372GB，量子位口</h1>
 <p><strong>「最低 8000 兆内存就能运行 GLM」 这个数偏低</strong>。GLM-5.2 经 int4 处理后权重约 372GB，量子位口径是<strong>最低 16GB、推荐 24GB 左右 RAM</strong>，作者 Vincenzo Fornaro 最初的开发机是 <strong>12 核 CPU + 25GB RAM</strong>。8GB 那一档实际对应的是项目里的小模型（OLMoE 7B、Qwen3.6 35B-A3B），<strong>被挪到了 744B 头上</strong>。另有一个片子完全没说的前提：Colibrì 官网写明「weights stay in memory when they fit, and stream from storage only when they do not」——<strong>装得下就不用硬盘</strong>，只有当装不下时才流式读盘；也就是说「硬盘当显存」不是它的常态，是它的兜底。</p>
 <div class="basis">依据：量子位（7689748913896555048）对 GLM-5.2 int4 372GB 与 16GB／24GB 门槛的报道；justvugg.github.io/colibri 官网机制段原文。</div>
 <p class="src">来源：骋风算力（C-ARQzTEm_U）</p>
