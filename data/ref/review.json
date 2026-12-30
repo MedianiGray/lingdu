@@ -6579,6 +6579,24 @@
     "name": "告知型与内容型：两种体裁不可共用判据",
     "by": "助手自判 2026-12-30"
    }
+  },
+  {
+   "src": "哈哈巨推（OjETzk81-vE）",
+   "page": "/ref/links/#096 汉字乱序能读：现象真、机制讲得清，但「不影响」是错的——词内换位无伤、跨词换位就卡；而标题问「为什么」，全片零机制",
+   "tier": "事实",
+   "text": "**现象真、机制查得到；但「不影响」被实验数据证伪（词内无伤、跨词受伤），且标题问「为什么」全片零机制。** **规格：**25.94 秒、720×1196（非标准竖屏）、30fps、2.53MB。赞 12,997／评 307／转 2,008／藏 1,973（转赞比 15.5%、藏赞比 15.2%、评赞比 2.4%）；发布 2026-12-25 18:48 CST；作者「哈哈巨推」（35991370475）。**画面无一原创**：书本划线实拍＋外国男性素材＋评论区截图＋卡通猪／橘猫／粉圆笑脸／捂脸掌五张梗图。 **它引用的两条评论即骨架：**①「Hello~中国的朋友，我的汉语四级啦」6.2 万赞（所在帖 1.1 万评论）；②「各位听我说／我们把打乱排序，他们就翻译不出来了……加密通话」5,975 赞。**第②条本身是乱的**（「位、听」互换；「把顺序打乱」写成「把打乱排序」），**作者未作任何解释——这是全片最好的演示。** **✅ 中文字序灵活性有实验证据：**Gu 2022（眼动）结论 `a high degree of flexibility when encoding serial order in Chinese reading, both for characters within words and words within sentences`。 **❌ 但同一批研究给出「影响」的确切位置，本片全未提：**①**非相邻换位比相邻换位阅读时间更长**（`Reading times were longer when non-adjacent characters were transposed as compared to adjacent characters`）；②**词首字换位比词尾字更伤**（`a word-beginning character transposition led to longer reading times than a word-ending character transposition`）；③**词内换位无影响、跨词边界换位有干扰**（Gu & Li 2015；《心理与行为研究》：「当靶子词内中间两个汉字调换位置形成非词后，对词汇识别没有影响。而词边界处两个汉字调换位置形成非词后，对词汇识别有干扰作用」，「词边界处汉字位置加工更为严格」）。**故准确表述为「词内乱序几乎无伤、跨词乱序立刻受伤」，而非「不影响」。** 其引用的第②条正是跨词换位（「各位」之「位」与「听我」之「听」不同词），能读靠上下文硬扛。 **✅ 机制三条可查：**①**词是加工单位**——Li、Rayner、Cave（2009）四字实验：四字词条件可报告四字，两个双字词条件通常只报告前两字，「词切分是中文阅读必要且重要的一步」；②**词内字序灵活、词边界严格**（同上③）；③**语素字冗余**（一字一音节一义，双字互相约束）。 **✅ 英文「剑桥研究」是骗局、现象为真：**剑桥 MRC-CBU 官方页原文 `In actuality, the statement was a hoax in that no such research had been conducted at the University of Cambridge`；但 **Graham Rawlinson 1976 年诺丁汉大学博士论文**证明「随机化词中字母对熟练读者理解影响很小或没有」。 **✅ 代价有数字：**Durham 大学 30 人读 80 句换位句研究标题即《Raeding wrods with jubmled lettres: There is a cost》，结论 `there is generally always a cost`；另一篇：`increases reading times by as little as 9%`。**最有力对照：**字母**替换**远难于**换位**——词内相似替换（problem→pncblem）阅读时间翻倍、**词首替换（qroblem）2.5 倍**、异形替换三至四倍。**说明优先级为「身份 > 顺序 > 词形轮廓」。** **✅ 其唯一原创观察准确：**「怪不得考试的时候老找不出病句」——**语序修复自动无意识，病句判断需主动抑制；语感越强抑制越难。**",
+   "basis": "本条 ffprobe（25.936s／720×1196／30fps／2,526,692B）与 item.json statistics、create_time；本地 ASR（~/v096/asr.json，2 段）；帧序 f/001–043（-r 1.6），两条评论截图与五张梗图逐帧抄录。外部：borogjoon.github.io/Yaqian-Bao/Papers/gu-2022-transposed-character-distance.pdf（Gu 2022 眼动：非相邻更慢、词首更伤、`high degree of flexibility`）；ir.psych.ac.cn/bitstream/311026/10198/…（Gu & Li 2014/2015：词内 TC 无显著差异、两词条件显著更长）；psybeh.tjnu.edu.cn《心理与行为研究·汉字位置加工的词边界效应》（词内无影响、跨词有干扰原文）；eyemind.psych.ac.cn/PublishedPaper/The_Role_of_Words_in_Chinese_Reading.pdf（Li/Rayner/Cave 2009 四字实验、词切分必要性）；mrc-cbu.cam.ac.uk/people/dennis.norris/personal/cambridgeemail/（`hoax` 原文、Rawlinson 1976 诺丁汉博士论文、`best possible use of noisy information`）；mrc-cbu.cam.ac.uk/personal/matt.davis/cmabridge/（`the meme has some elements of truth in it, but is false in its entirety`）；pmc.ncbi.nlm.nih.gov/articles/PMC2662926/（`increases reading times by as little as 9%`、替换 vs 换位对比：pncblem 翻倍／qroblem 2.5 倍／异形三至四倍）；leicester.figshare.com《Raeding wrods with jubmled lettres: There is a cost》（Durham 30 人 80 句、`always a cost`）。",
+   "st": "pending",
+   "id": "R653"
+  },
+  {
+   "src": "哈哈巨推（OjETzk81-vE）",
+   "page": "/ref/links/#096 汉字乱序能读：现象真、机制讲得清，但「不影响」是错的——词内换位无伤、跨词换位就卡；而标题问「为什么」，全片零机制",
+   "tier": "判断",
+   "text": "**【判据·最聪明处是「让乱的评论替你演示」】「各位听我说」「我们把打乱排序」——观众读这两句时已在做那件事，而作者一句没解释。** 段子手的本能：**不讲机制，直接给体验。25.9 秒讲不了理论，但讲得了一次体验。** **【判据·最亏处是标题问「为什么」、全片零机制】「为什么」的答案只有一句话：词内可乱、跨词不行；顺序重要但不如身份重要。这句话 8 秒能说完**，它一句没说，把 25 秒全花在「我也读出来了」上。**问「为什么」配只答「确实如此」——不是骗，是把「为什么」当钩子。** **【判据·「不影响」是通病】学术上从无人说「不影响」：相邻 +9%、非相邻更慢、词首最伤、跨词直接干扰。它把「能读懂」偷换成「不受影响」——前者是结果，后者是成本为零；而成本恰好不为零：你读得懂，但你读慢了。** **【判据·选题框架站不住】它选「中国文字独有优势」的框架，但英文同类现象 1976 年即有（只是「剑桥」是假的）。**「老外看不懂」这个段子反过来也成立：英文乱序，中国人一样读不出。**真正独有的是「中文不空格也能切词」，不是「能读乱序」——它讲的是后者。**",
+   "basis": "「各位听我说」「我们把打乱排序」两处错序据 f/018–f/026 评论区截图逐字比对（正常语序应为「各位听我说」「我们把顺序打乱」）；两条评论赞数与时间据同批截图；「词内可乱／跨词不行」为对 Gu & Li 2015 与《心理与行为研究》结论的归纳；英文 1976 年 Rawlinson 优先权据 MRC-CBU 官方页。**「真正独有的是不空格也能切词」属推论档**，依据为 Li/Rayner/Cave 2009 的词切分结论与拼音文字空格制对比，非报道原文。",
+   "st": "pending",
+   "id": "R654"
   }
  ],
  "gate": {
