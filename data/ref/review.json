@@ -6501,6 +6501,24 @@
     "name": "巨构的三条生产路径：真建造／渲染／真游戏",
     "by": "助手自判 2026-12-30"
    }
+  },
+  {
+   "src": "盖德哈普（BanAyy2GDlo）",
+   "page": "/ref/links/#094 本周 GitHub 涨星前十：十项全真、数字与原始周榜表精确到个位——而它和 085 是同一张榜的两种讲法，差在「口径」两个字",
+   "tier": "事实",
+   "text": "**十项全真、数字与原始周榜表一位不差（+8,920 对上 +8920）；但「第一名」口径须限定为「AI 专案」，且刷星争议一字未提。** **规格：**70.06 秒、720×1280、30fps、7.27MB。赞 2／评 0／转 0／藏 1；发布 2026-12-30 22:42 CST；作者「盖德哈普」（60571104652）；desc 仅「本周GitHub点赞最多的十个项目#GitHub」。**形态：**竖屏、无人出镜、纯字卡 + 真仓库截图，顶部恒栏「GitHub 全球热榜 / 12/24–12/30 · LIVE」，每项固定四件套（编号＋仓库名＋本週新增星數＋仓库页截图＋一问一答）。 **十名全表：**1 UI UX Pro Max +8,920｜2 Reverse API Engineer +8,120｜3 Horizon +7,285｜4 NOCA +7,007｜5 Agent Reach +6,938｜6 Cinetic +5,743｜7 Agent Sprite Forge +5,225｜8 GNM +3,482（另一帧 +3,589）｜9 MinerU +3,455｜10 Vibe-Trading +2,686。 **✅ 十仓库全真：**`nextlevelbuilder/ui-ux-pro-max-skill`（Python，设计智能技能）｜`kalil0321/reverse-api-engineer`（任意网站反解为带类型 API 客户端）｜`Thysrael/Horizon`（中英双语每日新闻雷达）｜`NVIDIA/NOCA`（隔离虚拟机内看屏/开浏览器/敲终端的 computer-use agent）｜`Panniantong/Agent-Reach`（`Give your AI agent eyes to see the entire internet`，读搜 Twitter/Reddit/YouTube/GitHub/BiliBili）｜Cinetic（npx 让 Claude Code 开拍产品片）｜`0x0funky/agent-sprite-forge`（`turn a request into 2D game art: characters, moves, maps`）｜GNM（Google，可动 3D 头网格生成模型）｜`opendatalab/MinerU`（PDF/Office 转 LLM-ready 数据）｜`HKUDS/Vibe-Trading`（Personal Trading Agent）。 **✅ 数字精确：**原始表 `YunhaoDou/github-weekly-trending` Top 100 Overall（2026-12-30 05:32）前三条为 `1 stablyai/orca +18635 223.8k`、`2 Ray-lea/Argus +10896 44.1k`、`3 nextlevelbuilder/ui-ux-pro-max-skill +8920 176.0k`——**本片报「+8,920」与原始表「+8920」一位不差**；交叉旁证 12-24 168,605（日 +1,249）→ 12-25 170,006（日 +1,251）→ 12-30 176.0k，7 天增量与 8,920 吻合。 **❌ 口径问题（本条自身正确，但反证了 085）：**本片口播原文为「这周 GitHub 上最多人抢着点星的 10 个 **AI 专案**」——**限定「AI 专案」时第 1 名成立**；**但全站口径第 1 为 `stablyai/orca` +18,635、第 2 为 `Ray-lea/Argus` +10,896（Rust 写的 Windows 任务管理器），UI UX Pro Max 为全站第 3**。**这直接反证 085 条「GitHub 这周涨星最快的 10 个项目，10 个全都跟 AI 有关」——全站第 2 的 Argus 与 AI 无关。** **⚠️ 未提刷星争议：**`ui-ux-pro-max-skill` 2025-11-30 创建、12-02 已 157,229 星、第三方聚合站提示「年轻仓库 Star 暴涨，需谨慎看待刷星可能」、fork 17,717÷176.0k ≈ 10%（技能包偏高）。 **⚠️ 内部不一致：**GNM 同一片内先「+3,482」后「+3,589」，7 秒内差 107 星，说明取数为实时截屏而非统一快照。",
+   "basis": "本条 ffprobe（70.055s／720×1280／30fps／7,274,900B）与 item.json statistics；本地 ASR（~/v094/asr.json，4 段，含「10 个 AI 专案」「第一名直接破 8900」原话）；帧序 f/001–051（-r 0.7），十名编号与星数逐帧抄录。外部：github.com/YunhaoDou/github-weekly-trending README（2026-12-30 05:32，Top 100 Overall 前三）；juejin.cn/post/7722436337001562138（12-24：NOCA +2,957/11,234、ui-ux-pro-max +1,249/168,605、reverse-api-engineer +851/8,683、pi +526/129,002、open-code-review +414/60,405）；gh-trending-cn.pages.dev/newsletter/2026-12-25（170,006 星、当日 +1,251、fork 17,717）；reporadar.spreix.com/reports/daily/2026-12-27（Horizon 20,305/+1,578、agent-sprite-forge 8,481/+770、Agent-Reach 125,771/+1,925，三者描述原文）；blog.csdn.net/gitblog_00511 与 gitblog_00495（Cinetic 的 npx 一条命令开拍、273 个动效抽签、library-hosts 组件）。",
+   "st": "pending",
+   "id": "R646"
+  },
+  {
+   "src": "盖德哈普（BanAyy2GDlo）",
+   "page": "/ref/links/#094 本周 GitHub 涨星前十：十项全真、数字与原始周榜表精确到个位——而它和 085 是同一张榜的两种讲法，差在「口径」两个字",
+   "tier": "判断",
+   "text": "**【判据·敢限定范围的人更清楚自己在说什么】085 说「GitHub 上」并断言「10/10 全是 AI」；094 说「10 个 AI 专案」。** 同一张榜、两句话，**一句有口径一句没口径**——而原始表证明全站第 2（Rust 写的 Windows 任务管理器 Argus，+10,896）确实与 AI 无关。**这条比 085 更值得信，就因为这「AI 专案」四个字。** **【判据·两条互补的缺口】085 口径不严但给了边界（讲 reverse-api-engineer 时加「只用在你有权用的网站上」）；094 口径严但没给边界（只讲「你操作一遍给它看，下次程式帮你抓」，而该仓库做的正是把「任意网站」反解成 API 客户端）。** **两件错正好互补。** **【判据·最后 7 秒比前 63 秒值钱】全片 70 秒，六十三秒讲「有什么」，最后七秒给了可复制的中文提示词：「幫我安裝這個 skill：github.com/nextlevelbuilder/ui-ux-pro-max-skill / 裝好後幫我做一頁網站，我是做（填你的生意），先幫我看配色，我就可以才做。」** **它把「榜单」变成了「动作」：看榜的人知道十个名字，看完这七秒的人知道今晚能干什么。** **【判据·与 089 拼成一条路】089 讲 `vercel-labs/skills`（`npx skills find`/`add`/`-g`），是「怎么装进来」的安装器；本条第 1 名是被安装的那个具体技能＋装完后的实际提示词。** **一条给命令，一条给名字；两条拼起来才完整。** **共同缺口是同一个：都没说「装之前先读 SKILL.md 正文」——089 只承认了半句（desc 被截断），本条一句没说。**",
+   "basis": "「AI 专案」限定语据 ~/v094/asr.json 首段原话；085 条「10/10 全是 AI」与其后的合规提醒为 085（h_mG06PaAfc）已入站内容；提示词全文据 f/046–f/050 五帧重复画面逐字抄录；与 089（85sB8FdyEgU，vercel-labs/skills，npx skills 命令与「第三方技能只说半句」）的对照为跨条归纳。",
+   "st": "pending",
+   "id": "R647"
   }
  ],
  "gate": {
