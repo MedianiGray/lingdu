@@ -1,20 +1,20 @@
 {
- "at": "2026-12-30T13:27:27+08:00",
+ "at": "2026-12-30T14:00:16+08:00",
  "trigger": "push",
  "scheduled": false,
- "run_id": "52686791832",
- "run_url": "https://github.com/MedianiGray/lingdu/actions/runs/52686791832",
- "sha": "4a3bc5a44665",
+ "run_id": "52690988496",
+ "run_url": "https://github.com/MedianiGray/lingdu/actions/runs/52690988496",
+ "sha": "b79bd3642054",
  "collected": {
-  "count": 590,
+  "count": 599,
   "fresh": 155,
   "sources_ok": 9,
   "sources_bad": 0
  },
  "db": {
   "state": "ok",
-  "want": 590,
-  "written": 590,
+  "want": 599,
+  "written": 599,
   "detail": ""
  }
 }
