@@ -4653,6 +4653,33 @@
     "name": "推论·过闸",
     "by": "main"
    }
+  },
+  {
+   "id": "R499",
+   "src": "AI GOOD Talk（yl-9qs36ECM）",
+   "page": "/ref/links/#076 Blender 与 Three.js 的底层差别，其实是一个「时间预算」问题",
+   "tier": "事实",
+   "text": "**技术描述逐条对上 Blender 官方手册，而且「盖印章」这个比喻几乎就是手册原话的中文版**。**Blender 4.2 手册**：「**EEVEE is based on rasterization and is not a path tracer.** Instead of computing each ray of light, rasterization **determines what surface is visible from the camera**. It then estimates the way light interacts with these surfaces and materials using numerous algorithms.」——**「instead of computing each ray of light」＝视频「光弹来弹去来不及一条条追」；「determines what surface is visible from the camera」＝「投到屏幕上，盖住哪些小点就涂哪些」。** **Cycles** 手册定义为 **「Blender's physically-based path tracer for production rendering」**，并明确 **「Cycles will always provide more physically accurate renders」**——**视频「但光更真」有官方依据。** **一处视频没踩坑、但必须补足的细节**：**EEVEE 自 4.2（EEVEE Next）起已支持屏幕空间光线追踪（Raytracing 面板，新建文件默认关闭），严格说不是纯光栅化，而是「光栅化为主＋屏幕空间追光」。视频说的是「EEVEE 主要靠光栅化」——「主要」二字用对了。**",
+   "basis": "Blender 4.2 LTS 手册 EEVEE Introduction（英/德/日三语版本一致）；Blender 手册 EEVEE Limitations（rasterization engine、无 CPU 渲染计划）；blender.farm 2026-08-24 对照文；TURNA《Path tracing vs ray tracing》2026-10-28（4.2 起屏幕空间追光）。",
+   "st": "pending"
+  },
+  {
+   "id": "R500",
+   "src": "AI GOOD Talk（yl-9qs36ECM）",
+   "page": "/ref/links/#076 Blender 与 Three.js 的底层差别，其实是一个「时间预算」问题",
+   "tier": "事实",
+   "text": "**Three.js 一侧两处也准，而且「或」这个字是精确的**。**①「用 WebGL 或 WebGPU」不是并列选项，是一条自动降级链**：**three.js r186 有两个渲染器——`WebGLRenderer`（从 `three` 导入，WebGL 2）与 `WebGPURenderer`（从 `three/webgpu` 导入）；后者在浏览器给到 adapter 时走 WebGPU，否则自动回退到自带的 WebGL 2 后端并警告一次**（`forceWebGL: true` 可强制走回退）。**②「Three.js 也有路径追踪扩展库」确有其物**：**`three-gpu-pathtracer`，作者 gkjohnson（Garrett Johnson），MIT，基于 `three-mesh-bvh` 与 WebGPU compute shader；2026-12-10 发布 0.0.31，GitHub 约 2,218 star；新版 `WebGPUPathTracer` 已带降噪与放大。** **但视频未提其官方警告**：**npm 页写明「WebGPU path tracer 尚不稳定，依赖的 three-mesh-bvh API 可能在版本之间变化，请先锁定版本」——即「能用、能出图，未到生产级」。**",
+   "basis": "paprika3d 2026-12-14《three.js WebGPU or WebGL》（r186 双渲染器与回退源码引用）；npm three-gpu-pathtracer 0.0.31 页（警告原文、发布时间）；gkjohnson 文档站与 three.js 论坛 2026-10-01／12-04 发布贴；repo.uno 仓库统计（2,218 star、MIT）。",
+   "st": "pending"
+  },
+  {
+   "id": "R501",
+   "src": "AI GOOD Talk（yl-9qs36ECM）",
+   "page": "/ref/links/#076 Blender 与 Three.js 的底层差别，其实是一个「时间预算」问题",
+   "tier": "判断",
+   "text": "**这条真正的内核不是「两个软件的区别」，是「你为每一帧愿意付多少时间」**：**Cycles 能追着光跑，不是因为更强，是因为被允许花几分钟算一张图；Three.js 只能盖印章，不是因为更弱，是因为被要求在 16.7 毫秒内交出下一张。能力差别的根是时间预算的差别。** **而全片最狠的一句是它自己没当重点讲的：「要么烘焙，要么补层环境光。」** **这是「用可控的谎话换不可控的真相」的工程学表述**——**烘焙＝把光提前算好冻成贴图（静态的谎）；补环境光＝四周均匀照亮、假装到处有光（均匀的谎）。实时渲染的全部技术史，就是在「来不及算真光」的前提下，想办法把谎撒得更像真的。** **所以「海报用 Blender、网页用 Three.js」不是偏好，是必然**：**海报只需「一次正确」，网页需要「每秒六十次不出错」。同一个场景，两种时间度量下必须用两种算法。** **【判据验证】本条是 R487「传播六型」的一次正向验证**：**它是纯知识型，且理解成本与同意成本双高（不懂 3D 的人听不懂，懂了的人也不需要「站队」）——按判据应是最冷一档，实测 119 赞、1.40 赞/秒、评论为零，为全库最低。** **但它同时拿到 39.5% 的藏赞比（全库最高），说明知识型内容不靠情绪扩散，靠「以后要用」被存下来——冷与有用可以并存，它们是两个不同的量。**",
+   "basis": "由 Cycles 与 Three.js 的时间预算（12 bounces 默认 vs 16.7ms/帧）直接对照；「谎话换时间」为我就烘焙与环境光的工程本质所作表述；赞速与藏赞比取自本条与 073／070／074／072 实测；判据对照 R487。",
+   "st": "pending"
   }
  ],
  "gate": {
