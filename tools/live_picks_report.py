@@ -8,7 +8,7 @@
   两表 join 出来的清单会随你勾选即时变化，属于流水型数据 —— 不能写死在 HTML 里，
   每次构建时从库现取，取不到就明说取不到，不拿旧数据冒充。
 
-输出：docs/ref/live/picks.html（独立地址 /ref/live/picks.html）
+输出：docs/live/picks.html（独立地址 /live/picks.html）；旧地址 /ref/live/picks.html 由 live_moved.py 转接。
 用法：python3 tools/live_picks_report.py
 """
 import html
@@ -21,7 +21,8 @@ from collections import Counter, OrderedDict
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "docs", "ref", "live", "picks.html")
+OUT = os.path.join(ROOT, "docs", "live", "picks.html")
+MIRROR = os.path.join(ROOT, "site", "live", "picks.html")
 CST = timezone(timedelta(hours=8))
 
 
@@ -270,13 +271,15 @@ def main():
     if got:
         picks, items = got
         out = render(picks, items, "", cfg)
-        print("清单 %d 条（库内 live_picks）-> docs/ref/live/picks.html" % len(picks))
+        print("清单 %d 条（库内 live_picks）-> docs/live/picks.html" % len(picks))
     else:
         out = render([], [], msg, cfg)
         print("降级出页：%s" % msg)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(out)
-    print("写好", OUT, len(out), "字节")
+    os.makedirs(os.path.dirname(MIRROR), exist_ok=True)
+    open(MIRROR, "w", encoding="utf-8", newline="\n").write(out)
+    print("写好", OUT, "与", MIRROR, len(out), "字节")
     return 0
 
 

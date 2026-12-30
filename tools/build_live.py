@@ -2,7 +2,11 @@
 # 重建触发 2026-12-29T13:5x：ref(pages) 那类旧模板重建会把本页砍回 63KB 无勾选版，
 # 这里改一行让 Actions 走一次 v2 构建，产物与守卫都会把状态拉回真版本。
 # -*- coding: utf-8 -*-
-"""把 data/live/feed.json 渲染成 site/ref/live/index.html，同时直出 docs/ref/live/index.html。
+"""把 data/live/feed.json 渲染成 site/live/index.html，同时直出 docs/live/index.html。
+
+【迁址】2026-12-30 采集台从 docs/ref/live/ 迁到 docs/live/：旧目录被整站 ref 重建与
+  并行任务的旧副本反复覆盖，本页因此被砍过、也被顶回旧版过。迁出后不再受这些流程影响；
+  /ref/live/** 三个旧地址由 tools/live_moved.py 写轻量转接页兜住，不 404。
 
 【版本】build-live v2 —— 带多选、直落 Supabase 统一大库（public.live_picks）。
   判真伪的三条硬标记：本文件 ≥500 行；产物含 `<!-- build-live:v2`；
@@ -22,8 +26,8 @@ from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED = os.path.join(ROOT, "data", "live", "feed.json")
-OUT = os.path.join(ROOT, "site", "ref", "live", "index.html")
-SHIP = os.path.join(ROOT, "docs", "ref", "live", "index.html")
+OUT = os.path.join(ROOT, "site", "live", "index.html")
+SHIP = os.path.join(ROOT, "docs", "live", "index.html")
 
 CSS = """
 .tools button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;

@@ -30,7 +30,7 @@ table.d th{color:var(--dim);font-weight:500;font-size:12px}
 <table class="d"><thead><tr><th>时钟</th><th>存在哪</th><th>它只证明一件事</th></tr></thead><tbody>
 <tr><td>数据生成时刻</td><td><code>data/live/feed.json</code> 的 <code>built</code></td><td>这份条目是什么时候生成的。手动跑也会更新，<b>证明不了定时任务跑过</b>。</td></tr>
 <tr><td>运行记录</td><td><code>data/live/run.json</code> 的 <code>at / trigger / run_id</code></td><td>这一轮是谁触发的：<code>schedule</code>（cron）、<code>workflow_dispatch</code>（手点）、<code>push</code>、还是 <code>local</code>（本机）。</td></tr>
-<tr><td>线上生效</td><td><code>docs/ref/live/index.html</code> 的 commit 与 Pages 部署</td><td>线上这一页是哪个提交产出的。本地绿不等于线上绿。</td></tr>
+<tr><td>线上生效</td><td><code>docs/live/</code> 的 commit 与 Pages 部署</td><td>线上这一页是哪个提交产出的。本地绿不等于线上绿。</td></tr>
 </tbody></table>
 <div class="note">页面顶部那块「最近一次运行」直接读 <code>run.json</code>：<code>trigger=schedule</code> 才显示绿色的「定时运行」，其它一律红框写「不是定时任务」。这条是硬规则，不许把本地结果说成定时结果。</div>
 
@@ -61,7 +61,7 @@ table.d th{color:var(--dim);font-weight:500;font-size:12px}
 <ol class="steps">
 <li><b>验入库代码能不能跑</b>：<code>python3 tools/selftest_live_db.py</code>。它本地起假 REST，跑通 201 / 401 / 404 / 连不上 / 没凭据五条路径，并检查请求体里有没有偷偷写 <code>decided_by</code>。</li>
 <li><b>验这一页的数据</b>：<code>python3 tools/live_collect.py --dry</code> 看抓得到几条；再 <code>python3 tools/build_live.py</code> 出页面（源与 docs 两份同字节）。</li>
-<li><b>验线上</b>：<code>curl -s https://medianigray.github.io/lingdu/ref/live/ | grep -c runbar</code>，命中才算上线。本地绿不算。</li>
+<li><b>验线上</b>：<code>curl -s https://medianigray.github.io/lingdu/live/ | grep -c runbar</code>，命中才算上线。本地绿不算。</li>
 <li><b>验定时真跑过</b>：仓库 Actions → live-collect 看有没有 <code>schedule</code> 触发的运行；或者看提交历史里有没有 <code>采集：…（自动）</code>。两边都没有，就是没跑过，别按「已定时」说。</li>
 </ol>
 
@@ -71,7 +71,7 @@ table.d th{color:var(--dim);font-weight:500;font-size:12px}
 <tr><td><code>tools/live_collect.py</code></td><td>抓取与规范化，纯标准库，不需要 pip。</td></tr>
 <tr><td><code>tools/live_to_db.py</code></td><td>入库，幂等 upsert，没密钥就跳过。</td></tr>
 <tr><td><code>tools/live_runlog.py</code></td><td>写运行记录 <code>run.json</code>，页面顶部读它。</td></tr>
-<tr><td><code>tools/build_live.py</code></td><td>渲染，同时写 <code>site/ref/live/</code> 与 <code>docs/ref/live/</code>。</td></tr>
+<tr><td><code>tools/build_live.py</code></td><td>渲染，同时写 <code>site/live/</code> 与 <code>docs/live/</code>。</td></tr>
 <tr><td><code>data/live/schema.sql</code></td><td>建表 + RLS + 授权，整段可重复执行。</td></tr>
 <tr><td><code>.github/workflows/live.yml</code></td><td>cron <code>17 * * * *</code>；push 前先 fetch + rebase，冲突就放弃这一轮。</td></tr>
 </tbody></table>

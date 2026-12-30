@@ -21,6 +21,8 @@ on:
       # 明确排除本任务自己的产物目录，避免自激循环。
       - "docs/ref/**"
       - "!docs/ref/live/**"
+      # 采集台已迁到 docs/live/（独立于 docs/ref），自己的产物同样不该触发自己
+      - "!docs/live/**"
 
 permissions:
   contents: write           # 需要回写 feed.json / run.json 与页面
@@ -81,7 +83,7 @@ jobs:
         if: always()
         run: python3 tools/live_runlog.py
 
-      # 只重建这一页：build_live.py 同时写 site/ref/live 与 docs/ref/live
+      # 只重建这一页：build_live.py 同时写 site/live（本地镜像）与 docs/live（线上产物）
       # （整站 build_ref 要遍历七千多页做排版收敛，定时任务用不上，还容易改到别人的文件）
       - name: 重建采集台页面
         # if: always() —— 即使入库那步红了，页面也要重建：重建时会如实写「读库失败：…」，
@@ -103,6 +105,12 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
         run: python3 tools/live_picks_report.py
 
+      # 旧地址 /ref/live/** 的转接页：全站 20+ 个页面侧栏写死了旧路径，迁址后不能 404。
+      # 这一步幂等：已是转接页就跳过；被旧副本覆盖成完整页时会被改回，顺带自愈。
+      - name: 旧地址转接页
+        if: always()
+        run: python3 tools/live_moved.py
+
       - name: 版本守卫（采集台 v2）
         run: |
           set -e
@@ -111,8 +119,8 @@ jobs:
             echo "::error::tools/build_live.py 只有 $n 行（v2 应 ≥500），疑似被旧副本覆盖"
             exit 1
           fi
-          grep -q "build-live:v2" docs/ref/live/index.html || { echo "::error::产物缺 <!-- build-live:v2 --> 版本标记"; exit 1; }
-          grep -q "function once(row)" docs/ref/live/index.html || { echo "::error::产物缺接库写入函数 once(row)"; exit 1; }
+          grep -q "build-live:v2" docs/live/index.html || { echo "::error::产物缺 <!-- build-live:v2 --> 版本标记"; exit 1; }
+          grep -q "function once(row)" docs/live/index.html || { echo "::error::产物缺接库写入函数 once(row)"; exit 1; }
           test -s data/live/pub.json || { echo "::error::data/live/pub.json 缺失，页面会退回「未接库」"; exit 1; }
           echo "守卫通过：build_live.py ${n} 行；产物含 v2 标记与 once(row)；pub.json 在位"
 
@@ -121,7 +129,7 @@ jobs:
           set -e
           git config user.name  "live-collect[bot]"
           git config user.email "live-collect@users.noreply.github.com"
-          TRACKED="data/live/feed.json data/live/run.json site/ref/live/index.html docs/ref/live/index.html docs/ref/live/picks.html"
+          TRACKED="data/live/feed.json data/live/run.json site/live/index.html docs/live/index.html docs/live/picks.html docs/ref/live/index.html docs/ref/live/picks.html docs/ref/live/how.html"
           if git diff --quiet -- $TRACKED; then
             echo "这轮没有变化，不提交"
             exit 0
