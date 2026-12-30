@@ -60,6 +60,25 @@ def _links_block():
         return {"LINKS_BODY": '<li class="lk"><p class="lk-w">数据源缺失，见 data/ref/links.json</p></li>',
                 "CAT_BAR": "", "LINKS_N": "—", "LINKS_SPAN": "—", "LINKS_UNPARSED": "—"}
 
+    # 编号即身份：n 一旦分配就不再重排，新入库的只拿 max+1。独立页 /ref/links/Lnnn/
+    # 靠它稳定，这里兜底补齐并写回——入库脚本不必关心 n，也不会因为漏写而丢掉独立页。
+    # （此处 rows 还是文件里的原始顺序，即入库先后。）
+    have = [r["n"] for r in rows if isinstance(r.get("n"), int)]
+    nxt = (max(have) + 1) if have else 1
+    newly = 0
+    for r in rows:
+        if not isinstance(r.get("n"), int):
+            r["n"] = nxt
+            nxt += 1
+            newly += 1
+    if newly:
+        try:
+            open(p, "w", encoding="utf-8").write(
+                json.dumps(rows, ensure_ascii=False, indent=1))
+            print("links: 新入 %d 条已分配编号 L%03d..L%03d" % (newly, nxt - newly, nxt - 1))
+        except Exception as e:
+            print("links: 编号写回失败（会丢独立页）：", e)
+
     rows = sorted(rows, key=lambda r: (r.get("d", ""), r.get("u", "")), reverse=True)
     from collections import Counter
     cat_n = Counter(r.get("c", "待分类") for r in rows)
@@ -453,7 +472,23 @@ def main():
         return
     st = _stats()
     n = 0
+    # 备份「产物里有、源码目录里没有」的页面：live/picks.html 这类是别的脚本
+    # 写进 docs/ref/ 的，rmtree 一铲就丢。先留住，写完再原样放回。
+    # links/Lnnn/ 与 review/Rnnn/ 是本脚本自己的产物，不参与备份。
+    keep = {}
     if os.path.isdir(OUT):
+        for dp, _d, fs in os.walk(OUT):
+            for f in fs:
+                if not f.endswith(".html"):
+                    continue
+                rp = os.path.relpath(os.path.join(dp, f), OUT)
+                if rp.startswith(("links/", "review/")) and rp.count("/") == 2:
+                    continue
+                if not os.path.exists(os.path.join(SRC, rp)):
+                    try:
+                        keep[rp] = open(os.path.join(dp, f), encoding="utf-8").read()
+                    except Exception:
+                        pass
         shutil.rmtree(OUT)
     for dirpath, _dirs, files in os.walk(SRC):
         rel = os.path.relpath(dirpath, SRC)
@@ -472,6 +507,15 @@ def main():
             n += 1
     pages = sum(1 for dp, _d, fs in os.walk(OUT) for f in fs if f.endswith(".html"))
     rec = _gen_record_pages()
+    # 把别的脚本的产物原样放回（live/picks.html 等）
+    back = 0
+    for rp, html in keep.items():
+        dp = os.path.join(OUT, rp)
+        os.makedirs(os.path.dirname(dp), exist_ok=True)
+        open(dp, "w", encoding="utf-8", newline="\n").write(html)
+        back += 1
+    if back:
+        print("ref: 保住 %d 个非本脚本产物（%s）" % (back, "、".join(sorted(keep)[:3])))
     pages += rec
     print("ref: %d 个文件 / %d 页（其中记录独立页 %d）／站内 %s 题 · %s 库 · 三级 %s 题"
           % (n, pages, rec, st["COUNT"], st["BANKS"], st["WL3"]))
