@@ -439,7 +439,8 @@ def _gen_record_pages():
         od = os.path.join(OUT, "review", rid)
         os.makedirs(od, exist_ok=True)
         open(os.path.join(od, "index.html"), "w", encoding="utf-8", newline="\n").write(
-            _page("%s · %s｜灵度参考库" % (_esc(rid), _esc(tier)), _plain(it.get("text")) or _esc(rid), body))
+            _page("%s · %s｜灵度参考库" % (_esc(rid), _esc((it.get("text") or "").strip()[:28])),
+                  _plain(it.get("text")) or _esc(rid), body))
         made += 1
 
     return made
