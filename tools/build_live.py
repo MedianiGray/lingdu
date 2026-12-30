@@ -361,8 +361,13 @@ def _rows_to_items(rows):
     return items
 
 
-def fetch_db(pub, limit=600):
+def fetch_db(pub, limit=40):
     """三级取数，逐级如实标注来源：
+
+       首屏只印发最近 40 条：实测 600 条会把整页顶到 569KB，Pages 上首屏要 13–20 秒，
+       现象就是「点了没反应」。数据一条不少地在 public.live_items 里，页面只负责印发最近的。
+       这个数改大即变慢，改小即变快，别为了「看起来多」把它调回 600。
+
        ① HTTP 直读统一大库 public.live_items
        ② 同一次运行里「入库」之后导出的 data/live/from_db.json（Actions 里重建那步拿不到密钥时的兜底）
        ③ 都没有就返回 None，调用方退回 feed.json 快照
@@ -572,7 +577,7 @@ def main():
 <span class="pks" id="pks"></span>
 </div>
 <ul class="live">%s</ul>
-<div class="emptybox">这些条目只是被抓回来的公开信息，<b>没有经过核验，也没有写去向</b>。要用请自己回源核对；判断归判断，事实归事实。采集规则写在 <a href="../notes/">处理规则页 · 交接作业单</a>，这一块怎么配、怎么验写在 <a href="how.html">采集台怎么配、怎么验</a>，采集器是仓库里的 <code>tools/live_collect.py</code>，源清单是 <code>data/live/sources.json</code>。入库走 <code>tools/live_to_db.py</code>，表结构见 <code>data/live/schema.sql</code>（<code>public.live_items</code>）：只写「收」到的字段，<code>state</code> 从 <code>pending</code> 起，去向字段机器不写；没配密钥就不写库，上面那块会如实标「未接库」而不是装作写进去了。</div>
+<div class="emptybox"><b>本页只印发最近 %d 条</b>（库里一共 %d 条）。不是丢了：整页内联 600 条时这页会涨到 569KB、首屏要等十几秒，看着就像卡死，所以改成只印发最近的；要更多往库里取，别把 600 调回来。这些条目只是被抓回来的公开信息，<b>没有经过核验，也没有写去向</b>。要用请自己回源核对；判断归判断，事实归事实。采集规则写在 <a href="../notes/">处理规则页 · 交接作业单</a>，这一块怎么配、怎么验写在 <a href="how.html">采集台怎么配、怎么验</a>，采集器是仓库里的 <code>tools/live_collect.py</code>，源清单是 <code>data/live/sources.json</code>。入库走 <code>tools/live_to_db.py</code>，表结构见 <code>data/live/schema.sql</code>（<code>public.live_items</code>）：只写「收」到的字段，<code>state</code> 从 <code>pending</code> 起，去向字段机器不写；没配密钥就不写库，上面那块会如实标「未接库」而不是装作写进去了。</div>
 </main>
 <footer>灵度工坊 · 实时采集台 · 静态页、无追踪、无第三方脚本</footer>
 <script src="../../ref/motion-kit.js"></script>
@@ -856,7 +861,7 @@ def main():
 </body>
 </html>""" % (CSS, built or "还没跑过", ago_text, db_total, len(items), srcmode, f.get("added", f.get("fresh", 0)), f.get("fresh", 0), len(srcs),
               runbar_html(load_run()), warn, "".join(src_rows), "".join(src_btns),
-              "".join(trk_btns), "".join(rows), json.dumps(pub, ensure_ascii=False))
+              "".join(trk_btns), "".join(rows), len(items), db_total, json.dumps(pub, ensure_ascii=False))
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fp:
