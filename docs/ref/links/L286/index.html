@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L286 · Neovim 17 键跨段连编：跨标题和空行的关键在 `g&lt;C-a&gt;` ｜灵度参考库</title>
+<meta name="description" content="29.035 秒、1080×1920、2026-12-30 18:30 发布；赞 5／评 0／转 0／藏 0，样本近零。 作者 今晚不加班（70483280180），签名「neovim+herdr+ai 做自己的 AI 产品」。 这是一条真">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:12px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:2px 10px;background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:12px;color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:1.5;margin:6px 0 14px;letter-spacing:-.01em}.src{font-size:13px;color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:13px;color:var(--mute);margin:0 0 18px}article p{margin:13px 0;color:#1B2B25}article strong{color:var(--ink);font-weight:600}article blockquote{margin:14px 0;padding:10px 14px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:14.5px}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:1px 5px;color:#14523E}.kw{margin:26px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute);line-height:2}.kw i{font-style:normal;color:var(--sub);margin-right:6px}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:3px 4px 0 0;background:#fff}.basis{margin:16px 0;padding:10px 13px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:13px;color:var(--sub)}.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}.pager a{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 链接归档</a><span class="ttl">L286</span><span class="tag">编程与教程</span></header>
+<article>
+<div class="meta"><b>L286</b><span>2026-12-30</span><span>编程与教程</span><span>作品 7724448159040097546</span></div>
+<h1>Neovim 17 键跨段连编：跨标题和空行的关键在 `g&lt;C-a&gt;` 只认有数字的行——而且它明确写了「未提交 VimGolf 官方榜单」</h1>
+<p class="src">原文：<a href="https://v.douyin.com/5XudOTyWCh0/" target="_blank" rel="noopener">https://v.douyin.com/5XudOTyWCh0/</a></p>
+<p class="acct">今晚不加班（作品 7724448159040097546）</p>
+<p><strong>29.035 秒、1080×1920、2026-12-30 18:30 发布；赞 5／评 0／转 0／藏 0，样本近零。</strong> 作者 今晚不加班（70483280180），签名「neovim+herdr+ai | 做自己的 AI 产品」。</p>
+<p><strong>这是一条真技术教学，而且是我在这个库里见到的做法最讲究的一条。</strong> desc 已经把前提交代干净：「Neovim 用 g Ctrl+A，17 键跨段连续编号 列表里夹着标题和空行，怎么从 01 连着编到 13？这次用 <strong>Neovim 0.12.4</strong> 在本地演示 17 键解法，<strong>未提交 VimGolf 官方榜单</strong>。」——<strong>版本给了，平台给了，「有没有上榜」也主动否了。</strong></p>
+<p><strong>画面结构本身就说明了态度：从头到尾左栏标 START TXT、右栏标 REAL CAST，左边是原始文件、右边是实况操作，两边同步滚动。</strong> 这不是「我剪个好看的结果给你看」，是<strong>把初始状态和操作过程同时摆出来</strong>，让人能自己验。</p>
+<p><strong>17 键的解法是三个动作，每一个都配了 <code>:help</code>：</strong><br>1. <strong><code>:%s/^-/00.</code></strong>——行首的短横先换成两位零占位（<code>00.</code>）。画面左下同时打出 <code>:help H</code> 之类的查询，<strong>教你查文档而不只是教你按键</strong>。<br>2. <strong><code>V</code> 配 <code>H</code></strong>——视觉行模式，从末行直选到屏顶（<code>H</code> = 屏顶）。<strong>一行命令取代手拖。</strong><br>3. <strong><code>g&lt;C-a&gt;</code></strong>——选中行依次递增编号。</p>
+<p><strong>而「跨段」这件事之所以能成，全靠 <code>g&lt;C-a&gt;</code> 的一个特性：它只对含数字的行递增，标题行和空行不含数字，被跳过、且不消耗序号。</strong> 所以 <code>01.</code>、<code>02.</code> 之后，越过 <code>## Usual placeholders:</code> 和空行，下一个数字接着是 <code>03.</code>，再越过 <code>## pythonic-placeholders:</code> 接着 <code>04.</code>——<strong>「跨标题和空行继续连着编」不是靠什么特殊写法，是这个命令本身就按「有数字的行」排队。</strong> 这是整条视频真正的知识内核，它用一行字幕点明了：「<code>g Ctrl+A</code> 选中行依次加一，<strong>跳过无数字行</strong>」。</p>
+<p><strong>还有一处能从结果反推出来的严谨</strong>：终帧的编号是 01 到 11 连续无缺。而 <code>g&lt;C-a&gt;</code> 是<strong>加法</strong>不是赋值（第 n 个数字加 n），要让它从 01 连续排到 11，<strong>初始文件里那些待编号的行必须全部是同一个起点 <code>00.</code></strong>——画面里也确实能看到 <code>00. baz</code>、<code>00. (qux)</code>、<code>00. spam</code>、<code>00. needle</code> 这一整片占位。<strong>先归零、再递增，这个顺序不是随手，是必须。</strong></p>
+<p><strong>它的对比也是诚实的：普通写法 28 键／29 键，Vim 达人 17 键。</strong> 它没有说普通写法不行——<strong>28 键那套（<code>:%s/^-/0. /</code> 加 <code>Vjl g&lt;C-A&gt;</code> 再补零）确实能做出同样结果，只是键多。</strong> 把两条路都摆出来再比键数，比只秀最短那条更说明问题。</p>
+<p><strong>结尾给的是准确出处，不是二维码到此为止</strong>：屏幕右下写明 <code>https://www.vimgolf.com/challenges/5f4be...</code>，配一句「快去这个挑战一下吧」。<strong>给了可以自己动手复核的地方——这一点比 17 这个数字重要得多。</strong></p>
+<p><strong>唯一要挑的，是它太小众：Neovim 0.12.4、<code>v_g_CTRL-A</code> 这个具体命令、VimGolf 这个圈子，三重门槛叠起来，能看懂的人在中文互联网上不多。样本近零（赞 5）也就顺理成章。</strong></p>
+<p><strong>而这恰好又落回本库反复出现的那个现象：做得最规范、最有据可查的技术教学，传播往往最差。</strong> 前有「白光star」把「这段是官方演示、我没亲手跑」写进画面，有「显著性差异」把剪了什么隐了什么一次说清——<strong>它们都把功夫花在了别人不看的地方。</strong> 这条也一样：双栏对照、<code>help</code> 标注、版本号、不上榜声明、挑战出处，<strong>每一项都在替观众省掉核实的力气，而观众并不为这个点赞。</strong></p>
+<p><strong>判据：键数是可以背的，原理才是能带走的。</strong> 这条真正值得记的不是 17，是那句「跳过无数字行」——<strong>记住了它，换一个列表、换一个编辑器、甚至换一个问题，你还能自己推出来；记住了 17，只会在下一个不一样的列表上卡住。</strong></p>
+<div class="kw"><i>关键词</i><span>今晚不加班</span><span>Neovim</span><span>0.12.4</span><span>Vim</span><span>vim</span><span>g Ctrl+A</span><span>g&lt;C-a&gt;</span><span>v_g_CTRL-A</span><span>visual line</span><span>V H</span><span>屏顶</span><span>:%s/^-/00.</span><span>00.占位</span><span>跨段连续编号</span><span>跳过无数字行</span><span>17键</span><span>28键</span><span>29键</span><span>VimGolf</span><span>vimgolf.com/challenges</span><span>未提交官方榜单</span><span>START TXT</span><span>REAL CAST</span><span>双栏对照</span><span>help 标注</span><span>编程与教程</span><span>样本近零</span><span>教程型零传播</span></div>
+</article>
+<nav class="pager"><a href="../L285/">← L285</a><a href="../">全部 298 条</a><a href="../L287/">L287 →</a></nav>
+</div>
+</body>
+</html>

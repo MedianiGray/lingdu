@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R274 · 推论｜灵度参考库</title>
+<meta name="description" content="三个该补而未补的洞。①0-RTT 可被重放：RFC 9001 §9.2 明确 0-RTT 数据可被重放，QUIC 自身帧幂等、但其承载的应用数据不是，风险由应用协议承担——故 0-RTT 只宜用于幂等请求（GET），不宜用于下单支付类非幂等">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:12px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:2px 10px;background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:12px;color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:1.5;margin:6px 0 14px;letter-spacing:-.01em}.src{font-size:13px;color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:13px;color:var(--mute);margin:0 0 18px}article p{margin:13px 0;color:#1B2B25}article strong{color:var(--ink);font-weight:600}article blockquote{margin:14px 0;padding:10px 14px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:14.5px}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:1px 5px;color:#14523E}.kw{margin:26px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute);line-height:2}.kw i{font-style:normal;color:var(--sub);margin-right:6px}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:3px 4px 0 0;background:#fff}.basis{margin:16px 0;padding:10px 13px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:13px;color:var(--sub)}.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}.pager a{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R274</span><span class="tag">推论</span></header>
+<article>
+<div class="meta"><b>R274</b><span>推论</span><span>已核</span></div>
+<h1>**三个该补而未补的洞**。①**0-RTT 可被重放**：RFC 9001 §9.2 明确 0-RTT 数据可被重放，…</h1>
+<p><strong>三个该补而未补的洞</strong>。①<strong>0-RTT 可被重放</strong>：RFC 9001 §9.2 明确 0-RTT 数据可被重放，QUIC 自身帧幂等、但其承载的应用数据不是，风险由应用协议承担——故 0-RTT 只宜用于幂等请求（GET），不宜用于下单支付类非幂等操作；片中把 0-RTT 讲成纯收益。②<strong>「浏览器都支持」≠「实际在跑」</strong>：浏览器支持约 94%（Chrome/Edge 2020 起、Firefox 2021、Safari 16 起），但 Cloudflare Radar 2026-07 实测 HTTP/2 约 52% 请求、HTTP/1.x 约 28%、HTTP/3 约 20%，且<strong>一年内由 21.6% 降至 19.8%、首次跌破 20%</strong>；W3Techs 约 40% 网站声明支持，而 top 100 万首页中仅 <strong>21.6% 实际以 HTTP/3 加载</strong>、40.4% 仅在 Alt-Svc 中声明；Firefox 遥测 HTTP/3 约占 <strong>17% 页面加载</strong>（桌面顶级页面 HTTP/2 47%、HTTP/1.1 35%、HTTP/3 17%）。③<strong>「丢包不连坐」≠「丢包更快」</strong>：实测中位页面时间 0% 丢包时 HTTP/3 375ms 优于 HTTP/2 486ms，但 <strong>1% 丢包时 968ms 慢于 760ms、3% 丢包时 3459ms 慢于 1910ms</strong>；成因是用户态协议栈 CPU 开销与丢包检测参数，且高度依赖拥塞控制算法（BBR 一对丢包时仍满速、CUBIC 一对降至六分之一）。学界一致结论：收益在长距离、高延迟、移动网络上最大，干净低延迟链路上最小甚至为负。</p>
+<div class="basis">依据：RFC 9001 §9.2；tenchat.ru 2026-12-04（Cloudflare Radar 与 W3Techs 对比）、IETF 126 Firefox 遥测、pagespeedmatters.com 2026-10-19、instawebhook.hashnode.dev 2026-10-14、teachyourselfcoding.com 实测表、alekseialeinikov.com 拥塞控制对比。</div>
+<p class="src">来源：佑佑（0hclun9PIAs）</p>
+</article>
+<nav class="pager"><a href="../R273/">← R273</a><a href="../">全部 689 条</a><a href="../R275/">R275 →</a></nav>
+</div>
+</body>
+</html>

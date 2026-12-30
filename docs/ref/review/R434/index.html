@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R434 · 推论｜灵度参考库</title>
+<meta name="description" content="它把分层混了，而且混在要紧处：Windows-MCP 并不走计算机视觉——它用 Windows Accessibility API（UIA）读 UI 元素树，给任何 LLM（多模态或非多模态）一个结构化的、文本的屏幕理解；业界定性它是「跟 ">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:12px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:2px 10px;background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:12px;color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:1.5;margin:6px 0 14px;letter-spacing:-.01em}.src{font-size:13px;color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:13px;color:var(--mute);margin:0 0 18px}article p{margin:13px 0;color:#1B2B25}article strong{color:var(--ink);font-weight:600}article blockquote{margin:14px 0;padding:10px 14px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:14.5px}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:1px 5px;color:#14523E}.kw{margin:26px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute);line-height:2}.kw i{font-style:normal;color:var(--sub);margin-right:6px}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:3px 4px 0 0;background:#fff}.basis{margin:16px 0;padding:10px 13px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:13px;color:var(--sub)}.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}.pager a{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R434</span><span class="tag">推论</span></header>
+<article>
+<div class="meta"><b>R434</b><span>推论</span><span>已核</span><span>T T 推论（我从事实往前推一步，带出处可快过）</span></div>
+<h1>**它把分层混了，而且混在要紧处**：**Windows-MCP 并不走计算机视觉——它用 Windows Access…</h1>
+<p><strong>它把分层混了，而且混在要紧处</strong>：<strong>Windows-MCP 并不走计算机视觉——它用 Windows Accessibility API（UIA）读 UI 元素树，给任何 LLM（多模态或非多模态）一个结构化的、文本的屏幕理解</strong>；业界定性它是「跟 Playwright MCP 用 accessibility tree snapshot 革新浏览器自动化是同一个原理，Windows-MCP 把这个原理应用到了整个 Windows 桌面」。<strong>也就是说 Windows MCP 与 Playwright 同层（结构化），Computer Use 才是另一层（像素）；而 Skydive 不是第四种方式——它是 OpenAI 的 Computer Use 产品化实现，属于「像素层＋人在环」。</strong> <strong>「四种」实际是 2×2 的四个格子：轴一是 AI 看什么（结构 vs 像素），轴二是谁决定下一步（规则／视觉模型／Agent 路由／人实时说话）。</strong></p>
+<div class="basis">依据：ChatForest 对 Windows-MCP 使用 accessibility tree 而非 vision 的说明；MCP.Directory 指南；primo.ai 的 Computer Use 决策清单与 RPA／CUA 分层；taurusggboy 三方对照表。｜闸门 2026-12-30：推论档放行——出处可追（basis 已指明原文/榜单/官方博客），可作二手参考引用，**不等于该结论已被证实**；引用时须连同「哪一步是归纳」一起交代。</div>
+<p class="src">来源：胖虎不加班（7l9XUJdxKo0）</p>
+</article>
+<nav class="pager"><a href="../R433/">← R433</a><a href="../">全部 689 条</a><a href="../R435/">R435 →</a></nav>
+</div>
+</body>
+</html>

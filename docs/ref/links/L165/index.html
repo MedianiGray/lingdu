@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L165 · StreamVox 再进化：六款开源语音模型统一跑到 Apple 芯片上｜灵度参考库</title>
+<meta name="description" content="65.4 秒、实际 720×1280（页面标 1080×1920，第 N 次验证元信息不可信）。赞 8、评 0、转 1、藏 1。作者小柳有辙 · ROVER（抖音 1256408072），另在 B 站有同名技术号「小柳技术日记」，做过《【纯">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:12px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:2px 10px;background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:12px;color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:1.5;margin:6px 0 14px;letter-spacing:-.01em}.src{font-size:13px;color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:13px;color:var(--mute);margin:0 0 18px}article p{margin:13px 0;color:#1B2B25}article strong{color:var(--ink);font-weight:600}article blockquote{margin:14px 0;padding:10px 14px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:14.5px}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:1px 5px;color:#14523E}.kw{margin:26px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute);line-height:2}.kw i{font-style:normal;color:var(--sub);margin-right:6px}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:3px 4px 0 0;background:#fff}.basis{margin:16px 0;padding:10px 13px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:13px;color:var(--sub)}.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}.pager a{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 链接归档</a><span class="ttl">L165</span><span class="tag">效率工具</span></header>
+<article>
+<div class="meta"><b>L165</b><span>2026-12-27</span><span>效率工具</span></div>
+<h1>StreamVox 再进化：六款开源语音模型统一跑到 Apple 芯片上，最轻的 28 毫秒出声</h1>
+<p class="src">原文：<a href="https://v.douyin.com/aWYL5DPnXXA/" target="_blank" rel="noopener">https://v.douyin.com/aWYL5DPnXXA/</a></p>
+<p class="acct">小柳有辙 · ROVER（1256408072）</p>
+<p>65.4 秒、<strong>实际 720×1280</strong>（页面标 1080×1920，第 N 次验证元信息不可信）。赞 8、评 0、转 1、藏 1。作者小柳有辙 · ROVER（抖音 1256408072），另在 B 站有同名技术号「小柳技术日记」，做过《【纯小白向】Streamvox Web TTS 使用教程》。<strong>本体已核到</strong>：GitHub <code>RoversCode/StreamVox</code>，HTTP 200，官方描述「Apache-2.0 开源本地流式语音合成 SDK，支持 Qwen3-TTS、S2-Pro、VoxCPM2 和 MOSS-TTS-Nano」，<strong>star 41</strong>。</p>
+<p>结构：先用 Mac 用户当钩子 → 报更新（v3.2.0，六款内置模型全适配 Apple 芯片）→ 让「之前住在他桌面上的那个声音」（Breeze TTS 2）自己登场说「现在我也能在 Mac 上跑了」→ 上六款同台对比表 → Breeze 新旧版首包对比 → 断网可用 + 求 star。</p>
+<p><strong>核心是那张表，六款模型按首包延迟排开</strong>（作者自标口径：首包按按钮后统计、不含播放延迟；按波形估算、未计音频设备延迟；时间轴放慢 16 倍）：</p>
+<p>| 模型 | 参数量 | 首包延迟 |<br>|---|---|---|<br>| MOSS-TTS-Nano | 1.17 亿 | <strong>28 ms</strong> |<br>| Qwen3-TTS 0.6B | 9.15 亿 | 78 ms |<br>| Breeze TTS 2 实时版 | 34.66 亿 | <strong>81 ms</strong> |<br>| Qwen3-TTS 1.7B | 19.29 亿 | 119 ms |<br>| S2-Pro 4B | 45.62 亿 | 155 ms |<br>| VoxCPM2 | 22.90 亿 | 229 ms |</p>
+<p>Breeze 单列一组：<strong>原版 164 ms → 实时版 81 ms，缩短约 51%</strong>；另有一次 83 ms 的实测，波形放大后显示「首包 83 ms + 开头约 20 ms 静音 ≈ 0.1 秒出声」。</p>
+<p><strong>核验：参数量全部对得上官方权重，且精确到小数点后两位——这是真去统计了权重文件，不是抄标称值</strong>。MOSS-TTS-Nano 官方 0.1B（1.17 亿含 tokenizer）、Breeze TTS 2 官方元数据 3.47B（3.466B）、S2-Pro 官方 4.6B（4.562B）、VoxCPM2 官方 2B（2.29B 含 AudioVAE V2），四个全部吻合。Qwen3-TTS 0.6B/1.7B 也确实在 2026-01-22 全系开源（Apache-2.0），官方 12Hz tokenizer 首包 <strong>97 ms</strong>。详见 O2/O3/O4。</p>
+<p><strong>三处必须点出的问题</strong>：①画面把模型名写成「MOSI-TTS-Nano」，官方名是 <strong>MOSS-TTS-Nano</strong>（团队叫 MOSI.AI／模思智能，模型名是 MOSS，他把团队名安到模型上了）；②「164 ms」这个基线没有官方对应值，官方 H100 上是 p50 127.2／p95 159.3 ms——164 与 p95 同量级，能自圆其说，但属<strong>作者自测，不是官方数</strong>；③<strong>许可证冲突</strong>：StreamVox 整体 Apache-2.0（允许商用再分发），而 Breeze TTS 2 的权重是 BreezeBlue Research and Non-Commercial License v1.0（非商用，且禁止微调/量化/蒸馏衍生）。把 Breeze 打进 Apache-2.0 SDK 再分发，两张许可证会打架——GitHub 官方描述只列四款、刻意没提 Breeze，很可能就是这个原因（<strong>此句为推论，官方未解释</strong>）。</p>
+<p><strong>真正的技术含量不在六个模型，在「都能跑」这三个字上</strong>。六个模型本来是六套推理栈：MOSS 走 Audio Tokenizer + LLM 自回归、Qwen3-TTS 双轨多码本、VoxCPM2 是去 tokenizer 的扩散自回归（MiniCPM-4 骨干，约 8 GB 显存）、Breeze 是 Qwen3 风格骨干 + Mimi 编解码。把它们压到同一个 Web 接口、同一套 Apple 芯片后端（MLX／CoreML／Metal 之一），这是<strong>适配层工程</strong>，不是模型工程——作者一个模型都没训，作者全部的活都在这一层。</p>
+<div class="kw"><i>关键词</i><span>本地流式 TTS 适配层样本 · 六款模型同台对比（0.1B→4.6B，28ms→229ms）· 参数量精确对齐官方权重 · Breeze 权重非商用与 Apache-2.0 冲突 · 价值在适配不在模型</span></div>
+</article>
+<nav class="pager"><a href="../L164/">← L164</a><a href="../">全部 298 条</a><a href="../L166/">L166 →</a></nav>
+</div>
+</body>
+</html>

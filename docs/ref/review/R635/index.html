@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R635 · 事实｜灵度参考库</title>
+<meta name="description" content="片中对 Gemini 规格的表述核对：2026 年 12 月 Gemini 4 Argon／Carbon／Neon／Hydrogen 全系为 1,048,576 token 统一窗口（输入、思考、输出共享），默认输出 65,536，长解码上">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:12px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:2px 10px;background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:12px;color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:1.5;margin:6px 0 14px;letter-spacing:-.01em}.src{font-size:13px;color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:13px;color:var(--mute);margin:0 0 18px}article p{margin:13px 0;color:#1B2B25}article strong{color:var(--ink);font-weight:600}article blockquote{margin:14px 0;padding:10px 14px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:14.5px}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:1px 5px;color:#14523E}.kw{margin:26px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute);line-height:2}.kw i{font-style:normal;color:var(--sub);margin-right:6px}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:3px 4px 0 0;background:#fff}.basis{margin:16px 0;padding:10px 13px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:13px;color:var(--sub)}.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}.pager a{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R635</span><span class="tag">事实</span></header>
+<article>
+<div class="meta"><b>R635</b><span>事实</span><span>已核</span><span>技术与科学传播 规格不等于能力：标称窗口与有效窗口</span></div>
+<h1>片中对 Gemini 规格的表述核对：2026 年 12 月 Gemini 4 Argon／Carbon／Neon／Hy…</h1>
+<p>片中对 Gemini 规格的表述核对：2026 年 12 月 Gemini 4 Argon／Carbon／Neon／Hydrogen 全系为 1,048,576 token 统一窗口（输入、思考、输出共享），默认输出 65,536，长解码上限为 1,048,576 减输入（非流式前台调用单次 32,768）；Gemini 3.x 与 2.5 Flash-Lite 亦为 1,048,576。1,048,576 = 2²⁰，即严格 1 Mi token，故视频「百万级上下文」表述成立且偏保守。片中「单卡上下文 253,883+ Tokens」未在公开文档核到原文出处；内部自洽旁证为 253,883 × 4 = 1,015,532，与画面所绘四张 TPU 环及 1M 目标相互吻合。另 Gemini 1.5 技术报告自述为「a highly compute-efficient multimodal mixture-of-experts model」，并称在至少 10M token 上检索近乎完美（&gt;99%），生产规格 1M。</p>
+<div class="basis">依据：Google AI for Developers 与 Google Cloud 文档核对 Gemini 4 规格；uravation 与 Going Stellar 两处第三方汇总交叉一致；Gemini 1.5 技术报告 arXiv 2403.05530 核架构自述与 10M 研究量级。｜事实档放行</div>
+<p class="src">来源：/ref/links/ 作品 7725102382053069028（月亮岛居民）</p>
+</article>
+<nav class="pager"><a href="../R634/">← R634</a><a href="../">全部 689 条</a><a href="../R636/">R636 →</a></nav>
+</div>
+</body>
+</html>

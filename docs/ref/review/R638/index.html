@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R638 · 判断｜灵度参考库</title>
+<meta name="description" content="标题与其论证不符：标题问「喂进整本书 AI 却当场失忆」，而全片论证实为「RAG 切片会漏，故应用长上下文」——它把一个关于模型能力退化的问题，替换成了一个关于检索方案选择的问题。真正的「失忆」有三重可核机制，片中一概未提：其一，标称窗口普">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:12px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:2px 10px;background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:12px;color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:1.5;margin:6px 0 14px;letter-spacing:-.01em}.src{font-size:13px;color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:13px;color:var(--mute);margin:0 0 18px}article p{margin:13px 0;color:#1B2B25}article strong{color:var(--ink);font-weight:600}article blockquote{margin:14px 0;padding:10px 14px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:14.5px}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:1px 5px;color:#14523E}.kw{margin:26px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute);line-height:2}.kw i{font-style:normal;color:var(--sub);margin-right:6px}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:3px 4px 0 0;background:#fff}.basis{margin:16px 0;padding:10px 13px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:13px;color:var(--sub)}.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}.pager a{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R638</span><span class="tag">判断</span></header>
+<article>
+<div class="meta"><b>R638</b><span>判断</span><span>已核</span><span>技术与科学传播 规格不等于能力：标称窗口与有效窗口</span></div>
+<h1>标题与其论证不符：标题问「喂进整本书 AI 却当场失忆」，而全片论证实为「RAG 切片会漏，故应用长上下文」——它把一个…</h1>
+<p>标题与其论证不符：标题问「喂进整本书 AI 却当场失忆」，而全片论证实为「RAG 切片会漏，故应用长上下文」——它把一个关于模型能力退化的问题，替换成了一个关于检索方案选择的问题。真正的「失忆」有三重可核机制，片中一概未提：其一，标称窗口普遍远大于有效窗口（RULER：标称 1M 有效 32K 等）；其二，位置效应，信息位于长文中间时最易丢失（lost in the middle）；其三，仅长度本身就伤性能，与检索是否完美无关（arXiv 2510.05381，VarSum 掉 48%）。且「大海捞针」通过是所有长上下文测试中最弱的一项，不能作为长上下文可用的证据。片中唯一触到题眼的是收尾那句「装下百万上下文才只是深度思考的起点」——它摸到了「装得下≠用得上」这道门，随后用它作了口号收尾。</p>
+<div class="basis">依据：以片名与全片论证对象的错位为据；三重机制分别取 RULER、lost in the middle、arXiv 2510.05381 三源。｜闸门 2026-12-30：T 组放行＝可作参考</div>
+<p class="src">来源：/ref/links/ 作品 7725102382053069028（月亮岛居民）</p>
+</article>
+<nav class="pager"><a href="../R637/">← R637</a><a href="../">全部 689 条</a><a href="../R639/">R639 →</a></nav>
+</div>
+</body>
+</html>

@@ -80,15 +80,16 @@ def _links_block():
             used_n += 1
         cls = "on" if is_used else "wait"
         hay = " ".join([title, acct, why, used, r.get("c", "")]).lower()
+        num = r.get("n") or i
         body.append(
-            '<li class="lk" data-c="%s" data-s="%s" data-u="%s" data-p="%s">'
-            '<div class="lk-h"><span class="no">%03d</span>'
+            '<li class="lk" data-c="%s" data-s="%s" data-u="%s" data-p="%s" data-n="%s">'
+            '<div class="lk-h"><a class="no" href="L%03d/" title="独立页 /ref/links/L%03d/">L%03d</a>'
             '<a href="%s" target="_blank" rel="noopener">%s</a></div>'
             '<div class="lk-m"><span class="dt">%s</span>%s'
             '<span class="tag">%s</span><span class="tag %s">%s</span>%s</div>'
             '%s</li>'
             % (_esc(r.get("c", "")), _esc(hay), "1" if is_used else "", "" if parsed else "1",
-               i, _esc(url), _esc(title), _esc(r.get("d", "")),
+               int(num), num, num, num, _esc(url), _esc(title), _esc(r.get("d", "")),
                ('<span class="who">%s</span>' % _esc(acct)) if acct else "",
                _esc(r.get("c", "")), cls, _esc(used or "未标"),
                # 「已用」是我下的判断，不是可核事实：一律挂待审标，等审核台过一遍
@@ -179,7 +180,8 @@ def _review():
                 "drop": '<span class="tag no">撤掉</span>'}.get(st, '<span class="tag mid">待审</span>')
         g = (it.get("triage") or {}).get("g", "")
         return ('<div class="rv" id="rv-%s" data-id="%s" data-g="%s">'
-                '<div class="rv-h"><span class="id">%s</span><span class="tag %s">%s</span>%s'
+                '<div class="rv-h"><a class="id" href="%s/" title="独立页 /ref/review/%s/">%s</a>'
+                '<span class="tag %s">%s</span>%s'
                 '<span class="src">%s</span><span class="pg">%s</span></div>'
                 '<p>%s</p>'
                 '<div class="basis">依据：%s</div>'
@@ -190,7 +192,8 @@ def _review():
                 '<input type="text" placeholder="批注（一句就够）" aria-label="批注">'
                 '</div></div>'
                 % (_esc(it.get("id", "")), _esc(it.get("id", "")), _esc(g),
-                   _esc(it.get("id", "")), cls, _esc(tier), stat,
+                   _esc(it.get("id", "")), _esc(it.get("id", "")), _esc(it.get("id", "")),
+                   cls, _esc(tier), stat,
                    _esc(it.get("src", "")), _esc(it.get("page", "")),
                    _esc(it.get("text", "")), _esc(it.get("basis", ""))))
 
@@ -251,6 +254,197 @@ def _review():
 
     return {"REVIEW_BODY": "\n".join(body), "REVIEW_N": str(len(items)), "REVIEW_PENDING": str(len(pend))}
 
+# ---- 每条记录一个独立页（2026-12-31）----------------------------------------
+# 要求：每一条记录编号都要有独立子网页地址，可直接复制分享，不用 #hash。
+#   /ref/links/L001/ … L298/    链接归档每一条
+#   /ref/review/R742/           审核台账每一条
+# 编号口径：links 用 n（入库号，一次分配、不再随排序改动）；review 用现有 id。
+PG_CSS = (
+    ":root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;"
+    "--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}"
+    "*{box-sizing:border-box}"
+    "html,body{margin:0;background:var(--bg);color:var(--ink);"
+    "font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;"
+    "-webkit-font-smoothing:antialiased}"
+    "a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}"
+    ".wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}"
+    ".hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;"
+    "background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}"
+    ".hd .bk{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;"
+    "color:var(--sub);background:#fff;white-space:nowrap}"
+    ".hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}"
+    ".hd .tag{margin-left:auto;font-size:12px;color:var(--brand);border:1px solid #BFD8CD;"
+    "border-radius:999px;padding:2px 10px;background:#fff;white-space:nowrap}"
+    ".meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:12px;color:var(--mute)}"
+    ".meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}"
+    ".meta span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}"
+    "h1{font-size:clamp(19px,5vw,25px);line-height:1.5;margin:6px 0 14px;letter-spacing:-.01em}"
+    ".src{font-size:13px;color:var(--sub);margin:0 0 4px;word-break:break-all}"
+    ".acct{font-size:13px;color:var(--mute);margin:0 0 18px}"
+    "article p{margin:13px 0;color:#1B2B25}"
+    "article strong{color:var(--ink);font-weight:600}"
+    "article blockquote{margin:14px 0;padding:10px 14px;background:#F2F7F4;border-left:3px solid var(--brand2);"
+    "border-radius:0 8px 8px 0;color:#22402F;font-size:14.5px}"
+    "article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;"
+    "padding:1px 5px;color:#14523E}"
+    ".kw{margin:26px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;"
+    "color:var(--mute);line-height:2}"
+    ".kw i{font-style:normal;color:var(--sub);margin-right:6px}"
+    ".kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;"
+    "margin:3px 4px 0 0;background:#fff}"
+    ".basis{margin:16px 0;padding:10px 13px;background:#F2F7F4;border-left:3px solid var(--brand2);"
+    "border-radius:0 8px 8px 0;font-size:13px;color:var(--sub)}"
+    ".pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:40px 0 0;"
+    "padding-top:18px;border-top:1px solid var(--line);font-size:13px}"
+    ".pager a{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:#fff}"
+    ".pager a[aria-disabled]{opacity:.35;pointer-events:none}"
+)
+PG_FAV = ('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+          '<rect width="32" height="32" rx="7" fill="%230E5A46"/>'
+          '<text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>')
+
+
+def _plain(s, n=120):
+    """给 description 用：去标记、压空白、截断。"""
+    import re as _re
+    import html as _h
+    t = _re.sub(r"\*\*(.+?)\*\*", r"\1", str(s or ""))
+    t = _re.sub(r"`([^`]+?)`", r"\1", t)
+    t = _re.sub(r"[#>|*]", " ", t)
+    t = _re.sub(r"\s+", " ", t).strip()
+    return _h.escape(t[:n], quote=True)
+
+
+def _md_html(s):
+    """极简渲染：**粗体** / `代码` / 空行分段 / 单换行 <br>。不引第三方库。"""
+    import re as _re
+    s = _esc(s).replace("&quot;", '"')
+    s = _re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s, flags=_re.S)
+    s = _re.sub(r"`([^`]+?)`", r"<code>\1</code>", s)
+    out = []
+    for p in [x.strip() for x in s.split("\n\n") if x.strip()]:
+        if p.startswith("&gt; "):
+            out.append("<blockquote>%s</blockquote>" % p[5:].replace("\n", "<br>"))
+        else:
+            out.append("<p>%s</p>" % p.replace("\n", "<br>"))
+    return "\n".join(out)
+
+
+def _page(title, desc, body):
+    return ('<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<title>%s</title>\n<meta name="description" content="%s">\n'
+            '<meta name="theme-color" content="#0E5A46">\n'
+            "<link rel=\"icon\" href='%s'>\n<style>%s</style>\n</head>\n<body>\n"
+            '<div class="wrap">\n%s\n</div>\n</body>\n</html>\n'
+            % (title, desc, PG_FAV, PG_CSS, body))
+
+
+def _gen_record_pages():
+    """给链接归档与审核台账的每一条记录生成独立页；返回生成页数。"""
+    made = 0
+
+    # ---- 链接归档：/ref/links/Lnnn/ ----
+    try:
+        rows = json.load(open(os.path.join(ROOT, "data", "ref", "links.json"), encoding="utf-8"))
+    except Exception:
+        rows = []
+    rows = [r for r in rows if r.get("n")]
+    rows.sort(key=lambda r: int(r["n"]))
+    tot = len(rows)
+    for k, r in enumerate(rows):
+        n = int(r["n"])
+        lab = "L%03d" % n
+        cat = (r.get("c") or "待分类").strip()
+        ttl = (r.get("t") or "").strip() or ("链接 " + (r.get("u") or "").strip())
+        u = (r.get("u") or "").strip()
+        d = (r.get("d") or "").strip()
+        aid = (r.get("aid") or "").strip()
+        acct = (r.get("a") or "").strip()
+        meta = ['<b>%s</b>' % lab]
+        if d:
+            meta.append("<span>%s</span>" % _esc(d))
+        meta.append("<span>%s</span>" % _esc(cat))
+        if aid:
+            meta.append("<span>作品 %s</span>" % _esc(aid))
+        art = ['<div class="meta">%s</div>' % "".join(meta), "<h1>%s</h1>" % _esc(ttl)]
+        if u:
+            art.append('<p class="src">原文：<a href="%s" target="_blank" rel="noopener">%s</a></p>'
+                       % (_esc(u), _esc(u)))
+        if acct:
+            art.append('<p class="acct">%s</p>' % _esc(acct))
+        w = _md_html(r.get("w"))
+        if w:
+            art.append(w)
+        kw = [x.strip() for x in (r.get("k") or "").replace("|", "\n").split("\n") if x.strip()]
+        if kw:
+            art.append('<div class="kw"><i>关键词</i>%s</div>'
+                       % "".join("<span>%s</span>" % _esc(x) for x in kw))
+        prev = ('<a href="../L%03d/">← L%03d</a>' % (int(rows[k - 1]["n"]), int(rows[k - 1]["n"]))
+                if k > 0 else '<a aria-disabled="true">← 已是第一条</a>')
+        nxt = ('<a href="../L%03d/">L%03d →</a>' % (int(rows[k + 1]["n"]), int(rows[k + 1]["n"]))
+               if k + 1 < tot else '<a aria-disabled="true">已是最后一条 →</a>')
+        body = ('<header class="hd"><a class="bk" href="../">← 链接归档</a>'
+                '<span class="ttl">%s</span><span class="tag">%s</span></header>\n'
+                "<article>\n%s\n</article>\n"
+                '<nav class="pager">%s<a href="../">全部 %d 条</a>%s</nav>'
+                % (lab, _esc(cat), "\n".join(art), prev, tot, nxt))
+        od = os.path.join(OUT, "links", lab)
+        os.makedirs(od, exist_ok=True)
+        open(os.path.join(od, "index.html"), "w", encoding="utf-8", newline="\n").write(
+            _page("%s · %s｜灵度参考库" % (lab, _esc(ttl[:36])), _plain(r.get("w")) or _esc(ttl), body))
+        made += 1
+
+    # ---- 审核台账：/ref/review/Rnnn/ ----
+    try:
+        rv = json.load(open(os.path.join(ROOT, "data", "ref", "review.json"), encoding="utf-8"))
+        items = [x for x in rv.get("items", []) if x.get("id")]
+    except Exception:
+        items = []
+
+    def rk(x):
+        try:
+            return int(x["id"].lstrip("R").split("-")[0])
+        except Exception:
+            return 0
+
+    items.sort(key=rk)
+    tot2 = len(items)
+    for k, it in enumerate(items):
+        rid = it["id"]
+        tier = it.get("tier", "推论")
+        st = it.get("st", "pending")
+        stat = {"ok": "已核", "revise": "要改", "drop": "撤掉"}.get(st, "待审")
+        g = (it.get("triage") or {}).get("g", "")
+        gn = (it.get("triage") or {}).get("name", "")
+        meta = ["<b>%s</b>" % _esc(rid), "<span>%s</span>" % _esc(tier),
+                "<span>%s</span>" % _esc(stat)]
+        if g:
+            meta.append("<span>%s %s</span>" % (_esc(g), _esc(gn)))
+        art = ['<div class="meta">%s</div>' % "".join(meta),
+               "<h1>%s</h1>" % _esc((it.get("text") or "")[:60] + ("…" if len(it.get("text") or "") > 60 else "")),
+               _md_html(it.get("text")),
+               '<div class="basis">依据：%s</div>' % _esc(it.get("basis", ""))]
+        if it.get("src"):
+            art.append('<p class="src">来源：%s</p>' % _esc(it.get("src")))
+        prev = ('<a href="../%s/">← %s</a>' % (_esc(items[k - 1]["id"]), _esc(items[k - 1]["id"]))
+                if k > 0 else '<a aria-disabled="true">← 已是第一条</a>')
+        nxt = ('<a href="../%s/">%s →</a>' % (_esc(items[k + 1]["id"]), _esc(items[k + 1]["id"]))
+               if k + 1 < tot2 else '<a aria-disabled="true">已是最后一条 →</a>')
+        body = ('<header class="hd"><a class="bk" href="../">← 审核台账</a>'
+                '<span class="ttl">%s</span><span class="tag">%s</span></header>\n'
+                "<article>\n%s\n</article>\n"
+                '<nav class="pager">%s<a href="../">全部 %d 条</a>%s</nav>'
+                % (_esc(rid), _esc(tier), "\n".join(art), prev, tot2, nxt))
+        od = os.path.join(OUT, "review", rid)
+        os.makedirs(od, exist_ok=True)
+        open(os.path.join(od, "index.html"), "w", encoding="utf-8", newline="\n").write(
+            _page("%s · %s｜灵度参考库" % (_esc(rid), _esc(tier)), _plain(it.get("text")) or _esc(rid), body))
+        made += 1
+
+    return made
+
+
 def main():
     if not os.path.isdir(SRC):
 
@@ -276,8 +470,10 @@ def main():
                 shutil.copy2(sp, dp)
             n += 1
     pages = sum(1 for dp, _d, fs in os.walk(OUT) for f in fs if f.endswith(".html"))
-    print("ref: %d 个文件 / %d 页（站内 %s 题 · %s 库 · 三级 %s 题）"
-          % (n, pages, st["COUNT"], st["BANKS"], st["WL3"]))
+    rec = _gen_record_pages()
+    pages += rec
+    print("ref: %d 个文件 / %d 页（其中记录独立页 %d）／站内 %s 题 · %s 库 · 三级 %s 题"
+          % (n, pages, rec, st["COUNT"], st["BANKS"], st["WL3"]))
 
 
 if __name__ == "__main__":

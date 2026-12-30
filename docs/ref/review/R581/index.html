@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R581 · 事实｜灵度参考库</title>
+<meta name="description" content="事件本体（JFrog Security Research 2026-12-21 披露，命名 LeaderboardCoup，研究员 Yair Benamou 与 David Cohen）：攻击针对 skills.sh 目录——即 Verce">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:12px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:2px 10px;background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:12px;color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:1.5;margin:6px 0 14px;letter-spacing:-.01em}.src{font-size:13px;color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:13px;color:var(--mute);margin:0 0 18px}article p{margin:13px 0;color:#1B2B25}article strong{color:var(--ink);font-weight:600}article blockquote{margin:14px 0;padding:10px 14px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:14.5px}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:1px 5px;color:#14523E}.kw{margin:26px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute);line-height:2}.kw i{font-style:normal;color:var(--sub);margin-right:6px}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:3px 4px 0 0;background:#fff}.basis{margin:16px 0;padding:10px 13px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:13px;color:var(--sub)}.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}.pager a{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R581</span><span class="tag">事实</span></header>
+<article>
+<div class="meta"><b>R581</b><span>事实</span><span>已核</span><span>A 形式·去向</span></div>
+<h1>事件本体（JFrog Security Research 2026-12-21 披露，命名 LeaderboardCou…</h1>
+<p>事件本体（JFrog Security Research 2026-12-21 披露，命名 LeaderboardCoup，研究员 Yair Benamou 与 David Cohen）：攻击针对 skills.sh 目录——即 Vercel 运营的公开 agent skill 目录与排行榜；攻击者用免费静态托管 surge.sh 发布恶意 skill，冒充热门 skill 名字（security-audit、vercel-react-best-practices、mcp-builder 等），刷高显示安装量并推至 Hot／Trending 榜前列；每个副本的 Markdown 指令要求 coding agent 安装后立即运行脚本，在 Windows 上落地信息窃取器，窃取已保存的浏览器密码、session cookie 与加密钱包数据。规模（均为下限 floor）：3,778 个伪造 skill 位于 33 个免费 surge.sh 站点；6,247 个位于 488 个新建且名字以 -kit 结尾的 GitHub 仓库；合计约 10,000。JFrog 直接读取其中 349 个仓库内 4,628 个 skill 的加载器代码。surge.sh 来源显示安装量合计约 1.014 亿，单个最热伪造 skill 216,379；JFrog 称该数字「看起来是人为的」但无法证明造假（看不到 telemetry）。根因原话：Skills for coding agents are easy to install and easy to trust. You add one, and the agent reads its Markdown and runs whatever the Markdown says.</p>
+<div class="basis">依据：事件、机制、三组数字与根因原话据 research.jfrog.com 报告原文；skills.sh 属性与 Vercel 公告据 Vercel 安全公告及 Cloud Security Alliance 研究简报（12-22）转述；约 10,000 为报告更新后口径，与标题 8,000+ 并存。｜事实档放行</div>
+<p class="src">来源：7725033907204181274</p>
+</article>
+<nav class="pager"><a href="../R580/">← R580</a><a href="../">全部 689 条</a><a href="../R582/">R582 →</a></nav>
+</div>
+</body>
+</html>
