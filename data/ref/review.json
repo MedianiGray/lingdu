@@ -5777,6 +5777,76 @@
     "name": "推论·过闸",
     "by": "main"
    }
+  },
+  {
+   "id": "R590",
+   "src": "7724951194477002745",
+   "page": "/ref/links/ 作品 7724951194477002745（Nox）",
+   "tier": "事实",
+   "text": "片长 34.902 秒、1080×1920 竖屏动画科普、2026-12-30 12:36 发布；赞 62／评 23／转 12／藏 10，评赞比 37.1%（全库最高，此前最高为红客安全条 15.8%）、转评比 19.4%。作者 Nox（nox_src），签名「用动画看懂知识」。与库内同事件另一条：王某某玩AI《谷歌被偷的是代码，不是开源》（作品 45951210738，同日 13:37 发布）先入册，本条晚约 1 小时，二者互补而非重复。14 帧字幕序列：Gemini 4 被黑客带走／2027 DeepSeek 史诗级加强？／谷歌 Gemini 4 被黑客带走了／2027 DeepSeek 要史诗级加强／就看谷歌报告里的一个词／谷歌只认了「代码副本」／装入权重·模型才活「真正值钱的是训练出来的海量参数」／代码 + 权重 = 真正值钱的模型／光拿图纸·跑不起来「没有权重，开源圈吃不到这波红利」／离谱的地方在这里（训练数据集 TRAINING DATA 官方确认＋空白框）／同节清单：训练数据集「官方确认」、用户/客户数据「官方确认」、未发布下一代模型「官方确认」、模型权重「一个字没说」／等于直接省掉八亿美元训练费／2027 起飞的就不止 DeepSeek／2027 权重若外流·开源圈掀桌子「这一波若抓住以亿计费，就是开源圈的集体翻盘」。",
+   "basis": "14 帧 5×3 网格逐格扫读，SEC 卡片英文原文与「官方确认/一个字没说」标签另放大核对；统计值取分享页 _ROUTER_DATA。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R591",
+   "src": "7724951194477002745",
+   "page": "/ref/links/ 作品 7724951194477002745（Nox）",
+   "tier": "事实",
+   "text": "SEC 原文核对：Form 8-K，Item 1.05 重大网络安全事件，最早事件报告日 2026-12-24，EDGAR 接收 2026-12-29 09:24:27 ET，公司秘书 Kent Walker 签署。原文「On December 24 and 25, 2026, Google LLC... experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models - Gemini 4 Hydrogen and Gemini 4 Carbon.」并载「There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.」「no indication that the perpetrator accessed its other models – including its unreleased, next-generation offerings」。同日 Google 博客由安全工程副总裁 Heather Adkins 与 Google Cloud CISO Chris Betz 联署。片中引文与该原文一字不差，「copies of code」与英文原句均上屏。",
+   "basis": "8-K 原文取自 SEC EDGAR 公开文档（CIK 0001652044）；博客署名据同日报道；片中引文与原文逐词比对。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R592",
+   "src": "7724951194477002745",
+   "page": "/ref/links/ 作品 7724951194477002745（Nox）",
+   "tier": "事实",
+   "text": "片中「谷歌九项里唯一没提权重」这一观察成立，且为多家独立得出：路透、AInvest（标题即 It Doesn't Say Whether the Model Weights Were Taken）、ShiftDelete、日文安保媒体报道、以及王煜全同日文章，均指出披露与博客只写 copies of code，权重有无一概未答；且漏洞具体内容、代码数量、版本来源、发现时间四样均未披露。RAND 对权重的定义为「the learnable parameters that encode the core intelligence of an AI」（编码 AI 核心智能的可学习参数），可作权威定义引用。市场反应：Alphabet 当日开盘跌 0.3%、午间约跌 1%，按约 3.5 万亿美元市值计 1% 约合 350 亿美元。",
+   "basis": "多方一致性据各报道原文；RAND 定义据其公开表述转引；股价与市值据 AInvest 报道。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R593",
+   "src": "7724951194477002745",
+   "page": "/ref/links/ 作品 7724951194477002745（Nox）",
+   "tier": "判断",
+   "text": "片中三处须打折：①「等于直接省掉八亿美元训练费」无一手出处，且与其自身论证自相矛盾——前段刚论证「光拿图纸跑不起来」「没有权重吃不到红利」，后段即推出「省八亿」，而省八亿的前提恰是拿到权重，片中自己已承认谷歌只认代码副本、权重一字未提。数字层面：Gemini 4 训练成本无公开数字；公开估算体系（Epoch／AI Wiki）中 GPT-4 约 3,700 万美元、Gemini 1.0 Ultra 约 3,100 万美元、Llama 3.1 405B 约 5,300 万美元、DeepSeek-V3 约 557.6 万美元、GPT-4.5 约 4 亿美元（区间 1.7–8.9 亿美元）、Grok 4 约 4.9 亿美元，另有论文推算 2027 年初最贵公开模型训练成本约 10 亿美元；「八亿」落于该区间附近但无一处指向 Gemini 4，故只能记作推测性数字。②结论以「若」字做句内掩护（「2027 权重若外流」「这一波若抓住」）而呈现为确定语气：标题「2027 DeepSeek 真要史诗级加强？」无条件下，「直接省掉数亿美元训练费」「2027 起飞的就不止 DeepSeek」两句亦无条件下——一个假设被写成预告。③归因链断一环：即便权重外流，亦无任何证据或公开分析指认其流向 DeepSeek，从「有人偷了谷歌代码」到「中国开源模型 2027 起飞」之间隔着「谁偷的」「偷到什么」「会不会开源」「谁拿到」四个未知，片中将其直接接成因果。",
+   "basis": "三处折价基于 8-K 原文、片中自述与公开成本估算体系的比对；「自相矛盾」以片中前后两段原话为据。｜闸门 2026-12-30：A 组自判放行，可撤",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R594",
+   "src": "7724951194477002745",
+   "page": "/ref/links/ 作品 7724951194477002745（Nox）",
+   "tier": "推论",
+   "text": "本条最值钱之处不在结论而在结构（我的判断）：一段内容可以做到「每一处事实都准确，而整体结论不成立」——它把准确的事实（谷歌只说 code）、准确的区分（代码≠权重）、准确到位的观察（九项里唯一没提权重）摆在前面，中间那个「所以」缺乏证据支撑，却因夹在两个可信陈述之间而被读者顺手接受；前半段的可信度被当成了后半段的担保。评赞比 37.1% 之来由亦在此：它提供的是一个吵得起来的题目（谷歌露了这个缺口，国产开源能否接住），属有真实张力的假设而非谣言，即「把可能性当卖点」；62 赞对 23 评，看的人不是被说服而是被点着。与库内同日判据连成一线：LeaderboardCoup 条为「名字与后缀判断不出恶意副本」（证据不足以下判断），本条为「观察准确不等于推论成立」（证据真、结论跳），加上「形式正确不等于语义正确」「能用不等于配好了」「AI 痕迹不等于价值」——本批共同形状为：可核的部分与有意义的部分之间没有自动通路，中间那一步须人自走，而出问题处皆在这一步。",
+   "basis": "「事实准确而结论不成立」的结构判断为我据本条文本所作的归纳；评赞比归因亦为推论；横向连线据库内同日各条。｜闸门 2026-12-30：T 组放行＝可作参考，不等于结论为真",
+   "st": "ok",
+   "triage": {
+    "g": "T",
+    "name": "推论·过闸",
+    "by": "main"
+   }
   }
  ],
  "gate": {
