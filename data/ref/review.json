@@ -5339,6 +5339,76 @@
    "text": "**【判据·拆穿型】这是我库里第一条主动泼冷水的内容，而它泼得对——三盆水全是官方原文，没有一盆是自己加的。** **这就是「拆穿」唯一站得住的做法：不是找茬，是把官方自己写的小字放到最大。** **它落点给的三把尺子，比它的任何一个结论都值钱**：**①控制维能不能拆到事件和因果；②训练还依不依赖人工遥操作；③真机成绩到底跑出了哪些受控场景。** **这三条恰好对应三种最容易被演示视频糊弄的地方：假装可交互（其实只能播片）、假装不依赖示范（其实偷偷用了真机数据）、假装通用（其实只在受控桌面跑过）。** **所以这条最该被记住的不是「11.2% 到 79.3%」，是那三把尺子。** **【判据·方法论】085 与 086 都是 2026-12-30 下午 5 点前后发布，一条 66 秒、一条 156 秒，到采集时都不足一小时（1 赞与 0 赞）。** **这两条不能进扩散判据，只能进形态判据。** **这补上一条此前判据的盲区：样本的「赞」必须带发布时长才算数——赞速在首小时极不稳定（推荐池刚起步、粉丝推送未展开），拿总量比会被发布时间完全左右。** **以后所有扩散归因，先算「发布至今小时数」，再谈赞。**",
    "basis": "三把尺子为据本条落点原文（控制维拆到事件与因果／是否依赖人工遥操作／真机跑出哪些受控场景）所作归纳，并与三种演示糊弄手法一一对应；发布时长与赞数（085：17:05 发布／1 赞；086：17:00 发布／0 赞）为 item.json 与实测时间戳核对结果；「首小时赞速不稳定」为据本轮多个样本（同日 12:24 发布的 084 已 11 赞，17:00 发布的 086 为 0 赞）所作的时序观察。",
    "st": "pending"
+  },
+  {
+   "id": "R558",
+   "src": "7725020187212298483",
+   "page": "/ref/links/ 作品 7725020187212298483（肖肖）",
+   "tier": "事实",
+   "text": "片长 41.286 秒、1920×1080 横屏录屏、2026-12-30 17:03 发布；赞 0／评 0／转 0／藏 1，发布 48 分钟样本近零。形式为桌面录屏解说：打开 GitHub obscura 页面（浏览器自动译为中文，显示「Obscura（奥布斯库拉）」「贡献」「Apache-2.0 许可证」「基准测试」），逐段下拉讲 README，最后切到豆包工作界面输入「帮我下载部署 github 上作者 h4ckf0r0day 的 obscura 到 D 盘」，显示「添加任务来帮你下载部署工作」「豆包工作，随时开工」。字幕序列：要是 RUST 真能重构一切／也看 RUST 的重构成果了／后面这个开源工具 Obscura／「这是由大佬们研发出来的用于AI」（此句被截断）／用于 AI 代理和网页爬取的开源无头浏览器，轻巧隐蔽内置 Rust／无需 Chromium 浏览器进程的原生渲染／直接使用截取截图、屏幕录制实时页面并导出 PDF／基准表（静态 HTML 51ms vs Chrome 约 500 毫秒；JS+XHR+fetch 84 毫秒 vs 约 800 毫秒；动态脚本 78 毫秒 vs 约 700 毫秒）／不管静态页面还是都要比 Chrome 快上很多／适合多种应用／下载部署也很简单。标签含 #豆包工作 #自从我开始用豆包工作，简介「朋友：@豆包」，实质为平台实操演示而非中立评测。",
+   "basis": "14 帧 2×7 网格逐帧扫读；字幕与画面逐格核对；统计值见分享页 _ROUTER_DATA。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R559",
+   "src": "7725020187212298483",
+   "page": "/ref/links/ 作品 7725020187212298483（肖肖）",
+   "tier": "事实",
+   "text": "项目本体：仓库 h4ckf0r0day/obscura，定位句 The headless browser for AI agents and web scraping，Apache-2.0（raw LICENSE 为标准 Apache 2.0 全文），最新 v0.3.0（前版 v0.2.9）。星数双源交叉一致：shields 47k、badgen 46.6K；对照 11-27 仓库快照为 37,566 星，约一个月增约 9k。架构为 11 crate 工作区（GitHub Wiki 官方页）：obscura-cli、obscura-cdp（CDP 服务器）、obscura-browser、obscura-js（经 deno_core 的 V8 运行时）、obscura-dom、obscura-net（HTTP/stealth/cookie jar/robots 缓存/tracker 黑名单）、obscura-ssrf、obscura-mcp（内置 MCP 服务器）、obscura-render（CSS 级联、retained layout、text shaping、CPU 光栅）、obscura-webgl（opt-in 的 Linux WebGL 1）、及可嵌入库 API。不启动 Chromium 进程，自解析 HTML、应用 CSS、跑 V8、自绘像素，对外暴露 CDP 端点供 Puppeteer/Playwright 接入。",
+   "basis": "星数取 img.shields.io 与 badgen.net 双源；11-27 快照据 MrKeyoor 评测页；crate 划分与职责据 GitHub Wiki Architecture overview（12-10 修订）；许可证取 raw LICENSE 原文；版本取 releases.atom。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R560",
+   "src": "7725020187212298483",
+   "page": "/ref/links/ 作品 7725020187212298483（肖肖）",
+   "tier": "事实",
+   "text": "Cloudflare 背书为真，且比 README 更具体：Cloudflare 官方博客介绍 Kitesurf 时写「我们最初的灵感来自 obscura，这是一个用 Rust 编写、用于 AI 自动化的无头引擎，口号是没有 Chrome、没有 Node.js、没有依赖项」；IEEE 中文报道转述 Cloudflare 说法为「Obscura 启发了 Kitesurf 的研发，项目最初的概念验证版本，就是将 Obscura 移植到 Workers 平台实现的」。多篇转述同一篇博客的细节：最初那次移植由 AI Agent 自行完成，起初效果很差，转折点是给 Agent 一份足够详细的计划与清楚的成功定义，使其能自行循环迭代、卡住时回来提问，随后跑通；团队据此决定把 Kitesurf 做完（12 周、Workers 上的 V8 isolate、Blitz 渲染、Stylo 做 CSS 解析、Boa JS 做脚本引擎、通过 21.5 万+ 项 Web Platform Tests）。",
+   "basis": "据 blog.cloudflare.com/kitesurf 与 kitesurf-open-source；中译与转述据 IEEE 中国经新浪转载、小互 AI 解读站、AI TNT，三处均指向同一篇 Cloudflare 博客；「AI Agent 自行移植」的细节同源。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R561",
+   "src": "7725020187212298483",
+   "page": "/ref/links/ 作品 7725020187212298483（肖肖）",
+   "tier": "判断",
+   "text": "三处须打折：①「Rust 重构一切」是标题党——Obscura 系从零写的引擎而非重构，且并非纯 Rust 渲染，JS 依赖 V8（C++）经 deno_core 嵌入，仅渲染层为自研 Rust，当作「Rust 替代 Chrome」会误判工程量；②基准数字为 README 自报且视频未给条件——README 对比表为静态 HTML 51ms vs Chrome 约 500ms、JS+XHR+fetch 84ms vs 约 800ms、动态脚本 78ms vs 约 700ms，另图称爬 997 页 Obscura 4.67s／Blood Browser 5.94s／Lightpanda 7.40s／Chrome 35.70s，但 README 自述完整基准套件在独立仓库 obscura-benchmark；第三方评测（Wavect、MrKeyoor）指出其为部分 CDP 实现而非完整 CDP、迁移有已知差异、渲染为自研故像素级不保证、WebGL 仅 Linux 且需 opt-in，故「比 Chrome 快」只在抓取截图与 HTML 提取场景成立；③「30MB 内存」未见一手出处——二手报道称开发者声称可低至 30MB，但 README 中可核者为 Docker 镜像约 57MB 压缩、distroless 无 shell、以 uid 65532 运行，故记为二手转述。",
+   "basis": "三处折价基于 README 原文与第三方评测对照；「只在特定场景成立」为我的判断。｜闸门 2026-12-30：A 组自判放行，可撤",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R562",
+   "src": "7725020187212298483",
+   "page": "/ref/links/ 作品 7725020187212298483（肖肖）",
+   "tier": "推论",
+   "text": "合规边界（与本月另两条同题）：Obscura 提供 --stealth（反检测 + tracker 拦截）与 --proxy，设计上即令自动化流量不似自动化，技术无可指摘而用途有边界——抓公开页面须守 robots.txt 与站点 ToS，以反检测绕过对方明确的访问限制在民事上可能构成不正当竞争、情节严重时触及《网络安全法》第二十七条那类干扰他人网络正常功能；工具中性、授权不中性。实用提醒：OBSCURA_SCRIPT_DEADLINE_MS 默认 30 秒脚本预算，重壳 SPA 在慢网下会踩上限，README 要求配合导航超时同步调整。内容判据：发布 48 分钟、赞 0／评 0／转 0／藏 1，样本近零比例一律不计算；形式上其看点是「看得见它真跑起来了」（录屏加实际下载部署）而非讲清它是什么，此类内容说服力来自演示、风险亦来自演示——演示成功一次不等于他环境可跑通（依赖、glibc 2.35+、构建时间均可能卡住）。",
+   "basis": "合规边界与演示风险为我的推论；glibc 2.35+ 与 Docker 体积据 README；SPA 预算据 README 环境变量说明。｜闸门 2026-12-30：T 组推论放行＝出处可追、可作参考，不等于结论为真",
+   "st": "ok",
+   "triage": {
+    "g": "T",
+    "name": "推论·过闸",
+    "by": "main"
+   }
   }
  ],
  "gate": {
