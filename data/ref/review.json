@@ -4597,6 +4597,62 @@
     "name": "形式·去向",
     "by": "main"
    }
+  },
+  {
+   "id": "R495",
+   "src": "7724585815019375914",
+   "page": "/ref/links/ 作品 7724585815019375914（惟吾耳）",
+   "tier": "事实",
+   "text": "片长 844.907 秒（14:05）、1920×1080 横屏、2026-12-29 20:58 发布；赞 29／评 3／转 2／藏 14。八章结构：03A RBMT／03B SMT／04 NMT／05 LLM／06 小语种／07 谷歌翻译20遍／08 总结。技术内容核过：SMT 目标函数写作 ŷ＝arg max_y P(y｜x)；NMT 给出自回归分解 P(y｜x)＝∏P(y_t｜y<t,x) 与 原文→Tokenization→Encoder→上下文→Decoder→输出 流程；用 bank→「银行取钱」演示句内消歧。作者惟吾耳，无简介。",
+   "basis": "分享页 _ROUTER_DATA 直读统计与元数据；帧内直读（第 1、4、7、11、15、19、23、24 帧，另补抽 230-530 秒区间核 03B 与 05）。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R496",
+   "src": "7724585815019375914",
+   "page": "/ref/links/ 作品 7724585815019375914（惟吾耳）",
+   "tier": "事实",
+   "text": "「谷歌翻译20遍」在学界叫 round-trip translation（RTT），链条称 chains-of-translation，通俗名 broken telephone 效应。三项可核结论：①RTT 输出「保持流利但快速丢义」，最好配置仅 0.646 xCOMET，退化分前载损伤／连续漂移／不动点收敛三形态，现象被命名为 surface fidelity trap（Vilnius Tech 2026，8 万次翻译操作）；②600 篇 BBC 新闻、12 轮回译、17 种配置、12.2 万篇译文的追踪显示 evidential/factive 标记增、hedge 减，口语程度副词被正式词替换、主动语态密度降、名词化密度升（ACL 2026）；③失真累积受中间语种选择与链长影响，链越长模型越多退化越重（arXiv 2502.20258）。",
+   "basis": "三篇均为 2026 年发表，链接见 basis 末；数据为各文摘要自述。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R497",
+   "src": "7724585815019375914",
+   "page": "/ref/links/ 作品 7724585815019375914（惟吾耳）",
+   "tier": "判断",
+   "text": "片子这个演示在链条拓扑上是多语种接力（multi-hop／multiplayer），而「谷歌翻译20遍」原始梗是同一语言对来回（self-loop）；上述 ACL 研究正把拓扑分为 self-loop／two-player／multiplayer 三类，退化幅度不同。另：第四章标题「现代机翻其实已经是 AI」通俗化过头——SMT 自 2007 年 Google 上线即为统计学习，早属机器学习；该纠正的大众印象应是「机翻＝规则逐词替换」，那是 2000 年代初的认知且此后换了两代技术。",
+   "basis": "拓扑分类据 ACL 2026 该文设定；SMT 上线时间据 GNMT 维基与 Google 2016 博文（SMT 自 2007-10 起用）。｜闸门 2026-12-30：A 组自判放行，可撤",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R498",
+   "src": "7724585815019375914",
+   "page": "/ref/links/ 作品 7724585815019375914（惟吾耳）",
+   "tier": "推论",
+   "text": "译学落点：片第五章「Well done, genius.」译作「你可真是个大聪明啊」，性质不是「更准」而是换掉修辞格，即奈达动态对等（Nida 1964: dynamic-equivalent translation＝the closest natural equivalent，directed primarily toward equivalence of response rather than equivalence of form；Nida 1969:24 定义按接受语读者反应实质相同来量度）。动态对等明确允许按目标语文化改动习语／俚语／口语，并要求注意当代表达（因词汇随时代变化）。由此得两条推论：①「大聪明」必须替换「天才」，因中文无稳定成俗的「天才」反讽用法，照搬形式对等则反讽不产生同等反应；②机翻长期用 BLEU 类 n-gram 重合指标评估，指标奖励形式重合、Nida 要求反应对等，评价函数与目标一开始就不同道——这是「句子通顺而意思不对」的结构性成因，与 surface fidelity trap 是同一件事的两种说法。",
+   "basis": "Nida 原文经 bible-researcher.com/nida1.html 与 skase.sk/Volumes/JTI09/pdf_doc/03.pdf 核对；「大聪明」与 BLEU 两点为我的推论。｜闸门 2026-12-30：T 组推论放行＝出处可追、可作参考，不等于结论为真",
+   "st": "ok",
+   "triage": {
+    "g": "T",
+    "name": "推论·过闸",
+    "by": "main"
+   }
   }
  ],
  "gate": {
