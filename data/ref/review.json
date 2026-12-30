@@ -6819,6 +6819,62 @@
    "basis": "五件实物与机制的对应关系、以及「照机制长」的判断为对全片逐帧内容与机制文本的归纳；口径标注十处的清点为逐帧原文抄录；「按词拆 vs 词表盒」为对实测 token 序列与片中说法的对照归纳；三个习惯为片中原话整理。**「比数字更值钱」「比全片任何数字都硬」属价值判断。**",
    "st": "pending",
    "id": "R672"
+  },
+  {
+   "id": "R673",
+   "src": "/ref/links/ 作品 7725033237655178169（阿羽的ai）",
+   "page": "/ref/links/ 作品 7725033237655178169（阿羽的ai）",
+   "tier": "事实",
+   "text": "片长 27.467 秒、1440×1920、2026-12-30 17:54 发布；赞 7／评 0／转 0／藏 0，样本近零。作者 阿羽的ai（37381961584），标签含 #开源项目 #安卓 #技巧 **#豆包工作 #自从我开始用豆包工作**，第 8 帧整屏为豆包工作界面，属该产品的推广内容。项目核实：GitHub `thtbee/nectarlink` 真实存在，**Star 双源测得 11k（shields）／11.4K（badgen）**，与画面「Star 11k」一致；**GPL-3.0-or-later（Apps）与 MPL-2.0（Core）双许可**；官网 nectarlink.org；作者 Bee（X @thtbee_），README 自述「a bee built an app called NectarLink」。官方简介原文：「Your Android phone and your PC, working as one. Windows, Mac and Linux. Local-first, end-to-end encrypted, no account and no cloud.」",
+   "basis": "仓库页 og:description 与 raw README 直取；星数走 img.shields.io 与 badgen.net 双源；raw LICENSE 头确认为 GNU GPL v3 原文。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "错字唯有执行才现形",
+    "name": "地址拼错致照做失效",
+    "by": "助手自判 2026-12-31"
+   }
+  },
+  {
+   "id": "R674",
+   "src": "/ref/links/ 作品 7725033237655178169（阿羽的ai）",
+   "page": "/ref/links/ 作品 7725033237655178169（阿羽的ai）",
+   "tier": "事实",
+   "text": "片内功能清单经 README 逐项核对，**全部有官方依据**：①「触控板 空中鼠标 演示 屏幕」对应「Touchpad, air mouse, keyboard, voice typing and presentation remote.」；②「手机作为摄像头」对应「Phone as a webcam in Zoom, Teams, Meet, OBS and the Camera app.」；③「手机作为扬声器」对应「Phone as a speaker for the PC's sound, and a voice recorder.」；④「DND／手电筒／Wi-Fi／BT／热点」对应「Phone controls on the PC: Do Not Disturb, ringer, volume, flashlight...」；⑤投屏对应「Screen mirroring at up to **120 frames a second** with the phone's sound」。另：作者自述做此项目的动机为合并三个工具——「Phone Link for notifications and messages, KDE Connect for the clipboard and LocalSend for files, and always wanted one app that did all of it」，此定位视频未讲。版本现状：tags 稳定版为 **v0.1.7（Pollen）**，README 下载表全部指向 v0.1.7；0.1.8 仅到 nightly（nightly.6–nightly.11），另有 canary 一条且官方标注 untested。Mac 版为 preview 且 Not signed by Apple。",
+   "basis": "README.md 全文关键词定位（camera／webcam／speaker／touchpad／air mouse／DND／screen mirroring 逐项）；releases.atom 与 tags 页核对版本序列；下载表原链接核对。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "错字唯有执行才现形",
+    "name": "地址拼错致照做失效",
+    "by": "助手自判 2026-12-31"
+   }
+  },
+  {
+   "id": "R675",
+   "src": "/ref/links/ 作品 7725033237655178169（阿羽的ai）",
+   "page": "/ref/links/ 作品 7725033237655178169（阿羽的ai）",
+   "tier": "判断",
+   "text": "**片中存在一处硬错，且错在关键处**：第 8 帧指令写「帮我从 GitHub 上的 **tthbee**/nectarlink 下载最新正式版……」，而正确 owner 为 **thtbee**（t-h-t-b-e-e，「the bee」谐音，作者 X 号即 @thtbee_），视频将 h 与 t 调位。经实测：`tthbee/nectarlink` 返回 **404 Not Found**，img.shields.io 亦回 repo not found；`thtbee/nectarlink` 一切正常。**后果具体且严重**——该帧的用法正是让观众「把这段指令直接给 AI」，原样照抄则 AI 首个请求即 404，流程断在开头。**且此错在画面上看不出来**（两种拼写形似），人眼极易漏。**反向一档须说清**：同帧所称「最新正式版」本身是对的——稳定版确为 v0.1.7，而 0.1.8 只有 nightly 与 untested 的 canary，故指定「正式版」反而是稳妥选择；问题只在地址。",
+   "basis": "两处地址分别以 api.github.com、img.shields.io、badgen.net 三通道实测，一 404 一正常；版本判断依 releases.atom 与 tags 页。｜闸门 2026-12-31：A 组自判放行，可撤",
+   "st": "ok",
+   "triage": {
+    "g": "错字唯有执行才现形",
+    "name": "地址拼错致照做失效",
+    "by": "助手自判 2026-12-31"
+   }
+  },
+  {
+   "id": "R676",
+   "src": "/ref/links/ 作品 7725033237655178169（阿羽的ai）",
+   "page": "/ref/links/ 作品 7725033237655178169（阿羽的ai）",
+   "tier": "推论",
+   "text": "**此条最可复用的地方，是它演示了一个只有真跑过才能暴露的错。** 地址拼错这类问题，人眼扫十遍也未必发现（tthbee 与 thtbee 只差两个字母位置），而 AI 一次请求就撞出 404。**故可立一条判据：把指令交给 AI 之前，先让它跑一遍。** 这与本库前记「官方限定被省略」条属同一族但不同层——那条是「说了但没说完」，这条是「写了但写错了」，前者靠对照原文可补，后者唯有执行才现形。**另有一层值得记：这条内容带 #豆包工作 标签、第 8 帧整屏演示豆包工作，属该产品的推广；而它给出的正是一条该产品一执行就失败的输入——推广自己的产品，却未先让自己的产品跑通，这一层只有真跑过才不会漏。**",
+   "basis": "「错字类错误唯有执行才现形」与「推广未自证」为我的归纳，无第三方结论可引；软广属性据标签与画面判定。｜闸门 2026-12-31：T 组放行＝可作参考，不等于结论为真",
+   "st": "ok",
+   "triage": {
+    "g": "错字唯有执行才现形",
+    "name": "地址拼错致照做失效",
+    "by": "助手自判 2026-12-31"
+   }
   }
  ],
  "gate": {
