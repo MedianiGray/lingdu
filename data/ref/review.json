@@ -4846,6 +4846,62 @@
    "text": "**【判据验证·全库最强一组】本条 17 赞／0 评／赞速 0.32 秒，与 077（供给侧结构性改革，129,641 赞、3,446 赞/秒）构成全库最大对照：同为知识型，差 7,624 倍。** **077 有刚需（考纲、考试、明天就用）；078 无刚需（「有个东西你可能用得着」）。** **078 的理解成本低、同意成本也低，两个「低」都齐了，它照样最冷——缺的是第三个数：有没有人非得现在解决这个问题。** **这坐实 R494 的修正：知识型的分野不在「好不好懂」，在「有没有刚需」。** **另，本条的死因值得单记：它把「解决方案」当成了「内容」。** **它从头到尾在说「这个工具怎么用」，而观众只对「我的问题怎么解决」有反应。** **Komi Store 的痛点极其具体——「Releases 页一屏 arm64／x86_64／msi／apk，不知道哪个是我的」，这是一句能让人立刻点头的话；但视频第一句是「有人把 GitHub 上的开源软件做成了一个应用商店」：先说产品，后说痛点，痛点只用一句带过。** **顺序一反，观众就滑走。17 个赞、0 条评论，以及带 `#豆包工作` 也没推起来，都是这个顺序的代价。**",
    "basis": "17／129,641 与两条赞速为实测；「刚需」一维沿用 R494（由 077 与 076 的 1,089 倍差归纳），本条再以 7,624 倍差强化；「先产品后痛点导致滑走」为我据本片开场 8 秒与尾部指令卡的顺序所作推论。",
    "st": "pending"
+  },
+  {
+   "id": "R516",
+   "src": "7724962532322020617",
+   "page": "/ref/links/ 作品 7724962532322020617（EPIPHANYzhr）",
+   "tier": "事实",
+   "text": "五仓库星数以两独立徽章源（shields 与 badgen）交叉核实：raea 8.2k／deer-flow 87.6k（shields 88k）／strix 83.3k／agent-wechat 5.4k／free-claude-code 82.8k，两源一致。许可证核原文：raea＝FSL-1.1-ALv2（Functional Source License 1.1，ALv2 Future License，Copyright 2026 Shane Murphy，Permitted Purpose＝任何非 Competing Use 的用途）；deer-flow＝MIT；strix＝Apache-2.0；agent-wechat＝MIT；free-claude-code＝AGPL-3.0-only（LICENSE 内 SPDX 标注）。版本：raea 0.3.0（另有 v2.0.0-rc18）、agent-wechat v4.18.0。片长 156.712 秒、1080×1920、2026-12-30 21:20 发布，赞 0／评 0／转 0／藏 1。",
+   "basis": "两源徽章比对；LICENSE 取 raw.githubusercontent.com 原文直读；版本取 releases.atom。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R517",
+   "src": "7724962532322020617",
+   "page": "/ref/links/ 作品 7724962532322020617（EPIPHANYzhr）",
+   "tier": "事实",
+   "text": "FSL 的定性核于官方与多方原文：fsl.software 称「FSL is a Fair Source license that converts to Apache 2.0 or MIT after two years」；behalf 仓库 LICENSING.md 写明「It is not an OSI-approved open source licence during that term」；Sentry 2023 年推出时为 BSL/BUSL 继任，口号 freedom without free-riding；每版本发布满两年自动且不可撤销转 Apache 2.0，按版本滚动计算。故 shields 与 badgen 均显示「not identifiable by github」的原因是 GitHub 不认 FSL 为标准开源许可，而非无许可。",
+   "basis": "fsl.software 与 raw.githubusercontent.com/behalf-sh/behalf/HEAD/LICENSING.md、blog.sentry.io 三处互证。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R518",
+   "src": "7724962532322020617",
+   "page": "/ref/links/ 作品 7724962532322020617（EPIPHANYzhr）",
+   "tier": "判断",
+   "text": "三处描述要纠正或拆开：①raea 被列入「精选四大开源王炸／开源项目清单」是定性错误——FSL 属源码可用（source-available）、非 OSI 开源、禁竞争性使用；②raea 不是「AI 生成视频」，README 自述为「Your AI agent does the editing, and you say what to change」「180 frames in 0.8 seconds, from one file of code」，画面以代码（TSX）渲染，属 Remotion 一路的程序化动效与多版本改稿，与 Sora 类生成式视频非同一物种，「本地 AI 导演」易致误读；③agent-wechat「Rust 重写微信」反而准确——自述「Talks to WeChat directly in Rust — no GUI clicking, accessibility scraping, VNC containers, or Windows DLL/memory hooks」「Compatible with official Linux profiles…reads and writes…in place」，是第三方协议实现而非外挂点击，但第三方客户端违反腾讯服务协议、有封号风险，协议逆向在国内另涉《反不正当竞争法》与软件保护合规边界。另：标题称「四大」而清单列五个。",
+   "basis": "各条据 README／LICENSE 原文；合规风险依据通行法律常识标注，未引具体判例。｜闸门 2026-12-30：A 组自判放行，可撤",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R519",
+   "src": "7724962532322020617",
+   "page": "/ref/links/ 作品 7724962532322020617（EPIPHANYzhr）",
+   "tier": "推论",
+   "text": "日增星数不可直接核（GitHub 不公开），但可用比例检验：deer-flow 401/87.6k＝0.46%、strix 268/83.3k＝0.32%、free-claude-code 216/82.8k＝0.26%、raea 295/8.2k＝3.6% 均属常态；agent-wechat 1,877/5.4k＝34.8%，按此速率一周可再翻一倍以上，只可能是「老项目突然被顶上首页」，其 v4.18.0 版本号亦印证非新项目。核项目判据：先读 LICENSE 原文，不看「开不开源」标签——FSL／BSL／SSPL／Elastic License 皆属源码可用而非 OSI 开源，盘点类视频几乎一律称其为开源。free-claude-code 的「免费」应理解为多 provider 路由（12 harness／61 provider／自述 1.3B+ free tokens per month），且其自声明「follows provider TOS and removes integrations if they stop being allowed」，非破解亦不保证额度长期存在；其真价值在多 harness 统一路由、自动 fallback 与 token 压缩的工程结构。",
+   "basis": "比例检验与判据均为我的推论；比例算术据上条事实数据。｜闸门 2026-12-30：T 组推论放行＝出处可追、可作参考，不等于结论为真",
+   "st": "ok",
+   "triage": {
+    "g": "T",
+    "name": "推论·过闸",
+    "by": "main"
+   }
   }
  ],
  "gate": {
