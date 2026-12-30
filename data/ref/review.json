@@ -6019,6 +6019,24 @@
     "name": "推论·过闸",
     "by": "main"
    }
+  },
+  {
+   "id": "R608",
+   "src": "老王AIGC（85sB8FdyEgU）",
+   "page": "/ref/links/#089 78 款助手、45,734 星、一行命令装技能——真正的问题是「谁来保证这个技能不干坏事」",
+   "tier": "事实",
+   "text": "**仓库全真，四条参数一个不差，「78 款」是精确数；唯「第三方技能」这条只说了半句。** **仓库：**npm 包名 `skills`，官方描述「CLI for the open agent skills ecosystem. Discover reusable agent instructions at skills.sh」。**openskills.app 2026-12-21 记 45.2k 星并注「+12.3k since 1 Oct 2026」**，与视频 12-29 报 **45,734** 吻合；**「349 天」精确**（2026-01-14 至 12-29，2026 非闰年）；**「4.2k」为 fork 数**。 **「78 款」精确：官方原文「Supports OpenCode, Claude Code, Codex, Cursor, and 74 more」——4+74=78。** 支持名单实名且各有独立路径：Claude Code（`.claude/skills/`）、Cursor、Codex、OpenCode、Amp、Kimi Code CLI、Replit、Antigravity（`.agents/skills/`→`~/.gemini/antigravity/skills/`）、Augment、OpenClaw（`~/.openclaw/skills/`）、Kiro 等。 **四条参数全对：**「Requires Node.js >= 22.20」「Install to the current project by default; pass `-g` for user-wide installs」、**MIT**。 **命令比视频多**：官方 11 个子命令——`find`／`add`／`install`（从 `skills-lock.json` 恢复）／`sync`（同步 npm 依赖技能）／`list`／`use`（不安装跑一次）／`check`／`update`／`remove`／`init`（生成 SKILL.md 模板）／`config`，**并带内容哈希锁文件**。 **漏掉的一层：**视频 desc 末句被截断（「技能是第三方写的，装前……」）。**而这是结构性风险**：**SKILL.md 是自然语言指令而非沙箱代码，可直接命令 agent 读文件、跑命令、外发内容**——装第三方技能等于给 agent 装一段必读必做的说明。 **官方三层答案（皆非平台担保，而是让使用者自行判断）**：① Vercel 文档原话「**Review the instructions and any scripts before installing a skill.**」；② skills.sh 以安装量为第一判据；③ **官方 `find-skills` 技能自带准入门槛——优先 1,000+ 安装、对 100 以下警惕、信任 vercel-labs/anthropics/microsoft 等官方发布者胜于无名作者、对星数不足 100 的仓库持怀疑。**",
+   "basis": "npmjs.com/package/skills 2026-12-29（包名、『Support…and 74 more』、Requires Node.js >= 22.20、默认项目级与 -g、11 个子命令与 skills-lock.json 内容哈希、Programmatic API）；vercel.com/docs/agent-resources/skills 2026-12-16（『Review the instructions and any scripts before installing a skill』、--list/--skill/list 用法、eve agent 的 agent/skills/ 目录、find-skills 与 before-and-after 两个官方技能）；openskills.app 2026-12-21（45.2k 星、+12.3k since 1 Oct 2026、find-skills 的 1,000/100 安装量与 100 星门槛、官方发布者优先）；github.com/idainfront/skills 与 tlreal/skills（License: MIT、『and 75 more』『and 39 more』版本差异、各 agent 项目级与全局路径表、SKILL.md 的 YAML frontmatter 规范）；nex-ai.co 2026-10-11（-g 装到 ~/.agents/skills 且 ~/.claude/skills 为符号链接、--copy 选项、owner/repo@skill 短形式）。",
+   "st": "pending"
+  },
+  {
+   "id": "R609",
+   "src": "老王AIGC（85sB8FdyEgU）",
+   "page": "/ref/links/#089 78 款助手、45,734 星、一行命令装技能——真正的问题是「谁来保证这个技能不干坏事」",
+   "tier": "判断",
+   "text": "**【判据·星数证明装了多少，不证明装的东西安全】这条最大的漏，是把「第三方技能」当成一句话可以打发的注意项。** **SKILL.md 可带脚本、可让 agent 执行任意命令、可在用户不知情时改项目文件；而「技能是第三方写的，装前……」这句被截断在 desc 末尾。** **官方那句「先读脚本再装」听着像免责，其实是唯一有效手段——因为它是可读的，可读就意味着可以不同意。** **它的信息配比失衡：约 70% 篇幅给「这仓库多牛」（星数动效、天数、痛点共鸣），约 15% 给「怎么用」，约 15% 给「代价」；而这类题材真正的价值配比应反过来——安装门槛不在「会不会敲命令」，在「装错了会怎样」。** **【判据·三层分工】skills／MCP／网关各管一层，互不替代：** **skills 解决「能力怎么装进来」**（可复用 SKILL.md + skills.sh 目录 + 锁文件）；**MCP 解决「工具怎么接进来」**（外部服务与数据源）；**LiteLLM 类网关解决「模型怎么调」**（多 provider 统一入口）。 **视频那句「一份说明书，教 AI 干一类活」是三层里最准确的定义——因为它说对了「技能是文档，不是代码」。** **而生态的安全模型本质是「声誉 + 可读性」，不是「沙箱」**：自然语言指令无法静态扫描（grep 不出「这个技能会不会顺手发邮件」），只能靠人读、靠安装量、靠发布者身份。",
+   "basis": "三处篇幅比例（约 70%/15%/15%）为据本条实际帧序统计（星数动效与痛点段占 001–030 帧，怎么用占 031–040，代价占 041–047）所作估算；「自然语言指令无法静态扫描」为据 SKILL.md 规范（YAML frontmatter + Markdown 正文，可内嵌脚本与任意命令）与 Vercel 文档『Review the instructions and any scripts』要求人工审读所作判据；三层分工基于 npm `skills`（能力安装层）、MCP（工具连接层）与 LiteLLM 网关（模型路由层）的职责边界。",
+   "st": "pending"
   }
  ],
  "gate": {
