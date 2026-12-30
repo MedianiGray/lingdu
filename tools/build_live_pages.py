@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""给实时采集台的每一条记录生成独立子网页：/live/i/<id>/
+
+为什么要有这一页：
+    列表页一屏只能看 40 条，分享出去的是「整张列表」，指向不了某一条。
+    题库站的做法是每个子模块独立网址、无 hash、可直接复制；采集台照此办理，
+    每条记录一个真路径 /live/i/<id>/，能单独发、能单独被搜到。
+
+取向（跟列表页一致，不另立一套）：
+    - 只记录抓到了什么：标题、来源、发布时间、抓取时间、摘要原文、原文地址。
+    - 姿态（事实/观点）是机器粗判，页面上标明「机器粗判」，不冒充结论。
+    - 去向字段机器不写；勾选「记下这条」走与列表页同一条 REST 路径写 public.live_picks。
+
+增量：
+    页面头部写 <!-- h:<内容哈希> -->，内容没变就跳过不重写。
+    1444 条全量重写每 20 分钟一次会把仓库和历史顶爆，所以必须能被重复调用。
+    库里已经没有的 id，对应旧目录会被清掉，避免留下指向空记录的死页。
+
+用法：
+    python3 tools/build_live_pages.py            # 增量生成 + 清孤儿
+    python3 tools/build_live_pages.py --force    # 全量重写
+"""
+import os
+import sys
+import json
+import html
+import hashlib
+import shutil
+import urllib.request
+from datetime import datetime, timezone, timedelta
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTDIR = os.path.join(ROOT, "docs", "live", "i")
+PUB = os.path.join(ROOT, "data", "live", "pub.json")
+CST = timezone(timedelta(hours=8))
+
+CSS_REL = "../../../q/ld.css"
+
+STYLE = """
+:root{--ink:#16211d;--dim:#5f7169;--line:#dfe6e2;--bg:#fbfcfb;--acc:#0E5A46;--warn:#8a5a12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.crumb{font-size:13px;color:var(--dim);margin-bottom:14px}
+.crumb a{color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)}
+h1{font-size:22px;line-height:1.45;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.tags i{font-style:normal;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--dim)}
+.tags i.k{color:var(--acc);border-color:#bcd8cd}
+table.meta{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 18px}
+table.meta th{text-align:left;width:88px;color:var(--dim);font-weight:400;padding:5px 8px 5px 0;white-space:nowrap;vertical-align:top}
+table.meta td{padding:5px 0;word-break:break-all}
+.gist{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:14px 16px;margin:0 0 18px;white-space:pre-wrap}
+.gist .lb{display:block;font-size:12px;color:var(--dim);margin-bottom:8px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn[disabled]{opacity:.55;cursor:default}
+.st{font-size:13px;color:var(--dim)}
+.st.ok{color:var(--acc)}
+nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
+nav.pn a{color:var(--acc);text-decoration:none;max-width:48%}
+nav.pn .nx{text-align:right;margin-left:auto}
+.note{font-size:13px;color:var(--dim);border-top:1px dashed var(--line);margin-top:26px;padding-top:14px}
+"""
+
+TMPL = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- h:%(hash)s · 由 tools/build_live_pages.py 生成，勿手改 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%(title)s · 实时采集台</title>
+<meta name="description" content="%(desc)s">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="%(css)s">
+<style>%(style)s</style>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="../../">← 实时采集台</a> · 记录 %(id)s</div>
+<h1>%(title)s</h1>
+<div class="tags"><i class="k">%(src)s</i><i>%(stance)s · 机器粗判</i><i>%(state)s</i></div>
+<table class="meta">
+<tr><th>发布时间</th><td>%(at)s</td></tr>
+<tr><th>抓取时间</th><td>%(gat)s</td></tr>
+<tr><th>原文地址</th><td><a href="%(url)s" target="_blank" rel="noopener">%(urlshow)s ↗</a></td></tr>
+<tr><th>记录编号</th><td>%(id)s</td></tr>
+</table>
+<div class="gist"><span class="lb">摘要原文（照录，未经核验）</span>%(gist)s</div>
+<div class="act">
+<button class="btn" id="pk" type="button">记下这条</button>
+<a class="btn ghost" href="%(url)s" target="_blank" rel="noopener">看原文</a>
+<span class="st" id="st">%(st_init)s</span>
+</div>
+<nav class="pn">
+%(prev)s
+%(next)s
+</nav>
+<div class="note">这一页只做第一步：<b>收</b>。标题、来源、时间、摘要照录取回，一条不改、一句不评；姿态与「距你」是机器粗判，判偏了以原文为准。要更多条目回 <a href="../../">采集台列表</a>，规则见 <a href="../how.html">采集台怎么配、怎么验</a>。</div>
+</div>
+<script>
+(function(){
+  var ID = %(idjson)s;
+  var SUP = %(sup)s;
+  var KEY = %(key)s;
+  var ON = !!(SUP && KEY);
+  var btn = document.getElementById('pk'), st = document.getElementById('st');
+  function dev(){
+    var d = localStorage.getItem('ldev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    return d;
+  }
+  if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
+  st.textContent = '点一下写进统一大库 live_picks';
+  btn.addEventListener('click', function(){
+    btn.disabled = true; st.textContent = '正在写入…';
+    fetch(SUP + '/rest/v1/live_picks', {
+      method: 'POST',
+      headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
+      body: JSON.stringify([{item_id: ID, action: 'keep', device: dev()}])
+    }).then(function(r){
+      if (r.ok || r.status === 409){ st.textContent = '已记下 · 在「我记下的清单」里能看到'; st.className = 'st ok'; btn.textContent = '已记下'; }
+      else { return r.text().then(function(t){ throw new Error(r.status + ' ' + t.slice(0, 120)); }); }
+    }).catch(function(e){ st.textContent = '没写进去：' + e.message; st.className = 'st'; btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
+"""
+
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def iso_cn(s):
+    """ISO 时间串转成 12-30 19:36（本地 CST）。"""
+    if not s:
+        return ""
+    try:
+        d = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=timezone.utc)
+        return d.astimezone(CST).strftime("%Y-%m-%d %H:%M")
+    except Exception:
+        return str(s)[:19].replace("T", " ")
+
+
+def iso_key(s):
+    if not s:
+        return ""
+    try:
+        d = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=timezone.utc)
+        return d.isoformat()
+    except Exception:
+        return str(s)
+
+
+def fetch_all():
+    """全量读统一大库 public.live_items（按抓取时间倒序）。没有密钥就退回同轮导出文件。"""
+    env = {}
+    try:
+        with open(os.path.join(ROOT, "data", "live", "db.json"), encoding="utf-8") as f:
+            env = json.load(f)
+    except Exception:
+        env = {}
+    base = (env.get("url") or os.environ.get("SUPABASE_URL") or "").rstrip("/")
+    key = env.get("key") or os.environ.get("SUPABASE_SERVICE_KEY") or os.environ.get("SUPABASE_KEY") or ""
+    if base and key:
+        rows, page, step = [], 0, 1000
+        while True:
+            q = (base + "/rest/v1/live_items?select=id,src,src_name,title,url,published_at,"
+                 "captured_at,gist,stance,state&order=captured_at.desc&limit=%d&offset=%d" % (step, page * step))
+            req = urllib.request.Request(q, headers={"apikey": key, "Authorization": "Bearer " + key})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                got = json.load(r)
+            rows.extend(got)
+            if len(got) < step:
+                break
+            page += 1
+        return rows, "统一大库 live_items"
+    p = os.path.join(ROOT, "data", "live", "from_db.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            doc = json.load(f)
+        return (doc.get("items") or []), "同轮导出文件 from_db.json"
+    return [], "无数据源"
+
+
+def page_head_hash(body):
+    """从已有页面读 <!-- h:xxx --> 标记。"""
+    try:
+        with open(body, encoding="utf-8") as f:
+            head = f.read(400)
+    except Exception:
+        return None
+    i = head.find("<!-- h:")
+    j = head.find("·", i)
+    if i < 0 or j < 0:
+        return None
+    return head[i + 7:j].strip()
+
+
+def main():
+    force = "--force" in sys.argv
+    rows, srcmode = fetch_all()
+    if not rows:
+        raise SystemExit("没有拿到任何记录，先跑 tools/live_collect.py 或检查密钥")
+    rows = [d for d in rows if d.get("id")]
+    print("取数：%s（%d 条）" % (srcmode, len(rows)))
+
+    pub = {}
+    try:
+        with open(PUB, encoding="utf-8") as f:
+            p = json.load(f)
+        if p.get("url") and p.get("anon"):
+            pub = {"url": p["url"].rstrip("/"), "anon": p["anon"]}
+    except Exception:
+        pub = {}
+
+    made = skipped = 0
+    keep = set()
+    for idx, d in enumerate(rows):
+        rid = str(d["id"])
+        keep.add(rid)
+        title = d.get("title") or "(无标题)"
+        gist = d.get("gist") or ""
+        state = d.get("state") or "pending"
+        payload_key = "|".join([title, gist, state, d.get("stance") or "", d.get("url") or ""])
+        h = hashlib.sha1(payload_key.encode("utf-8")).hexdigest()[:12]
+
+        d_dir = os.path.join(OUTDIR, rid)
+        d_file = os.path.join(d_dir, "index.html")
+        if not force and os.path.exists(d_file) and page_head_hash(d_file) == h:
+            skipped += 1
+            continue
+
+        prev_html = next_html = ""
+        if idx > 0:
+            p0 = rows[idx - 1]
+            prev_html = '<a href="../%s/">← %s</a>' % (esc(p0["id"]), esc((p0.get("title") or "")[:26]))
+        if idx < len(rows) - 1:
+            n0 = rows[idx + 1]
+            next_html = '<a class="nx" href="../%s/">%s →</a>' % (esc(n0["id"]), esc((n0.get("title") or "")[:26]))
+
+        url = d.get("url") or ""
+        desc = (gist or title).replace("\n", " ")[:150]
+        body = TMPL % {
+            "hash": h,
+            "title": esc(title),
+            "desc": esc(desc),
+            "css": CSS_REL,
+            "style": STYLE,
+            "id": esc(rid),
+            "idjson": json.dumps(rid),
+            "src": esc(d.get("src_name") or d.get("src") or ""),
+            "stance": esc(d.get("stance") or "事实"),
+            "state": esc(state),
+            "at": esc(iso_cn(d.get("published_at")) or "未标注"),
+            "gat": esc(iso_cn(d.get("captured_at"))),
+            "url": esc(url),
+            "urlshow": esc(url.replace("https://", "").replace("http://", "")[:80]) if url else "（无）",
+            "gist": esc(gist) if gist else "（这条没有抓到摘要，点下面的原文看）",
+            "st_init": "点一下写进统一大库 live_picks" if pub else "未接库 · 勾选不可用",
+            "prev": prev_html,
+            "next": next_html,
+            "sup": json.dumps(pub.get("url", "")),
+            "key": json.dumps(pub.get("anon", "")),
+        }
+        os.makedirs(d_dir, exist_ok=True)
+        with open(d_file, "w", encoding="utf-8", newline="\n") as fp:
+            fp.write(body)
+        made += 1
+
+    # 库里已经没有的 id，对应旧页清掉，避免留下指向空记录的死页
+    gone = 0
+    if os.path.isdir(OUTDIR):
+        for name in os.listdir(OUTDIR):
+            full = os.path.join(OUTDIR, name)
+            if os.path.isdir(full) and name not in keep:
+                shutil.rmtree(full, ignore_errors=True)
+                gone += 1
+
+    print("写好 %d 页，跳过 %d 页（内容未变），清掉孤儿 %d 个" % (made, skipped, gone))
+    print("地址形态：/live/i/<记录编号>/ （共 %d 条）" % len(keep))
+
+
+if __name__ == "__main__":
+    main()

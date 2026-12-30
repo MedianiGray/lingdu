@@ -96,6 +96,15 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
         run: python3 tools/build_live.py
 
+      # 每条记录一个独立子网页：/live/i/<记录编号>/ ，能单独分享、能单独被搜到（跟题库站每个子模块独立网址一个道理）。
+      # 增量：内容没变就跳过（全量重写 1400+ 页会把仓库和历史顶爆），库里已没有的 id 顺带清掉对应孤儿目录。
+      - name: 生成每条记录的独立页
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+        run: python3 tools/build_live_pages.py
+
       # 防回退守卫：仓库里只要出现「旧副本全量覆盖」，这里立刻红，别等线上少功能才发现
       # 「我记下的」清单页：明细来自 live_picks，内容 join live_items，属流水型数据，每次构建现取。
       - name: 生成「我记下的」清单页
@@ -130,7 +139,10 @@ jobs:
           git config user.name  "live-collect[bot]"
           git config user.email "live-collect@users.noreply.github.com"
           TRACKED="data/live/feed.json data/live/run.json site/live/index.html docs/live/index.html docs/live/picks.html docs/ref/live/index.html docs/ref/live/picks.html docs/ref/live/how.html"
-          if git diff --quiet -- $TRACKED; then
+          # 独立页是新文件（untracked），git diff 看不见它们；不另查一遍 status，
+          # 首轮 1400+ 页就永远提交不上去，页面在本地生成了、线上却一条都点不开。
+          NEWP="$(git status --porcelain -- docs/live/i | head -1)"
+          if git diff --quiet -- $TRACKED && [ -z "$NEWP" ]; then
             echo "这轮没有变化，不提交"
             exit 0
           fi
@@ -138,6 +150,7 @@ jobs:
           f=$(python3 -c "import json;d=json.load(open('data/live/feed.json',encoding='utf-8'));print(d['fresh'])")
           db=$(python3 -c "import json;print(json.load(open('data/live/run.json',encoding='utf-8'))['db']['state'])")
           git add $TRACKED
+          git add -A docs/live/i 2>/dev/null || true
           # 措辞纪律：${n} 是 feed.json 快照的累计条数，不是库里的行数（库会比它多），
           # 别写成「库内 N 条」——那会让人拿快照数当库数，核账时对不上。
           git commit -q -m "采集：本轮新增 ${f} 条，快照累计 ${n} 条，入库 ${db}（自动）"
@@ -151,6 +164,7 @@ jobs:
           python3 tools/build_live.py
           if ! git diff --quiet -- $TRACKED; then
             git add $TRACKED
+            git add -A docs/live/i 2>/dev/null || true
             git commit -q --amend --no-edit
           fi
           git push

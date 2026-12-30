@@ -74,7 +74,11 @@ footer code{color:#9aa08f}
         h += '<section class="grp"><h2>'+esc(k)+' <span>'+bySrc[k].length+'</span></h2><ol>';
         bySrc[k].forEach(function(r){
           var title = esc(r.title || '(库里已找不到这条)');
-          var head = r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+title+'</a>' : title;
+          // 每条记录有自己的页 /live/i/<记录编号>/；函数返回里字段名按 item_id 优先、兼容 id
+          var iid = r.item_id || r.id || '';
+          var head = iid ? '<a href="i/'+esc(String(iid))+'/">'+title+'</a>'
+                   : (r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+title+'</a>' : title);
+          if (iid && r.url) head += ' <a href="'+esc(r.url)+'" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line);font-size:13px">原文↗</a>';
           var meta = [tm(r.published_at), esc(r.stance || ''), '记于 '+tm(r.picked_at)]
                      .filter(function(x){ return !!x; }).join(' · ');
           h += '<li><h3>'+head+'</h3><p class="meta">'+meta+'</p>'
@@ -93,6 +97,6 @@ footer code{color:#9aa08f}
 })();
 </script>
 <footer>
-数据来源 <code>live_picks</code> join <code>live_items</code>（统一大库）· 生成于 2026-12-31 03:36
+数据来源 <code>live_picks</code> join <code>live_items</code>（统一大库）· 生成于 2026-12-31 03:42
 </footer>
 </body></html>

@@ -106,6 +106,7 @@ def render(picks, items, note_msg, cfg="{}"):
     for p in picks:
         it = by_id.get(p.get("item_id")) or {}
         rows.append({
+            "id": p.get("item_id") or "",
             "title": it.get("title") or "(库里已找不到这条)",
             "url": it.get("url") or "",
             "src_name": it.get("src_name") or "未知来源",
@@ -148,7 +149,15 @@ def render(picks, items, note_msg, cfg="{}"):
         body.append('<section class="grp"><h2>%s <span>%d</span></h2><ol>' % (esc(name), len(rs)))
         for r in rs:
             t = esc(r["title"])
-            head = ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(r["url"]), t)) if r["url"] else t
+            # 标题指到这一条自己的页（每条一个独立地址），原文另给直接跳的入口
+            if r["id"]:
+                head = '<a href="i/%s/">%s</a>' % (esc(r["id"]), t)
+                if r["url"]:
+                    head += ' <a href="%s" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line);font-size:13px">原文↗</a>' % esc(r["url"])
+            elif r["url"]:
+                head = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(r["url"]), t)
+            else:
+                head = t
             meta = " · ".join(x for x in [esc(r["pub"]), esc(r["stance"]), "记于 " + esc(r["at"])] if x)
             note = '<p class="note">备注：%s</p>' % esc(r["note"]) if r["note"] else ""
             gist = '<p class="gist">%s</p>' % esc(r["gist"]) if r["gist"] else ""
@@ -231,7 +240,11 @@ footer code{color:#9aa08f}
         h += '<section class="grp"><h2>'+esc(k)+' <span>'+bySrc[k].length+'</span></h2><ol>';
         bySrc[k].forEach(function(r){
           var title = esc(r.title || '(库里已找不到这条)');
-          var head = r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+title+'</a>' : title;
+          // 每条记录有自己的页 /live/i/<记录编号>/；函数返回里字段名按 item_id 优先、兼容 id
+          var iid = r.item_id || r.id || '';
+          var head = iid ? '<a href="i/'+esc(String(iid))+'/">'+title+'</a>'
+                   : (r.url ? '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+title+'</a>' : title);
+          if (iid && r.url) head += ' <a href="'+esc(r.url)+'" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line);font-size:13px">原文↗</a>';
           var meta = [tm(r.published_at), esc(r.stance || ''), '记于 '+tm(r.picked_at)]
                      .filter(function(x){ return !!x; }).join(' · ');
           h += '<li><h3>'+head+'</h3><p class="meta">'+meta+'</p>'

@@ -497,15 +497,20 @@ def main():
         tr, rel, use = cal[idx]
         tags = ('<i class="trk t-%s">%s</i><i class="rel r-%s">%s</i>' % (
             tr, TRACK_NAME[tr], rel, use))
+        # 标题指向本地详情页 /live/i/<id>/（每条记录一个独立地址），原文另给一个直接跳的入口，
+        # 免得「点标题」这一步反而绕远：想看原文就点原文↗，想看这一条自己的页就点标题。
+        srclink = ('<a class="so" href="%s" target="_blank" rel="noopener" '
+                   'style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">原文↗</a>'
+                   % e(it.get("u"))) if it.get("u") else ""
         rows.append(
             '<li data-s="%s" data-at="%s" data-track="%s" data-rel="%s" data-id="%s">'
             '<label class="pk" title="记下这条"><input type="checkbox" data-id="%s" aria-label="记下这条"><i></i></label>'
-            '<div class="lt"><a href="%s" target="_blank" rel="noopener">%s</a></div>'
-            '<div class="lm"><i>%s</i><i>%s</i><i>%s</i>%s</div>%s%s</li>' % (
+            '<div class="lt"><a href="i/%s/">%s</a></div>'
+            '<div class="lm"><i>%s</i><i>%s</i><i>%s</i>%s%s</div>%s%s</li>' % (
                 e(it.get("s")), e(it.get("at") or ""), tr, rel, e(it.get("id")),
                 e(it.get("id")),
-                e(it.get("u")), e(it.get("t")), e(it.get("a")),
-                fmt_at(it.get("at")), e(it.get("lv") or "事实"), tags,
+                e(it.get("id")), e(it.get("t")), e(it.get("a")),
+                fmt_at(it.get("at")), e(it.get("lv") or "事实"), tags, srclink,
                 ('<div class="lw">%s</div>' % e(w)) if w else "", kline))
 
     src_rows = []
