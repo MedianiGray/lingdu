@@ -37,6 +37,9 @@ CST = timezone(timedelta(hours=8))
 
 CSS_REL = "../../../q/ld.css"
 
+# 状态是给人看的，不搬英文原值上页面（列表页同样只给中文）
+STATE_CN = {"pending": "待定", "keep": "已记下", "skip": "略过", "done": "已定", "read": "已读"}
+
 STYLE = """
 :root{--ink:#16211d;--dim:#5f7169;--line:#dfe6e2;--bg:#fbfcfb;--acc:#0E5A46;--warn:#8a5a12}
 *{box-sizing:border-box}
@@ -297,7 +300,10 @@ def main():
         title = d.get("title") or "(无标题)"
         gist = d.get("gist") or ""
         state = d.get("state") or "pending"
-        payload_key = "|".join([title, gist, state, d.get("stance") or "", d.get("url") or ""])
+        # 哈希要跟着「页面上真正显示的东西」走：文本用中文值、并带模板版本号，
+        # 否则改了显示（比如 pending→待定）或改了模板，已有页会因为哈希没变而被跳过，改不生效。
+        payload_key = "|".join(["tpl2", title, gist, STATE_CN.get(state, state),
+                                 d.get("stance") or "", d.get("url") or ""])
         h = hashlib.sha1(payload_key.encode("utf-8")).hexdigest()[:12]
 
         d_dir = os.path.join(OUTDIR, rid)
@@ -326,7 +332,7 @@ def main():
             "idjson": json.dumps(rid),
             "src": esc(d.get("src_name") or d.get("src") or ""),
             "stance": esc(d.get("stance") or "事实"),
-            "state": esc(state),
+            "state": esc(STATE_CN.get(state, state)),
             "at": esc(iso_cn(d.get("published_at")) or "未标注"),
             "gat": esc(iso_cn(d.get("captured_at"))),
             "url": esc(url),
