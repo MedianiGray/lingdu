@@ -5479,6 +5479,76 @@
     "name": "推论·过闸",
     "by": "main"
    }
+  },
+  {
+   "id": "R568",
+   "src": "7725015623167790386",
+   "page": "/ref/links/ 作品 7725015623167790386（蚁景网安资料库）",
+   "tier": "事实",
+   "text": "片长 641.778 秒（10 分 41 秒）、1920×1080 横屏、2026-12-30 16:46 发布；赞 2／评 0／转 0／藏 0，发布 1.5 小时样本近零。作者蚁景网安资料库，简介「10年网安攻防经验｜没有小号，其他私信你的都是骗子！！」，标签 #热点 #网络安全 #黑客 #计算机 #程序员。形态为卡片讲解加少量终端截图的分镜片，非全程录屏实操；两章标题反复出现——「02 换源与权限，先让系统可用」（TWO SWITCHES，副标「修的是能用」）与「解锁 ROOT 与 SSH 远程」；主菜单固定六项：①启用 ROOT 用户 ②启用 SSH 服务 ③允许 ROOT 用户 SSH 登录 ④设置 DNS 名称服务器 ⑤查看网络接口信息 ⑥解除 DNS 的 53 端口占用。换源部分主打「从 30 分钟压缩到一键」，画面含 APT 源配方（主菜单／自动探测最该源／八大国内开源镜像可选／自动备份）与 KALI 桌面终端。",
+   "basis": "30 帧 5×6 网格逐格扫读，终端与关键卡片另放大复看；统计值取分享页 _ROUTER_DATA。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R569",
+   "src": "7725015623167790386",
+   "page": "/ref/links/ 作品 7725015623167790386（蚁景网安资料库）",
+   "tier": "事实",
+   "text": "视频里的一键脚本输出逐行读明：「[INFO] 已备份: /etc/ssh/sshd_config」「[INFO] 正在重启ssh服务 ...」「[OK] 已重启ssh服务」「[OK] 已启用ROOT用户SSH登录」「[INFO] 请使用 ssh root@<ip> 连接」。提示语未提及密钥，故所走为密码认证。对照官方默认值：sshd_config 的 PermitRootLogin 默认 prohibit-password（允许 root 但仅限密钥），PasswordAuthentication 默认 yes；Kali 官方文档 grep 结果为被注释的「#PermitRootLogin prohibit-password」，且 Kali 出于安全考虑默认禁用 root 账号、sshd 默认不启用。故该脚本等于一次解除三重默认。",
+   "basis": "脚本输出据终端帧放大逐行读取；默认值据 Debian manpages sshd_config(5) 与 kali.org/docs/general-use/enabling-root/ 官方页；「未提密钥＝密码认证」为我据提示语的判断，与默认 PasswordAuthentication yes 一致。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R570",
+   "src": "7725015623167790386",
+   "page": "/ref/links/ 作品 7725015623167790386（蚁景网安资料库）",
+   "tier": "事实",
+   "text": "换源部分的规范做法与时效已核：Kali 官方默认源为 http://http.kali.org/kali；清华 TUNA、中科大、浙大、北外、兰大等镜像站均有正式帮助页，标准写法为将源替换为 https://mirrors.<站点>/kali 与 kali-rolling main non-free contrib non-free-firmware 后执行 apt update。Kali 官方文档写明：2026.2 之前配置位于 /etc/apt/sources.list，2026.2 起改为 /etc/apt/sources.list.d/kali.sources 的 deb822 格式（Types/URIs/Suites/Components/Signed-By）。中科大镜像站提示：Kali 仓库未使用 by-hash 机制，同步期间一致性无法保证，apt update 可能报「文件尺寸不符」错误，属同步期现象而非源损坏。",
+   "basis": "版本与路径变更据 kali.org/docs/general-use/kali-apt-sources/；镜像写法据 mirrors.tuna.tsinghua.edu.cn/help/kali/、mirrors.ustc.edu.cn/help/kali.html、mirrors.zju.edu.cn 等同批帮助页；by-hash 提示据中科大镜像站原文。｜事实档放行",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R571",
+   "src": "7725015623167790386",
+   "page": "/ref/links/ 作品 7725015623167790386（蚁景网安资料库）",
+   "tier": "判断",
+   "text": "两点判断：①标题的「AI」不在内容里——全网核得蚁景付费课「AI+网络安全特训班，￥8088」课程描述为「先从 AI 工具和系统环境配起，把 Linux、抓包、信息收集练熟」，本条即该班第一章试看钩子，故「AI 实战」是课程商品名而非本条所讲技术，叠加 #热点 标签属蹭量；标题与内容不是一回事，归档时不可当作 AI 技术素材。②机构本身正规——蚁景网安隶属湖南蚁景科技有限公司，2020-08-26 成立、注册资本 200 万元、法定代表人彭坤，国家高新技术企业／科技型中小企业／省级专精特新中小企业，自述平台注册用户 30 多万、系国家信息安全水平考试（NISP）授权运营机构，2023 年自媒体粉丝破百万；不可一见到「卖课」即判定为骗子。",
+   "basis": "课程名与描述据 course.yijinglab.com 课程页；工商与资质据企查查、启信宝、企业官网 about 页及 antvsion.com 企业简介；「第一章试看钩子」为依据课程描述与本条内容对应关系所作的判断。｜闸门 2026-12-30：A 组自判放行，可撤",
+   "st": "ok",
+   "triage": {
+    "g": "A",
+    "name": "形式·去向",
+    "by": "main"
+   }
+  },
+  {
+   "id": "R572",
+   "src": "7725015623167790386",
+   "page": "/ref/links/ 作品 7725015623167790386（蚁景网安资料库）",
+   "tier": "推论",
+   "text": "要害与判据：①一键开 root SSH 方向是反的——脚本把「root＋密码」这条路打开，而 PermitRootLogin 默认 prohibit-password、Kali 默认禁 root、sshd 默认不启用，三重默认本为防此；root 为每台 Linux 皆存在的用户名，攻击者无需猜账号，开着密码认证的 root SSH 只要可达，认证日志数小时内即被扫满，非因被针对而因全网地址空间持续扫描；正确方向为 PermitRootLogin no 并改用普通账号登录后 sudo（留下审计痕迹），或保 root 则 prohibit-password 且仅挂密钥，同时置 PasswordAuthentication no 并一并关闭 KbdInteractiveAuthentication（只关前者是常见漏洞，键盘交互仍可经 PAM 索要密码），辅以 AllowUsers/AllowGroups 限定范围，虚拟机走 NAT 不桥接，22 端口永不映射公网。②比配置更该警惕的是它示范的习惯——换源、开 root、开 SSH 三件事全用一键脚本以 root 运行；在网安行业，此习惯本身即最大攻击面，供应链投毒最爱「一键脚本」入口，教此习惯者同时是卖课方，非谓其必然投毒，而是此习惯一旦养成，受害者不会知道自己何时中招。③判据：能用不等于配好了——一键脚本让机器能连上，未让机器配安全，二者在终端输出里几乎同形（皆为 [OK]）；与库内「形式正确不等于语义正确」同构：形式是「sshd 起来、能登录」，意图是「这台机器是安全的」，脚本只保证了前者。④数据不可作判据（发布 1.5 小时赞 2），但可记结构性观察：此类资料库引流号非靠单条爆款获客，而靠量大、垂直、长视频铺搜索权重与推荐池，单条数据难看属正常，不能以单条数据评价其影响。",
+   "basis": "加固清单为通用安全实践，据 sshd_config 官方默认值与运维硬化通行做法；「同形 [OK]」为我的判据归纳；引流号获客模式为推论。｜闸门 2026-12-30：T 组放行＝出处可追、可作参考，不等于结论为真",
+   "st": "ok",
+   "triage": {
+    "g": "T",
+    "name": "推论·过闸",
+    "by": "main"
+   }
   }
  ],
  "gate": {
