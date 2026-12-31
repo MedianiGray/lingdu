@@ -66,16 +66,25 @@ def post(url, key, table, rows):
     req.add_header("apikey", key)
     req.add_header("Authorization", "Bearer " + key)
     req.add_header("Content-Type", "application/json")
-    # 冲突时按主键合并，不报错
-    req.add_header("Prefer", "resolution=merge-duplicates,return=minimal")
+    # 冲突时整行不动、只插新行。
+    # 不能用 merge-duplicates：它会把 captured_at 覆盖成本次抓取时间（历史分桶随采集漂移到今天），
+    # 还会把 state 重置回 pending（审核结论被覆盖）。ignore-duplicates 保住首次入库的一切。
+    req.add_header("Prefer", "resolution=ignore-duplicates,return=representation")
     ctx = ssl.create_default_context()
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx) as r:
-            return r.status, ""
+            raw = r.read() or b"[]"
+            # ignore-duplicates 下，返回体只含真正插进去的行；已存在的行不回吐
+            try:
+                back = json.loads(raw.decode("utf-8"))
+                new = len(back) if isinstance(back, list) else 0
+            except Exception:
+                new = 0
+            return r.status, "", new
     except urllib.error.HTTPError as e:
-        return e.code, (e.read() or b"").decode("utf-8", "replace")[:300]
+        return e.code, (e.read() or b"").decode("utf-8", "replace")[:300], 0
     except Exception as e:  # 网络层
-        return 0, "%s: %s" % (type(e).__name__, e)
+        return 0, "%s: %s" % (type(e).__name__, e), 0
 
 
 def classify(code, msg):
@@ -111,6 +120,7 @@ def main():
         "table": table,
         "want": len(rows),
         "written": 0,
+        "new": 0,
         "state": "",
         "detail": "",
     }
@@ -123,14 +133,16 @@ def main():
         result.update(state="skipped", detail="no-credentials：没配 SUPABASE_URL / SUPABASE_SERVICE_KEY")
     else:
         total = 0
+        fresh = 0
         for i in range(0, len(rows), BATCH):
-            code, msg = post(url, key, table, rows[i:i + BATCH])
+            code, msg, new = post(url, key, table, rows[i:i + BATCH])
             if code not in (200, 201, 204):
                 result.update(state="fail", detail=classify(code, msg))
                 break
             total += len(rows[i:i + BATCH])
+            fresh += new
         else:
-            result.update(state="ok", written=total, detail="")
+            result.update(state="ok", written=total, new=fresh, detail="")
 
     print(json.dumps(result, ensure_ascii=False))
     if a.status:
