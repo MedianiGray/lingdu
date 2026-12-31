@@ -8261,6 +8261,33 @@
     "by": "助手自判 2026-12-31"
    },
    "id": "R785"
+  },
+  {
+   "id": "R786",
+   "src": "/ref/links/L305（有道德的人才会是色情的）",
+   "page": "/ref/links/ 作品 7725295220291655588（有道德的人才会是色情的）",
+   "tier": "事实",
+   "text": "巴塔耶《色情》（1957）开篇原话是「Eroticism, it may be said, is assenting to life up to the point of death」（中译「色情，可以说是对生的赞许，至死为止」）——**肯定生命，一直肯定到死**，不是渴望死。这条视频把它讲成「一种对死亡的渴望」，方向反了。同段还有一句可直接支持「动物无此意识」：「Sexual reproductive activity is common to sexual animals and men, but only men appear to have turned their sexual activity into erotic activity」——性繁殖动物与人共有，但只有人把性活动变成了色情活动。另，「僭越解除禁忌，但并不消灭禁忌」是原文；英译本另有一句更硬：「Unless the taboo is observed with fear it lacks the counterpoise of desire which gives it its deepest significance」——禁忌须带着恐惧被遵守，才产生那种欲望张力。",
+   "basis": "web-facstaff.sas.upenn.edu/~cavitch/pdf-library/Bataille_IntroductionEroticism.pdf（宾大藏英译本导论原文）；monoskop.org/images/a/a8/Bataille_Georges_Erotism_Death_and_Sensuality.pdf（另一版全文）；book.douban.com/annotation/109597525/（中译本《色情》张璐译摘录，含「僭越解除禁忌，但并不消灭禁忌」）；kclpure.kcl.ac.uk 论文引 E, 37 原句",
+   "st": "pending"
+  },
+  {
+   "id": "R787",
+   "src": "/ref/links/L305（有道德的人才会是色情的）",
+   "page": "/ref/links/ 作品 7725295220291655588（有道德的人才会是色情的）",
+   "tier": "推论",
+   "text": "推论（可能错）：标题把「有禁忌感」偷换成了「有道德」。这是两件事——一个人可以道德很好而没有性禁忌（某些文化里裸体不构成羞耻），也可以道德败坏却有极强禁忌感（视频自己第 4 点讲的「表面体面、私下龌龊」正是后者）。命题的严格形式应是「被真的禁忌碰过的人，才体验得到越界的张力」。据此提一条可复用的验伪探针：这类哲学科普的**画面不承载论证**（黑白 B-roll 只提供知识感），可信度全押在引文上，所以不看它引了谁，看它**把引文的方向有没有改**——原著说「A 至 B 为止」而它讲成「渴望 B」，原著说「使 X 成为问题」而它讲成「反抗 X」，都是改方向。方向一改结论就翻，且字面看着还挺像；查证只能证明「这句话在原文里有」，查不出「原文不是这个意思」。",
+   "basis": "视频 ASR 全文与巴塔耶原文逐句对照；判断依据为 L304 正文第四、六节",
+   "st": "pending"
+  },
+  {
+   "id": "R788",
+   "src": "/ref/links/L305（有道德的人才会是色情的）",
+   "page": "/ref/links/ 作品 7725295220291655588（有道德的人才会是色情的）",
+   "tier": "判断",
+   "text": "判断（只能你定）：这条是「四项对、四处偏」——框架与术语都立得住，但「质疑→反抗」「存在论边界→道德禁令」「逾越→防御机制」「肯定生→渴望死」四处被拧了方向，最后一处最重（把巴塔耶读成虚无主义，而他明确反对）。要不要收，取决于这个库更看重「可学性」还是「可引性」：可学性上它是一份好样本（论证链条完整、引文密度高，连错法都可指认）；可引性上它有风险（别人拿它当巴塔耶的转述，会把「肯定生」当成「渴望死」传下去）。我倾向收、但必须带这四条偏移一起收，不能只留正文不留纠正。另需注意选题本身敏感，正文已按学理口径写、不展开具体描写，是否就这样上线你定。",
+   "basis": "由 R778 的事实与 R779 的推论合并而成的取舍问题，无外部依据可代答",
+   "st": "pending"
   }
  ],
  "gate": {
