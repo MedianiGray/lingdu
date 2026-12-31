@@ -67,6 +67,7 @@ ul.live .lk{margin-top:5px;font-size:11.5px;color:#A9761F}
 .runbar.ok{border-color:#6FAF8E;background:#F1F8F4;color:#0A4B36}
 .runbar.ok b{color:#0A4B36}
 /* 未读：只记在本机浏览器，每次进来先告诉你「比上次多了什么」 */
+.newbar[hidden]{display:none}
 .newbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 2px;padding:10px 14px;
   border:1px solid #6FAF8E;border-radius:10px;background:#F1F8F4;color:#0A4B36;font-size:12.5px;line-height:1.7}
 .newbar b{font-weight:600;font-size:14px}
@@ -292,13 +293,12 @@ def runbar_html(run):
     link = ('<a href="%s" target="_blank" rel="noopener">run</a>' % e(run.get("run_url"))) if run.get("run_url") else ""
     if run.get("scheduled"):
         return ('<div class="runbar ok">最近一次<b>定时</b>运行 <b>%s</b> %s · 源 %d 正常 %d 异常 · '
-                '入库 <b>%s</b>。这条是 Actions 的 schedule 触发，不是本机手动跑的。</div>') % (
+                '<b>%s</b>。定时触发。</div>') % (
             e(when), link, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db))) + runhist_html(run)
     trig = e(run.get("trigger") or "local")
-    return ('<div class="runbar warn">最近一次运行是 <b>%s</b> %s（触发方式 %s，<b>不是定时任务</b>）：'
-            '这一轮不是 cron 跑出来的，<b>别当成「定时抓取」</b>。源 %d 正常 %d 异常 · 入库 <b>%s</b>。'
-            '等 cron 跑过一轮，这里会换成 schedule 的那一条。</div>') % (
-        e(when), link, trig, c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db))) + runhist_html(run)
+    return ('<div class="runbar warn">最近一次 <b>%s</b> %s 是手动跑的（%s），不是定时抓取；'
+            '源 %d 正常 %d 异常 · <b>%s</b></div>') % (
+        e(when), link, e(trig), c.get("sources_ok", 0), c.get("sources_bad", 0), e(db_text(db))) + runhist_html(run)
 
 
 def _svc_key():
@@ -492,7 +492,9 @@ def main():
             kk = "、".join(e(x) for x in k)
             kline = '<div class="lk">去向：%s</div>' % kk
         else:
-            kline = '<div class="lk">去向：待定（本人定，机器不代签）</div>'
+            # 去向没定就不印这一行：每一条都重复一句「待定（本人定，机器不代签）」纯属噪音，
+            # 规则写一次在页脚就够了。
+            kline = ""
         w = it.get("w") or ""
         tr, rel, use = cal[idx]
         tags = ('<i class="trk t-%s">%s</i><i class="rel r-%s">%s</i>' % (
@@ -537,9 +539,7 @@ def main():
     warn = ""
     if stale_min >= 120:
         warn = ('<div class="emptybox" style="border-color:#6b2b2b;background:#2a1516">'
-                '定时采集断流：最近一条入库是 <b>%s</b>（%s）。'
-                'GitHub 免费计划的 cron 会被跳过（实测两天只落成 8 个小时桶），'
-                '不是数据丢了，是任务没跑；抓取链路本身正常，补跑一轮就补回来。</div>') % (e(latest_g), e(ago_text))
+                '断流：最新一条是 <b>%s</b>（%s）。任务没跑，数据没丢。</div>') % (e(fmt_at(latest_g)), e(ago_text))
     if bad:
         warn += ('<div class="emptybox">这一轮有 <b>%d</b> 个源没抓到条目：%s。'
                  '源状态在下表里逐条记着，没抓到就是没抓到，不当成抓到。</div>') % (
@@ -554,17 +554,17 @@ def main():
 <title>实时采集台 · 只收不判 · 灵度工坊</title>
 <meta name="description" content="灵度工坊实时采集台：按小时定时抓取公开源，只记事实（标题、来源、时间、摘要），去向留给人定。">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%%23FFFFFF" text-anchor="middle">采</text></svg>'>
-<link rel="stylesheet" href="../../q/ld.css">
+<link rel="stylesheet" href="../q/ld.css">
 <style>%s</style>
 </head>
 <body>
-<div class="top"><div class="top-in"><a class="back" href="../../ref/">参考库</a><div class="vt">实时采集台<small>定时抓 · 只收不判</small></div>
+<div class="top"><div class="top-in"><a class="back" href="../ref/">参考库</a><div class="vt">实时采集台<small>定时抓 · 只收不判</small></div>
 <div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div>
 <main>
 <h1>实时采集台</h1>
-<p>这一页只做第一步：<b>收</b>。按小时抓几个公开源，把标题、来源、时间、摘要照录取回，一条不改、一句不评。去向（形式可借 / 做法可借 / 题材只看不跟）空着，等本人定，机器不代签。顶上那条是你的未读账：比上次多了几条、亮「新」的是哪几条，只记在你本机浏览器，不上传、不跨设备。</p>
-<div class="meta-bar"><span>数据生成 <b>%s</b></span><span>最近入库 <b>%s</b></span><span>库内 <b>%d</b> 条</span><span>本页 <b>%d</b> 条 · 取自 <b>%s</b></span><span>本轮新增 <b>%d</b> 条 / 抓到 <b>%d</b> 条</span><span>源 <b>%d</b> 个</span></div>
-<p style="font-size:13px;margin:8px 0 0"><a href="picks.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">我记下的清单 →</a> <span style="color:var(--dim)">勾完点「记下来」的都进那一页</span> · <a href="all.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">全部记录 →</a> <span style="color:var(--dim)">每条都有自己的地址 /live/i/&lt;记录编号&gt;/，能单独发出去</span> · <a href="s/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">按来源 →</a> · <a href="d/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">按日期 →</a></p>
+<p>按小时抓公开源，照录未核验，去向本人定。<a href="how.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">怎么抓、怎么验 →</a></p>
+<div class="meta-bar"><span>库内 <b>%d</b> 条</span><span>本页 <b>%d</b> 条</span><span>最近入库 <b>%s</b></span><span>数据生成 <b>%s</b></span></div>
+<p style="font-size:13px;margin:8px 0 0"><a href="all.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">全部记录 →</a> · <a href="s/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">按来源 →</a> · <a href="d/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">按日期 →</a> · <a href="picks.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">我记下的 →</a></p>
 <div class="newbar" id="newbar" hidden></div>
 <div class="pick" id="pick" hidden></div>
 %s
@@ -582,7 +582,7 @@ def main():
 <span class="pks" id="pks"></span>
 </div>
 <ul class="live">%s</ul>
-<div class="emptybox"><b>本页只印发最近 %d 条</b>（库里一共 %d 条）。不是丢了：整页内联 600 条时这页会涨到 569KB、首屏要等十几秒，看着就像卡死，所以改成只印发最近的；要更多往库里取，别把 600 调回来。这些条目只是被抓回来的公开信息，<b>没有经过核验，也没有写去向</b>。要用请自己回源核对；判断归判断，事实归事实。采集规则写在 <a href="../notes/">处理规则页 · 交接作业单</a>，这一块怎么配、怎么验写在 <a href="how.html">采集台怎么配、怎么验</a>，采集器是仓库里的 <code>tools/live_collect.py</code>，源清单是 <code>data/live/sources.json</code>。入库走 <code>tools/live_to_db.py</code>，表结构见 <code>data/live/schema.sql</code>（<code>public.live_items</code>）：只写「收」到的字段，<code>state</code> 从 <code>pending</code> 起，去向字段机器不写；没配密钥就不写库，上面那块会如实标「未接库」而不是装作写进去了。</div>
+<div class="emptybox"><b>本页只印发最近 %d 条</b>（库里一共 %d 条）。不是丢了：整页内联 600 条时这页会涨到 569KB、首屏要等十几秒，看着就像卡死，所以改成只印发最近的；要更多往库里取，别把 600 调回来。这些条目只是被抓回来的公开信息，<b>没有经过核验，也没有写去向</b>。要用请自己回源核对；判断归判断，事实归事实。采集规则写在 <a href="../ref/notes/">处理规则页 · 交接作业单</a>，这一块怎么配、怎么验写在 <a href="how.html">采集台怎么配、怎么验</a>，采集器是仓库里的 <code>tools/live_collect.py</code>，源清单是 <code>data/live/sources.json</code>。入库走 <code>tools/live_to_db.py</code>，表结构见 <code>data/live/schema.sql</code>（<code>public.live_items</code>）：只写「收」到的字段，<code>state</code> 从 <code>pending</code> 起，去向字段机器不写；没配密钥就不写库，上面那块会如实标「未接库」而不是装作写进去了。</div>
 </main>
 <footer>灵度工坊 · 实时采集台 · 静态页、无追踪、无第三方脚本</footer>
 <script src="../../ref/motion-kit.js"></script>
@@ -638,8 +638,11 @@ def main():
       if (last > 0 && ts && ts > last) fresh++;
     }
     if (last <= 0){
+      // 第一次来没有「上次」可比，这条整块不显示；下面不能再无条件打开
       bar.className = 'newbar quiet';
-      bar.innerHTML = '第一次打开：下面这些先按整批看。翻完点右边按钮记下此刻，下次进来只亮新增的。';
+      bar.innerHTML = ''; bar.hidden = true;
+      buildPick();
+      return;
     } else {
       bar.className = 'newbar' + (fresh ? '' : ' quiet');
       bar.innerHTML = fresh
@@ -684,7 +687,7 @@ def main():
     var html = '<h3>' + (last > 0
       ? '这次新增 ' + freshAll + ' 条，其中跟你最近的 ' + show.length + ' 条'
       : '先看跟你最近的 ' + show.length + ' 条') + '</h3>' +
-      '<p class="phint">按你手头在办的事粗筛：题库、站点、网络工程、备考、政策。机器初判，判偏了不是事实。</p>';
+      '<p class="phint">按你在办的事粗筛，机器初判</p>';
     if (!show.length){
       html += '<p class="none">' + (last > 0 ? '这一轮没有跟你近的新条目，往下翻全量。' : '暂时没有命中「跟你近」的，往下翻全量。') + '</p>';
     } else {
@@ -864,7 +867,7 @@ def main():
 })();
 </script>
 </body>
-</html>""" % (CSS, built or "还没跑过", ago_text, db_total, len(items), srcmode, f.get("added", f.get("fresh", 0)), f.get("fresh", 0), len(srcs),
+</html>""" % (CSS, db_total, len(items), ago_text, built or "还没跑过",
               runbar_html(load_run()), warn, "".join(src_rows), "".join(src_btns),
               "".join(trk_btns), "".join(rows), len(items), db_total, json.dumps(pub, ensure_ascii=False))
 

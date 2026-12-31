@@ -62,9 +62,11 @@ table.meta td{padding:5px 0;word-break:break-all}
 .btn[disabled]{opacity:.55;cursor:default}
 .st{font-size:13px;color:var(--dim)}
 .st.ok{color:var(--acc)}
-nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
-nav.pn a{color:var(--acc);text-decoration:none;max-width:48%}
-nav.pn .nx{text-align:right;margin-left:auto}
+nav.pn{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
+nav.pn a{color:var(--acc);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.pn .pv::before{content:"← 上一条： "}
+nav.pn .nx{text-align:right}
+
 .note{font-size:13px;color:var(--dim);border-top:1px dashed var(--line);margin-top:26px;padding-top:14px}
 """
 
@@ -90,19 +92,17 @@ TMPL = """<!DOCTYPE html>
 <tr><th>发布时间</th><td>%(at)s</td></tr>
 <tr><th>抓取时间</th><td>%(gat)s · <a href="../../d/%(day)s/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
 <tr><th>原文地址</th><td><a href="%(url)s" target="_blank" rel="noopener">%(urlshow)s ↗</a></td></tr>
-<tr><th>记录编号</th><td>%(id)s</td></tr>
 </table>
 <div class="gist"><span class="lb">摘要原文（照录，未经核验）</span>%(gist)s</div>
 <div class="act">
 <button class="btn" id="pk" type="button">记下这条</button>
-<a class="btn ghost" href="%(url)s" target="_blank" rel="noopener">看原文</a>
 <span class="st" id="st">%(st_init)s</span>
 </div>
 <nav class="pn">
 %(prev)s
 %(next)s
 </nav>
-<div class="note">这一页只做第一步：<b>收</b>。标题、来源、时间、摘要照录取回，一条不改、一句不评；姿态与「距你」是机器粗判，判偏了以原文为准。要更多条目回 <a href="../../">采集台列表</a>，规则见 <a href="../how.html">采集台怎么配、怎么验</a>。</div>
+<div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
 <script>
 (function(){
@@ -117,7 +117,7 @@ TMPL = """<!DOCTYPE html>
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
-  st.textContent = '点一下写进统一大库 live_picks';
+  st.textContent = '记一下，换设备也在';
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {
@@ -180,20 +180,27 @@ def fetch_all():
         while True:
             q = (base + "/rest/v1/live_items?select=id,src,src_name,title,url,published_at,"
                  "captured_at,gist,stance,state&order=captured_at.desc&limit=%d&offset=%d" % (step, page * step))
-            req = urllib.request.Request(q, headers={"apikey": key, "Authorization": "Bearer " + key})
+            req = urllib.request.Request(q, headers={"apikey": key, "Authorization": "Bearer " + key,
+                                                     "Prefer": "count=exact"})
             with urllib.request.urlopen(req, timeout=60) as r:
                 got = json.load(r)
+                cr = r.headers.get("Content-Range") or ""
+            try:
+                total = int(cr.split("/")[-1])
+            except Exception:
+                total = 0
             rows.extend(got)
             if len(got) < step:
                 break
             page += 1
-        return rows, "统一大库 live_items"
+        return rows, "统一大库 live_items", total
     p = os.path.join(ROOT, "data", "live", "from_db.json")
     if os.path.exists(p):
         with open(p, encoding="utf-8") as f:
             doc = json.load(f)
-        return (doc.get("items") or []), "同轮导出文件 from_db.json"
-    return [], "无数据源"
+        items = doc.get("items") or []
+        return items, "同轮导出文件 from_db.json", 0
+    return [], "无数据源", 0
 
 
 def page_head_hash(body):
@@ -287,7 +294,6 @@ TAXO_HEAD = """<!DOCTYPE html>
 <meta name="description" content="__DESC__">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="__CANON__">
-<link rel="stylesheet" href="../../../q/ld.css">
 <style>
 body{margin:0;background:#fbfcfb;color:#16211d;font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
@@ -300,17 +306,17 @@ ol.al li{margin:6px 0;font-size:14.5px}
 ol.al li a{color:#16211d;text-decoration:none;border-bottom:1px solid transparent}
 ol.al li a:hover{border-bottom-color:#bcd8cd}
 ol.al li i{font-style:normal;color:#8a9a93;font-size:12.5px;margin-left:8px}
-.nav{font-size:13px;color:#5f7169;margin:22px 0 0;border-top:1px dashed #dfe6e2;padding-top:14px;line-height:2}
-.nav a{color:#0E5A46;text-decoration:none;border-bottom:1px dotted #dfe6e2;margin-right:12px}
+.bycls{font-size:13px;color:#5f7169;margin:22px 0 0;border-top:1px dashed #dfe6e2;padding-top:14px;line-height:2.2}
+.bycls a{color:#0E5A46;text-decoration:none;border-bottom:1px dotted #dfe6e2;margin-right:12px;white-space:nowrap;display:inline-block}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="crumb"><a href="../../">← 实时采集台</a> · <a href="../../all.html">全部记录</a></div>
+<div class="crumb"><a href="__RELLIVE__">← 实时采集台</a> · <a href="__RELLIVE__all.html">全部记录</a></div>
 <h1>__TITLE__</h1>
 <p class="sub">__SUB__</p>
 <ol class="al">__ITEMS__</ol>
-<div class="nav">__NAV__</div>
+<div class="bycls">__NAV__</div>
 </div>
 </body>
 </html>
@@ -323,7 +329,8 @@ def _taxo_page(kind, key, title, sub, ds, canon):
             esc(d["id"]), esc(d.get("title") or "(无标题)"), esc(iso_cn(d.get("captured_at"))[5:]))
         for d in ds)
     body = (TAXO_HEAD.replace("__TITLE__", esc(title)).replace("__SUB__", esc(sub))
-            .replace("__ITEMS__", items).replace("__CANON__", canon))
+            .replace("__ITEMS__", items).replace("__CANON__", canon)
+            .replace("__RELCSS__", "../../../").replace("__RELLIVE__", "../../"))
     h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:12]
     body = body.replace("__HASH__", h)
     d_dir = os.path.join(OUTDIR, "..", kind, key)
@@ -372,7 +379,7 @@ def write_taxonomy(rows):
         os.makedirs(d_dir, exist_ok=True)
         body = TAXO_HEAD.replace("__TITLE__", title).replace("__SUB__", "点一个进去看这个分类下的全部条目。").replace(
             "__ITEMS__", "").replace("__CANON__", "%s/%s/" % (base, kind)).replace(
-            "__NAV__", links)
+            "__NAV__", links).replace("__RELCSS__", "../../").replace("__RELLIVE__", "../")
         h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:12]
         with open(os.path.join(d_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(body.replace("__HASH__", h))
@@ -416,7 +423,7 @@ def write_sitemap(rows):
 
 def main():
     force = "--force" in sys.argv
-    rows, srcmode = fetch_all()
+    rows, srcmode, db_total = fetch_all()
     if not rows:
         raise SystemExit("没有拿到任何记录，先跑 tools/live_collect.py 或检查密钥")
     rows = [d for d in rows if d.get("id")]
@@ -441,7 +448,7 @@ def main():
         state = d.get("state") or "pending"
         # 哈希要跟着「页面上真正显示的东西」走：文本用中文值、并带模板版本号，
         # 否则改了显示（比如 pending→待定）或改了模板，已有页会因为哈希没变而被跳过，改不生效。
-        payload_key = "|".join(["tpl2", title, gist, STATE_CN.get(state, state),
+        payload_key = "|".join(["tpl5", title, gist, STATE_CN.get(state, state),
                                  d.get("stance") or "", d.get("url") or ""])
         h = hashlib.sha1(payload_key.encode("utf-8")).hexdigest()[:12]
 
@@ -454,7 +461,7 @@ def main():
         prev_html = next_html = ""
         if idx > 0:
             p0 = rows[idx - 1]
-            prev_html = '<a href="../%s/">← %s</a>' % (esc(p0["id"]), esc((p0.get("title") or "")[:26]))
+            prev_html = '<a class="pv" href="../%s/">%s</a>' % (esc(p0["id"]), esc((p0.get("title") or "")[:26]))
         if idx < len(rows) - 1:
             n0 = rows[idx + 1]
             next_html = '<a class="nx" href="../%s/">%s →</a>' % (esc(n0["id"]), esc((n0.get("title") or "")[:26]))
@@ -480,7 +487,7 @@ def main():
             "url": esc(url),
             "urlshow": esc(url.replace("https://", "").replace("http://", "")[:80]) if url else "（无）",
             "gist": esc(gist) if gist else "（这条没有抓到摘要，点下面的原文看）",
-            "st_init": "点一下写进统一大库 live_picks" if pub else "未接库 · 勾选不可用",
+            "st_init": "记一下，换设备也在" if pub else "未接库",
             "prev": prev_html,
             "next": next_html,
             "sup": json.dumps(pub.get("url", "")),
@@ -493,7 +500,11 @@ def main():
 
     # 库里已经没有的 id，对应旧页清掉，避免留下指向空记录的死页
     gone = 0
-    if os.path.isdir(OUTDIR):
+    purge_ok = bool(db_total) and len(rows) >= db_total
+    if os.path.isdir(OUTDIR) and not purge_ok:
+        print("⚠ 未清孤儿：拿到 %d 条，库内标记 %d 条。数据没读全时删页会把好页误删，先停。" % (
+            len(rows), db_total))
+    if os.path.isdir(OUTDIR) and purge_ok:
         for name in os.listdir(OUTDIR):
             full = os.path.join(OUTDIR, name)
             if os.path.isdir(full) and name not in keep:
