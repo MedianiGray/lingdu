@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:033414ff1af2 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:02cd9595eba9 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>宁夏泾源：以雪为媒聚人气 冰雪嘉年华点燃冬日狂欢 · 实时采集台</title>
 <meta name="description" content="中新网宁夏泾源12月27日电 (记者 李佩珊)12月27日，“冬游宁夏·享受阳光”宁夏固原·泾源第五届冰雪嘉年华暨农文旅体商促消费系列活动在泾源县雅豪滑雪场启幕。皑皑白雪铺满雪场，各地游客、当地民众齐聚于此，滑雪嬉雪、赏演艺、品美食，热闹非凡的冰雪盛宴拉开帷幕。">
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:15ba384a4cd7 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:d08968b37258 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>何志奇回忆比亚迪造跑车十七年：从 S8 到腾势 Z，中间没什么捷径 · 实时采集台</title>
 <meta name="description" content="IT之家 12 月 31 日消息，29 日腾势 Z 上市当晚，比亚迪股份有限公司执行副总裁何志奇在微博发长文，回忆了比亚迪长达十七年的造跑车之路。 根据介绍，比亚迪 2009 年推出了 国内首款硬顶敞篷轿跑 S8 ，“把当时海外品牌攥了很久的技术门槛，撬开了一个口子”。 据IT之家了解，比亚迪 S8">
@@ -55,8 +55,8 @@ nav.pn .nx{text-align:right}
 <span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a class="pv" href="../91909211f921/">2027年手机国补正式退出，华为Mate 90系列率</a>
-<a class="nx" href="../83fd03f7bb5a/">国务院关税税则委员会：调整对原产于加拿大的部分进口商 →</a>
+<a class="pv" href="../65d095ae6be9/">A股午评：小奇迹日，三大指数集体收涨，超4500只个</a>
+<a class="nx" href="../2d746fe1446d/">沐曦股份CTO杨建：国产算力的下一场竞争，在开发者生 →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:4d8e4dd15448 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:a5deca36651a · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>云南昆明连续141个月未发生重大及以上生产安全事故 · 实时采集台</title>
 <meta name="description" content="中新网昆明12月30日电 (记者 缪超)记者30日从云南省昆明市应急管理局获悉，2025年，昆明市生产安全事故175起、死亡186人，与2023年相比，事故起数和死亡人数分别下降6.9%、7.5%。2026年1至11月，全市生产安全事故146起，死亡155人，同比下降7.6%、8.3%，已连续141">
@@ -56,7 +56,7 @@ nav.pn .nx{text-align:right}
 </div>
 <nav class="pn">
 <a class="pv" href="../a7dae66fda07/">服务粤港澳、辐射全国 广东出台新政提升自然教育品质</a>
-<a class="nx" href="../cefce94e8d62/">全新一代智己 LS6 NEO 超级增程上市定档 1  →</a>
+<a class="nx" href="../132de5ebcb8c/">国内首个“真实场景开箱即用”的具身模型：小米发布 X →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

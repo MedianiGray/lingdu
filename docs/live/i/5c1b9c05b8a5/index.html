@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:96cfcc817e1d · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:e4dfa28fe0ff · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>小鹏汇天被曝人员大调整：计划明年 6 月前分三批裁员约 60%、涉及研发岗 · 实时采集台</title>
 <meta name="description" content="IT之家 12 月 31 日消息，据界面新闻今日报道，多位接近小鹏汇天的人士表示，公司正在进行一轮人员大调整， 计划到明年 6 月前分三批次裁员 60% 左右，涉及研发岗 。 小鹏汇天曾宣布陆地航母分体式“飞行汽车”X3 要在 2026 年实现规模化量产和交付。2026 年底，X3 项目飞行体形态 ">
@@ -55,8 +55,8 @@ nav.pn .nx{text-align:right}
 <span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a class="pv" href="../5ff71140fc89/">时创意推出 M.2 固态硬盘 C11000：DRAM</a>
-<a class="nx" href="../c033693edcc3/">山东推出六大系列活动 持续激发节日消费活力 →</a>
+<a class="pv" href="../bf77102ccedf/">成都航空口岸2026年出入境人员突破706.3万人次</a>
+<a class="nx" href="../c056c6585696/">2027 元旦档新片总票房破 2 亿元，《无名之辈： →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

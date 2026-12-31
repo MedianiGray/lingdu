@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:2dcdedfb28ff · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:563b9488eb05 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>科学认识沐浴油 理性看待“以油养肤” · 实时采集台</title>
 <meta name="description" content="每到冬季，脸上明明还在冒油，为什么小腿却干得起皮掉屑？植物油、矿物油、甘油等不同种类的沐浴油有什么区别？沐浴油不起泡才说明含油量高？用完沐浴油还用再涂身体乳吗？这些看似简单的问题，背后其实藏着不少皮肤科学知识。">
@@ -56,7 +56,7 @@ nav.pn .nx{text-align:right}
 </div>
 <nav class="pn">
 <a class="pv" href="../63693db677f4/">“明粤”盲明文互译智能体成果发布</a>
-<a class="nx" href="../d3e9869cd039/">市场监管总局修订公布《强制性产品认证机构和实验室管理 →</a>
+<a class="nx" href="../005aa235d981/">习近平致中国国际电视台开播10周年的贺信 →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

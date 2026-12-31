@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:10122d55c456 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:3af131d55b27 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>台积电回应涨价传闻：不评论价格问题，公司定价为策略导向，而非机会导向 · 实时采集台</title>
 <meta name="description" content="IT之家 12 月 29 日消息， 台媒经济日报 12 月 28 日援引业界消息报道 ，2027 年台积电先进制程报价将调升 5%~10%，若客户提出超出原先承诺产量的额外 HPC（高性能计算）订单，可能有更高的附加费用。 对此，台积电今日回复第一财经记者称， 不评论价格问题，公司定价为策略导向，而">
@@ -56,7 +56,7 @@ nav.pn .nx{text-align:right}
 </div>
 <nav class="pn">
 <a class="pv" href="../ce6d934b2760/">摩尔线程 MTT S180 敦煌限定典藏版显卡亮相：</a>
-<a class="nx" href="../c45f5e3a6ef2/">腾讯 AI 原生语音助手 Chatterfly 鸿蒙 →</a>
+<a class="nx" href="../62ae16650d7f/">MTT E300 装入人形机器人，摩尔线程推出具身智 →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

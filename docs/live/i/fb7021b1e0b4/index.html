@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:8b59f077a751 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:8e389bc2b264 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 大模型周榜：OpenAI GPT-6.3 Astra 登顶双榜，字节 Seedance 2.6 视频榜首秀第 2 · 实时采集台</title>
 <meta name="description" content="IT之家 12 月 28 日消息，Arena（ arena.ai ）平台第 52 周（2026 年 12 月 21 日 ~12 月 27 日）大模型榜单已更新。本周最大看点集中在两个方向： 一是 OpenAI 最新旗舰 GPT-6.3 Astra (Max) 以 1552 分首秀即登顶综合榜 ，并在">
@@ -55,8 +55,8 @@ nav.pn .nx{text-align:right}
 <span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a class="pv" href="../3d9a65170a5d/">机械革命预热旗舰轻薄游戏本，搭载 GeForce R</a>
-<a class="nx" href="../9b79fb123b29/">海口马拉松智界 RX 计时车起跑滞留，相关人士称系操 →</a>
+<a class="pv" href="../e820e2258560/">1/1.1 英寸，三星发布 ISOCELL HPU </a>
+<a class="nx" href="../0acef5eac6ee/">韩国青瓦台：“全民 AI”不替代海外服务，不排斥包括 →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

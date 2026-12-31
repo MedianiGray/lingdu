@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:fdbae021e23a · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:11affabd77f7 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>【好评中国】回眸2026·奋进的一年：群众的“安心”，是人民至上最滚烫的注脚 · 实时采集台</title>
 <meta name="description" content="岁末回望，每个人心里都装着几个这样的瞬间——地震深夜由远及近的警灯，洪水中敲开家门的急促喊声，板房里炉子上咕嘟作响的热茶。寻常日子里，这些瞬间或许不易察觉；可一旦风急雨骤，总有人先一步站到身前。回眸2026，“人民至上”四个字最鲜活、最滚烫的表达，就藏在普通人这份“遇事有人管、遇险有人扛”的安心里面">
@@ -55,7 +55,7 @@ nav.pn .nx{text-align:right}
 <span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a class="pv" href="../bfc34e625fe8/">12月28日“农产品批发价格200指数”比上周五上升</a>
+<a class="pv" href="../6a5f0421db18/">大战略牵引新开局｜从“被观看”走向“被体验” 锣鼓弦</a>
 <a class="nx" href="../a6110d1e67a5/">解读五中全会部署④：建设上下贯通、执行有力的严密组织 →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

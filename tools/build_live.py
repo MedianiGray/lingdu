@@ -801,8 +801,13 @@ def main():
   }
   function mine(){
     if (!ON) return;
-    call('rpc/live_my_picks', {p_device: dev()}).then(function(r){ return r.json(); }).then(function(ids){
-      if (!Array.isArray(ids)) return;
+    // 库里的函数叫 live_my_picks_full（返回整行，含 item_id）；曾经写成 live_my_picks，
+    // 那个函数不存在，接口 404，于是「我记过的」永远回填不上，只能靠本机 localStorage 撑。
+    call('rpc/live_my_picks_full', {p_device: dev()}).then(function(r){ return r.json(); }).then(function(rows){
+      if (!Array.isArray(rows)) return;
+      var ids = [];
+      rows.forEach(function(x){ if (x && x.item_id) ids.push(x.item_id); });
+      if (!ids.length) return;
       ids.forEach(function(id){ picked[id] = 1; });
       sync(); save(); paint(); markSaved(ids);
     }).catch(function(){});

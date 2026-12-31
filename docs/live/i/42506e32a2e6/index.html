@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:e6be07908a52 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:0ea752b561b9 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>12月以来科创板超140项利好公告密集披露 · 实时采集台</title>
 <meta name="description" content="中新网上海12月27日电 (高志苗)记者27日从上海证券交易所获悉，12月以来，科创板公司利好公告延续密集披露态势。据初步梳理，12月1日至25日，科创板公司利好公告频出，其中回购增持类73份，包括新增回购计划24份、新增增持计划5份；另有2家公司核心股东公开承诺不减持；同期重大合同签订、资质获批、">
@@ -55,8 +55,8 @@ nav.pn .nx{text-align:right}
 <span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a class="pv" href="../76fdc2be73c0/">金观平：快递业站上价值驱动新起点</a>
-<a class="nx" href="../392374a84f23/">尼泊尔一直升机坠毁 机上4人全部遇难 →</a>
+<a class="pv" href="../255a87f87472/">启动、开通、开工建设……重大工程项目刷新“进度条” </a>
+<a class="nx" href="../90dd8f206a51/">谷歌为 Gemini 新增密码分析防护：禁止利用模型 →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

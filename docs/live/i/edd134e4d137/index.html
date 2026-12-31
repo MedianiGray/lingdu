@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:710f001acd34 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:5e6bc7a5e93a · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>消息称鸿蒙智行尊界 X800 旗舰 SUV 分长轴和标轴，V800 也有典藏大观版本 · 实时采集台</title>
 <meta name="description" content="IT之家 12 月 28 日消息，据博主 @电车总裁 透露， 鸿蒙智行尊界 X800 旗舰 SUV 分长轴和标轴 ，V800（MPV）也有典藏大观版本。 尊界是华为与江淮汽车采用鸿蒙智行模式合作推出的豪华汽车品牌。此前有爆料称尊界 SUV 将归“X”序列，以后更容易做好产品矩阵的区分， 尊界首款 S">
@@ -55,8 +55,8 @@ nav.pn .nx{text-align:right}
 <span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a class="pv" href="../8f7de89ddf87/">昔日“移动私人岛屿”成黑客新靶子：消息称如今豪华游艇</a>
-<a class="nx" href="../c83246e6c841/">特朗普：我不会签署《出口管制现代化法案》，因为它严重 →</a>
+<a class="pv" href="../73b3b05399e7/">Anthropic Employee: Claude</a>
+<a class="nx" href="../8f7de89ddf87/">昔日“移动私人岛屿”成黑客新靶子：消息称如今豪华游艇 →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

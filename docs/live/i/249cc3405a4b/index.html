@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:4d151188773f · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:c683824f0359 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>只靠 AI 和常规 CT 扫描，牛津大学新发明有望提前数年预警心脏病发作风险 · 实时采集台</title>
 <meta name="description" content="IT之家 12 月 30 日消息，当地时间 29 日，据英国《卫报》报道，牛津大学科学家开发出一款简单的 AI 工具，仅凭常规 CT 扫描就能发现隐藏的心脏炎症，有望在心脏病发作前数年就识别出这一隐患。 炎症会破坏血管壁的稳定性，使心肌变得僵硬，影响血液正常流动，进而损害心脏。据IT之家了解，全球有">
@@ -55,8 +55,8 @@ nav.pn .nx{text-align:right}
 <span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a class="pv" href="../e89e528791ab/">四川甘孜州首批高高原低空经济示范应用场景在康定发布</a>
-<a class="nx" href="../c8cd666ea9a9/">前11个月移动互联网流量达4187亿GB →</a>
+<a class="pv" href="../684d033586a9/">规则藏在小字里、清零不提醒 消费积分到底谁说了算？</a>
+<a class="nx" href="../2998850ef2ea/">本地 AI 算力暴涨 492.31%：英特尔 Nov →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

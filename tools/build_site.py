@@ -1098,34 +1098,20 @@ except Exception as _e:
 
 # ---- 首页收尾（2026-12-26）：注入动效脚本 + 用最新 bank.js 填真实题量 ----
 def _finish_index():
-    import json as _j
     _DOCS = os.path.join(ROOT, "docs")
     p = os.path.join(_DOCS, "index.html")
     if not os.path.exists(p):
         return
-    s = open(p, encoding="utf-8").read()
-    six = tot = 0
+    # 例数 / 库数 / 题数统一交给 finish_index（唯一口径：docs/data/bank.js）
     try:
-        bj = _j.loads(open(os.path.join(_DOCS, "data", "bank.js"), encoding="utf-8")
-                      .read().split("=", 1)[1].rstrip().rstrip(";"))
-        banks = bj.get("banks", {})
-        tot = int(bj.get("count") or sum(int(v.get("n") or 0) for v in banks.values()))
-
-        def _case(k, v):
-            c = (v.get("case") or "").upper()[:1]
-            if c:
-                return c
-            if k == "netbank":
-                return "D"
-            if k == "basesw":
-                return "C"
-            if k.startswith("cloud"):
-                return "B"
-            return "E"
-        six = sum(int(v.get("n") or 0) for k, v in banks.items() if _case(k, v) in "ABCDFG")
+        import finish_index as _fi
+        _r = _fi.fill(p)
+        print("  首页数字：%d 例 · %d 库 · %d 题" % (_r["nexam"], _r["nbanks"], _r["total"]))
+        if _r["stale"]:
+            print("  首页仍有旧口径残留：", "、".join(_r["stale"]))
     except Exception as e:
         print("首页题量回填跳过：", e)
-    s = s.replace("__SIX__", str(six or "")).replace("__TOTAL__", str(tot or ""))
+    s = open(p, encoding="utf-8").read()
     if "ref/motion-kit.js" not in s:
         s = s.replace("</body>", MOTION_HTML + "</body>", 1)
     open(p, "w", encoding="utf-8", newline="\n").write(s)

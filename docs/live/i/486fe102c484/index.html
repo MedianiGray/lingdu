@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:63929a4f6ac2 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:b1d372bdd4f3 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>回眸2026 中国人的文化生活蒸蒸日上 · 实时采集台</title>
 <meta name="description" content="2026年，中国人的生活里充盈着文化之美，烟火日常里有诗，也有远方。从文博场馆到影院剧院，从家门口的文化馆到旅途中的目的地，这一年，中国人的文化生活正从观看走向深度参与、亲身体验。一起跟随总台央视记者曹岩，去感受2026年文化生活的新气象。">
@@ -46,7 +46,7 @@ nav.pn .nx{text-align:right}
 <div class="tags"><a class="k" href="../../s/chinanews/">中国新闻网 · 滚动</a><i>事实 · 机器粗判</i><i>待定</i></div>
 <table class="meta">
 <tr><th>发布时间</th><td>2026-12-31 23:31</td></tr>
-<tr><th>抓取时间</th><td>2026-12-31 23:37 · <a href="../../d/2026-12-31/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
+<tr><th>抓取时间</th><td>2027-01-01 02:33 · <a href="../../d/2027-01-01/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
 <tr><th>原文地址</th><td><a href="https://www.chinanews.com.cn/cul/2026/12-31/10758276.shtml" target="_blank" rel="noopener">www.chinanews.com.cn/cul/2026/12-31/10758276.shtml ↗</a></td></tr>
 </table>
 <div class="gist"><span class="lb">摘要原文（照录，未经核验）</span>2026年，中国人的生活里充盈着文化之美，烟火日常里有诗，也有远方。从文博场馆到影院剧院，从家门口的文化馆到旅途中的目的地，这一年，中国人的文化生活正从观看走向深度参与、亲身体验。一起跟随总台央视记者曹岩，去感受2026年文化生活的新气象。</div>
@@ -55,8 +55,8 @@ nav.pn .nx{text-align:right}
 <span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a class="pv" href="../cf34bca5c5bf/">华为昇腾 Atlas 650E 推理提速：DeepS</a>
-<a class="nx" href="../844964ad7013/">中国人民解放军驻香港部队完成第二十八批军官轮换 →</a>
+<a class="pv" href="../5b66739ec0a9/">（近观中国）习近平新年贺词里的中国科技创新“长跑”</a>
+<a class="nx" href="../e31eae023c4f/">李家超展望2027：推进香港第一个五年规划落实到位  →</a>
 </nav>
 <div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
@@ -68,12 +68,28 @@ nav.pn .nx{text-align:right}
   var ON = !!(SUP && KEY);
   var btn = document.getElementById('pk'), st = document.getElementById('st');
   function dev(){
-    var d = localStorage.getItem('ldev');
-    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ldev', d); }
+    // 必须与列表页同一个键（ld.live.dev）：两页各用一套设备号，勾选就分成两拨人，
+    // 清单永远凑不齐。这里曾写成 'ldev'，是「我记下的」只显示一半的直接原因。
+    var d = localStorage.getItem('ld.live.dev');
+    if (!d){ d = 'w' + Math.random().toString(36).slice(2, 12); localStorage.setItem('ld.live.dev', d); }
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
   st.textContent = '记一下，换设备也在';
+  // 回填：这条以前记过就显示「已记下」，否则刷新一次就忘了自己勾过
+  fetch(SUP + '/rest/v1/rpc/live_my_picks_full', {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_device: dev()})
+  }).then(function(r){ return r.ok ? r.json() : null; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    for (var i = 0; i < rows.length; i++){
+      if (rows[i] && rows[i].item_id === ID){
+        btn.textContent = '已记下'; st.textContent = '这条已经在你的清单里'; st.className = 'st ok';
+        return;
+      }
+    }
+  }).catch(function(){});
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {
