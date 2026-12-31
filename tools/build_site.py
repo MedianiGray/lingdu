@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python
+#!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """把模板、引擎、题库数据合成单文件站点 docs/index.html。"""
 import json, os, datetime, shutil
@@ -1115,6 +1115,18 @@ def _finish_index():
     if "ref/motion-kit.js" not in s:
         s = s.replace("</body>", MOTION_HTML + "</body>", 1)
     open(p, "w", encoding="utf-8", newline="\n").write(s)
+
+    # 首页交给「一屏地图」，刷题台拆到 /app/。
+    # README 的规矩是 00 / PLATFORM 一张地图 + 一屏一模块；若这里不接管，
+    # 下一次整站构建又会把首页还原成十二个模块堆成一长卷的 SPA。
+    try:
+        import build_home_map as _hm
+        _hm.split_off_app(p)
+        _d = _hm.build()
+        print("  首页：一屏地图 %d 字节（六例 %d + 我的上传 %d = %d 题 / %d 库），刷题台在 /app/"
+              % (os.path.getsize(p), _d["six"], _d["upload"], _d["total"], _d["nbanks"]))
+    except Exception as e:
+        print("  首页地图生成跳过：", e)
 
 
 MOTION_HTML = """

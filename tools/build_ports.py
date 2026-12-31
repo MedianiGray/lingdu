@@ -515,8 +515,17 @@ def main():
         print("build_ports 跳过：没有 site/ports/index.html")
         return
     js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    out = page.replace("__PORTS_JSON__", js)
+    # 数据搬到 data.js，页面只负责渲染。
+    # 原来整包 JSON（514 KB）内联在页里，单页 569 KB——一页摊开全站清单，与
+    # README 的「一屏一模块、不堆长卷」正好相反。classic script 按出现顺序执行，
+    # 所以 data.js 放 head，后面那句 window.__PORTS__ = ... 只做兜底，渲染逻辑一行没改。
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    datajs = os.path.join(os.path.dirname(OUT), "data.js")
+    io.open(datajs, "w", encoding="utf-8", newline="\n").write(
+        "window.__PORTS__=" + js + ";\n")
+    out = page.replace("__PORTS_JSON__", "window.__PORTS__||{}")
+    if "./data.js" not in out:
+        out = out.replace("</head>", '<script src="./data.js"></script>\n</head>', 1)
     io.open(OUT, "w", encoding="utf-8", newline="\n").write(out)
 
     # ---- 导航补链：首页、模块页、专题页。接口台、投稿接口、区赛冲刺表都露出来 ----

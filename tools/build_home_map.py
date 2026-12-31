@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""一屏地图：把首页写成「00 / PLATFORM」，而不是一整座站的目录。
+
+为什么要有这个脚本（README 自己的规矩，被反过来做了）：
+  README 写死过：「首页最上面那张 00 / PLATFORM 就是这张地图：谁在主位、
+  谁在建、各有多少东西，一眼看得到，点进去就是那个模块」「一屏一模块……
+  首页只留英雄区 + 平台概览，不再把十个模块首尾相接堆成一长卷」「页面按例
+  分组显示，首屏统计按例分行给，不合成一个『全库 N 题』」。
+  实际首页却把十二个模块 + 做题/模考/知识卷全屏层全塞进一个 77 KB 的文件里，
+  首屏统计还合成一个「7043 题」。这里把首页改回它原本该有的样子：
+  英雄区 + 一张地图（题库按例分行 + 副驾一行一模块）+ 三个动作。
+
+同时把刷题台从首页挪到 /app/：
+  分段刷题、听题、模拟考、知识卷在站内读、虚练台这些是同一份 SPA，不删，
+  挪到真地址 /app/（一行 <base href="/lingdu/"> 就把相对路径全接回去），
+  首页只负责指路。旧书签里带 #模块 的，落地脚本会转到 /app/ 并接上原来的 hash。
+
+数字只有一个来源：
+  题库 —— docs/data/bank.js（按 case 分行，A–G；E 是「我的上传」，不是第几例）
+  采集 —— data/live/feed.json
+  其余 —— 现数 docs/<模块>/ 下的 .html 个数
+  首页自己不许再出现写死的题量。
+
+用法：
+  python3 tools/build_home_map.py            # 写 docs/index.html
+  python3 tools/build_home_map.py --check    # 只打印判据，不改文件
+  python3 tools/build_home_map.py --app      # 只把 SPA 拆到 docs/app/
+"""
+import json
+import os
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = os.path.join(ROOT, "docs")
+HOME = os.path.join(DOCS, "index.html")
+APP = os.path.join(DOCS, "app", "index.html")
+BANKJS = os.path.join(DOCS, "data", "bank.js")
+FEED = os.path.join(ROOT, "data", "live", "feed.json")
+
+# 例的规范叫法：与 /b/、build_site.py、build_entity_pages.py 同一套字，不许自创。
+#   A–D、F、G 是「第一例…第六例」；E 是「我的上传」，不算第几例——
+#   所以首页写「六例 + 我的上传」，而不是把它数成第七例。
+CASE_TXT = {
+    "A": "第一例 · HCIA-AI",
+    "B": "第二例 · 云赛道",
+    "C": "第三例 · 基础软件",
+    "D": "第四例 · 网络赛道",
+    "E": "我的上传",
+    "F": "第五例 · 入党积极分子",
+    "G": "第六例 · 计算机二级",
+}
+ORDER = ["A", "B", "C", "D", "E", "F", "G"]
+
+# 副驾：一模块一行，每行只给一个入口（1 跳）
+SIDE = [
+    ("/app/", "刷题台", "分段刷题、听题、模拟考、知识卷站内读、虚练台，同一份台子", None),
+    ("/p/", "知识卷", "一节一址，读完一节就地自测", None),
+    ("/s/", "网安大纲", "一模块一址，对着大纲查覆盖", None),
+    ("/l/", "虚练台", "一关一址，浏览器里敲命令", None),
+    ("/exam/", "整卷模拟考", "按原卷时长与分值整卷做", None),
+    ("/ref/", "参考库", "素材与动效，含抖音链接归档与解析审核台", None),
+    ("/live/", "实时采集台", "11 个源自动抓，一条一址；只收不判，判定在审核台", "live"),
+    ("/m/", "记录", "做完什么、改了什么，都留在这里", None),
+    ("/x/", "云盘资料", "一包一址", None),
+    ("/v/", "机构资料", "一页一址", None),
+]
+
+
+def _banks():
+    s = open(BANKJS, encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";")
+    return json.loads(s)
+
+
+def _pages(mod):
+    d = os.path.join(DOCS, mod)
+    if not os.path.isdir(d):
+        return 0
+    n = 0
+    for root, _dirs, files in os.walk(d):
+        n += sum(1 for f in files if f.endswith(".html"))
+    return n
+
+
+def _live_count():
+    try:
+        d = json.load(open(FEED, encoding="utf-8"))
+        return len(d.get("items") or d)
+    except Exception:
+        return 0
+
+
+def gather():
+    """算出首页要用的全部数字。返回 dict，不再有第二个数字来源。"""
+    bj = _banks()
+    banks = bj.get("banks", {})
+    ex = {c: {"n": 0, "k": 0, "names": []} for c in ORDER}
+    chips = []
+    for k, v in banks.items():
+        c = (v.get("case") or "E").upper()[:1]
+        if c not in ex:
+            c = "E"
+        n = int(v.get("n") or 0)
+        ex[c]["n"] += n
+        ex[c]["k"] += 1
+        nm = v.get("name") or k
+        ex[c]["names"].append(nm)
+        chips.append((k, nm, n))
+    total = int(bj.get("count") or sum(x["n"] for x in ex.values()))
+    six = sum(ex[c]["n"] for c in ORDER if c != "E")
+    # 键必须是「去斜杠的模块名」：渲染时按 path.strip("/") 取，别再犯键写全路径的错。
+    mods = {m.strip("/"): _pages(m.strip("/")) for m, _t, _d, _k in SIDE}
+    mods["b"] = _pages("b")
+    mods["q"] = _pages("q")
+    mods["data"] = _pages("data")
+    return {
+        "ex": ex, "chips": chips, "total": total, "six": six, "upload": ex["E"]["n"],
+        "nbanks": len(banks), "mods": mods, "live": _live_count(),
+    }
+
+
+def split_off_app(spa_path=None):
+    """把首页那份 SPA 复制成 /app/index.html，并把它里面的相对路径接回站点根。
+
+    SPA 里是 src="assets/app.js"、href="./b/" 这种相对写法；挪深一层就会全部指向
+    /app/xxx。加一行 <base href="/lingdu/"> 就都回到站点根，比逐个改写可靠——
+    也就不用去追 app.js 自己拼出来的动态路径。
+    """
+    src = spa_path or HOME
+    if not os.path.exists(src):
+        return None
+    s = open(src, encoding="utf-8").read()
+    if 'name="ld-app"' in s:
+        return src  # 已经是地图，不重复拆
+    base = '<base href="/lingdu/">'
+    if "<base " not in s:
+        s = s.replace("<head>", "<head>\n" + base, 1)
+    os.makedirs(os.path.dirname(APP), exist_ok=True)
+    open(APP, "w", encoding="utf-8", newline="\n").write(s)
+    return APP
+
+
+CSS = """
+:root{--bg:#0d1014;--fg:#e8e6e1;--dim:#9aa39b;--line:#232a30;--acc:#3fbf9a;--card:#141a1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.5px}
+.brand i{color:var(--acc);font-style:normal}
+.kicker{color:var(--dim);font-size:12px;letter-spacing:2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+.act{flex:1 1 150px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.act b{display:block;font-size:15px}
+.act span{color:var(--dim);font-size:12px}
+.act:hover{border-color:var(--acc)}
+.map{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+@media(max-width:720px){.map{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hd b{font-size:14px}
+.hd span{color:var(--dim);font-size:12px}
+.row{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .v{color:var(--acc);font-variant-numeric:tabular-nums;font-size:13px}
+.row .s{color:var(--dim);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--dim)}
+.chip:hover{color:var(--fg);border-color:var(--acc)}
+.sum{margin-top:8px;color:var(--dim);font-size:12px}
+.foot{margin-top:18px;color:var(--dim);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
+"""
+
+
+def render(d):
+    ex, chips = d["ex"], d["chips"]
+    rows = []
+    for c in ORDER:
+        v = ex[c]
+        if not v["k"]:
+            continue
+        rows.append(
+            '<div class="row"><a class="n" href="./b/">%s</a>'
+            '<span class="v">%d 题</span><span class="s">%d 库</span></div>'
+            % (CASE_TXT[c], v["n"], v["k"]))
+    # 库名直连 /q/<库>/ ——那是「本库全部题号」页，点题号就进单题。
+    # 这样首页到任意一题正好两跳（首页 → 库内题号 → 题），不必先绕题库目录。
+    chip_html = "".join(
+        '<a class="chip" href="./q/%s/">%s %d</a>' % (k, nm if len(nm) <= 14 else nm[:13] + "…", n)
+        for k, nm, n in chips)
+    side = []
+    for path, title, desc, kind in SIDE:
+        num = d["live"] if kind == "live" else d["mods"].get(path.strip("/"), 0)
+        unit = "条" if kind == "live" else "页"
+        side.append(
+            '<div class="row"><a class="n" href=".%s">%s<span class="s"> · %s</span></a>'
+            '<span class="v">%s %s</span></div>' % (path, title, desc, format(num, ","), unit))
+    return """<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灵度工坊 · 一屏看清这座站在哪</title>
+<meta name="description" content="灵度工坊入口地图：题库为主驾，六例 %(six)d 题加我的上传 %(upload)d 题共 %(total)d 题、%(nbanks)d 库，按例分行给；副驾是刷题台、知识卷、大纲、虚练台、模考、参考库、实时采集台、记录。一屏读完，点进去就是那个模块。">
+<meta name="theme-color" content="#0d1014">
+<link rel="icon" href="./icon.svg">
+<style>%(css)s</style>
+<script>
+/* 旧书签里带 #模块 的，转到刷题台并接上原来的 hash：首页现在只负责指路 */
+if(location.hash && location.hash.length>1){location.replace('./app/'+location.hash);}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="brand">灵<i>度</i>工坊</span><span class="kicker">00 / PLATFORM</span></div>
+
+  <div class="acts">
+    <a class="act" href="./b/"><b>找一道题</b><span>按例按库进，题都各自有地址</span></a>
+    <a class="act" href="./live/"><b>看采集</b><span>%(live)s 条，未读／已选／存疑</span></a>
+    <a class="act" href="./app/"><b>继续上次</b><span>上次刷到哪，进度在本机</span></a>
+  </div>
+
+  <div class="map">
+    <div class="card">
+      <div class="hd"><b>主驾 · 题库</b><span>%(total)d 题 · %(nbanks)d 库</span></div>
+      %(rows)s
+      <div class="sum">六例 %(six)d 题 ＋ 我的上传 %(upload)d 题 ＝ %(total)d 题。按例分行给，不合成一个总数。</div>
+      <div class="chips">%(chips)s</div>
+    </div>
+    <div class="card">
+      <div class="hd"><b>副驾 · 其余模块</b><span>一行一个，各一个入口</span></div>
+      %(side)s
+    </div>
+  </div>
+
+  <div class="foot">
+    <a href="./m/">全部模块与记录 →</a>
+    <a href="https://github.com/MedianiGray/lingdu">仓库</a>
+    <a href="./legal/">声明</a>
+  </div>
+</div>
+</body>
+</html>
+""" % {"css": CSS, "rows": "\n      ".join(rows), "chips": chip_html,
+       "side": "\n      ".join(side), "six": d["six"], "upload": d["upload"],
+       "total": d["total"], "nbanks": d["nbanks"], "live": format(d["live"], ",")}
+
+
+def build():
+    d = gather()
+    open(HOME, "w", encoding="utf-8", newline="\n").write(render(d))
+    return d
+
+
+if __name__ == "__main__":
+    if "--app" in sys.argv:
+        p = split_off_app()
+        print("SPA 已拆到 %s（%s 字节）" % (p, os.path.getsize(p) if p else 0))
+        sys.exit(0)
+    if "--check" in sys.argv:
+        d = gather()
+        print("题库：六例 %d ＋ 我的上传 %d ＝ %d 题 / %d 库" % (d["six"], d["upload"], d["total"], d["nbanks"]))
+        print("模块页数：", d["mods"])
+        print("采集台：%d 条" % d["live"])
+        print("首页现有：%s 字节" % (os.path.getsize(HOME) if os.path.exists(HOME) else "无"))
+        sys.exit(0)
+    d = build()
+    print("首页地图已写：%d 字节（六例 %d + 我的上传 %d = %d 题 / %d 库）"
+          % (os.path.getsize(HOME), d["six"], d["upload"], d["total"], d["nbanks"]))
