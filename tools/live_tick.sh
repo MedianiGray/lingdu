@@ -36,7 +36,9 @@ if [ "${1:-}" = "publish" ]; then
   FORCE_TAXO=1 python3 -X utf8 tools/build_live_pages.py | grep -E "写好|分类|索引|sitemap" || true
 
   rm -f .git/index.lock
-  git add data/live/feed.json data/live/run.json 2>/dev/null || true
+  # db.json 也要收：它是 live_to_db.py --status 每次写的结果，
+  # 漏掉它会变成"未暂存改动"，把下面的 pull --rebase 堵死（踩过两次）。
+  git add data/live/feed.json data/live/db.json data/live/run.json 2>/dev/null || true
   git add -A docs/live docs/sitemap.xml site/live 2>/dev/null || true
   if git diff --cached --quiet; then
     echo "[tick] 内容没变，不提交"
@@ -44,8 +46,17 @@ if [ "${1:-}" = "publish" ]; then
     N=$(python3 -c "import json;print(len(json.load(open('data/live/feed.json'))['items']))" 2>/dev/null || echo "?")
     git -c user.name="MedianiGray" -c user.email="3534226279@qq.com" \
         commit -q -m "采集台定时补采（$N 条）"
-    git pull --rebase -X theirs -q || true
-    git push -q origin HEAD && echo "[tick] 已推送"
+    # --autostash：万一还有别的未暂存改动，自动搁置，不让 rebase 直接失败
+    if ! git pull --rebase -X theirs --autostash -q; then
+      echo "[tick] pull --rebase 失败，页面已重建但没推上去" >&2
+      exit 3
+    fi
+    if git push -q origin HEAD; then
+      echo "[tick] 已推送 $(git rev-parse --short HEAD)"
+    else
+      echo "[tick] 推送失败（采集入库与页面重建都已完成，只是没推上远端）" >&2
+      exit 3
+    fi
   fi
 fi
 
