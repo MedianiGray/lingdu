@@ -71,6 +71,22 @@ def fetch_all(url, key):
     return rows, total
 
 
+def beijing_day(g):
+    """把 UTC 时间戳算成北京时间的那一天（YYYY-MM-DD）。"""
+    if not g:
+        return ""
+    try:
+        t = g.replace("Z", "+00:00")
+        # 本文件第 23 行 from datetime import datetime 已把名字 datetime 绑成类，
+        # 写成 datetime.datetime 会抛 AttributeError 而悄悄落到兜底分支（之前就栽在这）。
+        dt = datetime.fromisoformat(t)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return (dt + timedelta(hours=8)).strftime("%Y-%m-%d")
+    except Exception:
+        return g[:10]
+
+
 def to_feed_item(r):
     """库行 → feed 条目，字段口径按 live_to_db.row_of 反过来写。"""
     return {
@@ -139,7 +155,9 @@ def main():
 
     days = {}
     for it in items:
-        d = (it.get("g") or "")[:10]
+        # 按北京时间算归属日：库里存的是 UTC，页面上的「按日期」也是按北京时间分桶的，
+        # 这里若直接截 UTC 字符串，会报出比页面多一天的「12-26」，两边对不上。
+        d = beijing_day(it.get("g"))
         if d:
             days[d] = days.get(d, 0) + 1
     print("日期范围：%s ~ %s（%d 天）" % (
