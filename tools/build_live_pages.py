@@ -49,8 +49,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,
 .crumb a{color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)}
 h1{font-size:22px;line-height:1.45;margin:0 0 14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.tags i{font-style:normal;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--dim)}
-.tags i.k{color:var(--acc);border-color:#bcd8cd}
+.tags i,.tags a{font-style:normal;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--dim);text-decoration:none}
+.tags i.k,.tags a.k{color:var(--acc);border-color:#bcd8cd}
 table.meta{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 18px}
 table.meta th{text-align:left;width:88px;color:var(--dim);font-weight:400;padding:5px 8px 5px 0;white-space:nowrap;vertical-align:top}
 table.meta td{padding:5px 0;word-break:break-all}
@@ -77,6 +77,7 @@ TMPL = """<!DOCTYPE html>
 <title>%(title)s · 实时采集台</title>
 <meta name="description" content="%(desc)s">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="%(canon)s">
 <link rel="stylesheet" href="%(css)s">
 <style>%(style)s</style>
 </head>
@@ -84,10 +85,10 @@ TMPL = """<!DOCTYPE html>
 <div class="wrap">
 <div class="crumb"><a href="../../">← 实时采集台</a> · 记录 %(id)s</div>
 <h1>%(title)s</h1>
-<div class="tags"><i class="k">%(src)s</i><i>%(stance)s · 机器粗判</i><i>%(state)s</i></div>
+<div class="tags"><a class="k" href="../../s/%(srcid)s/">%(src)s</a><i>%(stance)s · 机器粗判</i><i>%(state)s</i></div>
 <table class="meta">
 <tr><th>发布时间</th><td>%(at)s</td></tr>
-<tr><th>抓取时间</th><td>%(gat)s</td></tr>
+<tr><th>抓取时间</th><td>%(gat)s · <a href="../../d/%(day)s/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
 <tr><th>原文地址</th><td><a href="%(url)s" target="_blank" rel="noopener">%(urlshow)s ↗</a></td></tr>
 <tr><th>记录编号</th><td>%(id)s</td></tr>
 </table>
@@ -237,7 +238,7 @@ ol.al li i{font-style:normal;color:#8a9a93;font-size:12.5px;margin-left:8px}
 <body>
 <div class="wrap">
 <h1>全部记录 · %(n)d 条</h1>
-<p class="sub"><a href="./">← 回采集台</a> · 每条一个独立地址，点标题进它自己的页；按抓取日分组，新的在上。</p>
+<p class="sub"><a href="./">← 回采集台</a> · <a href="s/">按来源</a> · <a href="d/">按日期</a> · 每条一个独立地址，点标题进它自己的页；按抓取日分组，新的在上。</p>
 %(body)s
 <div class="note">这一页只做导航：只列标题与来源，摘要与原文在各条自己的页上。索引随每次构建重算，条目增减会自动反映。</div>
 </div>
@@ -273,6 +274,144 @@ def write_all(rows):
     with open(out, "w", encoding="utf-8", newline="\n") as fp:
         fp.write(txt)
     return out, len(txt)
+
+
+
+TAXO_HEAD = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- h:__HASH__ · 由 tools/build_live_pages.py 生成，勿手改 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__ · 实时采集台</title>
+<meta name="description" content="__DESC__">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="__CANON__">
+<link rel="stylesheet" href="../../../q/ld.css">
+<style>
+body{margin:0;background:#fbfcfb;color:#16211d;font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+.crumb{font-size:13px;color:#5f7169;margin-bottom:14px}
+.crumb a{color:#0E5A46;text-decoration:none;border-bottom:1px dotted #dfe6e2}
+h1{font-size:21px;margin:0 0 8px}
+.sub{font-size:13px;color:#5f7169;margin:0 0 18px}
+ol.al{margin:0;padding-left:20px}
+ol.al li{margin:6px 0;font-size:14.5px}
+ol.al li a{color:#16211d;text-decoration:none;border-bottom:1px solid transparent}
+ol.al li a:hover{border-bottom-color:#bcd8cd}
+ol.al li i{font-style:normal;color:#8a9a93;font-size:12.5px;margin-left:8px}
+.nav{font-size:13px;color:#5f7169;margin:22px 0 0;border-top:1px dashed #dfe6e2;padding-top:14px;line-height:2}
+.nav a{color:#0E5A46;text-decoration:none;border-bottom:1px dotted #dfe6e2;margin-right:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="crumb"><a href="../../">← 实时采集台</a> · <a href="../../all.html">全部记录</a></div>
+<h1>__TITLE__</h1>
+<p class="sub">__SUB__</p>
+<ol class="al">__ITEMS__</ol>
+<div class="nav">__NAV__</div>
+</div>
+</body>
+</html>
+"""
+
+
+def _taxo_page(kind, key, title, sub, ds, canon):
+    items = "".join(
+        '<li><a href="../../i/%s/">%s</a><i>%s</i></li>' % (
+            esc(d["id"]), esc(d.get("title") or "(无标题)"), esc(iso_cn(d.get("captured_at"))[5:]))
+        for d in ds)
+    body = (TAXO_HEAD.replace("__TITLE__", esc(title)).replace("__SUB__", esc(sub))
+            .replace("__ITEMS__", items).replace("__CANON__", canon))
+    h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:12]
+    body = body.replace("__HASH__", h)
+    d_dir = os.path.join(OUTDIR, "..", kind, key)
+    os.makedirs(d_dir, exist_ok=True)
+    fp = os.path.join(d_dir, "index.html")
+    if not os.environ.get("FORCE_TAXO") and os.path.exists(fp) and page_head_hash(fp) == h:
+        return 0
+    with open(fp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(body)
+    return 1
+
+
+def write_taxonomy(rows):
+    """按来源 / 按抓取日各出一套独立归档页：/live/s/<src>/ 与 /live/d/<YYYY-MM-DD>/
+
+    给每条记录一个地址只是第一步；第二步是「从哪走进去」。来源和日期是这两个最自然的入口，
+    没有它们，1400+ 条只能靠人逐个碰 id。"""
+    base = "https://medianigray.github.io/lingdu/live"
+    srcs, days = {}, {}
+    order_s, order_d = [], []
+    for d in rows:
+        sk = str(d.get("src") or "unknown")
+        dk = iso_cn(d.get("captured_at"))[:10] or "unknown"
+        if sk not in srcs:
+            srcs[sk] = {"name": d.get("src_name") or sk, "items": []}
+            order_s.append(sk)
+        srcs[sk]["items"].append(d)
+        if dk not in days:
+            days[dk] = []
+            order_d.append(dk)
+        days[dk].append(d)
+    n = 0
+    links_s = "".join('<a href="../s/%s/">%s %d</a>' % (esc(k), esc(srcs[k]["name"]), len(srcs[k]["items"]))
+                      for k in sorted(order_s, key=lambda x: -len(srcs[x]["items"])))
+    links_d = "".join('<a href="../d/%s/">%s %d</a>' % (esc(k), esc(k), len(days[k])) for k in order_d)
+    for k in order_s:
+        v = srcs[k]
+        n += _taxo_page("s", k, v["name"], "这个来源一共 %d 条，新的在上。" % len(v["items"]), v["items"],
+                        "%s/s/%s/" % (base, k))
+    for k in order_d:
+        n += _taxo_page("d", k, "%s · %d 条" % (k, len(days[k])), "这一天抓到的全部条目。", days[k],
+                        "%s/d/%s/" % (base, k))
+    # 入口页：/live/s/ 与 /live/d/ 各给一张总表，避免只有猜对 key 才进得去
+    for kind, title, links in (("s", "按来源", links_s), ("d", "按日期", links_d)):
+        d_dir = os.path.join(OUTDIR, "..", kind)
+        os.makedirs(d_dir, exist_ok=True)
+        body = TAXO_HEAD.replace("__TITLE__", title).replace("__SUB__", "点一个进去看这个分类下的全部条目。").replace(
+            "__ITEMS__", "").replace("__CANON__", "%s/%s/" % (base, kind)).replace(
+            "__NAV__", links)
+        h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:12]
+        with open(os.path.join(d_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(body.replace("__HASH__", h))
+        n += 1
+    return n, len(order_s), len(order_d)
+
+
+def write_sitemap(rows):
+    """把每条记录的规范地址登记进 sitemap.xml，独立页才有机会被搜索引擎发现。
+    放在 /lingdu/sitemap.xml —— 子目录下的 robots.txt 爬虫不读（只读域名根），所以不放 robots。"""
+    base = "https://medianigray.github.io/lingdu"
+    urls = [("/live/", ""), ("/live/all.html", ""), ("/live/picks.html", ""), ("/live/how.html", ""),
+            ("/live/s/", ""), ("/live/d/", "")]
+    for d in rows:
+        urls.append(("/live/i/%s/" % d["id"], iso_cn(d.get("captured_at"))[:10]))
+    seen = set()
+    for k in sorted({str(d.get("src") or "unknown") for d in rows}):
+        if k not in seen:
+            urls.append(("/live/s/%s/" % k, ""))
+            seen.add(k)
+    for k in [iso_cn(d.get("captured_at"))[:10] for d in rows]:
+        if k and k not in seen:
+            urls.append(("/live/d/%s/" % k, ""))
+            seen.add(k)
+    parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    seen2 = set()
+    for path, lm in urls:
+        loc = base + path
+        if loc in seen2:
+            continue
+        seen2.add(loc)
+        parts.append("<url><loc>%s</loc>%s</url>" % (
+            loc, "<lastmod>%s</lastmod>" % lm if lm else ""))
+    parts.append("</urlset>")
+    out = os.path.join(ROOT, "docs", "sitemap.xml")
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(parts) + "\n")
+    return out, len(seen2)
 
 
 def main():
@@ -331,6 +470,9 @@ def main():
             "id": esc(rid),
             "idjson": json.dumps(rid),
             "src": esc(d.get("src_name") or d.get("src") or ""),
+            "srcid": esc(d.get("src") or "unknown"),
+            "day": esc(iso_cn(d.get("captured_at"))[:10] or "unknown"),
+            "canon": "https://medianigray.github.io/lingdu/live/i/%s/" % rid,
             "stance": esc(d.get("stance") or "事实"),
             "state": esc(STATE_CN.get(state, state)),
             "at": esc(iso_cn(d.get("published_at")) or "未标注"),
@@ -361,8 +503,14 @@ def main():
     print("写好 %d 页，跳过 %d 页（内容未变），清掉孤儿 %d 个" % (made, skipped, gone))
     print("地址形态：/live/i/<记录编号>/ （共 %d 条）" % len(keep))
 
+    tn, ns, nd = write_taxonomy(rows)
+    print("分类归档页：来源 %d 个、日期 %d 个（本轮新写/更新 %d 页）" % (ns, nd, tn))
+
     ap, asize = write_all(rows)
     print("全量索引 %s（%d 字节，%d 条）" % (os.path.relpath(ap, ROOT), asize, len(rows)))
+
+    sm, sn = write_sitemap(rows)
+    print("sitemap %s（%d 条 URL）" % (os.path.relpath(sm, ROOT), sn))
 
 
 if __name__ == "__main__":
