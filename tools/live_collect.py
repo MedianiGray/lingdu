@@ -36,8 +36,8 @@ SRC = os.path.join(ROOT, "data", "live", "sources.json")
 OUT = os.path.join(ROOT, "data", "live", "feed.json")
 CST = timezone(timedelta(hours=8))
 
-KEEP_DAYS = 30      # 历史保留天数
-KEEP_MAX = 600      # 历史最多条数
+KEEP_DAYS = 3650    # 历史保留天数：基本等于永久，库里本来就不删
+KEEP_MAX = 50000    # 历史上限：只防异常暴增，正常量级碰不到
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/122.0 Safari/537.36")
 
@@ -332,7 +332,9 @@ def main():
     for it in keep:
         it["ts"] = int(ts_of(it))
     keep.sort(key=lambda x: x.get("ts", 0), reverse=True)
-    keep = keep[:KEEP_MAX]
+    if len(keep) > KEEP_MAX:
+        print("⚠ 条目 %d 条超过上限 %d，按时间截断；库里的不会删，只是本地这层少印" % (len(keep), KEEP_MAX))
+        keep = keep[:KEEP_MAX]
 
     feed = {
         "built": iso(now()),
