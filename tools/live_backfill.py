@@ -151,11 +151,46 @@ def main():
         print("（--dry，不写盘）")
         return 0
 
+    # 源表沿用旧文件（里面是各源的 id/name/type），条数 n 按回填后的实际分布重算
+    sources = []
+    meta = {}
+    try:
+        raw = json.load(open(os.path.join(ROOT, "data/live/sources.json"), encoding="utf-8"))
+        for x in (raw.get("sources") or raw):
+            if isinstance(x, dict) and x.get("id"):
+                meta[x["id"]] = x
+    except Exception:
+        pass
+    try:
+        old = json.load(open(OUT, encoding="utf-8"))
+        if isinstance(old.get("sources"), list):
+            sources = [dict(x) for x in old["sources"] if isinstance(x, dict)]
+    except Exception:
+        pass
+    cnt = {}
+    for it in items:
+        cnt[it.get("s")] = cnt.get(it.get("s"), 0) + 1
+    if not sources:
+        # 没有旧源表时，从 sources.json 取回真实源名与类型，别让页面上的「来源」退化成 id
+        sources = [{"id": k, "name": (meta.get(k) or {}).get("name") or k,
+                    "type": (meta.get(k) or {}).get("type") or "",
+                    "st": "ok", "n": v, "err": ""}
+                   for k, v in sorted(cnt.items())]
+    for x in sources:
+        x["n"] = cnt.get(x.get("id"), x.get("n", 0))
+        m = meta.get(x.get("id")) or {}
+        if m.get("name"):
+            x["name"] = m["name"]
+        if m.get("type"):
+            x["type"] = m["type"]
     feed = {
         "built": iso(now()),
         "count": len(items),
         "fresh": 0,
-        "sources": "回填自统一大库 live_items",
+        # sources 必须是 [{id,name,type,st,n,err}] 结构，build_live.py 要按 s.get("st") 判断哪些源异常；
+        # 早先这里写成一句说明字符串，直接把 rebuild 打断（AttributeError: 'str' object has no attribute 'get'）。
+        "sources": sources,
+        "sources": sources,
         "items": items,
     }
     tmp = OUT + ".tmp"

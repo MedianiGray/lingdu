@@ -1,8 +1,97 @@
 {
- "built": "2026-12-31T23:22:50+08:00",
+ "built": "2026-12-31T23:25:24+08:00",
  "count": 1749,
  "fresh": 0,
- "sources": "回填自统一大库 live_items",
+ "sources": [
+  {
+   "id": "arxiv",
+   "name": "arXiv cs.AI 当日新稿",
+   "type": "rss",
+   "st": "ok",
+   "n": 60,
+   "err": ""
+  },
+  {
+   "id": "chinanews",
+   "name": "中国新闻网 · 滚动",
+   "type": "rss",
+   "st": "ok",
+   "n": 427,
+   "err": ""
+  },
+  {
+   "id": "cnfinance",
+   "name": "中国新闻网 · 财经",
+   "type": "rss",
+   "st": "ok",
+   "n": 318,
+   "err": ""
+  },
+  {
+   "id": "cnworld",
+   "name": "中国新闻网 · 国际",
+   "type": "rss",
+   "st": "ok",
+   "n": 192,
+   "err": ""
+  },
+  {
+   "id": "github",
+   "name": "GitHub · 近期活跃高星",
+   "type": "gh",
+   "st": "ok",
+   "n": 11,
+   "err": ""
+  },
+  {
+   "id": "gov",
+   "name": "中国政府网 · 最新政策",
+   "type": "govcn",
+   "st": "ok",
+   "n": 20,
+   "err": ""
+  },
+  {
+   "id": "hn",
+   "name": "Hacker News 首页",
+   "type": "hn",
+   "st": "ok",
+   "n": 225,
+   "err": ""
+  },
+  {
+   "id": "ithome",
+   "name": "IT之家 · 科技资讯",
+   "type": "rss",
+   "st": "ok",
+   "n": 437,
+   "err": ""
+  },
+  {
+   "id": "ruanyifeng",
+   "name": "ruanyifeng",
+   "type": "",
+   "st": "ok",
+   "n": 3,
+   "err": ""
+  },
+  {
+   "id": "solidot",
+   "name": "solidot",
+   "type": "",
+   "st": "ok",
+   "n": 28,
+   "err": ""
+  },
+  {
+   "id": "sspai",
+   "name": "少数派",
+   "type": "rss",
+   "st": "ok",
+   "n": 28,
+   "err": ""
+  }
+ ],
  "items": [
   {
    "id": "c6fd25b449cf",
