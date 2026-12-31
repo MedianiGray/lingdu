@@ -1,8 +1,8 @@
 {
- "at": "2027-01-01T02:24:29+08:00",
+ "at": "2027-01-01T02:31:58+08:00",
  "table": "live_items",
- "want": 1788,
- "written": 1788,
+ "want": 1790,
+ "written": 1790,
  "new": 0,
  "state": "ok",
  "detail": ""
