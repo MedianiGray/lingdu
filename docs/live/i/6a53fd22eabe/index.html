@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:692317d15aea · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:076585186e3c · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>小鹏极睿智芯与斯年智驾、均联智行达成合作，将基于图灵 AI 芯片推出 L4 级重载物理 AI 解决方案 · 实时采集台</title>
 <meta name="description" content="IT之家 12 月 28 日消息，小鹏汽车官方今日宣布，小鹏集团旗下极睿智芯与斯年智驾、均胜电子旗下均联智行正式签署三方战略合作框架协议，将基于小鹏图灵 AI 芯片， 联合开发高算力域控制器并推出 L4 级重载物理 AI 解决方案 。 据IT之家此前援引 36 氪报道，多位行业人士称，小鹏汽车正将其">
@@ -31,9 +31,11 @@ table.meta td{padding:5px 0;word-break:break-all}
 .btn[disabled]{opacity:.55;cursor:default}
 .st{font-size:13px;color:var(--dim)}
 .st.ok{color:var(--acc)}
-nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
-nav.pn a{color:var(--acc);text-decoration:none;max-width:48%}
-nav.pn .nx{text-align:right;margin-left:auto}
+nav.pn{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
+nav.pn a{color:var(--acc);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.pn .pv::before{content:"← 上一条： "}
+nav.pn .nx{text-align:right}
+
 .note{font-size:13px;color:var(--dim);border-top:1px dashed var(--line);margin-top:26px;padding-top:14px}
 </style>
 </head>
@@ -46,19 +48,17 @@ nav.pn .nx{text-align:right;margin-left:auto}
 <tr><th>发布时间</th><td>2026-12-28 08:52</td></tr>
 <tr><th>抓取时间</th><td>2026-12-28 09:47 · <a href="../../d/2026-12-28/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
 <tr><th>原文地址</th><td><a href="https://www.ithome.com/1/048/293.htm" target="_blank" rel="noopener">www.ithome.com/1/048/293.htm ↗</a></td></tr>
-<tr><th>记录编号</th><td>6a53fd22eabe</td></tr>
 </table>
 <div class="gist"><span class="lb">摘要原文（照录，未经核验）</span>IT之家 12 月 28 日消息，小鹏汽车官方今日宣布，小鹏集团旗下极睿智芯与斯年智驾、均胜电子旗下均联智行正式签署三方战略合作框架协议，将基于小鹏图灵 AI 芯片， 联合开发高算力域控制器并推出 L4 级重载物理 AI 解决方案 。 据IT之家此前援引 36 氪报道，多位行业人士称，小鹏汽车正将其自研的图灵芯片拆分，…</div>
 <div class="act">
 <button class="btn" id="pk" type="button">记下这条</button>
-<a class="btn ghost" href="https://www.ithome.com/1/048/293.htm" target="_blank" rel="noopener">看原文</a>
-<span class="st" id="st">点一下写进统一大库 live_picks</span>
+<span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a href="../f5f6b424abb5/">← 福布斯预测苹果将于 2027 年 3 月 1 日发布</a>
+<a class="pv" href="../f5f6b424abb5/">福布斯预测苹果将于 2027 年 3 月 1 日发布</a>
 <a class="nx" href="../3b92d6b16b55/">国家首个水风光一体化基地“双子电站”同步投产，每年可 →</a>
 </nav>
-<div class="note">这一页只做第一步：<b>收</b>。标题、来源、时间、摘要照录取回，一条不改、一句不评；姿态与「距你」是机器粗判，判偏了以原文为准。要更多条目回 <a href="../../">采集台列表</a>，规则见 <a href="../how.html">采集台怎么配、怎么验</a>。</div>
+<div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
 <script>
 (function(){
@@ -73,7 +73,7 @@ nav.pn .nx{text-align:right;margin-left:auto}
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
-  st.textContent = '点一下写进统一大库 live_picks';
+  st.textContent = '记一下，换设备也在';
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:f8c8f0e3823a · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:f8d68860a5f1 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>聚焦硬实力扎根长周期 中星微端边云一体化接受科创板检验 · 实时采集台</title>
 <meta name="description" content="近日，中星微技术股份有限公司科创板IPO申请获上交所受理。这家由邓中翰院士创立、国家大基金二期参投的感知人工智能企业，选择的是科创板第四套上市标准。在科创板对科创属性认定日趋精细的当下，第四套标准专门承接已有一定收入规模、尚未走完商业化周期的长周期重研发企业，中星微的递表因此具有超出单一企业的样本意">
@@ -31,9 +31,11 @@ table.meta td{padding:5px 0;word-break:break-all}
 .btn[disabled]{opacity:.55;cursor:default}
 .st{font-size:13px;color:var(--dim)}
 .st.ok{color:var(--acc)}
-nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
-nav.pn a{color:var(--acc);text-decoration:none;max-width:48%}
-nav.pn .nx{text-align:right;margin-left:auto}
+nav.pn{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
+nav.pn a{color:var(--acc);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.pn .pv::before{content:"← 上一条： "}
+nav.pn .nx{text-align:right}
+
 .note{font-size:13px;color:var(--dim);border-top:1px dashed var(--line);margin-top:26px;padding-top:14px}
 </style>
 </head>
@@ -46,19 +48,17 @@ nav.pn .nx{text-align:right;margin-left:auto}
 <tr><th>发布时间</th><td>2026-12-31 17:04</td></tr>
 <tr><th>抓取时间</th><td>2026-12-31 19:33 · <a href="../../d/2026-12-31/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
 <tr><th>原文地址</th><td><a href="https://www.chinanews.com.cn/cj/2026/12-31/10758025.shtml" target="_blank" rel="noopener">www.chinanews.com.cn/cj/2026/12-31/10758025.shtml ↗</a></td></tr>
-<tr><th>记录编号</th><td>cacc0af6455f</td></tr>
 </table>
 <div class="gist"><span class="lb">摘要原文（照录，未经核验）</span>近日，中星微技术股份有限公司科创板IPO申请获上交所受理。这家由邓中翰院士创立、国家大基金二期参投的感知人工智能企业，选择的是科创板第四套上市标准。在科创板对科创属性认定日趋精细的当下，第四套标准专门承接已有一定收入规模、尚未走完商业化周期的长周期重研发企业，中星微的递表因此具有超出单一企业的样本意义。</div>
 <div class="act">
 <button class="btn" id="pk" type="button">记下这条</button>
-<a class="btn ghost" href="https://www.chinanews.com.cn/cj/2026/12-31/10758025.shtml" target="_blank" rel="noopener">看原文</a>
-<span class="st" id="st">点一下写进统一大库 live_picks</span>
+<span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a href="../fc463d4c8663/">← 财经老王丨“最严”芯片禁令？损人害己！</a>
-<a class="nx" href="../969e40cff0ee/">宁夏实施乳制品深加工优先战略 打造高附加值现代乳品制 →</a>
+<a class="pv" href="../0d33f57596ab/">喇叭无法正常鸣响、驱动电机线束存隐患，一汽丰田召回近</a>
+<a class="nx" href="../d37f5557be04/">投票：微信被曝灰测聊天记录云备份，如果付费你愿意吗？ →</a>
 </nav>
-<div class="note">这一页只做第一步：<b>收</b>。标题、来源、时间、摘要照录取回，一条不改、一句不评；姿态与「距你」是机器粗判，判偏了以原文为准。要更多条目回 <a href="../../">采集台列表</a>，规则见 <a href="../how.html">采集台怎么配、怎么验</a>。</div>
+<div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
 <script>
 (function(){
@@ -73,7 +73,7 @@ nav.pn .nx{text-align:right;margin-left:auto}
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
-  st.textContent = '点一下写进统一大库 live_picks';
+  st.textContent = '记一下，换设备也在';
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

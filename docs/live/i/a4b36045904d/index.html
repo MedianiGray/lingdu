@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:68a1c3cf6a66 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:440f5f76f729 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>谁架空了韩国股市 · 实时采集台</title>
 <meta name="description" content="随着人工智能(AI)产业发展、半导体需求预期升温，韩国股市权重股三星电子、SK海力士股价一度大幅上涨，产业预期拉动半导体板块走出一轮狂暴牛市，吸引了大量韩国本土投资者参与。但下半年来，随着全球科技股票遭遇抛售，投资者开始质疑AI行业巨额投资的回报能力，韩国股市也未能幸免。">
@@ -31,9 +31,11 @@ table.meta td{padding:5px 0;word-break:break-all}
 .btn[disabled]{opacity:.55;cursor:default}
 .st{font-size:13px;color:var(--dim)}
 .st.ok{color:var(--acc)}
-nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
-nav.pn a{color:var(--acc);text-decoration:none;max-width:48%}
-nav.pn .nx{text-align:right;margin-left:auto}
+nav.pn{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
+nav.pn a{color:var(--acc);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.pn .pv::before{content:"← 上一条： "}
+nav.pn .nx{text-align:right}
+
 .note{font-size:13px;color:var(--dim);border-top:1px dashed var(--line);margin-top:26px;padding-top:14px}
 </style>
 </head>
@@ -46,19 +48,17 @@ nav.pn .nx{text-align:right;margin-left:auto}
 <tr><th>发布时间</th><td>2026-12-30 20:10</td></tr>
 <tr><th>抓取时间</th><td>2026-12-31 06:56 · <a href="../../d/2026-12-31/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
 <tr><th>原文地址</th><td><a href="https://www.chinanews.com.cn/gj/2026/12-30/10757508.shtml" target="_blank" rel="noopener">www.chinanews.com.cn/gj/2026/12-30/10757508.shtml ↗</a></td></tr>
-<tr><th>记录编号</th><td>a4b36045904d</td></tr>
 </table>
 <div class="gist"><span class="lb">摘要原文（照录，未经核验）</span>随着人工智能(AI)产业发展、半导体需求预期升温，韩国股市权重股三星电子、SK海力士股价一度大幅上涨，产业预期拉动半导体板块走出一轮狂暴牛市，吸引了大量韩国本土投资者参与。但下半年来，随着全球科技股票遭遇抛售，投资者开始质疑AI行业巨额投资的回报能力，韩国股市也未能幸免。</div>
 <div class="act">
 <button class="btn" id="pk" type="button">记下这条</button>
-<a class="btn ghost" href="https://www.chinanews.com.cn/gj/2026/12-30/10757508.shtml" target="_blank" rel="noopener">看原文</a>
-<span class="st" id="st">点一下写进统一大库 live_picks</span>
+<span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a href="../e90a32624c00/">← 中国经济圆桌会｜专家：形成各方合力落实就业优先战略</a>
-<a class="nx" href="../3531d1beea35/">一个月5家银行遭网络攻击，印度强制要求各银行模拟20 →</a>
+<a class="pv" href="../95be536052e2/">中国经济圆桌会丨专家：抓住重点领域努力塑造对外开放新</a>
+<a class="nx" href="../f513480da0f0/">马斯克、扎克伯格等五大AI公司CEO将赴美国国会作证 →</a>
 </nav>
-<div class="note">这一页只做第一步：<b>收</b>。标题、来源、时间、摘要照录取回，一条不改、一句不评；姿态与「距你」是机器粗判，判偏了以原文为准。要更多条目回 <a href="../../">采集台列表</a>，规则见 <a href="../how.html">采集台怎么配、怎么验</a>。</div>
+<div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
 <script>
 (function(){
@@ -73,7 +73,7 @@ nav.pn .nx{text-align:right;margin-left:auto}
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
-  st.textContent = '点一下写进统一大库 live_picks';
+  st.textContent = '记一下，换设备也在';
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

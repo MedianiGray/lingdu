@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:6ffd222c531e · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:1eaafa357347 · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>因存在起火风险，法国雷诺要求超 1100 辆 Alpine A390 汽车停驶 · 实时采集台</title>
 <meta name="description" content="IT之家 12 月 27 日消息，据法新社报道，法国汽车制造商雷诺昨日表示，由于存在起火风险， 公司已要求 1152 辆 Alpine（阿尔派） A390 汽车停止行驶 。 IT之家从原报道获悉，Alpine A390 车主已于本周四和周五收到停止使用的通知，涉及此次事件的 1152 辆 Alpin">
@@ -31,9 +31,11 @@ table.meta td{padding:5px 0;word-break:break-all}
 .btn[disabled]{opacity:.55;cursor:default}
 .st{font-size:13px;color:var(--dim)}
 .st.ok{color:var(--acc)}
-nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
-nav.pn a{color:var(--acc);text-decoration:none;max-width:48%}
-nav.pn .nx{text-align:right;margin-left:auto}
+nav.pn{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
+nav.pn a{color:var(--acc);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.pn .pv::before{content:"← 上一条： "}
+nav.pn .nx{text-align:right}
+
 .note{font-size:13px;color:var(--dim);border-top:1px dashed var(--line);margin-top:26px;padding-top:14px}
 </style>
 </head>
@@ -46,19 +48,17 @@ nav.pn .nx{text-align:right;margin-left:auto}
 <tr><th>发布时间</th><td>2026-12-27 14:04</td></tr>
 <tr><th>抓取时间</th><td>2026-12-27 15:19 · <a href="../../d/2026-12-27/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
 <tr><th>原文地址</th><td><a href="https://www.ithome.com/1/048/111.htm" target="_blank" rel="noopener">www.ithome.com/1/048/111.htm ↗</a></td></tr>
-<tr><th>记录编号</th><td>8f7741e149d1</td></tr>
 </table>
 <div class="gist"><span class="lb">摘要原文（照录，未经核验）</span>IT之家 12 月 27 日消息，据法新社报道，法国汽车制造商雷诺昨日表示，由于存在起火风险， 公司已要求 1152 辆 Alpine（阿尔派） A390 汽车停止行驶 。 IT之家从原报道获悉，Alpine A390 车主已于本周四和周五收到停止使用的通知，涉及此次事件的 1152 辆 Alpine A390 均为纯…</div>
 <div class="act">
 <button class="btn" id="pk" type="button">记下这条</button>
-<a class="btn ghost" href="https://www.ithome.com/1/048/111.htm" target="_blank" rel="noopener">看原文</a>
-<span class="st" id="st">点一下写进统一大库 live_picks</span>
+<span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a href="../7f86ef005c43/">← 达尔优推出暴风 3 V2 头戴式耳机：53mm 振膜</a>
+<a class="pv" href="../7f86ef005c43/">达尔优推出暴风 3 V2 头戴式耳机：53mm 振膜</a>
 <a class="nx" href="../c1eed38f73b6/">深圳地铁 10 号线乘客充电宝冒烟，官方通报无人员受 →</a>
 </nav>
-<div class="note">这一页只做第一步：<b>收</b>。标题、来源、时间、摘要照录取回，一条不改、一句不评；姿态与「距你」是机器粗判，判偏了以原文为准。要更多条目回 <a href="../../">采集台列表</a>，规则见 <a href="../how.html">采集台怎么配、怎么验</a>。</div>
+<div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
 <script>
 (function(){
@@ -73,7 +73,7 @@ nav.pn .nx{text-align:right;margin-left:auto}
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
-  st.textContent = '点一下写进统一大库 live_picks';
+  st.textContent = '记一下，换设备也在';
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {

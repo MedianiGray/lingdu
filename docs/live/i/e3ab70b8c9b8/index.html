@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- h:79b14e218159 · 由 tools/build_live_pages.py 生成，勿手改 -->
+<!-- h:14fe583f874c · 由 tools/build_live_pages.py 生成，勿手改 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QuRepair: Diagnosis-Guided LLM Repair for Multi-Framework Quantum Soft… · 实时采集台</title>
 <meta name="description" content="arXiv:2612.47351v1 Announce Type: new Abstract: Large language models (LLMs) have shown strong performance in classical program repair, but quantum pr">
@@ -31,9 +31,11 @@ table.meta td{padding:5px 0;word-break:break-all}
 .btn[disabled]{opacity:.55;cursor:default}
 .st{font-size:13px;color:var(--dim)}
 .st.ok{color:var(--acc)}
-nav.pn{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
-nav.pn a{color:var(--acc);text-decoration:none;max-width:48%}
-nav.pn .nx{text-align:right;margin-left:auto}
+nav.pn{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
+nav.pn a{color:var(--acc);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.pn .pv::before{content:"← 上一条： "}
+nav.pn .nx{text-align:right}
+
 .note{font-size:13px;color:var(--dim);border-top:1px dashed var(--line);margin-top:26px;padding-top:14px}
 </style>
 </head>
@@ -44,21 +46,19 @@ nav.pn .nx{text-align:right;margin-left:auto}
 <div class="tags"><a class="k" href="../../s/arxiv/">arXiv cs.AI 当日新稿</a><i>事实 · 机器粗判</i><i>待定</i></div>
 <table class="meta">
 <tr><th>发布时间</th><td>2026-12-31 13:00</td></tr>
-<tr><th>抓取时间</th><td>2026-12-31 19:33 · <a href="../../d/2026-12-31/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
+<tr><th>抓取时间</th><td>2026-12-31 22:50 · <a href="../../d/2026-12-31/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">当天全部</a></td></tr>
 <tr><th>原文地址</th><td><a href="https://arxiv.org/abs/2612.47351" target="_blank" rel="noopener">arxiv.org/abs/2612.47351 ↗</a></td></tr>
-<tr><th>记录编号</th><td>e3ab70b8c9b8</td></tr>
 </table>
 <div class="gist"><span class="lb">摘要原文（照录，未经核验）</span>arXiv:2612.47351v1 Announce Type: new Abstract: Large language models (LLMs) have shown strong performance in classical program repair, but quantum programs int…</div>
 <div class="act">
 <button class="btn" id="pk" type="button">记下这条</button>
-<a class="btn ghost" href="https://arxiv.org/abs/2612.47351" target="_blank" rel="noopener">看原文</a>
-<span class="st" id="st">点一下写进统一大库 live_picks</span>
+<span class="st" id="st">记一下，换设备也在</span>
 </div>
 <nav class="pn">
-<a href="../28085e3ad685/">← CausalMix: Benchmarking Hy</a>
-<a class="nx" href="../4eadbace5a83/">Attention Residuals Work B →</a>
+<a class="pv" href="../6b02abdb4e31/">Executable guideline graph</a>
+<a class="nx" href="../66f73efb0f03/">Unveil: Detecting Disguise →</a>
 </nav>
-<div class="note">这一页只做第一步：<b>收</b>。标题、来源、时间、摘要照录取回，一条不改、一句不评；姿态与「距你」是机器粗判，判偏了以原文为准。要更多条目回 <a href="../../">采集台列表</a>，规则见 <a href="../how.html">采集台怎么配、怎么验</a>。</div>
+<div class="note">照录未核验，姿态为机器粗判。回 <a href="../../">采集台</a> 或 <a href="../../all.html">全部记录</a>。</div>
 </div>
 <script>
 (function(){
@@ -73,7 +73,7 @@ nav.pn .nx{text-align:right;margin-left:auto}
     return d;
   }
   if (!ON){ btn.disabled = true; st.textContent = '未接库 · 勾选不可用'; return; }
-  st.textContent = '点一下写进统一大库 live_picks';
+  st.textContent = '记一下，换设备也在';
   btn.addEventListener('click', function(){
     btn.disabled = true; st.textContent = '正在写入…';
     fetch(SUP + '/rest/v1/live_picks', {
