@@ -54,6 +54,9 @@ CASE_TXT = {
 ORDER = ["A", "B", "C", "D", "E", "F", "G"]
 
 # 副驾：一模块一行，每行只给一个入口（1 跳）
+SIDE_BY_KEY = {}
+GROUPS = []
+
 SIDE = [
     ("/app/", "刷题台", "分段刷题、听题、模拟考、知识卷站内读、虚练台，同一份台子", None),
     ("/p/", "知识卷", "一节一址，读完一节就地自测", None),
@@ -65,6 +68,13 @@ SIDE = [
     ("/m/", "记录", "做完什么、改了什么，都留在这里", None),
     ("/x/", "云盘资料", "一包一址", None),
     ("/v/", "机构资料", "一页一址", None),
+]
+SIDE_BY_KEY = {p.strip("/"): (p, t, dd, k) for p, t, dd, k in SIDE}
+# 同类收成一行：先学习，再信息，再资料；不再一行一个模块地摊（占地方）
+GROUPS = [
+    ("学习台", "刷题、听题、知识卷、大纲、虚练、模考，一个台子", ["app", "p", "s", "l", "exam"]),
+    ("信息台", "参考库、实时采集台、记录，收进来再判", ["ref", "live", "m"]),
+    ("资料库", "云盘与机构资料，一包/一页一址", ["x", "v"]),
 ]
 
 
@@ -170,6 +180,11 @@ a{color:inherit;text-decoration:none}
 .row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .v{color:var(--acc);font-variant-numeric:tabular-nums;font-size:13px}
 .row .s{color:var(--dim);font-size:12px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
+.subs a{font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;background:var(--card);transition:border-color .16s,transform .16s}
+.subs a:hover{border-color:var(--acc);transform:translateY(-1px)}
+.subs a em{font-style:normal;color:var(--dim);margin-left:4px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--dim);background:var(--card)}
 .chip:hover{color:var(--acc);border-color:var(--acc);background:var(--mint)}
@@ -195,12 +210,28 @@ def render(d):
         '<a class="chip" href="./q/%s/">%s %d</a>' % (k, nm if len(nm) <= 14 else nm[:13] + "…", n)
         for k, nm, n in chips)
     side = []
-    for path, title, desc, kind in SIDE:
-        num = d["live"] if kind == "live" else d["mods"].get(path.strip("/"), 0)
-        unit = "条" if kind == "live" else "页"
+    for gname, gdesc, keys in GROUPS:
+        pages = 0
+        subs = []
+        first = None
+        for k in keys:
+            path, title, desc, kind = SIDE_BY_KEY[k]
+            num = d["live"] if kind == "live" else d["mods"].get(k, 0)
+            unit = "条" if kind == "live" else "页"
+            pages += num
+            first = first or path
+            subs.append('<a href=".%s">%s<em>%s %s</em></a>'
+                        % (path, title, format(num, ","), unit))
+            if k == "x":  # 课程单独给一颗芯片：入口别让人翻 87 包去找
+                ep = len(os.listdir(os.path.join(DOCS, "x/07/videos/e"))) \
+                    if os.path.isdir(os.path.join(DOCS, "x/07/videos/e")) else 0
+                if ep:
+                    subs.append('<a href="./x/07/videos/"><b>JetRover 课程</b><em>%d 集</em></a>' % ep)
         side.append(
             '<div class="row"><a class="n" href=".%s">%s<span class="s"> · %s</span></a>'
-            '<span class="v">%s %s</span></div>' % (path, title, desc, format(num, ","), unit))
+            '<span class="v">%s 页</span></div>'
+            % (first, gname, gdesc, format(pages, ","))
+            + '<div class="subs">' + "".join(subs) + "</div>")
     return """<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -234,7 +265,7 @@ if(location.hash && location.hash.length>1){location.replace('./app/'+location.h
       <div class="chips">%(chips)s</div>
     </div>
     <div class="card">
-      <div class="hd"><b>副驾 · 其余模块</b><span>一行一个，各一个入口</span></div>
+      <div class="hd"><b>副驾 · 其余模块</b><span>同类合并成一行，芯片直达</span></div>
       %(side)s
     </div>
   </div>
@@ -245,6 +276,8 @@ if(location.hash && location.hash.length>1){location.replace('./app/'+location.h
     <a href="./legal/">声明</a>
   </div>
 </div>
+<script defer src="assets/motion.js"></script>
+<script defer src="assets/corner.js"></script>
 </body>
 </html>
 """ % {"css": CSS, "rows": "\n      ".join(rows), "chips": chip_html,

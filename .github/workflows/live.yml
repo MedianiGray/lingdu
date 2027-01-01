@@ -130,6 +130,14 @@ jobs:
         if: always()
         run: python3 tools/build_home_map.py
 
+      # 首页地图会把 docs/index.html 整页重写，注入进去的角落入口与动效标签会被抹掉。
+      # 所以重写完必须再挂一遍：两步都幂等，已有就跳过。
+      - name: 全站挂课程角落入口与动效层（幂等）
+        if: always()
+        run: |
+          python3 tools/add_corner_course.py
+          python3 tools/add_motion_layer.py
+
       # 防回退守卫：仓库里只要出现「旧副本全量覆盖」，这里立刻红，别等线上少功能才发现
       # 「我记下的」清单页：明细来自 live_picks，内容 join live_items，属流水型数据，每次构建现取。
       - name: 生成「我记下的」清单页
@@ -199,7 +207,9 @@ jobs:
           f=$(python3 -c "import json;d=json.load(open('data/live/feed.json',encoding='utf-8'));print(d['fresh'])")
           db=$(python3 -c "import json;print(json.load(open('data/live/run.json',encoding='utf-8'))['db']['state'])")
           git add $TRACKED
-          git add -A docs/live docs/sitemap.xml 2>/dev/null || true
+          git add -A docs/live docs/sitemap.xml docs/assets 2>/dev/null || true
+          git add -A docs/x docs/q docs/b docs/v 2>/dev/null || true
+          git add -A tools 2>/dev/null || true
           # 措辞纪律：${n} 是 feed.json 快照的累计条数，不是库里的行数（库会比它多），
           # 别写成「库内 N 条」——那会让人拿快照数当库数，核账时对不上。
           git commit -q -m "采集：本轮新增 ${f} 条，库内 ${n} 条，入库 ${db}（自动）"
@@ -213,7 +223,9 @@ jobs:
           python3 tools/build_live.py
           if ! git diff --quiet -- $TRACKED; then
             git add $TRACKED
-            git add -A docs/live docs/sitemap.xml 2>/dev/null || true
+            git add -A docs/live docs/sitemap.xml docs/assets 2>/dev/null || true
+          git add -A docs/x docs/q docs/b docs/v 2>/dev/null || true
+          git add -A tools 2>/dev/null || true
             git commit -q --amend --no-edit
           fi
           git push
