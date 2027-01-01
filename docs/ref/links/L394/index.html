@@ -38,7 +38,7 @@
 <p>1. <strong>模型不是成本，索引才是。</strong> 22.22 MiB 对 146 MiB，<strong>索引是模型的 6.6 倍</strong>；而这 146 MiB 还没算近邻图、原文和元数据，真实占用只多不少。上端侧检索项目，第一笔该算的是「打算装多少条 × 多少维 × 4 字节」，不是「模型能不能塞进内存」。条数一涨线性膨胀，模型体积却不动——成本曲线的斜率由条数决定。<br>2. <strong>降维有价，代价是召回。</strong> 384→128 省掉 67% 的向量体积，但 MRL 各前缀不是等质量，128 维召回通常低于 384 维；视频直接说「召回要重测」，且点出截短后<strong>必须重新归一化</strong>——这两句是实操里最常被漏的。<br>3. <strong>选型四问，语种排第一。</strong> 三教师里有多语种的 Qwen3-Embedding 和 multilingual-e5，学生模型卡却只声明 pt/en。教师会多语种不等于学生继承——所以「英葡为主，其他语种不能外推」是诚实口径，也是提醒：拿它做中文检索要先实测，别按教师的能力想当然。</p>
 <div class="kw"><i>关键词</i><span>端侧AI</span><span>向量检索</span><span>embedding</span><span>GGUF</span><span>Q4_K_M</span><span>量化</span><span>Matryoshka</span><span>MRL</span><span>384维</span><span>索引</span><span>召回</span><span>lite-embed-edge-v2</span><span>Apache2.0</span><span>XLM-R</span></div>
 </article>
-<nav class="pager"><a href="../L393/">← L393</a><a href="../">全部 402 条</a><a href="../L395/">L395 →</a></nav>
+<nav class="pager"><a href="../L393/">← L393</a><a href="../">全部 406 条</a><a href="../L395/">L395 →</a></nav>
 </div>
 </body>
 </html>
