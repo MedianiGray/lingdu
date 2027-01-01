@@ -159,8 +159,8 @@ a{color:inherit;text-decoration:none}
 .act b{display:block;font-size:15px;color:var(--acc)}
 .act span{color:var(--dim);font-size:12px}
 .act:hover{border-color:var(--acc);background:var(--mint)}
-.map{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
-@media(max-width:720px){.map{grid-template-columns:1fr}}
+.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+@media(max-width:720px){.map{grid-template-columns:minmax(0,1fr)}}
 .card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
 .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
 .hd b{font-size:14px}
