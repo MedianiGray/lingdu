@@ -55,6 +55,27 @@ def main():
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(rec, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    # run.json 只留最近一轮，看不出「定时轮到底命中没有」。
+    # 这里再追加一行流水（按 run_id 去重、只留最近 300 行），
+    # 仓库自己就能回答「过去几小时的轮次分别是 schedule 还是 push」——
+    # 不必去 Actions 页面看，也不必依赖任何外部接口。
+    hist = os.path.join(ROOT, "data", "live", "runs.jsonl")
+    lines = []
+    if os.path.exists(hist):
+        try:
+            lines = [ln for ln in open(hist, encoding="utf-8").read().splitlines() if ln.strip()]
+        except Exception:
+            lines = []
+    brief = {k: rec[k] for k in ("at", "trigger", "scheduled", "run_id", "sha", "collected", "db")}
+    try:
+        if lines and json.loads(lines[-1]).get("run_id") == rec["run_id"]:
+            lines[-1] = json.dumps(brief, ensure_ascii=False)
+        elif not lines or json.loads(lines[-1]).get("run_id") != rec["run_id"]:
+            lines.append(json.dumps(brief, ensure_ascii=False))
+    except Exception:
+        lines.append(json.dumps(brief, ensure_ascii=False))
+    open(hist, "w", encoding="utf-8", newline="\n").write("\n".join(lines[-300:]) + "\n")
     print(json.dumps(rec, ensure_ascii=False))
 
 
