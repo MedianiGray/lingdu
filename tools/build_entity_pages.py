@@ -85,7 +85,7 @@ def page(up, title, inner, desc=""):
     return """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title><meta name="description" content="%s">
-<link rel="stylesheet" href="%sq/ld.css"></head><body>%s
+<link rel="stylesheet" href="%sq/ld.css"><style id="ent-table">table td:first-child,table th:first-child{white-space:nowrap}table td:first-child{color:var(--dim)}code{overflow-wrap:anywhere}</style></head><body>%s
 <script src="%sq/ld.js"></script></body></html>""" % (esc(title), esc(desc), up, inner, up)
 
 
