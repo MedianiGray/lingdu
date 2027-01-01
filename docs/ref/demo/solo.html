@@ -70,7 +70,7 @@
   .quit .hint{font-size:var(--fs-2);color:var(--mute)}
 
   /* 驳回 */
-  .mask{position:fixed;inset:0;background:rgba(15,27,22,.42);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+  .mask{position:fixed;inset:0;background:rgba(15,27,22,.42);display:none;align-items:center;justify-content:center;padding:var(--sp-8);z-index:9}
   .mask.on{display:flex}
   .dlg{background:#fffdf8;border:1px solid var(--line);border-radius:16px;max-width:380px;width:100%;padding:22px;
        box-shadow:0 18px 50px rgba(15,27,22,.22)}
@@ -296,6 +296,5 @@
   render();
 })();
 </script>
-<script defer src="../../assets/motion.js"></script>
 </body>
 </html>

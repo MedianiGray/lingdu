@@ -58,7 +58,7 @@ def _links_block():
     except Exception as e:
         print("links.json 读取失败：", e)
         return {"LINKS_BODY": '<li class="lk"><p class="lk-w">数据源缺失，见 data/ref/links.json</p></li>',
-                "CAT_BAR": "", "LINKS_N": "—", "LINKS_SPAN": "—", "LINKS_UNPARSED": "—"}
+                "CAT_BAR": "", "SEG_BAR": "", "LINKS_N": "—", "LINKS_SPAN": "—", "LINKS_UNPARSED": "—"}
 
     # 编号即身份：n 一旦分配就不再重排，新入库的只拿 max+1。独立页 /ref/links/Lnnn/
     # 靠它稳定，这里兜底补齐并写回——入库脚本不必关心 n，也不会因为漏写而丢掉独立页。
@@ -85,11 +85,20 @@ def _links_block():
 
     body = []
     used_n = 0
+    seg_n = (len(rows) + 49) // 50
+    seg_bar = "".join('<a href="#seg-%d">第 %d 段</a>' % (k, k) for k in range(1, seg_n + 1))
     for i, r in enumerate(rows, 1):
+        if (i - 1) % 50 == 0:
+            k = (i - 1) // 50 + 1
+            body.append('<li class="seg" id="seg-%d">第 %d 段 · %s</li>'
+                        % (k, k, "最近的 50 条" if k == 1 else "第 %d–%d 条" % (50 * k - 49, min(50 * k, len(rows)))))
         title = (r.get("t") or "").strip()
         url = r.get("u", "")
         acct = (r.get("a") or "").strip()
-        why = (r.get("w") or "").strip()
+        why_full = (r.get("w") or "").strip()
+        # 索引页只留一句：406 条的「当时为什么存」全文堆在一起就是 3MB，
+        # 手机上打开像卡死（实测 /ref/links/ 曾回到 503）。全文留在单条页里。
+        why = why_full[:88] + ("…" if len(why_full) > 88 else "")
         used = (r.get("k") or "").strip()
         is_used = used.startswith("已用") or used.startswith("形式已用")
         parsed = bool(title) and "仅链接" not in title
@@ -98,17 +107,18 @@ def _links_block():
         if is_used:
             used_n += 1
         cls = "on" if is_used else "wait"
-        hay = " ".join([title, acct, why, used, r.get("c", "")]).lower()
+        hay = " ".join([title, acct, why_full[:36], used, r.get("c", "")]).lower()
         num = r.get("n") or i
         body.append(
             '<li class="lk" data-c="%s" data-s="%s" data-u="%s" data-p="%s" data-n="%s">'
             '<div class="lk-h"><a class="no" href="L%03d/" title="独立页 /ref/links/L%03d/">L%03d</a>'
-            '<a href="%s" target="_blank" rel="noopener">%s</a></div>'
+            '<a href="L%03d/">%s</a>'
+            '<a class="out" href="%s" target="_blank" rel="noopener" title="原文外链">原文↗</a></div>'
             '<div class="lk-m"><span class="dt">%s</span>%s'
             '<span class="tag">%s</span><span class="tag %s">%s</span>%s</div>'
             '%s</li>'
             % (_esc(r.get("c", "")), _esc(hay), "1" if is_used else "", "" if parsed else "1",
-               int(num), num, num, num, _esc(url), _esc(title), _esc(r.get("d", "")),
+               int(num), num, num, num, num, _esc(title), _esc(url), _esc(r.get("d", "")),
                ('<span class="who">%s</span>' % _esc(acct)) if acct else "",
                _esc(r.get("c", "")), cls, _esc(used or "未标"),
                # 「已用」是我下的判断，不是可核事实：一律挂待审标，等审核台过一遍
@@ -135,7 +145,7 @@ def _links_block():
     if ds:
         span = "%s → %s" % (min(ds)[5:], max(ds)[5:])
 
-    return {"LINKS_BODY": "\n".join(body), "CAT_BAR": "\n    ".join(chips),
+    return {"LINKS_BODY": "\n".join(body), "CAT_BAR": "\n    ".join(chips), "SEG_BAR": seg_bar,
             "LINKS_N": str(len(rows)), "LINKS_SPAN": span, "LINKS_UNPARSED": str(unparsed)}
 
 
