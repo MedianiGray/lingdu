@@ -15367,6 +15367,48 @@
    "src": "/ref/links/L399（Anthropic 道歉：聊天标题递给反欺诈商两年半）",
    "page": "/ref/links/ 作品 7725796989094366490（Anthropic 道歉：聊天标题递给反欺诈商两年半）",
    "id": "R1314"
+  },
+  {
+   "tier": "事实",
+   "text": "事实（画面、口播、仓库与官方页均可指认）：①ffprobe 直读 118.710 秒／1280×720（标称 1920×1080，实为 720p）／30fps／3560 帧／15,733,899 字节；发布 2027-01-01 20:04；作者「烧 token 的岁岁」抖音号 77538475171、主页 12 个作品；抓取时赞 18／评 0／转 7／藏 4。②形态为浅色渐变底＋圆角玻璃卡，四色固定分工（蓝 Smooth／绿 Tinydroid／橙 PocketNT／紫 Wet Pixels），人物小窗常驻右下；结构为开场四卡并排亮星数→每项一页（主视觉＋参数块＋边界警示块）→结尾「一句话速选抄作业」四行用途对照表。③四项目全部真实存在且全部为 2026 年 12 月下旬建仓：Smooth `fursonek/smooth` 12-24（12-30 为 12,141 星／1,341 fork，到 1-1 的 13,371 星合理）；PocketNT 12-26 01:02 UTC（31 小时 11 个 release，0.2.0 为 12-27、0.2.5 为 12-28，作者 Everett）；Tinydroid `zhinea/tinydroid` 12-28（两天 3,300+ 星，12-30 为 2,863 星，到 1-1 的 3,788 星合理）；Wet Pixels `DeadInternetStudios/wet-pixels` 12-30 17:21 UTC（次日 10:49 为 3,113 星，两天 3,613 星）。④三层信息源可靠度递减：PocketNT 页字卡写 `LibreOffice（x64 Prism 转译）`／`VS Code（ARM64 原生直跑）`／`Edge·Git（Vulkan 加速）` 四项全对，**「Office」只出现在口播与 desc，字卡无**；字卡点名 `x64 Prism` 并画出 `ARM64／x64 Prism → NT 内核 → Vulkan` 链路、标「免 BIOS 虚拟化」「勿开不可信文件」「Android 10+」，desc 全无；Tinydroid 页字卡设「⚠ 使用前必看边界」四格（单机限 1 台／无谷歌框架／个人免费／商用付费），desc 只写两项、漏「无谷歌框架」。⑤Smooth 对得上：GPL-3.0、纯 Rust、玻璃岛＋pill、官方原话 `drawn by the compositor that Windows itself uses. No browser engine, no background service, no account`、`--try` 试跑、0.6.0 起 16 种语言含中文。⑥Tinydroid 对得上：官方原话 `So it is not an emulator. It is a compatibility layer, like Wine, but for Android apps`；Markor 单应用 6 MB vs Android Studio 模拟器 2,962 MB；84 应用平均 25 MB；3.2 GB vs 120 MB 硬盘；adb connect/install/logcat/forward/reverse/10.0.2.2 全通；单机限 1 台；个人免费商用付费；v0.11.5（12-29）。⑦PocketNT 对得上：GPL-3.0、clean-room 不含微软代码、用户态 NT 内核、只重写 `ntdll` 之下、复用微软原装 DLL、APK 2.9 MB 不含 Windows 文件、装时从微软拉 Windows 11 for Arm 约 6.4 GB、ARM64 直跑、x64 借 Windows 11 for Arm 自带的 Prism、Direct3D 11 走手机 GPU 的 Vulkan、7-Zip benchmark x64 达 ARM64 的 80%。⑧Wet Pixels 对得上：MIT、AI 技能＋Python 工具包、`/pixel`（Claude Code）与 `$pixel`（Codex）、Godot 4.8、动态光照与雨雪倒影、导出 PNG/JSON/WebP、Python 3.10+/Pillow 10+、`v0.2.0-alpha.1`、明确不用图像或视频生成模型、README 首句「Pixel artists, I'm sorry.」。⑨偏差项：Tinydroid「50MB 内存」实为项目标题口径，单应用 6 MB、84 应用平均 25 MB、Windows ZIP 下载包 50.4 MB（下载体积非内存），字卡另标 43 MB（官方材料查不到该值）；「直跑安卓 11」应为「跑 Android 11 的应用」，无桌面、无 Play 商店、无相机蓝牙；许可证三方冲突（README 写 Apache 2.0，第三方索引与多篇报道写 AGPL-3.0，另有「公司需付费许可」说）；PocketNT「14GB 空间」与官方 11 GB／Notebookcheck 13 GB 不符，字卡「Android 10+」与官方主推 Android 12+ 不一（0.2.5 称支持 10/11 但作者无该版本机器）；Wet Pixels 字卡 2,336 星低于公开记录 3,113（12-31 10:49），为全片唯一反向偏差。⑩未提项：Smooth 未签名／Defender 报毒／只在 build 26300 测过／有守护进程与 `smooth --restore`／爆红钩子是任务栏 AI 额度环（Claude Code、Codex 限额，本地读取不登录，口播仅一闪、desc 全无）；Tinydroid 无 Google Play／无相机／无蓝牙／不支持 32 位库／JDWP 缺失／每机一实例／WebView 需宿主机 Chrome（额外约 240 MB）／禁批量注册与机器人；PocketNT 需自备 Win11 许可证／16 KB 内存页跑不了／32 位 x86 在 0.2.0 不支持／仅测过一台 Pixel 10 Pro（Galaxy S25 可用、Xiaomi 14 可用但 Edge 开 20 秒、Poco X7 Pro 严重卡顿、Redmi Note 9 Pro Max 仅蓝屏）／不强制 Windows 权限边界。",
+   "basis": "ffprobe／item.json 直读／61 帧抽取后单帧核 f/006（四卡货架与四组星数）、f/024（Tinydroid 3D 内存悬崖＋边界四格）、f/040（PocketNT 原理链路图＋14GB 块）、f/053（一句话速选表）／本地 sherpa-onnx 转写全片口播 6 段／xerj.org 与 pureinfotech 与 pockettechnotes 与 gadgetlistings（Smooth 建仓日、12,141 星、3.1MB 单 exe、`--try`、守护进程、AI 额度环、build 26300）／GitHub `sgelas/tinydroid` 与 dev.to 实测与 hotrepo 与 oloka 与 linuxadictos（Tinydroid 建仓 12-28、50MB/6MB/25MB/50.4MB 四组口径、Wine 类比、ADB、限制清单、许可证冲突）／github `sgelas/tinydroid` README／pocketnt.com 两篇官方博文与 fosspost 与 notebookcheck 与 shiftdelete 与 thegeeksclub（PocketNT 建仓 12-26、用户态 NT 内核设计、Prism、6.4GB、13GB、Pixel 10 Pro 单机测试、机型实测差异、安全边界）／chatpicture 与 gadgetlistings 与 xerj 与 iholyshit 与 bilibili opus（Wet Pixels 建仓 12-30 17:21、3,113 星次日、3,613 两天、MIT、alpha.1、不用生成模型、Godot 4.8、导出格式）",
+   "st": "pending",
+   "triage": {
+    "g": "B",
+    "name": "定性·风险",
+    "by": "助手自判 2027-01-01"
+   },
+   "src": "/ref/links/L400（七天里生出来的四把刀）",
+   "page": "/ref/links/ 作品 7725386576028902138（七天里生出来的四把刀）",
+   "id": "R1315"
+  },
+  {
+   "tier": "推论",
+   "text": "推论（可能错，要人判）：①四个项目的真正共性不是「打破硬件极限」，而是同一个架构手法——只实现被看见的那一层：Smooth 借 Windows 合成器不自绘、Tinydroid 不启内核自答 syscall、PocketNT 只重写 ntdll 之下的窄门、Wet Pixels 不生成像素只维护像素到图层的映射；「轻」来自没有实现，不是优化得好。②四个全部借用已有的重件（Windows compositor／AOSP 11 框架／微软原装 DLL 与 Prism／Godot 4.8），无一从零造，说明这一波爆款是「站在窄缝里」而非「重新发明」。③标题「GitHub 最近直接杀疯了」字面成立而归因错：不是平台现象，是 12-24 至 12-30 四仓隔一天一个的年末窗口，最年长者出生仅八天，「老牌神器」的印象站不住。④字卡准于口播准于 desc，非作者偷懒而是校正成本差：改字卡要重渲、改嘴不必重录、改 desc 无人看，故画面是改过的版本。⑤开场等大四卡并排、结尾给用途映射而非强弱排名，说明作者自知四件不可比，全程不做比较——这是盘点类正确做法。⑥星数取 43MB 而非 6MB 算 -98% 而非 -99.8%、Wet Pixels 报 2,336 低于公开 3,113，两处反向克制与其余数字糊并存，说明它的取数来自转载而非逐项回仓核对。⑦「烧 token 的岁岁」专做 AI 工具却漏掉 Smooth 的 AI 额度环，是该号内容结构的一个缺口：它按「GitHub 项目」分类，不按「AI 用量」分类。",
+   "basis": "由「事实」栏往前推一步：四项目共同手法归纳、全部借重件的观察、年末窗口与八天新仓对标题归因的推翻、三层信息源可靠度差异的成本解释、四卡并列与用途映射的意图判断、取数的克制与糊并存、该号漏 AI 额度环的结构性原因，共七处判断",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "推论·过闸",
+    "by": "助手自判 2027-01-01"
+   },
+   "src": "/ref/links/L400（七天里生出来的四把刀）",
+   "page": "/ref/links/ 作品 7725386576028902138（七天里生出来的四把刀）",
+   "id": "R1316"
+  },
+  {
+   "tier": "判断",
+   "text": "判断（只能你定）：我倾向收，归「操作系统与内核」而不归「效率工具」或「编程与教程」——四项目里三个（Smooth 替换 shell、Tinydroid 重写 Android 框架层与 syscall 应答、PocketNT 重写 ntdll 之下的 NT 内核）都以内核或系统层为战场，本条最有价值的洞察（窄接口之下可整体重构）也是系统设计判断；放「效率工具」只剩「能省资源」，会把这一层丢掉。随条须标五件事：一是 Tinydroid「50MB 内存」必须拆成标题口径／单应用 6MB／84 应用平均 25MB／下载包 50.4MB 四行，禁写成「跑安卓只用 50MB」；二是许可证三方冲突（README 的 Apache 2.0 对索引与报道的 AGPL-3.0 对商用付费说），用前必须回仓库根核 LICENSE，正文不得替它定一个；三是 PocketNT「Office 能开」判为口播与 desc 之误、以字卡的 LibreOffice 为准，「x64 自带转译」须注明是微软 Windows 11 for Arm 自带的 Prism；四是四个星数全部标注为「一周内涨起」，凡引用须带建仓日期，禁写成长期积累；五是 Wet Pixels 报 2,336 星低于公开记录 3,113，按最低值记但须注这是全片唯一反向偏差。另记一条待立格观察口：本条与 139 同现「字卡准于口播」现象，样本两条，尚不足单开「体裁内部分层」格。",
+   "basis": "由「事实」与「推论」两栏合并的取舍问题；含分类取向、五条随条标注约束、一条待立格观察口",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "价值·归因",
+    "by": "助手自判 2027-01-01"
+   },
+   "src": "/ref/links/L400（七天里生出来的四把刀）",
+   "page": "/ref/links/ 作品 7725386576028902138（七天里生出来的四把刀）",
+   "id": "R1317"
   }
  ],
  "gate": {
