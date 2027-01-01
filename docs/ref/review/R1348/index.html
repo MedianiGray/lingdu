@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R1348 · 推论（可能错，要人判）：①循环不是重复而是让裁判改判——｜灵度参考库</title>
+<meta name="description" content="推论（可能错，要人判）：①循环不是重复而是让裁判改判——初学者写死循环不是不懂 while 这个词，是忘了在每个循环体里动一下参与判断的东西；此一节十九分钟真正教的不是语法而是「你得每轮动一下裁判」，此判据可外推到递归终止条件、爬虫重试上限">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-6) 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:var(--sp-2) var(--sp-6);font-size:var(--fs-3);color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:var(--fs-2);color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:var(--sp-1) var(--sp-5);background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;margin:22px 0 8px;font-size:var(--fs-2);color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:var(--sp-1) var(--sp-3);background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:var(--lh-3);margin:var(--sp-3) 0 14px;letter-spacing:-.01em}.src{font-size:var(--fs-3);color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:var(--fs-3);color:var(--mute);margin:0 0 18px}article p{margin:var(--sp-6) 0;color:#1B2B25}article strong{color:var(--ink);font-weight:var(--fw-2)}article blockquote{margin:var(--sp-6) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:var(--fs-4)}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:var(--sp-1) var(--sp-2);color:#14523E}.kw{margin:26px 0 0;padding-top:var(--sp-6);border-top:1px dashed var(--line);font-size:var(--fs-2);color:var(--mute);line-height:var(--lh-6)}.kw i{font-style:normal;color:var(--sub);margin-right:var(--sp-3)}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:var(--sp-1) var(--sp-2) 0 0;background:#fff}.basis{margin:var(--sp-7) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:var(--fs-3);color:var(--sub)}.pager{display:flex;gap:var(--sp-4);align-items:center;justify-content:center;margin:40px 0 0;padding-top:var(--sp-7);border-top:1px solid var(--line);font-size:var(--fs-3)}.pager a{border:1px solid var(--line);border-radius:8px;padding:var(--sp-3) var(--sp-6);background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R1348</span><span class="tag">推论</span></header>
+<article>
+<div class="meta"><b>R1348</b><span>推论</span><span>待审</span><span>T 推论·过闸</span></div>
+<h1>推论（可能错，要人判）：①循环不是重复而是让裁判改判——初学者写死循环不是不懂 while 这个词，是忘了在每个循环体里</h1>
+<p>推论（可能错，要人判）：①循环不是重复而是让裁判改判——初学者写死循环不是不懂 while 这个词，是忘了在每个循环体里动一下参与判断的东西；此一节十九分钟真正教的不是语法而是「你得每轮动一下裁判」，此判据可外推到递归终止条件、爬虫重试上限、轮询超时。②零基础教学的正确顺序是先跑给你看再拆给你看，它开头先打印十次建立「这东西能干什么」的直觉再讲为什么，而多数教材反过来、这正是很多人学不下去的原因。③检验懂没懂看能不能改不看能不能背，它让人改初值改条件改步长并推演步长 2 的后果，这一步是分水岭；判断一个教程值不值得跟，就看它有没有「改一改试试」的环节。④19 分钟一镜到底无章节无时间戳，最大的缺陷在形式不在内容——该有的「跳到第 8 分钟看三件套」它没有，这与本站其余一百余条「可刷」的短视频性质相反，此条只能跟不能刷。⑤用计数器 b = b + 1 而不用 break 是零基础阶段的合理取舍：break 会让「条件何时变假」变模糊，先用计数器把可数建立起来再引入 break；故本条不适用「为什么不用 break」的质疑。⑥藏赞 60.8%、评赞 1.50%、转赞 3.89%，与 397（藏赞 42.26%、转赞 47.19%）构成两种工具型指纹：397 是「转给需要的人」，本条是「存下来慢慢跟」。</p>
+<div class="basis">依据：由「事实」栏往前推一步：循环为让裁判改判及其外推、先跑再拆的次序、「能不能改」作为测验标准、形式缺陷与可刷性相反、计数器与 break 的取舍、两种工具型指纹对照，共六处</div>
+<p class="src">来源：／ref/links/L404（第 33 集讲了 19 分钟 while）</p>
+</article>
+<nav class="pager"><a href="../R1347/">← R1347</a><a href="../">全部 1289 条</a><a href="../R1349/">R1349 →</a></nav>
+</div>
+</body>
+</html>

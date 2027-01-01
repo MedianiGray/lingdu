@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R1347 · 事实（画面、口播、代码均可指认）：①ffprobe 直读｜灵度参考库</title>
+<meta name="description" content="事实（画面、口播、代码均可指认）：①ffprobe 直读 1165.436 秒（19 分 25 秒）／1280×720／30fps／34962 帧／74,673,211 字节；发布 2026-12-27 08:00（整点，应为定时发布）；作">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-6) 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:var(--sp-2) var(--sp-6);font-size:var(--fs-3);color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:var(--fs-2);color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:var(--sp-1) var(--sp-5);background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;margin:22px 0 8px;font-size:var(--fs-2);color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:var(--sp-1) var(--sp-3);background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:var(--lh-3);margin:var(--sp-3) 0 14px;letter-spacing:-.01em}.src{font-size:var(--fs-3);color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:var(--fs-3);color:var(--mute);margin:0 0 18px}article p{margin:var(--sp-6) 0;color:#1B2B25}article strong{color:var(--ink);font-weight:var(--fw-2)}article blockquote{margin:var(--sp-6) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:var(--fs-4)}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:var(--sp-1) var(--sp-2);color:#14523E}.kw{margin:26px 0 0;padding-top:var(--sp-6);border-top:1px dashed var(--line);font-size:var(--fs-2);color:var(--mute);line-height:var(--lh-6)}.kw i{font-style:normal;color:var(--sub);margin-right:var(--sp-3)}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:var(--sp-1) var(--sp-2) 0 0;background:#fff}.basis{margin:var(--sp-7) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:var(--fs-3);color:var(--sub)}.pager{display:flex;gap:var(--sp-4);align-items:center;justify-content:center;margin:40px 0 0;padding-top:var(--sp-7);border-top:1px solid var(--line);font-size:var(--fs-3)}.pager a{border:1px solid var(--line);border-radius:8px;padding:var(--sp-3) var(--sp-6);background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 审核台账</a><span class="ttl">R1347</span><span class="tag">事实</span></header>
+<article>
+<div class="meta"><b>R1347</b><span>事实</span><span>待审</span><span>B 定性·风险</span></div>
+<h1>事实（画面、口播、代码均可指认）：①ffprobe 直读 1165.436 秒（19 分 25 秒）／1280×720／</h1>
+<p>事实（画面、口播、代码均可指认）：①ffprobe 直读 1165.436 秒（19 分 25 秒）／1280×720／30fps／34962 帧／74,673,211 字节；发布 2026-12-27 08:00（整点，应为定时发布）；作者「春风网络安全」抖音号 57012055049；赞 334／评 5／转 13／藏 203，藏赞 60.8%（本站迄今最高）、评赞 1.50%、转赞 3.89%。②形态为纯 PyCharm 全屏录屏、一镜到底、无字幕无章节无时间戳；片头约 18 秒为六 NODE 技能地图（01 软件安装／02 基础教程／03 核心编程／04 漏洞挖掘／05 网络攻防／06 攻防实战）叠大红字「网安学习教程」与字幕「不需要任何基础」。③项目名为「python基础 75 期」，左侧目录六模块（1-变量和数据类型／2-内置函数操作／3-字符串操作／4-列表、元组、字典／5-if语句／6-循环），本集文件为 <code>6-循环/1-while循环.py</code>；视频标题为「第三十三集」——三个编号体系并存。④教学内容与顺序：先跑 hello world 十次 → 讲两种写法（<code>while 1:</code> 为无限循环、用得少；能控制次数的写法）→ 给三件套（自定义变量初始值／while 条件／变量 = 变量 + 1）→ 以 <code>b = 1</code> 到 <code>&lt;= 10</code> 逐行推演数到 11 才不成立、恰好十次 → 泛化（初值、条件、步长均可改；步长改 2 则 1、3、5、7、9 共五次）→ 把上节「输入用户名密码判断登录」整段 if 放进 <code>while b &lt;= 5</code> 成「最多试五次」并现场运行 → 收尾「循环一般不单独打印，要和 if 结合」并提 break、留 continue 到 for。⑤关键原话：「能控制这个变量，就是在控制条件；能控制条件，就是在控制循环次数。」⑥代码实证（f/300 帧）：<code>b = 1</code> / <code>while b &lt;= 5:</code> / <code>name = input(&#x27;请输入用户名：&#x27;)</code> / <code>pwd = input(&#x27;请输入密码：&#x27;)</code> / <code>if name == "user123" and pwd == &#x27;pwd123&#x27;:</code> → 登录成功 / <code>else:</code> → 用户名或密码错误 / <code>b = b + 1</code>；另一段 <code>b = 1 / while b &lt;= 3: num = input("请输入数字：") / print(num) / b = b + 1</code>。⑦前四十秒为课程广告，原话含「用一辈子的时间为我所有的家人粉丝们…不收费不收费不收费…评论区留言学习，一键打包带走」——「不收费」为作者自述，未核。⑧录屏中 PyCharm 浮有 AI 工具条（AI 搜索／翻译／总结／复制／朗读）。</p>
+<div class="basis">依据：ffprobe／item.json 直读／390 帧抽取后单帧核 f/006（六 NODE 课程地图）、f/090（while 三件套注释与 b=10 起手）、f/300（循环应用两段完整代码）／本地 sherpa-onnx 转写全片口播 59 段（至 1160 秒）</div>
+<p class="src">来源：／ref/links/L404（第 33 集讲了 19 分钟 while）</p>
+</article>
+<nav class="pager"><a href="../R1346/">← R1346</a><a href="../">全部 1289 条</a><a href="../R1348/">R1348 →</a></nav>
+</div>
+</body>
+</html>

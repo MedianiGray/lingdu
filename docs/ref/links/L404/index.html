@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L404 · 第 33 集讲了 19 分钟 while：循环不是重复，是让裁判改判｜灵度参考库</title>
+<meta name="description" content="一、抓到了什么 1165.436 秒（19 分 25 秒）、1280×720、30fps、34962 帧、74,673,211 字节。作者「春风网络安全」（抖音号 57012055049），2026-12-27 08:00 发布（整点，应为">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-6) 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:var(--sp-2) var(--sp-6);font-size:var(--fs-3);color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:var(--fs-2);color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:var(--sp-1) var(--sp-5);background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;margin:22px 0 8px;font-size:var(--fs-2);color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:var(--sp-1) var(--sp-3);background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:var(--lh-3);margin:var(--sp-3) 0 14px;letter-spacing:-.01em}.src{font-size:var(--fs-3);color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:var(--fs-3);color:var(--mute);margin:0 0 18px}article p{margin:var(--sp-6) 0;color:#1B2B25}article strong{color:var(--ink);font-weight:var(--fw-2)}article blockquote{margin:var(--sp-6) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:var(--fs-4)}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:var(--sp-1) var(--sp-2);color:#14523E}.kw{margin:26px 0 0;padding-top:var(--sp-6);border-top:1px dashed var(--line);font-size:var(--fs-2);color:var(--mute);line-height:var(--lh-6)}.kw i{font-style:normal;color:var(--sub);margin-right:var(--sp-3)}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:var(--sp-1) var(--sp-2) 0 0;background:#fff}.basis{margin:var(--sp-7) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:var(--fs-3);color:var(--sub)}.pager{display:flex;gap:var(--sp-4);align-items:center;justify-content:center;margin:40px 0 0;padding-top:var(--sp-7);border-top:1px solid var(--line);font-size:var(--fs-3)}.pager a{border:1px solid var(--line);border-radius:8px;padding:var(--sp-3) var(--sp-6);background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 链接归档</a><span class="ttl">L404</span><span class="tag">编程与教程</span></header>
+<article>
+<div class="meta"><b>L404</b><span>2026-12-27</span><span>编程与教程</span><span>作品 7723550750608985353</span></div>
+<h1>第 33 集讲了 19 分钟 while：循环不是重复，是让裁判改判</h1>
+<p class="src">原文：<a href="https://v.douyin.com/a4_mAtO4b_I/" target="_blank" rel="noopener">https://v.douyin.com/a4_mAtO4b_I/</a></p>
+<p class="acct">春风网络安全（作品 7723550750608985353）</p>
+<p><strong>一、抓到了什么</strong></p>
+<p><strong>1165.436 秒（19 分 25 秒）、1280×720、30fps、34962 帧、74,673,211 字节</strong>。作者「春风网络安全」（抖音号 <strong>57012055049</strong>），<strong>2026-12-27 08:00 发布</strong>（整点，应为定时发布），距我抓取已五天。赞 <strong>334</strong>／评 5／转 13／藏 <strong>203</strong>。</p>
+<p><strong>藏赞 60.8%（203/334）</strong>——这是本站迄今第二高，仅次于 397 的 42.26% 之外那一档？不对，<strong>397 是 42.26%，本条 60.8% 更高，是本站迄今最高收藏率</strong>。评论 5 条、转发 13 次，<strong>典型的工具型内容指纹：不讨论、不转发、只存下来慢慢跟。</strong></p>
+<p>形态是<strong>纯 PyCharm 全屏录屏，一镜到底，无字幕、无章节、无时间戳</strong>。唯一一次"设计"在片头十八秒：<strong>六个 NODE 方块拼成一张技能地图</strong>——NODE 01 软件安装、02 基础教程、03 核心编程、04 漏洞挖掘、05 网络攻防、06 攻防实战，大红字「网安学习教程」压在中间，字幕「不需要任何基础」。<strong>这一集属于 NODE 03。</strong></p>
+<p><strong>二、它在讲什么</strong></p>
+<p>一课 nineteen 分钟，只讲 <code>while</code>，而且只讲一件事：<strong>怎么让 <code>while</code> 停下来。</strong></p>
+<p>顺序是：</p>
+<p>1. <strong>先跑一遍</strong>——<code>hello world</code> 打印十次，让你看见"循环"是什么样子。<br>2. <strong>讲两种写法</strong>。第一种是"控制不了次数的"：<code>while 1:</code> 这种条件永远成立的，<strong>是无限循环，用得很少</strong>。第二种是"能控制次数的"。<br>3. <strong>给三件套</strong>：<code>自定义变量初始值</code> → <code>while 条件:</code> → <code>变量 = 变量 + 1</code>（每轮重新赋值）。<br>4. <strong>逐行推演</strong>：<code>b = 1</code>，判 <code>b &lt;= 10</code> 成立 → 打印 → <code>b = b + 1</code> 变成 2 → <strong>回到判断</strong>，一直数到 11 才不成立，<strong>恰好 10 次</strong>。<br>5. <strong>泛化</strong>：初值不一定是 1、条件不一定是 10、自增不一定是加一；<strong>改成加二，次数会变少</strong>（1、3、5、7、9，五次）。<br>6. <strong>接到真实场景</strong>：把上一节的"输入用户名密码判断登录"整段 if，<strong>塞进 <code>while b &lt;= 5</code> 里</strong>，就成了"最多试五次"的登录程序。现场跑，错了两次、第三次对，提示还剩几次机会。<br>7. <strong>收尾点原则</strong>：「循环一般不用来单独打印一句，那没什么用；<strong>要和 if 结合起来</strong>」，顺带提一句 <code>break</code> 是退出循环的方式之一，<code>continue</code> 留到 for 那节讲。</p>
+<p><strong>三、真身</strong></p>
+<p><strong>一门课的第 33 集，不是短视频。</strong> 这是本站 refs 库里<strong>第一个 19 分钟的长教程样本</strong>，它和前面一百多条的性质完全不同：</p>
+<p>- 前面那些是"看完就懂"，这条是<strong>"跟着敲"</strong>；<br>- 前面那些能刷，这条<strong>不能刷——你一走神，光标就跑到你看不懂的地方了</strong>；<br>- 前面那些的信息在画面里，这条的信息<strong>在时间轴上</strong>，而它<strong>没有给任何章节标记</strong>。</p>
+<p><strong>教学法四步很清楚，值得记</strong>：<strong>先给效果（先跑给你看）→ 再逐行推演（拿变量代换把过程走一遍）→ 再举反例（改成 +2 会怎样）→ 最后落到场景（登录试五次）</strong>。</p>
+<p>这个顺序里最关键的是第二步：<strong>它不是用文字解释"循环会重复"，而是把 <code>b</code> 从 1 数到 11，让你跟着走一遍。</strong> 动词级的推演，比名词级的定义有用得多。</p>
+<p><strong>四、核验</strong></p>
+<p><strong>技术上全对，而且对得不含糊。</strong></p>
+<p>- <strong>三件套是标准范式</strong>：初值、条件、自增（或改变参与条件的量）。Python 的 <code>while</code> 没有内置计数器，<strong>必须自己维护</strong>，这一点它讲死了。<br>- <strong>死循环的成因讲对了</strong>：「如果只是两行代码，那个变量值就固定了，不管是一还是二，它永远小于 100 万，所以代码一直执行。」——<strong>问题不在语法，在于参与判断的那个东西不变。</strong><br>- <strong>全片最好的一句</strong>：「<strong>能控制这个变量，就是在控制条件；能控制条件，就是在控制循环次数。</strong>」这句话把 <code>while</code> 的本质说穿了，比任何教材的定义都利落。<br>- <strong>泛化算对了</strong>：从 1 到 10、步长 1 是十次；步长 2 是 1、3、5、7、9，<strong>五次</strong>，它说"次数一定会减少"，对。<br>- <strong>代码对</strong>：<code>b = 1</code> / <code>while b &lt;= 5:</code> / <code>b = b + 1</code> 用<strong>计数器</strong>而不是 <code>break</code>。零基础阶段这是<strong>正确的取舍</strong>——<code>break</code> 会让"条件什么时候变假"这件事变模糊，先用计数器把"可数"建立起来，再引入 <code>break</code>。</p>
+<p><strong>要标的问题</strong>：</p>
+<p>1. <strong>前四十秒是课程广告。</strong> 原话「用一辈子的时间为我所有的家人粉丝们……<strong>不收费不收费不收费</strong>，评论区留言学习，一键打包带走」。<strong>"不收费"是作者自述，我无法核实</strong>，按作者声明记录，不作事实采信。<br>2. <strong>19 分钟里零字幕、零章节、零时间轴标记。</strong> 一个 19 分钟的技术课，<strong>最该有的是"跳到第 8 分钟看三件套"这种能力，而它没有。</strong> 这是它最大的形式缺陷，不是内容缺陷。<br>3. <strong>三个编号体系并存，观众很难定位自己在哪。</strong> 视频标题是「第三十三集」（网络安全教程的集数）、项目名是「python基础 75 期」（班级期数）、文件在第 6 模块「循环」——<strong>三个号各说一件事</strong>。片头那张六 NODE 图本来正是为了解决这个，但它只出现了三秒就再没回来。<br>4. <strong>口播密度低。</strong> 大量"是不是""对吧""哎"，亲和度高但单位时间信息量小；同一套内容写成图文大约两三页。<strong>这是录屏课的常态，不算错，但要清楚自己在买什么——买的是"有个老师陪你敲"。</strong></p>
+<p><strong>五、拆三样</strong></p>
+<p><strong>判据一：循环不是重复，是让裁判改判。</strong></p>
+<p>初学者写死循环，<strong>不是不懂 <code>while</code> 这个词，是忘了在每个循环体里动一下那个"参与判断的东西"</strong>。所以这一节十九分钟真正教的不是语法，是<strong>"你得每轮都去动一下裁判"</strong>。</p>
+<p>这条能推得很远：<code>while</code> 的三件套、递归的终止条件、爬虫的重试上限、轮询的超时——<strong>全是"裁判什么时候改判"这一个问题换皮。</strong> 认准这个，就不容易写死循环。</p>
+<p><strong>判据二：零基础教学的正确顺序是「先跑给你看，再拆给你看」。</strong></p>
+<p>它开头先运行一遍打印十次，<strong>让你先有"这东西能干什么"的直觉，再讲"为什么"</strong>。反过来——先讲语法、再讲用途——是大多数教材的通病，也正是很多人学不下去的原因。<strong>先看见，再理解，这个次序不能倒。</strong></p>
+<p><strong>判据三：检验懂没懂，看能不能改，不看能不能背。</strong></p>
+<p>它让人改初值、改条件、改步长，还专门推了一步"步长改成 2 会怎样"。<strong>这一步是分水岭</strong>：能自己推出"次数会减少"，说明掌握了"变量—条件—次数"的因果链；只会照抄三件套，说明只是记住了形状。</p>
+<p><strong>这条对自己的项目也成立</strong>：判断一个教程值不值得跟，<strong>就看它有没有"改一改试试"的环节</strong>。有，是教你；没有，只是给你抄。</p>
+<p><strong>六、最小探针</strong></p>
+<p><strong>学 <code>while</code> 只需要记一句：每轮循环里必须有一个东西在变，否则条件永远不会变假。</strong></p>
+<p>三个立刻能跑的练习（按它的顺序，也是最好的顺序）：</p>
+<p>1. <strong>倒着数</strong>：把 <code>b = 1; while b &lt;= 5</code> 改成 <code>b = 5; while b &gt;= 1</code>，体会"条件方向"也是可改的。<br>2. <strong>改步长</strong>：<code>b = b + 2</code>，先猜次数再跑，<strong>猜错一次比跑对十次学得多</strong>。<br>3. <strong>挪位置</strong>：把 <code>b = b + 1</code> 从循环体末尾挪到 <code>if</code> 里面，看会发生什么。<strong>位置决定行为</strong>——这一条练熟了，以后调 bug 会快很多。</p>
+<p><strong>对日常写脚本最直接的一条</strong>：视频里那个「登录最多试五次」的结构，换个皮就是<strong>「抓取失败重试三次」</strong>——<code>while 试的次数 &lt; 上限:</code>、里面 try 一次、失败就 <code>次数 + 1</code>。<strong>你要写的几乎所有轮询和重试，都是这一节那个结构。</strong></p>
+<div class="kw"><i>关键词</i><span>while循环</span><span>Python</span><span>三件套</span><span>初值条件自增</span><span>死循环</span><span>计数器</span><span>登录重试5次</span><span>零基础</span><span>PyCharm录屏</span><span>第33集</span><span>六NODE课程图</span><span>藏赞60%</span><span>长教程样本</span></div>
+</article>
+<nav class="pager"><a href="../L403/">← L403</a><a href="../">全部 404 条</a><a aria-disabled="true">已是最后一条 →</a></nav>
+</div>
+</body>
+</html>
