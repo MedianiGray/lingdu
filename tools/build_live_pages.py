@@ -360,49 +360,21 @@ def _taxo_page(kind, key, title, sub, ds, canon):
     return 1
 
 
-def write_taxonomy(rows):
-    """按来源 / 按抓取日各出一套独立归档页：/live/s/<src>/ 与 /live/d/<YYYY-MM-DD>/
+def retire_taxonomy(rows):
+    """按来源 / 按日期 两套归档页停止印发，并把旧目录清掉。
 
-    给每条记录一个地址只是第一步；第二步是「从哪走进去」。来源和日期是这两个最自然的入口，
-    没有它们，1400+ 条只能靠人逐个碰 id。"""
-    base = "https://medianigray.github.io/lingdu/live"
-    srcs, days = {}, {}
-    order_s, order_d = [], []
-    for d in rows:
-        sk = str(d.get("src") or "unknown")
-        dk = iso_cn(d.get("captured_at"))[:10] or "unknown"
-        if sk not in srcs:
-            srcs[sk] = {"name": d.get("src_name") or sk, "items": []}
-            order_s.append(sk)
-        srcs[sk]["items"].append(d)
-        if dk not in days:
-            days[dk] = []
-            order_d.append(dk)
-        days[dk].append(d)
+    理由：同一批条目原来被四套入口各暴露一遍（全部 / 按来源 11 / 按日期 6 / 单条），
+    人进去只会在四张表之间来回跳。前台收敛成「一个列表 + 未读/已选/存疑 三筛选」，
+    单条页 /live/i/<id>/ 保留为底层可分享地址；来源与日期在条目行上本来就印着，
+    真要按来源翻，走 all.html（按日分组）或直接用浏览器搜索。
+    旧地址不偷偷留着装成两套并存，直接清；真被外部引用了会 404，这是明说的代价。"""
     n = 0
-    links_s = "".join('<a href="../s/%s/">%s %d</a>' % (esc(k), esc(srcs[k]["name"]), len(srcs[k]["items"]))
-                      for k in sorted(order_s, key=lambda x: -len(srcs[x]["items"])))
-    links_d = "".join('<a href="../d/%s/">%s %d</a>' % (esc(k), esc(k), len(days[k])) for k in order_d)
-    for k in order_s:
-        v = srcs[k]
-        n += _taxo_page("s", k, v["name"], "这个来源一共 %d 条，新的在上。" % len(v["items"]), v["items"],
-                        "%s/s/%s/" % (base, k))
-    for k in order_d:
-        n += _taxo_page("d", k, "%s · %d 条" % (k, len(days[k])), "这一天抓到的全部条目。", days[k],
-                        "%s/d/%s/" % (base, k))
-    # 入口页：/live/s/ 与 /live/d/ 各给一张总表，避免只有猜对 key 才进得去
-    for kind, title, links in (("s", "按来源", links_s), ("d", "按日期", links_d)):
-        d_dir = os.path.join(OUTDIR, "..", kind)
-        os.makedirs(d_dir, exist_ok=True)
-        body = TAXO_HEAD.replace("__TITLE__", title).replace("__SUB__", "点一个进去看这个分类下的全部条目。").replace(
-            "__ITEMS__", "").replace("__CANON__", "%s/%s/" % (base, kind)).replace(
-            "__NAV__", links).replace("__RELCSS__", "../../").replace("__RELLIVE__", "../").replace(
-            "__RELROOT__", "../../")
-        h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:12]
-        with open(os.path.join(d_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(body.replace("__HASH__", h))
-        n += 1
-    return n, len(order_s), len(order_d)
+    for kind in ("s", "d"):
+        d = os.path.join(OUTDIR, "..", kind)
+        if os.path.isdir(d):
+            n += len([x for x in os.listdir(d) if os.path.isdir(os.path.join(d, x))])
+            shutil.rmtree(d, ignore_errors=True)
+    return n
 
 
 def write_sitemap(rows):
@@ -410,18 +382,9 @@ def write_sitemap(rows):
     放在 /lingdu/sitemap.xml —— 子目录下的 robots.txt 爬虫不读（只读域名根），所以不放 robots。"""
     base = "https://medianigray.github.io/lingdu"
     urls = [("/live/", ""), ("/live/all.html", ""), ("/live/picks.html", ""), ("/live/how.html", ""),
-            ("/live/s/", ""), ("/live/d/", "")]
+            ]
     for d in rows:
         urls.append(("/live/i/%s/" % d["id"], iso_cn(d.get("captured_at"))[:10]))
-    seen = set()
-    for k in sorted({str(d.get("src") or "unknown") for d in rows}):
-        if k not in seen:
-            urls.append(("/live/s/%s/" % k, ""))
-            seen.add(k)
-    for k in [iso_cn(d.get("captured_at"))[:10] for d in rows]:
-        if k and k not in seen:
-            urls.append(("/live/d/%s/" % k, ""))
-            seen.add(k)
     parts = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     seen2 = set()
@@ -532,8 +495,8 @@ def main():
     print("写好 %d 页，跳过 %d 页（内容未变），清掉孤儿 %d 个" % (made, skipped, gone))
     print("地址形态：/live/i/<记录编号>/ （共 %d 条）" % len(keep))
 
-    tn, ns, nd = write_taxonomy(rows)
-    print("分类归档页：来源 %d 个、日期 %d 个（本轮新写/更新 %d 页）" % (ns, nd, tn))
+    gone_taxo = retire_taxonomy(rows)
+    print("分类归档页：已停印发 /live/s 与 /live/d，清掉旧目录 %d 个" % gone_taxo)
 
     ap, asize = write_all(rows)
     print("全量索引 %s（%d 字节，%d 条）" % (os.path.relpath(ap, ROOT), asize, len(rows)))

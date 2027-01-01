@@ -50,8 +50,10 @@ CASE_TXT = {
     "E": "我的上传",
     "F": "第五例 · 入党积极分子",
     "G": "第六例 · 计算机二级",
+    "H": "第七例 · 大学英语",
+    "I": "第八例 · 中国近现代史纲要",
 }
-ORDER = ["A", "B", "C", "D", "E", "F", "G"]
+ORDER = ["A", "B", "C", "D", "E", "F", "G", "H", "I"]
 
 # 副驾：一模块一行，每行只给一个入口（1 跳）
 SIDE_BY_KEY = {}
@@ -238,7 +240,7 @@ def render(d):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>灵度工坊 · 一屏看清这座站在哪</title>
-<meta name="description" content="灵度工坊入口地图：题库为主驾，六例 %(six)d 题加我的上传 %(upload)d 题共 %(total)d 题、%(nbanks)d 库，按例分行给；副驾是刷题台、知识卷、大纲、虚练台、模考、参考库、实时采集台、记录。一屏读完，点进去就是那个模块。">
+<meta name="description" content="灵度工坊入口地图：题库为主驾，%(ncases)d 例 %(six)d 题加我的上传 %(upload)d 题共 %(total)d 题、%(nbanks)d 库，按例分行给；副驾是刷题台、知识卷、大纲、虚练台、模考、参考库、实时采集台、记录。一屏读完，点进去就是那个模块。">
 <meta name="theme-color" content="#FCFCFA">
 <link rel="icon" href="./icon.svg">
 <style>%(css)s</style>
@@ -261,7 +263,7 @@ if(location.hash && location.hash.length>1){location.replace('./app/'+location.h
     <div class="card">
       <div class="hd"><b>主驾 · 题库</b><span>%(total)d 题 · %(nbanks)d 库</span></div>
       %(rows)s
-      <div class="sum">六例 %(six)d 题 ＋ 我的上传 %(upload)d 题 ＝ %(total)d 题。按例分行给，不合成一个总数。</div>
+      <div class="sum">%(ncases)d 例 %(six)d 题 ＋ 我的上传 %(upload)d 题 ＝ %(total)d 题。按例分行给，不合成一个总数。</div>
       <div class="chips">%(chips)s</div>
     </div>
     <div class="card">
@@ -282,6 +284,7 @@ if(location.hash && location.hash.length>1){location.replace('./app/'+location.h
 </html>
 """ % {"css": CSS, "rows": "\n      ".join(rows), "chips": chip_html,
        "side": "\n      ".join(side), "six": d["six"], "upload": d["upload"],
+        "ncases": len([c for c in ORDER if c != "E"]),
        "total": d["total"], "nbanks": d["nbanks"], "live": format(d["live"], ",")}
 
 
@@ -298,11 +301,11 @@ if __name__ == "__main__":
         sys.exit(0)
     if "--check" in sys.argv:
         d = gather()
-        print("题库：六例 %d ＋ 我的上传 %d ＝ %d 题 / %d 库" % (d["six"], d["upload"], d["total"], d["nbanks"]))
+        print("题库：%d 例 %d ＋ 我的上传 %d ＝ %d 题 / %d 库" % (len([c for c in ORDER if c != "E"]), d["six"], d["upload"], d["total"], d["nbanks"]))
         print("模块页数：", d["mods"])
         print("采集台：%d 条" % d["live"])
         print("首页现有：%s 字节" % (os.path.getsize(HOME) if os.path.exists(HOME) else "无"))
         sys.exit(0)
     d = build()
-    print("首页地图已写：%d 字节（六例 %d + 我的上传 %d = %d 题 / %d 库）"
-          % (os.path.getsize(HOME), d["six"], d["upload"], d["total"], d["nbanks"]))
+    print("首页地图已写：%d 字节（%d 例 %d + 我的上传 %d = %d 题 / %d 库）"
+          % (os.path.getsize(HOME), len([c for c in ORDER if c != "E"]), d["six"], d["upload"], d["total"], d["nbanks"]))

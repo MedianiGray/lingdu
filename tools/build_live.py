@@ -119,6 +119,11 @@ ul.live li.pkd .lt a{color:var(--dim)}
 .pkbar button:disabled{opacity:.45;cursor:default}
 .pkbar .pks{flex:1 1 100%;min-width:0;text-align:right;font-size:11.5px;color:var(--dim);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.has-pk main{padding-bottom:120px}
+/* 存疑按钮：只在条目行尾，小、不抢眼，标了就变深 */
+ul.live .dbt{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:1px 7px;
+  font:inherit;font-size:11.5px;line-height:1.7;color:var(--dim);cursor:pointer}
+ul.live .dbt.on{border-color:#6b2b2b;background:#6b2b2b;color:#fff}
+.filters button b{font-weight:600;font-size:11px;opacity:.75;margin-left:2px}
 """
 
 
@@ -504,15 +509,17 @@ def main():
         srclink = ('<a class="so" href="%s" target="_blank" rel="noopener" '
                    'style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">原文↗</a>'
                    % e(it.get("u"))) if it.get("u") else ""
+        dbt = ('<button class="dbt" type="button" data-id="%s" title="标为存疑：要回源核的">存疑</button>'
+               % e(it.get("id")))
         rows.append(
-            '<li data-s="%s" data-at="%s" data-track="%s" data-rel="%s" data-id="%s">'
+            '<li data-s="%s" data-at="%s" data-track="%s" data-rel="%s" data-id="%s" data-st="" data-new="0">'
             '<label class="pk" title="记下这条"><input type="checkbox" data-id="%s" aria-label="记下这条"><i></i></label>'
             '<div class="lt"><a href="i/%s/">%s</a></div>'
-            '<div class="lm"><i>%s</i><i>%s</i><i>%s</i>%s%s</div>%s%s</li>' % (
+            '<div class="lm"><i>%s</i><i>%s</i><i>%s</i>%s%s%s</div>%s%s</li>' % (
                 e(it.get("s")), e(it.get("at") or ""), tr, rel, e(it.get("id")),
                 e(it.get("id")),
                 e(it.get("id")), e(it.get("t")), e(it.get("a")),
-                fmt_at(it.get("at")), e(it.get("lv") or "事实"), tags, srclink,
+                fmt_at(it.get("at")), e(it.get("lv") or "事实"), tags, dbt, srclink,
                 ('<div class="lw">%s</div>' % e(w)) if w else "", kline))
 
     src_rows = []
@@ -522,19 +529,14 @@ def main():
                 e(s.get("name")), e(s.get("st")), e(s.get("st")),
                 s.get("n", 0), e(s.get("err") or "—")))
 
-    src_btns = ['<button class="on" data-f="">全部 %d</button>' % len(items)]
-    for s in srcs:
-        n = sum(1 for i in items if i.get("s") == s.get("id"))
-        src_btns.append('<button data-f="%s">%s %d</button>' % (e(s.get("id")), e(s.get("name")), n))
-
-    # 主题轨：按「跟你哪条线有关」分，不按媒体名分
-    trk_cnt = {}
-    for tr, _rel, _use in cal:
-        trk_cnt[tr] = trk_cnt.get(tr, 0) + 1
-    trk_btns = ['<button class="on" data-t="">全部主题 %d</button>' % len(items)]
-    for k, name, _kws in TRACKS:
-        trk_btns.append('<button data-t="%s">%s %d</button>' % (k, name, trk_cnt.get(k, 0)))
-    trk_btns.append('<button data-t="news">时事与消费 %d</button>' % trk_cnt.get("news", 0))
+    # 一套筛选就够：全部 / 未读 / 已选 / 存疑。来源与主题不再各占一行按钮——
+    # 同一批条目被四套导航各暴露一遍，人只会在里面迷路。来源在每条下面已经印着。
+    st_btns = ['<button class="on" data-st="">全部 %d</button>' % len(items),
+               '<button data-st="new">未读 <b>0</b></button>',
+               '<button data-st="keep">已选 <b>0</b></button>',
+               '<button data-st="doubt">存疑 <b>0</b></button>']
+    trk_btns = ['未读＝上次来过之后新抓的；已选＝勾了「记下来」进库的；存疑＝你标了要回源核的。'
+                '三个都能点第二下取消，回到全部。主题与「距你」是<b>机器粗判</b>，判偏了跟我说，别当结论。']
 
     warn = ""
     if stale_min >= 120:
@@ -564,7 +566,7 @@ def main():
 <h1>实时采集台</h1>
 <p>按小时抓公开源，照录未核验，去向本人定。<a href="how.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">怎么抓、怎么验 →</a></p>
 <div class="meta-bar"><span>库内 <b>%d</b> 条</span><span>本页 <b>%d</b> 条</span><span>最近入库 <b>%s</b></span><span>数据生成 <b>%s</b></span></div>
-<p style="font-size:13px;margin:8px 0 0"><a href="all.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">全部记录 →</a> · <a href="s/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">按来源 →</a> · <a href="d/" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">按日期 →</a> · <a href="picks.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">我记下的 →</a></p>
+<p style="font-size:13px;margin:8px 0 0"><a href="all.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">全部记录 →</a> · <a href="picks.html" style="color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)">我记下的 →</a></p>
 <div class="newbar" id="newbar" hidden></div>
 <div class="pick" id="pick" hidden></div>
 %s
@@ -572,9 +574,8 @@ def main():
 <h3>源状态</h3>
 <table class="srcs"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>源</th><th>状态</th><th>条数</th><th>说明</th></tr></thead><tbody>%s</tbody></table>
 <h3>条目</h3>
-<div class="filters" data-kind="src">%s</div>
-<div class="filters" data-kind="track">%s</div>
-<div class="fhint">上一行按媒体分，下一行按「跟你哪条线有关」分，两行能叠着用。主题与「距你」都是<b>机器粗判</b>，判偏了跟我说，别当结论。</div>
+<div class="filters" data-kind="state">%s</div>
+<div class="fhint">%s</div>
 <div class="pkbar" id="pkbar" hidden>
 <span class="pkn">已选 <b id="pknum">0</b> 条</span>
 <button class="go" id="pkgo" type="button">记下来</button>
@@ -582,7 +583,7 @@ def main():
 <span class="pks" id="pks"></span>
 </div>
 <ul class="live">%s</ul>
-<div class="emptybox"><b>本页只印发最近 %d 条</b>（库里一共 %d 条）。不是丢了：整页内联 600 条时这页会涨到 569KB、首屏要等十几秒，看着就像卡死，所以改成只印发最近的；要更多往库里取，别把 600 调回来。这些条目只是被抓回来的公开信息，<b>没有经过核验，也没有写去向</b>。要用请自己回源核对；判断归判断，事实归事实。采集规则写在 <a href="../ref/notes/">处理规则页 · 交接作业单</a>，这一块怎么配、怎么验写在 <a href="how.html">采集台怎么配、怎么验</a>，采集器是仓库里的 <code>tools/live_collect.py</code>，源清单是 <code>data/live/sources.json</code>。入库走 <code>tools/live_to_db.py</code>，表结构见 <code>data/live/schema.sql</code>（<code>public.live_items</code>）：只写「收」到的字段，<code>state</code> 从 <code>pending</code> 起，去向字段机器不写；没配密钥就不写库，上面那块会如实标「未接库」而不是装作写进去了。</div>
+<div class="emptybox"><b>本页只印发最近 %d 条</b>（库里一共 %d 条）。不是丢了：整页内联 600 条时这页会涨到 569KB、首屏要等十几秒，看着就像卡死，所以改成只印发最近的；要更多往库里取，别把 600 调回来。这些条目只是被抓回来的公开信息，<b>没有经过核验，也没有写去向</b>。要用请自己回源核对；判断归判断，事实归事实。采集规则写在 <a href="../ref/notes/">处理规则页 · 交接作业单</a>，这一块怎么配、怎么验写在 <a href="how.html">采集台怎么配、怎么验</a>，采集器是仓库里的 <code>tools/live_collect.py</code>，源清单是 <code>data/live/sources.json</code>。入库走 <code>tools/live_to_db.py</code>，表结构见 <code>data/live/schema.sql</code>（<code>public.live_items</code>）：只写「收」到的字段，<code>state</code> 从 <code>pending</code> 起，去向字段机器不写；没配密钥就不写库，上面那块会如实标「未接库」而不是装作写进去了。勾选「记下来」与「存疑」现在先记本机：往库里写的口子被表的行级策略挡着（实测 42501／HTTP 401），要开就照 <code>tools/sql/07-live-picks-anon-insert.sql</code> 在 Supabase 的 SQL Editor 里执行一次，前端不用改，下一次写入就会成功、「库里共记」跟着涨。</div>
 </main>
 <footer>灵度工坊 · 实时采集台 · 静态页、无追踪、无第三方脚本</footer>
 <script src="../../ref/motion-kit.js"></script>
@@ -594,7 +595,7 @@ def main():
   var bar = document.getElementById('newbar');
   var pick = document.getElementById('pick');
   var KEY = 'ld.live.seen';
-  var state = { s: '', t: '' };
+  var state = { st: '' };
 
   function fmt(ms){ var d = new Date(ms), p = function(n){ return (n<10?'0':'')+n; };
     return (d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
@@ -604,27 +605,51 @@ def main():
 
   function visible(){ return list.filter(function(l){ return !l.hidden; }); }
 
-  /* 两行筛选可叠加：媒体 × 主题 */
+  /* 一套筛选：全部 / 未读 / 已选 / 存疑。条目只需一个状态字段，不再叠两维 */
   function apply(){
     for (var k=0;k<list.length;k++){
-      var li = list[k];
-      var okS = !state.s || li.getAttribute('data-s') === state.s;
-      var okT = !state.t || li.getAttribute('data-track') === state.t;
-      li.hidden = !(okS && okT);
+      var li = list[k], ok = true;
+      if (state.st === 'new') ok = li.getAttribute('data-new') === '1';
+      else if (state.st === 'keep') ok = li.getAttribute('data-st') === 'keep';
+      else if (state.st === 'doubt') ok = li.getAttribute('data-st') === 'doubt';
+      li.hidden = !ok;
     }
     recount();
+  }
+  window.__ldLiveApply = apply;
+
+  /* 「已选／存疑」的标记由下面那段写库脚本维护，它改完就把这里重算一遍 */
+  function chipCount(){
+    var c = {n:0, k:0, d:0};
+    for (var i=0;i<list.length;i++){
+      if (list[i].getAttribute('data-new') === '1') c.n++;
+      var s = list[i].getAttribute('data-st');
+      if (s === 'keep') c.k++;
+      if (s === 'doubt') c.d++;
+    }
+    var m = {'new': c.n, keep: c.k, doubt: c.d};
+    for (var key in m){
+      var b = document.querySelector('.filters [data-st="' + key + '"] b');
+      if (b) b.textContent = m[key];
+    }
   }
 
   for (var g=0; g<groups.length; g++){
     (function(box){
-      var kind = box.getAttribute('data-kind') === 'track' ? 't' : 's';
       box.addEventListener('click', function(e){
         var b = e.target.closest('button');
         if (!b) return;
+        var v = b.getAttribute('data-st') || '';
         var bs = box.querySelectorAll('button');
         for (var j=0;j<bs.length;j++) bs[j].classList.remove('on');
-        b.classList.add('on');
-        state[kind] = b.getAttribute(kind === 't' ? 'data-t' : 'data-f') || '';
+        if (v && state.st === v){
+          /* 再点一下同一枚＝取消，回到全部 */
+          state.st = '';
+          bs[0].classList.add('on');
+        } else {
+          state.st = v;
+          b.classList.add('on');
+        }
         apply();
       });
     })(groups[g]);
@@ -632,6 +657,7 @@ def main():
 
   /* 未读账：只算「当前筛选下看得见的那批」，筛了就跟着变 */
   function recount(){
+    chipCount();
     var vis = visible(), fresh = 0;
     for (var i=0;i<vis.length;i++){
       var ts = Date.parse(vis[i].getAttribute('data-at') || '');
@@ -656,7 +682,10 @@ def main():
     mk.type = 'button'; mk.textContent = '标为已读';
     mk.onclick = function(){
       try { localStorage.setItem(KEY, String(Date.now())); } catch(e){}
-      for (var q=0;q<list.length;q++) list[q].classList.remove('isnew');
+      for (var q=0;q<list.length;q++){
+        list[q].classList.remove('isnew');
+        list[q].setAttribute('data-new', '0');
+      }
       last = Date.now();
       recount();
     };
@@ -711,7 +740,9 @@ def main():
 
   for (var n=0;n<list.length;n++){
     var t0 = Date.parse(list[n].getAttribute('data-at') || '');
-    if (last > 0 && t0 && t0 > last) list[n].classList.add('isnew');
+    var isnew = !!(last > 0 && t0 && t0 > last);
+    list[n].setAttribute('data-new', isnew ? '1' : '0');
+    if (isnew) list[n].classList.add('isnew');
   }
 
   apply();
@@ -733,7 +764,21 @@ def main():
   var st = document.getElementById('pks');
   var boxes = [].slice.call(document.querySelectorAll('ul.live .pk input'));
   var picked = {};
-  var DK = 'ld.live.dev', SK = 'ld.live.pick', SD = 'ld.live.saved';
+  var DK = 'ld.live.dev', SK = 'ld.live.pick', SD = 'ld.live.saved', SQ = 'ld.live.doubt';
+
+  /* 条目三态只有一处落点：li 的 data-st。上面那段筛选就按它算「已选／存疑」 */
+  function markSt(id, v){
+    var li = document.querySelector('ul.live li[data-id="' + id + '"]');
+    if (!li) return;
+    li.setAttribute('data-st', v || '');
+    if (window.__ldLiveApply) window.__ldLiveApply();
+  }
+  function lsGet(k){
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(k) || '[]'); } catch(e) { a = []; }
+    return Array.isArray(a) ? a : [];
+  }
+  function lsPut(k, a){ try { localStorage.setItem(k, JSON.stringify(a)); } catch(e) {} }
 
   function dev(){
     var d = '';
@@ -766,14 +811,15 @@ def main():
     ids.forEach(function(id){
       var b = document.querySelector('.pk input[data-id="' + id + '"]');
       if (b && b.parentNode.parentNode) b.parentNode.parentNode.classList.add('pkd');
+      markSt(id, 'keep');
     });
   }
   function applySaved(){
-    var a = [];
-    try { a = JSON.parse(localStorage.getItem(SD) || '[]'); } catch(e) { a = []; }
+    var a = lsGet(SD);
     (a || []).forEach(function(id){
       var b = document.querySelector('.pk input[data-id="' + id + '"]');
       if (b && b.parentNode.parentNode) b.parentNode.parentNode.classList.add('pkd');
+      markSt(id, 'keep');
     });
   }
   function paint(){
@@ -805,13 +851,72 @@ def main():
     // 那个函数不存在，接口 404，于是「我记过的」永远回填不上，只能靠本机 localStorage 撑。
     call('rpc/live_my_picks_full', {p_device: dev()}).then(function(r){ return r.json(); }).then(function(rows){
       if (!Array.isArray(rows)) return;
-      var ids = [];
-      rows.forEach(function(x){ if (x && x.item_id) ids.push(x.item_id); });
-      if (!ids.length) return;
-      ids.forEach(function(id){ picked[id] = 1; });
-      sync(); save(); paint(); markSaved(ids);
+      var ids = [], db = [];
+      rows.forEach(function(x){
+        if (!x || !x.item_id) return;
+        db.push(x);
+        if (x.action === 'doubt'){
+          markSt(x.item_id, 'doubt');
+          if (doubt.indexOf(x.item_id) < 0) doubt.push(x.item_id);
+        } else {
+          ids.push(x.item_id);
+          picked[x.item_id] = 1;
+        }
+      });
+      lsPut(SQ, doubt);
+      sync(); save(); paint();
+      if (ids.length) markSaved(ids);
     }).catch(function(){});
   }
+
+  /* 存疑：本机先标，再往库里记一条 action=doubt。粗判要回源核的条目走这条线，
+     免得跟「已选」混成一堆——已选是定下来的，存疑是还没判完的。 */
+  var doubt = lsGet(SQ);
+  function dbtFlush(){
+    lsPut(SQ, doubt);
+    [].forEach.call(document.querySelectorAll('ul.live .dbt'), function(b){
+      var id = b.getAttribute('data-id');
+      var on = doubt.indexOf(id) >= 0;
+      b.classList.toggle('on', on);
+      b.textContent = on ? '存疑✓' : '存疑';
+      if (on) markSt(id, 'doubt');
+    });
+  }
+  function call1(row){
+    return call('live_picks', row).then(function(x){
+      if (!x.ok && x.status !== 409) throw new Error('HTTP ' + x.status);
+    });
+  }
+  [].forEach.call(document.querySelectorAll('ul.live .dbt'), function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-id');
+      var i = doubt.indexOf(id);
+      if (i >= 0){
+        /* 只在本机取消：库里那行删不掉（RLS 只给 insert），如实说，不装作撤回了 */
+        doubt.splice(i, 1);
+        markSt(id, '');
+        dbtFlush();
+        st.textContent = '本机取消存疑；库里那条还在（只给 insert，删不了），回源核完在审核台处理。';
+        paint();
+        return;
+      }
+      doubt.push(id);
+      markSt(id, 'doubt');
+      dbtFlush();
+      if (!ON){ st.textContent = '本机标了 ' + doubt.length + ' 条存疑（未接库，换设备看不到）'; paint(); return; }
+      call1({item_id: id, action: 'doubt', device: dev()})
+        .then(function(){ st.textContent = '存疑已记：本机 ' + doubt.length + ' 条'; paint(); })
+        .catch(function(err){
+          st.textContent = '存疑没写进库：' + (err && err.message ? err.message : '网络不通') + '（本机已标）';
+          paint();
+        });
+    });
+  });
+
+  /* 本机存的存疑与记过的一进来就还原成 li 的 data-st，否则筛选会是空的 */
+  applySaved();
+  doubt.forEach(function(id){ markSt(id, 'doubt'); });
+  dbtFlush();
 
   boxes.forEach(function(b){
     b.addEventListener('change', function(){
@@ -873,7 +978,7 @@ def main():
 </script>
 </body>
 </html>""" % (CSS, db_total, len(items), ago_text, built or "还没跑过",
-              runbar_html(load_run()), warn, "".join(src_rows), "".join(src_btns),
+              runbar_html(load_run()), warn, "".join(src_rows), "".join(st_btns),
               "".join(trk_btns), "".join(rows), len(items), db_total, json.dumps(pub, ensure_ascii=False))
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

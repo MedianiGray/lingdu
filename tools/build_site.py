@@ -738,7 +738,8 @@ for k, b in (payload.get("banks") or {}).items():
 ent_rows.sort(key=lambda r: (-r[2]))
 CASE_TXT = {"A": "第一例 · HCIA-AI", "B": "第二例 · 云赛道", "C": "第三例 · 基础软件",
             "D": "第四例 · 网络赛道", "E": "我的上传", "F": "第五例 · 入党积极分子",
-            "G": "第六例 · 计算机二级"}
+            "G": "第六例 · 计算机二级", "H": "第七例 · 大学英语",
+            "I": "第八例 · 中国近现代史纲要"}
 
 kn_stats = {}
 for _kid in ("hist-gangyao", "mao-articles"):
@@ -773,7 +774,7 @@ except Exception as _e:  # 模块页挂了不影响主站
 # 虚练台的四个子模式、知识卷的每一卷也各有自己的页。首页顶栏"更多"里有总目录 /m/。
 MODS = [
     ("plat", "平台概览", "站点定位、能力与入口", "站"),
-    ("bank", "题库", "六例 14 库，按库刷、按段刷", "库"),
+    ("bank", "题库", "八例 25 库，按库刷、按段刷", "库"),
     ("security", "网安大纲", "网盾大师课 V7.0 全量节点，可勾进度", "安"),
     ("cloud", "云盘资料", "班级云库里的网盘分享清单，带提取码", "盘"),
     ("vendors", "机构资料", "网盾 / 360 智榜样 / 众元，公开页各存一份", "构"),
@@ -1123,7 +1124,7 @@ def _finish_index():
         import build_home_map as _hm
         _hm.split_off_app(p)
         _d = _hm.build()
-        print("  首页：一屏地图 %d 字节（六例 %d + 我的上传 %d = %d 题 / %d 库），刷题台在 /app/"
+        print("  首页：一屏地图 %d 字节（%d 例 %d + 我的上传 %d = %d 题 / %d 库），刷题台在 /app/"
               % (os.path.getsize(p), _d["six"], _d["upload"], _d["total"], _d["nbanks"]))
     except Exception as e:
         print("  首页地图生成跳过：", e)
