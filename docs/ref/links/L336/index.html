@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L336 · 当代计算机大学生：判断奇偶与不准写 bug 之间的落差｜灵度参考库</title>
+<meta name="description" content="一、抓到了什么 21.686 秒、720×1280、30fps、650 帧、3,478,154 字节。作者「程序员码牛」（抖音号 it_niuniu），2026-10-10 19:13 发布。赞 8,089／评 588／转 883／藏 35">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-6) 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:var(--sp-2) var(--sp-6);font-size:var(--fs-3);color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:var(--fs-2);color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:var(--sp-1) var(--sp-5);background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;margin:22px 0 8px;font-size:var(--fs-2);color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:var(--sp-1) var(--sp-3);background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:var(--lh-3);margin:var(--sp-3) 0 14px;letter-spacing:-.01em}.src{font-size:var(--fs-3);color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:var(--fs-3);color:var(--mute);margin:0 0 18px}article p{margin:var(--sp-6) 0;color:#1B2B25}article strong{color:var(--ink);font-weight:var(--fw-2)}article blockquote{margin:var(--sp-6) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:var(--fs-4)}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:var(--sp-1) var(--sp-2);color:#14523E}.kw{margin:26px 0 0;padding-top:var(--sp-6);border-top:1px dashed var(--line);font-size:var(--fs-2);color:var(--mute);line-height:var(--lh-6)}.kw i{font-style:normal;color:var(--sub);margin-right:var(--sp-3)}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:var(--sp-1) var(--sp-2) 0 0;background:#fff}.basis{margin:var(--sp-7) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:var(--fs-3);color:var(--sub)}.pager{display:flex;gap:var(--sp-4);align-items:center;justify-content:center;margin:40px 0 0;padding-top:var(--sp-7);border-top:1px solid var(--line);font-size:var(--fs-3)}.pager a{border:1px solid var(--line);border-radius:8px;padding:var(--sp-3) var(--sp-6);background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 链接归档</a><span class="ttl">L336</span><span class="tag">热梗与流行文化</span></header>
+<article>
+<div class="meta"><b>L336</b><span>2026-10-10</span><span>热梗与流行文化</span><span>作品 7694876907388669225</span></div>
+<h1>当代计算机大学生：判断奇偶与不准写 bug 之间的落差</h1>
+<p class="src">原文：<a href="https://v.douyin.com/LGycGF5_Jko/" target="_blank" rel="noopener">https://v.douyin.com/LGycGF5_Jko/</a></p>
+<p class="acct">程序员码牛（作品 7694876907388669225）</p>
+<p><strong>一、抓到了什么</strong></p>
+<p><strong>21.686 秒、720×1280、30fps、650 帧、3,478,154 字节</strong>。作者「程序员码牛」（抖音号 it_niuniu），<strong>2026-10-10 19:13 发布</strong>。赞 8,089／评 588／转 883／藏 359——<strong>评赞 7.27%（本批最高）、转赞 10.92%、藏赞 4.44%（本批最低）</strong>。</p>
+<p>画面：多人对镜喊话，顶部黄标签「<strong>当代计算机大学生</strong>」。结尾是<strong>整屏 IDE 代码竖直滚动</strong>＋底部四色彩条。</p>
+<p><strong>二、它讲了什么</strong></p>
+<p>一段「老师布置作业」的小品：</p>
+<p>「今天要求大家用 <strong>C 语言</strong>」「去<strong>判断数字的奇偶性</strong>」「要求不指望 bug」「<strong>要求不准写 bug</strong>」「大家一定要仔细」「怎么杂交了（应为『交接了』）」「这么快」「我看看」「急吗」。</p>
+<p><strong>三、真身</strong></p>
+<p><strong>一条「作业荒诞性」的情景短剧。</strong></p>
+<p>它演的不是学生，是<strong>那个把「判断奇偶」讲成重大工程的要求</strong>。</p>
+<p><strong>四、核验（三档分开）</strong></p>
+<p><strong>事实层</strong></p>
+<p>- 参数与数据如上（ffprobe ＋ item.json 直读）。<br>- 纯原创短剧，<strong>无外部信源</strong>，不转述任何报道。<br>- <strong>「判断奇偶」在 C 语言里是一行判断</strong>（<code>if (n % 2 == 0)</code>）。而片中的语气把它讲成了需要「仔细」「不准写 bug」的大项目——<strong>这个反差就是全片的笑点。</strong><br>- 「怎么杂交了」应为「<strong>怎么交接了</strong>」的 ASR 误识。</p>
+<p><strong>推论层</strong></p>
+<p><strong>评赞 7.27% 是本批最高，藏赞 4.44% 是本批最低。这个组合很特殊：观众很想说话，但不想存下来。</strong></p>
+<p>- 想说话，因为<strong>每个计算机学生都被这样要求过</strong>——痛点共鸣。<br>- 不想存，因为<strong>它不提供任何可用的东西</strong>——没有代码、没有方法，只有情绪。</p>
+<p><strong>这是「共鸣型内容」的指纹：高评论、低收藏。</strong></p>
+<p>而它与 123（MC 攻略，藏赞 25.94% / 评赞 0.93%）正好构成一对<strong>精确的反例</strong>：<strong>攻略存，段子评。</strong></p>
+<p><strong>判断层</strong></p>
+<p><strong>这条真正的靶子不是学生，是「教学要求的措辞」。</strong></p>
+<p>「判断奇偶」是个练习，「不准写 bug」是个不可能的要求。<strong>把这两句放进同一个作业里，作业就变成了荒诞剧。</strong></p>
+<p>这也是计算机教育的真实困境：<strong>入门练习的难度，和考核要求的严格度，长期不匹配。</strong></p>
+<p><strong>五、拆三样</strong></p>
+<p><strong>机制一 · 用「不准写 bug」当核心台词。</strong> 这是全片最狠的一句——<strong>bug 是写出来的，不是「允许」出来的。</strong>「不准写」这个措辞本身就把技术问题变成了纪律问题。</p>
+<p><strong>机制二 · 用多人对镜喊话。</strong> 不是一个人在演，是<strong>一群人轮流喊</strong>，制造「这是集体经验」的感觉。<strong>单人吐槽是抱怨，多人喊话是共识。</strong></p>
+<p><strong>机制三 · 用整屏 IDE 代码收尾。</strong> <strong>代码在滚，没人读得懂</strong>——这一帧就是对「作业」本身的回答：<strong>它存在，它重要，但它不进入脑子。</strong></p>
+<p><strong>六、最小探针</strong></p>
+<p><strong>探针一：数一下判断奇偶要几行。</strong> 一行。<strong>知道这个，就知道片子为什么好笑。</strong></p>
+<p><strong>探针二：看评藏比。</strong> 评赞 <strong>7.27%</strong>（最高）／藏赞 <strong>4.44%</strong>（最低）——<strong>只看这两个数就能判它是段子，不是教程。</strong></p>
+<p><strong>探针三：问「这条教了什么」。</strong> 答案是<strong>零</strong>。它不教任何东西，只确认一种共同经历。<strong>承认这一点，才不会把它误当学习素材。</strong></p>
+<p><strong>本质落点</strong></p>
+<p><strong>这条的价值不在搞笑，在它精确地指出了一件事：计算机教育里，「要求」和「练习」经常不在同一个量级上。</strong></p>
+<p>「判断奇偶」是个五分钟的练习；「不准写 bug」是个终身的修行。<strong>把终身的修行挂在五分钟的练习上，学生就只能学会一件事：先把作业交了。</strong></p>
+<p>而它的数据形态恰好证明这一点：<strong>高评论、低收藏</strong>——<strong>观众认同的不是内容，是处境。</strong> 认同处境的人会说话，不会收藏——<strong>因为处境不需要存起来，它每天都在。</strong></p>
+<div class="kw"><i>关键词</i><span>计算机教育</span><span>C 语言</span><span>判断奇偶</span><span>不准写bug</span><span>作业</span><span>情景短剧</span><span>共鸣型内容</span><span>评藏比</span><span>教学要求</span></div>
+</article>
+<nav class="pager"><a href="../L335/">← L335</a><a href="../">全部 337 条</a><a href="../L337/">L337 →</a></nav>
+</div>
+</body>
+</html>
