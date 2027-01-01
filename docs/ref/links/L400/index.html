@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L400 · 七天里生出来的四把刀：四个「只做被看见那一层」的开源项目｜灵度参考库</title>
+<meta name="description" content="一、抓到了什么 118.710 秒、1280×720（标称 1920×1080，实为 720p）、30fps、3560 帧、15,733,899 字节。作者「烧 token 的岁岁」（抖音号 77538475171，主页 12 个作品），签">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-6) 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:var(--sp-2) var(--sp-6);font-size:var(--fs-3);color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:var(--fs-2);color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:var(--sp-1) var(--sp-5);background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;margin:22px 0 8px;font-size:var(--fs-2);color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:var(--sp-1) var(--sp-3);background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:var(--lh-3);margin:var(--sp-3) 0 14px;letter-spacing:-.01em}.src{font-size:var(--fs-3);color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:var(--fs-3);color:var(--mute);margin:0 0 18px}article p{margin:var(--sp-6) 0;color:#1B2B25}article strong{color:var(--ink);font-weight:var(--fw-2)}article blockquote{margin:var(--sp-6) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:var(--fs-4)}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:var(--sp-1) var(--sp-2);color:#14523E}.kw{margin:26px 0 0;padding-top:var(--sp-6);border-top:1px dashed var(--line);font-size:var(--fs-2);color:var(--mute);line-height:var(--lh-6)}.kw i{font-style:normal;color:var(--sub);margin-right:var(--sp-3)}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:var(--sp-1) var(--sp-2) 0 0;background:#fff}.basis{margin:var(--sp-7) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:var(--fs-3);color:var(--sub)}.pager{display:flex;gap:var(--sp-4);align-items:center;justify-content:center;margin:40px 0 0;padding-top:var(--sp-7);border-top:1px solid var(--line);font-size:var(--fs-3)}.pager a{border:1px solid var(--line);border-radius:8px;padding:var(--sp-3) var(--sp-6);background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 链接归档</a><span class="ttl">L400</span><span class="tag">操作系统与内核</span></header>
+<article>
+<div class="meta"><b>L400</b><span>2027-01-01</span><span>操作系统与内核</span><span>作品 7725386576028902138</span></div>
+<h1>七天里生出来的四把刀：四个「只做被看见那一层」的开源项目</h1>
+<p class="src">原文：<a href="https://v.douyin.com/phsedXOQLNk/" target="_blank" rel="noopener">https://v.douyin.com/phsedXOQLNk/</a></p>
+<p class="acct">烧 token 的岁岁（作品 7725386576028902138）</p>
+<p><strong>一、抓到了什么</strong></p>
+<p><strong>118.710 秒、1280×720（标称 1920×1080，实为 720p）、30fps、3560 帧、15,733,899 字节</strong>。作者「烧 token 的岁岁」（抖音号 <strong>77538475171</strong>，主页 12 个作品），签名档「分享实用 Skill，挖掘 GitHub 优质开源项目／AI 工具实测｜自动化工作流｜效率提升／不只分享工具，更教你真正用起来」。<strong>2027-01-01 20:04 发布</strong>——我抓到时赞 <strong>18</strong>、评 0、转 7、藏 4，发布约半小时。</p>
+<p>形态是<strong>浅色渐变底上的圆角玻璃卡</strong>，四色分工固定：<strong>蓝＝Smooth、绿＝Tinydroid、橙＝PocketNT、紫＝Wet Pixels</strong>，一路贯到底。人物小窗常驻右下角。结构四段：</p>
+<p>- <strong>开场四卡并排</strong>，把四个星数一次亮完：Smooth <strong>13,371</strong>、Tinydroid <strong>3,788</strong>、PocketNT <strong>3,478</strong>、Wet Pixels <strong>2,336</strong>。顶上一行彩色胶囊标签做分类。<br>- <strong>每个项目一页</strong>，页内固定三层：<strong>主视觉</strong>（3D 模型／手机／流程箭头）＋<strong>参数块</strong>（内存、硬盘、芯片、协议）＋<strong>边界警示块</strong>（「⚠ 使用前必看边界」四格，或红字「勿开不可信文件」）。<br>- <strong>结尾「一句话速选抄作业」</strong>，四行「用途 → 项目名」的对照表。</p>
+<p><strong>二、它在讲什么</strong></p>
+<p>四个项目，一百一十八秒，每个不到三十秒，讲法完全一样：<strong>它叫什么、多少星、什么协议、怎么做到的、有什么坑、在评论区领课件。</strong></p>
+<p>1. <strong>Smooth</strong>（<code>fursonek/smooth</code>，GPL-3.0）——纯 Rust 写的 Win11 外壳替换。任务栏、开始菜单、Alt+Tab、快速设置全换成"玻璃岛"＋中间一枚可展开的 pill。不调浏览器内核，用 Windows 自己的合成器直绘。单文件 exe。带 <code>--try</code> 试跑参数。<br>2. <strong>Tinydroid</strong>（<code>zhinea/tinydroid</code>）——不是模拟器，是兼容层，"像 Wine，但对象是安卓应用"。不启内核、不开虚拟机，在单进程里跑 AOSP 11 框架 + DEX JIT 虚拟机，ARM64 库边跑边译成 x86-64，系统调用自己应答。<br>3. <strong>PocketNT</strong>（<code>pocketnt.com</code>，作者 Everett，GPL-3.0）——<strong>用户态 NT 内核</strong>。把未修改的 Windows 程序和微软自己的 DLL 装进普通安卓进程，自己应答系统调用。APK 只有 2.9 MB，装的时候从微软服务器拉 Windows 11 for Arm。<br>4. <strong>Wet Pixels</strong>（<code>DeadInternetStudios/wet-pixels</code>，MIT）——AI 技能 + Python 工具包。像素保留"图层身份"，同时生成法线贴图，于是在 Godot 4.8 里能被真实 3D 光打到、能落雨雪倒影。</p>
+<p><strong>三、真身</strong></p>
+<p><strong>盘点型速览（listicle flash），四件不重叠的东西并排陈列，不是比较。</strong></p>
+<p>这个判断有个硬证据：<strong>开场用四张等大的卡片并排，结尾用一张"用途→项目"的对照表收束</strong>——如果四件可比，结尾就该给"谁更强"；它给的是"谁管什么事"。<strong>它自己知道这四件没有可比性，所以从头到尾不做比较。</strong></p>
+<p>它的功效分工值得单记一条：<strong>同一件事，这条片子的三层信息源可靠度是递减的——字卡最准，口播次之，文案 desc 最糙。</strong></p>
+<p>- <strong>PocketNT 那页，字卡上写的是 <code>LibreOffice（x64 Prism 转译）</code>、<code>VS Code（ARM64 原生直跑）</code>、<code>Edge·Git（Vulkan GPU 加速）</code></strong>——四项全对得上官方测试列表。而<strong>「Office」只出现在口播和 desc 里，字卡上根本没有</strong>。<br>- 字卡点名 <strong><code>x64 Prism</code></strong>、画出 <code>ARM64／x64 Prism → NT 内核 → Vulkan</code> 的完整链路、标注「免 BIOS 虚拟化」「勿开不可信文件」「Android 10+」——<strong>这些 desc 全没写，口播也只说"自带转译"</strong>。<br>- Tinydroid 那页做了一块「⚠ 使用前必看边界」四格：<strong>单机限 1 台、无谷歌框架、个人免费、商用付费</strong>——四项与官方限制完全对应。<strong>而 desc 只写了"单机限1台，个人免费商用付费"两项，把"无谷歌框架"这个最要命的漏了。口播也没提。</strong></p>
+<p><strong>所以：这条不能只听。</strong> 听口播会得到"Office 能开、50MB 跑安卓、自带转译"三个糊结论；看字卡才能得到"LibreOffice、43MB、Prism"三个准结论。<strong>它把校对过的信息放进了画面，把没校对的留在了嘴上。</strong></p>
+<p><strong>四、核验</strong></p>
+<p>四个项目全部真实存在，四个全部是 2026 年 12 月下旬新建的仓。这是本条最大的事实。</p>
+<p><strong>建仓日期排列：Smooth 12-24、PocketNT 12-26、Tinydroid 12-28、Wet Pixels 12-30。隔一天一个。</strong></p>
+<p>这个排列把标题那句「GitHub 最近直接杀疯了」坐实了，也把它的归因推翻了：<strong>不是 GitHub 这个平台疯了，是圣诞节到元旦这七天里，GitHub 上连续出生了四个一周破千星、两个破万的仓。</strong> 这是<strong>年末窗口现象</strong>，不是平台现象。</p>
+<p>逐个对账：</p>
+<p><strong>Smooth</strong> —— <code>fursonek/smooth</code>，2026-12-24（UTC）建仓，12-30 已 <strong>12,141 星／1,341 fork</strong>（取自 GitHub API），到 1-1 的 13,371 星合理。GPL-3.0 对，纯 Rust 对，玻璃岛＋pill 对，不吃浏览器内核对（官方原话 <code>drawn by the compositor that Windows itself uses. No browser engine, no background service, no account</code>）。<strong>「加个试跑参数就能无损体验」对——<code>smooth.exe --try</code> 就在普通任务栏旁边跑、不占快捷键、什么都不改。</strong> 「自带中文」对（0.6.0 起 16 种语言，0.7.x 继续加）。</p>
+<p>但要补三件它没说的：<br>- <strong>未签名，Defender 会报，只能在一个 Windows build（26300）上测过</strong>，ARM64、触屏、输入法、独占全屏游戏都没测。<br>- <strong>有守护进程</strong>：隐藏任务栏前先把状态记下来，另起一个极小的进程盯着——Smooth 崩溃或被 kill，任务栏自动回来；实在不行 <code>smooth --restore</code>。<br>- <strong>它爆红的真钩子是任务栏上那几个「AI 额度环」</strong>——Claude Code、Codex、Claude app 的用量限额，从本地文件读、不用登录。口播里一闪而过一句「钉 AI 额度环」，desc 完全没写。一个专做 AI 工具的号，漏掉了这条最该展开的。</p>
+<p><strong>Tinydroid</strong> —— <code>zhinea/tinydroid</code>，2026-12-28 建仓，两天 3,300+ 星，12-30 是 2,863 星，到 1-1 的 3,788 星合理。</p>
+<p><strong>「50MB 内存」这句话是三套数字被压成一句，必须拆开</strong>：<br>- 项目标题的对外口径是 <code>An entire Android emulator in 50 MB of RAM</code>；<br>- <strong>单应用实测最低 6 MB</strong>（Markor 静止，Android Studio 模拟器同应用 2,962 MB）；<br>- <strong>84 个开源应用平均 25 MB</strong>；<br>- <strong>Windows ZIP 下载包 50.4 MB、Linux tar.xz 37.5 MB——这是下载体积，不是内存。</strong></p>
+<p><strong>字卡上同时出现 50MB（标题）、43 MB（绿块）、25 MB（平均）三个数，三个口径互不咬合，而 43 MB 在官方材料里查不到。</strong> 好在它取的是三者里最保守的 43，标「-98% 内存」（2,962→43 正好 -98.55%），<strong>没有用最夸张的 6MB 去算 -99.8%</strong>——这一处自我克制是真的。</p>
+<p>对得上的：「比常规模拟器 3000MB／3.2GB 硬盘」对（2,962 MB／3.2 GB vs 120 MB，字卡标了）；<strong>「它像 Wine 一样做成兼容层」口播说对了</strong>——官方原话就是 <code>So it is not an emulator. It is a compatibility layer, like Wine, but for Android apps</code>；ADB 对（<code>adb connect/install/logcat</code>、forward/reverse、<code>10.0.2.2</code> 全通）；单机限 1 台对；个人免费商用付费对。</p>
+<p>要纠的和要补的：<br>- <strong>「直跑安卓 11」应为「直跑 Android 11 的应用」</strong>。它不启 Android，没有桌面、没有 Play 商店、没有相机蓝牙，看不到系统。<br>- <strong>许可证说法冲突，这一条要标疑</strong>：GitHub README 写 <code>License: Apache 2.0</code>，而第三方索引与多篇报道写 <strong>AGPL-3.0</strong>，还有源写「个人与独立开发者免费、公司需付费许可」。<strong>三套说法同时存在，用之前必须回仓库根目录核对 LICENSE 文件。</strong><br>- 它没提：<strong>无 Google Play 服务、无相机、无蓝牙、不支持 32 位库、JDWP 调试器缺失、每台机器一个实例、WebView 类应用要宿主机装 Chrome 或 Chromium（额外约 240 MB）、项目明令禁止批量注册与机器人</strong>。「无谷歌框架」字卡提了，其余全没提。<br>- v0.11.5，2026-12-29 发布。</p>
+<p><strong>PocketNT</strong> —— 2026-12-26 01:02（UTC）建仓，<strong>31 小时出了 11 个 release</strong>，0.2.0 是 12-27，0.2.5 12-28。作者 Everett。GPL-3.0、<strong>clean-room 实现、不含微软代码</strong>——这几点都对。</p>
+<p><strong>它的设计是全片四个里最漂亮的一个，而口播没讲出来</strong>：<br>&gt; Windows 程序 → 微软自己的 DLL → <code>ntdll.dll</code> → <strong>内核</strong><br>&gt;<br>&gt; 它不重写那几千个 DLL 函数，<strong>只重写 <code>ntdll.dll</code> 之下的那一层</strong>，用微软原装的 DLL 顶在上面，自己在下面对答系统调用。<br>&gt;<br>&gt; 原话：<code>There are hundreds of system calls to answer, but only one set of them, instead of tens of thousands of functions in thousands of DLLs.</code></p>
+<p>「免虚拟机」「免 Root」「ARM64 直跑」「图形走 Vulkan」全对。</p>
+<p>要纠的：<br>- <strong>「连 VS Code 和 Office 都能开」——VS Code 对，Office 核不到。</strong> 官方深测的是 <strong>LibreOffice</strong>（安装要 17 分钟），测试列表里有 VS Code、Firefox、Obsidian、Audacity、7-Zip、PuTTY、Node.js、Python、Git、PowerShell 7。<strong>Office 与 LibreOffice 不是一回事，这是本条最该纠的一处。字卡上写对了（LibreOffice），只有嘴和文案错了。</strong><br>- <strong>「x64 靠自带转译」含糊</strong>。转译器不是它写的，<strong>是 Windows 11 for Arm 里微软自带的 Prism</strong>，它只教自己的内核"Prism 期待什么"（DLL 的第二视图、异常后跳 x64 地址的线程、x64 依赖的内存序）。<strong>转译是借的，不是自带的。</strong> 字卡上写明了 <code>x64 Prism</code>。<br>- <strong>「14GB 空间」偏高</strong>：官方页写约 11 GB，Notebookcheck 写约 13 GB，字卡写 14 GB 并注「自动拉取 6.4GB 微软系统」——<strong>6.4 GB 那个数对，总空间 14 GB 对不上官方。</strong><br>- <strong>「Android 10+」（字卡）与官方 Android 12+ 不一致</strong>：0.2.5 起说支持 Android 10/11，<strong>但作者手头没有这两版的机器，没测过。</strong> 主推要求仍是 ARM64 + Android 12+。<br>- 它没提的硬约束：<strong>要自备 Windows 11 许可证</strong>；<strong>16 KB 内存页的机型跑不了</strong>；<strong>32 位 x86 在 0.2.0 不支持</strong>（0.2.5 已补，字卡写 <code>x64/x86 转译</code> 在 1-1 这个时点是对的）；<strong>测过的机器只有一台 Pixel 10 Pro</strong>，其它机型靠用户报——Galaxy S25 可以、Xiaomi 14 可用但 Edge 开 20 秒、<strong>Poco X7 Pro 严重卡顿、Redmi Note 9 Pro Max 只有蓝屏</strong>。<br>- <strong>安全上最要紧的一条</strong>：PocketNT 保留 Windows 的文件权限、受限令牌与 AppContainer 概念，<strong>但不强制执行</strong>，实际兜底只有 Android 应用自身权限。<strong>红字「勿开不可信文件」是这条全片最负责的一笔。</strong></p>
+<p><strong>Wet Pixels</strong> —— <code>DeadInternetStudios/wet-pixels</code>，2026-12-30 17:21（UTC）建仓，<strong>次日 10:49 就 3,113 星，两天 3,613 星</strong>。MIT 对，AI 技能 + Python 工具包对，<code>/pixel</code>（Claude Code）与 <code>$pixel</code>（Codex）对，Godot 4.8 对，动态光照＋雨雪倒影对。</p>
+<p><strong>星数是全片唯一一处反向偏差</strong>：字卡写 <strong>2,336</strong>，而公开记录在 12-31 上午就已是 <strong>3,113</strong>。<strong>它比公开数字低了约三成——这在一堆往高报的号里很罕见。</strong> 可能是取数早、或抄了某个滞后转载，未回 GitHub 核。</p>
+<p>要补的：<br>- <strong>还是 <code>v0.2.0-alpha.1</code>，alpha 阶段。</strong> 全片没说这个字。<br>- <strong>它明确不用任何图像或视频生成模型</strong>——AI 只调度工具，不画像素。这才是它避开"每帧换一个人"的关键。<strong>口播只说"接进 Claude Code 或 Codex 就能自动修画布锁色板"，把最有价值的那句话丢了。</strong><br>- <strong>实时光照与天气只在 Godot 4.8 里成立，且官方明标 experimental</strong>；单用绘制与导出不需要 Godot（Python 3.10+ / Pillow 10+）；导出 PNG / JSON / WebP。<br>- <strong>README 第一句是「Pixel artists, I&#x27;m sorry.」</strong>——姿态很低，而这类工具的实际反对者正是像素画师本人。</p>
+<p>一处共性的数字诚实度问题：<strong>四个项目的星数全是"一周内涨起来的"，说"狂飙"没错，但"老牌神器"的印象是错的。最年长的一个出生才八天。</strong></p>
+<p><strong>五、拆三样</strong></p>
+<p><strong>判据一：这四个项目干的是同一件事——只实现"被看见的那一层"。</strong></p>
+<p>- Smooth 不自绘界面，<strong>用 Windows 自己的合成器</strong>；<br>- Tinydroid 不启内核，<strong>自己应答系统调用</strong>；<br>- PocketNT 不重写几千个 DLL 函数，<strong>只重写 <code>ntdll</code> 之下那一层</strong>；<br>- Wet Pixels 不生成像素，<strong>只维护"像素→图层"的映射</strong>。</p>
+<p><strong>"轻"的真正来源不是优化得好，是根本没实现。</strong> 凡是没人看见的部分，整块砍掉；凡是有人看见的部分，原样借来。<strong>这条比"这四个软件很好用"值钱得多。</strong></p>
+<p><strong>判据二：接口越窄，底下能换掉的就越多。</strong></p>
+<p>PocketNT 把这句话说透了：几千个 DLL、上万个函数是"宽门"，答不过来；<strong><code>ntdll</code> 之下那几百个系统调用是"窄门"，答得过来，而且只要答对了，上面的人分不出真假。</strong> 找窄门比造轮子划算——<strong>这是评估任何"兼容层/替代品/重写项目"值不值得做的第一问：它找的门有多窄？</strong></p>
+<p><strong>判据三：看盘点型内容，字卡可信度 &gt; 口播 &gt; 文案。</strong></p>
+<p>这条片子里，字卡把 Office 改成了 LibreOffice、把"自带转译"改成了 Prism、把"边界"另立了一块四格板；而口播和文案还留着旧的糊说法。<strong>不是作者偷懒，是这两种介质的校对成本不一样——字卡改一次要重渲，嘴改了不用重录，文案改了没人看。所以字幕和字卡是"改过的版本"，口播是"当时那版"。</strong></p>
+<p><strong>六、最小探针</strong></p>
+<p>四个东西用途不重叠，按目的选，别叠着装：</p>
+<p>- <strong>只想换个好看的 Win11 桌面</strong> → Smooth。先跑 <code>smooth.exe --try</code>，它就待在原任务栏旁边、不抢快捷键。<strong>别一上来就 <code>--install</code></strong>：可执行文件未签名、只有一个 build 的测试记录、Defender 会报。装上出问题用 <code>smooth --restore</code>，守护进程也会自动救。<br>- <strong>想在不装模拟器的情况下试安卓 APK</strong> → Tinydroid。<strong>先读仓库根的 LICENSE</strong>（Apache 2.0 / AGPL-3.0 / 商用付费三套说法并存）；<strong>别指望它跑带 Play 服务的应用、别指望相机蓝牙</strong>。适合验 UI、跑 Flutter / Compose / RN 的自测包。<br>- <strong>想让手机跑 Windows 程序</strong> → PocketNT。门槛比想象高：<strong>ARM64 手机 + Android 12+ + 约 13 GB 空闲 + 自备 Win11 许可证 + 首次 6.4 GB 下载</strong>。<strong>先查你的机器是不是 16 KB 内存页（是就跑不了）</strong>。<strong>它不强制 Windows 权限边界，别拿它开不可信文件。</strong><br>- <strong>做像素风游戏、想要真光照</strong> → Wet Pixels。<strong>先按 alpha 对待</strong>：只用它的绘制与精灵表导出（不需要 Godot），光照当彩蛋；正式项目等它出 alpha 之外。<br>- <strong>判断这四类项目值不值得跟</strong>：<strong>看它出生几天、看它测过几台机器、看它的许可证在仓库根那一个文件里怎么写。</strong> 这三个都比星数可信。</p>
+<div class="kw"><i>关键词</i><span>Smooth</span><span>fursonek</span><span>Tinydroid</span><span>zhinea</span><span>PocketNT</span><span>Wet Pixels</span><span>用户态NT内核</span><span>Prism</span><span>窄接口</span><span>兼容层</span><span>GPL</span><span>MIT</span><span>星数造假窗口</span><span>字卡比口播准</span><span>14GB</span><span>50MB口径</span><span>股道</span></div>
+</article>
+<nav class="pager"><a href="../L399/">← L399</a><a href="../">全部 401 条</a><a href="../L401/">L401 →</a></nav>
+</div>
+</body>
+</html>
