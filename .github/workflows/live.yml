@@ -221,6 +221,10 @@ jobs:
             exit 0
           fi
           python3 tools/build_live.py
+          # build_live.py 会整页重写 docs/live/index.html，把角落入口与动效标签抹掉；重写完再挂一遍。
+          python3 tools/add_corner_course.py >/dev/null
+          python3 tools/add_motion_layer.py >/dev/null
+          git add -A docs/assets docs/x docs/q docs/b docs/v tools 2>/dev/null || true
           if ! git diff --quiet -- $TRACKED; then
             git add $TRACKED
             git add -A docs/live docs/sitemap.xml docs/assets 2>/dev/null || true
