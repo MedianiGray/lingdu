@@ -1,6 +1,6 @@
 {
- "built": "2027-01-02T03:47:35+08:00",
- "count": 2400,
+ "built": "2027-01-02T04:03:02+08:00",
+ "count": 2401,
  "fresh": 0,
  "sources": [
   {
@@ -8,7 +8,7 @@
    "name": "Hacker News 首页",
    "type": "hn",
    "st": "ok",
-   "n": 316,
+   "n": 317,
    "err": ""
   },
   {
@@ -19446,6 +19446,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798587218
+  },
+  {
+   "id": "f91ad583d549",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "The Bell: A Muon Detecting Christmas Ornament",
+   "u": "https://github.com/idlehandsdev/the-bell",
+   "at": "2026-12-29T23:25:45+00:00",
+   "g": "2027-01-01T20:02:19+00:00",
+   "w": "69 点；6 条讨论；作者 mottiden",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798586745
   },
   {
    "id": "a4739bc54d60",
