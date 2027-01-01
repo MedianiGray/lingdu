@@ -142,8 +142,9 @@ def render(picks, items, note_msg, cfg="{}"):
     if not rows:
         body.append(
             '<div class="empty">还没有记下任何一条。<br>'
-            '去 <a href="./">采集台</a> 勾几条，点「记下来」，这里就会出现清单 —— '
-            '按来源分组、按时间排，能直接点回原文。</div>'
+            '去 <a href="./">采集台</a> 干两件事：定下来的勾左边的方框、点「记下来」（进这张清单）；'
+            '拿不准要回源核的，点那一条上的「存疑」（也在采集台的「存疑」筛选里）。'
+            '这张清单按来源分组、按时间排，点标题就能回原文。</div>'
         )
     for name, rs in groups.items():
         body.append('<section class="grp"><h2>%s <span>%d</span></h2><ol>' % (esc(name), len(rs)))
@@ -169,7 +170,7 @@ def render(picks, items, note_msg, cfg="{}"):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>我记下的 · 实时采集台</title>
 <style>
-:root{--bg:#11140f;--fg:#e8e4d8;--dim:#8f9488;--line:#2a2f26;--acc:#c8b47a}
+:root{--bg:#fbfcfb;--fg:#16211d;--dim:#5f7169;--line:#dfe6e2;--acc:#0E5A46}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 16px 64px}
 header{padding:20px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}
@@ -194,7 +195,7 @@ header a{color:var(--acc);text-decoration:none;font-size:13px}
 .empty{border:1px dashed var(--line);border-radius:10px;padding:22px;color:var(--dim);font-size:14px;line-height:1.9}
 .empty a{color:var(--acc)}
 footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
-footer code{color:#9aa08f}
+footer code{color:#5f7169}
 </style></head><body>
 <header>
 <h1>我记下的 <b>%(total)d</b> 条</h1>
