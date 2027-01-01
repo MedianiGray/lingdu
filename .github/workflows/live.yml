@@ -91,6 +91,17 @@ jobs:
         if: always()
         run: python3 tools/live_runlog.py
 
+      # 快照回填：库是唯一真源，feed.json 只是它的副本。
+      # 之前是「采集集写快照、库里多的那几条留到下次」，快照长期落后几十条，
+      # 首页计数、all.html 标题、列表页「库内 N 条」三处口径各自为政。这里每轮把库全量回填，
+      # 读不全（len(rows) < total）就拒写，不拿半份数据把已有条目冲掉。
+      - name: 快照回填（库 → feed.json）
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+        run: python3 tools/live_backfill.py
+
       # 只重建这一页：build_live.py 同时写 site/live（本地镜像）与 docs/live（线上产物）
       # （整站 build_ref 要遍历七千多页做排版收敛，定时任务用不上，还容易改到别人的文件）
       - name: 重建采集台页面
@@ -112,6 +123,12 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
         run: python3 tools/build_live_pages.py
+
+      # 首页那张一屏地图里的「看采集 N 条」也读 feed.json；不回建首页，首页就会报上一轮的旧数。
+      # 首页 9 KB、纯标准库，重建成本可以忽略。
+      - name: 重建首页地图（采集计数跟着库走）
+        if: always()
+        run: python3 tools/build_home_map.py
 
       # 防回退守卫：仓库里只要出现「旧副本全量覆盖」，这里立刻红，别等线上少功能才发现
       # 「我记下的」清单页：明细来自 live_picks，内容 join live_items，属流水型数据，每次构建现取。
@@ -141,12 +158,36 @@ jobs:
           test -s data/live/pub.json || { echo "::error::data/live/pub.json 缺失，页面会退回「未接库」"; exit 1; }
           echo "守卫通过：build_live.py ${n} 行；产物含 v2 标记与 once(row)；pub.json 在位"
 
+      # 口径自检：快照条数必须等于库内总数。不等就让这一轮红——宁可这轮不提交，
+      # 也别把「首页 2195 / 库 2203」这种错位再推向线上。
+      - name: 口径自检（feed 条数 == 库内总数）
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          f = json.load(open("data/live/feed.json", encoding="utf-8"))
+          n = len(f["items"])
+          d = {}
+          if os.path.exists("data/live/from_db.json"):
+              d = json.load(open("data/live/from_db.json", encoding="utf-8"))
+          t = int(d.get("total") or 0)
+          print("feed %d / 库 %d" % (n, t))
+          if not t:
+              print("::warning::没拿到库内总数，跳过口径自检")
+              sys.exit(0)
+          if n < t:
+              print("::error::快照落后于库（feed %d / 库 %d），不提交" % (n, t))
+              sys.exit(1)
+          if n > t:
+              print("::warning::快照暂时比库多 %d 条（并发轮次竞态），下一轮回填会收平" % (n - t))
+          PY
+
       - name: 只有内容真变了才提交
         run: |
           set -e
           git config user.name  "live-collect[bot]"
           git config user.email "live-collect@users.noreply.github.com"
-          TRACKED="data/live/feed.json data/live/run.json site/live/index.html docs/live/index.html docs/live/picks.html docs/live/all.html docs/live/s docs/live/d docs/sitemap.xml docs/ref/live/index.html docs/ref/live/picks.html docs/ref/live/how.html"
+          TRACKED="data/live/feed.json data/live/run.json docs/index.html site/live/index.html docs/live/index.html docs/live/picks.html docs/live/all.html docs/live/s docs/live/d docs/sitemap.xml docs/ref/live/index.html docs/ref/live/picks.html docs/ref/live/how.html"
           # 独立页是新文件（untracked），git diff 看不见它们；不另查一遍 status，
           # 首轮 1400+ 页就永远提交不上去，页面在本地生成了、线上却一条都点不开。
           NEWP="$(git status --porcelain -- docs/live/i | head -1)"
@@ -161,7 +202,7 @@ jobs:
           git add -A docs/live docs/sitemap.xml 2>/dev/null || true
           # 措辞纪律：${n} 是 feed.json 快照的累计条数，不是库里的行数（库会比它多），
           # 别写成「库内 N 条」——那会让人拿快照数当库数，核账时对不上。
-          git commit -q -m "采集：本轮新增 ${f} 条，快照累计 ${n} 条，入库 ${db}（自动）"
+          git commit -q -m "采集：本轮新增 ${f} 条，库内 ${n} 条，入库 ${db}（自动）"
           # 并发纪律：先 fetch + rebase 再推，绝不硬推；rebase 带回对方改动就重建这一页再补进同一个提交
           git fetch origin main
           if ! git rebase --autostash origin/main; then

@@ -15,6 +15,7 @@
 """
 
 import json
+import time
 import os
 import sys
 import urllib.request
@@ -36,24 +37,40 @@ def main():
         print("没配 SUPABASE_URL / SUPABASE_SERVICE_KEY，本轮不导出（页面会退回快照）")
         return 0
 
-    q = "%s/rest/v1/live_items?select=%s&order=captured_at.desc&limit=%d" % (url, SELECT, LIMIT)
-    req = urllib.request.Request(q, headers={
-        "apikey": key, "Authorization": "Bearer " + key,
-        "Prefer": "count=exact", "Accept": "application/json",
-    })
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            rows = json.loads(r.read().decode("utf-8"))
-            cr = r.headers.get("Content-Range") or ""
-    except Exception as ex:
-        print("读库导出失败：%s" % ex)
-        return 2
-
-    total = 0
-    if "/" in cr:
-        t = cr.rsplit("/", 1)[-1].strip()
-        if t.isdigit():
-            total = int(t)
+    # PostgREST 对单次请求有硬上限（本项目实测 1000 行，写 limit=3000 也只回 1000）。
+    # 之前一次只取一页却打印「已导出库内全量」，库上千条后这份「全量」其实只有 1000 行——
+    # 页面一旦退回读它，就会凭空少一大半。这里翻页取到底，并且行数少于总数时明说不全。
+    rows, off, total = [], 0, 0
+    while True:
+        q = "%s/rest/v1/live_items?select=%s&order=captured_at.desc&limit=1000&offset=%d" % (url, SELECT, off)
+        req = urllib.request.Request(q, headers={
+            "apikey": key, "Authorization": "Bearer " + key,
+            "Prefer": "count=exact", "Accept": "application/json",
+        })
+        page, cr, err = None, "", ""
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    page = json.loads(r.read().decode("utf-8"))
+                    cr = r.headers.get("Content-Range") or ""
+                break
+            except Exception as ex:
+                err = "%s: %s" % (type(ex).__name__, ex)
+                page = None
+                time.sleep(3 * (attempt + 1))
+        if page is None:
+            # 单页读失败不整体失败：这一步只是给页面构建兜底，真正读库由 build_live.py 自己做。
+            # 记一条 ::warning::，把已拿到的写下去，让自检和页面自己说话。
+            print("::warning::读库导出第 %d 行起连续失败三次：%s（本次导出不全）" % (off, err))
+            break
+        rows.extend(page)
+        if "/" in cr:
+            t = cr.rsplit("/", 1)[-1].strip()
+            if t.isdigit():
+                total = int(t)
+        if len(page) < 1000 or (total and len(rows) >= total) or off > 200000:
+            break
+        off += 1000
 
     doc = {
         "at": datetime.now(CST).isoformat(timespec="seconds"),
@@ -65,7 +82,11 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fp:
         json.dump(doc, fp, ensure_ascii=False)
-    print("已导出库内全量：%d 行（库内总数 %d）-> data/live/from_db.json" % (len(rows), doc["total"]))
+    if doc["total"] and len(rows) < doc["total"]:
+        print("已导出：%d 行／库内总数 %d（不全，差 %d 行）-> data/live/from_db.json"
+              % (len(rows), doc["total"], doc["total"] - len(rows)))
+    else:
+        print("已导出库内全量：%d 行（库内总数 %d）-> data/live/from_db.json" % (len(rows), doc["total"]))
     return 0
 
 
