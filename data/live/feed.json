@@ -1,6 +1,6 @@
 {
- "built": "2027-01-02T05:51:41+08:00",
- "count": 2403,
+ "built": "2027-01-02T06:37:10+08:00",
+ "count": 2416,
  "fresh": 0,
  "sources": [
   {
@@ -8,7 +8,7 @@
    "name": "Hacker News 首页",
    "type": "hn",
    "st": "ok",
-   "n": 319,
+   "n": 330,
    "err": ""
   },
   {
@@ -32,7 +32,7 @@
    "name": "中国新闻网 · 滚动",
    "type": "rss",
    "st": "ok",
-   "n": 749,
+   "n": 751,
    "err": ""
   },
   {
@@ -78,6 +78,84 @@
  ],
  "items": [
   {
+   "id": "a5fb984bda33",
+   "s": "chinanews",
+   "a": "中国新闻网 · 滚动",
+   "t": "“沉浸式访古”“考据式旅游”成为出游新选项 为何年轻人热衷与古人“对话”？",
+   "u": "https://www.chinanews.com.cn/cj/2027/01-02/10758799.shtml",
+   "at": "2027-01-01T22:32:51+00:00",
+   "g": "2027-01-01T22:36:18+00:00",
+   "w": "前不久，在浙江湖州的赵孟頫墓前，访古爱好者孙骏从包里拿出一枚自己根据《我侬词》设计的书法书签，拍照定格下一场跨越时空的相逢。孙骏是“访古游”的常客，上大学以来的6年间，她已经到访过90多座城市的古迹。",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798842771
+  },
+  {
+   "id": "7296d504a266",
+   "s": "chinanews",
+   "a": "中国新闻网 · 滚动",
+   "t": "这些常见药千万别随便乱吃！严重时可能危及生命",
+   "u": "https://www.chinanews.com.cn/jk/2027/01-02/10758798.shtml",
+   "at": "2027-01-01T22:30:02+00:00",
+   "g": "2027-01-01T22:36:42+00:00",
+   "w": "“抗菌药物=消炎药”吗？",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798842602
+  },
+  {
+   "id": "16424d3f7c68",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Detecting speech without AI in just 18 KiB of C",
+   "u": "https://arxiv.org/abs/2612.49265",
+   "at": "2027-01-01T20:54:03+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "49 点；9 条讨论；作者 freelaptops",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798836843
+  },
+  {
+   "id": "fc8b7ec607a9",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "The 1931 Joy of Cooking’s ePub is ready for your phone or e-reader",
+   "u": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+   "at": "2027-01-01T20:14:16+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "71 点；17 条讨论；作者 ChrisArchitect",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798834456
+  },
+  {
+   "id": "62847ff438bd",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Fil-C's Legacy Capability Models",
+   "u": "https://fil-c.org/legacy_capability_models",
+   "at": "2027-01-01T20:03:12+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "43 点；2 条讨论；作者 pizlonator",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798833792
+  },
+  {
+   "id": "6026a48455d9",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "2026 Letter",
+   "u": "https://danwang.co/2026-letter/",
+   "at": "2027-01-01T18:57:19+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "20 点；2 条讨论；作者 tangled",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798829839
+  },
+  {
    "id": "cf0de158900a",
    "s": "hn",
    "a": "Hacker News 首页",
@@ -102,6 +180,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798828345
+  },
+  {
+   "id": "f86a6e97c1d1",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Ask HN: Print magazines worth supporting?",
+   "u": "https://news.ycombinator.com/item?id=51149801",
+   "at": "2027-01-01T18:06:48+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "38 点；64 条讨论；作者 hentrep",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798826808
   },
   {
    "id": "c6fd25b449cf",
@@ -167,6 +258,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798821133
+  },
+  {
+   "id": "c1ccf36b2316",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "6K Monitors",
+   "u": "https://etbe.coker.com.au/2027/01/01/6k-monitors/",
+   "at": "2027-01-01T16:26:24+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "19 点；18 条讨论；作者 edward",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798820784
   },
   {
    "id": "03cbff67b851",
@@ -258,6 +362,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798818140
+  },
+  {
+   "id": "33db9921cac9",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Italian Radio 1983: A technical discussion",
+   "u": "https://nihilarity.com/reconstructing-rock-time/",
+   "at": "2027-01-01T15:42:15+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "18 点；2 条讨论；作者 nihilarity",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798818135
   },
   {
    "id": "21f36f973e50",
@@ -531,6 +648,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798813026
+  },
+  {
+   "id": "0cd76b46ab14",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Ask HN: What tools are you using to avoid AI lock in?",
+   "u": "https://news.ycombinator.com/item?id=51147014",
+   "at": "2027-01-01T14:12:19+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "21 点；18 条讨论；作者 newswangerd",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798812739
   },
   {
    "id": "851cf4500b88",
@@ -819,6 +949,19 @@
    "ts": 1798810751
   },
   {
+   "id": "3c2bda33e1bb",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Happy Super Prime 2027 New Year to All",
+   "u": "https://t5k.org/curios/page.php?number_id=6053386",
+   "at": "2027-01-01T13:37:24+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "39 点；3 条讨论；作者 telesilla",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798810644
+  },
+  {
    "id": "bf5958b47554",
    "s": "cnfinance",
    "a": "中国新闻网 · 财经",
@@ -843,6 +986,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798810196
+  },
+  {
+   "id": "fd7000602dea",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive exp…",
+   "u": "https://ooopsie.dev/",
+   "at": "2027-01-01T13:29:19+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "89 点；85 条讨论；作者 mattgodbolt",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798810159
   },
   {
    "id": "9d51965057a6",
@@ -12205,6 +12361,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798668589
+  },
+  {
+   "id": "3a152d58c51d",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "How to squeeze a ballet into 64KiB",
+   "u": "https://arnaud-carre.github.io/2026-12-30-64K-Silhouette/",
+   "at": "2026-12-30T22:02:08+00:00",
+   "g": "2027-01-01T22:36:41+00:00",
+   "w": "12 点；0 条讨论；作者 zoenolan",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798668128
   },
   {
    "id": "7cf1e042a0e8",
