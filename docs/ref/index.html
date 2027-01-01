@@ -18,107 +18,117 @@ html,body{margin:0;background:var(--bg);color:var(--ink);
   -webkit-font-smoothing:antialiased}
 a{color:var(--brand);text-decoration:none}
 .wrap{max-width:880px;margin:0 auto;padding:0 18px}
-.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;
+.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-5) var(--sp-6);
   background:rgba(247,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hd a.bk{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--sub);
+.hd a.bk{border:1px solid var(--line);border-radius:999px;padding:var(--sp-2) var(--sp-6);font-size:var(--fs-3);color:var(--sub);
   flex:none;white-space:nowrap;background:#fff}
-.hd .ttl{font-size:14px;font-weight:650;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hd .tag{margin-left:auto;font-size:11.5px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;
-  padding:3px 9px;flex:none;white-space:nowrap;background:#fff}
+.hd .ttl{font-size:var(--fs-3);font-weight:var(--fw-2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .tag{margin-left:auto;font-size:var(--fs-1);color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;
+  padding:var(--sp-1) var(--sp-4);flex:none;white-space:nowrap;background:#fff}
 @media (max-width:520px){
-  .hd{gap:8px;padding:10px 12px}
-  .hd a.bk{font-size:12.5px;padding:5px 10px}
-  .hd .ttl{font-size:13px}
-  .hd .tag{font-size:11px;padding:3px 8px}
+  .hd{gap:var(--sp-4);padding:var(--sp-5) var(--sp-6)}
+  .hd a.bk{font-size:var(--fs-2);padding:var(--sp-2) var(--sp-5)}
+  .hd .ttl{font-size:var(--fs-3)}
+  .hd .tag{font-size:var(--fs-1);padding:var(--sp-1) var(--sp-4)}
 }
 
 .hero{padding:26px 0 6px}
-.hero h1{font-size:clamp(22px,6.4vw,32px);line-height:1.32;margin:0 0 12px;letter-spacing:-.02em;font-weight:700}
-.hero .lead{margin:0 0 8px;color:var(--sub);font-size:14px;max-width:36em}
-.hero .k{color:var(--brand);font-weight:650}
-.banner{margin:16px 0 4px;border-radius:16px;overflow:hidden;background:var(--dark);border:1px solid #12281F}
+.hero h1{font-size:clamp(22px,6.4vw,32px);line-height:var(--lh-2);margin:0 0 12px;letter-spacing:-.02em;font-weight:var(--fw-3)}
+.hero .lead{margin:0 0 8px;color:var(--sub);font-size:var(--fs-3);max-width:36em}
+.hero .k{color:var(--brand);font-weight:var(--fw-2)}
+.banner{margin:var(--sp-7) 0 4px;border-radius:16px;overflow:hidden;background:var(--dark);border:1px solid #12281F}
 .banner canvas{display:block;width:100%;height:190px}
-.banner .cap{padding:9px 14px 11px;background:#08120F;color:#7FA898;font-size:11.5px;border-top:1px solid #12281F}
-.banner .cap b{color:#B8DCCB;font-weight:600}
+.banner .cap{padding:var(--sp-4) var(--sp-6) var(--sp-5);background:#08120F;color:#7FA898;font-size:var(--fs-1);border-top:1px solid #12281F}
+.banner .cap b{color:#B8DCCB;font-weight:var(--fw-2)}
 
-h2.sec{font-size:17px;margin:34px 0 4px;letter-spacing:-.01em}
-h2.sec small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;margin-top:3px;letter-spacing:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+h2.sec{font-size:var(--fs-5);margin:34px 0 4px;letter-spacing:-.01em}
+h2.sec small{display:block;font-size:var(--fs-2);color:var(--mute);font-weight:var(--fw-1);margin-top:var(--sp-1);letter-spacing:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--sp-6) var(--sp-7);margin:var(--sp-6) 0}
 
 /* 三道手：滚动驱动的分段拆解（爆炸视图） */
-.stage3{position:relative;height:260vh;margin:14px 0 0}
+.stage3{position:relative;height:260vh;margin:var(--sp-6) 0 0}
 .sticky3{position:sticky;top:52px;height:calc(100vh - 52px);display:flex;flex-direction:column;
-  justify-content:center;gap:10px;overflow:hidden}
-.hd3{display:flex;align-items:center;gap:10px;padding:0 2px 4px;font-size:12px;color:var(--mute)}
+  justify-content:center;gap:var(--sp-5);overflow:hidden}
+.hd3{display:flex;align-items:center;gap:var(--sp-5);padding:0 2px 4px;font-size:var(--fs-2);color:var(--mute)}
 .hd3 .bar{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
 .hd3 .bar i{display:block;height:100%;width:100%;background:var(--brand2);transform-origin:left;transform:scaleX(0)}
 .step{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;
-  padding:13px 16px;will-change:transform;box-shadow:0 6px 18px rgba(14,90,70,.05)}
+  padding:var(--sp-6) var(--sp-7);will-change:transform;box-shadow:0 6px 18px rgba(14,90,70,.05)}
 .step .n{font:600 11px/1 var(--mono);color:var(--brand2);letter-spacing:.14em}
-.step h3{margin:6px 0 4px;font-size:15.5px}
-.step p{margin:0;font-size:13px;color:var(--sub)}
-.step .ex{margin-top:7px;font-size:11.5px;color:var(--brand);font-family:var(--mono)}
-.hint3{text-align:center;font-size:11.5px;color:var(--mute);transition:opacity .3s}
+.step h3{margin:var(--sp-3) 0 4px;font-size:var(--fs-4)}
+.step p{margin:0;font-size:var(--fs-3);color:var(--sub)}
+.step .ex{margin-top:var(--sp-3);font-size:var(--fs-1);color:var(--brand);font-family:var(--mono)}
+.hint3{text-align:center;font-size:var(--fs-1);color:var(--mute);transition:opacity .3s}
 
 /* 处理前后 */
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.ba .col{border-radius:14px;padding:14px;border:1px solid var(--line);background:#fff;font-size:12.5px;line-height:1.9}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5);margin:var(--sp-6) 0}
+.ba .col{border-radius:14px;padding:var(--sp-6);border:1px solid var(--line);background:#fff;font-size:var(--fs-2);line-height:var(--lh-6)}
 .ba .col.before{background:#F1F4F2;border-style:dashed;color:var(--mute)}
 .ba .col.after{background:#0E5A46;border-color:#0E5A46;color:#DCEDE6}
 .ba .col.after b{color:#fff}
-.ba .col h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.ba .col h4{margin:0 0 8px;font-size:var(--fs-2);letter-spacing:.1em;text-transform:uppercase}
 .ba .col.before h4{color:#9BAC9F}
 .ba .col.after h4{color:#8ED9BC}
-.ba .col ul{margin:0;padding-left:16px}
+.ba .col ul{margin:0;padding-left:var(--sp-7)}
 .ba .col.after a{color:#8ED9BC}
 @media (max-width:560px){ .ba{grid-template-columns:1fr} }
 
 /* 螺旋栏目轨道 */
 .sp{position:relative;height:320px;border-radius:16px;overflow:hidden;border:1px solid #12281F;
-  background:radial-gradient(circle at 50% 45%,#12352B 0%,#081310 74%);margin:12px 0}
-.sp-c{position:absolute;left:50%;top:50%;width:116px;text-align:center;padding:13px 8px;border-radius:13px;
+  background:radial-gradient(circle at 50% 45%,#12352B 0%,#081310 74%);margin:var(--sp-6) 0}
+.sp-c{position:absolute;left:50%;top:50%;width:116px;text-align:center;padding:var(--sp-6) var(--sp-4);border-radius:13px;
   background:linear-gradient(150deg,#164638,#2E8A6C);border:1px solid #3E8C74;color:#EAF6F0;
-  font-size:12.5px;font-weight:600;line-height:1.45;box-shadow:0 12px 26px rgba(0,0,0,.42);
+  font-size:var(--fs-2);font-weight:var(--fw-2);line-height:var(--lh-3);box-shadow:0 12px 26px rgba(0,0,0,.42);
   will-change:transform;transition:opacity .2s}
-.sp-c small{display:block;font-size:10px;color:#9ED9C2;font-weight:400;margin-top:3px}
+.sp-c small{display:block;font-size:var(--fs-1);color:#9ED9C2;font-weight:var(--fw-1);margin-top:var(--sp-1)}
 
-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0;background:#fff;
+table{width:100%;border-collapse:collapse;font-size:var(--fs-2);margin:var(--sp-6) 0;background:#fff;
   border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
-th{background:#F0F5F2;color:#4F665C;font-weight:600;font-size:11.5px;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:var(--sp-4) var(--sp-5);text-align:left;vertical-align:top}
+th{background:#F0F5F2;color:#4F665C;font-weight:var(--fw-2);font-size:var(--fs-1);white-space:nowrap}
 tr:last-child td{border-bottom:0}
-td code{background:#EEF4F1;border-radius:4px;padding:1px 5px;font-family:var(--mono);font-size:11px;color:#2C6353}
-.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;border:1px solid #BFD8CD;
+td code{background:#EEF4F1;border-radius:4px;padding:var(--sp-1) var(--sp-2);font-family:var(--mono);font-size:var(--fs-1);color:#2C6353}
+.tag{display:inline-block;font-size:var(--fs-1);padding:var(--sp-1) var(--sp-3);border-radius:999px;border:1px solid #BFD8CD;
   color:var(--brand);background:#F2F8F5;white-space:nowrap}
 .tag.no{border-color:#E3C9C4;color:#9B5B4F;background:#FBF1EF}
 .tag.mid{border-color:#E0D5B8;color:#8A7240;background:#FBF7EC}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
-.pt{margin:14px 0;border-radius:16px;border:1px solid #12281F;background:var(--dark);overflow:hidden}
+.pt{margin:var(--sp-6) 0;border-radius:16px;border:1px solid #12281F;background:var(--dark);overflow:hidden}
 .pt canvas{display:block;width:100%;height:240px}
-.pt .cap{padding:9px 14px 11px;background:#08120F;border-top:1px solid #12281F;color:#7FA898;font-size:11.5px}
+.pt .cap{padding:var(--sp-4) var(--sp-6) var(--sp-5);background:#08120F;border-top:1px solid #12281F;color:#7FA898;font-size:var(--fs-1)}
 
-.stage4{position:relative;height:240vh;margin-top:14px}
+.stage4{position:relative;height:240vh;margin-top:var(--sp-6)}
 .sticky4{position:sticky;top:52px;height:calc(100vh - 52px);display:flex;align-items:center;justify-content:center;
-  padding:10px 0}
+  padding:var(--sp-5) 0}
 .sticky4 canvas{width:100%;height:100%;border-radius:16px;border:1px solid #12281F;background:#08100D}
 
-.note{border-left:3px solid var(--brand2);background:#EFF7F3;padding:11px 14px;font-size:13px;color:#436053;
-  border-radius:0 10px 10px 0;margin:14px 0}
-.mini{font-size:12px;color:var(--mute)}
+.note{border-left:3px solid var(--brand2);background:#EFF7F3;padding:var(--sp-5) var(--sp-6);font-size:var(--fs-3);color:#436053;
+  border-radius:0 10px 10px 0;margin:var(--sp-6) 0}
+.mini{font-size:var(--fs-2);color:var(--mute)}
 /* 实时采集台入口条：一个会呼吸的点，表示它自己在跑 */
-.livebar{display:flex;align-items:center;gap:11px;margin:15px 0 2px;padding:13px 16px;border:1px solid #BFDCCD;
+.livebar{display:flex;align-items:center;gap:var(--sp-5);margin:var(--sp-7) 0 2px;padding:var(--sp-6) var(--sp-7);border:1px solid #BFDCCD;
   border-radius:12px;background:linear-gradient(180deg,#F6FCF9,#E9F4EE);text-decoration:none;color:inherit}
 .livebar .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#2E8A6C;animation:lp 2.6s infinite}
 @keyframes lp{0%{box-shadow:0 0 0 0 rgba(46,138,108,.45)}70%{box-shadow:0 0 0 9px rgba(46,138,108,0)}100%{box-shadow:0 0 0 0 rgba(46,138,108,0)}}
-.livebar b{font-size:14px;color:#0E5A46;white-space:nowrap}
-.livebar .t{font-size:12px;color:#5B6F66}
-.livebar .go{margin-left:auto;font-size:12.5px;color:#0E5A46;font-weight:600;white-space:nowrap}
+.livebar b{font-size:var(--fs-3);color:#0E5A46;white-space:nowrap}
+.livebar .t{font-size:var(--fs-2);color:#5B6F66}
+.livebar .go{margin-left:auto;font-size:var(--fs-2);color:#0E5A46;font-weight:var(--fw-2);white-space:nowrap}
 @media (max-width:560px){.livebar .t{display:none}}
 @media (prefers-reduced-motion: reduce){.livebar .dot{animation:none}}
-footer{padding:30px 0 70px;color:var(--mute);font-size:12.5px}
+footer{padding:30px 0 70px;color:var(--mute);font-size:var(--fs-2)}
 footer a{color:var(--brand)}
 @media (prefers-reduced-motion: reduce){ .step,.sp-c{transition:none} }
+</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
 </style>
 </head>
 <body>
@@ -202,22 +212,22 @@ footer a{color:var(--brand)}
   </div>
 
   <h2 class="sec">不止那 10 种：网站动效全景 <b>71</b> 条，分 8 族<small>那期视频是「第 1 期」，只挑了 10 个上镜的；真正能用的是一整套谱系</small></h2>
-  <div class="flowwrap" style="position:relative;margin:8px 0 4px">
+  <div class="flowwrap" style="position:relative;margin:var(--sp-4) 0 4px">
     <svg id="fx" viewBox="0 0 640 110" fill="none" aria-hidden="true" style="width:100%;height:auto;display:block">
       <path d="M24 84 C 110 84, 118 26, 210 26 S 300 84, 392 84 S 520 34, 616 34" stroke="#4FBF98" stroke-width="2.6" stroke-linecap="round"/>
       <circle cx="24" cy="84" r="6" stroke="#4FBF98" stroke-width="2.4"/><circle cx="210" cy="26" r="6" stroke="#4FBF98" stroke-width="2.4"/><circle cx="392" cy="84" r="6" stroke="#4FBF98" stroke-width="2.4"/><circle cx="616" cy="34" r="6" stroke="#4FBF98" stroke-width="2.4"/>
     </svg>
-    <div class="cap" style="font-size:12.5px;color:#5a6b64;margin-top:-2px">这条线是滚出来的：<b>描线绘制</b>（stroke-dashoffset 跟着滚动进度走）——第 21 条，本轮新落地</div>
+    <div class="cap" style="font-size:var(--fs-2);color:#5a6b64;margin-top:-2px">这条线是滚出来的：<b>描线绘制</b>（stroke-dashoffset 跟着滚动进度走）——第 21 条，本轮新落地</div>
   </div>
-  <div class="fams" id="fams" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px">
-    <a class="fam" href="./motion/#text" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">A · 文字动效</b><span style="font-size:12px;color:#65766e">13 条 · 已落地 3（数字滚动 / 逐句演透 / ASCII）</span></a>
-    <a class="fam" href="./motion/#enter" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">B · 入场与转场</b><span style="font-size:12px;color:#65766e">6 条 · 已落地 1（错峰入场）</span></a>
-    <a class="fam" href="./motion/#scroll" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">C · 滚动驱动</b><span style="font-size:12px;color:#65766e">9 条 · 已落地 5（含顶栏收起 / 描线）</span></a>
-    <a class="fam" href="./motion/#hover" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">D · 悬停与指针</b><span style="font-size:12px;color:#65766e">11 条 · 已落地 3（倾斜 / 磁吸 / 毒液）</span></a>
-    <a class="fam" href="./motion/#click" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">E · 点击与反馈</b><span style="font-size:12px;color:#65766e">8 条 · 已落地 2（折叠 / 涟漪）</span></a>
-    <a class="fam" href="./motion/#layout" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">F · 布局叙事</b><span style="font-size:12px;color:#65766e">8 条 · 已落地 5（分段拆解 / 前后对比 / 同心环 / 漏洞链 / 画框越界）</span></a>
-    <a class="fam" href="./motion/#bg" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">G · 背景装饰</b><span style="font-size:12px;color:#65766e">10 条 · 已落地 4（粒子 / 液态 / 噪点 / 竖纹玻璃）</span></a>
-    <a class="fam" href="./motion/#state" style="display:block;padding:12px 13px;border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:14px;color:#0E5A46">H · 加载与状态</b><span style="font-size:12px;color:#65766e">5 条 · 已落地 1（404 空态）</span></a>
+  <div class="fams" id="fams" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp-5);margin:var(--sp-6) 0 6px">
+    <a class="fam" href="./motion/#text" style="display:block;padding:var(--sp-6) var(--sp-6);border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:var(--fs-3);color:#0E5A46">A · 文字动效</b><span style="font-size:var(--fs-2);color:#65766e">13 条 · 已落地 3（数字滚动 / 逐句演透 / ASCII）</span></a>
+    <a class="fam" href="./motion/#enter" style="display:block;padding:var(--sp-6) var(--sp-6);border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:var(--fs-3);color:#0E5A46">B · 入场与转场</b><span style="font-size:var(--fs-2);color:#65766e">6 条 · 已落地 1（错峰入场）</span></a>
+    <a class="fam" href="./motion/#scroll" style="display:block;padding:var(--sp-6) var(--sp-6);border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:var(--fs-3);color:#0E5A46">C · 滚动驱动</b><span style="font-size:var(--fs-2);color:#65766e">9 条 · 已落地 5（含顶栏收起 / 描线）</span></a>
+    <a class="fam" href="./motion/#hover" style="display:block;padding:var(--sp-6) var(--sp-6);border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:var(--fs-3);color:#0E5A46">D · 悬停与指针</b><span style="font-size:var(--fs-2);color:#65766e">11 条 · 已落地 3（倾斜 / 磁吸 / 毒液）</span></a>
+    <a class="fam" href="./motion/#click" style="display:block;padding:var(--sp-6) var(--sp-6);border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:var(--fs-3);color:#0E5A46">E · 点击与反馈</b><span style="font-size:var(--fs-2);color:#65766e">8 条 · 已落地 2（折叠 / 涟漪）</span></a>
+    <a class="fam" href="./motion/#layout" style="display:block;padding:var(--sp-6) var(--sp-6);border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:var(--fs-3);color:#0E5A46">F · 布局叙事</b><span style="font-size:var(--fs-2);color:#65766e">8 条 · 已落地 5（分段拆解 / 前后对比 / 同心环 / 漏洞链 / 画框越界）</span></a>
+    <a class="fam" href="./motion/#bg" style="display:block;padding:var(--sp-6) var(--sp-6);border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:var(--fs-3);color:#0E5A46">G · 背景装饰</b><span style="font-size:var(--fs-2);color:#65766e">10 条 · 已落地 4（粒子 / 液态 / 噪点 / 竖纹玻璃）</span></a>
+    <a class="fam" href="./motion/#state" style="display:block;padding:var(--sp-6) var(--sp-6);border:1px solid #d9e6e0;border-radius:12px;background:#fff;text-decoration:none"><b style="display:block;font-size:var(--fs-3);color:#0E5A46">H · 加载与状态</b><span style="font-size:var(--fs-2);color:#65766e">5 条 · 已落地 1（404 空态）</span></a>
   </div>
   <p class="mini">全景表逐条列原理、成本、站内状态和不做的理由：<a href="./motion/">动效全景 71 条</a>。那期视频的 10 条在里面只占 A/D/E/F/G 五族的十个格子。</p>
 
@@ -259,7 +269,7 @@ footer a{color:var(--brand)}
     <tr><td><b>顶栏收起</b></td><td>全站长页（首页 / 长文页）</td><td>下滚让位给内容，上滚立刻回来</td></tr>
     <tr><td><b>逐句演透</b></td><td>评估页 <code>/ref/think/</code> ＋ 长文页 <code>/m/vol-*/</code> 分节内</td><td>段落按句切分，滚到哪句亮哪句；12-26 起替掉按段点亮</td></tr>
     <tr><td><b>竖纹玻璃</b></td><td>长文页卷首卡 ＋ 本页统计卡</td><td>细竖线纹理叠内高光，纯 CSS 不进帧</td></tr>
-    <tr><td colspan="3" style="font-size:12px;color:var(--sub,#5B6F66)">这两条的形式来自 2026-12-26 的「长虹竖纹玻璃」那条片子；那条本身是豆包工作的演示片，标题里的「天塌了」是点击话术。形式用了，题材没动——取舍写在 <a href="./review/">审核台 R5</a>，等你标。</td></tr>
+    <tr><td colspan="3" style="font-size:var(--fs-2);color:var(--sub,#5B6F66)">这两条的形式来自 2026-12-26 的「长虹竖纹玻璃」那条片子；那条本身是豆包工作的演示片，标题里的「天塌了」是点击话术。形式用了，题材没动——取舍写在 <a href="./review/">审核台 R5</a>，等你标。</td></tr>
     <tr><td><b>描线绘制</b></td><td>本页谱系示意图</td><td>滚动进度驱动 stroke-dashoffset，线跟着滚出来</td></tr>
     <tr><td><b>噪点叠层</b></td><td>本页横幅</td><td>5% 颗粒以 8fps 轻抖，不烧电</td></tr>
   </table>
