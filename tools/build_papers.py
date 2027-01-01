@@ -127,9 +127,13 @@ def build_paper(paper, meta, questions):
                 % (html.escape(meta["name"]), html.escape(paper["vol"][-1])))
     body.append("<h1>%s</h1>" % html.escape(paper["title"]))
     cnt = paper.get("counts") or {}
+    # 主观题名目跟着卷子走：英语是作文/翻译，近代史是材料分析/论述，别一张模板套两份卷
+    _eng = paper.get("key", "").startswith("eng")
+    _want = ("作文", "翻译", "句子匹配", "词汇匹配") if _eng else ("材料分析题", "论述题", "材料分析", "论述")
+    _subj = list(_want[:3] if _eng else _want[:2])
     body.append('<p class="note">这是原卷整份照录：题目、选项、参考答案一字未改。'
-                '客观题另在题库里一题一址（下表点得进去）；作文、翻译、材料分析、论述这类主观题只在下面照录，'
-                '没有强行塞进题库——机器判不了的不装能判。</p>')
+                '客观题另在题库里一题一址（下表点得进去）；%s这类主观题只在下面照录，'
+                '没有强行塞进题库——机器判不了的不装能判。</p>' % "、".join(_subj))
     body.append('<div class="chips">%s</div>' % "".join(
         '<span class="chip">%s %d</span>' % (html.escape(k), v) for k, v in cnt.items()))
     body.append('<h3 class="sec">客观题答案速查（每题连到题库那一条）</h3>')
