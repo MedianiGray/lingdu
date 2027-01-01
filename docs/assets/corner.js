@@ -13,6 +13,8 @@
   if (me && me.src) base = me.src.replace(/assets\/corner\.js(\?.*)?$/, '');
 
   var ITEMS = [
+    ['x/07/videos/', 'JetRover 三合一 ROS 机器人', 'Orin Nano 2025 · 78 集逐集解析'],
+    ['x/07/', 'JetRover 资料包', '板卡 / 镜像 / 例程下载'],
     ['net.html', '网络 · 路由与交换', '拓扑 / 命令 / 排错'],
     ['linux.html', 'Linux 系统管理', '命令速查 / 26 考点 / 8 关'],
     ['python.html', 'Python 程序设计', '语法速查 / 36 考点 / 26 题'],
@@ -59,7 +61,7 @@
 
   var panel = document.createElement('div');
   panel.className = 'ldc-panel';
-  panel.innerHTML = '<div class="ldc-h">这一站的课 · 一科一页</div>'
+  panel.innerHTML = '<div class="ldc-h">这一站的课</div>'
     + ITEMS.map(function (it) {
       return '<a href="' + base + it[0] + '"><b>' + it[1] + '</b><span>' + it[2] + '</span></a>';
     }).join('');
