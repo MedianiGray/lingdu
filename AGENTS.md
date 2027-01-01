@@ -1,7 +1,7 @@
 # AGENTS.md — lingdu 站
 
 本文件是任何编码 agent（Codex / OpenCode / Cursor / Gemini CLI / Claude）在本仓库动手前必须读的项目规矩。
-**跨仓通用的协作、入站、交付、命名规矩，单一事实源在 daometa 仓 `rules/INDEX.md`（指针回指，不在本文件复制）；本文件只放灵度站专属规矩与数据约定。** 其余方言文件（CLAUDE.md 等）只写差异，不复制本文件。
+**跨仓通用的协作、入站、交付、命名规矩，单一事实源在 daometa 仓 `rules/INDEX.md`；本仓不复制正文，只放一份生成副本 `RULES_MIRROR.md`（只读、DO NOT EDIT、头带每册 sha256，手改会被 `check.py` 第 11 项抓出来）。读顺序：先 `RULES_MIRROR.md` 找规矩，再回本文件看灵度站专属约定。** 其余方言文件（CLAUDE.md 等）只写差异，不复制本文件。
 
 ## 这是什么
 

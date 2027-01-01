@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# RULES v1.7.1 · 规矩单一事实源：daometa/rules/INDEX.md
+# RULES v1.8.0 · 规矩单一事实源：daometa/rules/INDEX.md
 """q_status —— 川序·看账：待发几条、最近回执、账本边界。"""
 import glob, json, os
 
@@ -21,4 +21,4 @@ for f in done[-5:]:
     r = json.load(open(f, encoding='utf-8'))
     print('  · %s %-14s %s n=%s r_ids=%s' % (r['status'], r['code'], r['session'], r['n'], ','.join(r['r_ids']) or '-'))
 
-print('RULES v1.7.1')
+print('RULES v1.8.0')
