@@ -5,26 +5,26 @@
 > 这是 `daometa/rules/` 的**生成副本**，供没有 daometa 副本的仓（如 `lingdu`）读正文用。
 > **不要手改**：改这里不发散到源，下次生成会被覆盖，且 `check.py` 第 11 项会立刻报摘要不一致。
 > 要改规矩：改 `daometa/rules/` 正文 → 跑 `python3 tools/rules/mirror.py` → 两仓一并提交。
-- 镜像正文（`BODY-BEGIN` 之后）sha256-16：`86f56017e8945e2b`
+- 镜像正文（`BODY-BEGIN` 之后）sha256-16：`03aea4781ad3ccc1`
 
-- 规则版本：`RULES v1.8.1`
-- 源 commit：`22ee125`
-- 生成时间（UTC）：`2027-01-01T18:18:52Z`
+- 规则版本：`RULES v1.8.2`
+- 源 commit：`4215af6`
+- 生成时间（UTC）：`2027-01-01T18:27:53Z`
 - 生成器：`daometa/tools/rules/mirror.py`
 
 ## 摘要（check.py 第 11 项按这张表比对）
 
 | 文件 | sha256-16 |
 |---|---|
-| `INDEX.md` | `cfaad8f4e82ff923` |
-| `collab.md` | `4a65d45f3bbfa419` |
-| `ingest.md` | `699524919a7a3bd3` |
-| `deliver.md` | `a8da6464c838b059` |
-| `naming.md` | `cf39791534d83a07` |
-| `HOOK.md` | `18d19e4adf235c81` |
-| `COVERAGE.md` | `dce3e211bc0d3f0b` |
-| `CONFLICTS.md` | `a2077eb8ed0a9cb3` |
-| `SCRIPTS.md` | `635970a7b7e14053` |
+| `INDEX.md` | `b823bcba064646c0` |
+| `collab.md` | `109f99ce14dc941b` |
+| `ingest.md` | `385196e5b04e195b` |
+| `deliver.md` | `334a6b53ce2453a4` |
+| `naming.md` | `2bb330626fd1aee0` |
+| `HOOK.md` | `e71b28f5ff94a444` |
+| `COVERAGE.md` | `3866eb52f467c7dc` |
+| `CONFLICTS.md` | `890784a360085a6c` |
+| `SCRIPTS.md` | `19485bad13486c80` |
 
 <!-- BODY-BEGIN -->
 ---
@@ -33,7 +33,7 @@
 
 # Rules INDEX —— 工程规矩的单一事实源
 
-> 版本：**v1.4.0**（2027-01-02）　规则版本号：`RULES v1.8.1`
+> 版本：**v1.4.0**（2027-01-02）　规则版本号：`RULES v1.8.2`
 > 本目录是所有工程规矩的**单一事实源**：规矩只在这里提一次，下游各处只回指、不复制。
 > 任何新会话、新脚本、新工具开工，先读本页，再按任务翻对应分册；不需要谁在对话里再讲一遍。
 
@@ -113,7 +113,7 @@
 
 ## 六、脚本自检约定
 
-仓内脚本（`tools/q/`、`tools/selfloop/` 等）头部注释挂规则版本号 `RULES v1.8.1`；规则升版后，脚本要对照新分册核一遍口径，版本号随脚本提交更新。
+仓内脚本（`tools/q/`、`tools/selfloop/` 等）头部注释挂规则版本号 `RULES v1.8.2`；规则升版后，脚本要对照新分册核一遍口径，版本号随脚本提交更新。
 
 **自检命令**（机器可核，任一 FAIL 即退出码 1）：
 
@@ -163,7 +163,7 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 
 # collab.md —— 多会话协作与并发规矩
 
-> 规则版本 `RULES v1.8.1`。适用：同时跑两个及以上会话、要推共享账本、分配任务、处理"连抢"。
+> 规则版本 `RULES v1.8.2`。适用：同时跑两个及以上会话、要推共享账本、分配任务、处理"连抢"。
 
 ## 一、三层加两道闸（不可拆）
 
@@ -197,6 +197,7 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 3. **号不自取**：payload 不填号；落账前先 `git fetch` 对齐 `origin/main`，重读当前最大号，再连续发号。
 4. **构建只走闸**：build 与推送只在发号人这一处做；会话侧不自己 build、不自己 push 账本。
 5. **被拒就重放**：push 被拒（落后别人）→ 对齐远端 → 重读最大值 → 重新发号 → 再推；投递文件在落账成功前不移走，重放时不丢条。
+   - **假 behind 例外**：报 `non-fast-forward` ＋ `pushed branch tip is behind its remote counterpart`，但同时 `git ls-remote origin refs/heads/<分支>` 与 `git rev-parse origin/<分支>` 都指向**本地提交的祖先**，且 `rebase` 回话 `HEAD is up to date`——这不是落后，是推法不对。别再 fetch，换显式 refspec：`git push origin HEAD:refs/heads/<分支>`（实案：paly，连拒 6 次，换 refspec 一次即通，见 `docs/245`）。
 6. **去重**：同一资源标识（抖音 code / URL）已在账上，重复投递标 `skip`，不重复入。
 7. **回执留痕**：每条投递落账后写一张回执，含分到的 `L` 号、`R` 号、状态、会话标识。
 
@@ -243,7 +244,7 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 
 # ingest.md —— 素材入站流水线规矩
 
-> 规则版本 `RULES v1.8.1`。适用：收到链接/图文/文章素材，要解读、入册、上线。
+> 规则版本 `RULES v1.8.2`。适用：收到链接/图文/文章素材，要解读、入册、上线。
 
 ## 一、总原则
 
@@ -293,7 +294,7 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 
 # deliver.md —— 交付与表述口径
 
-> 规则版本 `RULES v1.8.1`。适用：写解读、总结、方案、正式材料，给用户交结果。
+> 规则版本 `RULES v1.8.2`。适用：写解读、总结、方案、正式材料，给用户交结果。
 
 ## 一、依据分三档，分开标注不混用
 
@@ -357,7 +358,7 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 
 # naming.md —— 命名与口径
 
-> 规则版本 `RULES v1.8.1`。适用：起名字、写体系称谓、归类新条目。
+> 规则版本 `RULES v1.8.2`。适用：起名字、写体系称谓、归类新条目。
 
 ## 一、协作层定名（川序）
 
@@ -402,7 +403,7 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 
 # HOOK.md —— 开工钩子的权威副本
 
-> 版本：`RULES v1.8.1`
+> 版本：`RULES v1.8.2`
 > 这份文件是**会话偏好里那条"开工钩子"的仓库副本**，两边文字须一致。
 > 为什么要有副本：偏好存在客户端侧、脚本读不到；规则存在仓库里、新对话读不到。副本让这条钩子第一次变成**可 diff、可校验**的东西——`tools/rules/check.py` 第 7 项就是校验它。
 
@@ -436,7 +437,7 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 
 # COVERAGE.md —— 21 条偏好逐条落到哪一条规矩（E3 覆盖率盘点）
 
-> 规则版本 `RULES v1.8.1`。本页是 E3 的产物：把"存在记忆里的规矩"逐条指到"仓库里能判一个行为的那条条文"。
+> 规则版本 `RULES v1.8.2`。本页是 E3 的产物：把"存在记忆里的规矩"逐条指到"仓库里能判一个行为的那条条文"。
 > 盘点日期 2027-01-02；偏好全量来自当时 `memory list`，共 **21 条**（号 `p1_*`）。
 
 ## 〇、什么算"已覆盖"（判据，先说清否则这页没意义）
@@ -511,7 +512,7 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 
 # CONFLICTS.md —— 规矩之间撞车的地方（E6 冲突账本）
 
-> 规则版本 `RULES v1.8.1`。盘点日期 2027-01-02，对象是当时的 21 条偏好 + `rules/` 五册条文。
+> 规则版本 `RULES v1.8.2`。盘点日期 2027-01-02，对象是当时的 21 条偏好 + `rules/` 五册条文。
 > 本页只干一件事：**把两条都"对"、但一落实就互相咬的规矩，逐对摊开，给出处置**。
 
 ## 〇、判据：什么才算冲突（缺一不算）
@@ -599,7 +600,7 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 
 # SCRIPTS.md —— 全仓脚本版本覆盖清单（E7）
 
-> 规则版本 `RULES v1.8.1`。盘点 2027-01-02：daometa `tools/` 下 **58 个 py** + 2 个 ps1，灵度 `tools/q/` 3 个 py。
+> 规则版本 `RULES v1.8.2`。盘点 2027-01-02：daometa `tools/` 下 **58 个 py** + 2 个 ps1，灵度 `tools/q/` 3 个 py。
 > 本页要解决的是一个看起来像体力活、其实是判据问题的事：**哪些脚本该挂规则版本号，哪些挂了反而是噪音。**
 
 ## 〇、为什么不一刀切全挂
