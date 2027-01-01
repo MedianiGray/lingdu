@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# RULES v1.8.0 · 规矩单一事实源：daometa/rules/INDEX.md
+# RULES v1.8.1 · 规矩单一事实源：daometa/rules/INDEX.md
 """q_post —— 川序·投递口（川）
 
 任意会话把"要入站的东西"写成自己的一个文件，不碰账本。
