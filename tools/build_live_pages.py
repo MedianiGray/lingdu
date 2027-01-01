@@ -85,7 +85,7 @@ TMPL = """<!DOCTYPE html>
 </head>
 <body>
 <div class="wrap">
-<div class="crumb"><a href="../../">← 实时采集台</a> · 记录 %(id)s</div>
+<div class="crumb"><a href="../../../">灵度工坊</a> · <a href="../../">← 实时采集台</a> · 记录 %(id)s</div>
 <h1>%(title)s</h1>
 <div class="tags"><a class="k" href="../../s/%(srcid)s/">%(src)s</a><i>%(stance)s · 机器粗判</i><i>%(state)s</i></div>
 <table class="meta">
@@ -261,7 +261,7 @@ ol.al li i{font-style:normal;color:#8a9a93;font-size:12.5px;margin-left:8px}
 <body>
 <div class="wrap">
 <h1>全部记录 · %(n)d 条</h1>
-<p class="sub"><a href="./">← 回采集台</a> · <a href="s/">按来源</a> · <a href="d/">按日期</a> · 每条一个独立地址，点标题进它自己的页；按抓取日分组，新的在上。</p>
+<p class="sub"><a href="./">← 回采集台</a> · <a href="../">灵度工坊</a> · <a href="s/">按来源</a> · <a href="d/">按日期</a> · 每条一个独立地址，点标题进它自己的页；按抓取日分组，新的在上。</p>
 %(body)s
 <div class="note">这一页只做导航：只列标题与来源，摘要与原文在各条自己的页上。索引随每次构建重算，条目增减会自动反映。</div>
 </div>
@@ -328,7 +328,7 @@ ol.al li i{font-style:normal;color:#8a9a93;font-size:12.5px;margin-left:8px}
 </head>
 <body>
 <div class="wrap">
-<div class="crumb"><a href="__RELLIVE__">← 实时采集台</a> · <a href="__RELLIVE__all.html">全部记录</a></div>
+<div class="crumb"><a href="__RELROOT__">灵度工坊</a> · <a href="__RELLIVE__">← 实时采集台</a> · <a href="__RELLIVE__all.html">全部记录</a></div>
 <h1>__TITLE__</h1>
 <p class="sub">__SUB__</p>
 <ol class="al">__ITEMS__</ol>
@@ -346,7 +346,8 @@ def _taxo_page(kind, key, title, sub, ds, canon):
         for d in ds)
     body = (TAXO_HEAD.replace("__TITLE__", esc(title)).replace("__SUB__", esc(sub))
             .replace("__ITEMS__", items).replace("__CANON__", canon)
-            .replace("__RELCSS__", "../../../").replace("__RELLIVE__", "../../"))
+            .replace("__RELCSS__", "../../../").replace("__RELLIVE__", "../../")
+            .replace("__RELROOT__", "../../../"))
     h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:12]
     body = body.replace("__HASH__", h)
     d_dir = os.path.join(OUTDIR, "..", kind, key)
@@ -395,7 +396,8 @@ def write_taxonomy(rows):
         os.makedirs(d_dir, exist_ok=True)
         body = TAXO_HEAD.replace("__TITLE__", title).replace("__SUB__", "点一个进去看这个分类下的全部条目。").replace(
             "__ITEMS__", "").replace("__CANON__", "%s/%s/" % (base, kind)).replace(
-            "__NAV__", links).replace("__RELCSS__", "../../").replace("__RELLIVE__", "../")
+            "__NAV__", links).replace("__RELCSS__", "../../").replace("__RELLIVE__", "../").replace(
+            "__RELROOT__", "../../")
         h = hashlib.sha1(body.encode("utf-8")).hexdigest()[:12]
         with open(os.path.join(d_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(body.replace("__HASH__", h))
@@ -464,7 +466,7 @@ def main():
         state = d.get("state") or "pending"
         # 哈希要跟着「页面上真正显示的东西」走：文本用中文值、并带模板版本号，
         # 否则改了显示（比如 pending→待定）或改了模板，已有页会因为哈希没变而被跳过，改不生效。
-        payload_key = "|".join(["tpl6", title, gist, STATE_CN.get(state, state),
+        payload_key = "|".join(["tpl7", title, gist, STATE_CN.get(state, state),
                                  d.get("stance") or "", d.get("url") or ""])
         h = hashlib.sha1(payload_key.encode("utf-8")).hexdigest()[:12]
 

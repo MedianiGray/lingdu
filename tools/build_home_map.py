@@ -142,20 +142,23 @@ def split_off_app(spa_path=None):
 
 
 CSS = """
-:root{--bg:#0d1014;--fg:#e8e6e1;--dim:#9aa39b;--line:#232a30;--acc:#3fbf9a;--card:#141a1f}
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--acc:#0E5A46;--card:#fff;--mint:#F1F8F4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:960px;margin:0 auto;padding:18px 16px 40px}
-.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.brand{font-weight:700;letter-spacing:.5px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.5px;font-size:17px}
 .brand i{color:var(--acc);font-style:normal}
 .kicker{color:var(--dim);font-size:12px;letter-spacing:2px}
+.url{margin-left:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--acc);
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+.url:hover{border-color:var(--acc);background:var(--mint)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
 .act{flex:1 1 150px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.act b{display:block;font-size:15px}
+.act b{display:block;font-size:15px;color:var(--acc)}
 .act span{color:var(--dim);font-size:12px}
-.act:hover{border-color:var(--acc)}
+.act:hover{border-color:var(--acc);background:var(--mint)}
 .map{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
 @media(max-width:720px){.map{grid-template-columns:1fr}}
 .card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
@@ -168,8 +171,8 @@ a{color:inherit;text-decoration:none}
 .row .v{color:var(--acc);font-variant-numeric:tabular-nums;font-size:13px}
 .row .s{color:var(--dim);font-size:12px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--dim)}
-.chip:hover{color:var(--fg);border-color:var(--acc)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--dim);background:var(--card)}
+.chip:hover{color:var(--acc);border-color:var(--acc);background:var(--mint)}
 .sum{margin-top:8px;color:var(--dim);font-size:12px}
 .foot{margin-top:18px;color:var(--dim);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
 """
@@ -199,13 +202,13 @@ def render(d):
             '<div class="row"><a class="n" href=".%s">%s<span class="s"> · %s</span></a>'
             '<span class="v">%s %s</span></div>' % (path, title, desc, format(num, ","), unit))
     return """<!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>灵度工坊 · 一屏看清这座站在哪</title>
 <meta name="description" content="灵度工坊入口地图：题库为主驾，六例 %(six)d 题加我的上传 %(upload)d 题共 %(total)d 题、%(nbanks)d 库，按例分行给；副驾是刷题台、知识卷、大纲、虚练台、模考、参考库、实时采集台、记录。一屏读完，点进去就是那个模块。">
-<meta name="theme-color" content="#0d1014">
+<meta name="theme-color" content="#FCFCFA">
 <link rel="icon" href="./icon.svg">
 <style>%(css)s</style>
 <script>
@@ -215,7 +218,7 @@ if(location.hash && location.hash.length>1){location.replace('./app/'+location.h
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span class="brand">灵<i>度</i>工坊</span><span class="kicker">00 / PLATFORM</span></div>
+  <div class="top"><span class="brand">灵<i>度</i>工坊</span><span class="kicker">00 / PLATFORM</span><a class="url" href="https://medianigray.github.io/lingdu/" title="本站线上地址">本站地址 · medianigray.github.io/lingdu</a></div>
 
   <div class="acts">
     <a class="act" href="./b/"><b>找一道题</b><span>按例按库进，题都各自有地址</span></a>

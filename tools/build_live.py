@@ -558,7 +558,7 @@ def main():
 <style>%s</style>
 </head>
 <body>
-<div class="top"><div class="top-in"><a class="back" href="../ref/">参考库</a><div class="vt">实时采集台<small>定时抓 · 只收不判</small></div>
+<div class="top"><div class="top-in"><a class="back" href="../">← 灵度工坊</a><a class="back" href="../ref/">参考库</a><div class="vt">实时采集台<small>定时抓 · 只收不判</small></div>
 <div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div>
 <main>
 <h1>实时采集台</h1>
