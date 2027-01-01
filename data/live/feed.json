@@ -1,6 +1,6 @@
 {
- "built": "2027-01-01T21:16:26+08:00",
- "count": 2319,
+ "built": "2027-01-01T21:19:24+08:00",
+ "count": 2320,
  "fresh": 0,
  "sources": [
   {
@@ -8,7 +8,7 @@
    "name": "Hacker News 首页",
    "type": "hn",
    "st": "ok",
-   "n": 294,
+   "n": 295,
    "err": ""
   },
   {
@@ -687,6 +687,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798805199
+  },
+  {
+   "id": "21f74f94fecf",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Tell HN: You can't ever change your Anthropic email",
+   "u": "https://news.ycombinator.com/item?id=51145835",
+   "at": "2027-01-01T12:02:37+00:00",
+   "g": "2027-01-01T13:18:57+00:00",
+   "w": "52 点；33 条讨论；作者 azalemeth",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798804957
   },
   {
    "id": "17669fcceea7",
