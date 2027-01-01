@@ -9068,6 +9068,230 @@
    "text": "判断（只能你定）：我倾向**收，归「教育与成长」，并把它定为该格第一条「证书真伪核验」样本**。理由：它是全库第一条把「招生引流话术」拆到制度层的素材，价值不在内容本身，在于它给出了一套可复用的三步验伪法（osta 查编号→查国家职业资格目录→查发证单位官网），对备考、求职、报班这类高频场景有直接用处；且它的数据形态是全库最极端的一类——藏赞 67.31%、评赞 0.96%，收藏是评论的 70 倍，属于「怕错过型收藏」，与 115 的「资料型收藏」（27.66%）、116 的「共鸣型转发」（转赞 21.80%）正好凑成第三种，三条合起来判据才完整：**怕错过→收藏，要留档→收藏，有共鸣→转发，有话要说→评论**。必须随条标注四件事：一是「工信部联合颁发」与「考过领补贴」两句均有官方原文否认，属可核的虚假表述，不是我的推断；二是 ¥2,500 截图为真但归属不明，不得当作「这张证能领钱」的证据；三是「人工智能内容生成师」项目名未核到同名官方页面，标待补；四是本条涉及金额与报名，属本人决策域，我只出核验路径不出建议。另：若后续再入两条以上「证书/资格核验」素材（如学历提升、职业资格包过、职称代评），可另立「证书与资格」一格，届时由你定；本条暂归教育与成长，不新开格。",
    "basis": "由 R846 的事实与 R847 的推论合并的取舍问题；含三种收藏/转发判据的对照，无外部依据可代答",
    "st": "pending"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "事实",
+   "text": "本条基本盘：96.9 秒、1080×1920 竖屏，2027-01-01 11:33 发布（当日数小时内）。赞 0／评 0／转 0／藏 0。画面为自制 3D 洞穴场景（篝火、岩壁、石台、人物剪影），无真人出镜、无口播人声，正片为字幕＋配乐；ASR 仅返回标题与作者，未识别人声。作者签名：「KPM自进化智能体引擎——多智能体任务协作平台。本人日常分享自制视频，涉及智能体、自研三维引擎、AI相关内容。」",
+   "basis": "分享页 _ROUTER_DATA 与 extract_video 返回；抽帧 48 屏逐条读字幕（裁下部 20% 拼图）",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R849"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "事实",
+   "text": "全片字幕链（48 屏逐条读出，按序）：把电脑的历史拉到和人类历史一样长 → Unix 就有二十万岁 → 比洞穴壁画还老 → 但这套老操作系统今天还在冰箱里、海底设备里干活 → 这是 Samuel Arbesman 在书里算的 → 电脑出现八十来年，大约走到三分之一 Unix 就来了 → 后来大机器变成了口袋里的手机 → 因为它的源代码原本是商业机密，后来却人人都能拿到 → 没有源代码程序就是一堆几乎没人看得懂的指令 → 有了它就能看、能改、再传给别人 → 这种传法很像人类讲故事 → 古希腊神话没有标准版，一代代人边讲边改讲了一千多年 → 灰姑娘这类故事写进书里的就有三百四十五个版本 → 小说家 Neal Stephenson 说 Unix 是程序员的《吉尔伽美什》 → 改得差的被大家喊下去，改得好的有人接过去打磨 → 懂 Unix 的人多得很，真需要时能从原头再写出来 → 但代码光能读到还不算活着 → 阿波罗十一号导航计算机的代码今天也看得到，却像封在琥珀里 → 代码要活，得一直有人用 → Unix 身边就有这样的人 → 谁改出自己的版本、用的人多了也能自立门户，比如 Linux → 这套二十万岁的系统活到今天，靠的不是刻在石头上，而是一直有人接着改。",
+   "basis": "ffmpeg 48 帧裁下部字幕区拼图逐屏读出，与原文逐句比对",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R850"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "事实",
+   "text": "原文出处：Samuel Arbesman《The Magic of Code: How Digital Language Created and Connects Our World—and Shapes Our Future》，PublicAffairs（Hachette Book Group），版权 2025。a16z Frontier 于 2026-12-28 刊出书摘《The power of myth: Unix as our Gilgamesh》，署名 Samuel Arbesman，文末标注「Excerpted from The Magic of Code...」。视频「这是 Samuel Arbesman 在书里算的」在作者与载体（书）两处均准确。",
+   "basis": "a16zfrontier.com 原文页署名与文末出处标注；hachettebookgroup.com 该书条目",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R851"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "事实",
+   "text": "「二十万岁」的算法原文可复算：以 1945 年为数字计算机起点（原文「only about 80 years old」），Unix 生于计算史约三分之一处；现代人类取约 30 万年前。原文结论「an ancient technology or text that is about two hundred thousand years old」。洞穴壁画最老者为距今约 5 万年量级（印尼苏拉威西岩画），故「比洞穴壁画还老」在缩放框架内成立。",
+   "basis": "a16z 原文相应段落逐句；洞穴壁画年代取 2024 年苏拉威西 Leang Karampuang 测年约 5.1 万年的通行报道",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R852"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "事实",
+   "text": "「三百四十五个版本」指灰姑娘变体数，不是 Unix 版本数。原文：1893 年出版过一本书，书名即《Cinderella: Three Hundred and Forty-Five Variants of Cinderella, Catskin, and Cap O'Rushes, Abstracted and Tabulated, with a Discussion of Mediaeval Analogues, and Notes》。视频把这个数字挂在「灰姑娘这类故事」之后，归属正确。",
+   "basis": "a16z 原文该书名全称；视频字幕第 22 屏位置",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R853"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "事实",
+   "text": "《吉尔伽美什》比喻为 Neal Stephenson 原话，出自《In the Beginning . . . Was the Command Line》（1990 年代末）。原文引文：「Unix, by contrast, is not so much a product as it is a painstakingly compiled oral history of the hacker subculture. It is our Gilgamesh epic.」；「The bad embellishments were shouted down, the good ones picked up by others, polished, improved, and, over time, incorporated into the story.」；「Likewise, Unix is known, loved, and understood by so many hackers that it can be re-created from scratch whenever someone needs it.」视频三处转述均与原文对应。",
+   "basis": "a16z 原文所引 Stephenson 段落；web.stanford.edu/class/cs81n/command.txt 为原文全文所在",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R854"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "事实",
+   "text": "「像封在琥珀里」亦为 Stephenson 原话，且其 active／static 二分与视频的举例一致。原文：「Code requires a community of users, maintainers, and contributors in order to be a truly living thing. Without this, it will wither away, perhaps to be rediscovered by some computational archaeologist. But it will be no more than a program preserved in amber. These two conditions have been described as either active or static states, with something like Linux in the former category and the source code for Apollo 11's guidance computer in the latter.」",
+   "basis": "a16z 原文该段；Apollo 11 AGC 源码公开可读与 Virtual AGC 模拟器为可核事实",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R855"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "事实",
+   "text": "「冰箱、海底设备」为原文逐字：「It is found in refrigerators and undersea devices. It is everywhere.」。原文对 Linux 的定位是「a variant of the original Unix idea」，与 BSD 并列在「those many flavors of Unix, from BSD to Linux」之中——即「原初 Unix 想法的变体」，未主张代码同源。视频文字用「自立门户」，但画面第 15 屏把 BSD 与 Linux 画成一棵树的两个枝并标「同一个根」。",
+   "basis": "a16z 原文该段；抽帧第 15 屏画面",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R856"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "事实",
+   "text": "Unix 源码开放化的实际过程有三道转折，视频压缩为一句「原本是商业机密，后来人人都能拿到」：早期 AT&T 以低价连源码一并授权高校，七十年代学术界本可得；1979 年 System III 后授权收紧，伯克利自行续做 BSD；1992–1994 年 USL 诉 BSDi 和解、4.4BSD-Lite 释出，2002 年 Ancient UNIX 源码以 BSD 许可公开，方为「人人可拿」。",
+   "basis": "Unix 授权史通行记载（USL v. BSDi 和解、4.4BSD-Lite、Ancient UNIX 许可）；与 R850 的视频表述对照",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R857"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "推论",
+   "text": "把 20 万岁归给 Arbesman 的书、把 345 归给 1893 年那本灰姑娘变体研究，这两处是这条最见水平的地方。网络上的「Unix 很老」类内容，绝大多数把类比当史实、把数字当修辞；这条两个数字都能落到具体书名与年份上。判断一条思想类内容值不值得进库，一个可操作的判据是：**它给的数字能不能追到一本具体的书**——能追到的，作者真读过；追不到的，多数是从别人的转述里再转一手。",
+   "basis": "由 R851 与 R853 两处考据的可追溯性推出，属对内容质量判据的归纳",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R858"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "推论",
+   "text": "画面把 Linux 画成 Unix 同根分枝，是「可视化比文字更容易说错」的典型。原文措辞是「原初 Unix 想法的变体」，留了理念与代码的区分；一到画面上，「同一个根」把理念同源直接画成血缘同源。观众几乎不看文字，只记那棵树。凡把论述做成示意图的内容，**出错的高发区不在论点，在那张图**——因为图必须化简，而化简时最先被丢弃的就是限定词。",
+   "basis": "由 R856（原文措辞与画面差异）推出，属机制解释",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R859"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "推论",
+   "text": "标题许诺「Unix 架构非常适合智能体」，96 秒正片一句没论证，只讲了「Unix 为什么活得久」。这是两个不同的问题：存活问题归社会学（社区、源码可得、代代打磨），适配问题归工程学（接口是否机器友好）。片子把两者写成一句标题，兑现了前一半。这类「标题大于内容」在技术感慨类里极常见，但它不必然是坏事——**标题是个待证的命题，正片给了它的前提**，缺的那一步读者自己三步就能补完。",
+   "basis": "由 R850（全片字幕链）与发布文案核心断言的对照推出",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R860"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "推论",
+   "text": "发布数小时零互动，更像曝光问题而非质量问题：同一条内容若挂在有粉丝的号上，凭考据精度与制作水准不至于零赞。这也说明一件事——这类自制 3D＋冷门考据的内容，**天然不适合抖音的分发逻辑**（短、情绪、人设），它的适配场景是长篇文字或视频论文。作者签名称自己在做「自进化智能体引擎」，这条更像技术品牌的气质片，不是涨粉内容。",
+   "basis": "由 R849（四项计数全零）与本片形态（无口播、无真人、考据型）推出",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R861"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "判断",
+   "text": "定论：按「Unix 作为活态文本的论证样本＋Stephenson 三处原话的引文索引」入 操作系统与内核 格，不按「Unix 科普入门」入——它不教任何一条命令、不讲任何一层内核，讲的是**一个系统凭什么活下来**。它在这个库里最实际的用途是可引：想看 Unix 与口传史诗的对应，直接取这里的三段 Stephenson 原文，比自己翻《In the Beginning》快。",
+   "basis": "由 R849 至 R859 的事实与推论合并而成的取舍，无外部依据可代答",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R862"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "判断",
+   "text": "画面那处「同一个根」不必改，但要留一条纠正备注一起收：Linux 与 Unix 是接口同源、代码异源，BSD 才是真血缘。理由是这类比喻型内容的价值在结构不在细部，把树剪掉反而伤了比喻；但库的作用是让人日后引用时不至于把「同根」当史实说出去。**收正文，也收纠偏**，两者不合并。",
+   "basis": "依据 R856 的差异事实；「收但不改」属价值取舍",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R863"
+  },
+  {
+   "src": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "page": "/ref/links/ 作品 7725677119333829903（Kaolabrother）",
+   "tier": "判断",
+   "text": "这条对正在搭 agent 工具链的人有个直接用法：把它当**「为什么 agent 该落在 shell 上」的前半篇**读。它论证了 Unix 的活态来自社区持续改写，后半篇要自己补——一切皆文件、文本流可组合、man 与退出码自描述、命令可原样重放，这四条才是 agent 一上手就用 bash 的原因。合起来是一个完整命题：**Unix 因为被人一直改而活着，又因为活着而恰好成了 agent 的地基**。标题只写了后半句，没写前半句。",
+   "basis": "综合 R850 的字幕链与 R860 的标题落差，落点为「现该怎么用」，属价值取舍",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R864"
   }
  ],
  "gate": {
