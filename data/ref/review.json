@@ -11193,6 +11193,314 @@
     "by": "助手自判 2027-01-01"
    },
    "id": "R1003"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "基本盘：409.37 秒（6 分 49 秒），1920×1080（1080p 请求实取 1024×576），2026-12-31 18:02 发布。赞 16／评 0／转 4／藏 12，即转赞 25.0%、评赞 0.0%、藏赞 75.0%。",
+   "basis": "分享页 _ROUTER_DATA；ffprobe 实测",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1004"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "藏赞比 75.0% 与评赞 0.0% 为本站参考库现有条目中的极值。此前已知最高藏赞比为 L315 的 31.1%；全库其余条目多在个位数至两成区间。",
+   "basis": "与本库既有条目的比值横向比对",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1005"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "全片形态：深色主题信息图逐屏推进，无人出镜，共七部分（\"01/08\"至\"07/08\"角标），约 20 屏，底部固定字幕条。关键画面含通信图 G=(V,E) 示意、Swarm／层级／环形三张拓扑图、OpenAI Agents／AutoGen／CrewAI 三方框架对照表、死锁与活锁对照图、总预算 90 秒的分配条形图、企业研究简报三层混合架构图、选型速查三方框、四问清单。",
+   "basis": "24 帧全画面抽帧网格识读；60 帧底部字幕条裁切网格逐句读取",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1006"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "全片论证主线（据六十句字幕）：以研究员—程序员—审稿人三人团队演示时默契、上真任务即互等卡死破题，提出缺的是协作协议而非更强模型；继而主张把多智能体拆成通信图与控制图两张，再拆成协作拓扑／通信模式／框架三层；再依次讲三拓扑（动态交接、层级统筹、环形接力）、三通信（广播、请求回复、发布订阅）、框架控制权归属、运行时（死锁与活锁、三层超时共用总预算、结果聚合四步）、实战混合架构、选型速查与三类故障压测。",
+   "basis": "60 帧字幕条逐句识读（前 30 帧覆盖约 0–205 秒，后 30 帧覆盖约 205–409 秒）",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1007"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "Swarm 概念出处经核为 OpenAI，非本条自创。AutoGen 官方文档原文：「It is a multi-agent design pattern first introduced by OpenAI in Swarm. The key idea is to let agent delegate tasks to other agents using a special tool call, while all agents share the same message context. This enables agents to make local decisions about task planning, rather than relying on a central orchestrator such as in SelectorGroupChat.」",
+   "basis": "microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/swarm.html",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1008"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "Swarm 共享同一份消息上下文这一机制，直接对应标题所称「越加越卡」：参加者共享 message context，增加节点不等于增加算力，而是让所有节点携带同一份持续变长的记录。本条未点明此机制，只以「每轮带着全量聊天记录跑」描述现象。",
+   "basis": "由 R1008（官方原文）与字幕句合并对照",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1009"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "OpenAI Agents SDK 官方将多智能体设计模式明确分为两类：一是「任务转移（Handoff）」，同级智能体把控制权交给专业智能体接管对话，官方定性为「一种去中心化模式」；二是「管理器（agents as tools）」，由中央管理器或编排器把专业子智能体作为工具调用并保留对话控制权。官方选型表另列：希望统一最终答复、整合多输出或集中执行共用护栏者用 agents as tools；希望专用智能体直接与用户交流、或为不同智能体配置不同指令与模型者用交接。交接时「接收方智能体会获得对话历史并接管对话」。",
+   "basis": "openai.github.io/openai-agents-python/zh/agents/；/beta/zh/handoffs/；openai-agents-js/zh/guides/multi-agent/",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1010"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "本条「官方也区分了两种用法：让专家接管对话，或者工具调用完再由主节点汇总」与上述官方二分一致。本条将框架对照列成「OpenAI Agents／AutoGen／CrewAI」三方、以「交接／对话／委派」命名，是通俗转写，非官方术语。",
+   "basis": "字幕句与 R1010 交叉核对",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1011"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "三拓扑在各框架的支持度极不对等（本条未涉及）：AutoGen 官方 team presets 含 Swarm、RoundRobinGroupChat、SelectorGroupChat、MagenticOneGroupChat；OpenAI Agents SDK 以 Handoff 实现去中心化交接、以 agents as tools 实现层级，无环形预设；CrewAI 官方 Process 枚举仅 sequential 与 hierarchical，默认 sequential，官方明写 consensual process「is planned for future inclusion」，既无 Swarm 亦无 Ring。",
+   "basis": "microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/teams.html；docs.crewai.com/concepts/processes；docs.crewai.com/edge/en/concepts/crews",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1012"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "CrewAI 官方明写「Delegation is now disabled by default to give users explicit control」，即委托默认关闭、需显式开启。该事实为本条「开了层级不等于自动并行」提供了具体实例，本条未引用。",
+   "basis": "docs.crewai.com/v1.15.40/en/learn/hierarchical-process.md",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1013"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "CrewAI 对 hierarchical 的官方定义与本条「管理者拆解目标派给专人，最后统一验收」一致：「This agent oversees task execution, including planning, delegation, and validation. Tasks are not pre-assigned; the manager allocates tasks to agents based on their capabilities, reviews outputs, and assesses task completion.」另需 manager_llm 或 manager_agent。",
+   "basis": "docs.crewai.com/concepts/processes；docs.crewai.com/edge/en/learn/hierarchical-process",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1014"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "微软 Magentic-One 的 Orchestrator 维护 Task Ledger（任务账本）与 Progress Ledger（进度账本）两份记录，外循环更新 Task Ledger、内循环更新 Progress Ledger，连续若干步无进展则重写计划。该结构印证本条「代价也集中在管理者：它可能堵成延迟瓶颈」。",
+   "basis": "microsoft.github.io/autogen/0.5.1/user-guide/agentchat-user-guide/magentic-one.html；adamfourney.com/papers/magentic_one.pdf",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1015"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "AutoGen 官方对本条结尾立场有更直接的表述：「start with a single agent for simpler tasks, and transition to a multi-agent team when a single agent proves inadequate. Ensure that you have optimized your single agent with the appropriate tools and instructions before moving to a team-based approach.」",
+   "basis": "microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/teams.html",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1016"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "本条核心方法可概括为「把每个自由发挥点配上界」：白名单限交接对象、跳转次数限跳数、轮数限环的圈数、总预算限重试与交接合计开销、交付合同限缺项放行条件。另有两句反直觉判据：「回跳本身可能是正常返工，判循环要看状态有无新进展，不能只看节点重复」「遇到冲突先查源头，多节点共用同一份错源时，少数服从多数也证不出事实」。",
+   "basis": "60 帧字幕条对应句逐字读取",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1017"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "事实",
+   "text": "本条实战混合架构（企业研究简报助手）三层分工与两条出口：顶层层级主干并发拆业务／财务／风险三路、财务交确定性工具计算；中层受限蜂群按白名单交接行业专家、记理由并扣跳转预算；底层冲突验完后进最多两轮环形复核（初稿—核查—修订），两轮未解转人工；风险分支超时按合同裁决，可交部分简报、必须则阻断交付。",
+   "basis": "字幕句与三层架构图（06/08）逐屏识读",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1018"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "推论",
+   "text": "零评论加 75% 藏赞，指向的是一种特定内容形态：它不给立场、不给情绪、不留可辩的钩子，只给可执行的规则，因此无法转化为社交货币，但能被完整取用。这条的传播效率低不是缺陷，是形态的必然结果——把它当「没人看」是误读，把它当「不用看」更是误读。",
+   "basis": "由 R1004、R1005 与全片形态合并推出",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1019"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "推论",
+   "text": "本条虽未提框架支持度差异，但它的实用价值恰恰被这个差异卡住：三个拓扑听起来是三个平级选项，实际在 CrewAI 里只能实现其中一个（层级），另两个要自己写。所以照这条选型的人，第一步不该是选拓扑，而是先查手上的框架 Process 枚举有几个值——拓扑能不能落地，先于拓扑好不好。",
+   "basis": "由 R1012、R1013 与该条选型主张合并推出",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1020"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "推论",
+   "text": "全片最容易被忽略但最有价值的一句是「遇到冲突先查源头，多节点共用同一份错源时，少数服从多数也证不出事实」。它破掉的是「多智能体投票提高可信度」这个流行幻觉——如果三个节点读的是同一份错资料，投票只会让错误获得三倍置信度。这一条比任何拓扑选择都重要，因为它决定的是系统会不会自信地输出错答案。",
+   "basis": "由 R1017 中该判据单独抽出并推进一步",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1021"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "推论",
+   "text": "本条把「协作协议」而非「更强的模型」当作多智能体失效的主因，这个判断与官方文档的落点一致：AutoGen 要求先优化单智能体再上团队，CrewAI 把委托默认关闭，OpenAI 把交接与控制权归属写进选型表——三家都在用「边界」而非「能力」描述这件事。所以多智能体的瓶颈大概率不在模型，在协议。",
+   "basis": "由 R1016、R1013、R1010 三方合并推出",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1022"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "判断",
+   "text": "定论：本条开新分类格「智能体工程」，不入「AI 与大模型」。理由是内核不同——本库既有 agent 条目（L106 OpenMAIC、L136 AGENTS.md、L158 Skill 渐进披露、L273 magentic-ui、L288 WorkBuddy）多数在讲「有哪些 agent 产品与能力」，而本条讲的是「系统该怎么搭、边界该设在哪」，属系统设计维度。此为新维度，按既定做法直接开格。",
+   "basis": "由本库分类现状与本条内核比对得出；开格取舍只能人定",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1023"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "判断",
+   "text": "这条要作为「智能体工程」格的方法论锚点收，但要同时收下它的局限：全片无代码、无仓库、无版本号，属概念讲授；三拓扑是作者自归纳而非任何框架官方分类（官方只分去中心化交接与管理器保留控制权两类），环形是从工程经验补出的第三种。收藏时把「支持度表」一并放进记录，否则后来者照三拓扑落地会撞墙。",
+   "basis": "由 R1012 与全片形态得出；是否作为锚点属编辑判断",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1024"
+  },
+  {
+   "src": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "page": "/ref/links/ 作品 7725355863900294427（Agent 闭环实验室）",
+   "tier": "判断",
+   "text": "给「智能体工程」格定一条取用原则：看这类架构内容时，先取它的判据（哪些该设界、界设在哪），后取它的分类（叫三拓扑还是两模式），最后才看它提到的框架名字。理由是判据跨框架稳定，分类随框架变，而名字最容易被版本更替冲掉——本库 L313 Unix 条、L325 Deskflow 条都栽在名字与数字上。",
+   "basis": "依据 R1017、R1012；方法取舍只能人定",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1025"
   }
  ],
  "gate": {
