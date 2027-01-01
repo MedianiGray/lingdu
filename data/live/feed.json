@@ -1,6 +1,6 @@
 {
- "built": "2027-01-02T04:16:51+08:00",
- "count": 2401,
+ "built": "2027-01-02T05:38:50+08:00",
+ "count": 2403,
  "fresh": 0,
  "sources": [
   {
@@ -8,7 +8,7 @@
    "name": "Hacker News 首页",
    "type": "hn",
    "st": "ok",
-   "n": 317,
+   "n": 319,
    "err": ""
   },
   {
@@ -297,6 +297,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798817574
+  },
+  {
+   "id": "685864ff4a58",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "DINO.mp4: A tiny vision model compiled to H.264",
+   "u": "https://github.com/dimentary/dino-mp4",
+   "at": "2027-01-01T15:29:57+00:00",
+   "g": "2027-01-01T21:38:20+00:00",
+   "w": "74 点；6 条讨论；作者 reqo",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798817397
   },
   {
    "id": "b5cd824808fa",
@@ -7759,6 +7772,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798737725
+  },
+  {
+   "id": "107e339fd88f",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Show HN: Big Wide – A social network built on RSS",
+   "u": "https://bigwide.net/",
+   "at": "2026-12-31T16:57:51+00:00",
+   "g": "2027-01-01T21:38:20+00:00",
+   "w": "94 点；17 条讨论；作者 tjansen",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798736271
   },
   {
    "id": "95e5a0441d46",
