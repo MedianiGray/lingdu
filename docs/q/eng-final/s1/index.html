@@ -5,38 +5,48 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <link rel="stylesheet" href="../../../q/ld.css"><style id="papcss">
 main{max-width:760px;margin:0 auto;padding:22px 16px 90px}
-.crumb{font-size:12px;color:var(--dim);margin-bottom:12px}
+.crumb{font-size:var(--fs-2);color:var(--dim);margin-bottom:var(--sp-6)}
 .crumb a{color:var(--accent)}
 .note{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);
-  padding:9px 12px;border-radius:0 8px 8px 0;font-size:.94em;margin:1em 0}
-h3.sec{font-size:14px;margin:1.8em 0 .5em;padding-left:9px;border-left:3px solid var(--accent);color:var(--dim)}
-p.ln{margin:.42em 0;font-size:.95em;line-height:1.72}
+  padding:var(--sp-4) var(--sp-6);border-radius:0 8px 8px 0;font-size:.94em;margin:1em 0}
+h3.sec{font-size:var(--fs-3);margin:1.8em 0 .5em;padding-left:var(--sp-4);border-left:3px solid var(--accent);color:var(--dim)}
+p.ln{margin:.42em 0;font-size:.95em;line-height:var(--lh-5)}
 p.ln.opt{color:var(--dim);font-size:.92em;margin:.18em 0;padding-left:1.2em}
 p.ln.dir{color:var(--dim);font-size:.9em;font-style:italic}
 details.raw{margin:1.4em 0 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-details.raw summary{cursor:pointer;padding:10px 12px;font-size:13px;font-weight:600;color:var(--accent)}
+details.raw summary{cursor:pointer;padding:var(--sp-5) var(--sp-6);font-size:var(--fs-3);font-weight:var(--fw-2);color:var(--accent)}
 details.raw .in{padding:0 12px 14px}
-table.key{width:100%;border-collapse:collapse;font-size:13px;margin:.6em 0 1.2em}
-table.key th,table.key td{border:1px solid var(--line);padding:6px 8px;text-align:center}
-table.key th{background:color-mix(in srgb,var(--accent) 7%,transparent);color:var(--dim);font-weight:600}
+table.key{width:100%;border-collapse:collapse;font-size:var(--fs-3);margin:.6em 0 1.2em}
+table.key th,table.key td{border:1px solid var(--line);padding:var(--sp-3) var(--sp-4);text-align:center}
+table.key th{background:color-mix(in srgb,var(--accent) 7%,transparent);color:var(--dim);font-weight:var(--fw-2)}
 table.key a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
-.subj{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px;margin:.9em 0}
+.subj{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:var(--sp-6) var(--sp-6);margin:.9em 0}
 .subj b.q{display:block;margin-bottom:.5em}
-.subj p{margin:.3em 0;font-size:.93em;line-height:1.7}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.8em 0 1.2em}
-.chip{font-size:12px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--dim);background:var(--card)}
-.chips a{font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+.subj p{margin:.3em 0;font-size:.93em;line-height:var(--lh-5)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin:.8em 0 1.2em}
+.chip{font-size:var(--fs-2);padding:var(--sp-1) var(--sp-4);border:1px solid var(--line);border-radius:999px;color:var(--dim);background:var(--card)}
+.chips a{font-size:var(--fs-2);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:var(--sp-1) var(--sp-4);
   background:var(--card);text-decoration:none}
-.toc-head{font-size:13px;color:var(--dim);margin:1.4em 0 .5em;padding-left:9px;border-left:3px solid var(--accent)}
+.toc-head{font-size:var(--fs-3);color:var(--dim);margin:1.4em 0 .5em;padding-left:var(--sp-4);border-left:3px solid var(--accent)}
 table.key{display:table;table-layout:fixed;width:100%;overflow-wrap:anywhere}
 table.key col.c1{width:38%}table.key col.c2{width:22%}table.key col.c3{width:40%}
 p.ln{overflow-wrap:anywhere}
-.pager{display:flex;gap:8px;margin:2.2em 0 0;padding-top:1em;border-top:1px solid var(--line)}
-.pager a{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);
-  font-size:13px;text-align:center;text-decoration:none;transition:transform .18s,border-color .18s}
+.pager{display:flex;gap:var(--sp-4);margin:2.2em 0 0;padding-top:1em;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:var(--sp-5) var(--sp-6);border:1px solid var(--line);border-radius:10px;background:var(--card);
+  font-size:var(--fs-3);text-align:center;text-decoration:none;transition:transform .18s,border-color .18s}
 .pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
-.pager a small{display:block;color:var(--dim);font-size:11px}
-</style></head><body>
+.pager a small{display:block;color:var(--dim);font-size:var(--fs-1)}
+</style><style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+</head><body>
 <div class="top"><div class="top-in"><a class="back" href="../">题目目录</a><div class="vt">英语期末练习卷（一）<small>原卷 + 参考答案</small></div>
 <div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div>
 <main>

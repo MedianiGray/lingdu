@@ -4,14 +4,26 @@
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
 <style>body{margin:0;padding:24px 18px 60px;background:#0E5A46;color:#fff;
 font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-h1{font-size:19px;margin:0 0 4px}p.o{opacity:.72;font-size:13px;margin:0 0 20px}
-h2{font-size:12.5px;font-weight:600;opacity:.7;letter-spacing:.08em;margin:22px 0 8px;font-family:Consolas,monospace}
-ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-a{display:block;padding:12px 15px;border-radius:12px;background:rgba(255,255,255,.1);
+h1{font-size:var(--fs-6);margin:0 0 4px}p.o{opacity:.72;font-size:var(--fs-3);margin:0 0 20px}
+h2{font-size:var(--fs-2);font-weight:var(--fw-2);opacity:.7;letter-spacing:.08em;margin:22px 0 8px;font-family:Consolas,monospace}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--sp-4)}
+a{display:block;padding:var(--sp-6) var(--sp-7);border-radius:12px;background:rgba(255,255,255,.1);
 color:#fff;text-decoration:none}a:active{background:rgba(255,255,255,.2)}
-b{font-weight:600;display:block}a span{font-size:12px;opacity:.7}
+b{font-weight:var(--fw-2);display:block}a span{font-size:var(--fs-2);opacity:.7}
 b i{font-style:normal;display:inline-block;width:1.5em;opacity:.6;font-family:Consolas,monospace}
-a.home{margin-top:20px;text-align:center;background:#fff;color:#0E5A46;font-weight:600}</style>
+a.home{margin-top:var(--sp-8);text-align:center;background:#fff;color:#0E5A46;font-weight:var(--fw-2)}</style>
+<style id="lingdu-tokens">
+body{line-height:var(--lh-4)}
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head><body><h1>全部页面</h1><p class="o">每个模块、每个子模式、每一卷都有自己的网址</p>
 <h2>模块</h2><ul><li><a href="plat/"><b><i>站</i>平台概览</b><span>站点定位、能力与入口</span></a></li><li><a href="bank/"><b><i>库</i>题库</b><span>八例 25 库，按库刷、按段刷</span></a></li><li><a href="security/"><b><i>安</i>网安大纲</b><span>网盾大师课 V7.0 全量节点，可勾进度</span></a></li><li><a href="cloud/"><b><i>盘</i>云盘资料</b><span>班级云库里的网盘分享清单，带提取码</span></a></li><li><a href="vendors/"><b><i>构</i>机构资料</b><span>网盾 / 360 智榜样 / 众元，公开页各存一份</span></a></li><li><a href="volumes/"><b><i>卷</i>知识卷</b><span>长文型与条目型，按章读</span></a></li><li><a href="passage/"><b><i>篇</i>篇式练习</b><span>一节知识点读完就地自测</span></a></li><li><a href="lab/"><b><i>练</i>虚练台</b><span>网页里的假终端，命令真判分</span></a></li><li><a href="notes/"><b><i>记</i>记录</b><span>本机做题记录、正确率、错题</span></a></li><li><a href="final/"><b><i>末</i>期末冲刺</b><span>期末卷与套题</span></a></li><li><a href="syllabus/"><b><i>纲</i>教学大纲</b><span>课程大纲对照</span></a></li><li><a href="resources/"><b><i>料</i>资料库</b><span>课件、链接、文档</span></a></li><li><a href="wps/"><b><i>云</i>云库</b><span>WPS 与云文档入口</span></a></li><li><a href="method/"><b><i>法</i>背题法</b><span>背题的节奏与方法</span></a></li><li><a href="import/"><b><i>入</i>导入</b><span>上传题库、生成独立库页</span></a></li><li><a href="legal/"><b><i>明</i>声明</b><span>来源、版权与免责</span></a></li></ul>
 <h2>逐条地址 · 每一条内容自己一页</h2><ul><li><a href="../q/"><b>题库 · 一题一址</b><span>7238 题，每题一页</span></a></li><li><a href="../p/"><b>知识卷 · 一节一址</b><span>181 节，每节一页</span></a></li><li><a href="../s/"><b>大纲 · 一模块一址</b><span>3 卷 9 个模块</span></a></li><li><a href="../x/"><b>云盘 · 一包一址</b><span>6 包，提取码与清单</span></a></li><li><a href="../v/"><b>机构 · 一页一址</b><span>3 家 18 页原文</span></a></li><li><a href="../l/"><b>虚练 · 一关一址</b><span>32 关，要求与参考命令</span></a></li></ul>

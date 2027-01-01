@@ -14,30 +14,40 @@
 :root{--ink:#16211d;--dim:#5f7169;--line:#dfe6e2;--bg:#fbfcfb;--acc:#0E5A46;--warn:#8a5a12}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
-.crumb{font-size:13px;color:var(--dim);margin-bottom:14px}
+.wrap{max-width:760px;margin:0 auto;padding:var(--sp-7) 16px 60px}
+.crumb{font-size:var(--fs-3);color:var(--dim);margin-bottom:var(--sp-6)}
 .crumb a{color:var(--acc);text-decoration:none;border-bottom:1px dotted var(--line)}
-h1{font-size:22px;line-height:1.45;margin:0 0 14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.tags i,.tags a{font-style:normal;font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--dim);text-decoration:none}
+h1{font-size:22px;line-height:var(--lh-3);margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin:0 0 14px}
+.tags i,.tags a{font-style:normal;font-size:var(--fs-2);padding:var(--sp-1) var(--sp-4);border:1px solid var(--line);border-radius:99px;color:var(--dim);text-decoration:none}
 .tags i.k,.tags a.k{color:var(--acc);border-color:#bcd8cd}
-table.meta{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 18px}
-table.meta th{text-align:left;width:88px;color:var(--dim);font-weight:400;padding:5px 8px 5px 0;white-space:nowrap;vertical-align:top}
-table.meta td{padding:5px 0;word-break:break-all}
-.gist{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:14px 16px;margin:0 0 18px;white-space:pre-wrap}
-.gist .lb{display:block;font-size:12px;color:var(--dim);margin-bottom:8px}
-.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;font-size:14px;cursor:pointer;text-decoration:none}
+table.meta{width:100%;border-collapse:collapse;font-size:var(--fs-3);margin:0 0 18px}
+table.meta th{text-align:left;width:88px;color:var(--dim);font-weight:var(--fw-1);padding:var(--sp-2) var(--sp-4) var(--sp-2) 0;white-space:nowrap;vertical-align:top}
+table.meta td{padding:var(--sp-2) 0;word-break:break-all}
+.gist{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:var(--sp-6) var(--sp-7);margin:0 0 18px;white-space:pre-wrap}
+.gist .lb{display:block;font-size:var(--fs-2);color:var(--dim);margin-bottom:var(--sp-4)}
+.act{display:flex;flex-wrap:wrap;gap:var(--sp-5);align-items:center;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4) var(--sp-7);border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;font-size:var(--fs-3);cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--acc)}
 .btn[disabled]{opacity:.55;cursor:default}
-.st{font-size:13px;color:var(--dim)}
+.st{font-size:var(--fs-3);color:var(--dim)}
 .st.ok{color:var(--acc)}
-nav.pn{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:16px;margin:26px 0 0;font-size:14px}
+nav.pn{display:flex;flex-direction:column;gap:var(--sp-4);border-top:1px solid var(--line);padding-top:var(--sp-7);margin:26px 0 0;font-size:var(--fs-3)}
 nav.pn a{color:var(--acc);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav.pn .pv::before{content:"← 上一条： "}
 nav.pn .nx{text-align:right}
 
-.note{font-size:13px;color:var(--dim);border-top:1px dashed var(--line);margin-top:26px;padding-top:14px}
+.note{font-size:var(--fs-3);color:var(--dim);border-top:1px dashed var(--line);margin-top:26px;padding-top:var(--sp-6)}
+</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
 </style>
 </head>
 <body>
