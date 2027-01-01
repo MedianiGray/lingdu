@@ -14555,6 +14555,244 @@
     "by": "助手自判 2027-01-01"
    },
    "id": "R1256"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "事实",
+   "text": "76.069 秒，分享页标 1080×1920，实际下载 720×1280；2027-01-01 17:00 发布。赞 4／评 0／转 0／藏 1。作者 momona（56765393672）。标签 #去AI味 #ai工具好用分享 #开源工具 #AI插件 #skill。",
+   "basis": "分享页 _ROUTER_DATA 与 statistics；ffprobe；parse.py 输出",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1257"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "事实",
+   "text": "形式为纯演示动画，无口播无出镜；主视觉为白手套黑关节的机械手在虚构财务 App「FinTrack」界面上操作；中英双语字幕。",
+   "basis": "19 帧全片抽帧读取",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1258"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "事实",
+   "text": "开场两屏字幕：「Token 都用光了／页面还是一股 AI 味」（下方 Token 用量条近满）；「同一个问题／来回改了十次」（进度条 07/10）。",
+   "basis": "@0s、@4s 帧读取",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1259"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "事实",
+   "text": "三屏核心推理：「苹果的高级设计感／从何而来？」（iPhone 与两台 iPad 叠放）→「圆角彼此呼应」（iPad 与耳机盒）→「同一张余额卡／上 53px，下 54px」。",
+   "basis": "@8s、@12s、@16s 帧读取",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1260"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "事实",
+   "text": "给出规矩：「4px 网格／整数值 · 间距 · 圆角」。演示面板所列修正例：圆角 17px；16px→20px（可选 16，步长 4）；圆角 13px；12px→16px；圆角 14px；16px→12px；标注「额外 5 个，共 24 个按钮」。",
+   "basis": "@28s、@32s 帧读取",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1261"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "事实",
+   "text": "工具演示链：怎样让 AI 听懂你的修改意图（面板「设计审查：圆角 22px → 24px，上方 39px → 36px」）→ 用代码精准定位（屏幕显示 button id=\"overview\"）→ 点选网页元素添加修改意见（浮层「上方 44px，下方 39px，圆角 24px」）→ 分享带标注的网页 → 导出 Markdown（下载指令 .md／导出标注 HTML／复制指令）→ 粘贴给 AI（深色代码助手出现 #overview { height: 56px → 72px }、#balance { margin-bottom: 54px → 36px }）→ 修改前／修改后对比。",
+   "basis": "@36s 至 @64s 共 8 帧读取",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1262"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "事实",
+   "text": "描述文案自陈三个痛点（反复对话消耗 Token／界面有 AI 味／修改意见说不清导致改错位置）与三项能力（一次性反馈多条意见／内置设计规则修正间距圆角对齐色值／点选元素生成带精准定位的结构化指令），并称已上架 Chrome 应用商店。",
+   "basis": "分享页 desc 全文",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1263"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "事实",
+   "text": "「点选元素→生成结构化指令给 AI 编码工具」这一品类真实且已成群，公开可查至少十一个开源实现：MarkUI2Prompt/UI2Prompt（含 Loop mode 与原子锁 broker）、Agent Marker、Prompt-Picker、Pointa（MCP）、SpotFix（npm）、PinchGrab、Lizard Studio、Pixmeter（MCP）、kai（回）、annotate-html、Copy HTML for AI。",
+   "basis": "github.com/cocbin/MarkUI2Prompt；github.com/alexerlandsson/agent-marker；github.com/lanceylai/Prompt-Picker；github.com/AmElmo/pointa；npmjs.com/package/spotfix；github.com/wranngle/pinchgrab；npmjs.com/package/@lizard-build/lizard-studio-host；npmjs.com/package/@pixmeter/mcp-server；github.com/hfrdmnk/kai；github.com/AsimSayed/annotate-html；github.com/clover4282/copy-html-for-ai",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1264"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "事实",
+   "text": "名为「Point to AI」的这一款产品，两轮公开检索均未命中其 Chrome 应用商店页、代码仓库或开发者信息。",
+   "basis": "两次 general_search（中英文）均无直接对应结果",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1265"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "推论",
+   "text": "「AI 味」的技术定义可以给死：不是配色丑，是设计值不在同一网格上。圆角 17/13/14、间距 53/54/39/44——每个单独看都合理，凑在一起就不呼应。收到 4（或 8）的倍数，「呼应感」立刻回来。这个判据可执行、可验。",
+   "basis": "由前述第 4、5 条事实合并推出",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1266"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "推论",
+   "text": "「上 53px，下 54px」是全片最好的证据选择：1 像素的差，人说不清哪儿怪，眼睛却一眼看出不对。它把「AI 味」这个主观词换成了一个可以量的数，争论就从审美变成了测量。",
+   "basis": "由 @16s 帧与该片标题主张推出",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1267"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "推论",
+   "text": "它把「省 Token」讲成第一条卖点，因果讲反了：真正省 token 的不是「一次性反馈多条」，是「结构化定位」——把「那个卡片下面的间距有点小」换成 #balance { margin-bottom: 54px → 36px }，长度从一句话压成一个选择器加两个数，而且一次改对。省 token 是「少改几轮」的结果，不是「批量提交」的结果。",
+   "basis": "由第 7 条事实的卖点顺序与第 6 条指令原文对照推出",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1268"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "推论",
+   "text": "这条与 L357（提示词换周报）是同一问题的两条路：L357 靠人把墙上的事实手打成文字塞进去，累在「一张张塞」；这条改成点选元素、由工具自动生成坐标，累在「装工具」。两者都在解决信息在交接处丢失，只是一个用语言搬，一个用界面搬。",
+   "basis": "与 L357 条目对照推出",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1269"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "判断",
+   "text": "定论：收入「建站与前端」格，不进「智能体工程」。理由是本条一半以上的可复用内容是前端设计知识（4px 网格、圆角呼应、53 vs 54、间距与步长），AI 工具是这半篇的应用；而智能体工程格已收的系统架构与提示词条目，主线是「怎么让 AI 干活」，不是「页面怎么才不怪」。",
+   "basis": "与既有格比对；格归属取舍只能人定",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1270"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "判断",
+   "text": "「品类真实」不能替「这一款真实」。这条的演示界面全是虚构的 FinTrack，没有一帧真实产品在真实网页上运行的录屏；标签写「开源工具」却未给任何仓库地址。收录时须明确标注：品类可核、本体未核，等人补 Chrome 商店链接与仓库地址后再定档。",
+   "basis": "依据第 8、9、10 条事实；标注取舍属编辑判断",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1271"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "判断",
+   "text": "藏赞 25%（1/4）与 L357 的 50%（1/2）同属样本不足。凡互动基数低于 10 的条目，比值只登记、不解读——这条规则在这两批里已经连用三次，建议固化进收录口径。",
+   "basis": "依据本条与 L357 的 statistics 字段；阈值取舍属编辑判断",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1272"
+  },
+  {
+   "src": "/ref/links/ 作品 7725761385183287673（momona）",
+   "page": "/ref/links/ 作品 7725761385183287673（momona）",
+   "tier": "判断",
+   "text": "给这个格立一条判据：看「去 AI 味」类工具，先问它锁的是网格还是只改观感。只改观感的，这次修好下次生成又乱；锁网格的，才有可能把规矩写进项目（设计 token、CSS 变量、tailwind 配置、lint 规则）。更进一步：与其事后用工具修，不如一开始就把「4px 网格」写进给 AI 的编码约定。",
+   "basis": "依据前述第 5 条事实与推论第 1 条；方法取舍只能人定",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1273"
   }
  ],
  "gate": {
