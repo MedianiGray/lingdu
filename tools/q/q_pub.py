@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# RULES v1.8.2 · 规矩单一事实源：daometa/rules/INDEX.md
+# RULES v1.8.3 · 规矩单一事实源：daometa/rules/INDEX.md
 """q_pub —— 川序·发号人（序）
 
 唯一的写账者：flock 单写者 → 重读最大值 → 连续发号 → 落账 → 写回执 → 移走投递。
