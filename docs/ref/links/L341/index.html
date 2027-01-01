@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L341 · 两条链路全挤一条：缺省路由的经典坑｜灵度参考库</title>
+<meta name="description" content="一、抓到了什么 117.2 秒，2880×1800（横屏演示稿），2027-01-01 10:40 发布。赞 7／评 1／转 0／藏 2——发布七小时，接近零传播。这是一条内容硬、流量无的专业课件。 二、它讲了什么 深色 PPT 逐屏推进，">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:12px 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:12px;color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:2px 10px;background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 8px;font-size:12px;color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:1.5;margin:6px 0 14px;letter-spacing:-.01em}.src{font-size:13px;color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:13px;color:var(--mute);margin:0 0 18px}article p{margin:13px 0;color:#1B2B25}article strong{color:var(--ink);font-weight:600}article blockquote{margin:14px 0;padding:10px 14px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:14.5px}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:1px 5px;color:#14523E}.kw{margin:26px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:12px;color:var(--mute);line-height:2}.kw i{font-style:normal;color:var(--sub);margin-right:6px}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:3px 4px 0 0;background:#fff}.basis{margin:16px 0;padding:10px 13px;background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:13px;color:var(--sub)}.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}.pager a{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 链接归档</a><span class="ttl">L341</span><span class="tag">网络与协议</span></header>
+<article>
+<div class="meta"><b>L341</b><span>2027-01-01</span><span>网络与协议</span><span>作品 7724909656137753723</span></div>
+<h1>两条链路全挤一条：缺省路由的经典坑</h1>
+<p class="src">原文：<a href="https://v.douyin.com/D_KDurwO4EA/" target="_blank" rel="noopener">https://v.douyin.com/D_KDurwO4EA/</a></p>
+<p class="acct">网络刀锋（作品 7724909656137753723）</p>
+<p><strong>一、抓到了什么</strong></p>
+<p><strong>117.2 秒</strong>，2880×1800（横屏演示稿），2027-01-01 10:40 发布。赞 7／评 1／转 0／藏 2——发布七小时，接近零传播。<strong>这是一条内容硬、流量无的专业课件。</strong></p>
+<p><strong>二、它讲了什么</strong></p>
+<p>深色 PPT 逐屏推进，章节标「缺省路由 04」：</p>
+<p>- 封面「<strong>流量为什么绕了远路？</strong>」「缺省路由，写它不一定最短」「两条链路 → 走了哪条？」<br>- 「缺省路由：匹配不上就弯曲」「出口有两条链路，报文走哪条？」<br>- 「这台设备就站在出口上。」<br>- 「<strong>它不是静态路由的别名。</strong>」（图示 <code>0.0.0.0/0</code>、<code>isis 10.1.1.1:0/0</code> 等多来源默认路由）<br>- 「<strong>两条链路，凭什么全挤一条？</strong>」<br>- 「看看像被平均分掉。」</p>
+<p><strong>核心论点</strong>：企业多出口网络里，两条链路都配了缺省路由（0.0.0.0/0）时，选路只比「哪条更优」，不比「哪条更近、哪条更空」，于是<strong>流量全挤到同一条链路上</strong>——另一条闲着，这一条堵死。这就是「绕远路」的工程成因。</p>
+<p><strong>三、它讲对了什么，以及它没讲的那一步</strong></p>
+<p><strong>讲对的部分</strong>：缺省路由是<strong>兜底</strong>而非<strong>最优</strong>——它靠「匹配不上」生效，跟「最短路径」是两套逻辑。这一点在很多教材里被含糊过去，它讲清楚了。</p>
+<p><strong>没讲的一步</strong>：把「全挤一条」解决掉的正规名字叫<strong>流量工程（Traffic Engineering）</strong>与<strong>出口负载分担</strong>，常用手段是策略路由（PBR）、按目的地址/应用分流、链路质量探测（NQA/BFD 联动）、以及 BGP 的多出口属性调优（local-preference、AS-path、MED）。<strong>视频停在了「诊断」，没走到「处方」。</strong></p>
+<p><strong>四、拆三样</strong></p>
+<p><strong>可用的</strong>：①「缺省路由是兜底不是最近」这个判断，是本条最干净的一句；②「两条链路凭什么全挤一条」这个问法本身就是排查入口——先看两条默认路由的度量值，再看有没有策略路由，最后看有没有链路探测。</p>
+<p><strong>要打折扣的</strong>：这是一条未完成的内容——指出了病，没开药；且全程无配置示例、无厂商差异说明（华为/思科/华三在默认路由优选上的默认行为并不一致）。</p>
+<p><strong>要补的</strong>：分流手段要补 PBR + 链路探测 + BGP 属性三层；否则照这条看完，能诊断不能修。</p>
+<p><strong>五、一句留在记录里的话</strong></p>
+<p><strong>「绕远路」不是路由算错了，是路由压根没算「哪条更空」这件事。</strong> 缺省路由只回答「能不能出去」，不回答「从哪出去更好」——把这两个问题混成一个，就会得到一条堵死、一条闲着的网络。</p>
+<div class="kw"><i>关键词</i><span>缺省路由</span><span>0.0.0.0/0</span><span>多出口</span><span>企业网络</span><span>选路</span><span>静态路由</span><span>BGP</span><span>流量工程</span></div>
+</article>
+<nav class="pager"><a href="../L340/">← L340</a><a href="../">全部 356 条</a><a href="../L342/">L342 →</a></nav>
+</div>
+</body>
+</html>
