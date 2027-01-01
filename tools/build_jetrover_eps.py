@@ -400,7 +400,7 @@ def build():
         write(os.path.join(OUT, "e", eid, "index.html"), "\n".join(parts))
 
     # ---- 目录页
-    up = "../../../../"
+    up = "../../../"
     parts = [head("JetRover 78 集 · 一集一址 · 灵度工坊",
                   "JetRover 三合一 ROS 智能车（Orin Nano 2025）78 集逐集解析，每集一条独立地址。", up)]
     parts.append('<div class="top"><div class="top-in"><a class="back" href="../">资料包</a>'
