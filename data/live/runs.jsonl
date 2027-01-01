@@ -1,0 +1,1 @@
+{"at": "2027-01-01T19:36:51+08:00", "trigger": "push", "scheduled": false, "run_id": "53132862103", "sha": "93d9cab95e0f", "collected": {"count": 2255, "fresh": 155, "sources_ok": 9, "sources_bad": 0}, "db": {"state": "ok", "want": 2255, "written": 2255, "detail": ""}}
