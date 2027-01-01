@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# RULES v1.2.0 · 规矩单一事实源：daometa/rules/INDEX.md
+# RULES v1.3.0 · 规矩单一事实源：daometa/rules/INDEX.md
 """q_pub —— 川序·发号人（序）
 
 唯一的写账者：flock 单写者 → 重读最大值 → 连续发号 → 落账 → 写回执 → 移走投递。
@@ -15,6 +15,22 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LINKS = 'data/ref/links.json'
 REVIEW = 'data/ref/review.json'
 INBOX = 'data/ref/q/inbox'
+
+
+
+def rules_gate(extra=(), quiet=True):
+    """规则闸（rules/INDEX.md 第〇节「前置匹配」的机器实现）：规则没挂到位就不许写账本。"""
+    cands = ['/home/user/work/daometa/tools/rules/check.py']
+    for p in cands + list(extra):
+        if os.path.isfile(p):
+            r = subprocess.run([sys.executable, p, '--quiet'], capture_output=True, text=True)
+            out = (r.stdout or '').strip().splitlines()
+            if not quiet:
+                print('rules gate: ' + (out[-1] if out else '(无输出)'))
+            return r.returncode == 0
+    if not quiet:
+        print('rules gate: SKIP（找不到 check.py）')
+    return True
 
 
 def sh(cmd, check=False, cwd=None):
@@ -119,8 +135,13 @@ def main():
     ap.add_argument('--no-sync', action='store_true')
     ap.add_argument('--max-replay', type=int, default=3)
     ap.add_argument('--root', default=ROOT)
+    ap.add_argument('--no-gate', action='store_true', help='跳过规则闸（仅调试用）')
     a = ap.parse_args()
     ROOT = a.root
+
+    if not a.no_gate and not rules_gate(quiet=False):
+        print('规则闸未过：规矩没挂到位，拒绝落账（规则正文见 daometa/rules/INDEX.md）')
+        return 7
 
     os.makedirs(os.path.join(ROOT, INBOX), exist_ok=True)
     lock = open(os.path.join(ROOT, 'data', 'ref', '.q.lock'), 'w')
