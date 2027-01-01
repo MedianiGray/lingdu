@@ -1,14 +1,14 @@
 {
- "built": "2027-01-01T12:32:20+08:00",
+ "built": "2027-01-01T12:32:37+08:00",
  "count": 1954,
- "fresh": 155,
+ "fresh": 0,
  "sources": [
   {
    "id": "hn",
    "name": "Hacker News 首页",
    "type": "hn",
    "st": "ok",
-   "n": 20,
+   "n": 276,
    "err": ""
   },
   {
@@ -1381,14 +1381,13 @@
   },
   {
    "id": "9e986f4948b7",
-   "t": "Keeping SSH keys off my laptop",
-   "a": "Hacker News 首页",
    "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Keeping SSH keys off my laptop",
    "u": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
-   "at": "2027-01-01T09:13:03+08:00",
-   "g": "2027-01-01T12:32:18+08:00",
+   "at": "2027-01-01T01:13:03+00:00",
+   "g": "2027-01-01T04:31:04+00:00",
    "w": "25 点；2 条讨论；作者 taubek",
-   "k": [],
    "lv": "事实",
    "st": "pending",
    "ts": 1798765983
@@ -1487,14 +1486,13 @@
   },
   {
    "id": "5db1d955316f",
-   "t": "Wriston, Havelock, and the Return of Orality",
-   "a": "Hacker News 首页",
    "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Wriston, Havelock, and the Return of Orality",
    "u": "https://nealstephenson.substack.com/p/wriston-havelock-and-the-return-of",
-   "at": "2027-01-01T08:47:08+08:00",
-   "g": "2027-01-01T12:32:18+08:00",
+   "at": "2027-01-01T00:47:08+00:00",
+   "g": "2027-01-01T04:31:04+00:00",
    "w": "20 点；2 条讨论；作者 philbo",
-   "k": [],
    "lv": "事实",
    "st": "pending",
    "ts": 1798764428
@@ -2128,7 +2126,20 @@
   },
   {
    "id": "9d3f4a046972",
+   "s": "hn",
+   "a": "Hacker News 首页",
    "t": "Optimus Gen 3 plays soccer [video]",
+   "u": "https://www.youtube.com/watch?v=QdqXwaX1sqg",
+   "at": "2026-12-31T19:00:02+00:00",
+   "g": "2027-01-01T04:31:04+00:00",
+   "w": "29 点；6 条讨论；作者 holler",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798743602
+  },
+  {
+   "id": "90f724a692a3",
+   "s": "hn",
    "a": "Hacker News 首页",
    "s": "hn",
    "u": "https://www.youtube.com/watch?v=QdqXwaX1sqg",
@@ -2589,14 +2600,13 @@
   },
   {
    "id": "9a29288387ce",
-   "t": "Changing one word flips AI detector Pangram's verdict from 100% AI to…",
-   "a": "Hacker News 首页",
    "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Changing one word flips AI detector Pangram's verdict from 100% AI to…",
    "u": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/",
-   "at": "2026-12-31T23:09:57+08:00",
-   "g": "2027-01-01T12:32:18+08:00",
+   "at": "2026-12-31T15:09:57+00:00",
+   "g": "2027-01-01T04:31:04+00:00",
    "w": "28 点；6 条讨论；作者 lokicik",
-   "k": [],
    "lv": "事实",
    "st": "pending",
    "ts": 1798729797
