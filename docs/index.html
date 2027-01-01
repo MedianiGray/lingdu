@@ -12,57 +12,45 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:960px;margin:0 auto;padding:var(--sp-7) 16px 40px}
-.top{display:flex;align-items:center;gap:var(--sp-5);flex-wrap:wrap}
-.brand{font-weight:var(--fw-3);letter-spacing:.5px;font-size:var(--fs-5)}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.5px;font-size:17px}
 .brand i{color:var(--acc);font-style:normal}
-.kicker{color:var(--dim);font-size:var(--fs-2);letter-spacing:2px}
-.url{margin-left:auto;font-family:ui-monospace,Consolas,monospace;font-size:var(--fs-2);color:var(--acc);
-  border:1px solid var(--line);border-radius:999px;padding:var(--sp-1) var(--sp-5);background:var(--card)}
+.kicker{color:var(--dim);font-size:12px;letter-spacing:2px}
+.url{margin-left:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--acc);
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
 .url:hover{border-color:var(--acc);background:var(--mint)}
-.acts{display:flex;gap:var(--sp-4);flex-wrap:wrap;margin:var(--sp-6) 0 16px}
-.act{flex:1 1 150px;padding:var(--sp-5) var(--sp-6);border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.act b{display:block;font-size:var(--fs-4);color:var(--acc)}
-.act span{color:var(--dim);font-size:var(--fs-2)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+.act{flex:1 1 150px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.act b{display:block;font-size:15px;color:var(--acc)}
+.act span{color:var(--dim);font-size:12px}
 .act:hover{border-color:var(--acc);background:var(--mint)}
-.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--sp-6)}
+.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
 @media(max-width:720px){.map{grid-template-columns:minmax(0,1fr)}}
-.card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:var(--sp-6) var(--sp-6)}
-.hd{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-4)}
-.hd b{font-size:var(--fs-3)}
-.hd span{color:var(--dim);font-size:var(--fs-2)}
-.row{display:flex;align-items:baseline;gap:var(--sp-4);padding:var(--sp-2) 0;border-top:1px solid var(--line)}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hd b{font-size:14px}
+.hd span{color:var(--dim);font-size:12px}
+.row{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
 .row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .v{color:var(--acc);font-variant-numeric:tabular-nums;font-size:var(--fs-3)}
-.row .s{color:var(--dim);font-size:var(--fs-2)}
-.subs{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin:-2px 0 10px}
-.subs a{font-size:var(--fs-2);color:var(--acc);border:1px solid var(--line);border-radius:999px;
-  padding:var(--sp-1) var(--sp-4);background:var(--card);transition:border-color .16s,transform .16s}
+.row .v{color:var(--acc);font-variant-numeric:tabular-nums;font-size:13px}
+.row .s{color:var(--dim);font-size:12px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
+.subs a{font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;background:var(--card);transition:border-color .16s,transform .16s}
 .subs a:hover{border-color:var(--acc);transform:translateY(-1px)}
-.subs a em{font-style:normal;color:var(--dim);margin-left:var(--sp-2)}
-.chips{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4)}
-.chip{border:1px solid var(--line);border-radius:999px;padding:var(--sp-1) var(--sp-4);font-size:var(--fs-2);color:var(--dim);background:var(--card)}
+.subs a em{font-style:normal;color:var(--dim);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--dim);background:var(--card)}
 .chip:hover{color:var(--acc);border-color:var(--acc);background:var(--mint)}
-.sum{margin-top:var(--sp-4);color:var(--dim);font-size:var(--fs-2)}
-.foot{margin-top:var(--sp-7);color:var(--dim);font-size:var(--fs-2);display:flex;gap:var(--sp-6);flex-wrap:wrap}
+.sum{margin-top:8px;color:var(--dim);font-size:12px}
+.foot{margin-top:18px;color:var(--dim);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
 </style>
 <script>
 /* 旧书签里带 #模块 的，转到刷题台并接上原来的 hash：首页现在只负责指路 */
 if(location.hash && location.hash.length>1){location.replace('./app/'+location.hash);}
 </script>
-<style id="lingdu-tokens">
-body{line-height:var(--lh-4)}
-/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
-:root{
-  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
-  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
-  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
-  --fw-1:400; --fw-2:600; --fw-3:700;
-  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
-}
-</style>
-<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -70,7 +58,7 @@ body{line-height:var(--lh-4)}
 
   <div class="acts">
     <a class="act" href="./b/"><b>找一道题</b><span>按例按库进，题都各自有地址</span></a>
-    <a class="act" href="./live/"><b>看采集</b><span>2,420 条，未读／已选／存疑</span></a>
+    <a class="act" href="./live/"><b>看采集</b><span>2,433 条，未读／已选／存疑</span></a>
     <a class="act" href="./app/"><b>继续上次</b><span>上次刷到哪，进度在本机</span></a>
   </div>
 
@@ -92,7 +80,7 @@ body{line-height:var(--lh-4)}
     <div class="card">
       <div class="hd"><b>副驾 · 其余模块</b><span>同类合并成一行，芯片直达</span></div>
       <div class="row"><a class="n" href="./app/">学习台<span class="s"> · 刷题、听题、知识卷、大纲、虚练、模考，一个台子</span></a><span class="v">240 页</span></div><div class="subs"><a href="./app/">刷题台<em>1 页</em></a><a href="./p/">知识卷<em>184 页</em></a><a href="./s/">网安大纲<em>13 页</em></a><a href="./l/">虚练台<em>36 页</em></a><a href="./exam/">整卷模拟考<em>6 页</em></a></div>
-      <div class="row"><a class="n" href="./ref/">信息台<span class="s"> · 参考库、实时采集台、记录，收进来再判</span></a><span class="v">4,183 页</span></div><div class="subs"><a href="./ref/">参考库<em>1,737 页</em></a><a href="./live/">实时采集台<em>2,420 条</em></a><a href="./m/">记录<em>26 页</em></a></div>
+      <div class="row"><a class="n" href="./ref/">信息台<span class="s"> · 参考库、实时采集台、记录，收进来再判</span></a><span class="v">4,196 页</span></div><div class="subs"><a href="./ref/">参考库<em>1,737 页</em></a><a href="./live/">实时采集台<em>2,433 条</em></a><a href="./m/">记录<em>26 页</em></a></div>
       <div class="row"><a class="n" href="./x/">资料库<span class="s"> · 云盘与机构资料，一包/一页一址</span></a><span class="v">31 页</span></div><div class="subs"><a href="./x/">云盘资料<em>9 页</em></a><a href="./v/">机构资料<em>22 页</em></a></div>
     </div>
   </div>
