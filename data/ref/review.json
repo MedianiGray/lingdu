@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02",
+ "updated": "2027-01-01",
  "rule": "视频解析的阐述，事实层可核即可上；推论与价值判断一律标「待审」，审过才当定稿。三档不混一句。",
  "tiers": {
   "事实": "能在视频画面、仓库、原文里直接指出来源的，可核。",
@@ -15899,6 +15899,230 @@
    "src": "／ref/links/L405（一条命令把网页变成桌面 App）",
    "page": "／ref/links/ 作品 7725753425820541115（一条命令把网页变成桌面 App）",
    "id": "R1352"
+  },
+  {
+   "tier": "事实",
+   "text": "元信息：42.6 秒，1920×1080 横版（实际下到 1024×576 档），2027-01-01 19:11 发布；赞 8／评 0／转 0／藏 2；作者小米琪；屏幕录制＋中文标注条，无口播无人出镜，关键处用红／蓝／绿框高亮。",
+   "basis": "分享页 _ROUTER_DATA 解析＋本地 ffprobe 实测，12 帧逐帧读",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1353",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "事实",
+   "text": "仓库真实存在：`nextlevelbuilder/ui-ux-pro-max-skill`，创建 2025-11-30，最后推送 2026-12-29，描述「An AI skill that provides design intelligence for building professional UI/UX across multiple platforms and frameworks」，官网 uupm.cc。",
+   "basis": "ungh.cc 仓库元数据接口（GitHub API 当时被限流 403）",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1354",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "事实",
+   "text": "星数与 Fork 为真：实时查得 stars **177,593**、forks **18,332**、watchers **644**。视频画面 Trending 页显示 177,593，与之完全一致，不是夸大。",
+   "basis": "ungh.cc /repos 接口实测＋shields.io stars 徽章返回 178k 佐证",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1355",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "事实",
+   "text": "五个参数与 README 逐条对上：194 Reasoning Rules（194 个产品类型）、80 searchable UI styles（其中 51 active、9 deprecated）、194 Color Palettes（与产品类型 1:1 对齐）、74 Font Pairings、34 Landing Page Patterns。README 另有两项视频未念：25 Chart Types、141 UX Guidelines。",
+   "basis": "README.md 第 150–154、199–205 行原文",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1356",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "事实",
+   "text": "许可为 MIT：仓库根目录有 `LICENSE` 文件，原文首行为「MIT License」，版权行「Copyright (c) 2024 Next Level Builder」。注意 GitHub API 返回的 `license` 字段为 null（检测未匹配），不能据此判断无许可。",
+   "basis": "raw.githubusercontent.com 抓 LICENSE 全文核对",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1357",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "事实",
+   "text": "工具支持：README 列出 21 个受支持工具（Claude Code、Cursor、Windsurf、Antigravity、Codex CLI、Continue、Gemini CLI、OpenCode、Qoder、CodeBuddy、Droid、KiloCode、Warp、Augment、CodeWhale、ZCode、Kimi Code、MiniMax Code、Amazon Q Developer、OpenClaw、GitHub Copilot），安装命令形如 `uipro init --ai <tool>`，亦可 `npm install -g ui-ux-pro-max-cli`。",
+   "basis": "README.md 第 290–299 行与第 365 行 Supported 列表",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1358",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "事实",
+   "text": "「紫粉渐变」在该仓库里是登记在案的反模式（anti-pattern），README Features 第一行原文：「Anti-Patterns — What NOT to do (e.g., 「AI purple/pink gradients」for banking)」；同文另有一处「Bright neon colors + Harsh animations + Dark mode + AI purple/pink gradients」列在避坑项里。",
+   "basis": "README.md 第 124 行与第 195 行",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1359",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "事实",
+   "text": "视频内部两处星数不一致：Trending 页截图 177,593，结尾卡 177,517，相差 76；两处都自称同一周数据（本周 +8,164）。",
+   "basis": "第 3 帧与第 12 帧画面读数",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1360",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "事实",
+   "text": "README 自带两段自我限定：一处称某展示项目为「skill 出现之前录的、界面含越南语、属历史素材，不是英文 demo 也不是该 skill 的运行时测试」；另一处称某示例为「社区贡献示例；不是官方 demo、基准或运行时测试」。",
+   "basis": "README.md 第 72 行与第 460 行",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1361",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "事实",
+   "text": "官网 uupm.cc 可访问（HTTP 200，页面 175KB），落地页含 Design Styles／Color Palettes／Typography／Chart Types／Landing Patterns／UX Guidelines 与框架列表（React、Next.js、Vue、Svelte、SwiftUI、React Native、Flutter、Tailwind）；视频所称「39 个网站演示」在英文首页未逐项数出，属未核实项。",
+   "basis": "直接抓 uupm.cc 首页统计 h3 与卡片结构",
+   "st": "ok",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1362",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "推论",
+   "text": "它治的不是审美，是采样随机性。同一句需求交给同一模型两次，得到两套配色；交给不同模型，又得到两套。这个 skill 的解法是把「行业→配色／风格／字体」做成可检索的表，让生成前先查同一张表。因此它天然是「下限工具」——保证不出行业级的错，不保证上限好看。README 自称「视觉启发，不是基准」，与这个定位一致。",
+   "basis": "依据 README 的检索流程与 194/194/80/74/34 五张表的结构",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "推论",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1363",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "推论",
+   "text": "「80 种风格」这个说法会被 51 active 打折扣。README 里 80 是可检索条目数，真正参与排序的只有 51 个，9 个 deprecated 被排除。对一个要选风格的模型来说，有效面是 51 而不是 80；对外宣传用 80，用起来是 51，这个差值建议在使用时心里留一格。",
+   "basis": "依据 README 第 199 行与第 234 行的 deprecated 表",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "推论",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1364",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "推论",
+   "text": "「按行业分级」这条比「禁止紫粉渐变」有用得多。README 的例子是「for banking」——同一套紫粉在银行是反模式，在美妆、创意、潮流类目里未必。所以它其实是在教一件设计师的常识：配色没有绝对好坏，只有和行业、产品类型配不配。把这条讲出来，比喊「AI 爱用紫粉」有价值，但视频跳过了这一层。",
+   "basis": "依据 README 反模式条目的行业限定，对照本条片头只放一张丑图的讲法",
+   "st": "pending",
+   "triage": {
+    "g": "T",
+    "name": "推论",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1365",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "判断",
+   "text": "给这条定个用法：当「AI 出前端」的起步件用，别当审美标准用。具体顺序是先让它查表出设计系统（行业→配色→字体→落地页结构），再拿本库 L393 的 4px 网格收尾。一个管起点不出错，一个管收尾不松散，两条叠起来才是完整流程。",
+   "basis": "依据本条第 1 条推论与 L393 的机制描述；流程取舍属编辑判断",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1366",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "判断",
+   "text": "这条素材的可信度在本库属于高位：五个参数逐条核到 README 原文，星数与 Fork 实时核对一致，许可读了 LICENSE 全文而非只看 API 字段。可挑的只三处——80 与 51 的精度差、片内两处星数不一致、「39 个演示」未核。三处都属于表述精度，不属于造假。",
+   "basis": "依据第 2–9 条核验结果；可信度分级属编辑判断",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1367",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
+  },
+  {
+   "tier": "判断",
+   "text": "顺带给「建站与前端」这格立一条查法：凡见到「XX 万星开源」的说法，先核三样——仓库是否真存在、星数实时值、根目录有没有 LICENSE 及其类型。星数可以吹，LICENSE 不能糊；「开源」二字在法律上靠 LICENSE 站住，不靠 README 里写没写。",
+   "basis": "依据本轮 GitHub API 返回 license=null 但 LICENSE 实为 MIT 的实际遭遇",
+   "st": "pending",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-01"
+   },
+   "id": "R1368",
+   "src": "/ref/links/L406（作品 7725795287003893018）",
+   "page": "/ref/links/L406（作品 7725795287003893018）"
   }
  ],
  "gate": {
