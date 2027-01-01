@@ -1,6 +1,6 @@
 {
- "built": "2027-01-02T06:37:10+08:00",
- "count": 2416,
+ "built": "2027-01-02T06:52:53+08:00",
+ "count": 2420,
  "fresh": 0,
  "sources": [
   {
@@ -8,7 +8,7 @@
    "name": "Hacker News 首页",
    "type": "hn",
    "st": "ok",
-   "n": 330,
+   "n": 333,
    "err": ""
   },
   {
@@ -32,7 +32,7 @@
    "name": "中国新闻网 · 滚动",
    "type": "rss",
    "st": "ok",
-   "n": 751,
+   "n": 752,
    "err": ""
   },
   {
@@ -78,6 +78,19 @@
  ],
  "items": [
   {
+   "id": "d81ce1eef338",
+   "s": "chinanews",
+   "a": "中国新闻网 · 滚动",
+   "t": "“忽悠人”的医疗保健品广告真假难辨 律师建议：用AI等技术加强监测",
+   "u": "https://www.chinanews.com.cn/sh/2027/01-02/10758800.shtml",
+   "at": "2027-01-01T22:41:45+00:00",
+   "g": "2027-01-01T22:52:09+00:00",
+   "w": "伪造权威认证、谎称拥有专利、宣称10W+人已购买",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798843305
+  },
+  {
    "id": "a5fb984bda33",
    "s": "chinanews",
    "a": "中国新闻网 · 滚动",
@@ -102,6 +115,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798842602
+  },
+  {
+   "id": "451502b9fd8f",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Weirdstuff Warehouse Reopens",
+   "u": "https://weirdstuff.com/",
+   "at": "2027-01-01T22:17:40+00:00",
+   "g": "2027-01-01T22:52:08+00:00",
+   "w": "14 点；3 条讨论；作者 bananaboy",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798841860
   },
   {
    "id": "16424d3f7c68",
@@ -6264,6 +6290,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798773778
+  },
+  {
+   "id": "055bec553cd8",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "We got a copy of a scammer's computer drive",
+   "u": "https://techxplore.com/news/2026-12-scammer-revealed.html",
+   "at": "2027-01-01T03:22:05+00:00",
+   "g": "2027-01-01T22:52:08+00:00",
+   "w": "15 点；1 条讨论；作者 the-mitr",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798773725
   },
   {
    "id": "26f50d59834e",
@@ -23814,6 +23853,19 @@
    "lv": "事实",
    "st": "pending",
    "ts": 1798486616
+  },
+  {
+   "id": "a70cb43774e8",
+   "s": "hn",
+   "a": "Hacker News 首页",
+   "t": "Vim flaw allows Linux, macOS command execution when opening files",
+   "u": "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh",
+   "at": "2026-12-28T19:09:21+00:00",
+   "g": "2027-01-01T22:52:08+00:00",
+   "w": "14 点；1 条讨论；作者 wondersky",
+   "lv": "事实",
+   "st": "pending",
+   "ts": 1798484961
   },
   {
    "id": "919cf138cf12",
