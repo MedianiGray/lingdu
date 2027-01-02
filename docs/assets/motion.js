@@ -219,19 +219,41 @@
                  (document.querySelector('main .no') && document.querySelectorAll('main > p').length >= 6);
   if (longRead && !reduce) {
     var hs = [].slice.call(document.querySelectorAll('main > h1, main > h2, main > h3'));
+    var clippers = [];
     hs.slice(0, 8).forEach(function (h, i) {
       if (h.getAttribute('data-ldm-clip')) return;
+      // 首屏标题立刻可见：裁切只给「还在屏外」的标题，别让人前两秒看到空标题
+      if (h.getBoundingClientRect().top < window.innerHeight * 0.92) return;
       h.setAttribute('data-ldm-clip', '1');
       h.style.clipPath = 'inset(0 100% 0 0)';
-      h.style.transition = 'clip-path .62s cubic-bezier(.22,.9,.25,1) ' + (i * 70) + 'ms';
-      var io2 = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { h.style.clipPath = 'inset(0 0 0 0)'; io2.unobserve(h); }
-        });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
-      io2.observe(h);
-      window.setTimeout(function () { h.style.clipPath = 'inset(0 0 0 0)'; }, 2600);
+      h.style.transition = 'clip-path .62s cubic-bezier(.22,.9,.25,1) ' + (clippers.length * 70) + 'ms';
+      clippers.push(h);
     });
+    // 用滚动位置驱动，不靠 IntersectionObserver：实测本站在长文页上 IO 不按时回调，
+    // 标题会一直停在「裁到 0 宽」。滚到即开，另有 1.2s 总闸全部放开。
+    function revealClip() {
+      var vh3 = window.innerHeight;
+      for (var i = clippers.length - 1; i >= 0; i--) {
+        var h = clippers[i];
+        if (h.getBoundingClientRect().top < vh3 * 0.95) {
+          h.style.clipPath = 'inset(0 0 0 0)';
+          clippers.splice(i, 1);
+        }
+      }
+      if (!clippers.length) {
+        window.removeEventListener('scroll', onClipScroll);
+        window.clearInterval(clipTick);
+      }
+    }
+    function onClipScroll() { window.requestAnimationFrame(revealClip); }
+    window.addEventListener('scroll', onClipScroll, { passive: true });
+    var clipTick = window.setInterval(revealClip, 250);
+    window.setTimeout(function () {
+      clippers.forEach(function (h) { h.style.clipPath = 'inset(0 0 0 0)'; });
+      clippers = [];
+      window.clearInterval(clipTick);
+    }, 1200);
+    revealClip();
   }
 
   /* ---------- 7) 分组聚焦：指针设备上，悬停一组则其余组让位 ---------- */
