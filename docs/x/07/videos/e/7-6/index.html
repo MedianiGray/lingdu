@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7-6 肢体关键点检测 · JetRover 78 集 · 灵度工坊</title><meta name="description" content="7-6 肢体关键点检测 · JetRover 78 集逐集解析"><meta name="theme-color" content="#FCFCFA"><link rel="stylesheet" href="../../../../../q/ld.css"><style id="ent-table">table td:first-child,table th:first-child{white-space:nowrap}table td:first-child{color:var(--dim)}code{overflow-wrap:anywhere}</style><style id="epcss">
+main{max-width:760px;margin:0 auto;padding:24px 16px 90px}
+.crumb{font-size:var(--fs-2);color:var(--dim);margin-bottom:var(--sp-6)}
+.crumb a{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin:.6em 0 1em}
+.chip{font-size:var(--fs-2);padding:var(--sp-1) var(--sp-4);border:1px solid var(--line);border-radius:999px;color:var(--dim);background:var(--card)}
+.chip b{color:var(--fg);font-weight:var(--fw-2)}
+.kv{display:flex;gap:var(--sp-5);font-size:var(--fs-3);color:var(--dim);margin:.4em 0}
+.kv b{color:var(--fg)}
+.note{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);
+  padding:var(--sp-4) var(--sp-6);border-radius:0 8px 8px 0;font-size:.94em;margin:1em 0}
+ul.ldl,ol.ldl{padding-left:1.25em;margin:.7em 0}
+ul.ldl li,ol.ldl li{margin:.45em 0}
+.pager{display:flex;gap:var(--sp-4);margin:2.4em 0 0;padding-top:1em;border-top:1px solid var(--line)}
+.pager a{flex:1;padding:var(--sp-5) var(--sp-6);border:1px solid var(--line);border-radius:10px;background:var(--card);
+  font-size:var(--fs-3);line-height:var(--lh-3);transition:transform .18s,border-color .18s,box-shadow .18s}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(21,25,28,.08)}
+.pager a small{display:block;color:var(--dim);font-size:var(--fs-1)}
+.pager a.mid{flex:0 0 84px;text-align:center}
+details.mod{margin:1.6em 0 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+details.mod summary{cursor:pointer;padding:var(--sp-5) var(--sp-6);font-size:var(--fs-3);font-weight:var(--fw-2);color:var(--accent)}
+details.mod .in{padding:0 12px 12px;font-size:.95em}
+.toc-head{font-size:var(--fs-3);color:var(--dim);margin:1.8em 0 .6em;padding-left:var(--sp-4);border-left:3px solid var(--accent)}
+.ep-row{display:flex;align-items:baseline;gap:var(--sp-4);padding:var(--sp-4) var(--sp-5);border:1px solid var(--line);
+  border-radius:9px;background:var(--card);margin:var(--sp-3) 0;transition:transform .16s,border-color .16s}
+.ep-row:hover{border-color:var(--accent);transform:translateX(2px)}
+.ep-row .no2{font-family:ui-monospace,Consolas,monospace;font-size:var(--fs-2);color:var(--accent);min-width:44px}
+.ep-row .t{flex:1;min-width:0}
+.ep-row .t b{font-weight:var(--fw-2);font-size:var(--fs-3)}
+.ep-row .t span{display:block;font-size:var(--fs-2);color:var(--dim);margin-top:var(--sp-1);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep-row .d{font-size:var(--fs-2);color:var(--dim);font-variant-numeric:tabular-nums}
+blockquote.q{margin:.7em 0;padding:var(--sp-1) 0 2px 12px;border-left:3px solid var(--line);color:var(--dim)}
+pre.raw{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-2);line-height:var(--lh-4);margin:0}
+</style><style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+</head><body>
+<div class="top"><div class="top-in"><a class="back" href="../../">目录</a><div class="vt">JetRover 78 集<small>第 33/78 集 · 第二组：ROS2 课程（65 集，2.6 GB，全部覆盖：64 集取到全片字幕，11-1 靠抽帧还原）</small></div><div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div>
+<main>
+<div class="crumb"><a href="../../../../../">灵度工坊</a> · <a href="../../../../">云盘</a> · <a href="../../../">JetRover</a> · <a href="../../">78 集</a> · 7-6</div>
+<h1>7-6 肢体关键点检测</h1>
+<div class="chips"><span class="chip"><b>7-6</b></span><span class="chip">第二组 · ROS2 课程</span><span class="chip">模块 7 · ROS + 机器学习 / MediaPipe</span><span class="chip">肢体关键点检测</span><span class="chip">躯干关键点 + 连线</span></div>
+<p>肢体关键点检测：躯干关键点 + 连线。</p>
+<details class="mod"><summary>这一模块在讲什么（模块 7 · ROS + 机器学习 / MediaPipe）</summary><div class="in"><p>统一骨架：关 APP → 启深度相机 → <code>cd mediapipe_example</code> → 跑对应玩法。全部是"启动一个视觉节点，画面叠加检测结果"，不加控制逻辑（控制留给模块 8）。</p>
+<p>7-8 有个坑单列：程序关不掉时用"杀死节点"的指令，别硬断电。</p>
+<p>7-10 与 7-8 的区别是<b>多了衣服颜色标定</b>，所以能区分"画面里哪个人是要控的那个"。</p></div></details>
+<div class="pager"><a href="../7-5/">← 上一集<small>7-5 手关键点检测</small></a><a class="mid" href="../../">目录<small>78 集</small></a><a href="../7-7/" style="text-align:right">下一集 →<small>7-7 指尖轨迹识别</small></a></div>
+</main>
+<script src="../../../../../q/ld.js"></script><script defer src="../../../../../assets/motion.js"></script><script defer src="../../../../../assets/corner.js"></script></body></html>

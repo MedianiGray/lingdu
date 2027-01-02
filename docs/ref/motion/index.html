@@ -60,6 +60,7 @@ td code{background:#EEF4F1;border-radius:4px;padding:var(--sp-1) var(--sp-2);fon
   --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
 }
 </style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 </head>
 <body>
 
@@ -114,7 +115,7 @@ td code{background:#EEF4F1;border-radius:4px;padding:var(--sp-1) var(--sp-2);fon
 <tr><th>#</th><th>条目</th><th>原理一句话</th><th>成本</th><th>站内状态</th></tr>
 <tr><td class="n">01</td><td>逐行升起</td><td>每行在遮罩下方从下往上顶出</td><td><span class="tag mid">低</span></td><td>未用 · 长文标题可试</td></tr>
 <tr><td class="n">02</td><td>打字机</td><td>逐字追加，末尾带光标</td><td><span class="tag mid">低</span></td><td>未用 · 与终端页气质合</td></tr>
-<tr><td class="n">03</td><td>乱码解密</td><td>先刷随机字，再逐位定格成真字</td><td><span class="tag mid">低</span></td><td>未用 · 题目卡出现时可用</td></tr>
+<tr><td class="n">03</td><td>乱码解密</td><td>先刷随机字，再逐位定格成真字</td><td><span class="tag mid">低</span></td><td><b>已用</b> · 单题页题干（<code>main > h1</code>）先乱码再定格，跑一次即止</td></tr>
 <tr><td class="n">04</td><td>金属扫光</td><td>渐变高光横扫文字表面</td><td><span class="tag mid">低</span></td><td>未用 · 首屏标题可选</td></tr>
 <tr><td class="n">05</td><td>数字滚动</td><td>从 0 缓动到目标值</td><td><span class="tag">低</span></td><td><span class="tag on">已用</span> 主站首页四张统计卡</td></tr>
 <tr><td class="n">06</td><td>下划线生长</td><td>悬停时下划线从左向右伸展</td><td><span class="tag">低</span></td><td>未用 · 正文链接可用</td></tr>
@@ -134,7 +135,7 @@ td code{background:#EEF4F1;border-radius:4px;padding:var(--sp-1) var(--sp-2);fon
 <tr><td class="n">14</td><td>模糊转清</td><td>filter:blur 从糊到清</td><td><span class="tag">低</span></td><td>未用 · 首屏可用</td></tr>
 <tr><td class="n">15</td><td>缩放进场</td><td>略小且透明 → 原尺寸</td><td><span class="tag">低</span></td><td>未用</td></tr>
 <tr><td class="n">16</td><td>过冲弹入</td><td>先冲过再弹回</td><td><span class="tag">低</span></td><td>已用在磁吸回弹，未单独用</td></tr>
-<tr><td class="n">17</td><td>裁切揭示</td><td>clip-path 从一侧揭开</td><td><span class="tag mid">中</span></td><td>未用 · 图多时可用</td></tr>
+<tr><td class="n">17</td><td>裁切揭示</td><td>clip-path 从一侧揭开</td><td><span class="tag mid">中</span></td><td><b>已用</b> · 知识卷每节 h1/h2/h3 从左裁入，2600ms 兜底全显、打印解除</td></tr>
 <tr><td class="n">18</td><td>页面切换</td><td>两屏交叉滑动过渡</td><td><span class="tag mid">中</span></td><td><span class="tag no">不做</span> 静态站无路由中转，且拖慢返回</td></tr>
 </table></div>
 
@@ -158,7 +159,7 @@ td code{background:#EEF4F1;border-radius:4px;padding:var(--sp-1) var(--sp-2);fon
 <tr><td class="n">28</td><td>上浮</td><td>悬停时轻微抬起并加阴影</td><td><span class="tag">低</span></td><td>已有 CSS hover，非动效</td></tr>
 <tr><td class="n">29</td><td>聚光</td><td>指针周围一圈高光</td><td><span class="tag mid">低</span></td><td>未用</td></tr>
 <tr><td class="n">30</td><td>放大镜</td><td>指针附近圆形放大局部</td><td><span class="tag mid">中</span></td><td>未用 · 拓扑图可试</td></tr>
-<tr><td class="n">31</td><td>聚焦虚化</td><td>指到哪张，其余变暗变糊</td><td><span class="tag">低</span></td><td>未用 · 库目录可试</td></tr>
+<tr><td class="n">31</td><td>聚焦虚化</td><td>指到哪张，其余变暗变糊</td><td><span class="tag">低</span></td><td><b>已用</b> · /b/ 分组悬停，其余组降到 0.5（仅指针设备）</td></tr>
 <tr><td class="n">32</td><td>3D 倾斜</td><td>按指针位置做透视旋转</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> 主站首页统计卡</td></tr>
 <tr><td class="n">33</td><td>磁吸</td><td>靠近时元素被吸向指针，离开弹回</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> 主站首页按钮群</td></tr>
 <tr><td class="n">34</td><td>光标跟随（触手）</td><td>SVG 曲线从按钮伸出追指针</td><td><span class="tag mid">中</span></td><td><span class="tag on">已用</span> 首页「开始刷题」毒液按钮</td></tr>
@@ -243,14 +244,14 @@ td code{background:#EEF4F1;border-radius:4px;padding:var(--sp-1) var(--sp-2);fon
 <b>04 环形进度</b>（H 族）：背诵台的分段进度环，一眼知道还剩多少。<br>
 <b>05 裁切揭示</b>（B 族）：长文页每节标题的进场，替代现在直白的跳转感。
 </div>
-<p class="mini">这五条都写进了待办，但我不会为了「凑满 67」而硬做——工具页（刷题、背题、读知识点）的纪律是：要读字的地方不加持续动效。上面不做的那几条，理由都写在表里。</p>
+<p class="mini">这五条里前三条与第五条已经在站内落地并写进上面的实测表：乱码解密在单题页题干、聚焦虚化在 /b/ 分组、裁切揭示在知识卷每节标题。剩下「卡片翻转」（背诵卡）还没做，因为要先把卡背内容拆成独立字段，硬做就是翻个空壳。工具页（刷题、背题、读知识点）的纪律不变：要读字的地方不加持续动效，只做「进入时一次」。</p>
 
 <h2>函数在哪<small>一条效果一个函数，页面引一行就调</small></h2>
 <div class="note">全部在 <code>site/ref/motion-kit.js</code>：boom / wave / spiral / particles / ascii / shatter / tilt / venom / count / reveal / sweep / bar / ripple / mag / grain / draw / sentence / glaze，共 18 个函数，零依赖。全部在系统「减少动画」时降级成静态一帧；指针类在触屏上完全不触发。</div>
 
 <h2 id="audit">实测：这些动效现在真挂在哪<small>不列清单——跑一遍全站，按页报数；数字由 tools/motion_audit.py 现扫</small></h2>
 <!--AUDIT:START-->
-<div class="note">静态扫：docs 下 <b>12321</b> 页 html，其中 <b>12,320</b> 页引了 <code>assets/motion.js</code>（挂载率 100.0%）。下面这张表是抽样页的实测运行结果。</div>
+<div class="note">静态扫：docs 下 <b>12647</b> 页 html，其中 <b>12,646</b> 页引了 <code>assets/motion.js</code>（挂载率 100.0%）。下面这张表是抽样页的实测运行结果。</div>
 <div class="tbl"><table><thead><tr><th>页</th><th>进度线</th><th>参与块</th><th>数字滚动</th><th>目录高亮</th><th>滚到底残留</th></tr></thead><tbody>
 <tr class=""><td><a href="./">/</a><small>首页地图</small></td><td>有</td><td>40</td><td>—</td><td>—</td><td>0</td></tr>
 <tr class=""><td><a href="./b/">/b/</a><small>题库分类</small></td><td>有</td><td>19</td><td>—</td><td>—</td><td>0</td></tr>
@@ -262,12 +263,13 @@ td code{background:#EEF4F1;border-radius:4px;padding:var(--sp-1) var(--sp-2);fon
 <tr class=""><td><a href="./ref/">/ref/</a><small>参考库首页</small></td><td>有</td><td>60</td><td>—</td><td>—</td><td>0</td></tr>
 <tr class=""><td><a href="./ref/links/">/ref/links/</a><small>链接归档</small></td><td>有</td><td>260</td><td>3</td><td>—</td><td>0</td></tr>
 <tr class=""><td><a href="./ref/links/L406/">/ref/links/L406/</a><small>单条记录</small></td><td>有</td><td>20</td><td>—</td><td>—</td><td>0</td></tr>
-<tr class=""><td><a href="./live/">/live/</a><small>实时采集台</small></td><td>有</td><td>50</td><td>2</td><td>—</td><td>0</td></tr>
-<tr class=""><td><a href="./x/07/videos/">/x/07/videos/</a><small>JetRover 课程</small></td><td>有</td><td>232</td><td>—</td><td>—</td><td>0</td></tr>
+<tr class=""><td><a href="./live/">/live/</a><small>实时采集台</small></td><td>有</td><td>51</td><td>2</td><td>—</td><td>0</td></tr>
+<tr class=""><td><a href="./x/07/videos/">/x/07/videos/</a><small>JetRover 课程目录</small></td><td>有</td><td>98</td><td>—</td><td>—</td><td>0</td></tr>
+<tr class=""><td><a href="./x/07/videos/e/1-1/">/x/07/videos/e/1-1/</a><small>课程单集</small></td><td>有</td><td>7</td><td>—</td><td>—</td><td>0</td></tr>
 <tr class=""><td><a href="./v/">/v/</a><small>机构资料</small></td><td>有</td><td>5</td><td>—</td><td>—</td><td>0</td></tr>
 <tr class=""><td><a href="./m/">/m/</a><small>模块与记录</small></td><td>有</td><td>61</td><td>—</td><td>—</td><td>0</td></tr>
 </tbody></table></div>
-<div class="note">判据（机械）：进度线必须在；参与块 <4 视为「这页没动」（首页那种一屏页走错峰入场，实测应远大于 4）；滚到底残留必须是 0——留一块就是一块白内容。本次 0 / 14 页不达标。</div>
+<div class="note">判据（机械）：进度线必须在；参与块 <4 视为「这页没动」（首页那种一屏页走错峰入场，实测应远大于 4）；滚到底残留必须是 0——留一块就是一块白内容。本次 0 / 15 页不达标。</div>
 <!--AUDIT:END-->
 
 <p class="mini" style="margin-top:22px"><a href="../">← 回参考库首页</a> · <a href="../links/">链接归档</a> · <a href="../notes/">处理规则</a></p>
@@ -286,5 +288,6 @@ td code{background:#EEF4F1;border-radius:4px;padding:var(--sp-1) var(--sp-2);fon
   if (kg) M.glaze(kg, {step: 6});
 })();
 </script>
+<script defer src="../../assets/motion.js"></script>
 </body>
 </html>

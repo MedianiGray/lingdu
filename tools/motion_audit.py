@@ -41,7 +41,8 @@ SAMPLES = [
     ("/ref/links/", "链接归档"),
     ("/ref/links/L406/", "单条记录"),
     ("/live/", "实时采集台"),
-    ("/x/07/videos/", "JetRover 课程"),
+    ("/x/07/videos/", "JetRover 课程目录"),
+    ("/x/07/videos/e/1-1/", "课程单集"),
     ("/v/", "机构资料"),
     ("/m/", "模块与记录"),
 ]

@@ -118,13 +118,22 @@
         if (el.getBoundingClientRect().top < vh2 * 1.15) show(el);
       }
     });
+    // 到底了就一次清干净：长页（78 集这种一万多像素）滚到末尾时，
+    // 观察器有时不补最后几块，留一块就是一块白内容。
+    var atEnd = (window.innerHeight + window.pageYOffset) >= (document.documentElement.scrollHeight - 24);
+    if (atEnd) { delayed.forEach(show); left = 0; }
     if (!left && guard) { window.clearInterval(guard); guard = 0; }
     return left;
   }
   var guard = window.setInterval(sweep, 200);
-  window.addEventListener('scroll', function () { if (guard) sweep(); }, { passive: true });
+  // 滚动时无条件扫一遍（原来守着 guard 判断，一旦清过就再也不扫了）
+  window.addEventListener('scroll', function () { sweep(); }, { passive: true });
   window.addEventListener('beforeprint', function () {
     delayed.forEach(function (el) { el.classList.add('ldm-b'); el.classList.remove('ldm-a'); });
+    // 裁切揭示也一并解除：打印出来不能是半个标题
+    [].slice.call(document.querySelectorAll('[data-ldm-clip]')).forEach(function (h) {
+      h.style.clipPath = 'inset(0 0 0 0)';
+    });
     if (guard) { window.clearInterval(guard); guard = 0; }
   });
   // 载入 2.4s 后再兜一次：网速慢、图晚到时也不该留着隐藏块
@@ -170,6 +179,77 @@
       }
       window.addEventListener('scroll', function () { window.requestAnimationFrame(spy); }, { passive: true });
       spy();
+    }
+  }
+
+  /* ---------- 5) 答句解密：单题页题干先乱码再定格 ---------- */
+  // 为什么放在题干上：动效要落在「真正在读的东西」上，而不是装饰。
+  // 只跑一次、只为单选题，长度 6–120 字之间才做；减少动画时整段跳过。
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function scramble(el) {
+    var full = el.textContent || '';
+    if (el.getAttribute('data-ldm-scr') || full.length < 6 || full.length > 120) return;
+    el.setAttribute('data-ldm-scr', '1');
+    var pool = '▚▞▛▜░▒▓◇◆◈※§#%&@';
+    var chars = [].slice.call(full);
+    var done = 0, rounds = 9;
+    function tick() {
+      done++;
+      var keep = Math.floor(chars.length * (done / rounds));
+      var out = '';
+      for (var i = 0; i < chars.length; i++) {
+        var c = chars[i];
+        if (i < keep || c === ' ' || c === '\n') { out += c; continue; }
+        out += pool.charAt(Math.floor(Math.random() * pool.length));
+      }
+      el.textContent = out;
+      if (done < rounds) window.setTimeout(tick, 34);
+      else el.textContent = full;
+    }
+    tick();
+  }
+  // 单题页：main 里第一个 h1 就是题干本身
+  var qh = document.querySelector('main > h1');
+  if (qh && document.querySelector('main .opts') && !reduce) scramble(qh);
+
+  /* ---------- 6) 标题裁切揭示：长文页每节标题从左裁入 ---------- */
+  // 只给「长文页」（页面里出现 .ldl 段落列表的），不动刷题、不动题干。
+  // 判「长文页」：知识卷节页是 main > .no（卷·节号）+ h1 标题 + 六段以上正文，没有 .ldl。
+  var longRead = document.querySelector('.ldl') ||
+                 (document.querySelector('main .no') && document.querySelectorAll('main > p').length >= 6);
+  if (longRead && !reduce) {
+    var hs = [].slice.call(document.querySelectorAll('main > h1, main > h2, main > h3'));
+    hs.slice(0, 8).forEach(function (h, i) {
+      if (h.getAttribute('data-ldm-clip')) return;
+      h.setAttribute('data-ldm-clip', '1');
+      h.style.clipPath = 'inset(0 100% 0 0)';
+      h.style.transition = 'clip-path .62s cubic-bezier(.22,.9,.25,1) ' + (i * 70) + 'ms';
+      var io2 = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { h.style.clipPath = 'inset(0 0 0 0)'; io2.unobserve(h); }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+      io2.observe(h);
+      window.setTimeout(function () { h.style.clipPath = 'inset(0 0 0 0)'; }, 2600);
+    });
+  }
+
+  /* ---------- 7) 分组聚焦：指针设备上，悬停一组则其余组让位 ---------- */
+  // 只是把「看哪一组」这件事显出来，不改尺寸、不影响触屏。
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var grps = [].slice.call(document.querySelectorAll('.grp'));
+    if (grps.length >= 3) {
+      grps.forEach(function (g) {
+        g.addEventListener('mouseenter', function () {
+          grps.forEach(function (o) { if (o !== g) o.classList.add('ldm-dim'); });
+        });
+        g.addEventListener('mouseleave', function () {
+          grps.forEach(function (o) { o.classList.remove('ldm-dim'); });
+        });
+      });
+      var st = document.createElement('style');
+      st.textContent = '.grp{transition:opacity .2s ease}.grp.ldm-dim{opacity:.5}';
+      document.head.appendChild(st);
     }
   }
 })();

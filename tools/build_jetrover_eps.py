@@ -341,14 +341,14 @@ def build():
         desc = "%s · JetRover 78 集逐集解析" % title
         pos = "第 %d/%d 集" % (k + 1, n) + ((" · " + e["group"]) if e["group"] else "")
         parts = [head(title + " · JetRover 78 集 · 灵度工坊", desc, up)]
-        parts.append('<div class="top"><div class="top-in"><a class="back" href="../">目录</a>'
+        parts.append('<div class="top"><div class="top-in"><a class="back" href="../../">目录</a>'
                      '<div class="vt">JetRover 78 集<small>%s</small></div>'
                      '<div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button>'
                      '<button data-theme-toggle>夜间</button></div></div></div>' % html.escape(pos))
         parts.append("<main>")
-        parts.append('<div class="crumb"><a href="../../../../">灵度工坊</a> · '
-                     '<a href="../../../">云盘</a> · '
-                     '<a href="../../">JetRover</a> · <a href="../">78 集</a> · %s</div>' % html.escape(eid))
+        parts.append('<div class="crumb"><a href="../../../../../">灵度工坊</a> · '
+                     '<a href="../../../../">云盘</a> · '
+                     '<a href="../../../">JetRover</a> · <a href="../../">78 集</a> · %s</div>' % html.escape(eid))
         parts.append("<h1>%s</h1>" % ii(title))
 
         chips = ['<span class="chip"><b>%s</b></span>' % html.escape(eid)]
@@ -389,10 +389,10 @@ def build():
         next_id = idx[k + 1] if k + 1 < n else None
         pg = ['<div class="pager">']
         pg.append('<a href="../%s/">← 上一集<small>%s %s</small></a>' % (prev_id, prev_id, eps[prev_id]["title"])
-                  if prev_id else '<a href="../">← 回目录<small>%d 集全表</small></a>' % n)
-        pg.append('<a class="mid" href="../">目录</a>')
+                  if prev_id else '<a href="../../">← 回目录<small>%d 集全表</small></a>' % n)
+        pg.append('<a class="mid" href="../../">目录<small>%d 集</small></a>' % n)
         pg.append('<a href="../%s/" style="text-align:right">下一集 →<small>%s %s</small></a>' % (next_id, next_id, eps[next_id]["title"])
-                  if next_id else '<a class="mid" href="../../" style="text-align:right">资料包</a>')
+                  if next_id else '<a class="mid" href="../../../" style="text-align:right">资料包</a>')
         pg.append("</div>")
         parts.append("".join(pg))
         parts.append("</main>")
@@ -408,8 +408,8 @@ def build():
                  '<div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button>'
                  '<button data-theme-toggle>夜间</button></div></div></div>')
     parts.append("<main>")
-    parts.append('<div class="crumb"><a href="../../../../">灵度工坊</a> · <a href="../../../">云盘</a> · '
-                 '<a href="../../">JetRover</a> · 78 集</div>')
+    parts.append('<div class="crumb"><a href="../../../">灵度工坊</a> · <a href="../../">云盘</a> · '
+                 '<a href="../">JetRover</a> · 78 集</div>')
     parts.append("<h1>JetRover 78 集 · 一集一址</h1>")
     parts.append('<p class="note">视频本体没落盘（3674.2 MB，0 集）；这里存的是每集的全片字幕解析。'
                  '点任意一集进独立页，可单独分享，页面底部有上一集/下一集。</p>')

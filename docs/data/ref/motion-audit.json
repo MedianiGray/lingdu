@@ -1,6 +1,6 @@
 {
- "total": 12321,
- "mounted": 12320,
+ "total": 12647,
+ "mounted": 12646,
  "rows": [
   {
    "path": "/",
@@ -107,17 +107,27 @@
    "label": "实时采集台",
    "ok": true,
    "prog": true,
-   "blocks": 50,
+   "blocks": 51,
    "nums": 2,
    "toc": 0,
    "left": 0
   },
   {
    "path": "/x/07/videos/",
-   "label": "JetRover 课程",
+   "label": "JetRover 课程目录",
    "ok": true,
    "prog": true,
-   "blocks": 232,
+   "blocks": 98,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/x/07/videos/e/1-1/",
+   "label": "课程单集",
+   "ok": true,
+   "prog": true,
+   "blocks": 7,
    "nums": 0,
    "toc": 0,
    "left": 0

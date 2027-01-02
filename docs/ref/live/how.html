@@ -1,23 +1,95 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>采集台怎么配、怎么验 · 已迁址 · 灵度工坊</title>
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="../../live/how.html">
-<meta http-equiv="refresh" content="0; url=../../live/how.html">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>采集台怎么配、怎么验 · 灵度工坊</title>
+<meta name="description" content="实时采集台的三个时钟、入库表结构与密钥出处、四类失败怎么分辨、上线怎么核。全是能动手的步骤。">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230E5A46"/><text x="16" y="23" font-size="20" font-family="sans-serif" fill="%23FFFFFF" text-anchor="middle">采</text></svg>'>
+<link rel="stylesheet" href="../../q/ld.css">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1117;color:#e6edf3;
-  font:15px/1.7 -apple-system,"Segoe UI","Noto Sans SC",sans-serif}
-.box{max-width:520px;padding:26px 24px;border:1px solid #2a3340;border-radius:14px;background:#161b22}
-h1{margin:0 0 10px;font-size:18px;font-weight:600}
-p{margin:0 0 10px;color:#9aa7b4}
-a{color:#58a6ff}
-code{background:#0d1117;border:1px solid #2a3340;border-radius:5px;padding:1px 5px;font-size:13px}
-</style></head>
-<body><div class="box">
-<h1>采集台怎么配、怎么验 · 已迁址</h1>
-<p>这份说明随采集台迁到 <code>/live/how.html</code>。</p>
-<p>没自动跳转就点这里：<a href="../../live/how.html">../../live/how.html</a></p>
-<p style="font-size:12.5px;color:#6e7b8b">旧地址保留转接，不会消失。<!-- live-moved:to=/live/ --></p>
-</div><script defer src="../../assets/motion.js"></script>
-</body></html>
+ol.steps{padding-left:var(--sp-8);margin:var(--sp-5) 0}
+ol.steps li{margin:var(--sp-4) 0;line-height:var(--lh-6);font-size:var(--fs-3)}
+pre{background:#F6F4EF;border:1px solid var(--line);border-radius:8px;padding:var(--sp-5) var(--sp-6);overflow-x:auto;
+  font-size:var(--fs-2);line-height:var(--lh-5)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:var(--fs-2)}
+table.d{width:100%;border-collapse:collapse;margin:var(--sp-6) 0;font-size:var(--fs-3)}
+table.d th,table.d td{border-bottom:1px solid var(--line);padding:var(--sp-4);text-align:left;vertical-align:top}
+table.d th{color:var(--dim);font-weight:var(--fw-1);font-size:var(--fs-2)}
+.note{border-left:3px solid #0E5A46;padding:var(--sp-1) 0 2px 12px;margin:var(--sp-6) 0;color:var(--dim);font-size:var(--fs-3);line-height:var(--lh-6)}
+</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><a class="back" href="./">采集台</a><div class="vt">怎么配 · 怎么验<small>三个时钟别混</small></div>
+<div class="tools"><button data-fs="-">A-</button><button data-fs="+">A+</button><button data-theme-toggle>夜间</button></div></div></div>
+<main>
+<h1>采集台怎么配、怎么验</h1>
+<p>这一页只回答两件事：<b>数据从哪来</b>、<b>怎么证明它真的来过</b>。不解释为什么做，那是<a href="../notes/">处理规则页</a>的事。</p>
+
+<h3>一、三个时钟，别混成一个</h3>
+<table class="d"><thead><tr><th>时钟</th><th>存在哪</th><th>它只证明一件事</th></tr></thead><tbody>
+<tr><td>数据生成时刻</td><td><code>data/live/feed.json</code> 的 <code>built</code></td><td>这份条目是什么时候生成的。手动跑也会更新，<b>证明不了定时任务跑过</b>。</td></tr>
+<tr><td>运行记录</td><td><code>data/live/run.json</code> 的 <code>at / trigger / run_id</code></td><td>这一轮是谁触发的：<code>schedule</code>（cron）、<code>workflow_dispatch</code>（手点）、<code>push</code>、还是 <code>local</code>（本机）。</td></tr>
+<tr><td>线上生效</td><td><code>docs/ref/live/index.html</code> 的 commit 与 Pages 部署</td><td>线上这一页是哪个提交产出的。本地绿不等于线上绿。</td></tr>
+</tbody></table>
+<div class="note">页面顶部那块「最近一次运行」直接读 <code>run.json</code>：<code>trigger=schedule</code> 才显示绿色的「定时运行」，其它一律红框写「不是定时任务」。这条是硬规则，不许把本地结果说成定时结果。</div>
+
+<h3>二、入库：一张表，两个边不许过</h3>
+<p>表结构在 <code>data/live/schema.sql</code>，表名 <code>public.live_items</code>，跟合并后的博客表（<code>blog.*</code>）并列放，不塞进 <code>blog</code> schema——那 8 张表的验收口径是「全 0」，采集表混进去就数不清了。</p>
+<ol class="steps">
+<li>Supabase → 项目 → SQL Editor → 粘贴 <code>schema.sql</code> 全文 → Run。脚本可重复执行。</li>
+<li>Project Settings → API 里取两样：<b>Project URL</b> 填 <code>SUPABASE_URL</code>，<b>service_role</b> 键填 <code>SUPABASE_SERVICE_KEY</code>。</li>
+<li>仓库 → Settings → Secrets and variables → Actions → 新建上面两个 secret。定时任务从环境变量读，密钥不进仓库。</li>
+</ol>
+<table class="d"><thead><tr><th>字段</th><th>谁写</th><th>说明</th></tr></thead><tbody>
+<tr><td><code>id / title / url / published_at / gist</code></td><td>采集器</td><td>照源照录，不重写、不润色。</td></tr>
+<tr><td><code>stance</code></td><td>采集器</td><td>只写「事实」。推论与判断是人拆出来的，机器不给帽子。</td></tr>
+<tr><td><code>state</code></td><td>人</td><td>从 <code>pending</code> 起；<code>ok / rejected</code> 只能人改。</td></tr>
+<tr><td><code>decided_by / decided_at</code></td><td><b>只能人</b></td><td>采集脚本的请求体里根本不带这两个键，自测里专门验了这一点。</td></tr>
+</tbody></table>
+<p>读权限只放行 <code>state &lt;&gt; 'pending'</code> 的行：没定去向的原始队列不对外，免得把没核验的东西当结论放出去。</p>
+
+<h3>三、四类失败，报的话不一样</h3>
+<table class="d"><thead><tr><th>现场</th><th>脚本说什么</th><th>怎么办</th></tr></thead><tbody>
+<tr><td>没配密钥</td><td>skipped，退出码 0</td><td>正常状态，页面会标「未接库」。采集照跑，不假装写进去了。</td></tr>
+<tr><td>401</td><td>鉴权失败 401</td><td>键不对或已轮换，重取 service_role。</td></tr>
+<tr><td>404</td><td>表不存在 404</td><td>先跑 <code>schema.sql</code>。</td></tr>
+<tr><td>403</td><td>RLS 拒绝 403</td><td>用了 anon 键，或这张表没给 service_role 写权限。</td></tr>
+</tbody></table>
+
+<h3>四、怎么验（三分钟，不花钱）</h3>
+<ol class="steps">
+<li><b>验入库代码能不能跑</b>：<code>python3 tools/selftest_live_db.py</code>。它本地起假 REST，跑通 201 / 401 / 404 / 连不上 / 没凭据五条路径，并检查请求体里有没有偷偷写 <code>decided_by</code>。</li>
+<li><b>验这一页的数据</b>：<code>python3 tools/live_collect.py --dry</code> 看抓得到几条；再 <code>python3 tools/build_live.py</code> 出页面（源与 docs 两份同字节）。</li>
+<li><b>验线上</b>：<code>curl -s https://medianigray.github.io/lingdu/ref/live/ | grep -c runbar</code>，命中才算上线。本地绿不算。</li>
+<li><b>验定时真跑过</b>：仓库 Actions → live-collect 看有没有 <code>schedule</code> 触发的运行；或者看提交历史里有没有 <code>采集：…（自动）</code>。两边都没有，就是没跑过，别按「已定时」说。</li>
+</ol>
+
+<h3>五、改这一块要碰哪些文件</h3>
+<table class="d"><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody>
+<tr><td><code>data/live/sources.json</code></td><td>源清单：加源改这里，别改脚本。</td></tr>
+<tr><td><code>tools/live_collect.py</code></td><td>抓取与规范化，纯标准库，不需要 pip。</td></tr>
+<tr><td><code>tools/live_to_db.py</code></td><td>入库，幂等 upsert，没密钥就跳过。</td></tr>
+<tr><td><code>tools/live_runlog.py</code></td><td>写运行记录 <code>run.json</code>，页面顶部读它。</td></tr>
+<tr><td><code>tools/build_live.py</code></td><td>渲染，同时写 <code>site/ref/live/</code> 与 <code>docs/ref/live/</code>。</td></tr>
+<tr><td><code>data/live/schema.sql</code></td><td>建表 + RLS + 授权，整段可重复执行。</td></tr>
+<tr><td><code>.github/workflows/live.yml</code></td><td>cron <code>17 * * * *</code>；push 前先 fetch + rebase，冲突就放弃这一轮。</td></tr>
+</tbody></table>
+
+<div class="note">这一页和采集台都遵守同一条：<b>没抓到就写没抓到，没配库就写没配库，本地跑的就写本地跑的</b>。三种说法都能被下一轮的证据替换，含糊的说法换不掉。</div>
+</main>
+<footer>灵度工坊 · 采集台配置与验收</footer>
+<script src="../../ref/motion-kit.js"></script>
+<script defer src="../../assets/motion.js"></script>
+</body>
+</html>
