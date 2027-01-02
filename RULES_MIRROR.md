@@ -5,18 +5,18 @@
 > 这是 `daometa/rules/` 的**生成副本**，供没有 daometa 副本的仓（如 `lingdu`）读正文用。
 > **不要手改**：改这里不发散到源，下次生成会被覆盖，且 `check.py` 第 11 项会立刻报摘要不一致。
 > 要改规矩：改 `daometa/rules/` 正文 → 跑 `python3 tools/rules/mirror.py` → 两仓一并提交。
-- 镜像正文（`BODY-BEGIN` 之后）sha256-16：`a2ce07254870ad37`
+- 镜像正文（`BODY-BEGIN` 之后）sha256-16：`992e739e0ce7abd1`
 
 - 规则版本：`RULES v1.9.1`
-- 源 commit：`1fdbc0d`
-- 生成时间（UTC）：`2027-01-01T19:23:50Z`
+- 源 commit：`ace1dc4`
+- 生成时间（UTC）：`2027-01-02T06:33:20Z`
 - 生成器：`daometa/tools/rules/mirror.py`
 
 ## 摘要（check.py 第 11 项按这张表比对）
 
 | 文件 | sha256-16 |
 |---|---|
-| `INDEX.md` | `396741b08eee6249` |
+| `INDEX.md` | `c94bc64c9cd870c4` |
 | `collab.md` | `1f0c88099179f57e` |
 | `ingest.md` | `1d59aa4e097d4ad2` |
 | `deliver.md` | `5fb8d70a1d3a0ca5` |
@@ -142,6 +142,20 @@ python3 tools/rules/gate.py --allow-skip       # 临时排障才用，写账前�
 4. **判据一句话**：**"没验"与"验过"必须分开记账**。把没验的写成通过，比不跑更坏——它让人以为跑过了。
 
 `RULES_LINGDU` 环境变量可改副本路径（CI 与多机都用它），默认 `/home/user/work/lingdu`。
+
+## 七之二、收工同步：状态与下一步账必须同时新（check 第 13 项）
+
+`tools/progress/state.json` 记的是「推到哪、卡在哪」，`NEXT.md` 记的是「下一件只有这一件」。两份都是给往前推用的，过去各走各的：只 `--sync` 不刷 NEXT，或者只刷 NEXT 不动 state，就会出现**一边新一边旧**；而第 12 项只盯 NEXT，看不见 state 已经过期一周。
+
+现在的口径（B3 落地）：
+
+| 谁 | 做什么 | 被谁核 |
+|---|---|---|
+| `progress.py --sync` | 收工时一并跑 `next.py --tick`，把 NEXT 刷到同一个 HEAD；要跳过写 `--no-next` | 第 13 项 |
+| `check.py` 第 13 项 | state 与 NEXT **同一天**、state HEAD 落后 ≤3 提交、`state.next.title` 不是占位——任一不满足即 FAIL | 收工时自动红 |
+| `docs/orders/queue.json` B3 | 卡点原话「断链不会自己变红」；本项就是让它变红 | — |
+
+**为什么不是「记得两边都刷」**：记得是人的事，会忘；这一项把「同时新」变成机器可核的一条。
 
 ## 八、跨仓镜像：没有 daometa 副本的仓怎么读规矩
 
