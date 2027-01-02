@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L408 · 装到 Program Files 就删库：NSIS 路径之祸｜灵度参考库</title>
+<meta name="description" content="一、抓到了什么 369.1 秒（6 分 9 秒），3840×2160 原始、实际下到 1920×1080 档，2027-01-01 21:15 发布。赞 32,402／评 2,813／转 30,429／藏 8,809。 三个比值都很反常：转">
+<meta name="theme-color" content="#0E5A46">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230E5A46"/><text x="16" y="23" font-size="19" text-anchor="middle" fill="%23FFFFFF">灵</text></svg>'>
+<style>:root{--bg:#F7FAF8;--ink:#12211C;--sub:#5B6F66;--mute:#8A9C94;--line:#DCE6E0;--brand:#0E5A46;--brand2:#4FBF98;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:760px;margin:0 auto;padding:0 18px 80px}.hd{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-6) 0;background:rgba(247,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.hd .bk{border:1px solid var(--line);border-radius:999px;padding:var(--sp-2) var(--sp-6);font-size:var(--fs-3);color:var(--sub);background:#fff;white-space:nowrap}.hd .ttl{font:600 13px/1.7 var(--mono);color:var(--brand2)}.hd .tag{margin-left:auto;font-size:var(--fs-2);color:var(--brand);border:1px solid #BFD8CD;border-radius:999px;padding:var(--sp-1) var(--sp-5);background:#fff;white-space:nowrap}.meta{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:center;margin:22px 0 8px;font-size:var(--fs-2);color:var(--mute)}.meta b{font:600 12px/1.7 var(--mono);color:var(--brand2)}.meta span{border:1px solid var(--line);border-radius:6px;padding:var(--sp-1) var(--sp-3);background:#fff}h1{font-size:clamp(19px,5vw,25px);line-height:var(--lh-3);margin:var(--sp-3) 0 14px;letter-spacing:-.01em}.src{font-size:var(--fs-3);color:var(--sub);margin:0 0 4px;word-break:break-all}.acct{font-size:var(--fs-3);color:var(--mute);margin:0 0 18px}article p{margin:var(--sp-6) 0;color:#1B2B25}article strong{color:var(--ink);font-weight:var(--fw-2)}article blockquote{margin:var(--sp-6) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;color:#22402F;font-size:var(--fs-4)}article code{font:12.5px/1.5 var(--mono);background:#EAF3EE;border-radius:4px;padding:var(--sp-1) var(--sp-2);color:#14523E}.kw{margin:26px 0 0;padding-top:var(--sp-6);border-top:1px dashed var(--line);font-size:var(--fs-2);color:var(--mute);line-height:var(--lh-6)}.kw i{font-style:normal;color:var(--sub);margin-right:var(--sp-3)}.kw span{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin:var(--sp-1) var(--sp-2) 0 0;background:#fff}.basis{margin:var(--sp-7) 0;padding:var(--sp-5) var(--sp-6);background:#F2F7F4;border-left:3px solid var(--brand2);border-radius:0 8px 8px 0;font-size:var(--fs-3);color:var(--sub)}.pager{display:flex;gap:var(--sp-4);align-items:center;justify-content:center;margin:40px 0 0;padding-top:var(--sp-7);border-top:1px solid var(--line);font-size:var(--fs-3)}.pager a{border:1px solid var(--line);border-radius:8px;padding:var(--sp-3) var(--sp-6);background:#fff}.pager a[aria-disabled]{opacity:.35;pointer-events:none}</style>
+<style id="lingdu-tokens">
+/* ===== 字号/间距/字重/行高档位（由 tools/normalize_type_spacing.py 生成，勿手改） ===== */
+:root{
+  --fs-1:11px; --fs-2:12px; --fs-3:13px; --fs-4:15px; --fs-5:17px; --fs-6:19px;
+  --sp-1:2px; --sp-2:4px; --sp-3:6px; --sp-4:8px;
+  --sp-5:10px; --sp-6:12px; --sp-7:16px; --sp-8:20px;
+  --fw-1:400; --fw-2:600; --fw-3:700;
+  --lh-1:1.15; --lh-2:1.3; --lh-3:1.45; --lh-4:1.6; --lh-5:1.75; --lh-6:1.9;
+}
+</style>
+<style id="lingdu-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd"><a class="bk" href="../">← 链接归档</a><span class="ttl">L408</span><span class="tag">操作系统与内核</span></header>
+<article>
+<div class="meta"><b>L408</b><span>2027-01-01</span><span>操作系统与内核</span><span>作品 7725815392995724582</span></div>
+<h1>装到 Program Files 就删库：NSIS 路径之祸</h1>
+<p class="src">原文：<a href="https://v.douyin.com/ZI0mgmLa7tY/" target="_blank" rel="noopener">https://v.douyin.com/ZI0mgmLa7tY/</a></p>
+<p class="acct">epcdiy（作品 7725815392995724582）</p>
+<p><strong>一、抓到了什么</strong></p>
+<p><strong>369.1 秒（6 分 9 秒）</strong>，3840×2160 原始、实际下到 1920×1080 档，2027-01-01 21:15 发布。赞 <strong>32,402</strong>／评 <strong>2,813</strong>／转 <strong>30,429</strong>／藏 <strong>8,809</strong>。</p>
+<p><strong>三个比值都很反常</strong>：转赞比 <strong>93.9%</strong>、评赞比 <strong>8.7%</strong>、藏赞比 <strong>27.2%</strong>。正常的科普视频转赞比在个位数百分比，这条的转发量几乎等于点赞量——<strong>转发在这里不是传播行为，是使用行为</strong>（看见的第一反应是「转给身边打 CS2 的朋友」）。评率 8.7% 也远超常态，因为它谈的不是技术趣味，是「我硬盘上 931 GB 没了」。</p>
+<p>作者 epcdiy（签名「合作加v：maguabd」）。片头列了分工：<strong>原作·脚本·监督 epcdiy／创作支持 边亮_网络安全／演出 玄离199</strong>。标签 #硬核玩家计划 #抖音前沿科技首发计划 #卸载 #CS2 #bug。</p>
+<p>形式是<strong>真人短剧 + 屏幕实录 + 底层取证</strong>三段：先演一遍事故（小虎牙打 CS2 连跪摔桌、桌面图标全变白、双击提示文件丢失），再上工具做扇区级分析，然后复盘安装包。</p>
+<p><strong>二、它讲了什么</strong></p>
+<p><strong>事故端。</strong> 主角「旋律」因为 C 盘不够，把某 CS2 对战平台装到了 <strong>D 盘的 Program Files</strong>——这本来是最合理的操作。卸载之后，D 盘的 Program Files <strong>整个空了</strong>：桌面快捷方式全变白，双击提示文件丢失。边亮上扇区级分析工具（画面名 SECTOR LAB）扫出来：这块 D 盘是<strong>固态</strong>，删除后系统已经执行了 <strong>TRIM</strong>，闪存底层区块被主控清零，十六进制视图满屏 <strong>00</strong>，红框读数「<strong>可恢复数据 0 B / 931 GB</strong>」。</p>
+<p><strong>其中有一处是这条片子最狠的判断</strong>：他们的对策不是「怎么恢复」，而是「<strong>先别让它再写</strong>」。因为 931 GB 已经救不回来了。</p>
+<p><strong>取证端。</strong> 复现：拿 <strong>8.2.9</strong> 安装包，选 <strong>E 盘 Program Files</strong>。装完直接进 E 盘 Program Files——<strong>用户的 工作资料、照片、游戏、剪辑软件、银行插件 和平台的 <code>SEClient</code> 文件夹、<code>ffmpeg.dll</code>、<code>resources.pak</code>、<code>updater</code>、<code>Uninstall SEClient</code> 全部挤在同一层</strong>。字幕「直接装进了根目录」。</p>
+<p>也就是说：<strong>它把「Program Files」本身当成了自己的安装目录</strong>，没有追加 <code>\5EClient</code> 这样的子目录。</p>
+<p>而这台机器上，那个软件的快捷方式属性写着：<strong>目标 <code>"D:\Program Files\5EClient.exe"</code>，起始位置 <code>"D:\Program Files"</code></strong>。这不是猜测，是属性对话框里的一行字。</p>
+<p><strong>卸载端。</strong> 正常安装包会留一份文件清单按清单删。片子里也把清单调出来了（<code>SEClient.exe</code>、<code>ffmpeg.dll</code>、<code>resources.pak</code>、<code>scales…</code>），然后打了个大红叉，字幕「<strong>也不按清单</strong>」。它干的是把安装目录<strong>递归删光</strong>。</p>
+<p><strong>四个技术点，逐条对上画面</strong>：</p>
+<p>1. <strong>8.2.9 的安装路径框死了</strong>——不能手输，只能点浏览选盘符。选 D 盘 Program Files 就触发；选 D 盘根目录是「另外一番镜像」（另一个方向的同类错误）。<br>2. <strong>安装脚本拿到路径后原封不动塞进 <code>$INSTDIR</code></strong>，漏掉了自己的子目录名，直接装进根。<br>3. <strong>卸载脚本不做任何路径校验</strong>，不按清单删，而是 <code>RMDir /r "$INSTDIR"</code> 递归清空。<br>4. <strong>8.2.10 沿用「先调旧版 Uninstall 再装新版」的升级流程</strong>，等于把上一版的炸弹在新版安装时引爆——「本来是拆弹，结果是把炸弹直接引爆了」。</p>
+<p><strong>片尾的自救手册（这部分可直接照做）</strong>：</p>
+<p>- <strong>查</strong>：右键桌面图标 → 属性 → 看目标是不是 <code>…\Program Files\xxx.exe</code>（少了一层应用文件夹字样）。<br>- <strong>保</strong>：如果真在根目录——<strong>千万别更新、千万别卸载</strong>；先在任务管理器杀掉它的所有进程，防止触发自动更新；把重要文件备份挪走；在资源管理器里手动删掉平台自己的文件，<strong>并把目录里的旧卸载程序一起删掉</strong>；因为安装路径记在注册表，还要手动删注册表 <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall</code> 下那串数字的键；然后再装最新版。<br>- <strong>救</strong>：硬盘已经被删——立刻停止各盘一切新文件、不要重装软件、<strong>立即拔电源（不是正常关机）</strong>；把盘拆出来接成移动硬盘，用 U 盘进 WinPE 做底层扫描。机械硬盘恢复概率高一些；固态因为随时触发 TRIM，只能看运气。</p>
+<p><strong>三、核：版本、时间线、那个 GUID，全部对得上</strong></p>
+<p>这条最需要核的是「8.2.9 是不是真的、这个 bug 是不是真的」。答案是<strong>都能核</strong>：</p>
+<p>| 项 | 核到的 |<br>|---|---|<br>| 包标识 | <code>5E.5EClient</code>，发布者 <strong>杭州赛凡科技有限公司</strong>，许可「专有软件」，Copyright ©2011-2026 |<br>| 8.2.9 | <strong>2026-11-17</strong> 发布，<code>InstallerType: nullsoft</code>（即 <strong>NSIS</strong>），<code>ProductCode: b8243c8b-3ace-5d95-b4f0-bc984c2373da</code> |<br>| 8.2.10 | <strong>2026-12-29</strong> 发布，同样 <code>nullsoft</code>，<strong>ProductCode 与 8.2.9 完全相同</strong> |<br>| 安装包地址 | <code>https://oss-arena.5eplay.com/client/5EClient-8.2.9.exe</code>（8.2.10 同路径换版本号），带 SHA256 |<br>| 升级开关 | <code>InstallerSwitches: Upgrade: --updated</code>，<code>UpgradeBehavior: install</code> |</p>
+<p><strong>这里有一条把整条片子钉死的证据</strong>：片中注册表截图里那一串键是 <strong><code>b8243c8b-3ace-5d95-b4f0-bc984c2373da</code></strong>，与官方 winget 清单里 8.2.9 的 ProductCode <strong>逐字一致</strong>。这说明演示机上装的是货真价实的 8.2.9 正式包，不是拿个假安装器演的。</p>
+<p><strong>时间线也对得上</strong>：8.2.9（11-17 引入）→ 8.2.10（12-29 上线）→ 视频（2027-01-01 发布，距 8.2.10 上线 3 天）。「官方先修、修法反而是引爆」这个判断，成立在时间上。</p>
+<p><strong>一处技术表述要改准</strong>：片中说的「rmdir /r」是 <strong>NSIS 脚本里的 <code>RMDir /r "$INSTDIR"</code></strong>，不是 Windows 命令行的 <code>rmdir</code>——cmd 的 <code>rmdir</code>/<code>rd</code> 只有 <code>/s</code>（递归）和 <code>/q</code>（免确认），<strong>没有 <code>/r</code></strong>。照着命令行敲会报「参数无效」。这个区分不是抠字眼：它决定了 bug 发生在<strong>安装脚本层</strong>（打包时谁写的 <code>.nsi</code>），而不是系统层，也决定了「换个安装器就好」这个判断对不对。</p>
+<p><strong>一处无法核</strong>：片子说「8.2.8 旧版本没有这个 bug」「8.2.9 换了 UI 把 bug 带出来」。winget 只索引了 <strong>8.2.9 与 8.2.10 两个版本</strong>，8.2.8 的包拿不到，<strong>这两句只能按作者自述记录</strong>，不作为已核事实。</p>
+<p><strong>四、机制：这个 bug 为什么会长成这样</strong></p>
+<p><strong>先说 NSIS 的正常写法。</strong> 它的目录选择页默认行为是「用户选一个父目录，安装器在它后面追加应用名」——<code>InstallDir</code> 通常写成 <code>$PROGRAMFILES\5EClient</code>，用户在页面上看到 Program Files，装进去会落到 <code>Program Files\5EClient</code>。<strong>这一层「追加」是默认给的，也是默认会被写丢的。</strong></p>
+<p>一旦 <code>InstallDir</code> 只写了 <code>$PROGRAMFILES</code>（少一段），或者卸载/升级时用 <code>InstallDirRegKey</code> 把注册表里存的 <code>$INSTDIR</code> 原值读回来而不做规范化，那么 <code>$INSTDIR</code> 就等于 <code>D:\Program Files</code> 本身，<strong>EXE 直接落在根目录</strong>——这正是片子里那张 E 盘 Program Files 截图的样子。</p>
+<p><strong>再卸载端。</strong> <code>RMDir /r "$INSTDIR"</code> 是 NSIS 模板里最常见的收尾，几乎所有安装包都这么写。它本身没错，错的是<strong>它对 <code>$INSTDIR</code> 无条件信任</strong>。所以真正的机理可以压成一句：</p>
+<blockquote><strong><code>$INSTDIR</code> 就是安装包的删除半径。它指对了，删的是自己；指错一格，删的就是整个目录。</strong></blockquote>
+<p><strong>最后是「修法反而引爆」。</strong> 8.2.9 与 8.2.10 <strong>共用同一个 ProductCode</strong>——这在 NSIS 里意味着两版是同一个产品、走同一条卸载登记。于是 8.2.10 的安装包一启动，按既有流程先调<strong>旧版的 Uninstall</strong>（清单里 <code>Upgrade: --updated</code> 就是这条分支的开关），而那个旧 Uninstall 正是拿着错 <code>$INSTDIR</code> 去 <code>RMDir /r</code> 的那一个。<strong>升级动作本身成了触发器。</strong></p>
+<p>这也解释了片尾那条最反直觉的建议为什么成立：<strong>「千万别更新」比「千万别卸载」更要紧</strong>——卸载是手动触发一次，更新是官方主动推给你、随时触发。</p>
+<p><strong>五、TRIM 那一段，可以再精确一点</strong></p>
+<p>片子讲对了骨架：删除 → 系统下发 <strong>TRIM</strong> → 固态主控做垃圾回收把块擦掉 → 读出来满屏 00。画面里「可恢复数据 0 B / 931 GB」就是这个结果。</p>
+<p>可以补两条更要紧的边界：</p>
+<p>- <strong>「立即拔电源」救不了已经下发的 TRIM</strong>。TRIM 是异步的：命令一旦发出去，主控什么时候擦不由主机决定。断电真正保住的是<strong>还没被回收的块</strong>和<strong>还没被新数据覆盖的区域</strong>——它保的是「剩余窗口」，不是「撤回」。所以这句话的正确理解是「别再往里写」，而不是「断电就能救回来」。<br>- <strong>「拆出来接成移动硬盘、进 WinPE 恢复」这句是这条片子最有价值的一句话</strong>，理由是它顺手切断了一个常见错误：<strong>在原盘上原地重启系统</strong>。一开机就有大量写入、交换文件、日志，还会再次触发 TRIM——几分钟就能把剩下的可能性抹掉。拆盘的目的不是「换台机器扫」，是「别让那块盘再被当成系统盘用」。</p>
+<p>至于机械硬盘恢复概率高，也对：HDD 删除只改元数据，数据块还在原地；固态的擦除是物理性的。</p>
+<p><strong>六、自救顺序，我补三处</strong></p>
+<p>片子那套「查—保—救」已经能用了，按它的顺序加三个动作会更稳：</p>
+<p>1. <strong>先断网，再杀进程</strong>。它要防的第一件事是自动更新，而更新是客户端自己联网拉下来的——断网比杀进程更早生效，杀完进程它可能又被计划任务拉起来。<br>2. <strong>杀进程之后查一遍计划任务和服务</strong>。客户端这类常驻软件很少只靠主进程活着。<br>3. <strong>注册表那步别只删 Uninstall 键</strong>。同一个 <code>$INSTDIR</code> 还可能写在 <code>InstallDirRegKey</code> 指向的位置（NSIS 常放 <code>HKLM\SOFTWARE\&lt;厂商&gt;\&lt;产品&gt;</code>）和 Windows Error Reporting 的 <code>LocalDumps</code> 下（那是另一个软件的旧坑，思路相同：<strong>卸载不干净的部分往往就藏在注册表里指回老路径的项</strong>）。</p>
+<p><strong>七、这条真正的判据</strong></p>
+<p>它给的不是「5E 有 bug」，是一条能带走的规矩：</p>
+<blockquote><strong>装任何软件，改路径时看最后一段——路径末尾必须是「该软件自己的独立文件夹」。看到 <code>…\Program Files</code> 就停下，手动补一层。</strong></blockquote>
+<p>因为几乎所有 Windows 安装器（NSIS、Inno、MSI 都一样）都遵循同一条契约：<strong><code>$INSTDIR</code> 既是安装目标，也是卸载半径</strong>。你在路径上省的那一层文件夹，会在卸载时以「整目录被递归删除」的方式还回来。</p>
+<p>顺带一条对照：本库里 L357（周报提示词）与 L407（社会化）都在讲「把话说清楚有多大用」；这条讲的是反面——<strong>一句路径没写全，比一句提示词没写好贵得多</strong>。931 GB 的学费。</p>
+<p><strong>八、数据</strong></p>
+<p>赞 32,402／评 2,813／转 30,429／藏 8,809，369 秒。转赞比 93.9% 是这条最值得记的结构：<strong>警告类内容的转发是「替朋友避坑」，不是「我喜欢」</strong>。这与 L407 那条「高藏低评」（0.3% 评率、45% 藏赞比）正好构成一对——前者被转出去用，后者被存起来用，<strong>两者都不是被讨论</strong>。真正被讨论的内容，评率会靠近点赞量级；这条 8.7% 介于中间，因为它同时具备「替人避坑」和「厂商该不该负责」两个讨论入口。</p>
+<div class="kw"><i>关键词</i><span>NSIS</span><span>INSTDIR</span><span>RMDir</span><span>安装包</span><span>卸载</span><span>5EClient</span><span>5E对战平台</span><span>8.2.9</span><span>8.2.10</span><span>TRIM</span><span>固态硬盘</span><span>数据恢复</span><span>注册表</span><span>ProductCode</span><span>winget</span><span>CS2</span><span>Windows安装程序</span></div>
+</article>
+<nav class="pager"><a href="../L407/">← L407</a><a href="../">全部 409 条</a><a href="../L409/">L409 →</a></nav>
+</div>
+</body>
+</html>
