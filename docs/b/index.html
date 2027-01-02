@@ -12,12 +12,12 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);
 font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px 40px}
 
 /* 顶部 */
 .top{position:sticky;top:0;z-index:9;background:rgba(247,247,244,.94);
 backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
-.top .in{max-width:760px;margin:0 auto;padding:var(--sp-4) var(--sp-6) var(--sp-4)}
+.top .in{max-width:1040px;margin:0 auto;padding:var(--sp-4) var(--sp-6) var(--sp-4)}
 .crumb{display:flex;align-items:center;gap:var(--sp-3);font-size:var(--fs-2);color:var(--sub)}
 .crumb a{color:var(--g);font-weight:var(--fw-2)}
 .crumb i{font-style:normal;opacity:.5}
@@ -36,6 +36,8 @@ color:var(--sub);font-size:var(--fs-4);line-height:1;cursor:pointer}
 
 /* 分类 chips */
 .chips{display:flex;flex-wrap:wrap;gap:var(--sp-3);padding:var(--sp-4) 0 2px}
+@media (max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:var(--sp-2)}
+  .chips::-webkit-scrollbar{display:none}}
 .chip{flex:0 0 auto;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;
 background:var(--card);color:var(--sub);font:500 13px/28px inherit;cursor:pointer;white-space:nowrap}
 .chip i{font-style:normal;opacity:.55;font-size:var(--fs-2);margin-left:var(--sp-1)}
@@ -44,14 +46,16 @@ background:var(--card);color:var(--sub);font:500 13px/28px inherit;cursor:pointe
 
 /* 分组 */
 main{padding-top:var(--sp-6)}
-.grp{margin:0 0 15px}
+.grp{margin:0 0 18px}
+.grp>.gh{position:sticky;top:var(--topH,72px);z-index:6;background:var(--bg);
+border-bottom:1px solid var(--line);padding:var(--sp-3) var(--sp-1) var(--sp-3);margin-bottom:var(--sp-4)}
 .gh{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-5);padding:0 3px 7px}
 .gh b{font-size:var(--fs-3);font-weight:var(--fw-3);color:var(--g2);letter-spacing:.1px}
 .gh span{font-size:var(--fs-2);color:var(--sub)}
 .grp ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);
 border-radius:15px;overflow:hidden}
 .grp li+li{border-top:1px solid var(--line)}
-.grp li a{display:flex;align-items:center;gap:var(--sp-5);padding:var(--sp-6) var(--sp-6);min-height:52px}
+.grp li a{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-4) var(--sp-6);min-height:46px}
 .grp li a:active{background:var(--soft)}
 .t{flex:1;min-width:0;font-size:var(--fs-4);font-weight:var(--fw-2);line-height:var(--lh-2);
 overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -97,7 +101,7 @@ background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:v
   .gh b{font-size:var(--fs-3)}
   .t{font-size:var(--fs-4)}
 }
-@media (min-width:680px){
+@media (min-width:760px){
   .grp ul{display:grid;grid-template-columns:1fr 1fr}
   .grp li+li{border-top:0}
   .grp li{border-top:1px solid var(--line)}
@@ -167,6 +171,13 @@ background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:v
   var empty = document.getElementById("empty");
   var rev = document.getElementById("rev");
   var cur = "all";
+  // 分组头吸顶要避开顶部筛选条：量一次真实高度填 --topH（折叠/筛选不影响结构高度）
+  (function(){var t=document.querySelector(".top");
+    function set(){document.documentElement.style.setProperty("--topH",(t?t.getBoundingClientRect().height:0)+"px");}
+    set();addEventListener("resize",set);addEventListener("orientationchange",set);
+    setTimeout(set,300);setTimeout(set,1200);
+    // 顶条高度会被字体、换行改变，量一次不够：有 ResizeObserver 就持续跟
+    if(window.ResizeObserver&&t){new ResizeObserver(set).observe(t);}})();
   var secs = [].slice.call(groups.querySelectorAll(".grp"));
 
   function apply(){
@@ -251,7 +262,6 @@ background:var(--card);border:1px solid var(--line);color:var(--g);font-weight:v
   apply();
 })();
 </script>
-<script defer src="../assets/corner.js"></script>
 <script defer src="../assets/motion.js"></script>
 </body>
 </html>

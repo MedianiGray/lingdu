@@ -9,6 +9,7 @@
 import html
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -199,8 +200,9 @@ def link_from_bank_dir(key, papers):
     h = open(p, encoding="utf-8").read()
     mark = "<!-- papers-entry -->"
     if mark in h:
-        h = h[:h.index(mark)]
-        h = h[:h.rindex("<main>")] + h[h.index("<main>"):]  # 保持原样，只截掉旧块
+        # 只摘掉旧块本身。旧写法是 h[:h.index(mark)]，第二次跑会把标记之后的整页（题目列表、
+        # 收尾标签）一起砍掉，留下一个 1.2KB 的残页——英语/近代史两个库目录页就这么坏过一次。
+        h = re.sub(re.escape(mark) + r"\s*<div class=\"chips\"[\s\S]*?</div>", "", h, count=1)
     rows = "".join('<a href="s%d/">卷%s</a>' % (p["no"], p["vol"][-1]) for p in papers)
     block = ('%s<div class="chips" style="margin:.2em 0 1.2em">'
              '<a href="s/">原卷三份 · 参考答案</a>%s</div>' % (mark, rows))

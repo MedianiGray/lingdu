@@ -28,6 +28,12 @@ STEPS = [
     ["tools/normalize_type_spacing.py", "--css", CSS_TARGETS],
     ["tools/normalize_type_spacing.py", "--html"],
     ["tools/inject_a11y.py"],
+    # 动效层必须在最后：任何 builder 重写页面都会把 script 标签抹掉，
+    # 之前就吃过这个亏——12k 页里只有 1 页挂着动效（ref/links、live、单题页全是裸的）。
+    ["tools/add_motion_layer.py"],
+    # 动效实测账：把 /ref/motion/ 从「效果清单」改成「这些效果现在真挂在多少页」。
+    # 静态挂载率 + 抽样页实跑（本机没起 8899 就只报挂载率，不编运行数）。
+    ["tools/motion_audit.py"],
 ]
 
 

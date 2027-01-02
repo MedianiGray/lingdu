@@ -1124,8 +1124,10 @@ def _finish_index():
         import build_home_map as _hm
         _hm.split_off_app(p)
         _d = _hm.build()
-        print("  首页：一屏地图 %d 字节（%d 例 %d + 我的上传 %d = %d 题 / %d 库），刷题台在 /app/"
-              % (os.path.getsize(p), _d["six"], _d["upload"], _d["total"], _d["nbanks"]))
+        # 之前这里写了六个 %d 只给五个参数，格式化自己炸掉、被 except 吞成「生成跳过」，
+        # 首页其实已写成功——日志误导了好几轮。参数与占位符一一对应，别再动。
+        print("  首页：一屏地图 %d 字节（%d 题 / %d 库），刷题台在 /app/"
+              % (os.path.getsize(p), _d["total"], _d["nbanks"]))
     except Exception as e:
         print("  首页地图生成跳过：", e)
 

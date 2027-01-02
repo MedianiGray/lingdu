@@ -1,0 +1,146 @@
+{
+ "total": 12321,
+ "mounted": 12320,
+ "rows": [
+  {
+   "path": "/",
+   "label": "首页地图",
+   "ok": true,
+   "prog": true,
+   "blocks": 40,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/b/",
+   "label": "题库分类",
+   "ok": true,
+   "prog": true,
+   "blocks": 19,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/q/netbank/",
+   "label": "库目录",
+   "ok": true,
+   "prog": true,
+   "blocks": 6,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/q/netbank/1/",
+   "label": "库分段页",
+   "ok": true,
+   "prog": true,
+   "blocks": 7,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/p/ict/",
+   "label": "知识卷",
+   "ok": true,
+   "prog": true,
+   "blocks": 88,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/exam/",
+   "label": "整卷模拟考",
+   "ok": true,
+   "prog": true,
+   "blocks": 18,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/l/",
+   "label": "虚练台",
+   "ok": true,
+   "prog": true,
+   "blocks": 5,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/ref/",
+   "label": "参考库首页",
+   "ok": true,
+   "prog": true,
+   "blocks": 60,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/ref/links/",
+   "label": "链接归档",
+   "ok": true,
+   "prog": true,
+   "blocks": 260,
+   "nums": 3,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/ref/links/L406/",
+   "label": "单条记录",
+   "ok": true,
+   "prog": true,
+   "blocks": 20,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/live/",
+   "label": "实时采集台",
+   "ok": true,
+   "prog": true,
+   "blocks": 50,
+   "nums": 2,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/x/07/videos/",
+   "label": "JetRover 课程",
+   "ok": true,
+   "prog": true,
+   "blocks": 232,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/v/",
+   "label": "机构资料",
+   "ok": true,
+   "prog": true,
+   "blocks": 5,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  },
+  {
+   "path": "/m/",
+   "label": "模块与记录",
+   "ok": true,
+   "prog": true,
+   "blocks": 61,
+   "nums": 0,
+   "toc": 0,
+   "left": 0
+  }
+ ]
+}

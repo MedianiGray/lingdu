@@ -1,6 +1,11 @@
-/* 灵度工坊 · 动效层（全站通用、轻量、可关）
-   1) 顶部阅读进度线   2) 内容进入视口渐显上浮   3) 平滑锚点
-   尊重 prefers-reduced-motion；不改变任何布局尺寸。 */
+/* 灵度工坊 · 动效层 v2（全站通用、轻量、可关）
+   这一层不是「效果清单」，是作用在真实内容上的四件事：
+   1) 顶部阅读进度线（长页面才有）
+   2) 正文块进视口渐显：按 DOM 顺序错峰，标题/段落/列表项/卡片/表格行都参与
+   3) 数字统计从 0 滚到目标值（只认纯数字，别的不动）
+   4) 目录当前项高亮（页面里有锚点目录时）
+   尊重 prefers-reduced-motion；不改变任何布局尺寸；任何块最终都会显形，不留白。
+   由 tools/add_motion_layer.py 注入到全站每个 html，重建后需重跑该注入器。 */
 (function () {
   if (window.__ldMotion) return;
   window.__ldMotion = 1;
@@ -11,20 +16,19 @@
     + '#ldProg{position:fixed;left:0;top:0;height:2px;width:0;z-index:97;pointer-events:none;'
     + 'background:linear-gradient(90deg,#0E5A46,#7FD8B8);opacity:0;transition:width .08s linear,opacity .3s}'
     + '#ldProg.on{opacity:.85}'
-    + '.ldm-a{opacity:0;transform:translateY(10px)}'
-    + '.ldm-b{opacity:1;transform:none;transition:opacity .52s cubic-bezier(.22,.61,.36,1),transform .52s cubic-bezier(.22,.61,.36,1)}'
+    + '.ldm-a{opacity:0;transform:translateY(8px)}'
+    + '.ldm-b{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1)}'
+    + '.ldm-toc a.ldm-cur{color:inherit;font-weight:650}'
     + '@media (prefers-reduced-motion: reduce){.ldm-a{opacity:1;transform:none}}';
-
   var st = document.createElement('style');
   st.id = 'ldMotionStyle';
   st.textContent = CSS;
   document.head.appendChild(st);
-
   if (rm) return;
 
   if (document.documentElement) document.documentElement.classList.add('ldm-smooth');
 
-  // 1) 阅读进度
+  /* ---------- 1) 阅读进度 ---------- */
   var bar = document.createElement('div');
   bar.id = 'ldProg';
   document.body.appendChild(bar);
@@ -43,62 +47,129 @@
   window.addEventListener('resize', paint, { passive: true });
   paint();
 
-  // 2) 渐显
-  var sel = 'main > h1,main > h2,main > h3,main > p,main > section,main > table,main > ul,main > ol,'
-    + '.wrap > h1,.wrap > .top,.card,.act,.row,.toc li,.ep-row,.grp,'
-    + 'main > .ansbox,main > .meta,main > .nav,main > .chips,main > footer,main > ul.opts';
-  var nodes = [].slice.call(document.querySelectorAll(sel)).filter(function (el) {
-    if (!el || el.hasAttribute('data-ldm-skip')) return false;
+  /* ---------- 2) 正文块渐显（按结构选，不靠每页写类名） ---------- */
+  var root = document.querySelector('main') || document.querySelector('.wrap') || document.body;
+  // 候选：块级内容；li/tr 也算，长列表与答案表因此是逐条出现，而不是一口气刷出
+  var SEL = 'h1,h2,h3,h4,p,li,tr,figure,blockquote,details,.card,.row,.act,.chip,.ep-row,.grp,.kt>div';
+  var all = [].slice.call(root.querySelectorAll(SEL));
+  var seen = [];
+  all.forEach(function (el) {
+    if (el.hasAttribute('data-ldm-skip')) return;
     var r = el.getBoundingClientRect();
-    return r.height > 6 && r.width > 40;
+    if (r.height <= 6 || r.width <= 40) return;
+    if (el.matches('.ldm-a,.ldm-b')) return;
+    seen.push(el);
   });
-  if (!nodes.length) return;
+  // 取「最内层」候选：还装着别的候选的块（卡里装着行、行里装着芯片）不参与，
+  // 让动效落在真正的内容单元上。之前按最外层取，首页只剩 5 块在动——
+  // 39 行/芯片被两张卡片吞掉，等于整页没动。
+  seen = seen.filter(function (el) {
+    for (var i = 0; i < seen.length; i++) {
+      if (seen[i] !== el && el.contains(seen[i])) return false;
+    }
+    return true;
+  });
 
-  // 首屏内的元素不隐藏（避免加载时闪一下）
   var vh = window.innerHeight;
   var delayed = [];
-  nodes.forEach(function (el) {
-    if (el.getBoundingClientRect().top > vh * 0.55) {
-      el.classList.add('ldm-a');
-      delayed.push(el);
-    }
+  seen.forEach(function (el) {
+    if (el.getBoundingClientRect().top > vh * 0.62) delayed.push(el);
   });
-  if (!delayed.length) return;
-
-  if (!('IntersectionObserver' in window)) {
-    delayed.forEach(function (el) { el.classList.remove('ldm-a'); });
-    return;
+  // 短页（不到 1.8 屏，比如首页地图、目录页）整页本来就都会被看到：
+  // 只挑视口外的块等于这页几乎不动。短页全数错峰入场，视觉上是"这页被铺开"。
+  var tall = document.documentElement.scrollHeight > vh * 1.8;
+  if (!tall && seen.length > delayed.length) {
+    delayed = seen.slice(0, 260);
+  } else if (delayed.length < 4 && seen.length > delayed.length) {
+    delayed = seen.slice(0, 260);
   }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) {
-        var el = en.target;
-        el.classList.add('ldm-b');
-        el.classList.remove('ldm-a');
-        io.unobserve(el);
-      }
-    });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
-  delayed.forEach(function (el) { io.observe(el); });
+  // 上限：一次最多挂 260 个，长表不至于把观察器堆爆
+  if (delayed.length > 260) delayed = delayed.slice(0, 260);
 
-  // 兜底：IntersectionObserver 万一没触发，滚到附近就直接显（不会永久白块）
-  var guard = window.setInterval(function () {
+  delayed.forEach(function (el, i) {
+    el.classList.add('ldm-a');
+    el.style.transitionDelay = Math.min(i * 26, 240) + 'ms';
+  });
+
+  function show(el) {
+    if (!el.classList.contains('ldm-a')) return;
+    el.classList.add('ldm-b');
+    el.classList.remove('ldm-a');
+    if (io) io.unobserve(el);
+  }
+
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) show(en.target); });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.03 });
+    delayed.forEach(function (el) { io.observe(el); });
+  } else {
+    delayed.forEach(show);
+  }
+
+  // 兜底：进入视口 1.15 屏内就显形；不依赖观察器是否触发，绝不留白块
+  function sweep() {
     var vh2 = window.innerHeight;
     var left = 0;
     delayed.forEach(function (el) {
       if (el.classList.contains('ldm-a')) {
         left++;
-        if (el.getBoundingClientRect().top < vh2 * 1.15) {
-          el.classList.add('ldm-b');
-          el.classList.remove('ldm-a');
-          io.unobserve(el);
-        }
+        if (el.getBoundingClientRect().top < vh2 * 1.15) show(el);
       }
     });
-    if (!left) window.clearInterval(guard);
-  }, 180);
+    if (!left && guard) { window.clearInterval(guard); guard = 0; }
+    return left;
+  }
+  var guard = window.setInterval(sweep, 200);
+  window.addEventListener('scroll', function () { if (guard) sweep(); }, { passive: true });
   window.addEventListener('beforeprint', function () {
     delayed.forEach(function (el) { el.classList.add('ldm-b'); el.classList.remove('ldm-a'); });
-    window.clearInterval(guard);
+    if (guard) { window.clearInterval(guard); guard = 0; }
   });
+  // 载入 2.4s 后再兜一次：网速慢、图晚到时也不该留着隐藏块
+  window.setTimeout(sweep, 2400);
+
+  /* ---------- 3) 数字滚动（统计条这类，值就是数字的才动） ---------- */
+  var NUMS = '.kt b,.sum b,.stat b,.meta-bar b,.kpi b';
+  [].slice.call(document.querySelectorAll(NUMS)).forEach(function (el) {
+    var raw = (el.textContent || '').trim();
+    var m = raw.match(/^(\d{1,3}(?:,\d{3})*|\d+)$/);
+    if (!m) return;
+    var target = parseInt(raw.replace(/,/g, ''), 10);
+    if (!target || target > 1e7) return;
+    var t0 = 0;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 420);
+      var v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      el.textContent = target >= 1000 ? v.toLocaleString('en-US') : String(v);
+      if (k < 1) requestAnimationFrame(step);
+      else el.textContent = raw;
+    }
+    el.setAttribute('data-ldm-num', '1');
+    requestAnimationFrame(step);
+  });
+
+  /* ---------- 4) 目录当前项（页内有锚点目录时） ---------- */
+  var tocLinks = [].slice.call(document.querySelectorAll('.toc a[href^="#"], nav.toc a[href^="#"], .tocnav a[href^="#"]'));
+  if (tocLinks.length >= 3) {
+    var marks = tocLinks.map(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      return { a: a, el: id ? document.getElementById(id) : null };
+    }).filter(function (x) { return x.el; });
+    if (marks.length) {
+      var lastCur = null;
+      function spy() {
+        var y = window.pageYOffset + 120, cur = marks[0];
+        for (var i = 0; i < marks.length; i++) if (marks[i].el.offsetTop <= y) cur = marks[i];
+        if (cur === lastCur) return;
+        if (lastCur) lastCur.a.classList.remove('ldm-cur');
+        cur.a.classList.add('ldm-cur');
+        lastCur = cur;
+      }
+      window.addEventListener('scroll', function () { window.requestAnimationFrame(spy); }, { passive: true });
+      spy();
+    }
+  }
 })();

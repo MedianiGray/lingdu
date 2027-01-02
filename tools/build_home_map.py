@@ -154,11 +154,14 @@ def split_off_app(spa_path=None):
 
 
 CSS = """
-:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--acc:#0E5A46;--card:#fff;--mint:#F1F8F4}
+/* 空间结构：一屏三段（标题条 / 三个动作 / 主驾+副驾两栏），间距只用 4/8/12/16/24 五档，
+   行一律「名称左、数字右」两端对齐，芯片走网格不铺药丸流。宽度 1040 起，桌面两栏。 */
+:root{--bg:#FCFCFA;--fg:#15191C;--dim:#6B7280;--line:#E5E7E8;--acc:#0E5A46;--card:#fff;--mint:#F1F8F4;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:960px;margin:0 auto;padding:18px 16px 40px}
+.wrap{max-width:1040px;margin:0 auto;padding:var(--s4) var(--s4) var(--s5)}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-weight:700;letter-spacing:.5px;font-size:17px}
 .brand i{color:var(--acc);font-style:normal}
@@ -166,32 +169,55 @@ a{color:inherit;text-decoration:none}
 .url{margin-left:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--acc);
   border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
 .url:hover{border-color:var(--acc);background:var(--mint)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
-.act{flex:1 1 150px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.act b{display:block;font-size:15px;color:var(--acc)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:var(--s3) 0 var(--s4)}
+.act{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:66px;
+  padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:10px;background:var(--card);
+  transition:border-color .16s,background .16s}
+.act .no{position:absolute;right:var(--s2);top:var(--s1);font:600 11px/1 ui-monospace,Consolas,monospace;color:#C6CFC9}
+.act b{display:block;font-size:15px;color:var(--acc);padding-right:28px}
 .act span{color:var(--dim);font-size:12px}
 .act:hover{border-color:var(--acc);background:var(--mint)}
-.map{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
-@media(max-width:720px){.map{grid-template-columns:minmax(0,1fr)}}
+.map{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s3);align-items:start}
+@media(max-width:820px){.map{grid-template-columns:minmax(0,1fr)}}
 .card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
 .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
 .hd b{font-size:14px}
 .hd span{color:var(--dim);font-size:12px}
-.row{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px 44px;align-items:center;gap:var(--s2);
+  min-height:34px;padding:var(--s1) 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
-.row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .v{color:var(--acc);font-variant-numeric:tabular-nums;font-size:13px}
-.row .s{color:var(--dim);font-size:12px}
-.subs{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}
-.subs a{font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:999px;
-  padding:2px 9px;background:var(--card);transition:border-color .16s,transform .16s}
-.subs a:hover{border-color:var(--acc);transform:translateY(-1px)}
+.row:hover{background:var(--mint);border-radius:6px}
+.row .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.row .v{color:var(--acc);font-variant-numeric:tabular-nums;font-size:13px;text-align:right}
+.row .s{color:var(--dim);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.subs{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s2)}
+.subs a{flex:none;font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:999px;
+  padding:2px var(--s2);background:var(--card);transition:border-color .16s,background .16s;white-space:nowrap}
+.subs a:hover{border-color:var(--acc);background:var(--mint)}
 .subs a em{font-style:normal;color:var(--dim);margin-left:4px}
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--dim);background:var(--card)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:var(--s1);margin-top:var(--s2)}
+.chip{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);
+  border:1px solid var(--line);border-radius:8px;padding:3px var(--s2);font-size:12px;color:var(--dim);
+  background:var(--card);min-width:0}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip b{font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;flex:none}
 .chip:hover{color:var(--acc);border-color:var(--acc);background:var(--mint)}
+details.more{margin-top:var(--s2)}
+details.more summary{cursor:pointer;font-size:12px;color:var(--dim);list-style:none;padding:2px 0}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ "}
+details.more[open] summary::before{content:"－ "}
 .sum{margin-top:8px;color:var(--dim);font-size:12px}
 .foot{margin-top:18px;color:var(--dim);font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
+
+/* 手机：动作卡三列挤成一坨，改成三条紧凑横条（一行一个，说明靠右） */
+@media(max-width:640px){
+  .acts{display:flex;flex-direction:column;gap:6px}
+  .act{flex:0 0 auto;flex-direction:row;align-items:center;gap:var(--s2);min-height:0;padding:var(--s2) var(--s3)}
+  .act b{padding-right:0;font-size:14px;flex:none}
+  .act span{flex:1;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .act .no{display:none}
+}
 """
 
 
@@ -208,9 +234,16 @@ def render(d):
             % (CASE_TXT[c], v["n"], v["k"]))
     # 库名直连 /q/<库>/ ——那是「本库全部题号」页，点题号就进单题。
     # 这样首页到任意一题正好两跳（首页 → 库内题号 → 题），不必先绕题库目录。
-    chip_html = "".join(
-        '<a class="chip" href="./q/%s/">%s %d</a>' % (k, nm if len(nm) <= 14 else nm[:13] + "…", n)
-        for k, nm, n in chips)
+    def _chip(k, nm, n):
+        return ('<a class="chip" href="./q/%s/" title="%s"><span>%s</span><b>%d</b></a>'
+                % (k, nm, nm if len(nm) <= 16 else nm[:15] + "…", n))
+    head_chips = "".join(_chip(*c) for c in chips[:8])
+    rest = chips[8:]
+    chip_html = '<div class="chips">%s</div>' % head_chips
+    if rest:
+        # 25 个库全铺出来是两屏药丸流；默认只给前 8，其余折进一行，要用再点开
+        chip_html += ('<details class="more"><summary>其余 %d 个库</summary><div class="chips">%s</div></details>'
+                      % (len(rest), "".join(_chip(*c) for c in rest)))
     side = []
     for gname, gdesc, keys in GROUPS:
         pages = 0
@@ -230,9 +263,9 @@ def render(d):
                 if ep:
                     subs.append('<a href="./x/07/videos/"><b>JetRover 课程</b><em>%d 集</em></a>' % ep)
         side.append(
-            '<div class="row"><a class="n" href=".%s">%s<span class="s"> · %s</span></a>'
+            '<div class="row"><a class="n" href=".%s" title="%s">%s</a>'
             '<span class="v">%s 页</span></div>'
-            % (first, gname, gdesc, format(pages, ","))
+            % (first, gdesc, gname, format(pages, ","))
             + '<div class="subs">' + "".join(subs) + "</div>")
     return """<!doctype html>
 <html lang="zh-CN">
@@ -254,17 +287,17 @@ if(location.hash && location.hash.length>1){location.replace('./app/'+location.h
   <div class="top"><span class="brand">灵<i>度</i>工坊</span><span class="kicker">00 / PLATFORM</span><a class="url" href="https://medianigray.github.io/lingdu/" title="本站线上地址">本站地址 · medianigray.github.io/lingdu</a></div>
 
   <div class="acts">
-    <a class="act" href="./b/"><b>找一道题</b><span>按例按库进，题都各自有地址</span></a>
-    <a class="act" href="./live/"><b>看采集</b><span>%(live)s 条，未读／已选／存疑</span></a>
-    <a class="act" href="./app/"><b>继续上次</b><span>上次刷到哪，进度在本机</span></a>
+    <a class="act" href="./b/"><i class="no">01</i><b>找一道题</b><span>按例按库进，题都各自有地址</span></a>
+    <a class="act" href="./live/"><i class="no">02</i><b>看采集</b><span>%(live)s 条 · 未读／已选／存疑</span></a>
+    <a class="act" href="./app/"><i class="no">03</i><b>继续上次</b><span>上次刷到哪，进度在本机</span></a>
   </div>
 
   <div class="map">
     <div class="card">
       <div class="hd"><b>主驾 · 题库</b><span>%(total)d 题 · %(nbanks)d 库</span></div>
       %(rows)s
-      <div class="sum">%(ncases)d 例 %(six)d 题 ＋ 我的上传 %(upload)d 题 ＝ %(total)d 题。按例分行给，不合成一个总数。</div>
-      <div class="chips">%(chips)s</div>
+      <div class="sum">%(ncases)d 例 %(six)d 题 ＋ 我的上传 %(upload)d 题 ＝ %(total)d 题</div>
+      %(chips)s
     </div>
     <div class="card">
       <div class="hd"><b>副驾 · 其余模块</b><span>同类合并成一行，芯片直达</span></div>
