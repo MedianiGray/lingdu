@@ -14333,11 +14333,11 @@
    "id": "R1240"
   },
   {
-   "src": "/ref/links/ L357（希儿有点忙）",
-   "page": "/ref/links/ L357（希儿有点忙）",
+   "src": "/ref/links/L359（MCP 到底是个啥？装越多越坑钱？）",
+   "page": "/ref/links/L359（MCP 到底是个啥？装越多越坑钱？）",
    "tier": "事实",
    "text": "MCP 那条视频说缓存命中「零点五折」，官方口径是 0.1 倍（一折），个别模型 0.05、0.025。**这一处要按官方改**。",
-   "basis": "platform.claude.com 定价页",
+   "basis": "platform.claude.com 定价页；2027-01-02 复核：原挂在 L357 提示词条下，内容为 MCP 缓存计费，已按其内容改挂到 L359",
    "st": "ok",
    "triage": {
     "g": "A",
@@ -16336,8 +16336,8 @@
   },
   {
    "tier": "事实",
-   "text": "元信息：275.1 秒，1920×1080 源、实下 1280×720，2027-01-01 17:37 发布；赞 4／评 0／转 1／藏 1；作者 Raymond Studio（抖音号 88259750388）；形式为房间定格动画，门缝塞黄色纸条，三档模型并排对照。",
-   "basis": "分享页解析＋ffprobe＋18 帧逐帧读",
+   "text": "元信息：275.1 秒，1920×1080 源、实下 1280×720，2027-01-01 17:37 发布；赞 4／评 0／转 1／藏 1（几小时内由 赞 2／转 0 涨上来）；作者 Raymond Studio（抖音号 88259750388）；形式为三维渲染定格式场景，主角是白、蓝、橙三个方块，场景切分为 0–130／130–195／195–275 秒。",
+   "basis": "分享页两次解析对照＋ffprobe＋18 帧逐帧读",
    "st": "ok",
    "triage": {
     "g": "",
@@ -16350,8 +16350,8 @@
   },
   {
    "tier": "事实",
-   "text": "画面三档模型标注为 DeepSeek、Opus 5.6、Haiku 5.5；型号版本以画面标注为准，本文未独立核实其发布节奏。",
-   "basis": "第 4 帧",
+   "text": "画面三档模型标注为 Opus、Haiku、DeepSeek；正文已核实为 Claude Opus 5.6（2026-12-21 发布）、Claude Haiku 5.5（2026-10-07 发布）、DeepSeek V4.1 Flash（2026-09-10 发布，552B MoE）——三个都在役，片中「DeepSeek V4.1 Flash，第 4 回／原文节选」卡片说明是跑出来的实例，不是手写台词。",
+   "basis": "本条第 4 帧＋正文「三、核验」的型号核实结果",
    "st": "ok",
    "triage": {
     "g": "",
@@ -16630,8 +16630,8 @@
   },
   {
    "tier": "事实",
-   "text": "导出指令形态为「选择器＋属性＋旧值→新值」：#overview height 86px→72px；#balance margin-bottom 54px→36px；#board margin-top 44px→19px。另一处写「卡片在外对齐，顶距 19px，圆角 24px」。",
-   "basis": "第 11 帧、高清帧 56s",
+   "text": "导出指令形态为「选择器＋属性＋旧值→新值」：#overview height **86px→72px**（正文原记 56px，高清帧核对为 86px，以本条为准）；#balance margin-bottom 54px→36px；#board margin-top 44px→19px。另一处写「卡片在外对齐，顶距 19px，圆角 24px」。",
+   "basis": "720×1280 高清帧 56s／57.5s；对正文第 56px 的更正",
    "st": "ok",
    "triage": {
     "g": "",
@@ -16809,6 +16809,48 @@
    "id": "R1417",
    "src": "/ref/links/L393（作品 7725761385183287673）",
    "page": "/ref/links/L393（作品 7725761385183287673）"
+  },
+  {
+   "id": "R1418",
+   "tier": "事实",
+   "src": "/ref/links/L393（作品 7725761385183287673）",
+   "page": "/ref/links/L393（作品 7725761385183287673）",
+   "st": "ok",
+   "text": "本体已查到：GitHub 仓库 OkkWang-crypto/point-to-ai，2026-12-20 创建、stars 1／forks 0／watchers 0、最后 push 2026-12-20；仓库描述与视频口径一字不差。README 给出 Chrome 网上应用店详情页链接，指向 ID hgohppepleoiifodcdpohemobijkjfgd（本机访问该站返回 503，未独立打开核验）。本条正文「两轮公开检索都没有命中」的结论应予更正。",
+   "basis": "ungh.cc/repos 接口＋raw.githubusercontent.com 的 NOTICE.md／package.json／README.zh-CN.md 原文",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-02"
+   }
+  },
+  {
+   "id": "R1419",
+   "tier": "事实",
+   "src": "/ref/links/L393（作品 7725761385183287673）",
+   "page": "/ref/links/L393（作品 7725761385183287673）",
+   "st": "ok",
+   "text": "仓库根目录无 LICENSE，仅 NOTICE.md，首段原文「This snapshot does not include a project-wide open-source license.」；第三方素材中 React Bits 的 FuseButton 动画为 MIT + Commons Clause（限制商业转售）。自评 docs/evidence/rules-excerpt.json：cases 232／pass 232，四项准确率指标全部 = 1，bootstrap／bulma／element-plus 各 18 例。",
+   "basis": "NOTICE.md 与 docs/evidence/rules-excerpt.json 原文",
+   "triage": {
+    "g": "",
+    "name": "事实",
+    "by": "助手自判 2027-01-02"
+   }
+  },
+  {
+   "id": "R1420",
+   "tier": "判断",
+   "src": "/ref/links/L393（作品 7725761385183287673）",
+   "page": "/ref/links/L393（作品 7725761385183287673）",
+   "st": "pending",
+   "text": "「开源工具」标签要收一收：源码公开可见，但不是 OSI 意义上的开源项目（无项目级许可），且第三方素材含 Commons Clause 限制商业转售。标签便于传播，却会让人误以为可以自由商用——荐工具时把「源码可见」与「可自由商用」两件事分开说。",
+   "basis": "由本条事实（无 LICENSE）与开源定义的对照；属编辑判断",
+   "triage": {
+    "g": "D",
+    "name": "审核",
+    "by": "助手自判 2027-01-02"
+   }
   }
  ],
  "gate": {
